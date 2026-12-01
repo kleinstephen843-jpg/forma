@@ -31,6 +31,9 @@ It then opens full-screen like a normal app and works offline (except the AI sca
 - Everything is stored on the phone: `localStorage` for the data and IndexedDB for photos. There's no account and no server.
 - **Profile → Back up & restore** downloads a JSON backup. Photos and the API key are not included.
 
+## Tests
+Run `node tests/smoke.mjs` (needs Playwright with Chromium; it serves the repo itself on port 5199). It finishes onboarding at 390x844, visits all tabs, opens an exercise demo, logs a food, runs a workout, checks old-format data survives, and fails on any console error. Set `SMOKE_SHOTS=/some/dir` to save screenshots.
+
 ## Code map
 | File | What it does |
 |---|---|

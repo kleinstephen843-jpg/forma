@@ -1,0 +1,133 @@
+// FORMA smoke test. Run: node tests/smoke.mjs   (needs Playwright + Chromium)
+// Serves the repo, finishes onboarding at 390x844, visits all tabs, opens an exercise
+// demo, logs a food, runs a 1-exercise workout. Fails on ANY console/page error.
+// Optional: SMOKE_SHOTS=/some/dir saves screenshots there.
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = 5199;
+const URL = `http://127.0.0.1:${PORT}/`;
+const OUT = process.env.SMOKE_SHOTS || '';
+
+const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
+const errors = [];
+let failed = false;
+const step = (m) => console.log('•', m);
+const check = (ok, m) => { if (!ok) { failed = true; console.error('  ✗ FAIL:', m); } else console.log('  ✓', m); };
+
+async function main() {
+  await new Promise((r) => setTimeout(r, 800));
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(8000);
+  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  const shot = async (n) => { if (OUT) await page.screenshot({ path: path.join(OUT, n + '.png') }); };
+  const cont = () => page.getByRole('button', { name: /Continue/ }).click();
+
+  step('onboarding');
+  await page.goto(URL);
+  await page.getByRole('button', { name: /Get started/ }).click();
+  await page.getByPlaceholder('Your first name').fill('Test');
+  await cont();
+  await page.getByLabel('Age').fill('52');
+  await cont();
+  await page.getByLabel('Feet').fill('5');
+  await page.getByLabel('Inches').fill('5');
+  await page.getByLabel('Weight').fill('150');
+  await cont();
+  for (let i = 0; i < 6; i++) await cont(); // goal, experience, activity, equipment, days, diet
+  await shot('onboarding-summary');
+  await page.getByRole('button', { name: /Start using FORMA/ }).click();
+  await page.waitForSelector('nav.tabbar');
+  check(await page.evaluate(() => !!JSON.parse(localStorage.getItem('unfold:v1')).profile), 'profile saved to unfold:v1');
+
+  step('all 5 tabs');
+  check((await page.$$('nav.tabbar .tab')).length === 5, '5 tabs');
+  for (let i = 0; i < 5; i++) {
+    await (await page.$$('nav.tabbar .tab'))[i].click();
+    await page.waitForTimeout(250);
+    check(await page.evaluate(() => document.querySelector('main').innerText.trim().length > 20), `tab ${i} has content`);
+    await shot('tab' + i);
+  }
+
+  step('exercise sheet + demo');
+  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.waitForTimeout(300);
+  await page.locator('button:has-text("Chest")').first().click();
+  await page.waitForSelector('.ex-card');
+  await page.locator('.ex-card').first().click();
+  await page.waitForTimeout(500);
+  check((await page.locator('.sheet svg').count()) > 0, 'exercise sheet shows a demo figure');
+  await shot('exercise-sheet');
+  await page.reload();
+  await page.waitForSelector('nav.tabbar');
+
+  step('add food by search');
+  await page.evaluate(() => window.unfold.nav.go('nutrition'));
+  await page.getByRole('button', { name: /Add food to/ }).first().click();
+  await page.getByPlaceholder(/Search foods/).fill('banana');
+  await page.locator('.list-item').first().click();
+  await page.getByRole('button', { name: 'Add to diary' }).click();
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('unfold:v1')).diary).some((d) => JSON.stringify(d).toLowerCase().includes('banana'))), 'banana logged in diary');
+  await shot('food-logged');
+
+  step('1-exercise workout');
+  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.waitForTimeout(300);
+  if (!(await page.getByRole('button', { name: /Start/ }).count())) await page.locator('button:has-text("Saved"), button:has-text("My")').first().click();
+  await page.getByRole('button', { name: /Start/ }).first().click();
+  await page.waitForSelector('.player');
+  await page.evaluate(() => window.unfold.store.update((s) => { s.active.exercises = s.active.exercises.slice(0, 1); s.active.exercises[0].sets = s.active.exercises[0].sets.slice(0, 1); s.active.idx = 0; }));
+  await page.waitForTimeout(300);
+  await shot('player');
+  await page.locator('.set-check').first().click();
+  await page.getByRole('button', { name: /Finish|Complete workout/ }).first().click();
+  await page.waitForTimeout(800);
+  await shot('summary');
+  await page.getByRole('button', { name: /Save & close/ }).click();
+  await page.waitForTimeout(500);
+  await shot('after-workout');
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).history.length >= 1), 'workout saved to history');
+
+  step('data safety: old-format v1 data survives');
+  const old = {
+    version: 1,
+    profile: { name: 'Mom', sex: 'female', age: 61, heightCm: 160, weightKg: 70, units: 'imperial', experience: 'beginner', goal: 'health', activity: 'light', equipment: ['none'], workoutDays: [1, 3], diet: ['No preference'], createdAt: 1700000000000 },
+    targets: { auto: false, calories: 1700, protein: 110, carbs: 180, fat: 55 },
+    diary: { '2024-01-02': { breakfast: [{ id: 'a1', name: 'Oatmeal', serving: '1 cup', qty: 1, calories: 150, protein: 5, carbs: 27, fat: 3 }], lunch: [], dinner: [], snacks: [] } },
+    water: { '2024-01-02': 5 },
+    routines: [{ id: 'r1', name: 'Mom Routine', exercises: [{ uid: 'u1', exId: 'squat', sets: 2, reps: 10, rest: 60 }], createdAt: 1, updatedAt: 1 }],
+    schedule: { weekly: { 1: 'r1' }, dates: {} },
+    history: [{ id: 'h1', name: 'Mom Routine', startedAt: 1700000000000, endedAt: 1700003600000, exercises: [] }],
+    weights: [{ date: '2024-01-01', kg: 70 }],
+    futureField: { keep: 'me' },
+  };
+  const page2 = await ctx.newPage();
+  page2.on('console', (m) => { if (m.type() === 'error') errors.push('console(p2): ' + m.text()); });
+  page2.on('pageerror', (e) => errors.push('pageerror(p2): ' + e.message));
+  await page2.addInitScript((o) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('seeded', '1'); } }, old);
+  await page2.goto(URL);
+  await page2.waitForSelector('nav.tabbar');
+  for (let i = 0; i < 5; i++) { await (await page2.$$('nav.tabbar .tab'))[i].click(); await page2.waitForTimeout(150); }
+  await page2.evaluate(() => window.unfold.store.update((s) => { s.water['2024-01-03'] = 1; })); // force a save
+  const after = await page2.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));
+  check(after.profile?.name === 'Mom' && after.profile.age === 61, 'profile kept (not sent back to onboarding)');
+  check(after.targets.calories === 1700 && after.targets.auto === false, 'custom targets kept');
+  check(after.diary['2024-01-02']?.breakfast?.[0]?.name === 'Oatmeal', 'diary entry kept');
+  check(after.water['2024-01-02'] === 5, 'water kept');
+  check(after.routines[0]?.name === 'Mom Routine' && after.history.length === 1 && after.weights.length === 1, 'routines, history, weights kept');
+  check(after.futureField?.keep === 'me', 'unknown extra fields are not dropped');
+  check(Array.isArray(after.savedMeals) && typeof after.settings === 'object', 'new fields get safe defaults');
+  await page2.close();
+
+  check(errors.length === 0, 'zero console errors' + (errors.length ? '\n    ' + errors.join('\n    ') : ''));
+  await browser.close();
+}
+main().catch((e) => { console.error(e); failed = true; }).finally(() => { server.kill(); process.exit(failed ? 1 : 0); });

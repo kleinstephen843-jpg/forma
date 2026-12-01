@@ -86,8 +86,8 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ---
 
 ## Phase 0: Safety net (do first)
-- [ ] Add `tests/smoke.mjs`, a Playwright script that serves the repo, opens the app at 390×844, finishes onboarding with test answers and visits all 5 tabs. It also opens an exercise sheet (demo renders), adds a food by search, starts and finishes a 1-exercise workout, and fails on **any** console error. Document how to run it in `README.md`. Every later run must run it before committing.
-- [ ] Extend the smoke test with a data-safety check. It seeds a v1 state with old-format data into `'unfold:v1'`, loads the app and asserts that nothing was lost or reset.
+- [x] Add `tests/smoke.mjs`, a Playwright script that serves the repo, opens the app at 390×844, finishes onboarding with test answers and visits all 5 tabs. It also opens an exercise sheet (demo renders), adds a food by search, starts and finishes a 1-exercise workout, and fails on **any** console error. Document how to run it in `README.md`. Every later run must run it before committing. (done 2026-12-01)
+- [x] Extend the smoke test with a data-safety check. It seeds a v1 state with old-format data into `'unfold:v1'`, loads the app and asserts that nothing was lost or reset. (done 2026-12-01)
 - [ ] Add a top-level error boundary that shows a friendly "Something went wrong. Your data is safe. [Reload]" card instead of a blank screen, and records the last error in memory for the Profile → About screen.
 
 ## Phase 1: "Made for me": readability, tone and trust

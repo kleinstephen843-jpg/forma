@@ -51,3 +51,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## 2026-12-01: New master roadmap
 - Owner + local Claude wrote ROADMAP.md (road to a $100K/month app, built from the Dec 1 research). The hourly improver now works through it task by task. Phase 0 (smoke tests) comes first.
+
+## Run 7 — 2026-12-01 (UTC) — ROADMAP Phase 0, tasks 1 and 2
+- Added tests/smoke.mjs (Playwright, 390x844): onboarding, all 5 tabs, exercise sheet demo, banana food search + add, 1-exercise workout through Save & close, then a data-safety check that seeds old-format 'unfold:v1' data (profile, custom targets, diary, water, routines, history, weights, unknown extra field) and asserts nothing is lost and new fields get defaults. Fails on any console/page error. Documented in README.
+- Verified: ran it, all checks pass, zero console errors. Reviewed screenshots (exercise sheet with demo, workout summary): look good. No app code changed, so sw.js unchanged.
+- Next: Phase 0 task 3 (top-level error boundary). Owner items: worker redeploy from run 2 still pending.
