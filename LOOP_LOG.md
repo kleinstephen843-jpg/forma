@@ -92,3 +92,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Onboarding welcome shows "check with your doctor" note. Player shows a one-time dismissible "Stop if you feel sharp pain" tip (settings.painTipSeen). Workout summary asks "How hard did that feel?" (Easy / Just right / Tough), saved as optional history entry field `effort` (no data migration).
 - Verified: node --check; tests/smoke.mjs extended (doctor note, pain tip, effort saved) and passes with zero console errors; reviewed welcome, player and summary screenshots at 390x844 (fixed "Just right" wrapping). sw.js -> forma-v26.
 - Next: Honest-billing copy + Billing FAQ (Phase 1), then About FORMA trust page. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 1 Honest-billing copy
+- Paywall: feature list now says "Cancel anytime in two taps"; the live-purchase line reads "We'll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription)" (only visible when PURCHASES_OPEN, which stays false). Added a "Billing questions" sheet (trial, cancel, data) reachable from the paywall. terms.html updated with the same wording. No prices or flags touched. sw.js -> forma-v27.
+- Verified: node --check; tests/smoke.mjs passes, zero console errors; reviewed paywall and Billing sheet screenshots at 390x844.
+- Next: Trust page ("About FORMA" sheet in Profile). Owner items: none.

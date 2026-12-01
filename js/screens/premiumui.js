@@ -1,7 +1,7 @@
 // FORMA Premium screens: the paywall, code redemption and subscription details.
 import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
-import { Icon, Seg, Notice, toast, confetti } from '../ui.js';
+import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
 import { PRICES, TRIAL_DAYS, PURCHASES_OPEN } from '../config.js';
 import {
   premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium,
@@ -10,6 +10,21 @@ import { fmtDate, ymd } from '../calc.js';
 
 const usd = (n) => '$' + n.toFixed(2);
 const fmtDay = (ms) => (ms ? fmtDate(ymd(new Date(ms))) : '');
+
+/** Plain answers about the trial, cancelling and data. Reachable from the paywall. */
+export function BillingFAQ() {
+  const [open, setOpen] = useState(false);
+  const qa = [
+    ['How does the free trial work?', `You get ${TRIAL_DAYS} days of Premium free. We’ll email you before your trial ends, so there are no surprises.`],
+    ['How do I cancel?', 'Cancel anytime in two taps: Profile → Manage subscription. You keep Premium until the end of the period you paid for.'],
+    ['What happens to my data?', 'Your workouts, food diary and photos stay on your phone. Cancelling never deletes them, and everything that is free today stays free.'],
+  ];
+  return html`<button class="link mt8" style="display:block;margin-left:auto;margin-right:auto;min-height:48px" onClick=${() => setOpen(true)}>Billing questions</button>
+    ${open && html`<${Sheet} title="Billing questions" onClose=${() => setOpen(false)}>
+      ${qa.map(([q, a]) => html`<div style="margin-bottom:16px"><b>${q}</b><p class="small" style="margin:4px 0 0">${a}</p></div>`)}
+      <p class="tiny">More in our <a href="terms.html" target="_blank" rel="noopener">Terms</a>.</p>
+    </${Sheet}>`}`;
+}
 
 /** Sales card shown where a Premium feature is needed. */
 export function Paywall({ onManual, compact = false }) {
@@ -43,7 +58,7 @@ export function Paywall({ onManual, compact = false }) {
     <div class="row"><span style="font-size:1.875rem">✨</span><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div>
       <h2 style="margin-top:2px">Scan meals with AI</h2></div></div>
     ${!compact && html`<div class="mt12">
-      ${['Snap a photo and get an estimate in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in Profile'].map((t) => html`
+      ${['Snap a photo and get an estimate in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in two taps'].map((t) => html`
         <div class="row" style="gap:8px;margin-bottom:6px"><span style="color:var(--sage)"><${Icon} name="check" size=${18} stroke=${2.6} /></span><span class="small" style="color:var(--ink-2)">${t}</span></div>`)}
     </div>`}
     ${pending && html`<div class="mt12"><${Notice} kind="info">Finished paying? Tap below to unlock.</${Notice}>
@@ -56,9 +71,10 @@ export function Paywall({ onManual, compact = false }) {
     </div>
     ${PURCHASES_OPEN
       ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start ${TRIAL_DAYS}-day free trial`}</button>
-        <p class="tiny center mt8" style="margin-bottom:0">Free for ${TRIAL_DAYS} days, then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before you’re charged. Cancel anytime in Profile. Secure checkout by Stripe.</p>`
+        <p class="tiny center mt8" style="margin-bottom:0">Free for ${TRIAL_DAYS} days, then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
         <p class="tiny center mt8" style="margin-bottom:0">Subscriptions open soon, with a ${TRIAL_DAYS}-day free trial. Have a code? You can unlock Premium now.</p>`}
+    <${BillingFAQ} />
     <p class="tiny center mt8" style="margin-bottom:0"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
     <${CodeEntry} />

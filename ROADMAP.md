@@ -113,7 +113,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - a one-time "Check with your doctor before starting a new exercise program" note in onboarding
   - "Stop if you feel sharp pain" in the player's first-use tip
   - a "How hard did that feel?" (easy / just right / tough) prompt after each workout, stored per session for later progression
-- [ ] Honest-billing copy, ready for launch. On the paywall and in `terms.html`, state plainly: "We'll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription)". Purchases stay paused. Add a **Billing FAQ** sheet (how the trial works, how to cancel, what happens to my data) reachable from the paywall.
+- [x] (done 2026-12-01) Honest-billing copy, ready for launch. On the paywall and in `terms.html`, state plainly: "We'll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription)". Purchases stay paused. Add a **Billing FAQ** sheet (how the trial works, how to cancel, what happens to my data) reachable from the paywall.
 - [ ] Trust page: an "About FORMA" sheet in Profile. Say who made it and why (made for my mom; keep it short and real, with no invented facts beyond that), how the AI works (estimates you can edit), where data lives (on your phone) and a contact link. Use a placeholder email marked `TODO-OWNER` if none is in the repo.
 
 ## Phase 2: Onboarding quiz → "Your plan" (the conversion engine)
