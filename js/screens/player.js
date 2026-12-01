@@ -1,5 +1,5 @@
 // START WORKOUT: guided player with sets, rest timer, next-up preview and a summary.
-import { html, useState, useEffect } from '../lib.js';
+import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { Icon, Sheet, confetti, Confirm, toast } from '../ui.js';
 import { MiniBody } from '../anatomy.js';
@@ -45,15 +45,10 @@ export function Player() {
   const s = useStore();
   const a = s.active;
   const units = s.profile.units;
-  const [now, setNow] = useState(Date.now());
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, []);
-
-  const resting = a.restUntil && now < a.restUntil;
-  useEffect(() => {
-    if (a.restUntil && now >= a.restUntil) { beep(); store.update((st) => { st.active.restUntil = null; }); }
-  }, [now >= (a.restUntil || Infinity)]);
+  // Note: no timer lives here on purpose. Ticking clocks are their own small components,
+  // so the set inputs below never re-render (and lose typing) while she enters weight/reps.
 
   if (a.finished) return html`<${Summary} a=${a} units=${units} />`;
 
@@ -80,7 +75,7 @@ export function Player() {
   return html`<div class="player">
     <div class="row between">
       <button class="icon-btn" aria-label="End workout" onClick=${() => setAsk(true)}><${Icon} name="x" /></button>
-      <div class="center"><div class="tiny">${a.name}</div><b style="font-variant-numeric:tabular-nums">${fmtClock((now - a.startedAt) / 1000)}</b></div>
+      <div class="center"><div class="tiny">${a.name}</div><${Elapsed} since=${a.startedAt} /></div>
       <button class="btn secondary sm" onClick=${finish}>Finish</button>
     </div>
     <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>
@@ -99,11 +94,12 @@ export function Player() {
       <div class="set-row" style="padding-top:2px"><span class="tiny center">Set</span><span class="tiny center">${wUnit(units)}</span><span class="tiny center">${ex.unit === 'sec' ? 'Sec' : 'Reps'}</span><span class="tiny center">Done</span></div>
       ${ex.sets.map((st, i) => html`<div class=${'set-row' + (i === activeSet ? ' active' : '')}>
         <span class="n">${i + 1}</span>
-        <input class="input" inputmode="decimal" placeholder="—" aria-label=${`Set ${i + 1} weight`}
-          value=${st.weight === '' ? '' : weightOut(st.weight, units)}
-          onChange=${(e) => upd((x) => { x.exercises[x.idx].sets[i].weight = e.target.value === '' ? '' : weightIn(e.target.value, units); })} />
-        <input class="input" inputmode="numeric" aria-label=${`Set ${i + 1} reps`} value=${st.reps}
-          onChange=${(e) => upd((x) => { x.exercises[x.idx].sets[i].reps = +e.target.value || 0; })} />
+        <${SetField} key=${`w${a.idx}-${i}`} mode="decimal" label=${`Set ${i + 1} weight in ${wUnit(units)}`} placeholder="—"
+          value=${st.weight === '' ? '' : String(weightOut(st.weight, units))}
+          onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].weight = v === '' ? '' : weightIn(v, units); })} />
+        <${SetField} key=${`r${a.idx}-${i}`} mode="numeric" label=${`Set ${i + 1} ${ex.unit === 'sec' ? 'seconds' : 'reps'}`} placeholder="0"
+          value=${String(st.reps)}
+          onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].reps = v === '' ? 0 : Math.round(v); })} />
         <button class=${'set-check' + (st.done ? ' on' : '')} aria-label=${st.done ? 'Mark set not done' : 'Complete set'} onClick=${() => toggleSet(i)}><${Icon} name="check" size=${22} stroke=${3} /></button>
       </div>`)}
       <div class="row between mt8">
@@ -124,15 +120,10 @@ export function Player() {
         : html`<button class="btn grow peach" onClick=${finish}><${Icon} name="check" size=${18} /> Complete workout</button>`}
     </div>
 
-    ${resting && html`<div class="rest-overlay" role="timer" aria-live="polite">
-      <div class="eyebrow" style="color:rgba(255,255,255,.75)">Rest</div>
-      <${RestRing} left=${(a.restUntil - now) / 1000} total=${a.restTotal} />
-      <div class="center" style="color:rgba(255,255,255,.85)">${allDone && next ? html`Up next: <b>${next.name}</b>` : html`Next: set ${activeSet + 1} of ${ex.name}`}</div>
-      <div class="row gap8">
-        <button class="btn white sm" onClick=${() => upd((x) => { x.restUntil += 15000; x.restTotal += 15; })}>+15s</button>
-        <button class="btn white sm" onClick=${() => upd((x) => { x.restUntil = null; if (allDone && next) x.idx += 1; })}>Skip rest</button>
-      </div>
-    </div>`}
+    ${a.restUntil && html`<${RestOverlay} until=${a.restUntil} total=${a.restTotal}
+      label=${allDone && next ? html`Up next: <b>${next.name}</b>` : html`Next: set ${activeSet + 1} of ${ex.name}`}
+      onAdd=${() => upd((x) => { x.restUntil += 15000; x.restTotal += 15; })}
+      onSkip=${() => upd((x) => { x.restUntil = null; if (allDone && next) x.idx += 1; })} />`}
 
     ${info && html`<${ExerciseSheet} ex=${info} readOnly onClose=${() => setInfo(null)} />`}
     ${ask && html`<${Sheet} title="End workout?" onClose=${() => setAsk(false)}>
@@ -142,6 +133,56 @@ export function Player() {
       <button class="btn ghost block mt8" onClick=${() => setAsk(false)}>Keep going</button>
     </${Sheet}>`}
   </div>`;
+}
+
+/** Small self-ticking clock so only this text re-renders each second. */
+function Elapsed({ since }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  return html`<b style="font-variant-numeric:tabular-nums">${fmtClock((now - since) / 1000)}</b>`;
+}
+
+/** Full-screen rest countdown; beeps and closes itself when time is up. */
+function RestOverlay({ until, total, label, onAdd, onSkip }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t); }, []);
+  const over = now >= until;
+  useEffect(() => {
+    if (over) { beep(); store.update((st) => { if (st.active) st.active.restUntil = null; }); }
+  }, [over]);
+  if (over) return null;
+  return html`<div class="rest-overlay" role="timer" aria-live="polite">
+    <div class="eyebrow" style="color:rgba(255,255,255,.75)">Rest</div>
+    <${RestRing} left=${(until - now) / 1000} total=${total} />
+    <div class="center" style="color:rgba(255,255,255,.85)">${label}</div>
+    <div class="row gap8">
+      <button class="btn white sm" onClick=${onAdd}>+15s</button>
+      <button class="btn white sm" onClick=${onSkip}>Skip rest</button>
+    </div>
+  </div>`;
+}
+
+/**
+ * Weight / reps box. Keeps what she types locally and saves on every keystroke,
+ * so nothing is lost if the screen updates, she taps ✓ right away, or the app is closed.
+ */
+function SetField({ value, onCommit, mode, label, placeholder }) {
+  const [text, setText] = useState(value);
+  const focused = useRef(false);
+  useEffect(() => { if (!focused.current) setText(value); }, [value]);
+  function onInput(e) {
+    let v = e.target.value.replace(',', '.').replace(mode === 'numeric' ? /[^0-9]/g : /[^0-9.]/g, '');
+    const dot = v.indexOf('.');
+    if (dot >= 0) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, '');
+    setText(v);
+    if (v === '') onCommit('');
+    else if (!Number.isNaN(parseFloat(v))) onCommit(parseFloat(v));
+  }
+  return html`<input class="input" type="text" inputmode=${mode} enterkeyhint="done" autocomplete="off"
+    aria-label=${label} placeholder=${placeholder} value=${text}
+    onFocus=${(e) => { focused.current = true; e.target.select(); }}
+    onBlur=${() => { focused.current = false; setText(value); }}
+    onInput=${onInput} onKeyDown=${(e) => e.key === 'Enter' && e.target.blur()} />`;
 }
 
 function RestRing({ left, total }) {

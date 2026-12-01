@@ -99,7 +99,8 @@ export function Nutrition({ params = {} }) {
 
     ${sheet?.kind === 'add' && html`<${AddFoodSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onScan=${() => setSheet({ kind: 'scan', meal: sheet.meal })} />`}
-    ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
+    ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
+      onManual=${() => setTimeout(() => setSheet({ kind: 'add', meal: sheet.meal }), 0)} />`}
     ${sheet?.kind === 'edit' && html`<${EditItemSheet} date=${date} meal=${sheet.meal} item=${sheet.item} onClose=${() => setSheet(null)} />`}
   </div>`;
 }
@@ -255,7 +256,7 @@ function EditItemSheet({ date, meal, item, onClose }) {
 }
 
 // ---------- AI photo scanner ----------
-function ScanSheet({ date, meal: meal0, onClose }) {
+function ScanSheet({ date, meal: meal0, onClose, onManual }) {
   const s = useStore();
   const [meal, setMeal] = useState(meal0);
   const [photo, setPhoto] = useState(null);       // data URL
@@ -313,10 +314,15 @@ function ScanSheet({ date, meal: meal0, onClose }) {
     <input ref=${camRef} type="file" accept="image/*" capture="environment" hidden onChange=${onFile} />
     <input ref=${fileRef} type="file" accept="image/*" hidden onChange=${onFile} />
 
-    ${!keyOk && html`<${Notice} kind="warn"><b>Set up needed:</b> the photo scanner uses Claude AI, which needs an Anthropic API key.
-      <a href="#" onClick=${(e) => { e.preventDefault(); onClose(); nav.go('profile', { open: 'ai' }); }}>Add it in Profile</a>. Until then, you can add food by search or manually.</${Notice}>`}
+    ${!keyOk && html`<div class="drop mt12">
+      <div style="font-size:44px">🔌</div>
+      <h3 class="mt8">The photo scanner isn’t switched on yet</h3>
+      <p class="small" style="margin:6px 0 18px">It uses Claude AI, which needs a one-time setup code (an Anthropic API key) added in Profile. Until then, you can still log food by searching or typing it in.</p>
+      <button class="btn block" onClick=${() => { onClose(); onManual?.(); }}><${Icon} name="search" size=${20} /> Search or type food instead</button>
+      <button class="btn secondary block mt8" onClick=${() => { onClose(); nav.go('profile', { open: 'ai' }); }}><${Icon} name="key" size=${20} /> Set up the scanner</button>
+    </div>`}
 
-    ${!photo && html`<div class="drop mt12">
+    ${keyOk && !photo && html`<div class="drop mt12">
       <div style="font-size:44px">📸</div>
       <h3 class="mt8">Snap your plate</h3>
       <p class="small" style="margin:6px 0 18px">Take the photo from above, in good light, with the whole plate in view.</p>

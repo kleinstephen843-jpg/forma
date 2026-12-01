@@ -1,5 +1,5 @@
 // Unfold service worker: offline app shell + runtime cache for CDN libraries.
-const VERSION = 'unfold-v1';
+const VERSION = 'unfold-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/lib.js', './js/nav.js', './js/store.js', './js/calc.js', './js/ui.js', './js/charts.js',

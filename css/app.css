@@ -31,7 +31,11 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* No double-tap zoom anywhere (taps register instantly); text boxes stay ≥16px so iPhones don't zoom on focus. */
+html, body, button, a, input, select, textarea, label, svg, [role="button"] { touch-action: manipulation; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { margin: 0; padding: 0; background: var(--bg); }
+input, select, textarea { font-size: max(16px, 1em); }
 body {
   font-family: var(--sans);
   color: var(--ink);
