@@ -113,3 +113,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Skip button added to experience, activity, equipment and diet steps (defaults kept). Every quiz question now has a short ⓘ 'why we ask' line (WHY map in onboarding.js, .why style). Smoke test extended (why line shown, three skips).
 - Verified: node --check; tests/smoke.mjs all pass, zero console errors; reviewed 390x844 screenshot at 21px root font (why line wraps cleanly, no overlap; caught mid fade animation). sw.js -> forma-v31.
 - Next: js/programs.js 4-week program generator + tests. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 2 program generator
+- Added js/programs.js: buildProgram(profile) -> 4-week plan (2-4 workouts/week from workoutDays, moves per workout from minutes, equipment-filtered, trouble spots avoided via AVOID map, weekly progression: easy start, settle in, +1 set, strongest week; holds scale in seconds). Pure, deterministic, not yet wired into the UI (next tasks). tests/programs.mjs: 20 unit checks pass (equipment, every trouble spot, never empty, caps, determinism).
+- Verified: node --check; node tests/programs.mjs; tests/smoke.mjs run (see below). No UI change, so no screenshots needed. sw.js -> forma-v32, programs.js in SHELL.
+- Next: 'Your plan is ready' reveal screen. Owner items: none.

@@ -125,7 +125,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   
   One question per screen, a progress bar, a back button and a skip option. It must never block Mom (she's already onboarded).
   - [x] (done 2026-12-01) Quiz part 2: add a skip option to the remaining optional steps (experience, activity, equipment, diet); add a short 'why we ask' line under each question; check at 21px root font.
-- [ ] Program generator in `js/programs.js`: from the quiz answers, build a **4-week plan** (2-4 workouts a week) using exercises that fit her equipment, avoid her trouble spots (or use gentle versions), and progress weekly (sets, reps or harder variants). Pure functions with unit-style tests in `tests/`.
+- [x] (done 2026-12-01) Program generator in `js/programs.js`: from the quiz answers, build a **4-week plan** (2-4 workouts a week) using exercises that fit her equipment, avoid her trouble spots (or use gentle versions), and progress weekly (sets, reps or harder variants). Pure functions with unit-style tests in `tests/`.
 - [ ] "Your plan is ready" reveal screen at the end of onboarding:
   - her goal, a simple 4-week visual and this week's workouts
   - her calorie and protein targets explained in one line each

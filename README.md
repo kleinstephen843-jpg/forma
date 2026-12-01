@@ -50,3 +50,5 @@ Run `node tests/smoke.mjs` (needs Playwright with Chromium; it serves the repo i
 - Exercise demos are a highlighted muscle map plus step-by-step instructions, with a "Watch a video demo" button that opens a YouTube search. There are no built-in videos.
 - Food database values are typical averages, not brand-specific.
 - Targets are a starting point, not medical advice.
+
+Program generator tests: `node tests/programs.mjs` (pure Node, no browser).
