@@ -1,0 +1,186 @@
+// FORMA accounts on the phone: sign in with an emailed code, then keep this phone's data
+// backed up to the account and synced between devices.
+//
+// Account details live in their own small localStorage key, so the main data ('unfold:v1')
+// keeps its exact shape. Progress photos stay on the phone (they're too big to sync).
+import { store } from './store.js';
+import { PREMIUM_API } from './config.js';
+import { premium, redeemCode, PremiumError } from './premium.js';
+
+const KEY = 'forma:account';
+const BACKUP_KEY = 'forma:backup-before-sync';
+const PUSH_DELAY = 15000;
+
+let acct = readAcct();         // { email, session, base, dirty, lastSync } | null
+let enabled = null;            // server says accounts are on?
+const listeners = new Set();
+let applying = false;          // true while we replace local data with the account's copy
+let pushTimer = null;
+let busy = false;
+
+function readAcct() {
+  try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
+}
+function writeAcct(next) {
+  acct = next;
+  try { next ? localStorage.setItem(KEY, JSON.stringify(next)) : localStorage.removeItem(KEY); } catch {}
+  listeners.forEach((l) => l(acct));
+}
+const patch = (p) => writeAcct({ ...acct, ...p });
+
+export const account = () => acct;
+export const signedIn = () => !!acct?.session;
+export function onAccount(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+
+async function call(path, body, { timeout = 30000 } = {}) {
+  if (!PREMIUM_API) throw new PremiumError('setup', 'Accounts aren’t available yet.');
+  if (!navigator.onLine) throw new PremiumError('offline', 'You’re offline. Connect to the internet and try again.');
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  let res;
+  try {
+    res = await fetch(PREMIUM_API.replace(/\/$/, '') + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal,
+    });
+  } catch (e) {
+    throw new PremiumError(e?.name === 'AbortError' ? 'timeout' : 'offline', 'Couldn’t reach FORMA. Check your connection and try again.');
+  } finally { clearTimeout(timer); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (res.status === 401 && acct) { writeAcct(null); }
+    throw new PremiumError(data.error || 'server', data.message || (res.status === 404 ? 'Accounts aren’t switched on yet.' : 'Something went wrong. Please try again.'));
+  }
+  return data;
+}
+
+/** Are accounts switched on at the server? (cached for this session) */
+export async function accountsEnabled() {
+  if (enabled !== null) return enabled;
+  try { enabled = !!(await call('/auth/config', {}, { timeout: 8000 })).enabled; } catch { enabled = false; }
+  return enabled;
+}
+
+export function sendCode(email) {
+  return call('/auth/start', { email: String(email).trim() });
+}
+
+/** What to sync: everything except this-device-only bits. */
+function syncable(s) {
+  const { premium: _p, pendingClaim: _c, ...settings } = s.settings || {};
+  return { ...s, settings };
+}
+const hasData = (s) => !!s?.profile;
+
+function applyRemote(data) {
+  try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: Date.now(), data: store.get() })); } catch {}
+  const local = store.get().settings || {};
+  applying = true;
+  try {
+    // Keep this phone's Premium and any unfinished checkout; take everything else from the account.
+    store.replace({ ...data, settings: { ...(data.settings || {}), ...(local.premium ? { premium: local.premium } : {}), ...(local.pendingClaim ? { pendingClaim: local.pendingClaim } : {}) } });
+  } finally { applying = false; }
+}
+
+/**
+ * Finish signing in. Returns { choice: true } when both this phone and the account have data
+ * and the person needs to pick which one to keep (call resolveConflict).
+ */
+export async function verifyCode(email, code) {
+  const r = await call('/auth/verify', { email: String(email).trim(), code });
+  writeAcct({ email: r.email, session: r.session, base: 0, dirty: false, lastSync: 0 });
+  await bringPremium(r.premiumToken);
+  const pulled = await call('/sync/pull', { session: r.session });
+  const local = store.get();
+  if (!pulled.data) {                       // empty account: back up this phone
+    if (hasData(local)) await push({ force: true });
+    else patch({ base: pulled.updatedAt });
+    return { choice: false, isNew: r.isNew };
+  }
+  if (!hasData(local)) {                    // fresh phone: load the account
+    applyRemote(pulled.data);
+    patch({ base: pulled.updatedAt, dirty: false, lastSync: Date.now() });
+    return { choice: false, restored: true };
+  }
+  pendingRemote = pulled;                   // both have data: ask
+  return { choice: true };
+}
+
+let pendingRemote = null;
+/** keep: 'account' (use the account's copy) or 'phone' (replace the account with this phone's data). */
+export async function resolveConflict(keep) {
+  if (!pendingRemote) pendingRemote = await call('/sync/pull', { session: acct.session });
+  if (keep === 'account' && pendingRemote.data) {
+    applyRemote(pendingRemote.data);
+    patch({ base: pendingRemote.updatedAt, dirty: false, lastSync: Date.now(), conflict: false });
+  } else {
+    await push({ force: true });
+    patch({ conflict: false });
+  }
+  pendingRemote = null;
+}
+
+async function bringPremium(token) {
+  const mine = premium();
+  if (token && !mine?.active) {
+    try { await redeemCode(token); } catch {}
+  } else if (mine?.token && token !== mine.token && signedIn()) {
+    try { await call('/account/premium', { session: acct.session, token: mine.token }); } catch {}
+  }
+}
+
+async function push({ force = false } = {}) {
+  if (!signedIn()) return;
+  const r = await call('/sync/push', { session: acct.session, data: syncable(store.get()), base: acct.base || 0, force });
+  if (r.conflict) { patch({ conflict: true }); return; }
+  patch({ base: r.updatedAt, dirty: false, lastSync: Date.now() });
+}
+
+/** Pull newer data from the account, or push this phone's changes. Safe to call often. */
+export async function syncNow({ quiet = true } = {}) {
+  if (!signedIn() || busy) return;
+  busy = true;
+  try {
+    const r = await call('/sync/pull', { session: acct.session, since: acct.base || 0 });
+    if (r.premiumToken) await bringPremium(r.premiumToken);
+    if (!r.same && r.updatedAt !== (acct.base || 0)) {
+      if (acct.dirty) { pendingRemote = r; patch({ conflict: true }); return; }
+      if (r.data) applyRemote(r.data);
+      patch({ base: r.updatedAt, lastSync: Date.now() });
+    } else if (acct.dirty) {
+      await push();
+    } else {
+      patch({ lastSync: Date.now() });
+    }
+  } catch (e) {
+    if (!quiet) throw e;
+  } finally { busy = false; }
+}
+
+export function signOut() {
+  clearTimeout(pushTimer);
+  writeAcct(null);
+}
+
+export async function deleteAccount() {
+  await call('/account/delete', { session: acct.session });
+  signOut();
+}
+
+// Any change on this phone marks the account copy out of date, then pushes after a short pause.
+let lastPremiumToken = premium()?.token || null;
+store.subscribe((s) => {
+  if (!signedIn() || applying) return;
+  const tok = s.settings?.premium?.token || null;
+  if (tok && tok !== lastPremiumToken) { lastPremiumToken = tok; call('/account/premium', { session: acct.session, token: tok }).catch(() => {}); }
+  if (!acct.dirty) patch({ dirty: true });
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => { syncNow().catch(() => {}); }, PUSH_DELAY);
+});
+
+// Sync when the app opens or comes back into view, and try to save before it's hidden.
+document.addEventListener('visibilitychange', () => {
+  if (!signedIn()) return;
+  if (document.visibilityState === 'visible') syncNow();
+  else if (acct.dirty) { clearTimeout(pushTimer); push().catch(() => {}); }
+});
+setTimeout(() => syncNow(), 1500);

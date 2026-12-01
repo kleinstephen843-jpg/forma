@@ -17,6 +17,7 @@
 // Optional:
 //   DAILY_SCANS_PER_USER  (text, default 20)
 //   DAILY_SCANS_TOTAL     (text, default 400)   hard cap on your total AI spend per day
+//   RESEND_API_KEY + MAIL_FROM   turn on accounts (email-code sign-in and data sync); see "accounts" below
 // Binding: a KV namespace bound as  FORMA_KV
 
 const MODEL = 'claude-opus-5-5';
@@ -74,6 +75,13 @@ export default {
         case '/status': return json(await status(env, body));
         case '/portal': return json(await portal(env, body));
         case '/scan': return json(await scan(env, body));
+        case '/auth/config': return json({ enabled: mailReady(env) });
+        case '/auth/start': return json(await authStart(env, req, body));
+        case '/auth/verify': return json(await authVerify(env, body));
+        case '/sync/pull': return json(await syncPull(env, body));
+        case '/sync/push': return json(await syncPush(env, body));
+        case '/account/premium': return json(await linkPremium(env, body));
+        case '/account/delete': return json(await deleteAccount(env, body));
         default: return json({ error: 'not_found' }, 404);
       }
     } catch (e) {
@@ -181,6 +189,7 @@ async function status(env, { token }) {
 
 async function access(env, t) {
   if (t.free) return freeCodes(env).includes(t.free) ? { active: true, status: 'free', plan: null } : { active: false, status: 'revoked' };
+  if (!t.cid) return { active: false, status: 'none' };
   return entitlement(env, t.cid);
 }
 
@@ -221,17 +230,161 @@ async function hmacKey(env) {
   if (!env.TOKEN_SECRET || env.TOKEN_SECRET.length < 24) throw new Error('TOKEN_SECRET missing or too short');
   return crypto.subtle.importKey('raw', enc.encode(env.TOKEN_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 }
-async function sign(env, payload) {
+// UF1 = Premium access token (signed over the body only, unchanged so existing tokens keep working).
+// FA1 = account sign-in session (signed over "FA1." + body, so one kind can never pass as the other).
+const signedBytes = (prefix, body) => enc.encode(prefix === 'UF1' ? body : prefix + '.' + body);
+async function sign(env, payload, prefix = 'UF1') {
   const body = b64u(enc.encode(JSON.stringify({ ...payload, iat: Date.now() })));
-  const sig = b64u(await crypto.subtle.sign('HMAC', await hmacKey(env), enc.encode(body)));
-  return `UF1.${body}.${sig}`;
+  const sig = b64u(await crypto.subtle.sign('HMAC', await hmacKey(env), signedBytes(prefix, body)));
+  return `${prefix}.${body}.${sig}`;
 }
-async function verify(env, token) {
+async function verify(env, token, prefix = 'UF1') {
   const parts = String(token || '').split('.');
-  if (parts.length !== 3 || parts[0] !== 'UF1') return null;
-  const ok = await crypto.subtle.verify('HMAC', await hmacKey(env), unb64u(parts[2]), enc.encode(parts[1])).catch(() => false);
+  if (parts.length !== 3 || parts[0] !== prefix) return null;
+  const ok = await crypto.subtle.verify('HMAC', await hmacKey(env), unb64u(parts[2]), signedBytes(prefix, parts[1])).catch(() => false);
   if (!ok) return null;
   try { return JSON.parse(new TextDecoder().decode(unb64u(parts[1]))); } catch { return null; }
+}
+async function hmacHex(env, text) {
+  const sig = await crypto.subtle.sign('HMAC', await hmacKey(env), enc.encode(text));
+  return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---------------------------------------------------------------- accounts (email code sign-in + data sync)
+// Sign in with a 6-digit code sent by email. No passwords.
+// Email sending needs ONE of these (both need a domain you own; free Gmail addresses can't send):
+//   RESEND_API_KEY (secret) + MAIL_FROM (text, e.g. "FORMA <hello@yourdomain.com>")  ← resend.com, free 3,000/month
+//   or a Cloudflare Email Service binding named EMAIL + MAIL_FROM                     ← needs Workers Paid
+// Until one is set, /auth/config says accounts are off and the app hides sign-in.
+const CODE_TTL = 600;               // codes last 10 minutes
+const MAX_TRIES = 5;                // wrong guesses before a code is thrown away
+const MAX_DATA_BYTES = 3_000_000;   // synced app data (photos stay on the phone)
+const SESSION_DAYS = 365;
+
+function mailReady(env) {
+  return !!env.MAIL_FROM && (!!env.RESEND_API_KEY || !!env.EMAIL);
+}
+function cleanEmail(raw) {
+  const e = String(raw || '').trim().toLowerCase();
+  if (e.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) throw new HttpError(400, 'bad_email', 'Please check your email address.');
+  return e;
+}
+const accountId = (env, email) => hmacHex(env, 'acct:' + email).then((h) => h.slice(0, 32));
+
+/** Simple fixed-window rate limit in KV. */
+async function limit(env, key, max, seconds) {
+  const k = 'rl:' + key + ':' + Math.floor(Date.now() / 1000 / seconds);
+  const n = Number((await env.FORMA_KV.get(k)) || 0);
+  if (n >= max) throw new HttpError(429, 'slow_down', 'Too many tries. Please wait a few minutes and try again.');
+  await env.FORMA_KV.put(k, String(n + 1), { expirationTtl: seconds + 60 });
+}
+
+async function sendCodeEmail(env, to, code) {
+  const subject = `${code} is your FORMA sign-in code`;
+  const text = `Your FORMA sign-in code is ${code}\n\nIt works for 10 minutes. If you didn't ask for this, you can ignore this email.`;
+  const html = `<div style="font-family:-apple-system,Segoe UI,sans-serif;max-width:420px;margin:auto;padding:24px;background:#F6F3EE;border-radius:16px;color:#2B2A28">
+    <div style="font-size:22px;font-weight:700;color:#4F7F6E">FORMA</div>
+    <p style="font-size:17px">Your sign-in code is</p>
+    <div style="font-size:38px;font-weight:700;letter-spacing:8px;margin:8px 0 16px">${code}</div>
+    <p style="font-size:15px;color:#6B6862">It works for 10 minutes. If you didn't ask for this, you can ignore this email.</p></div>`;
+  if (env.RESEND_API_KEY) {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text, html }),
+    });
+    if (!r.ok) { console.error('Resend error', r.status, await r.text().catch(() => '')); throw new HttpError(502, 'email', 'We couldn’t send the email. Please try again.'); }
+    return;
+  }
+  try {
+    await env.EMAIL.send({ to, from: env.MAIL_FROM, subject, text, html });
+  } catch (e) {
+    console.error('Email binding error', e);
+    throw new HttpError(502, 'email', 'We couldn’t send the email. Please try again.');
+  }
+}
+
+async function authStart(env, req, { email }) {
+  if (!mailReady(env)) throw new HttpError(503, 'accounts_off', 'Accounts aren’t switched on yet.');
+  const e = cleanEmail(email);
+  const id = await accountId(env, e);
+  const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+  await limit(env, 'ip:' + ip, 20, 3600);
+  await limit(env, 'em:' + id, 5, 3600);
+  const n = crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000;
+  const code = String(n).padStart(6, '0');
+  await env.FORMA_KV.put('otp:' + id, JSON.stringify({ h: await hmacHex(env, 'otp:' + id + ':' + code), tries: 0 }), { expirationTtl: CODE_TTL });
+  await sendCodeEmail(env, e, code);
+  return { sent: true };
+}
+
+async function authVerify(env, { email, code }) {
+  const e = cleanEmail(email);
+  const id = await accountId(env, e);
+  const c = String(code || '').replace(/\D/g, '');
+  const rec = await env.FORMA_KV.get('otp:' + id, 'json');
+  if (!rec) throw new HttpError(400, 'code_expired', 'That code has expired. Tap “Send a new code”.');
+  if (c.length !== 6 || (await hmacHex(env, 'otp:' + id + ':' + c)) !== rec.h) {
+    rec.tries += 1;
+    if (rec.tries >= MAX_TRIES) await env.FORMA_KV.delete('otp:' + id);
+    else await env.FORMA_KV.put('otp:' + id, JSON.stringify(rec), { expirationTtl: CODE_TTL });
+    throw new HttpError(400, 'bad_code', rec.tries >= MAX_TRIES ? 'Too many wrong tries. Tap “Send a new code”.' : 'That code isn’t right. Please check the email and try again.');
+  }
+  await env.FORMA_KV.delete('otp:' + id);
+  let acct = await env.FORMA_KV.get('acct:' + id, 'json');
+  const isNew = !acct;
+  if (!acct) {
+    acct = { email: e, created: Date.now(), premium: null, updatedAt: 0 };
+    await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
+  }
+  const session = await sign(env, { a: id }, 'FA1');
+  return { session, email: e, isNew, premiumToken: acct.premium || null, updatedAt: acct.updatedAt || 0 };
+}
+
+/** Check a session token and load its account (deleted accounts can't sign back in with old sessions). */
+async function sessionAccount(env, session) {
+  const t = await verify(env, session, 'FA1');
+  if (!t?.a || Date.now() - (t.iat || 0) > SESSION_DAYS * 864e5) throw new HttpError(401, 'signed_out', 'Please sign in again.');
+  const acct = await env.FORMA_KV.get('acct:' + t.a, 'json');
+  if (!acct) throw new HttpError(401, 'signed_out', 'Please sign in again.');
+  return { id: t.a, acct };
+}
+
+async function syncPull(env, { session, since }) {
+  const { id, acct } = await sessionAccount(env, session);
+  const updatedAt = acct.updatedAt || 0;
+  if (since && since === updatedAt) return { same: true, updatedAt, premiumToken: acct.premium || null };
+  const data = updatedAt ? await env.FORMA_KV.get('data:' + id) : null;
+  return { data: data ? JSON.parse(data) : null, updatedAt, premiumToken: acct.premium || null };
+}
+
+async function syncPush(env, { session, data, base, force }) {
+  const { id, acct } = await sessionAccount(env, session);
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new HttpError(400, 'bad_request', 'Invalid request.');
+  const raw = JSON.stringify(data);
+  if (raw.length > MAX_DATA_BYTES) throw new HttpError(413, 'too_big', 'Your data is too large to back up. Photos stay on this phone.');
+  if (!force && (acct.updatedAt || 0) !== (base || 0)) return { conflict: true, updatedAt: acct.updatedAt || 0 };
+  const updatedAt = Date.now();
+  await env.FORMA_KV.put('data:' + id, raw);
+  acct.updatedAt = updatedAt;
+  await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
+  return { updatedAt };
+}
+
+/** Remember this account's Premium so signing in on a new phone brings it along. */
+async function linkPremium(env, { session, token }) {
+  const { id, acct } = await sessionAccount(env, session);
+  const t = await verify(env, token);
+  if (!t) throw new HttpError(400, 'bad_code', 'That Premium key isn’t valid.');
+  acct.premium = String(token);
+  await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
+  return { linked: true };
+}
+
+async function deleteAccount(env, { session }) {
+  const { id } = await sessionAccount(env, session);
+  await Promise.all([env.FORMA_KV.delete('acct:' + id), env.FORMA_KV.delete('data:' + id)]);
+  return { deleted: true };
 }
 
 // ---------------------------------------------------------------- AI scan

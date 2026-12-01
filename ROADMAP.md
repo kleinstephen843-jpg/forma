@@ -216,3 +216,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ## 📓 Decisions log (append here)
 - 2026-12-01: Prices set by the owner: $19.99/mo, $109.99/yr, $64.99 first year, 7-day trial. Purchases paused until the owner has a bank account.
 - 2026-12-01: Earlier work done: 619 foods + smart search, scanner hardening, 55/55 cartoon demos.
+- 2026-12-01: Accounts added (email 6-digit code, no passwords; data backup + sync between devices; Premium follows the account). Code in js/account.js, js/screens/accountui.js and server/worker.js. Hidden until the owner buys a domain, sets up Resend and adds RESEND_API_KEY + MAIL_FROM (server/SETUP.md step 6). Photos are not synced. Do not change the sign-in method without the owner.

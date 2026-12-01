@@ -11,6 +11,8 @@ import { Workouts } from './screens/workouts.js';
 import { Progress } from './screens/progress.js';
 import { Profile } from './screens/profile.js';
 import { Player } from './screens/player.js';
+import './account.js';
+import { ConflictWatcher } from './screens/accountui.js';
 
 const TABS = [
   { id: 'home', label: 'Home', icon: 'home' },
@@ -41,7 +43,8 @@ function App() {
         <span class="pill"><${Icon} name=${t.icon} size=${24} stroke=${route.tab === t.id ? 2.2 : 1.9} /></span>
         ${t.label}
       </button>`)}
-    </nav>`;
+    </nav>
+    <${ConflictWatcher} />`;
 }
 
 // Coming back from Stripe Checkout: finish unlocking, then tidy the address bar.

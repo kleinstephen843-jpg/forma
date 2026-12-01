@@ -1,6 +1,8 @@
 // PROFILE: personal info, goals & targets, AI scanner setup, units, backup, reset.
 import { html, useState, useRef, useEffect } from '../lib.js';
 import { PremiumPanel } from './premiumui.js';
+import { AccountPanel } from './accountui.js';
+import { signedIn } from '../account.js';
 import { useStore, store } from '../store.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice } from '../ui.js';
 import {
@@ -47,6 +49,9 @@ export function Profile({ params = {} }) {
       <div class="tiny mt12">${s.targets.auto !== false ? 'Calculated for you · updates when you log a new weight' : 'Custom targets'}</div>
     </div>
 
+    <div class="section-title" id="account"><h2>Account</h2></div>
+    <${AccountPanel} />
+
     <div class="section-title" id="premium"><h2>Premium</h2></div>
     <${PremiumPanel} />
 
@@ -54,7 +59,7 @@ export function Profile({ params = {} }) {
     <div class="card" style="padding:4px 16px">
       <${Row} icon="ruler" label="Units" value=${p.units === 'metric' ? 'Kilograms & centimeters' : 'Pounds & feet/inches'} onClick=${() => setSheet('units')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
-      <${Row} icon="lock" label="Privacy" value="Your data stays on this phone" onClick=${() => setSheet('privacy')} />
+      <${Row} icon="lock" label="Privacy" value=${signedIn() ? 'On this phone + your account backup' : 'Your data stays on this phone'} onClick=${() => setSheet('privacy')} />
     </div>
 
     <div class="card mt12" style="padding:4px 16px">
@@ -76,7 +81,9 @@ export function Profile({ params = {} }) {
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>
-      <p>Everything in FORMA — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. There is no account.</p>
+      ${signedIn()
+        ? html`<p>Your FORMA data is saved on this phone <b>and backed up to your FORMA account</b> (stored securely on FORMA’s server at Cloudflare) so you can use it on other devices. Progress photos stay only on this phone. You can delete your account any time in Profile.</p>`
+        : html`<p>Everything in FORMA — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. If you create an account, a backup is also kept in your FORMA account.</p>`}
       <p>The exceptions: when you scan a meal with <b>FORMA Premium</b>, that photo goes through FORMA’s server to Anthropic’s Claude AI to be analyzed, and isn’t stored. Subscriptions are handled by Stripe, which keeps your email and payment details — FORMA never sees your card.</p>
       <p class="small">Because data lives on this phone, clearing your browser data or deleting the app removes it. Use <b>Back up & restore</b> now and then.</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Got it</button></${Sheet}>`}

@@ -4,6 +4,7 @@ import { store, uid } from '../store.js';
 import { Icon, NumInput, Seg } from '../ui.js';
 import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
+import { SignInSheet, useAccountsEnabled } from './accountui.js';
 
 export const EQUIP_OPTIONS = [
   { id: 'none', label: 'Just my body', emoji: '🧘' },
@@ -45,6 +46,8 @@ export function starterRoutine(profile) {
 
 export function Onboarding() {
   const [step, setStep] = useState(0);
+  const [signIn, setSignIn] = useState(false);
+  const accountsOn = useAccountsEnabled();
   const [f, setF] = useState({
     name: '', sex: 'female', age: '', units: 'imperial',
     ft: '', inch: '', cm: '', weight: '',
@@ -171,7 +174,7 @@ export function Onboarding() {
     });
   }
 
-  return html`<div class="screen" style="padding-bottom:140px;min-height:100dvh">
+  return html`<div class="screen" style="padding-bottom:190px;min-height:100dvh">
     ${step > 0 && html`<div class="row between" style="margin-bottom:22px">
       <button class="icon-btn" aria-label="Back" onClick=${() => setStep(step - 1)}><${Icon} name="left" /></button>
       <div class="bar" style="flex:1;margin-left:12px"><i style=${`width:${(step / (steps.length - 1)) * 100}%;background:var(--sage)`}></i></div>
@@ -185,6 +188,8 @@ export function Onboarding() {
     <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
         ${step === 0 ? 'Get started' : last ? 'Start using FORMA' : 'Continue'} <${Icon} name="right" size=${18} /></button>
+      ${step === 0 && accountsOn && html`<button class="btn ghost block mt8" onClick=${() => setSignIn(true)}>I already have an account</button>`}
     </div>
+    ${signIn && html`<${SignInSheet} onClose=${() => setSignIn(false)} />`}
   </div>`;
 }

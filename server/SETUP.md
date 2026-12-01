@@ -48,3 +48,19 @@ Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.
 - **Costs:** each scan costs about 1–3¢ of Anthropic credit. At $19.99/month, a member scanning 3 meals a day costs you about $1–3 a month.
+
+## 6. Turn on accounts (email-code sign-in + backup/sync)
+The app already has sign-in built in. It stays hidden ("Accounts are coming soon") until the server can send email.
+Every email service needs a **domain you own**; plain Gmail addresses can't be used as the sender.
+1. **Buy a domain** (about $10–15/year), e.g. at Cloudflare → Domain Registration. Keep the app itself on its current address; the domain is only for sending email. (Moving the app to a new address would leave each phone's data behind.)
+2. Sign up at **resend.com** (free: 3,000 emails/month, 100/day). Add your domain and copy the DNS records it gives you into Cloudflare DNS, then wait for "Verified".
+3. In Resend, create an API key with "Sending access".
+4. Cloudflare → Workers → **forma-premium** → Settings → Variables and Secrets:
+   - `RESEND_API_KEY` (Secret): the key from step 3
+   - `MAIL_FROM` (Text): `FORMA <hello@yourdomain.com>`
+5. Paste the latest `server/worker.js` into the Worker editor and Deploy.
+6. Test: on the app, Profile → Account → Sign in or create account.
+
+Notes:
+- Synced data lives in the same `FORMA_KV` namespace (`acct:`, `data:`, `otp:` and `rl:` keys). Progress photos are never uploaded.
+- Cloudflare's free KV plan allows 1,000 writes a day. Each sign-in uses a few writes and each sync one or two. Past roughly 200 active users, switch Workers to the $5/month paid plan.
