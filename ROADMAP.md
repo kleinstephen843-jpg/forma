@@ -105,6 +105,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - AA contrast (check sage and peach text on cream; darken if needed)
   - `aria-label` on icon-only buttons, visible focus styles
   - honor iOS Dynamic Type via rem units
+- [ ] Large-text follow-up (from the Phase 1 pass): with the root font at 21px (iPhone larger text), the bottom tab bar labels run together ("NutritionWorkoutsProgress"). Fix it, e.g. smaller or wrapped labels and icon-first layout. Also rem-ify inline px font sizes in js/screens and check every screen at 21px for clipping or overlap.
 - [ ] Plain-language copy pass. Write a `COPY.md` style guide (voice: warm, calm, adult, confident; short sentences; never shame; never "senior" or "elderly"; positive about midlife and menopause). Then rewrite the app text to follow it, explaining "macros", "protein target" and "reps" in place with a small ⓘ tip.
 - [ ] "Gentle version" for every exercise. Add an optional `gentle` field (a chair or wall or supported version, with a one-line cue) to all 55 exercises. Add a **Gentle mode** toggle in Profile (stored in `settings`) that shows the gentle version first in the exercise sheet and player.
 - [ ] Safety basics:
