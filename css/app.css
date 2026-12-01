@@ -204,7 +204,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .tab.on .pill { background: var(--sage-soft); }
 
 /* ===== Sheets / modals ===== */
-.overlay {
+.overlay { font-family: var(--sans); font-weight: 400; font-size: 1rem; letter-spacing: normal; text-transform: none;
   position: fixed; inset: 0; z-index: 50; background: rgba(20, 28, 25, .38);
   display: flex; align-items: flex-end; justify-content: center;
   animation: fadeIn .2s ease;
