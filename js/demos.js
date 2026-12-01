@@ -95,7 +95,7 @@ export function buildRig(svg, demo) {
     grp.innerHTML = '';
     return { bar: el('line', { stroke: COL.gearD, 'stroke-width': 3, 'stroke-linecap': 'round' }, grp), end: el('circle', { r: 5.5, fill: COL.gear, stroke: COL.gearD, 'stroke-width': 1.6 }, grp) };
   };
-  const dbN = demo.db ? dbEls(nearDb) : null, dbF = demo.db ? dbEls(farDb) : null;
+  const dbN = demo.db ? dbEls(nearDb) : null, dbF = demo.db && !demo.dbNear ? dbEls(farDb) : null;
   const band = demo.band ? el('polyline', { fill: 'none', stroke: COL.shirt, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g) : null;
   const eye = el('circle', { r: 1.4, fill: COL.ink }, g);
 
@@ -151,12 +151,13 @@ export function ExerciseDemo({ exId, small = false }) {
     return () => cancelAnimationFrame(raf);
   }, [exId]);
   if (!demo) return null;
+  const vb = demo.vb || '0 0 200 130';
   const still = reduced();
   const box = 'background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:16px;display:block;width:100%;height:auto';
   return html`<div class="demo" role="img" aria-label=${'Animated demo of ' + (demo.name || 'the exercise') + '. ' + (demo.cue || '')}>
     ${still
-      ? html`<div style="display:flex;gap:6px"><div style="flex:1"><svg ref=${ref} viewBox="0 0 200 130" style=${box}></svg><div class="tiny center">Start</div></div><div style="flex:1"><svg ref=${ref2} viewBox="0 0 200 130" style=${box}></svg><div class="tiny center">Finish</div></div></div>`
-      : html`<svg ref=${ref} viewBox="0 0 200 130" style=${box}></svg>`}
+      ? html`<div style="display:flex;gap:6px"><div style="flex:1"><svg ref=${ref} viewBox=${vb} style=${box}></svg><div class="tiny center">Start</div></div><div style="flex:1"><svg ref=${ref2} viewBox=${vb} style=${box}></svg><div class="tiny center">Finish</div></div></div>`
+      : html`<svg ref=${ref} viewBox=${vb} style=${box}></svg>`}
     ${!small && demo.cue && html`<div class="small center" style="margin-top:6px;color:var(--ink-2)">${demo.cue}</div>`}
   </div>`;
 }

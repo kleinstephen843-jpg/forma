@@ -36,3 +36,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Known limit: side-view rig can't show out-to-the-side motion, so lateral raise / reverse fly / band pull-apart are approximations (cue text explains).
 - Remaining demos (23): back (lat-pulldown, seated-row, db-row, assisted-pullup, superman, back-extension); glutes (glute-bridge, hip-thrust, donkey-kick, clamshell); legs (squat, goblet-squat, lunge, leg-press, rdl, step-up, leg-extension, leg-curl, wall-sit, calf-raise, sumo-squat, side-lunge, kb-swing).
 - Next: back + glutes (10), then legs (13). Owner items: worker redeploy from run 2 still pending.
+
+## Run 5 — 2026-12-01 (UTC)
+- Workstream 3, chunk 3: added 10 demos in js/demo_poses.js — back: lat-pulldown, seated-row, db-row, assisted-pullup (taller view via new `vb` viewBox option), superman, back-extension; glutes: glute-bridge, hip-thrust, donkey-kick, clamshell. Total demos now 42 of 55. Rig change: `dbNear` option (dumbbell only in the working hand) and per-demo `vb`.
+- Verified: node --check on demos.js / demo_poses.js; import count = 42; Playwright contact sheet of start/end poses reviewed and poses fixed. sw.js -> forma-v14.
+- Remaining demos (13), all legs: squat, goblet-squat, lunge, leg-press, rdl, step-up, leg-extension, leg-curl, wall-sit, calf-raise, sumo-squat, side-lunge, kb-swing.
+- Next: legs (13), then final check of all 55 and set STATUS: DONE. Owner items: worker redeploy from run 2 still pending.

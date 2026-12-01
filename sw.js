@@ -1,5 +1,5 @@
 // FORMA service worker: offline app shell + runtime cache for CDN libraries.
-const VERSION = 'forma-v13';
+const VERSION = 'forma-v14';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './privacy.html', './terms.html',
   './js/app.js', './js/lib.js', './js/nav.js', './js/store.js', './js/calc.js', './js/ui.js', './js/charts.js',

@@ -190,4 +190,53 @@ export const DEMOS = {
       [0, { foot: [86, 109], foot2: [114, 109] }], [0.25, { foot: [100, 109], foot2: [102, 103] }],
       [0.5, { foot: [114, 109], foot2: [86, 109] }], [0.75, { foot: [102, 103], foot2: [100, 109] }], [1, { foot: [86, 109], foot2: [114, 109] }]]),
   },
+
+  // ---------- BACK ----------
+  'lat-pulldown': {
+    name: 'Lat pulldown', cue: 'Pull the bar down to your upper chest. Squeeze your back.', dur: 3800, link: [114, 4],
+    scene: bench(70, 110, 92) + '<rect x="108" y="78" width="22" height="7" rx="3" fill="#7A6F66"/><circle cx="114" cy="4" r="4" fill="#B9AFA4"/><rect x="154" y="2" width="8" height="110" rx="4" fill="#E7E0D6"/><line x1="114" y1="4" x2="158" y2="4" stroke="#CFC6BB" stroke-width="4"/>',
+    frames: pingpong({ ...sit, hand: [112, 18], hand2: [114, 19], eb: -1 }, { hand: [116, 52], hand2: [118, 53], eb: -1 }),
+  },
+  'seated-row': {
+    name: 'Seated row', cue: 'Pull the handle to your belly, elbows back. Sit tall.', dur: 3800, link: [182, 66],
+    scene: bench(55, 100, 96) + '<rect x="146" y="84" width="6" height="26" rx="3" fill="#B9AFA4"/><circle cx="182" cy="66" r="4" fill="#B9AFA4"/><line x1="182" y1="70" x2="182" y2="112" stroke="#CFC6BB" stroke-width="4"/>',
+    frames: pingpong({ h: [80, 88], t: 188, foot: [140, 102], foot2: [143, 102], ft: 90, hand: [114, 62], hand2: [116, 63], eb: -1 }, { h: [80, 88], t: 176, hand: [100, 72], hand2: [102, 73], eb: -1 }),
+  },
+  'db-row': {
+    name: 'Dumbbell row', cue: 'Flat back. Pull the weight to your hip, elbow high.', dur: 3600, db: 'end', dbNear: true,
+    scene: bench(118, 158, 84),
+    frames: pingpong({ h: [90, 60], t: 112, foot: [84, 109], foot2: [96, 109], ft: 90, hand2: [137, 80], eb2: -1, ua: 0, fa: 0 }, { ua: 250, fa: 8 }),
+  },
+  'assisted-pullup': {
+    name: 'Assisted pull-up', cue: 'Pull your chin up to the bar. Lower slowly.', dur: 4200, vb: '0 -22 200 152',
+    scene: '<rect x="150" y="-14" width="8" height="126" rx="4" fill="#E7E0D6"/><line x1="104" y1="-2" x2="154" y2="-2" stroke="#CFC6BB" stroke-width="4"/><circle cx="104" cy="-2" r="3.5" fill="#7A6F66"/><rect x="80" y="98" width="40" height="8" rx="4" fill="#B9AFA4"/><line x1="100" y1="106" x2="100" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    frames: pingpong({ h: [100, 72], t: 180, th: 20, sn: 280, th2: 20, sn2: 280, ft: 90, hand: [104, -2], hand2: [106, -2], eb: 1 }, { h: [100, 46] }),
+  },
+  superman: {
+    name: 'Superman', cue: 'Lift your arms, chest and legs a little. Hold, then lower.', dur: 4200, scene: mat(30, 175),
+    frames: pingpong({ h: [92, 104], t: 90, ua: 90, fa: 90, th: 270, sn: 270, ft: 270 }, { tu: 112, ua: 132, fa: 132, th: 252, sn: 248 }),
+  },
+  'back-extension': {
+    name: 'Back extension', cue: 'Reach forward and lift until your body is in a line. Do not arch past that.', dur: 4000,
+    scene: '<rect x="90" y="78" width="26" height="9" rx="4" fill="#B9AFA4"/><line x1="96" y1="87" x2="86" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="112" y1="87" x2="122" y2="112" stroke="#7A6F66" stroke-width="3"/><rect x="38" y="100" width="22" height="7" rx="3" fill="#B9AFA4"/>',
+    frames: pingpong({ h: [100, 74], t: 82, tu: 62, foot: [48, 99], ft: 160, kb: -1, ua: 62, fa: 62 }, { t: 95, tu: 100, ua: 100, fa: 100 }),
+  },
+
+  // ---------- GLUTES ----------
+  'glute-bridge': {
+    name: 'Glute bridge', cue: 'Press through your heels and lift your hips. Squeeze, then lower.', dur: 3600, scene: mat(35, 175),
+    frames: pingpong({ S: [76, 106], h: [112, 106], tb: 1, ua: 95, fa: 95, foot: [140, 109], foot2: [144, 109], ft: 90 }, { h: [112, 88] }),
+  },
+  'hip-thrust': {
+    name: 'Hip thrust', cue: 'Shoulders on the bench. Drive your hips up, squeeze, lower.', dur: 3800, scene: bench(28, 66, 96),
+    frames: pingpong({ S: [58, 88], h: [92, 101], tb: 1, ua: 82, fa: 85, foot: [118, 109], foot2: [122, 109], ft: 90 }, { h: [94, 86] }),
+  },
+  'donkey-kick': {
+    name: 'Donkey kick', cue: 'Keep your knee bent and press your heel up to the ceiling.', dur: 3600, scene: mat(40, 175),
+    frames: pingpong({ h: [100, 83], S: [134, 74], tb: 1, hand: [138, 109], hand2: [138, 109], th: 0, sn: 270, th2: 0, sn2: 270, ft: 180 }, { th: 252, sn: 170, ft: 120 }),
+  },
+  clamshell: {
+    name: 'Clamshell', cue: 'Feet stay together. Open your top knee, then close.', dur: 3600, scene: mat(30, 175),
+    frames: pingpong({ h: [104, 103], t: 270, ua: 95, fa: 100, th: 90, sn: 282, th2: 90, sn2: 282, ft: 270, ft2: 270 }, { th: 125, sn: 313 }),
+  },
 };
