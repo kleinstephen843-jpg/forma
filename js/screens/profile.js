@@ -1,5 +1,6 @@
 // PROFILE: personal info, goals & targets, AI scanner setup, units, backup, reset.
-import { html, useState, useRef } from '../lib.js';
+import { html, useState, useRef, useEffect } from '../lib.js';
+import { PremiumPanel } from './premiumui.js';
 import { useStore, store } from '../store.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice } from '../ui.js';
 import {
@@ -10,7 +11,10 @@ import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 export function Profile({ params = {} }) {
   const s = useStore();
   const p = s.profile;
-  const [sheet, setSheet] = useState(params.open === 'ai' ? 'ai' : null);
+  const [sheet, setSheet] = useState(null);
+  useEffect(() => {
+    if (params.open === 'premium') document.getElementById('premium')?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
   const t = currentTargets(s);
   const lp = latestProfile(s);
   const goal = GOALS.find((g) => g.id === p.goal);
@@ -43,9 +47,11 @@ export function Profile({ params = {} }) {
       <div class="tiny mt12">${s.targets.auto !== false ? 'Calculated for you · updates when you log a new weight' : 'Custom targets'}</div>
     </div>
 
+    <div class="section-title" id="premium"><h2>Premium</h2></div>
+    <${PremiumPanel} />
+
     <div class="section-title"><h2>Settings</h2></div>
     <div class="card" style="padding:4px 16px">
-      <${Row} icon="sparkle" label="AI food scanner" value=${s.settings.apiKey ? 'Connected ✓' : 'Not set up — needs an API key'} onClick=${() => setSheet('ai')} />
       <${Row} icon="ruler" label="Units" value=${p.units === 'metric' ? 'Kilograms & centimeters' : 'Pounds & feet/inches'} onClick=${() => setSheet('units')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
       <${Row} icon="lock" label="Privacy" value="Your data stays on this phone" onClick=${() => setSheet('privacy')} />
@@ -63,15 +69,14 @@ export function Profile({ params = {} }) {
 
     ${sheet === 'edit' && html`<${EditProfileSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'targets' && html`<${TargetsSheet} onClose=${() => setSheet(null)} />`}
-    ${sheet === 'ai' && html`<${AiSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'units' && html`<${Sheet} title="Units" onClose=${() => setSheet(null)}>
       <${Seg} value=${p.units} onChange=${(v) => store.update((st) => { st.profile.units = v; })} options=${[{ id: 'imperial', label: 'lb / ft / in' }, { id: 'metric', label: 'kg / cm' }]} />
       <p class="tiny mt12">Your data is stored precisely, so switching back and forth loses nothing.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>
-      <p>Everything in Unfold — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. There is no account and no server.</p>
-      <p>The one exception: when you use the <b>AI food scanner</b>, that meal photo is sent to Anthropic’s API to be analyzed. Nothing else is sent with it.</p>
+      <p>Everything in Unfold — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. There is no account.</p>
+      <p>The exceptions: when you scan a meal with <b>Unfold Premium</b>, that photo goes through Unfold’s server to Anthropic’s Claude AI to be analyzed, and isn’t stored. Subscriptions are handled by Stripe, which keeps your email and payment details — Unfold never sees your card.</p>
       <p class="small">Because data lives on this phone, clearing your browser data or deleting the app removes it. Use <b>Back up & restore</b> now and then.</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Got it</button></${Sheet}>`}
     ${sheet === 'reset' && html`<${Confirm} title="Erase everything?" message="This permanently deletes your profile, diary, workouts, history and measurements from this phone. It cannot be undone."
@@ -156,40 +161,12 @@ function TargetsSheet({ onClose }) {
   </${Sheet}>`;
 }
 
-function AiSheet({ onClose }) {
-  const s = useStore();
-  const [key, setKey] = useState(s.settings.apiKey || '');
-  const [show, setShow] = useState(false);
-  const looksRight = !key || key.trim().startsWith('sk-ant-');
-  return html`<${Sheet} title="AI food scanner" onClose=${onClose}>
-    <p style="margin-top:-4px">The photo scanner uses <b>Claude</b>, Anthropic’s AI, to recognize foods and estimate portions, calories and macros.</p>
-    <div class="card flat">
-      <b>To turn it on:</b>
-      <ol class="small" style="padding-left:18px;margin:8px 0 0;color:var(--ink-2)">
-        <li>Go to <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> and create an account.</li>
-        <li>Add a small amount of credit (scans cost a few cents each).</li>
-        <li>Create an API key and paste it below.</li>
-      </ol>
-    </div>
-    <label class="field mt16"><span>Anthropic API key</span>
-      <div class="input-unit"><input class="input" type=${show ? 'text' : 'password'} autocomplete="off" spellcheck="false"
-        placeholder="sk-ant-…" value=${key} onInput=${(e) => setKey(e.target.value)} />
-        <em><button aria-label=${show ? 'Hide key' : 'Show key'} onClick=${() => setShow(!show)} style="color:var(--muted)">${show ? 'Hide' : 'Show'}</button></em></div></label>
-    ${!looksRight && html`<${Notice} kind="warn">Anthropic keys usually start with “sk-ant-”. Double-check you copied the whole key.</${Notice}>`}
-    <${Notice} kind="info">The key is saved only on this phone. Meal photos go directly from this phone to Anthropic — not through any other server.</${Notice}>
-    <div class="grid2 mt16">
-      ${s.settings.apiKey ? html`<button class="btn danger" onClick=${() => { store.update((st) => { st.settings.apiKey = ''; }); setKey(''); toast('Key removed'); }}>Remove key</button>` : html`<button class="btn secondary" onClick=${onClose}>Cancel</button>`}
-      <button class="btn" disabled=${!key.trim()} onClick=${() => { store.update((st) => { st.settings.apiKey = key.trim(); }); toast('Scanner connected'); onClose(); }}>Save key</button>
-    </div>
-    <p class="tiny mt12">Model: ${s.settings.model}. Results are always shown as estimates you can edit before saving.</p>
-  </${Sheet}>`;
-}
-
 function BackupSheet({ onClose }) {
   const fileRef = useRef();
   const [err, setErr] = useState(null);
   function exportData() {
-    const data = { ...store.get(), settings: { ...store.get().settings, apiKey: '' }, exportedAt: new Date().toISOString() };
+    const { premium, pendingClaim, apiKey, ...settings } = store.get().settings;
+    const data = { ...store.get(), settings, exportedAt: new Date().toISOString() };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -204,13 +181,13 @@ function BackupSheet({ onClose }) {
     try {
       const data = JSON.parse(await f.text());
       if (!data || data.version !== 1 || !data.profile) throw new Error();
-      const key = store.get().settings.apiKey;
-      store.replace({ ...data, settings: { ...data.settings, apiKey: key } });
+      const { premium, pendingClaim } = store.get().settings;
+      store.replace({ ...data, settings: { ...data.settings, premium, pendingClaim } });
       toast('Data restored'); onClose();
-    } catch { setErr('That file isn’t a Unfold backup.'); }
+    } catch { setErr('That file isn’t an Unfold backup.'); }
   }
   return html`<${Sheet} title="Back up & restore" onClose=${onClose}>
-    <p style="margin-top:-4px">Save a backup file of your profile, diary, workouts and progress. Photos and your API key aren’t included.</p>
+    <p style="margin-top:-4px">Save a backup file of your profile, diary, workouts and progress. Photos and your Premium access aren’t included (Premium stays on this phone).</p>
     <button class="btn block" onClick=${exportData}><${Icon} name="download" size=${18} /> Download backup</button>
     <input ref=${fileRef} type="file" accept="application/json,.json" hidden onChange=${importData} />
     <button class="btn secondary block mt8" onClick=${() => fileRef.current.click()}><${Icon} name="upload" size=${18} /> Restore from file</button>

@@ -1,7 +1,8 @@
 // Unfold app shell: tabs, navigation, overlays.
 import { html, render, useState, useEffect } from './lib.js';
 import { store, useStore } from './store.js';
-import { Icon } from './ui.js';
+import { Icon, toast, confetti } from './ui.js';
+import { checkPendingClaim } from './premium.js';
 import { nav } from './nav.js';
 import { Onboarding } from './screens/onboarding.js';
 import { Home } from './screens/home.js';
@@ -42,6 +43,17 @@ function App() {
       </button>`)}
     </nav>`;
 }
+
+// Coming back from Stripe Checkout: finish unlocking, then tidy the address bar.
+const ret = new URLSearchParams(location.search).get('premium');
+if (ret) {
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (ret === 'success') {
+    toast('Payment received — unlocking Premium…');
+    checkPendingClaim().then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('unfold:premium-unlocked')); });
+  }
+}
+window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('Unfold Premium unlocked — happy scanning!'); });
 
 render(html`<${App} />`, document.getElementById('app'));
 

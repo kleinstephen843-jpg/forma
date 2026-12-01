@@ -24,7 +24,7 @@ function defaults() {
     weights: [],              // { date, kg }
     measurements: [],         // { id, date, waist, hips, chest, arm, thigh } in cm
     photos: [],               // { id, date, note } (image blob kept in IndexedDB)
-    settings: { apiKey: '', model: 'claude-opus-5-5' },
+    settings: {},             // premium: { token, active, status, plan, … } once unlocked
   };
 }
 

@@ -1,0 +1,50 @@
+# Turning on Unfold Premium
+
+Premium lets anyone scan meals with AI for **$28/month or $280/year, with a 7-day free trial**. You need two free accounts. The steps take about 20 minutes.
+
+Your private values (Mom's free code and the token secret) are in `Downloads\unfold-private\premium-secrets.txt`. That file is **not** in GitHub. Keep it private.
+
+---
+
+## 1. Stripe (takes the payments)
+1. Sign up at **dashboard.stripe.com**. Stay in **Test mode** (toggle at the top) for now.
+2. Go to **Developers → API keys** and copy the **Secret key** (`sk_test_…`). You'll paste it into Cloudflare in step 3.
+3. Go to **Settings → Billing → Customer portal** and click **Save** (the defaults are fine). This turns on the "Manage subscription" page.
+4. Before real customers: fill in your business details, switch to **Live mode**, and repeat step 2 with the `sk_live_…` key. Also consider **Stripe Tax** for sales tax.
+
+## 2. Anthropic (the AI)
+1. Go to **console.anthropic.com**, add credit, and create an API key (`sk-ant-…`).
+2. Under **Limits**, set a **monthly spend limit** (for example $50). This is your safety net.
+
+## 3. Cloudflare Worker (the server)
+1. Sign up at **dash.cloudflare.com**. It's free.
+2. Go to **Storage & Databases → KV → Create** and name it `unfold`.
+3. Go to **Compute (Workers) → Create → Start with Hello World**, name it `unfold-premium`, then **Deploy**.
+4. Click **Edit code**, replace everything with the contents of `server/worker.js`, then **Deploy**.
+5. Go to **Settings → Bindings → Add → KV namespace**. Set the variable name to `UNFOLD_KV` and the namespace to `unfold`.
+6. Go to **Settings → Variables and Secrets** and add:
+
+   | Name | Type | Value |
+   |---|---|---|
+   | `ANTHROPIC_API_KEY` | Secret | your `sk-ant-…` key |
+   | `STRIPE_SECRET_KEY` | Secret | your `sk_test_…` key (later `sk_live_…`) |
+   | `TOKEN_SECRET` | Secret | from `premium-secrets.txt` |
+   | `FREE_CODES` | Secret | from `premium-secrets.txt` (add more, comma-separated) |
+   | `APP_URL` | Text | `https://kleinstephen843-jpg.github.io/unfold/` |
+   | `DAILY_SCANS_PER_USER` | Text | `20` (optional) |
+   | `DAILY_SCANS_TOTAL` | Text | `400` (optional; caps your daily AI spend) |
+
+7. Copy the Worker's address, e.g. `https://unfold-premium.<you>.workers.dev`.
+
+## 4. Connect the app
+Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just tell Claude the address.)
+
+## 5. Test
+- With Stripe in test mode, start a trial using card `4242 4242 4242 4242`, any future date and any CVC.
+- Scan a meal. Then open **Profile → Premium → Manage subscription** and cancel.
+- Enter Mom's code on her phone under **Profile → Premium → Have a code?**
+
+## Notes
+- **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
+- **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.
+- **Costs:** each scan costs about 1–3¢ of Anthropic credit. At $28/month, a member scanning 3 meals a day costs you about $1–3 a month.

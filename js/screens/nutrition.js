@@ -6,7 +6,9 @@ import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper } fr
 import { BarChart } from '../charts.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
 import { searchFoods } from '../data/foods.js';
-import { analyzeMealPhoto, shrinkImage, hasKey } from '../ai.js';
+import { analyzeMealPhoto, shrinkImage } from '../ai.js';
+import { isPremium } from '../premium.js';
+import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 
 const scaleItem = (base, qty) => ({
@@ -266,7 +268,8 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
   const [error, setError] = useState(null);
   const [hint, setHint] = useState('');
   const camRef = useRef(), fileRef = useRef();
-  const keyOk = hasKey(s);
+  const keyOk = isPremium(s);
+  const manual = () => { onClose(); onManual?.(); };
 
   async function onFile(e) {
     const file = e.target.files?.[0];
@@ -280,7 +283,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
   async function analyze() {
     setPhase('analyzing'); setError(null);
     try {
-      const r = await analyzeMealPhoto(photo, { apiKey: s.settings.apiKey, model: s.settings.model, hint });
+      const r = await analyzeMealPhoto(photo, { hint });
       if (!r.is_food || !r.items.length) {
         setError('This doesn’t look like food to the AI. Try another photo, or add the food manually.');
         setPhase('error'); return;
@@ -314,13 +317,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     <input ref=${camRef} type="file" accept="image/*" capture="environment" hidden onChange=${onFile} />
     <input ref=${fileRef} type="file" accept="image/*" hidden onChange=${onFile} />
 
-    ${!keyOk && html`<div class="drop mt12">
-      <div style="font-size:44px">🔌</div>
-      <h3 class="mt8">The photo scanner isn’t switched on yet</h3>
-      <p class="small" style="margin:6px 0 18px">It uses Claude AI, which needs a one-time setup code (an Anthropic API key) added in Profile. Until then, you can still log food by searching or typing it in.</p>
-      <button class="btn block" onClick=${() => { onClose(); onManual?.(); }}><${Icon} name="search" size=${20} /> Search or type food instead</button>
-      <button class="btn secondary block mt8" onClick=${() => { onClose(); nav.go('profile', { open: 'ai' }); }}><${Icon} name="key" size=${20} /> Set up the scanner</button>
-    </div>`}
+    ${!keyOk && html`<${Paywall} onManual=${manual} />`}
 
     ${keyOk && !photo && html`<div class="drop mt12">
       <div style="font-size:44px">📸</div>
@@ -350,6 +347,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
         <button class="btn secondary" onClick=${() => { setPhoto(null); setPhase('pick'); }}>New photo</button>
         ${photo && keyOk ? html`<button class="btn" onClick=${analyze}>Try again</button>` : html`<button class="btn" onClick=${onClose}>Close</button>`}
       </div>
+      <button class="btn ghost block mt8" onClick=${manual}>Search or type food instead</button>
     </div>`}
 
     ${phase === 'review' && html`<div class="mt16">
@@ -367,7 +365,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
       <div class="small mt16" style="font-weight:600;margin-bottom:6px">Add to</div>
       <div class="chips">${MEALS.map((m) => html`<button class=${'chip sm' + (meal === m.id ? ' on' : '')} onClick=${() => setMeal(m.id)}>${m.label}</button>`)}</div>
       <button class="btn block mt16" disabled=${!items.length} onClick=${save}><${Icon} name="check" size=${18} /> Add to diary</button>
-      <p class="tiny center mt8">Analyzed by ${result.model}</p>
+      <p class="tiny center mt8">Estimated by Claude AI${result.scansLeftToday != null ? ` · ${result.scansLeftToday} scans left today` : ''}</p>
     </div>`}
   </${Sheet}>`;
 }
