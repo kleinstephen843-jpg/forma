@@ -1,0 +1,218 @@
+# FORMA master roadmap: road to a $100K/month fitness app
+
+> This is the full brief for the hourly improver. **Every run:** read this file, do the **first unchecked task** (lowest phase first; Phase 0 always first), test it, check it off here as `- [x] … (done YYYY-MM-DD)`, append a run entry to `LOOP_LOG.md`, then commit and push to `main`. A task too big for one run gets split: do the first part and write the remaining parts as new unchecked sub-tasks right under it. A task marked **[OWNER]** needs the owner (money, accounts, dashboards, decisions). Skip it, but do any code prep it lists. A task marked **[REDEPLOY]** changes `server/worker.js`. Ship the app side so it still works with the **old** worker, then write "NEEDS MANUAL WORKER REDEPLOY" in the log.
+
+---
+
+## 🎯 The vision
+FORMA is **the calm, plain-spoken "get stronger at your own pace" app for women around 45-60**. It started as an app for the owner's mom, and she is still user #1. It covers the whole day in one place: a tap-the-body workout builder, guided workouts with friendly cartoon demos, a food diary with an honest AI photo scanner, and kind progress tracking.
+
+**Positioning (from the Dec 1 research of 25 top apps):** nobody in the top 25 is built for a non-technical woman around 50 who wants something simple, kind and honest.
+- Noom and WW chase her with medical upsells.
+- BetterMe, Noom, Fitbod and Freeletics broke her trust with billing traps. Noom paid a $62M settlement over renewals.
+- Sweat, Centr, Ladder, Hevy and Freeletics are built for young lifters.
+
+FORMA wins on **trust, simplicity and warmth.**
+
+**The feeling we're chasing:** "This was made for me, and it never tricks me." Every screen has one obvious next step, big readable text, a gentle tone and no shame.
+
+## 💵 The money math (be honest about it)
+- **Prices are the owner's decision. Never change them:**
+  - $19.99/month
+  - $109.99/year
+  - $64.99 for the first year
+  - 7-day free trial
+- After Stripe fees, **$100K/month ≈ 11,300 yearly subscribers or ≈ 5,200 monthly subscribers** (in practice a mix).
+- **Reality check:** only about 5% of Health & Fitness apps make even $10K in total in their first 2 years.
+- **Milestones:** first 100 paying → 1,000 paying (about $9K/mo) → 5,000 → 11,000+.
+- What the "$100K/month app" founders actually did:
+  - Cal AI: $30M/yr, bought by MyFitnessPal. Gravl: about $400K/mo. Maxed AI: $14K/mo at 6 months.
+  - **A long personalized onboarding quiz that ends in "your plan", then the paywall.** Cal AI found more questions raised conversion.
+  - **Constant paywall testing** (Cal AI ran 123 experiments).
+  - **About 7-day trials and anchoring on the yearly plan.** Trials of 5-9 days convert 46.8%; 3-day trials lose 55% on day 0.
+  - **Lots of cheap creator/UGC videos.** Gravl paid creators $50 each; Cal AI's first $2K influencer post brought about 100 payers.
+  - **A web quiz funnel for women 40+.** This is BetterMe's Wall Pilates playbook, and FORMA is already on the web, so no App Store is needed.
+  - **Shareable visuals.** Stronger's strength heat map became free marketing.
+- **Retention beats acquisition:** only 23% of high-priced yearly subscribers renew vs 36% of low-priced ones. FORMA must earn the renewal with habits, progress and trust.
+
+## ✅ What "10/10" means (the rubric)
+Score the app honestly against this whenever a phase finishes, and write the scores in `LOOP_LOG.md`. Never claim 10/10 without proof.
+1. **First 2 minutes:** a 55-year-old who has never used a fitness app finishes onboarding, sees "her plan" and logs a first food or exercise without help or confusion.
+2. **Readable and tappable:** body text ≥ 17-18px, tap targets ≥ 48px, WCAG AA contrast, works with iOS large text, every icon button has a label.
+3. **Kind and plain:** short sentences, no jargon ("macros" is explained), positive language about age and menopause, never "senior", "elderly" or "anti-aging", never shame.
+4. **Trust:** honest AI (estimates are always editable and say so), honest billing copy, data stays on the phone, clear privacy page, no fake reviews, numbers or claims.
+5. **Habit loop:** a reason to open it every day (today's plan, water, food, a streak that forgives), a weekly recap, and gentle reminders she controls.
+6. **Progress she can feel:** strength going up, consistency, photos, measurements and a "look how far you've come" moment.
+7. **Content depth:** guided multi-week programs for real goals (stronger, joints and balance, toning, weight), with gentle/chair options for every move.
+8. **Nutrition that's easy:** find any common food fast (search, saved meals, photo scan, barcode), protein guidance that fits women 50+.
+9. **Growth-ready:** landing page plus quiz funnel, share cards, SEO pages, creator brief and privacy-friendly funnel analytics, all ready for the owner to switch on.
+10. **Rock solid:** zero console errors, works offline, fast on an old iPhone, never loses data, and smoke tests pass every run.
+
+---
+
+## 🧱 Hard rules (never break these)
+- **Mom has real data.** Never rename or reshape the localStorage key `'unfold:v1'` or the IndexedDB `'unfold-photos'`. New fields must be optional, with safe defaults (`store.js` merges defaults). Never wipe or migrate data destructively.
+- **Purchases stay paused.** `PURCHASES_OPEN=false` in `js/config.js`, and the worker refuses `/checkout` unless `PURCHASES_ENABLED`. Build anything purchase-related behind those flags. Never flip them.
+- **Prices are fixed** (see above). Don't change them, don't suggest new ones in the UI, and don't write anything about why they were chosen.
+- **No secrets, ever.** Never add, print or commit an API key, token secret or free code. Free codes live only on the owner's PC.
+- **Never call `/scan`** on the live server (it costs money). `/status` and `/checkout` checks are fine.
+- **Never spend money or sign up for anything:** no paid APIs, no ads, no new services that need keys. A free public API with no key is OK only if the feature still works when it's down, e.g. Open Food Facts for barcodes.
+- **No external media generators.** Visuals are drawn in code (SVG/CSS/canvas) in the house style:
+  - colors: cream `#F6F3EE`, sage `#4F7F6E`, peach `#E39A78`
+  - rounded, friendly shapes
+  - stock photos of people only if the owner supplies them
+- **No medical claims.** Use wellness language only ("may help", "talk to your doctor before starting"). No diagnosing and no menopause treatment advice.
+- **No fake social proof:** no invented reviews, user counts, ratings, testimonials or "as seen on". Leave clearly marked placeholders for the owner instead.
+- **Don't take away anything that's free today.** Premium adds new things; it never removes existing free features (that is the category's #1 source of angry reviews).
+- **iPhone first:** test at 390×844. Mom uses it as a home-screen PWA on iOS Safari, so mind safe areas, no hover-only UI, and no double-tap zoom.
+- **No build step.** Plain ES modules + Preact/htm from the CDN in `js/lib.js`. Bump `VERSION` in `sw.js` on every app change and add new files to `SHELL`.
+- **Each run leaves `main` working.** If a task can't be finished cleanly, commit only the safe part (or nothing) and log why.
+
+## 🗺️ Where things are
+- **Live app:** https://kleinstephen843-jpg.github.io/forma/ (GitHub Pages from `main`, live about 1 minute after a push).
+- **Code:**
+  - entry `js/app.js`; screens in `js/screens/*.js`
+  - styles `css/app.css`; state `js/store.js`; targets and maths `js/calc.js`; shared UI `js/ui.js`
+- **Data:**
+  - `js/data/exercises.js`: 55 exercises, with steps, tips, easier/harder versions and dose
+  - `js/data/foods.js` + `foods_more.js`: 619 foods, searched by `searchFoods()`
+- **Demos:** `js/demos.js` (figure rig, `ExerciseDemo({exId})`) + `js/demo_poses.js` (one pose entry per exercise; 55/55 done). How to add a demo is in the 2026-12-01 Run 3 entry of `LOOP_LOG.md`.
+- **Premium:**
+  - client: `js/premium.js`, `js/ai.js`, `js/screens/premiumui.js` (paywall, code entry, panel); `js/config.js` (prices, flags)
+  - server: `server/worker.js` (Cloudflare Worker at https://forma-premium.kleinstephen843.workers.dev). You can edit it but not deploy it.
+- **Other:** onboarding `js/screens/onboarding.js` (already asks goal, activity, equipment, diet, experience and builds a starter workout), `privacy.html`, `terms.html`, `LOOP_LOG.md` (run history).
+- **Testing:** use Playwright with Chromium at 390×844 in the cloud runner (`npx playwright` works). Serve the repo with `python3 -m http.server`. Dev hooks: `window.unfold = {store, nav}`; `window.__unfoldScanMock` mocks the scanner on localhost.
+
+---
+
+## Phase 0: Safety net (do first)
+- [ ] Add `tests/smoke.mjs`, a Playwright script that serves the repo, opens the app at 390×844, finishes onboarding with test answers and visits all 5 tabs. It also opens an exercise sheet (demo renders), adds a food by search, starts and finishes a 1-exercise workout, and fails on **any** console error. Document how to run it in `README.md`. Every later run must run it before committing.
+- [ ] Extend the smoke test with a data-safety check. It seeds a v1 state with old-format data into `'unfold:v1'`, loads the app and asserts that nothing was lost or reset.
+- [ ] Add a top-level error boundary that shows a friendly "Something went wrong. Your data is safe. [Reload]" card instead of a blank screen, and records the last error in memory for the Profile → About screen.
+
+## Phase 1: "Made for me": readability, tone and trust
+- [ ] Accessibility and readability pass on every screen:
+  - body text ≥ 17px, line-height ≥ 1.45
+  - tap targets ≥ 48px
+  - AA contrast (check sage and peach text on cream; darken if needed)
+  - `aria-label` on icon-only buttons, visible focus styles
+  - honor iOS Dynamic Type via rem units
+- [ ] Plain-language copy pass. Write a `COPY.md` style guide (voice: warm, calm, adult, confident; short sentences; never shame; never "senior" or "elderly"; positive about midlife and menopause). Then rewrite the app text to follow it, explaining "macros", "protein target" and "reps" in place with a small ⓘ tip.
+- [ ] "Gentle version" for every exercise. Add an optional `gentle` field (a chair or wall or supported version, with a one-line cue) to all 55 exercises. Add a **Gentle mode** toggle in Profile (stored in `settings`) that shows the gentle version first in the exercise sheet and player.
+- [ ] Safety basics:
+  - a one-time "Check with your doctor before starting a new exercise program" note in onboarding
+  - "Stop if you feel sharp pain" in the player's first-use tip
+  - a "How hard did that feel?" (easy / just right / tough) prompt after each workout, stored per session for later progression
+- [ ] Honest-billing copy, ready for launch. On the paywall and in `terms.html`, state plainly: "We'll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription)". Purchases stay paused. Add a **Billing FAQ** sheet (how the trial works, how to cancel, what happens to my data) reachable from the paywall.
+- [ ] Trust page: an "About FORMA" sheet in Profile. Say who made it and why (made for my mom; keep it short and real, with no invented facts beyond that), how the AI works (estimates you can edit), where data lives (on your phone) and a contact link. Use a placeholder email marked `TODO-OWNER` if none is in the repo.
+
+## Phase 2: Onboarding quiz → "Your plan" (the conversion engine)
+- [ ] Turn onboarding into a warm, paced quiz of about 10 steps, keeping the current answers and adding:
+  - what she wants most (stronger / joints and balance / tone up / lose weight / more energy)
+  - trouble spots (knees, back, shoulders, hips: used to swap exercises)
+  - days per week and minutes per session
+  - "How do you feel about exercise right now?"
+  
+  One question per screen, a progress bar, a back button and a skip option. It must never block Mom (she's already onboarded).
+- [ ] Program generator in `js/programs.js`: from the quiz answers, build a **4-week plan** (2-4 workouts a week) using exercises that fit her equipment, avoid her trouble spots (or use gentle versions), and progress weekly (sets, reps or harder variants). Pure functions with unit-style tests in `tests/`.
+- [ ] "Your plan is ready" reveal screen at the end of onboarding:
+  - her goal, a simple 4-week visual and this week's workouts
+  - her calorie and protein targets explained in one line each
+  - then the Premium offer. While paused it shows "Coming soon · Have a code?", and **"Continue free"** is always visible and equally easy.
+- [ ] Existing users get the new plan too: a Home card "Get your 4-week plan" opens the short quiz (only the new questions) and adds the plan to the Planner without touching existing routines.
+- [ ] Plan follow-through. Home shows "Today: Week 2 · Workout B" with one big Start button; finishing advances the plan. Missed days quietly shift instead of showing failure.
+
+## Phase 3: Premium that's worth it (build it all behind the paused flag)
+- [ ] Decide and document in `ROADMAP.md` (here) what Premium includes, without removing current free features. Suggested Premium: unlimited AI scans, all multi-week programs beyond the first, smart progression, deeper insights. Free: everything that's free today, plus the first program.
+- [ ] Paywall polish:
+  - feature list with small icons
+  - yearly pre-selected and shown as the monthly equivalent ("about $9.17/month")
+  - the first-year price clear
+  - billing FAQ link
+  - no countdown timers, no fake urgency
+  - variants defined in one config object, so future A/B tests are easy
+- [ ] **[REDEPLOY]** "Try 3 scans free": a server-side free-scan allowance per device (a random device id the app creates, rate-limited per IP in KV) so people can feel the best feature before paying. The app falls back to the current paywall if the old worker answers with an error.
+- [ ] **[REDEPLOY]** Trial and renewal reminder support. The worker records trial end dates (from Stripe webhooks or `/status`). Prepare an `/remind` design note in `server/SETUP.md` for the owner (Stripe's built-in trial reminder email is the simple path; document how to turn it on).
+- [ ] **[OWNER]** Go-live switch (only after the owner has a bank account and finishes Stripe). Code prep: a `server/GO_LIVE.md` checklist listing:
+  - the live Stripe key
+  - `PURCHASES_ENABLED=true`
+  - `PURCHASES_OPEN=true`
+  - the live customer portal
+  - Stripe trial reminder emails on
+  - a test purchase with a real card, then a refund
+
+## Phase 4: Habit and retention (the renewal engine)
+- [ ] Forgiving streaks: "days you showed up" counts any workout, food log or water. Show 2 free "rest passes" a week, with no red X's and no guilt. Celebrate week streaks, not just day streaks.
+- [ ] Weekly recap card every Monday on Home: workouts done, protein days hit, water, strength wins ("Goblet squat up 5 lb!"), and one kind suggestion for this week.
+- [ ] Milestones and badges, drawn in SVG in the house style: first workout, 10 workouts, first PR, 7-day food log, 30 days with FORMA. Shown in Progress, with confetti once.
+- [ ] Reminders she controls. iOS web push isn't available without a server, so:
+  1. "Add my workout days to my calendar" (generate an `.ics` file with repeating events and a FORMA link)
+  2. an in-app "Today" nudge banner
+  3. a design note for real web push **[REDEPLOY]** for later
+- [ ] "Look how far you've come": side-by-side photo compare (first vs latest, private, on-device) and strength-over-time highlights in Progress.
+- [ ] Gentle re-engagement: if she's been away 4+ days, Home opens with "Welcome back! Here's an easy 10-minute workout to restart", never a guilt message.
+
+## Phase 5: Content depth: programs and moves women 45-60 need
+- [ ] Add mobility and balance moves, each with a demo in `demo_poses.js`: about 12 total (e.g. cat-cow, hip flexor stretch, chest opener, hamstring stretch, single-leg balance, heel-to-toe walk, sit-to-stand, wall angels, ankle circles, child's pose, thread-the-needle, standing march).
+- [ ] Warm-up and cool-down: every guided workout gets an automatic 3-minute warm-up and 2-minute cool-down (skippable) built from those moves.
+- [ ] Program library (each one a 4-8 week program from the generator's building blocks, with a short friendly intro):
+  - "Strong at 50 (beginner)"
+  - "Kind to your joints"
+  - "Better balance"
+  - "Tone at home (bands and dumbbells)"
+  - "Walk + strength"
+  - "10-minute days"
+- [ ] Smart progression: use the logged weights and reps plus the "How hard did that feel?" answers to suggest next time's weight and reps ("Try 12 lb today") in the player, never pushy.
+- [ ] Pelvic floor and posture basics: a short educational card set (wellness language, no medical claims) plus 3-4 simple exercises with demos.
+
+## Phase 6: Nutrition that's effortless
+- [ ] Barcode scanning: use `BarcodeDetector` where available, otherwise a lightweight CDN ZXing build. Look up the code on the Open Food Facts public API (no key), pre-fill the food for editing and save it to her own foods. Must fail gracefully offline.
+- [ ] Protein made simple: a protein target suited to women 50+ (explain why in plain words), a "protein ideas" list from the food DB, and a gentle end-of-day hint if she's far under.
+- [ ] Grow the food DB to 1,000+ with what this audience eats: Costco/Trader Joe's staples, Mediterranean, soups, salads, coffee drinks, wine (alcohol is allowed off the 4P+4C+9F check). Keep values USDA-style and spot-check them.
+- [ ] Simple meal ideas: about 30 easy, high-protein meals (breakfast, lunch, dinner, snacks) built from DB foods. One tap logs the whole meal, and she can save it to Saved meals.
+- [ ] Scanner trust: show a "How sure is this?" range from the AI confidence, quick portion buttons (½× 1× 1½× 2×) on every scanned item, and a "the AI can be off, so check the portion" tip the first time.
+
+## Phase 7: Growth engine (built and ready; the owner switches it on)
+- [ ] Shareable "My week" card: a canvas image of the body map with muscles trained this week glowing in sage/peach, plus workouts, streak and the FORMA name and URL. "Share" uses the Web Share API with a download fallback. No personal numbers unless she opts in.
+- [ ] Landing page `welcome.html` for people who aren't installed yet:
+  - hero ("Get stronger at your own pace"), 3 benefits and the honest-billing promise
+  - animated demo figure, "Start your free plan" → the quiz
+  - add-to-home-screen help for iPhone
+  - SEO meta, Open Graph image (drawn as SVG then PNG via canvas script, committed), fast and accessible
+  
+  The app stays at `index.html`.
+- [ ] Web quiz funnel: `welcome.html` → the quiz (the same questions as onboarding) → "your plan" → app with answers pre-filled. Support `?src=` / `?utm_*` tags and store the source in `settings` (local only) for later analytics.
+- [ ] **[REDEPLOY]** Privacy-friendly funnel analytics: a `/event` worker endpoint that counts anonymous step names per day in KV (no personal data, no cookies). The steps are: landing view, quiz start, quiz done, plan seen, paywall seen, trial start, first workout, day-7 return. Add a small `/stats` page behind the owner's token. The app sends events only if the endpoint answers; otherwise it stays silent.
+- [ ] SEO guides: 8 helpful, honest articles as static pages in `guides/`, each linking to the quiz:
+  - strength training for women over 50
+  - protein after 50
+  - exercises that are kind to knees
+  - a beginner dumbbell workout at home
+  - how to start exercising in menopause (wellness only)
+  - better balance exercises
+  - how many steps vs strength
+  - realistic calorie tracking
+- [ ] Creator kit in `marketing/` for the owner:
+  - a UGC creator brief (who: women 45-60; what to show: real use of the body map, scanner, demos)
+  - 15 short video hook and script ideas
+  - 10 ad headlines and texts that follow the honesty rules
+  - a simple $20-50/day test plan, with the rule "keep what beats 30% trial-to-paid"
+- [ ] **[OWNER]** Recruit 3-5 creators ($50-150 each), run a small paid test, and send real numbers back. Code prep: per-creator `?src=` links documented in `marketing/`.
+- [ ] Referral prep **[REDEPLOY]**: "Give a friend a free month" design and code behind a flag (the worker issues a one-time code tied to the referrer's token). Off until purchases open.
+
+## Phase 8: Polish, speed and reliability
+- [ ] Performance: Lighthouse mobile ≥ 90 for performance, accessibility and best practices on `index.html` and `welcome.html`. Lazy-load heavy data (`foods_more.js`, `demo_poses.js`) after first paint.
+- [ ] Offline: every screen works offline except AI scan and barcode lookup, which show a friendly "You're offline" message. Precache `SHELL` correctly. Show an "Update available, tap to refresh" toast when a new service worker installs.
+- [ ] Dark mode that follows the system, with warm dark tones (not pure black), checked for contrast.
+- [ ] Backup made easy: one-tap "Save a backup" uses the Web Share API to send the JSON file to Files, Notes or email, with a "restore" walkthrough. Backups must include photos (optional, with a size warning).
+- [ ] **[REDEPLOY]** Optional cloud backup design (encrypted on the device with a passphrase, stored in KV under her Premium token) so a lost phone doesn't lose everything. Write a design doc first; build only if it stays simple.
+- [ ] Final consistency sweep: spacing, icons, empty states (every list has a friendly empty state with one action), loading states and error messages, all in the `COPY.md` voice.
+
+## Phase 9: Forever loop (when every task above is checked)
+- [ ] Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+
+---
+
+## 📓 Decisions log (append here)
+- 2026-12-01: Prices set by the owner: $19.99/mo, $109.99/yr, $64.99 first year, 7-day trial. Purchases paused until the owner has a bank account.
+- 2026-12-01: Earlier work done: 619 foods + smart search, scanner hardening, 55/55 cartoon demos.

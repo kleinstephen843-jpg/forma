@@ -1,4 +1,4 @@
-STATUS: DONE
+STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
 # FORMA improvement log
 
@@ -48,3 +48,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: node --check on demo_poses.js/demos.js/sw.js; Playwright contact sheet of start/middle poses reviewed and fixed (lunge legs, step-up/calf-raise framing). sw.js -> forma-v15.
 - FINAL SUMMARY: (1) 619 foods + better search, (2) scanner hardening + server prompt, (3) 55/55 cartoon demos. Purchases still paused.
 - Owner item: **NEEDS MANUAL WORKER REDEPLOY** (server/worker.js from run 2, paste into Cloudflare editor; app works with the old worker meanwhile).
+
+## 2026-12-01: New master roadmap
+- Owner + local Claude wrote ROADMAP.md (road to a $100K/month app, built from the Dec 1 research). The hourly improver now works through it task by task. Phase 0 (smoke tests) comes first.
