@@ -138,6 +138,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
   return html`<${Sheet} title=${ex.name} onClose=${onClose}
       right=${onBack && html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`}>
     ${hasDemo(ex.id) && html`<div class="mb12" style="margin-bottom:12px"><${ExerciseDemo} exId=${ex.id} key=${ex.id} /></div>`}
+    ${gentleOn && ex.gentle && html`<div class="notice info" id="gentle-box" style="margin:0 0 12px"><${Icon} name="heart" size=${18} /><div><b>Gentle version:</b> ${ex.gentle.how}<div class="small mt8">${ex.gentle.cue}</div></div></div>`}
     <div class="card" style="padding:12px;display:flex;gap:14px;align-items:center">
       <div style="width:110px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:16px;padding:6px">
         <${MiniBody} primary=${ex.primary} secondary=${ex.secondary} /></div>
@@ -150,8 +151,6 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
     <p class="mt12" style="margin-bottom:0">${ex.about}</p>
     <a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a real-person video</a>
     <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>
-
-    ${gentleOn && ex.gentle && html`<div class="notice info mt12" id="gentle-box"><${Icon} name="heart" size=${18} /><div><b>Gentle version:</b> ${ex.gentle.how}<div class="small mt8">${ex.gentle.cue}</div></div></div>`}
 
     <h3 class="mt16" style="margin-bottom:10px">Your level</h3>
     <${Seg} value=${level} onChange=${setLevel} options=${LEVELS} />
