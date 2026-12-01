@@ -13,6 +13,9 @@ const pingpong = (base, to) => [
 /** Free sequence of [at, delta] over base. */
 const seq = (base, steps) => steps.map(([at, d]) => ({ at, ...base, ...d }));
 
+const stand = { h: [100, 60], t: 180, foot: [100, 109], foot2: [106, 109], ft: 90 };
+const sit = { h: [100, 86], t: 180, foot: [122, 109], foot2: [128, 109], ft: 90 };
+const hinge = { h: [90, 60], t: 112, foot: [100, 109], foot2: [106, 109], ft: 90 };
 const lyingLegs = { foot: [138, 109], foot2: [143, 109] };
 const lying = { h: [115, 107], t: 270, ...lyingLegs, ft: 90 };
 
@@ -104,5 +107,87 @@ export const DEMOS = {
     name: 'Machine chest press', cue: 'Push the handles straight out, then return slowly.', dur: 3800, link: [76, 66],
     scene: `<rect x="82" y="30" width="9" height="58" rx="4" fill="#B9AFA4"/><rect x="82" y="94" width="38" height="8" rx="4" fill="#B9AFA4"/><line x1="100" y1="102" x2="100" y2="112" stroke="#7A6F66" stroke-width="3"/><circle cx="76" cy="66" r="4" fill="#7A6F66"/>`,
     frames: pingpong({ h: [104, 88], t: 180, S: [100, 52], tb: -1, foot: [128, 109], foot2: [132, 109], ft: 90, hand: [118, 66], eb: -1 }, { hand: [134, 66] }),
+  },
+  // ---------- SHOULDERS ----------
+  'shoulder-press': {
+    name: 'Shoulder press', cue: 'Press the weights straight up, then lower to shoulder height.', dur: 3800, db: 'end', scene: bench(80, 120, 92),
+    frames: pingpong({ ...sit, ua: 35, fa: 178 }, { ua: 166, fa: 172 }),
+  },
+  'lateral-raise': {
+    name: 'Lateral raise', cue: 'Lift your arms out to the sides to shoulder height, elbows leading.', dur: 3600, db: 'end', scene: '',
+    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { ua: 88, fa: 70 }),
+  },
+  'front-raise': {
+    name: 'Front raise', cue: 'Lift straight ahead to shoulder height. Lower slowly.', dur: 3600, db: 'end', scene: '',
+    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { ua: 90, fa: 90 }),
+  },
+  'reverse-fly': {
+    name: 'Reverse fly', cue: 'Hinge forward. Open your arms wide, squeezing your shoulder blades.', dur: 3800, db: 'end', scene: '',
+    frames: pingpong({ ...hinge, ua: 0, fa: 0 }, { ua: 82, fa: 92 }),
+  },
+  'arnold-press': {
+    name: 'Arnold press', cue: 'Start with palms facing you, turn them out as you press up.', dur: 4200, db: 'end', scene: bench(80, 120, 92),
+    frames: pingpong({ ...sit, ua: 75, fa: 172 }, { ua: 166, fa: 172 }),
+  },
+  'band-pull-apart': {
+    name: 'Band pull-apart', cue: 'Arms straight, pull the band apart to your chest. Squeeze your back.', dur: 3400, scene: '',
+    band: (j) => { const a = j.near.arm[2], b = j.far.arm[2]; return [a, [a[0] + 2, a[1] + 7], [b[0] + 4, b[1] + 11], b]; },
+    frames: pingpong({ ...stand, hand: [128, 36], hand2: [131, 38], eb: -1 }, { hand: [112, 38], hand2: [106, 40], eb: -1 }),
+  },
+  'face-pull': {
+    name: 'Face pull', cue: 'Pull the rope toward your face, elbows high and wide.', dur: 3800, link: [178, 30],
+    scene: '<circle cx="178" cy="30" r="5" fill="#B9AFA4"/><line x1="178" y1="35" x2="178" y2="112" stroke="#CFC6BB" stroke-width="4"/>',
+    frames: pingpong({ ...stand, hand: [128, 32], hand2: [130, 33], eb: -1 }, { hand: [110, 24], hand2: [112, 25], eb: -1 }),
+  },
+  shrug: {
+    name: 'Shrug', cue: 'Lift your shoulders toward your ears, pause, lower.', dur: 3000, db: 'end', scene: '',
+    frames: pingpong({ ...stand, S: [100, 24.2], ua: 0, fa: 0 }, { S: [100, 21.6] }),
+  },
+
+  // ---------- ARMS ----------
+  'bicep-curl': {
+    name: 'Biceps curl', cue: 'Elbows stay at your sides. Curl up, lower slowly.', dur: 3600, db: 'end', scene: '',
+    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { ua: 4, fa: 158 }),
+  },
+  'hammer-curl': {
+    name: 'Hammer curl', cue: 'Palms face in. Curl one arm, then the other.', dur: 5200, endAt: 0.3, db: 'end', scene: '',
+    frames: seq({ ...stand, ua: 0, fa: 0, ua2: 0, fa2: 0 }, [
+      [0, {}], [0.08, {}], [0.28, { ua: 4, fa: 158 }], [0.36, { ua: 4, fa: 158 }], [0.5, {}], [0.55, {}],
+      [0.75, { ua2: 4, fa2: 158 }], [0.83, { ua2: 4, fa2: 158 }], [1, {}]]),
+  },
+  'concentration-curl': {
+    name: 'Concentration curl', cue: 'Elbow rests on your thigh. Only the forearm moves.', dur: 3800, db: 'end', scene: bench(80, 120, 92),
+    frames: pingpong({ h: [100, 86], t: 125, foot: [136, 109], foot2: [142, 109], ft: 90, ua: 12, fa: 8 }, { fa: 150 }),
+  },
+  'tricep-extension': {
+    name: 'Overhead triceps extension', cue: 'Elbows point forward. Lower behind your head, then straighten.', dur: 4000, db: 'end', scene: bench(80, 120, 92),
+    frames: pingpong({ ...sit, ua: 166, fa: 170 }, { ua: 170, fa: 322 }),
+  },
+  'tricep-pushdown': {
+    name: 'Triceps pushdown', cue: 'Elbows pinned to your sides. Push down until straight.', dur: 3400, link: [118, 6],
+    scene: '<circle cx="118" cy="6" r="5" fill="#B9AFA4"/><rect x="170" y="2" width="8" height="110" rx="4" fill="#E7E0D6"/><line x1="118" y1="6" x2="174" y2="6" stroke="#CFC6BB" stroke-width="4"/>',
+    frames: pingpong({ ...stand, ua: 4, fa: 105 }, { ua: 4, fa: 2 }),
+  },
+  'bench-dip': {
+    name: 'Bench dip', cue: 'Bend your elbows to lower, then push back up.', dur: 3600, scene: bench(26, 70, 94),
+    frames: (() => {
+      const up = { S: [72, 58], h: [78, 92], hand: [64, 92], hand2: [66, 92], foot: [133, 109], foot2: [136, 109], ft: 90, eb: 1, tb: 1 };
+      const dn = { ...up, S: [74, 74], h: [84, 106] };
+      return pingpong(up, dn);
+    })(),
+  },
+  kickback: {
+    name: 'Triceps kickback', cue: 'Upper arm stays still. Straighten your arm back.', dur: 3600, db: 'end', scene: '',
+    frames: pingpong({ ...hinge, ua: 268, fa: 2 }, { ua: 268, fa: 268 }),
+  },
+  'wrist-curl': {
+    name: 'Wrist curl', cue: 'Forearms rest on your thighs. Curl the weights up with your wrists.', dur: 3000, db: 'end', scene: bench(80, 120, 92),
+    frames: pingpong({ h: [100, 86], t: 125, foot: [138, 109], foot2: [144, 109], ft: 90, ua: 15, fa: 62 }, { fa: 125 }),
+  },
+  'farmer-carry': {
+    name: 'Farmer carry', cue: 'Stand tall and walk with short, steady steps.', dur: 2600, db: 'end', scene: '',
+    frames: seq({ h: [100, 60], t: 180, ft: 90, ft2: 90, ua: 0, fa: 0 }, [
+      [0, { foot: [86, 109], foot2: [114, 109] }], [0.25, { foot: [100, 109], foot2: [102, 103] }],
+      [0.5, { foot: [114, 109], foot2: [86, 109] }], [0.75, { foot: [102, 103], foot2: [100, 109] }], [1, { foot: [86, 109], foot2: [114, 109] }]]),
   },
 };

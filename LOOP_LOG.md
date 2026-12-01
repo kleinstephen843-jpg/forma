@@ -29,3 +29,10 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Remaining demos (40): shoulders (shoulder-press, lateral-raise, front-raise, reverse-fly, arnold-press, band-pull-apart, face-pull, shrug); arms (bicep-curl, hammer-curl, concentration-curl, tricep-extension, tricep-pushdown, bench-dip, kickback, wrist-curl, farmer-carry); back (lat-pulldown, seated-row, db-row, assisted-pullup, superman, back-extension); glutes (glute-bridge, hip-thrust, donkey-kick, clamshell); legs (squat, goblet-squat, lunge, leg-press, rdl, step-up, leg-extension, leg-curl, wall-sit, calf-raise, sumo-squat, side-lunge, kb-swing).
 - Next: shoulders + arms (~15), then back + glutes, then legs. Band demo prop (`band` function in demo def) exists in the rig but is unused so far.
 - Owner items: none this run (worker redeploy from run 2 still pending).
+
+## Run 4 — 2026-12-01 (UTC)
+- Workstream 3, chunk 2: added 17 demos in js/demo_poses.js — shoulders: shoulder-press, lateral-raise, front-raise, reverse-fly, arnold-press, band-pull-apart (band prop), face-pull (rope/cable), shrug; arms: bicep-curl, hammer-curl (alternating), concentration-curl, tricep-extension, tricep-pushdown (cable), bench-dip, kickback, wrist-curl, farmer-carry. Total demos now 32 of 55.
+- Verified: node --check; import count = 32; Playwright contact sheet of start/end poses reviewed and fixed (arms no longer pass through head, bench-dip layout). sw.js -> forma-v13.
+- Known limit: side-view rig can't show out-to-the-side motion, so lateral raise / reverse fly / band pull-apart are approximations (cue text explains).
+- Remaining demos (23): back (lat-pulldown, seated-row, db-row, assisted-pullup, superman, back-extension); glutes (glute-bridge, hip-thrust, donkey-kick, clamshell); legs (squat, goblet-squat, lunge, leg-press, rdl, step-up, leg-extension, leg-curl, wall-sit, calf-raise, sumo-squat, side-lunge, kb-swing).
+- Next: back + glutes (10), then legs (13). Owner items: worker redeploy from run 2 still pending.
