@@ -122,11 +122,12 @@ export function AccountPanel() {
   const [sheet, setSheet] = useState(null);
   const [busy, setBusy] = useState(false);
 
+  // While accounts are switched off (FORMA is private for now), show nothing at all.
+  if (!signedIn() && !on) return null;
+  const title = html`<div class="section-title" id="account"><h2>Account</h2></div>`;
+
   if (!signedIn()) {
-    if (on === false) return html`<div class="card"><div class="row" style="gap:12px">
-      <span class="thumb" style="width:44px;height:44px;border-radius:14px"><${Icon} name="cloud" size=${22} /></span>
-      <div class="grow"><b>Accounts are coming soon</b><div class="tiny">Soon you’ll be able to back up your data and use FORMA on any device. For now, use Back up & restore below.</div></div></div></div>`;
-    return html`<div class="card">
+    return html`${title}<div class="card">
       <div class="row" style="gap:12px">
         <span class="thumb" style="width:44px;height:44px;border-radius:14px"><${Icon} name="cloud" size=${22} /></span>
         <div class="grow"><b>Keep your progress safe</b><div class="tiny">Create a free account to back up your data and use FORMA on any device.</div></div>
@@ -141,7 +142,7 @@ export function AccountPanel() {
     try { await syncNow({ quiet: false }); toast('All synced'); } catch (e) { toast(e.message, 'error'); }
     setBusy(false);
   }
-  return html`<div class="card">
+  return html`${title}<div class="card">
     <div class="row" style="gap:12px">
       <span class="thumb" style="width:44px;height:44px;border-radius:14px;color:var(--sage)"><${Icon} name="cloud" size=${22} /></span>
       <div class="grow" style="min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis">${a.email}</b>

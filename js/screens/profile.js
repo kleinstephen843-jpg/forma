@@ -50,7 +50,6 @@ export function Profile({ params = {} }) {
       <div class="tiny mt12">${s.targets.auto !== false ? 'Calculated for you · updates when you log a new weight' : 'Custom targets'}</div>
     </div>
 
-    <div class="section-title" id="account"><h2>Account</h2></div>
     <${AccountPanel} />
 
     <div class="section-title" id="premium"><h2>Premium</h2></div>
