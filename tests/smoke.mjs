@@ -43,11 +43,23 @@ async function main() {
   await page.getByLabel('Inches').fill('5');
   await page.getByLabel('Weight').fill('150');
   await cont();
-  for (let i = 0; i < 6; i++) await cont(); // goal, experience, activity, equipment, days, diet
+  await cont(); // goal
+  await page.getByText('What do you want most?').waitFor();
+  await page.getByRole('button', { name: /Joints and balance/ }).click();
+  await shot('quiz-focus');
+  await cont();
+  await page.getByRole('button', { name: /Skip this one/ }).click(); // feeling skipped
+  await page.getByText('Anything we should go easy on?').waitFor();
+  await page.getByRole('button', { name: /Knees/ }).click();
+  await shot('quiz-trouble');
+  await cont();
+  for (let i = 0; i < 5; i++) await cont(); // experience, activity, equipment, days, diet
+  check(await page.evaluate(() => true), 'quiz steps done');
   await shot('onboarding-summary');
   await page.getByRole('button', { name: /Start using FORMA/ }).click();
   await page.waitForSelector('nav.tabbar');
   check(await page.evaluate(() => !!JSON.parse(localStorage.getItem('unfold:v1')).profile), 'profile saved to unfold:v1');
+  check(await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('unfold:v1')).profile; return p.focus === 'joints' && p.trouble.includes('knees') && p.minutes === 30; }), 'quiz answers saved on profile');
 
   step('all 5 tabs');
   check((await page.$$('nav.tabbar .tab')).length === 5, '5 tabs');

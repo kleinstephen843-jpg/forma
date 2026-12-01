@@ -103,3 +103,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Found and fixed a bug while testing: an unclosed <hr> in an htm template silently broke the sheet (content rendered inline); now <hr />.
 - Verified: node --check; tests/smoke.mjs extended (opens About sheet) passes, zero console errors; reviewed about.png at 390x844. sw.js -> forma-v28.
 - Phase 1 is now complete. Next: Phase 2 onboarding quiz. Owner items: replace placeholder contact email (TODO-OWNER in js/screens/profile.js).
+
+## Run — 2026-12-01 (UTC) Phase 2 task 1 (quiz, part 1)
+- Onboarding now asks: what you want most, how you feel about exercise, trouble spots (knees/back/shoulders/hips/wrists), minutes per session (on the days step). Skip button on the three new optional steps. Saved as optional profile.focus/trouble/minutes/feeling (unfold:v1 shape untouched). Stronger selected-state on option cards.
+- Verified: node --check; tests/smoke.mjs all pass, zero console errors (smoke extended for the new steps and saved answers); looked at 390x844 screenshots of focus and trouble steps. sw.js -> forma-v30.
+- Next: Phase 2 quiz part 2 sub-task, then js/programs.js generator. Owner items: none.

@@ -15,6 +15,27 @@ export const EQUIP_OPTIONS = [
   { id: 'gym', label: 'A full gym', emoji: '🏢' },
 ];
 export const DIETS = ['No preference', 'Vegetarian', 'Vegan', 'Pescatarian', 'Mediterranean', 'Gluten-free', 'Dairy-free', 'Lower carb', 'High protein'];
+export const FOCUS = [
+  { id: 'stronger', label: 'Get stronger', sub: 'Feel capable in everyday life', emoji: '💪' },
+  { id: 'joints', label: 'Joints and balance', sub: 'Move easily and feel steady', emoji: '🌿' },
+  { id: 'tone', label: 'Tone up', sub: 'Shape and firm up', emoji: '✨' },
+  { id: 'lose', label: 'Lose weight', sub: 'Gently, at a pace you can keep', emoji: '🍃' },
+  { id: 'energy', label: 'More energy', sub: 'Feel livelier through the day', emoji: '☀️' },
+];
+export const TROUBLE = [
+  { id: 'knees', label: 'Knees', emoji: '🦵' },
+  { id: 'back', label: 'Lower back', emoji: '🧍‍♀️' },
+  { id: 'shoulders', label: 'Shoulders', emoji: '🙆‍♀️' },
+  { id: 'hips', label: 'Hips', emoji: '🚶‍♀️' },
+  { id: 'wrists', label: 'Wrists', emoji: '🤲' },
+  { id: 'none', label: 'None of these', emoji: '👍' },
+];
+export const MINUTES = [10, 20, 30, 45];
+export const FEELINGS = [
+  { id: 'nervous', label: 'A bit nervous', sub: 'I’d like to start slowly', emoji: '🌤️' },
+  { id: 'curious', label: 'Curious', sub: 'Not sure where to begin', emoji: '🙂' },
+  { id: 'ready', label: 'Ready to go', sub: 'I’m motivated', emoji: '🌞' },
+];
 export const EXPERIENCE = [
   { id: 'beginner', label: 'New to this', sub: 'Little or no strength training', emoji: '🌱' },
   { id: 'intermediate', label: 'Some experience', sub: 'I’ve worked out on and off', emoji: '🌿' },
@@ -53,6 +74,7 @@ export function Onboarding() {
     ft: '', inch: '', cm: '', weight: '',
     experience: 'beginner', goal: 'health', activity: 'light',
     equipment: ['none'], workoutDays: [1, 3, 5], diet: ['No preference'],
+    focus: '', trouble: [], minutes: 30, feeling: '',
   });
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
   const toggle = (k, v, single = null) => setF((s) => {
@@ -68,6 +90,7 @@ export function Onboarding() {
     name: f.name.trim(), sex: f.sex, age: Number(f.age), heightCm, weightKg, units: f.units,
     experience: f.experience, goal: f.goal, activity: f.activity,
     equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet,
+    focus: f.focus || undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined,
   };
   const t = suggestTargets(profile);
 
@@ -113,6 +136,25 @@ export function Onboarding() {
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
     {
+      key: 'focus', valid: true, skip: true, title: 'What do you want most?', sub: 'Pick one. We’ll shape your plan around it.',
+      render: () => FOCUS.map((g) => html`<button class=${'option' + (f.focus === g.id ? ' on' : '')} onClick=${() => set('focus', g.id)}>
+        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+        <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
+    },
+    {
+      key: 'feeling', valid: true, skip: true, title: 'How do you feel about exercise right now?', sub: 'There’s no wrong answer.',
+      render: () => FEELINGS.map((g) => html`<button class=${'option' + (f.feeling === g.id ? ' on' : '')} onClick=${() => set('feeling', g.id)}>
+        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+        <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
+    },
+    {
+      key: 'trouble', valid: true, skip: true, title: 'Anything we should go easy on?', sub: 'Choose any that bother you. We’ll lean on gentler moves for them.',
+      render: () => html`<div class="grid2">${TROUBLE.map((g) => html`
+        <button class=${'option' + (f.trouble.includes(g.id) ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0"
+          onClick=${() => toggle('trouble', g.id, 'none')}>
+          <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`,
+    },
+    {
       key: 'experience', valid: true, title: 'Your fitness experience',
       render: () => EXPERIENCE.map((g) => html`<button class=${'option' + (f.experience === g.id ? ' on' : '')} onClick=${() => set('experience', g.id)}>
         <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
@@ -134,7 +176,10 @@ export function Onboarding() {
     {
       key: 'days', valid: f.workoutDays.length > 0, title: 'Which days suit you for workouts?', sub: '2–4 days a week is a great start.',
       render: () => html`<div class="chips">${[1, 2, 3, 4, 5, 6, 0].map((d) => html`
-        <button class=${'chip' + (f.workoutDays.includes(d) ? ' on' : '')} style="min-width:64px" onClick=${() => toggle('workoutDays', d)}>${DOW[d]}</button>`)}</div>`,
+        <button class=${'chip' + (f.workoutDays.includes(d) ? ' on' : '')} style="min-width:64px;min-height:48px" onClick=${() => toggle('workoutDays', d)}>${DOW[d]}</button>`)}</div>
+        <h2 style="margin:26px 0 6px">How long each time?</h2>
+        <div class="chips">${MINUTES.map((m) => html`
+          <button class=${'chip' + (f.minutes === m ? ' on' : '')} style="min-width:76px;min-height:48px" onClick=${() => set('minutes', m)}>${m} min</button>`)}</div>`,
     },
     {
       key: 'diet', valid: f.diet.length > 0, title: 'Any eating preferences?',
@@ -187,6 +232,7 @@ export function Onboarding() {
       ${cur.render()}
     </div>
     <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">
+      ${cur.skip && html`<button class="btn ghost block" style="margin-bottom:8px" onClick=${() => setStep(step + 1)}>Skip this one</button>`}
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
         ${step === 0 ? 'Get started' : last ? 'Start using FORMA' : 'Continue'} <${Icon} name="right" size=${18} /></button>
       ${step === 0 && accountsOn && html`<button class="btn ghost block mt8" onClick=${() => setSignIn(true)}>I already have an account</button>`}

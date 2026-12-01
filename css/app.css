@@ -180,7 +180,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   padding: 16px; border-radius: 18px; background: var(--surface); border: 2px solid transparent;
   box-shadow: var(--shadow); transition: all .15s; margin-bottom: 10px;
 }
-.option.on { border-color: var(--sage); background: #F3F8F5; }
+.option.on { border-color: var(--sage); background: #E8F1EC; box-shadow: 0 0 0 2px var(--sage) inset; }
 .option .emoji { font-size: 1.625rem; width: 44px; height: 44px; border-radius: 14px; background: var(--sage-soft); display: grid; place-items: center; flex: none; }
 .option .check { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: grid; place-items: center; }
 .option .check svg { opacity: 0; }
