@@ -9,9 +9,12 @@ import {
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
 import { startWorkout } from './player.js';
+import { PlanSheet } from './getplan.js';
+import { useState } from '../lib.js';
 
 export function Home() {
   const s = useStore();
+  const [planOpen, setPlanOpen] = useState(false);
   const today = ymd();
   const t = currentTargets(s);
   const tot = dayTotals(s.diary[today]);
@@ -32,6 +35,17 @@ export function Home() {
       </div>
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
+
+    ${s.profile && !s.plan && !s.settings.planCardHidden && html`<div class="card tint mt16" style="padding:16px">
+      <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🗓️</span>
+        <div class="grow"><h3>Get your 4-week plan</h3>
+          <div class="small" style="margin-top:4px">Three quick questions, then a gentle plan shaped around you. Your current workouts stay just as they are.</div></div></div>
+      <div class="grid2 mt12">
+        <button class="btn" onClick=${() => setPlanOpen(true)}>Make my plan</button>
+        <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.planCardHidden = true; })}>Not now</button>
+      </div>
+    </div>`}
+    ${planOpen && html`<${PlanSheet} onClose=${() => setPlanOpen(false)} />`}
 
     <!-- Calories -->
     <button class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>

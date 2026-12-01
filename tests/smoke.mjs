@@ -163,6 +163,24 @@ async function main() {
   check(after.routines[0]?.name === 'Mom Routine' && after.history.length === 1 && after.weights.length === 1, 'routines, history, weights kept');
   check(after.futureField?.keep === 'me', 'unknown extra fields are not dropped');
   check(Array.isArray(after.savedMeals) && typeof after.settings === 'object', 'new fields get safe defaults');
+  // Existing user gets the 4-week plan from a Home card; existing routines untouched.
+  await page2.evaluate(() => window.unfold.nav.go('home'));
+  await page2.waitForSelector('text=Get your 4-week plan');
+  await page2.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/home-plancard.png' : '/tmp/home-plancard.png' });
+  await page2.click('text=Make my plan');
+  await page2.click('text=Stronger');
+  await page2.click('text=Continue'); await page2.click('text=Knees'); await page2.click('text=Continue');
+  await page2.click('text=Continue');
+  await page2.waitForSelector('text=This week');
+  await page2.waitForTimeout(500);
+  await page2.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/getplan-preview.png' : '/tmp/getplan-preview.png' });
+  await page2.click('text=Add to my planner');
+  await page2.waitForTimeout(400);
+  const after2 = await page2.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));
+  check(after2.plan?.weeks?.length === 4, 'plan added for existing user');
+  check(after2.routines.some((r) => r.name === 'Mom Routine' && r.id === 'r1') && after2.routines.length >= 3, 'existing routine kept, plan routines added');
+  check(after2.schedule.weekly[1] === 'r1' && !!after2.schedule.weekly[3], 'existing schedule kept, empty day filled');
+  check(!(await page2.$('text=Get your 4-week plan')), 'plan card gone after adding');
   await page2.close();
 
   check(errors.length === 0, 'zero console errors' + (errors.length ? '\n    ' + errors.join('\n    ') : ''));

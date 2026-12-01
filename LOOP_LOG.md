@@ -128,3 +128,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Onboarding gets a final step after the targets summary: 4-week visual (Week 1 highlighted), this week's workouts with move names, minutes and day, one-line calorie and protein explanations. Finishing saves an optional `plan` field (buildProgram output + startedAt) next to the unchanged starter routine; unfold:v1 shape otherwise untouched. No Premium block (private stage).
 - Verified: node --check; tests/smoke.mjs all pass (extended: plan step and saved plan), zero console errors; tests/programs.mjs pass; reviewed 390x844 onboarding-plan screenshot (caught and fixed a mid-fade capture by waiting). sw.js -> forma-v34.
 - Next: Home card "Get your 4-week plan" for existing users. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 2 existing users get the plan
+- New Home card "Get your 4-week plan" (only when no plan yet; "Not now" hides it). Opens a 3-question sheet (focus, go-easy spots, minutes) then a preview; "Add to my planner" saves the plan, adds week-1 routines and fills only empty weekdays. Existing routines/schedule untouched (smoke test asserts it).
+- Verified: node --check; tests/smoke.mjs all pass (extended), zero console errors; reviewed preview screenshot at 390x844 (home card shot caught mid-fade, layout looked fine). sw.js -> forma-v35, getplan.js in SHELL.
+- Next: Plan follow-through (Home "Today: Week 2 · Workout B"). Owner items: none.
