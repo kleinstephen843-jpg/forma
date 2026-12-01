@@ -53,7 +53,12 @@ async function main() {
   await page.getByRole('button', { name: /Knees/ }).click();
   await shot('quiz-trouble');
   await cont();
-  for (let i = 0; i < 5; i++) await cont(); // experience, activity, equipment, days, diet
+  await page.getByText('Your fitness experience').waitFor();
+  check(await page.locator('.why').count() === 1, 'why-we-ask line shown');
+  await page.getByRole('button', { name: /Skip this one/ }).click(); // experience skipped
+  await page.getByRole('button', { name: /Skip this one/ }).click(); // activity skipped
+  await page.getByRole('button', { name: /Skip this one/ }).click(); // equipment skipped
+  for (let i = 0; i < 2; i++) await cont(); // days, diet
   check(await page.evaluate(() => true), 'quiz steps done');
   await shot('onboarding-summary');
   await page.getByRole('button', { name: /Start using FORMA/ }).click();

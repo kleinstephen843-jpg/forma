@@ -65,6 +65,19 @@ export function starterRoutine(profile) {
   };
 }
 
+const WHY = {
+  about: 'We use your age to estimate how much energy your body needs. Nothing else.',
+  body: 'Height and weight help us set calorie and protein targets that fit you.',
+  goal: 'Your goal shapes your calorie target. You can change it any time.',
+  focus: 'This helps us choose which exercises to show you first.',
+  feeling: 'So we can set a pace that feels right for you.',
+  trouble: 'So we can lean on gentler moves for anything that bothers you.',
+  experience: 'So your first workouts feel doable, not too easy or too hard.',
+  activity: 'Your daily movement changes how many calories your body uses.',
+  equipment: 'So we only suggest moves you can do with what you have.',
+  days: 'So your plan fits the days and time you really have.',
+  diet: 'So the foods we suggest fit how you like to eat.',
+};
 export function Onboarding() {
   const [step, setStep] = useState(0);
   const [signIn, setSignIn] = useState(false);
@@ -155,19 +168,19 @@ export function Onboarding() {
           <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`,
     },
     {
-      key: 'experience', valid: true, title: 'Your fitness experience',
+      key: 'experience', skip: true, valid: true, title: 'Your fitness experience',
       render: () => EXPERIENCE.map((g) => html`<button class=${'option' + (f.experience === g.id ? ' on' : '')} onClick=${() => set('experience', g.id)}>
         <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
     {
-      key: 'activity', valid: true, title: 'How active is a normal day?', sub: 'Not counting workouts.',
+      key: 'activity', skip: true, valid: true, title: 'How active is a normal day?', sub: 'Not counting workouts.',
       render: () => ACTIVITY.map((g, i) => html`<button class=${'option' + (f.activity === g.id ? ' on' : '')} onClick=${() => set('activity', g.id)}>
         <span class="emoji">${['🛋️', '🚶‍♀️', '🧺', '🏃‍♀️'][i]}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
     {
-      key: 'equipment', valid: f.equipment.length > 0, title: 'What equipment do you have?', sub: 'Choose all that apply.',
+      key: 'equipment', skip: true, valid: f.equipment.length > 0, title: 'What equipment do you have?', sub: 'Choose all that apply.',
       render: () => html`<div class="grid2">${EQUIP_OPTIONS.map((g) => html`
         <button class=${'option' + (f.equipment.includes(g.id) ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0"
           onClick=${() => toggle('equipment', g.id)}>
@@ -182,7 +195,7 @@ export function Onboarding() {
           <button class=${'chip' + (f.minutes === m ? ' on' : '')} style="min-width:76px;min-height:48px" onClick=${() => set('minutes', m)}>${m} min</button>`)}</div>`,
     },
     {
-      key: 'diet', valid: f.diet.length > 0, title: 'Any eating preferences?',
+      key: 'diet', skip: true, valid: f.diet.length > 0, title: 'Any eating preferences?',
       render: () => html`<div class="chips">${DIETS.map((d) => html`
         <button class=${'chip' + (f.diet.includes(d) ? ' on' : '')} onClick=${() => toggle('diet', d, 'No preference')}>${d}</button>`)}</div>`,
     },
@@ -228,7 +241,8 @@ export function Onboarding() {
     <div key=${cur.key} style="animation:fadeUp .35s">
       ${cur.title && html`<h1 style="margin-bottom:8px">${cur.title}</h1>`}
       ${cur.sub && html`<p class="sub" style="margin:0 0 22px">${cur.sub}</p>`}
-      ${!cur.sub && cur.title && html`<div style="height:14px"></div>`}
+      ${WHY[cur.key] && html`<p class="why">${WHY[cur.key]}</p>`}
+      ${!cur.sub && !WHY[cur.key] && cur.title && html`<div style="height:14px"></div>`}
       ${cur.render()}
     </div>
     <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">

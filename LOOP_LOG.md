@@ -108,3 +108,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Onboarding now asks: what you want most, how you feel about exercise, trouble spots (knees/back/shoulders/hips/wrists), minutes per session (on the days step). Skip button on the three new optional steps. Saved as optional profile.focus/trouble/minutes/feeling (unfold:v1 shape untouched). Stronger selected-state on option cards.
 - Verified: node --check; tests/smoke.mjs all pass, zero console errors (smoke extended for the new steps and saved answers); looked at 390x844 screenshots of focus and trouble steps. sw.js -> forma-v30.
 - Next: Phase 2 quiz part 2 sub-task, then js/programs.js generator. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 2 quiz part 2
+- Skip button added to experience, activity, equipment and diet steps (defaults kept). Every quiz question now has a short ⓘ 'why we ask' line (WHY map in onboarding.js, .why style). Smoke test extended (why line shown, three skips).
+- Verified: node --check; tests/smoke.mjs all pass, zero console errors; reviewed 390x844 screenshot at 21px root font (why line wraps cleanly, no overlap; caught mid fade animation). sw.js -> forma-v31.
+- Next: js/programs.js 4-week program generator + tests. Owner items: none.
