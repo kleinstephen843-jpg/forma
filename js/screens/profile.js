@@ -2,6 +2,7 @@
 import { html, useState, useRef, useEffect } from '../lib.js';
 import { PremiumPanel } from './premiumui.js';
 import { AccountPanel } from './accountui.js';
+import { lastError } from '../errors.js';
 import { signedIn } from '../account.js';
 import { useStore, store } from '../store.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice } from '../ui.js';
@@ -59,6 +60,7 @@ export function Profile({ params = {} }) {
     <div class="card" style="padding:4px 16px">
       <${Row} icon="ruler" label="Units" value=${p.units === 'metric' ? 'Kilograms & centimeters' : 'Pounds & feet/inches'} onClick=${() => setSheet('units')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
+      <${Row} icon="info" label="About FORMA" value="Version and help" onClick=${() => setSheet('about')} />
       <${Row} icon="lock" label="Privacy" value=${signedIn() ? 'On this phone + your account backup' : 'Your data stays on this phone'} onClick=${() => setSheet('privacy')} />
     </div>
 
@@ -80,6 +82,11 @@ export function Profile({ params = {} }) {
       <p class="tiny mt12">Your data is stored precisely, so switching back and forth loses nothing.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'about' && html`<${Sheet} title="About FORMA" onClose=${() => setSheet(null)}>
+      <p>FORMA · v1.1</p>
+      <p class="small">Your data is saved on this phone. If something ever looks wrong, close and reopen FORMA first.</p>
+      <p class="tiny">${lastError() ? 'Last problem this session: ' + lastError().message : 'No problems this session.'}</p>
+      <button class="btn block" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>
       ${signedIn()
         ? html`<p>Your FORMA data is saved on this phone <b>and backed up to your FORMA account</b> (stored securely on FORMA’s server at Cloudflare) so you can use it on other devices. Progress photos stay only on this phone. You can delete your account any time in Profile.</p>`

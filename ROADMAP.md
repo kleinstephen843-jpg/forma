@@ -96,7 +96,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ## Phase 0: Safety net (do first)
 - [x] Add `tests/smoke.mjs`, a Playwright script that serves the repo, opens the app at 390×844, finishes onboarding with test answers and visits all 5 tabs. It also opens an exercise sheet (demo renders), adds a food by search, starts and finishes a 1-exercise workout, and fails on **any** console error. Document how to run it in `README.md`. Every later run must run it before committing. (done 2026-12-01)
 - [x] Extend the smoke test with a data-safety check. It seeds a v1 state with old-format data into `'unfold:v1'`, loads the app and asserts that nothing was lost or reset. (done 2026-12-01)
-- [ ] Add a top-level error boundary that shows a friendly "Something went wrong. Your data is safe. [Reload]" card instead of a blank screen, and records the last error in memory for the Profile → About screen.
+- [x] Add a top-level error boundary that shows a friendly "Something went wrong. Your data is safe. [Reload]" card instead of a blank screen, and records the last error in memory for the Profile → About screen. (done 2026-12-01)
 
 ## Phase 1: "Made for me": readability, tone and trust
 - [ ] Accessibility and readability pass on every screen:
@@ -238,3 +238,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Earlier work done: 619 foods + smart search, scanner hardening, 55/55 cartoon demos.
 - 2026-12-01: Accounts added (email 6-digit code, no passwords; data backup + sync between devices; Premium follows the account). Code in js/account.js, js/screens/accountui.js and server/worker.js. Hidden until the owner buys a domain, sets up Resend and adds RESEND_API_KEY + MAIL_FROM (server/SETUP.md step 6). Photos are not synced. Do not change the sign-in method without the owner.
 - 2026-12-01: Owner: FORMA stays private for Mom until it is perfected. No domain, accounts or public launch yet. The later launch target is the iPhone App Store plus a domain. Product-quality phases come first; Premium and growth phases wait.
+- 2026-12-01: Error boundary lives in js/errors.js (ErrorBoundary + lastError()); Profile has a small "About FORMA" sheet showing the last error. accountsEnabled() skips the live server on localhost so tests have no CORS console errors.

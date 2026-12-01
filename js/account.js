@@ -56,6 +56,8 @@ async function call(path, body, { timeout = 30000 } = {}) {
 /** Are accounts switched on at the server? (cached for this session) */
 export async function accountsEnabled() {
   if (enabled !== null) return enabled;
+  // On localhost the live server blocks our origin (CORS); skip unless a dev server is set.
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && PREMIUM_API.includes('workers.dev')) return (enabled = false);
   try { enabled = !!(await call('/auth/config', {}, { timeout: 8000 })).enabled; } catch { enabled = false; }
   return enabled;
 }

@@ -11,6 +11,7 @@ import { Workouts } from './screens/workouts.js';
 import { Progress } from './screens/progress.js';
 import { Profile } from './screens/profile.js';
 import { Player } from './screens/player.js';
+import { ErrorBoundary } from './errors.js';
 import './account.js';
 import { ConflictWatcher } from './screens/accountui.js';
 
@@ -58,7 +59,7 @@ if (ret) {
 }
 window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('FORMA Premium unlocked — happy scanning!'); });
 
-render(html`<${App} />`, document.getElementById('app'));
+render(html`<${ErrorBoundary}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
 
 // expose for debugging in dev tools
 window.unfold = { store, nav };

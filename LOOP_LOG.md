@@ -56,3 +56,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Added tests/smoke.mjs (Playwright, 390x844): onboarding, all 5 tabs, exercise sheet demo, banana food search + add, 1-exercise workout through Save & close, then a data-safety check that seeds old-format 'unfold:v1' data (profile, custom targets, diary, water, routines, history, weights, unknown extra field) and asserts nothing is lost and new fields get defaults. Fails on any console/page error. Documented in README.
 - Verified: ran it, all checks pass, zero console errors. Reviewed screenshots (exercise sheet with demo, workout summary): look good. No app code changed, so sw.js unchanged.
 - Next: Phase 0 task 3 (top-level error boundary). Owner items: worker redeploy from run 2 still pending.
+
+## Run 8 — 2026-12-01 (UTC) — ROADMAP Phase 0, task 3
+- Added js/errors.js: ErrorBoundary around the whole app ("Something went wrong. Your data is safe." with Reload / Try again buttons), plus in-memory last-error record (window errors, unhandled rejections, caught render errors). Profile -> Settings -> "About FORMA" sheet shows version and the last problem. lib.js now exports Component.
+- Fixed smoke test failure: account.js called the live server /auth/config from localhost (CORS console error). It now skips that on localhost unless a dev API is set. Real phones unaffected.
+- Verified: node --check; tests/smoke.mjs all pass with zero console errors; forced a render crash in Playwright (profile fields nulled) and reviewed the screenshot of the friendly card. sw.js -> forma-v17, errors.js in SHELL.
+- Next: Phase 1 accessibility/readability pass. Owner items: worker redeploy from run 2 still pending (not needed until launch).
