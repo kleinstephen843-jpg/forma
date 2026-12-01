@@ -2,7 +2,7 @@
 
 Premium lets anyone scan meals with AI for **$28/month or $280/year, with a 7-day free trial**. You need two free accounts. The steps take about 20 minutes.
 
-Your private values (Mom's free code and the token secret) are in `Downloads\unfold-private\premium-secrets.txt`. That file is **not** in GitHub. Keep it private.
+Your private values (Mom's free code and the token secret) are in `Downloads\forma-private\premium-secrets.txt`. That file is **not** in GitHub. Keep it private.
 
 ---
 
@@ -18,10 +18,10 @@ Your private values (Mom's free code and the token secret) are in `Downloads\unf
 
 ## 3. Cloudflare Worker (the server)
 1. Sign up at **dash.cloudflare.com**. It's free.
-2. Go to **Storage & Databases → KV → Create** and name it `unfold`.
-3. Go to **Compute (Workers) → Create → Start with Hello World**, name it `unfold-premium`, then **Deploy**.
+2. Go to **Storage & Databases → KV → Create** and name it `forma`.
+3. Go to **Compute (Workers) → Create → Start with Hello World**, name it `forma-premium`, then **Deploy**.
 4. Click **Edit code**, replace everything with the contents of `server/worker.js`, then **Deploy**.
-5. Go to **Settings → Bindings → Add → KV namespace**. Set the variable name to `UNFOLD_KV` and the namespace to `unfold`.
+5. Go to **Settings → Bindings → Add → KV namespace**. Set the variable name to `FORMA_KV` and the namespace to `forma`.
 6. Go to **Settings → Variables and Secrets** and add:
 
    | Name | Type | Value |
@@ -30,11 +30,11 @@ Your private values (Mom's free code and the token secret) are in `Downloads\unf
    | `STRIPE_SECRET_KEY` | Secret | your `sk_test_…` key (later `sk_live_…`) |
    | `TOKEN_SECRET` | Secret | from `premium-secrets.txt` |
    | `FREE_CODES` | Secret | from `premium-secrets.txt` (add more, comma-separated) |
-   | `APP_URL` | Text | `https://kleinstephen843-jpg.github.io/unfold/` |
+   | `APP_URL` | Text | `https://kleinstephen843-jpg.github.io/forma/` |
    | `DAILY_SCANS_PER_USER` | Text | `20` (optional) |
    | `DAILY_SCANS_TOTAL` | Text | `400` (optional; caps your daily AI spend) |
 
-7. Copy the Worker's address, e.g. `https://unfold-premium.<you>.workers.dev`.
+7. Copy the Worker's address, e.g. `https://forma-premium.<you>.workers.dev`.
 
 ## 4. Connect the app
 Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just tell Claude the address.)

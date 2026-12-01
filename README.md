@@ -10,7 +10,7 @@ Then open http://localhost:5173. For a phone-sized view, use the browser dev too
 
 ## Put it on a phone
 Phones need the app served over **HTTPS**. Any static host works, for example:
-- **Netlify Drop**: drag the `unfold` folder onto app.netlify.com/drop.
+- **Netlify Drop**: drag the `forma` folder onto app.netlify.com/drop.
 - **GitHub Pages**: push the folder to a repo and turn on Pages.
 - **Cloudflare Pages**: same idea as GitHub Pages.
 

@@ -13,11 +13,11 @@
 //   STRIPE_SECRET_KEY  (secret)  sk_test_… while testing, sk_live_… when selling for real
 //   TOKEN_SECRET       (secret)  any long random string; signs access tokens
 //   FREE_CODES         (secret)  comma-separated private free-access codes, e.g. "MOM-7K2Q-PLUM"
-//   APP_URL            (text)    https://kleinstephen843-jpg.github.io/unfold/
+//   APP_URL            (text)    https://kleinstephen843-jpg.github.io/forma/
 // Optional:
 //   DAILY_SCANS_PER_USER  (text, default 20)
 //   DAILY_SCANS_TOTAL     (text, default 400)   hard cap on your total AI spend per day
-// Binding: a KV namespace bound as  UNFOLD_KV
+// Binding: a KV namespace bound as  FORMA_KV
 
 const MODEL = 'claude-opus-5-5';
 const PLANS = {
@@ -108,24 +108,24 @@ async function checkout(env, { plan, claimId }) {
   const session = await stripe(env, 'POST', '/checkout/sessions', {
     mode: 'subscription',
     line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: p.amount, recurring: { interval: p.interval }, product_data: { name: p.label } } } },
-    subscription_data: { trial_period_days: TRIAL_DAYS, metadata: { app: 'unfold' } },
+    subscription_data: { trial_period_days: TRIAL_DAYS, metadata: { app: 'forma' } },
     payment_method_collection: 'always',
     allow_promotion_codes: 'true',
     client_reference_id: claimId,
     success_url: `${app}?premium=success#profile`,
     cancel_url: `${app}?premium=cancel#profile`,
   });
-  await env.UNFOLD_KV.put('claim:' + claimId, session.id, { expirationTtl: 60 * 60 * 24 * 7 });
+  await env.FORMA_KV.put('claim:' + claimId, session.id, { expirationTtl: 60 * 60 * 24 * 7 });
   return { url: session.url };
 }
 
 /** After checkout, trade the claimId for an access token (works even if checkout finished in another browser tab). */
 async function claim(env, { claimId }) {
-  const sid = claimId && (await env.UNFOLD_KV.get('claim:' + claimId));
+  const sid = claimId && (await env.FORMA_KV.get('claim:' + claimId));
   if (!sid) return { ready: false };
   const s = await stripe(env, 'GET', '/checkout/sessions/' + encodeURIComponent(sid));
   if (s.status !== 'complete' || !s.customer) return { ready: false };
-  await env.UNFOLD_KV.delete('sub:' + s.customer);
+  await env.FORMA_KV.delete('sub:' + s.customer);
   const token = await sign(env, { cid: s.customer });
   return { ready: true, token, ...(await entitlement(env, s.customer)) };
 }
@@ -161,7 +161,7 @@ async function access(env, t) {
 
 /** Is this Stripe customer's subscription trialing or active? Cached for 10 minutes. */
 async function entitlement(env, cid) {
-  const cached = await env.UNFOLD_KV.get('sub:' + cid, 'json');
+  const cached = await env.FORMA_KV.get('sub:' + cid, 'json');
   if (cached && cached.at > Date.now() - 10 * 60 * 1000) return cached.v;
   const list = await stripe(env, 'GET', '/subscriptions', { customer: cid, status: 'all', limit: 10 });
   const sub = list.data.find((x) => ['trialing', 'active'].includes(x.status)) || list.data[0];
@@ -175,7 +175,7 @@ async function entitlement(env, cid) {
     renews: periodEnd ? periodEnd * 1000 : null,
     cancelAtPeriodEnd: !!sub.cancel_at_period_end,
   } : { active: false, status: 'none' };
-  await env.UNFOLD_KV.put('sub:' + cid, JSON.stringify({ at: Date.now(), v }), { expirationTtl: 3600 });
+  await env.FORMA_KV.put('sub:' + cid, JSON.stringify({ at: Date.now(), v }), { expirationTtl: 3600 });
   return v;
 }
 
@@ -183,7 +183,7 @@ async function entitlement(env, cid) {
 async function portal(env, { token }) {
   const t = await verify(env, token);
   if (!t?.cid) throw new HttpError(400, 'no_subscription', 'There’s no subscription to manage on this device.');
-  await env.UNFOLD_KV.delete('sub:' + t.cid);
+  await env.FORMA_KV.delete('sub:' + t.cid);
   const p = await stripe(env, 'POST', '/billing_portal/sessions', { customer: t.cid, return_url: env.APP_URL + '#profile' });
   return { url: p.url };
 }
@@ -263,12 +263,12 @@ async function scan(env, { token, image, hint }) {
   const who = t.cid || 'free:' + t.free;
   const perUser = Number(env.DAILY_SCANS_PER_USER || 20), total = Number(env.DAILY_SCANS_TOTAL || 400);
   const uKey = `n:${day}:${who}`, tKey = `n:${day}:total`;
-  const [u, tot] = await Promise.all([env.UNFOLD_KV.get(uKey), env.UNFOLD_KV.get(tKey)]);
+  const [u, tot] = await Promise.all([env.FORMA_KV.get(uKey), env.FORMA_KV.get(tKey)]);
   if (Number(u || 0) >= perUser) throw new HttpError(429, 'daily_limit', `You’ve used today’s ${perUser} scans. They reset tomorrow — you can still add food by search.`);
   if (Number(tot || 0) >= total) throw new HttpError(429, 'busy', 'The scanner is very busy today. Please add food by search for now.');
   await Promise.all([
-    env.UNFOLD_KV.put(uKey, String(Number(u || 0) + 1), { expirationTtl: 172800 }),
-    env.UNFOLD_KV.put(tKey, String(Number(tot || 0) + 1), { expirationTtl: 172800 }),
+    env.FORMA_KV.put(uKey, String(Number(u || 0) + 1), { expirationTtl: 172800 }),
+    env.FORMA_KV.put(tKey, String(Number(tot || 0) + 1), { expirationTtl: 172800 }),
   ]);
 
   const res = await fetch('https://api.anthropic.com/v1/messages', {

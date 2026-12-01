@@ -2,14 +2,14 @@
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#5E8C7B"/>
-      <stop offset="1" stop-color="#3F6B5C"/>
+      <stop offset="1" stop-color="#3B6556"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <g fill="#F6F3EE" transform="translate(256 270)">
-    <ellipse rx="44" ry="96" transform="rotate(0) translate(0 -70)" opacity=".95"/>
-    <ellipse rx="44" ry="96" transform="rotate(60) translate(0 -70)" opacity=".8"/>
-    <ellipse rx="44" ry="96" transform="rotate(-60) translate(0 -70)" opacity=".8"/>
-    <circle r="34" fill="#E9A07E"/>
+  <g fill="#F6F3EE">
+    <rect x="164" y="120" width="64" height="272" rx="32"/>
+    <rect x="164" y="120" width="196" height="64" rx="32"/>
+    <rect x="164" y="228" width="148" height="60" rx="30"/>
   </g>
+  <circle cx="340" cy="360" r="32" fill="#E39A78"/>
 </svg>

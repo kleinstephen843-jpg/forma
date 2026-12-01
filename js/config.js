@@ -1,4 +1,4 @@
-// Address of the FORMA Premium server (Cloudflare Worker), e.g. 'https://unfold-premium.yourname.workers.dev'.
+// Address of the FORMA Premium server (Cloudflare Worker), e.g. 'https://forma-premium.yourname.workers.dev'.
 // Leave empty until the server is deployed; the app then shows Premium as "coming soon".
 const LIVE_API = '';
 
