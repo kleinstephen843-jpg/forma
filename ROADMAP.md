@@ -2,6 +2,14 @@
 
 > This is the full brief for the hourly improver. **Every run:** read this file, do the **first unchecked task** (lowest phase first; Phase 0 always first), test it, check it off here as `- [x] … (done YYYY-MM-DD)`, append a run entry to `LOOP_LOG.md`, then commit and push to `main`. A task too big for one run gets split: do the first part and write the remaining parts as new unchecked sub-tasks right under it. A task marked **[OWNER]** needs the owner (money, accounts, dashboards, decisions). Skip it, but do any code prep it lists. A task marked **[REDEPLOY]** changes `server/worker.js`. Ship the app side so it still works with the **old** worker, then write "NEEDS MANUAL WORKER REDEPLOY" in the log.
 
+## 🚦 Current stage: private, for Mom only (owner decision, 2026-12-01)
+FORMA is **not public yet**. Its only real user is the owner's mom, on her iPhone home-screen web app. The plan is to **perfect the app first**, then launch later as a real **iPhone App Store app with its own domain**. Until the owner says launch:
+- **Work order:** Phases 0, 1, 2, 4, 5, 6, 8 first (everything that makes the app better to *use*). Phase 3 (Premium/paywall) and Phase 7 (growth and marketing) are **launch prep**: do them only after Phase 8 is done, and keep them hidden or off.
+- **Skip [REDEPLOY] tasks for now.** The owner isn't touching the server until launch. Don't build features that only work with a server change.
+- **Accounts are built but hidden.** They need a domain and email service, which come at launch. Don't rework them, and don't show sign-in prompts anywhere.
+- **Don't add sales copy to the app now.** No new paywall nudges or "start your free plan" pushes; Mom shouldn't feel sold to.
+- Build with the App Store in mind: everything must feel native on iPhone (safe areas, smooth scrolling, no web-looking bits), because the same code will later be wrapped as an iOS app.
+
 ---
 
 ## 🎯 The vision
@@ -208,6 +216,18 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [ ] **[REDEPLOY]** Optional cloud backup design (encrypted on the device with a passphrase, stored in KV under her Premium token) so a lost phone doesn't lose everything. Write a design doc first; build only if it stays simple.
 - [ ] Final consistency sweep: spacing, icons, empty states (every list has a friendly empty state with one action), loading states and error messages, all in the `COPY.md` voice.
 
+## Phase 8½: App Store launch notes (research and docs only; nothing gets submitted)
+- [ ] Write `launch/APP_STORE.md`, a plain-English plan for the owner:
+  - wrapping the web app as an iOS app (e.g. Capacitor) and what changes
+  - Apple's rules for subscriptions (In-App Purchase vs web checkout, current US rules)
+  - App Store review guidelines that apply to health/fitness apps and AI features
+  - the privacy "nutrition label" answers
+  - required screenshots and sizes
+  - the $99/yr Apple Developer account
+  - moving to a custom domain **without losing Mom's data** (she signs in to an account first, then signs in on the new app)
+  
+  Cite sources. Docs only: don't change the app, sign up for anything or spend money.
+
 ## Phase 9: Forever loop (when every task above is checked)
 - [ ] Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
@@ -217,3 +237,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Prices set by the owner: $19.99/mo, $109.99/yr, $64.99 first year, 7-day trial. Purchases paused until the owner has a bank account.
 - 2026-12-01: Earlier work done: 619 foods + smart search, scanner hardening, 55/55 cartoon demos.
 - 2026-12-01: Accounts added (email 6-digit code, no passwords; data backup + sync between devices; Premium follows the account). Code in js/account.js, js/screens/accountui.js and server/worker.js. Hidden until the owner buys a domain, sets up Resend and adds RESEND_API_KEY + MAIL_FROM (server/SETUP.md step 6). Photos are not synced. Do not change the sign-in method without the owner.
+- 2026-12-01: Owner: FORMA stays private for Mom until it is perfected. No domain, accounts or public launch yet. The later launch target is the iPhone App Store plus a domain. Product-quality phases come first; Premium and growth phases wait.
