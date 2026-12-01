@@ -5,7 +5,7 @@ import { InfoTip, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../
 import { LineChart, BarChart } from '../charts.js';
 import {
   ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
-  weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, workoutStreakWeeks, round1,
+  weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
 } from '../calc.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { shrinkImage } from '../ai.js';
@@ -49,7 +49,7 @@ export function Progress({ params = {} }) {
 
     <div class="grid3">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
-      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${workoutStreakWeeks(s)}</div><div class="l">Week streak</div></div></div>
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
     </div>
 

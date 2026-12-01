@@ -155,3 +155,52 @@ export function personalRecords(history) {
   }
   return best;
 }
+
+// ---------- forgiving streaks ("days you showed up") ----------
+/** Dates (YYYY-MM-DD) on which she did anything: a workout, a food log or a glass of water. */
+export function showedUpDates(state) {
+  const set = new Set();
+  for (const h of state.history || []) if (h.date) set.add(h.date);
+  for (const [d, day] of Object.entries(state.diary || {})) if (day && dayTotals(day).calories > 0) set.add(d);
+  for (const [d, n] of Object.entries(state.water || {})) if (n > 0) set.add(d);
+  return set;
+}
+export const REST_PASSES_PER_WEEK = 2;
+/** Days in a row she showed up. Up to 2 missed days per week are free "rest passes";
+ *  today never counts against her. Returns {days, passesLeft} (passesLeft is for this week). */
+export function showedUpStreak(state, now = new Date()) {
+  const set = showedUpDates(state);
+  const todayStr = ymd(now);
+  const used = {}; // weekStart -> passes used
+  let days = 0, d = new Date(now);
+  d.setHours(0, 0, 0, 0);
+  const first = [...set].sort()[0];
+  for (let guard = 0; guard < 800 && first; guard++) {
+    const ds = ymd(d);
+    if (ds < first) break;
+    if (set.has(ds)) days++;
+    else if (ds !== todayStr) {
+      const wk = ymd(startOfWeek(d));
+      used[wk] = (used[wk] || 0) + 1;
+      if (used[wk] > REST_PASSES_PER_WEEK) break;
+    }
+    d = addDays(d, -1);
+  }
+  // passes left this week = 2 minus missed days so far this week (not counting today)
+  let missed = 0;
+  for (let w = startOfWeek(now); ymd(w) < todayStr; w = addDays(w, 1)) if (!set.has(ymd(w)) && ymd(w) >= (first || '9')) missed++;
+  return { days, passesLeft: Math.max(0, REST_PASSES_PER_WEEK - missed) };
+}
+/** Consecutive weeks (ending this week or last) with 3+ days showed up, or any workout. */
+export function activeWeeksStreak(state, now = new Date()) {
+  const set = showedUpDates(state);
+  const cnt = {};
+  for (const ds of set) { const k = ymd(startOfWeek(parseYmd(ds))); cnt[k] = (cnt[k] || 0) + 1; }
+  const wkW = new Set(state.history.map((h) => ymd(startOfWeek(new Date(h.startedAt)))));
+  const ok = (k) => (cnt[k] || 0) >= 3 || wkW.has(k);
+  let wk = startOfWeek(now);
+  if (!ok(ymd(wk))) wk = addDays(wk, -7);
+  let n = 0;
+  while (ok(ymd(wk))) { n++; wk = addDays(wk, -7); }
+  return n;
+}

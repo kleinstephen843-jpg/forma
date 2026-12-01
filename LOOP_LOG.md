@@ -138,3 +138,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Home now shows 'Next up · your 4-week plan: Week N · Workout X' with one Start button and 'Workout k of n'. Finishing tags the history entry (optional planIdx) and the next workout appears; missed days just wait, no failure messaging. Finished plan shows a kind congratulation card. New js/planprogress.js; startWorkout(routine, meta) accepts planIdx. Scheduled 'Plan:' routines are not shown twice.
 - Verified: node --check; tests/smoke.mjs all pass (new checks: plan card, planIdx tagging, advance), zero console errors; tests/programs.mjs pass; reviewed 390x844 home screenshot (clean). sw.js -> forma-v37, planprogress.js in SHELL.
 - Next: Phase 4 (forgiving streaks). Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 4 forgiving streaks
+- New 'You showed up N days this week' card on Home: a workout, a food log or a glass of water all count; shows '2 rest days free this week' and 'Rest days never break your streak', no red marks. Week streak (Home + Progress) now counts weeks with any workout or 3+ days showed up. Pure functions in calc.js; unfold:v1 shape untouched.
+- Verified: node --check; tests/streaks.mjs (7 checks), tests/programs.mjs, tests/smoke.mjs all pass (extended for the card), zero console errors; reviewed 390x844 home-streak screenshot (first version had wrapping chips, simplified to plain lines). sw.js -> forma-v38.
+- Next: weekly recap card (Phase 4). Owner items: none.

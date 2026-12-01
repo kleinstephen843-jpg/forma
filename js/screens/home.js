@@ -5,7 +5,7 @@ import { nav } from '../nav.js';
 import { Icon, Ring, MacroBar, InfoTip } from '../ui.js';
 import {
   ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays,
-  DOW, fmtDate, r0, workoutStreakWeeks, weightOut, wUnit, fmtDuration,
+  DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
 import { startWorkout } from './player.js';
@@ -130,9 +130,10 @@ export function Home() {
     </div>
     <div class="grid3 mt12">
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
-      <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${workoutStreakWeeks(s)}</div><div class="l">Week streak</div></div></div>
+      <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days logged</div></div></div>
     </div>
+    <${ShowedUp} s=${s} wk=${wk} />
     ${needsBackup(s) && html`<div class="card peach mt16 row" style="padding:14px">
       <span style="font-size:1.5rem">💾</span>
       <div class="grow"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
@@ -154,3 +155,16 @@ function needsBackup(s) {
   return hasData && Date.now() - since > twoWeeks;
 }
 const loggedDays = (s) => Object.values(s.diary).filter((d) => dayTotals(d).calories > 0).length;
+
+/** Kind streak card: counts any workout, food log or water. Missed days are "rest passes", never failures. */
+function ShowedUp({ s, wk }) {
+  const up = showedUpDates(s), { days, passesLeft } = showedUpStreak(s);
+  const thisWeek = [0, 1, 2, 3, 4, 5, 6].filter((i) => up.has(ymd(addDays(wk, i)))).length;
+  return html`<div class="card mt12" style="padding:14px 16px">
+    <div class="row"><span style="font-size:1.5rem" aria-hidden="true">🌿</span>
+      <div class="grow"><b>${thisWeek ? `You showed up ${thisWeek} ${thisWeek === 1 ? 'day' : 'days'} this week` : 'A fresh week, whenever you’re ready'}</b>
+        <div class="small">A workout, a meal or a glass of water all count.${days > 1 ? ` ${days} days in a row.` : ''}</div></div></div>
+    <div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
+    <div class="small">Rest days never break your streak.</div>
+  </div>`;
+}

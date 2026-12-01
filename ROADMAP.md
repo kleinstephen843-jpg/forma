@@ -154,7 +154,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - a test purchase with a real card, then a refund
 
 ## Phase 4: Habit and retention (the renewal engine)
-- [ ] Forgiving streaks: "days you showed up" counts any workout, food log or water. Show 2 free "rest passes" a week, with no red X's and no guilt. Celebrate week streaks, not just day streaks.
+- [x] Forgiving streaks: "days you showed up" counts any workout, food log or water. Show 2 free "rest passes" a week, with no red X's and no guilt. Celebrate week streaks, not just day streaks. (done 2026-12-01)
 - [ ] Weekly recap card every Monday on Home: workouts done, protein days hit, water, strength wins ("Goblet squat up 5 lb!"), and one kind suggestion for this week.
 - [ ] Milestones and badges, drawn in SVG in the house style: first workout, 10 workouts, first PR, 7-day food log, 30 days with FORMA. Shown in Progress, with confetti once.
 - [ ] Reminders she controls. iOS web push isn't available without a server, so:
@@ -254,3 +254,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Home card 'Get your 4-week plan' (js/screens/getplan.js) shows only when profile exists and no `plan`; 'Not now' sets optional settings.planCardHidden. Adding saves `plan`, appends 'Plan: <name>' routines (week 1), fills only EMPTY weekly schedule days; existing routines and schedule never changed.
 - 2026-12-01: Get-your-plan (js/screens/getplan.js) puts the plan on her workout days by default, because existing users' days already point at their current routine. A switch on the preview keeps the current days instead. Old routines are never changed or removed. tests/smoke.mjs checks this.
 - 2026-12-01: Plan follow-through: progress is counted by finished plan workouts (history[].planIdx, optional), not by calendar, so missed days just wait. js/planprogress.js has nextPlanStep/routineFor. Home shows a 'Next up · Week N · Workout X' card; a scheduled 'Plan:' routine is not listed twice.
+- 2026-12-01: Forgiving streaks live in js/calc.js (showedUpDates, showedUpStreak, activeWeeksStreak). A day counts for any workout, food log or water; 2 missed days per Mon-Sun week are free rest passes (today never counts against her). 'Week streak' now counts weeks with a workout OR 3+ days showed up (never lower than before). Home has a 'You showed up N days' card. Unit tests in tests/streaks.mjs.
