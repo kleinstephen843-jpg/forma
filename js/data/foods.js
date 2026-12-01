@@ -1,3 +1,5 @@
+import { MORE } from './foods_more.js';
+
 // Common foods (reference data). Values are typical averages per listed serving (USDA-style),
 // so they're good estimates, not exact for every brand.
 // [name, serving, calories, protein g, carbs g, fat g]
@@ -116,13 +118,94 @@ const RAW = [
   ['Sparkling water', '12 oz', 0, 0, 0, 0],
 ];
 
-export const FOODS = RAW.map(([name, serving, calories, protein, carbs, fat], i) => ({
-  id: 'f' + i, name, serving, calories, protein, carbs, fat,
+const BASE_CAT = 'Common foods';
+const seen = new Set();
+const ALL = [];
+for (const r of RAW) { seen.add(r[0].toLowerCase() + '|' + r[1]); ALL.push([...r.slice(0, 6), '', BASE_CAT]); }
+for (const [cat, rows] of Object.entries(MORE)) {
+  for (const r of rows) {
+    const k = r[0].toLowerCase() + '|' + r[1];
+    if (seen.has(k)) continue;
+    seen.add(k);
+    ALL.push([r[0], r[1], r[2], r[3], r[4], r[5], r[6] || '', cat]);
+  }
+}
+
+// Existing items keep their ids (f0..f127) so saved data stays valid; new foods continue the sequence.
+export const FOODS = ALL.map(([name, serving, calories, protein, carbs, fat, alias, category], i) => ({
+  id: 'f' + i, name, serving, calories, protein, carbs, fat, category,
+  _n: norm(name), _nw: words(name), _w: words(name + ' ' + alias + ' ' + category), _a: norm(alias),
 }));
 
-export function searchFoods(q) {
-  const s = q.trim().toLowerCase();
-  if (!s) return [];
-  const words = s.split(/\s+/);
-  return FOODS.filter((f) => words.every((w) => f.name.toLowerCase().includes(w))).slice(0, 25);
+export const FOOD_CATEGORIES = [BASE_CAT, ...Object.keys(MORE)];
+
+function norm(t) {
+  return t.toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function stem(w) {
+  if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+  if (w.length > 4 && /(ches|shes|sses|xes|oes)$/.test(w)) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+  return w;
+}
+function words(t) { return norm(t).split(' ').filter(Boolean).map(stem); }
+
+function editDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let lo = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < lo) lo = cur[j];
+    }
+    if (lo > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+// Score one query word against a food's words: 3 = whole word, 2 = prefix, 1 = typo-tolerant, 0 = no match.
+function wordScore(qw, fw) {
+  let best = 0;
+  for (const w of fw) {
+    if (w === qw) return 3;
+    if (qw.length >= 2 && w.startsWith(qw)) best = Math.max(best, 2);
+    else if (qw.length >= 4 && best < 1) {
+      const max = qw.length >= 7 ? 2 : 1;
+      if (editDist(qw, w.slice(0, qw.length + 1), max) <= max || editDist(qw, w, max) <= max) best = 1;
+    }
+  }
+  return best;
+}
+
+export function searchFoods(q, limit = 30) {
+  const qn = norm(q || '');
+  if (!qn) return [];
+  const qw = qn.split(' ').map(stem);
+  const out = [];
+  for (const f of FOODS) {
+    let total = 0, ok = true;
+    for (const w of qw) {
+      const sc = wordScore(w, f._w);
+      if (!sc) { ok = false; break; }
+      total += sc;
+    }
+    if (!ok) continue;
+    let score = total;
+    // Words found in the food's own name count extra (category-only matches rank lower)
+    for (const w of qw) if (f._nw.includes(w)) score += 1.5;
+    if (f._nw[0] && qw.includes(f._nw[0])) score += 4;
+    if (f._n === qn) score += 30;
+    else if (f._n.startsWith(qn)) score += 15;
+    else if (f._a && f._a.split(' ').includes(qn)) score += 8;
+    else if (f._n.includes(qn)) score += 6;
+    // Prefer short names (the plain food) and the everyday list over restaurant items on ties
+    score -= f._n.length / 100;
+    if (f.category === 'Restaurants') score -= 0.5;
+    out.push([score, f]);
+  }
+  out.sort((a, b) => b[0] - a[0]);
+  return out.slice(0, limit).map(([, f]) => f);
 }
