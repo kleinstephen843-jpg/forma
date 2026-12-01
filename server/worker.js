@@ -274,7 +274,7 @@ async function scan(env, { token, image, hint }) {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
-      'x-api-key': env.ANTHROPIC_API_KEY,
+      Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(),
       'anthropic-version': '2026-10-21',
       'anthropic-beta': 'server-side-fallback-2026-07-01',
       'content-type': 'application/json',
