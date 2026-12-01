@@ -24,4 +24,11 @@ t(buildProgram({ workoutDays: [0, 1, 2, 3, 4, 5, 6] }).daysPerWeek === 4, 'days 
 t(buildProgram({ workoutDays: [1] }).daysPerWeek === 2, 'days floor at 2');
 t(movesFor(15) === 3 && movesFor(60) === 7, 'minutes -> move count');
 t(JSON.stringify(buildProgram({})) === JSON.stringify(buildProgram({})), 'deterministic, works with empty profile');
+// Variety: no repeated move within a week when another allowed move exists.
+for (const prof of [{ equipment: ['none'], workoutDays: [1, 4] }, { equipment: ['none'], workoutDays: [1, 3, 5] }, { equipment: ['none'], trouble: ['wrists', 'shoulders'], workoutDays: [1, 4], minutes: 30 }]) {
+  p = buildProgram(prof);
+  const ids = p.weeks[0].workouts.flatMap((x) => x.exercises.map((e) => e.exId));
+  t(new Set(ids).size === ids.length, `no repeats in a week (${prof.workoutDays.length} days${prof.trouble ? ', ' + prof.trouble.join('+') : ''})`);
+  t(new Set(ids).size >= 3, 'at least 3 different moves');
+}
 process.exit(bad ? 1 : 0);

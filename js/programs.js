@@ -25,6 +25,9 @@ const SLOTS = {
   carry: ['farmer-carry', 'calf-raise', 'wall-sit'],
 };
 
+// Slots to borrow from, in order, when a slot has no unused move she can do.
+const FALLBACK = ['core', 'glute', 'single', 'carry', 'hinge', 'squat', 'arms', 'shoulder', 'pull', 'push'];
+
 const TEMPLATES = {
   2: [['Full Body A', ['squat', 'push', 'pull', 'hinge', 'core']], ['Full Body B', ['hinge', 'shoulder', 'pull', 'single', 'core']]],
   3: [['Full Body A', ['squat', 'push', 'pull', 'core']], ['Full Body B', ['hinge', 'shoulder', 'pull', 'single', 'core']], ['Full Body C', ['squat', 'push', 'glute', 'arms', 'core']]],
@@ -50,7 +53,14 @@ function pickFor(slot, owned, avoid, used, focus) {
   if (focus === 'joints' && slot === 'single') ids = [...ids].sort((a, b) => (b === 'calf-raise') - (a === 'calf-raise'));
   const ok = (id) => { const e = EXERCISES.find((x) => x.id === id); return e && !avoid.has(id) && hasEquipment(e, owned); };
   const fresh = ids.find((id) => ok(id) && !used.has(id));
-  return fresh || ids.find(ok) || null;
+  if (fresh) return fresh;
+  // Nothing new fits this slot: borrow a new move from a neighbouring slot before repeating one.
+  for (const alt of FALLBACK) {
+    if (alt === slot) continue;
+    const f = SLOTS[alt].find((id) => ok(id) && !used.has(id));
+    if (f) return f;
+  }
+  return ids.find(ok) || null;
 }
 
 /** How many moves fit in her minutes: roughly one every 6 minutes, 3-7. */
