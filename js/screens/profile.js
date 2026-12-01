@@ -64,7 +64,7 @@ export function Profile({ params = {} }) {
         <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (s.settings.gentle ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (s.settings.gentle ? '25px' : '3px')}></span></span>
       </button>
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
-      <${Row} icon="info" label="About FORMA" value="Version and help" onClick=${() => setSheet('about')} />
+      <${Row} icon="info" label="About FORMA" value="Who made it, and how it works" onClick=${() => setSheet('about')} />
       <${Row} icon="lock" label="Privacy" value=${signedIn() ? 'On this phone + your account backup' : 'Your data stays on this phone'} onClick=${() => setSheet('privacy')} />
     </div>
 
@@ -87,8 +87,14 @@ export function Profile({ params = {} }) {
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'about' && html`<${Sheet} title="About FORMA" onClose=${() => setSheet(null)}>
-      <p>FORMA · v1.1</p>
-      <p class="small">Your data is saved on this phone. If something ever looks wrong, close and reopen FORMA first.</p>
+      <p><b>Why FORMA exists.</b> FORMA was made for my mom, who wanted one simple, kind place for her workouts and meals. If it works for her, it should work for you.</p>
+      <p><b>How the food scanner works.</b> When you scan a meal, an AI makes its best guess at what is on the plate. It can be off, so every guess is yours to check and change before you save it.</p>
+      <p><b>Where your data lives.</b> Your diary, workouts, weight and photos are saved on this phone. Nobody else can see them.</p>
+      <p><b>Not medical advice.</b> FORMA is a wellness app. Talk to your doctor before starting a new exercise or eating plan.</p>
+      <!-- TODO-OWNER: replace hello@forma.example with a real contact email -->
+      <p><b>Say hello.</b> Questions or ideas? <a href="mailto:hello@forma.example">hello@forma.example</a></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0" />
+      <p class="small">FORMA · v1.1. If something ever looks wrong, close and reopen FORMA first.</p>
       <p class="tiny">${lastError() ? 'Last problem this session: ' + lastError().message : 'No problems this session.'}</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>

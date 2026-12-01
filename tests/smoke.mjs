@@ -70,6 +70,16 @@ async function main() {
   await page.reload();
   await page.waitForSelector('nav.tabbar');
 
+  step('About FORMA trust sheet');
+  await page.evaluate(() => window.unfold.nav.go('profile'));
+  await page.waitForTimeout(300);
+  await page.getByText('Who made it, and how it works').click();
+  await page.getByText(/Where your data lives/).waitFor();
+  check(await page.getByText(/made for my mom/).count() > 0, 'About sheet tells who made FORMA');
+  await page.waitForTimeout(600);
+  await shot('about');
+  await page.getByRole('button', { name: 'Done' }).click();
+
   step('add food by search');
   await page.evaluate(() => window.unfold.nav.go('nutrition'));
   await page.getByRole('button', { name: /Add food to/ }).first().click();

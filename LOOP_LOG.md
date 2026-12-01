@@ -97,3 +97,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Paywall: feature list now says "Cancel anytime in two taps"; the live-purchase line reads "We'll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription)" (only visible when PURCHASES_OPEN, which stays false). Added a "Billing questions" sheet (trial, cancel, data) reachable from the paywall. terms.html updated with the same wording. No prices or flags touched. sw.js -> forma-v27.
 - Verified: node --check; tests/smoke.mjs passes, zero console errors; reviewed paywall and Billing sheet screenshots at 390x844.
 - Next: Trust page ("About FORMA" sheet in Profile). Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 1 Trust page (About FORMA)
+- Profile -> About FORMA is now a real trust sheet: why FORMA was made (for my mom), how the AI scanner works (editable estimates), where data lives (this phone), not medical advice, contact link. Placeholder email hello@forma.example, marked TODO-OWNER in a code comment (not shown to the user). Row text now "Who made it, and how it works". Kept version + last-problem line at the bottom.
+- Found and fixed a bug while testing: an unclosed <hr> in an htm template silently broke the sheet (content rendered inline); now <hr />.
+- Verified: node --check; tests/smoke.mjs extended (opens About sheet) passes, zero console errors; reviewed about.png at 390x844. sw.js -> forma-v28.
+- Phase 1 is now complete. Next: Phase 2 onboarding quiz. Owner items: replace placeholder contact email (TODO-OWNER in js/screens/profile.js).

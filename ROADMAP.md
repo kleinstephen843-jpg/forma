@@ -114,7 +114,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - "Stop if you feel sharp pain" in the player's first-use tip
   - a "How hard did that feel?" (easy / just right / tough) prompt after each workout, stored per session for later progression
 - [x] (done 2026-12-01) Honest-billing copy, ready for launch. On the paywall and in `terms.html`, state plainly: "We'll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription)". Purchases stay paused. Add a **Billing FAQ** sheet (how the trial works, how to cancel, what happens to my data) reachable from the paywall.
-- [ ] Trust page: an "About FORMA" sheet in Profile. Say who made it and why (made for my mom; keep it short and real, with no invented facts beyond that), how the AI works (estimates you can edit), where data lives (on your phone) and a contact link. Use a placeholder email marked `TODO-OWNER` if none is in the repo.
+- [x] (done 2026-12-01) Trust page: an "About FORMA" sheet in Profile. Say who made it and why (made for my mom; keep it short and real, with no invented facts beyond that), how the AI works (estimates you can edit), where data lives (on your phone) and a contact link. Use a placeholder email marked `TODO-OWNER` if none is in the repo.
 
 ## Phase 2: Onboarding quiz → "Your plan" (the conversion engine)
 - [ ] Turn onboarding into a warm, paced quiz of about 10 steps, keeping the current answers and adding:
@@ -244,3 +244,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Accessibility pass: --muted now #5C6762 (AA on cream); --protein-text #AE4F38 for coloured numbers; all CSS font sizes in rem; viewport no longer has maximum-scale=1.
 - 2026-12-01: Gentle versions live in js/data/gentle.js (id -> [how, cue]) and are attached as `ex.gentle` in exercises.js. `settings.gentle` (Profile toggle) shows the gentle box first in the exercise sheet and a one-line version in the Player; when off, a small gentle line still shows lower in the sheet.
 - 2026-12-01: Safety basics: doctor note on onboarding welcome; one-time 'Stop if you feel sharp pain' banner in Player (settings.painTipSeen); post-workout 'How hard did that feel?' saved as optional history[].effort ('easy'|'just-right'|'tough') for later progression.
+- 2026-12-01: About FORMA sheet (Profile) is the trust page: why made, how AI scanner works, data on phone, not medical advice, contact. Contact email hello@forma.example is a placeholder marked TODO-OWNER in js/screens/profile.js. htm gotcha: void tags like <hr> must be self-closed (<hr />) or the template breaks.
