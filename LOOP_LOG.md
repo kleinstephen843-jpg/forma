@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS
+STATUS: DONE
 
 # FORMA improvement log
 
@@ -42,3 +42,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: node --check on demos.js / demo_poses.js; import count = 42; Playwright contact sheet of start/end poses reviewed and poses fixed. sw.js -> forma-v14.
 - Remaining demos (13), all legs: squat, goblet-squat, lunge, leg-press, rdl, step-up, leg-extension, leg-curl, wall-sit, calf-raise, sumo-squat, side-lunge, kb-swing.
 - Next: legs (13), then final check of all 55 and set STATUS: DONE. Owner items: worker redeploy from run 2 still pending.
+
+## Run 6 — 2026-12-01 (UTC) — FINAL
+- Workstream 3, chunk 4: added the 13 leg demos (squat, goblet-squat, lunge, leg-press, rdl, step-up, leg-extension, leg-curl, wall-sit, calf-raise, sumo-squat, side-lunge, kb-swing). All 55 exercises now have a cartoon demo (verified: every id in exercises.js has an entry in DEMOS). Wired in ExerciseSheet and the player; reduced-motion shows Start/Finish stills.
+- Verified: node --check on demo_poses.js/demos.js/sw.js; Playwright contact sheet of start/middle poses reviewed and fixed (lunge legs, step-up/calf-raise framing). sw.js -> forma-v15.
+- FINAL SUMMARY: (1) 619 foods + better search, (2) scanner hardening + server prompt, (3) 55/55 cartoon demos. Purchases still paused.
+- Owner item: **NEEDS MANUAL WORKER REDEPLOY** (server/worker.js from run 2, paste into Cloudflare editor; app works with the old worker meanwhile).

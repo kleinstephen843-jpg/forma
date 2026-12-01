@@ -239,4 +239,66 @@ export const DEMOS = {
     name: 'Clamshell', cue: 'Feet stay together. Open your top knee, then close.', dur: 3600, scene: mat(30, 175),
     frames: pingpong({ h: [104, 103], t: 270, ua: 95, fa: 100, th: 90, sn: 282, th2: 90, sn2: 282, ft: 270, ft2: 270 }, { th: 125, sn: 313 }),
   },
+
+  // ---------- LEGS ----------
+  squat: {
+    name: 'Squat', cue: 'Sit your hips back and down, chest up. Stand tall.', dur: 3800, scene: '',
+    frames: pingpong({ ...stand, ua: 90, fa: 90 }, { h: [78, 84], t: 142, tu: 150 }),
+  },
+  'goblet-squat': {
+    name: 'Goblet squat', cue: 'Hold the weight at your chest. Squat down, elbows inside knees.', dur: 3800, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...stand, ua: 20, fa: 150 }, { h: [78, 84], t: 148, tu: 156 }),
+  },
+  lunge: {
+    name: 'Lunge', cue: 'Step forward, lower until both knees bend. Push back to stand.', dur: 4200, scene: '',
+    frames: pingpong({ h: [100, 60], t: 180, foot: [96, 109], foot2: [104, 109], ft: 90, ua: 0, fa: 0 }, { h: [102, 86], foot: [134, 109], foot2: [70, 109], kb: 1, kb2: -1, ft: 90, ft2: 90 }),
+  },
+  'leg-press': {
+    name: 'Leg press', cue: 'Push the plate away with your whole foot. Do not lock your knees.', dur: 3800,
+    scene: '<line x1="40" y1="108" x2="150" y2="46" stroke="#B9AFA4" stroke-width="8" stroke-linecap="round"/><rect x="150" y="30" width="8" height="34" rx="4" transform="rotate(-30 154 47)" fill="#7A6F66"/>',
+    frames: pingpong({ h: [70, 90], S: [48, 76], tb: 1, foot: [128, 55], foot2: [131, 56], ft: 60, kb: 1, hand: [66, 82], hand2: [66, 82] }, { foot: [146, 46], foot2: [149, 47], hand: [66, 82] }),
+  },
+  rdl: {
+    name: 'Romanian deadlift', cue: 'Push hips back, slide the weights down your legs, back flat.', dur: 4200, db: 'end', scene: '',
+    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { h: [76, 62], t: 98, tu: 98, ua: 0, fa: 0 }),
+  },
+  'step-up': {
+    name: 'Step-up', cue: 'Press through your heel to stand on the step. Step down slowly.', dur: 4200, vb: '0 -22 200 152',
+    scene: '<rect x="108" y="88" width="46" height="24" rx="5" fill="#B9AFA4"/>',
+    frames: seq({ ...stand, h: [92, 60], foot: [112, 87], foot2: [78, 109], ft: 90, ft2: 90, ua: 0, fa: 0 }, [
+      [0, {}], [0.1, {}], [0.5, { h: [120, 42], foot: [128, 87], foot2: [124, 80], kb: 1, kb2: 1 }], [0.6, { h: [120, 42], foot: [128, 87], foot2: [124, 80] }], [1, {}]]),
+  },
+  'leg-extension': {
+    name: 'Leg extension', cue: 'Straighten your knees to lift the pad. Lower slowly.', dur: 3600,
+    scene: bench(60, 108, 88) + '<rect x="58" y="50" width="6" height="40" rx="3" fill="#B9AFA4"/><rect x="120" y="86" width="10" height="6" rx="3" fill="#E39A78"/>',
+    frames: pingpong({ h: [90, 86], t: 188, th: 90, sn: 180, th2: 90, sn2: 180, ft: 90, ft2: 90, ua: 90, fa: 90 }, { sn: 90, sn2: 90, ft: 140, ft2: 140 }),
+  },
+  'leg-curl': {
+    name: 'Leg curl', cue: 'Curl your heels toward your glutes. Lower slowly.', dur: 3600,
+    scene: bench(30, 130, 98) + '<rect x="148" y="94" width="10" height="6" rx="3" fill="#E39A78"/>',
+    frames: pingpong({ h: [100, 88], t: 270, tu: 268, ua: 0, fa: 90, th: 90, sn: 90, th2: 90, sn2: 90, ft: 90, ft2: 90 }, { sn: 200, sn2: 200, ft: 240, ft2: 240 }),
+  },
+  'wall-sit': {
+    name: 'Wall sit', cue: 'Back flat on the wall, knees at 90°. Hold and breathe.', dur: 3600,
+    scene: '<rect x="60" y="0" width="8" height="112" rx="3" fill="#E7E0D6"/>',
+    frames: pingpong({ h: [74, 88], t: 180, foot: [112, 109], foot2: [116, 109], ft: 90, ua: 60, fa: 100 }, { h: [74, 87.5] }),
+  },
+  'calf-raise': {
+    name: 'Calf raise', cue: 'Rise up onto your toes, pause, lower slowly.', dur: 3200, vb: '0 -12 200 142', scene: '',
+    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { h: [100, 54], foot: [100, 104], foot2: [106, 104], ft: 150 }),
+  },
+  'sumo-squat': {
+    name: 'Sumo squat', cue: 'Feet wide, toes out. Lower straight down, chest tall.', dur: 3800, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ h: [100, 62], t: 180, foot: [86, 109], foot2: [114, 109], ft: 90, ua: 4, fa: 4, kb: 1, kb2: -1 }, { h: [100, 86], t: 178 }),
+  },
+  'side-lunge': {
+    name: 'Side lunge', cue: 'Step wide and sit back into one hip. Push back to the middle.', dur: 4200, scene: '',
+    frames: pingpong({ h: [100, 60], t: 180, foot: [92, 109], foot2: [108, 109], ft: 90, ua: 90, fa: 90, kb: 1, kb2: -1 }, { h: [78, 84], t: 160, tu: 168, foot: [64, 109], foot2: [118, 109], kb: 1, kb2: -1 }),
+  },
+  'kb-swing': {
+    name: 'Kettlebell swing', cue: 'Snap your hips forward to float the bell to chest height.', dur: 2800, db: 'end', dbNear: true, scene: '',
+    frames: seq({ ...stand, ua: 0, fa: 0 }, [
+      [0, { h: [80, 62], t: 112, tu: 112, ua: 40, fa: 40 }], [0.4, { h: [102, 60], t: 180, tu: 180, ua: 90, fa: 90 }],
+      [0.55, { h: [102, 60], t: 180, tu: 180, ua: 90, fa: 90 }], [1, { h: [80, 62], t: 112, tu: 112, ua: 40, fa: 40 }]]),
+  },
 };
