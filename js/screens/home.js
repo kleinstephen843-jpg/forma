@@ -39,7 +39,7 @@ export function Home() {
     ${s.profile && !s.plan && !s.settings.planCardHidden && html`<div class="card tint mt16" style="padding:16px">
       <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🗓️</span>
         <div class="grow"><h3>Get your 4-week plan</h3>
-          <div class="small" style="margin-top:4px">Three quick questions, then a gentle plan shaped around you. Your current workouts stay just as they are.</div></div></div>
+          <div class="small" style="margin-top:4px">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
       <div class="grid2 mt12">
         <button class="btn" onClick=${() => setPlanOpen(true)}>Make my plan</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.planCardHidden = true; })}>Not now</button>

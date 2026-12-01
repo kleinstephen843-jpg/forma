@@ -179,7 +179,10 @@ async function main() {
   const after2 = await page2.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));
   check(after2.plan?.weeks?.length === 4, 'plan added for existing user');
   check(after2.routines.some((r) => r.name === 'Mom Routine' && r.id === 'r1') && after2.routines.length >= 3, 'existing routine kept, plan routines added');
-  check(after2.schedule.weekly[1] === 'r1' && !!after2.schedule.weekly[3], 'existing schedule kept, empty day filled');
+  // Default: the plan takes over her workout days (her old routine stays saved in My workouts).
+  const planIds = after2.routines.filter((r) => r.name.startsWith('Plan:')).map((r) => r.id);
+  check(planIds.includes(after2.schedule.weekly[1]) && planIds.includes(after2.schedule.weekly[3]), 'plan placed on her workout days');
+  check(after2.routines.some((r) => r.id === 'r1' && r.exercises.length === 1), 'old routine still saved, unchanged');
   check(!(await page2.$('text=Get your 4-week plan')), 'plan card gone after adding');
   await page2.close();
 

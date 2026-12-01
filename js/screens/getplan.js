@@ -1,5 +1,5 @@
 // "Get your 4-week plan" for people who already finished onboarding: a short quiz, then the plan
-// is added to the Planner. Existing routines are never changed or removed.
+// is added to the Planner and, by default, placed on her workout days. Existing routines are never changed or removed.
 import { html, useState } from '../lib.js';
 import { store, uid } from '../store.js';
 import { Icon, Sheet, toast, confetti } from '../ui.js';
@@ -21,6 +21,10 @@ export function PlanSheet({ onClose }) {
   const profile = { ...p0, focus: f.focus || undefined, trouble: f.trouble, minutes: f.minutes };
   const prog = step === 3 ? buildProgram(profile) : null;
   const days = [...(p0.workoutDays || [])].sort();
+  // Her workout days usually already point at her current routine, so by default the plan takes
+  // those days over in the Planner. Her old workouts stay saved in My workouts either way.
+  const busy = days.some((d) => store.get().schedule?.weekly?.[d]);
+  const [useDays, setUseDays] = useState(true);
 
   function add() {
     const program = buildProgram(profile);
@@ -32,10 +36,11 @@ export function PlanSheet({ onClose }) {
         exercises: w.exercises.map((x) => ({ uid: uid(), ...x })), createdAt: Date.now(), updatedAt: Date.now(),
       }));
       s.routines = [...s.routines, ...mk];
-      // Only fill days that have nothing scheduled yet.
+      // Put the plan on her workout days (or, if she said no, only on days with nothing scheduled).
+      // Routines themselves are never changed or removed.
       const weekly = { ...s.schedule.weekly };
       (s.profile.workoutDays || []).slice().sort().forEach((d, i) => {
-        if (!weekly[d] && mk[i]) weekly[d] = mk[i].id;
+        if (mk[i] && (useDays || !weekly[d])) weekly[d] = mk[i].id;
       });
       s.schedule = { ...s.schedule, weekly };
     });
@@ -58,13 +63,20 @@ export function PlanSheet({ onClose }) {
     ${step === 2 && html`<h3>How long each time?</h3><p class="small" style="margin:4px 0 12px">So your plan fits the time you really have.</p>
       <div class="chips">${MINUTES.map((m) => html`<button class=${'chip' + (f.minutes === m ? ' on' : '')} style="min-width:76px;min-height:48px"
         onClick=${() => setF({ ...f, minutes: m })}>${m} min</button>`)}</div>`}
-    ${step === 3 && html`<p class="small" style="margin:0 0 12px">A gentle 4-week start. Your current workouts stay just as they are.</p>
+    ${step === 3 && html`<p class="small" style="margin:0 0 12px">A gentle 4-week start, shaped around your answers.</p>
       <div class="grid2" style="gap:8px">${prog.weeks.map((w) => html`<div class=${'card' + (w.week === 1 ? ' tint' : '')} style="padding:12px;margin:0">
         <div class="small"><b>Week ${w.week}</b></div><div class="small" style="margin-top:4px">${w.note}</div></div>`)}</div>
       <h3 style="margin:18px 0 6px">This week</h3>
       ${prog.weeks[0].workouts.map((w, i) => html`<div class="card mt8"><b>${w.name}</b>
         <div class="small" style="margin-top:4px">${w.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
-        <div class="tiny" style="margin-top:6px">${w.exercises.length} moves${days[i] != null ? ' · ' + DOW[days[i]] : ''}</div></div>`)}`}
+        <div class="tiny" style="margin-top:6px">${w.exercises.length} moves${days[i] != null && (useDays || !busy) ? ' · ' + DOW[days[i]] : ''}</div></div>`)}
+      ${busy && html`<button class="list-item mt12" role="switch" aria-checked=${useDays} onClick=${() => setUseDays(!useDays)}
+        style="width:100%;text-align:left;min-height:56px;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit">
+        <span class="grow"><b>Use the plan on my workout days</b>
+          <div class="small">${useDays ? 'Your current workouts stay saved in My workouts.' : 'Your days stay as they are. The plan’s workouts are saved in My workouts.'}</div></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (useDays ? 'var(--sage)' : 'var(--line)')}>
+          <span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;left:' + (useDays ? '25px' : '3px')}></span></span>
+      </button>`}`}
     <div class="mt16">
       ${step < 3
         ? html`${step < 2 && html`<button class="btn ghost block" style="margin-bottom:8px" onClick=${() => setStep(step + 1)}>Skip this one</button>`}
