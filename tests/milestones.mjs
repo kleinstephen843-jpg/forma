@@ -1,0 +1,14 @@
+import { earnedMilestones, hasFirstPR } from '../js/milestones.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const now = new Date(2026, 11, 31, 12);
+const w = (date, t, weight) => ({ date, startedAt: t, exercises: [{ exId: 'a', sets: [{ done: true, weight, reps: 8 }] }] });
+ok(earnedMilestones({ history: [], diary: {}, water: {} }, now).size === 0, 'empty');
+ok(earnedMilestones({ history: [w('2026-12-01', 1, 10)], diary: {}, water: {} }, now).has('first-workout'), 'first');
+ok(!hasFirstPR([w('2026-12-01', 1, 10), w('2026-12-02', 2, 10)]), 'same weight no PR');
+ok(hasFirstPR([w('2026-12-01', 1, 10), w('2026-12-02', 2, 12)]), 'PR');
+const diary = {}; for (let i = 1; i <= 7; i++) diary['2026-12-0' + i] = { breakfast: [{ name: 'x', calories: 100, protein: 1, carbs: 1, fat: 1, qty: 1 }], lunch: [], dinner: [], snacks: [] };
+const e = earnedMilestones({ history: [], diary, water: {} }, now);
+ok(e.has('food-week'), 'food week ' + [...e]);
+ok(e.has('thirty-days'), '30 days (Dec 1 -> Dec 31)');
+ok(!earnedMilestones({ history: [], diary, water: {} }, new Date(2026, 11, 29)).has('thirty-days'), 'not yet 30');
+console.log(bad ? 'FAILED' : 'milestones ok'); process.exit(bad ? 1 : 0);

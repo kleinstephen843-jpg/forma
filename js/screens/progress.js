@@ -9,6 +9,8 @@ import {
 } from '../calc.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { shrinkImage } from '../ai.js';
+import { MILESTONES, earnedMilestones } from '../milestones.js';
+import { confetti } from '../ui.js';
 
 export function Progress({ params = {} }) {
   const s = useStore();
@@ -41,6 +43,16 @@ export function Progress({ params = {} }) {
   const avgCal = logged.length ? Math.round(logged.reduce((a, b) => a + b.value, 0) / logged.length) : 0;
   const avgProt = logged.length ? Math.round(prot.filter((p, i) => cal[i].value > 0).reduce((a, b) => a + b.value, 0) / logged.length) : 0;
 
+  const earned = earnedMilestones(s);
+  const seen = s.settings.badgesSeen || [];
+  const fresh = MILESTONES.filter((m) => earned.has(m.id) && !seen.includes(m.id));
+  useEffect(() => {
+    if (!fresh.length) return;
+    confetti();
+    toast(fresh.length === 1 ? `New badge: ${fresh[0].title}!` : `${fresh.length} new badges. Well done!`);
+    store.update((st) => { st.settings.badgesSeen = [...new Set([...(st.settings.badgesSeen || []), ...fresh.map((m) => m.id)])]; });
+  }, [fresh.map((m) => m.id).join()]);
+
   const prs = Object.values(personalRecords(s.history)).filter((p) => p.weight > 0).sort((a, b) => b.date.localeCompare(a.date));
 
   return html`<div class="screen">
@@ -51,6 +63,12 @@ export function Progress({ params = {} }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
+    </div>
+
+    <!-- Badges -->
+    <div class="section-title"><h2>Your badges</h2><span class="tiny">${earned.size} of ${MILESTONES.length}</span></div>
+    <div class="badges">
+      ${MILESTONES.map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
     </div>
 
     <!-- Weight -->
@@ -233,4 +251,24 @@ function PhotoSheet({ onClose }) {
     ${img && html`<label class="field mt12"><span>Note (optional)</span><input class="input" value=${note} onInput=${(e) => setNote(e.target.value)} placeholder="How are you feeling?" /></label>
       <button class="btn block" disabled=${busy} onClick=${save}>${busy ? 'Saving…' : 'Save photo'}</button>`}
   </${Sheet}>`;
+}
+
+const BADGE_ICON = {
+  'first-workout': 'M-9 0h18M-12-6v12M12-6v12M-16-3v6M16-3v6',
+  'ten-workouts': '',
+  'first-pr': 'M-10-10h20v6a10 10 0 0 1-20 0zM0 6v6M-6 12h12',
+  'food-week': 'M-10 2a10 10 0 0 0 20 0zM-4-10c0 4 8 4 8 8M0-12v4',
+  'thirty-days': 'M0-11l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z',
+};
+function Badge({ m, on }) {
+  return html`<div class=${'badge' + (on ? ' on' : '')} aria-label=${m.title + (on ? ', earned' : ', not yet. ' + m.hint)}>
+    <svg viewBox="-24 -24 48 48" width="64" height="64" aria-hidden="true">
+      <circle r="22" fill=${on ? m.color : '#E8E3DA'} />
+      <circle r="18" fill="none" stroke="#fff" stroke-opacity=${on ? 0.55 : 0.8} stroke-width="1.5" stroke-dasharray="3 3" />
+      ${m.id === 'ten-workouts' && html`<text y="7" text-anchor="middle" font-size="19" font-weight="700" font-family="inherit" fill=${on ? '#fff' : '#B9B2A6'}>10</text>`}
+      <path d=${BADGE_ICON[m.id]} fill=${m.id === 'thirty-days' ? (on ? '#fff' : '#B9B2A6') : 'none'} stroke=${on ? '#fff' : '#B9B2A6'} stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <b>${m.title}</b>
+    <span class="tiny">${on ? 'Earned' : m.hint}</span>
+  </div>`;
 }

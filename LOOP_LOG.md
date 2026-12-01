@@ -148,3 +148,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Home 'Last week, nicely done' card (Mon-Wed, dismissible with 'Got it'): workouts + minutes, protein-goal days, water days, strength wins ('Goblet squat up 6.2 lb!'), one kind tip. Pure weeklyRecap() in calc.js; optional settings.recapSeen; unfold:v1 shape untouched.
 - Verified: node --check; tests/recap.mjs, streaks, programs, smoke all pass; Playwright with a faked Monday clock at 390x844, reviewed screenshot (clean, dismiss works), zero console errors. sw.js -> forma-v39.
 - Next: milestones and badges (Phase 4). Owner items: none.
+
+## Run — 2026-12-01 (UTC, hourly improver)
+- Did: Phase 4 'Milestones and badges'. New js/milestones.js (5 badges from existing state), 'Your badges' grid at top of Progress (SVG badges in house colours, locked ones greyed with a friendly hint), confetti + toast once per newly earned badge (settings.badgesSeen). sw.js -> forma-v40, milestones.js added to SHELL.
+- Verified: node --check; tests/milestones, streaks, recap, programs, smoke all pass; Playwright 390x844 with seeded history, reviewed screenshots (2 of 5 earned, layout clean, text large), zero console errors, badgesSeen saved.
+- Next: Reminders she controls (.ics calendar + Today nudge). Owner items: none.
+
