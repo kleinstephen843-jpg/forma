@@ -90,6 +90,7 @@ export function Player() {
         <h1 style="font-size:1.75rem">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
+        ${s.settings.gentle && meta.gentle && html`<div class="small mt8" style="color:var(--ink-2)"><b>Gentle:</b> ${meta.gentle.how}</div>`}
         <button class="link mt8" onClick=${() => setInfo(meta)}>How to do it ›</button>
       </div>
     </div>

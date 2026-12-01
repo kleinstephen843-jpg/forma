@@ -58,6 +58,11 @@ export function Profile({ params = {} }) {
     <div class="section-title"><h2>Settings</h2></div>
     <div class="card" style="padding:4px 16px">
       <${Row} icon="ruler" label="Units" value=${p.units === 'metric' ? 'Kilograms & centimeters' : 'Pounds & feet/inches'} onClick=${() => setSheet('units')} />
+      <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!!s.settings.gentle}
+        onClick=${() => store.update((st) => { st.settings.gentle = !st.settings.gentle; })}>
+        <span class="grow"><b>Gentle mode</b><div class="small">Show easier chair or wall versions first</div></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (s.settings.gentle ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (s.settings.gentle ? '25px' : '3px')}></span></span>
+      </button>
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
       <${Row} icon="info" label="About FORMA" value="Version and help" onClick=${() => setSheet('about')} />
       <${Row} icon="lock" label="Privacy" value=${signedIn() ? 'On this phone + your account backup' : 'Your data stays on this phone'} onClick=${() => setSheet('privacy')} />

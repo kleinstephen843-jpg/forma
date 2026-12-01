@@ -53,6 +53,8 @@ function ex(id, name, kind, primary, secondary, equipment, level, about, steps, 
   return { id, name, kind, unit: kind === 'hold' ? 'sec' : 'reps', primary, secondary, equipment, level, about, steps, tips, easier, harder, dose };
 }
 
+import { GENTLE } from './gentle.js';
+
 export const EXERCISES = [
   // ---------- CORE ----------
   ex('crunch', 'Crunches', 'core', ['abs'], [], ['mat'], 'beginner',
@@ -357,6 +359,8 @@ export function hasEquipment(ex, owned) {
   const have = new Set(['none', 'mat', 'step', 'chair', ...owned]);
   return ex.equipment.every((q) => have.has(q));
 }
+
+for (const e of EXERCISES) { const g = GENTLE[e.id]; if (g) e.gentle = { how: g[0], cue: g[1] }; }
 
 export function youtubeUrl(ex) {
   return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.name + ' exercise proper form');

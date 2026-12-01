@@ -82,3 +82,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Home ring now says "calories left" / "calories past goal" (no "kcal over"). "Records/Personal records/PR" became "Personal bests" (Progress, Player summary) with a new ⓘ tip; the rest-timer overlay got a "Rest" ⓘ tip (white icon on the dark overlay). Reviewed remaining screens (planner, workouts, profile, premiumui, accountui) for jargon and guilt words; nothing else needed changing.
 - Verified: node --check on changed JS; tests/smoke.mjs passes, zero console errors; reviewed Progress screenshot at 390x844 (Personal bests + ⓘ look fine). sw.js -> forma-v22.
 - Next: Gentle version for every exercise. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 1 Gentle versions
+- Added gentle chair/wall/supported versions + cue for all 55 exercises (js/data/gentle.js, attached as ex.gentle). New Gentle mode switch in Profile (settings.gentle, optional field, no data migration). Exercise sheet shows the gentle box first when on (a short line otherwise); Player shows the gentle version under the title when on.
+- Verified: node --check on changed JS; tests/smoke.mjs passes, zero console errors; reviewed Profile toggle and exercise-sheet screenshots at 390x844 (toggle row 56px tall). sw.js -> forma-v24, gentle.js added to SHELL.
+- Next: Safety basics. Owner items: none.

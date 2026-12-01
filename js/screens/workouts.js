@@ -125,6 +125,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
   const dose = ex.dose[level];
   const added = s.draft?.exercises.some((x) => x.exId === ex.id);
   const unit = ex.unit === 'sec' ? 'sec' : 'reps';
+  const gentleOn = !!s.settings.gentle;
 
   function add() {
     store.update((st) => {
@@ -150,6 +151,8 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
     <a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a real-person video</a>
     <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>
 
+    ${gentleOn && ex.gentle && html`<div class="notice info mt12" id="gentle-box"><${Icon} name="heart" size=${18} /><div><b>Gentle version:</b> ${ex.gentle.how}<div class="small mt8">${ex.gentle.cue}</div></div></div>`}
+
     <h3 class="mt16" style="margin-bottom:10px">Your level</h3>
     <${Seg} value=${level} onChange=${setLevel} options=${LEVELS} />
     <div class="row between mt12"><span class="small">A good amount for your level</span><${InfoTip} id="reps" label="sets and reps" /></div>
@@ -161,6 +164,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
     ${level === 'beginner' && html`<div class="notice info mt12"><${Icon} name="heart" size=${18} /><div><b>Make it easier:</b> ${ex.easier}</div></div>`}
     ${level === 'advanced' && html`<div class="notice warn mt12"><${Icon} name="flame" size=${18} /><div><b>Make it harder:</b> ${ex.harder}</div></div>`}
 
+    ${!gentleOn && ex.gentle && html`<p class="small"><b>Gentle version:</b> ${ex.gentle.how} <span style="color:var(--ink-2)">${ex.gentle.cue}</span></p>`}
     <h3 class="mt24" style="margin-bottom:12px">How to do it</h3>
     <ol class="steps">${ex.steps.map((st) => html`<li>${st}</li>`)}</ol>
     <h3 class="mt8" style="margin-bottom:8px">Form tips</h3>
