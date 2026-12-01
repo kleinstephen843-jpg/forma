@@ -91,8 +91,8 @@ export function Profile({ params = {} }) {
       <p><b>How the food scanner works.</b> When you scan a meal, an AI makes its best guess at what is on the plate. It can be off, so every guess is yours to check and change before you save it.</p>
       <p><b>Where your data lives.</b> Your diary, workouts, weight and photos are saved on this phone. Nobody else can see them.</p>
       <p><b>Not medical advice.</b> FORMA is a wellness app. Talk to your doctor before starting a new exercise or eating plan.</p>
-      <!-- TODO-OWNER: replace hello@forma.example with a real contact email -->
-      <p><b>Say hello.</b> Questions or ideas? <a href="mailto:hello@forma.example">hello@forma.example</a></p>
+      <!-- TODO-OWNER: at launch, replace this line with a real contact email link -->
+      <p><b>Say hello.</b> Questions or ideas? Tell the person who set up FORMA for you. They’d love to hear it.</p>
       <hr style="border:0;border-top:1px solid var(--line);margin:16px 0" />
       <p class="small">FORMA · v1.1. If something ever looks wrong, close and reopen FORMA first.</p>
       <p class="tiny">${lastError() ? 'Last problem this session: ' + lastError().message : 'No problems this session.'}</p>
