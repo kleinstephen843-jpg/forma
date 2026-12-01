@@ -1,7 +1,7 @@
 // PROGRESS: weight, consistency, calories & protein, personal records, measurements, photos.
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
-import { Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
+import { InfoTip, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
 import { LineChart, BarChart } from '../charts.js';
 import {
   ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
@@ -50,7 +50,7 @@ export function Progress({ params = {} }) {
     <div class="grid3">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${workoutStreakWeeks(s)}</div><div class="l">Week streak</div></div></div>
-      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Records</div></div></div>
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
     </div>
 
     <!-- Weight -->
@@ -89,7 +89,7 @@ export function Progress({ params = {} }) {
     </div>
 
     <!-- PRs -->
-    <div class="section-title"><h2>Personal records</h2></div>
+    <div class="section-title"><h2>Personal bests <${InfoTip} id="pr" /></h2></div>
     <div class="card" style="padding:6px 16px">
       ${!prs.length && html`<div class="empty"><div class="em">🏆</div>Enter the weight you use during workouts and your best lifts will show up here.</div>`}
       ${prs.map((p) => html`<div class="list-item"><span class="thumb" style="background:#F7EDD5;color:#8D6A1F"><${Icon} name="trophy" size=${20} /></span>

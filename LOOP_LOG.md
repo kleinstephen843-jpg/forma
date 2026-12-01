@@ -77,3 +77,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Added COPY.md (voice, word swaps, explain-in-place rules). New InfoTip (ⓘ, 48px tap target) in js/ui.js opening a short sheet; tips for macros, protein, carbs, reps/sets, calories placed on Nutrition, exercise sheet, Player and Daily targets. Reworded onboarding calorie note (no "maintenance/deficit"), targets sheet, scanner and paywall lines.
 - Verified: node --check on changed JS; tests/smoke.mjs passes, zero console errors; reviewed exercise sheet, Nutrition and Player screenshots at 390x844 (ⓘ visible; in the Player it wraps to its own line, acceptable). sw.js -> forma-v21.
 - Next: copy pass part 2 (remaining screens), then Gentle versions. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 1 copy pass, part 2
+- Home ring now says "calories left" / "calories past goal" (no "kcal over"). "Records/Personal records/PR" became "Personal bests" (Progress, Player summary) with a new ⓘ tip; the rest-timer overlay got a "Rest" ⓘ tip (white icon on the dark overlay). Reviewed remaining screens (planner, workouts, profile, premiumui, accountui) for jargon and guilt words; nothing else needed changing.
+- Verified: node --check on changed JS; tests/smoke.mjs passes, zero console errors; reviewed Progress screenshot at 390x844 (Personal bests + ⓘ look fine). sw.js -> forma-v22.
+- Next: Gentle version for every exercise. Owner items: none.

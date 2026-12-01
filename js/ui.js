@@ -114,6 +114,8 @@ export const TIPS = {
   protein: ['Why protein?', 'Protein helps your body keep and build muscle, which matters more as we get older. Spreading it across the day, a little at each meal, works well.'],
   carbs: ['What are carbs?', 'Carbs are your body\u2019s main fuel: fruit, grains, beans, potatoes and more. Choosing whole, fiber-rich ones tends to keep you fuller longer.'],
   reps: ['What are reps and sets?', 'A rep is one time doing a move, like one sit down and stand up. A set is a group of reps, followed by a rest. \u201c3 sets of 10\u201d means 10 reps, rest, three times.'],
+  pr: ['What is a personal best?', 'A personal best is the most weight you have lifted in a move so far. Beating it is a lovely thing to notice, but a steady week matters just as much.'],
+  rest: ['Why rest?', 'Resting between sets lets your muscles catch their breath so the next set feels good. Take the full time, or skip it when you feel ready.'],
   calories: ['What is a calorie target?', 'Calories are the energy in food. Your target is a gentle guide based on your body and goal. It is an estimate, not a test. Some days will be higher and some lower.'],
 };
 export function InfoTip({ id, label }) {

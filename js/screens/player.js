@@ -169,7 +169,7 @@ function RestOverlay({ until, total, label, onAdd, onSkip }) {
   }, [over]);
   if (over) return null;
   return html`<div class="rest-overlay" role="timer" aria-live="polite">
-    <div class="eyebrow" style="color:rgba(255,255,255,.75)">Rest</div>
+    <div class="eyebrow" style="color:rgba(255,255,255,.75)">Rest <${InfoTip} id="rest" /></div>
     <${RestRing} left=${(until - now) / 1000} total=${total} />
     <div class="center" style="color:rgba(255,255,255,.85)">${label}</div>
     <div class="row gap8">
@@ -251,7 +251,7 @@ function Summary({ a, units }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>
     </div>
     ${prs.length > 0 && html`<div class="card mt12" style="background:#FFF8EA">
-      <div class="row"><span style="font-size:1.5rem">🏆</span><h3>New personal record${prs.length > 1 ? 's' : ''}!</h3></div>
+      <div class="row"><span style="font-size:1.5rem">🏆</span><h3>New personal best${prs.length > 1 ? 's' : ''}!</h3></div>
       ${prs.map((p) => html`<div class="row between mt8"><span>${p.name}</span><span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>`}
     <div class="card mt12">

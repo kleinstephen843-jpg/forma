@@ -2,7 +2,7 @@
 import { html } from '../lib.js';
 import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
-import { Icon, Ring, MacroBar } from '../ui.js';
+import { Icon, Ring, MacroBar, InfoTip } from '../ui.js';
 import {
   ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays,
   DOW, fmtDate, r0, workoutStreakWeeks, weightOut, wUnit, fmtDuration,
@@ -39,7 +39,7 @@ export function Home() {
       <div class="row mt12" style="gap:18px">
         <${Ring} value=${tot.calories} max=${t.calories} size=${138} stroke=${13} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
           <div><div class="big-num" style="font-size:1.875rem">${Math.abs(r0(left)).toLocaleString()}</div>
-          <div class="tiny">${left < 0 ? 'kcal over' : 'kcal left'}</div></div>
+          <div class="tiny">${left < 0 ? 'calories past goal' : 'calories left'}</div></div>
         </${Ring}>
         <div class="col grow" style="gap:10px">
           <div class="row between"><span class="small">Eaten</span><b>${r0(tot.calories).toLocaleString()}</b></div>
