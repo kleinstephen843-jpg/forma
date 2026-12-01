@@ -34,7 +34,7 @@ function App() {
 
   const Screen = { home: Home, nutrition: Nutrition, workouts: Workouts, progress: Progress, profile: Profile }[route.tab] || Home;
   return html`
-    <main key=${route.tab}><${Screen} params=${route.params} /></main>
+    <main key=${route.tab + JSON.stringify(route.params || {})}><${Screen} params=${route.params} /></main>
     <nav class="tabbar" aria-label="Main">
       ${TABS.map((t) => html`<button class=${'tab' + (route.tab === t.id ? ' on' : '')}
           aria-current=${route.tab === t.id ? 'page' : null} onClick=${() => nav.go(t.id)}>

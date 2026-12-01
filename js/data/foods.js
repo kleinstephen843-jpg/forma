@@ -197,10 +197,16 @@ export function searchFoods(q, limit = 30) {
     // Words found in the food's own name count extra (category-only matches rank lower)
     for (const w of qw) if (f._nw.includes(w)) score += 1.5;
     if (f._nw[0] && qw.includes(f._nw[0])) score += 4;
-    if (f._n === qn) score += 30;
-    else if (f._n.startsWith(qn)) score += 15;
-    else if (f._a && f._a.split(' ').includes(qn)) score += 8;
-    else if (f._n.includes(qn)) score += 6;
+    // Compare against both what was typed and its singular form ("eggs" -> "egg")
+    const qs = qw.join(' ');
+    if (f._n === qn || f._n === qs) score += 30;
+    else if (f._n.startsWith(qn) || f._n.startsWith(qs)) score += 15;
+    else if (f._a && (f._a.split(' ').includes(qn) || f._a.split(' ').includes(qs))) score += 8;
+    else if (f._n.includes(qn) || f._n.includes(qs)) score += 6;
+    // The plain staple first: "Egg, large" for "egg", "Apple" for "apples"
+    const head = norm(f.name.split(',')[0]);
+    if (head === qn || head === qs) score += 12;
+    if (f.category === BASE_CAT) score += 3;
     // Prefer short names (the plain food) and the everyday list over restaurant items on ties
     score -= f._n.length / 100;
     if (f.category === 'Restaurants') score -= 0.5;
