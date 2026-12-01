@@ -259,7 +259,7 @@ function ServingSheet({ food, onBack, onSave, onClose }) {
       <div class="divider"></div>
       <div class="grid2" style="grid-template-columns:repeat(4,1fr);text-align:center">
         <div><div class="stat"><div class="n" style="font-size:22px">${v.calories}</div><div class="l">kcal</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:22px;color:var(--protein)">${r0(v.protein)}</div><div class="l">protein</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:22px;color:var(--protein-text)">${r0(v.protein)}</div><div class="l">protein</div></div></div>
         <div><div class="stat"><div class="n" style="font-size:22px;color:#B38A2E">${r0(v.carbs)}</div><div class="l">carbs</div></div></div>
         <div><div class="stat"><div class="n" style="font-size:22px;color:var(--fat)">${r0(v.fat)}</div><div class="l">fat</div></div></div>
       </div>

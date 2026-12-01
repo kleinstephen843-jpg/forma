@@ -62,3 +62,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Fixed smoke test failure: account.js called the live server /auth/config from localhost (CORS console error). It now skips that on localhost unless a dev API is set. Real phones unaffected.
 - Verified: node --check; tests/smoke.mjs all pass with zero console errors; forced a render crash in Playwright (profile fields nulled) and reviewed the screenshot of the friendly card. sw.js -> forma-v17, errors.js in SHELL.
 - Next: Phase 1 accessibility/readability pass. Owner items: worker redeploy from run 2 still pending (not needed until launch).
+
+## Run — 2026-12-01 (UTC) Phase 1 accessibility pass
+- css/app.css: font sizes to rem (honors text size), small/tiny/labels raised to 14-15px, body 17px/1.5, icon buttons, segmented, stepper, small buttons, set-check all >=48px, chip.sm and portion chips taller, muted color darkened for AA, protein-colored text darkened, :focus-visible outlines. index.html: removed maximum-scale=1 (double-tap zoom still off via touch-action).
+- Verified: tests/smoke.mjs passes with zero console errors; reviewed home, workouts, player screenshots at 390x844. sw.js -> forma-v19.
+- Next: plain-language copy pass (COPY.md). Owner items: none.

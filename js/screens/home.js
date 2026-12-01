@@ -45,7 +45,7 @@ export function Home() {
           <div class="row between"><span class="small">Eaten</span><b>${r0(tot.calories).toLocaleString()}</b></div>
           <div class="row between"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
           <div class="divider" style="margin:2px 0"></div>
-          <div class="row between"><span class="small">Protein</span><b style="color:var(--protein)">${r0(tot.protein)}g</b></div>
+          <div class="row between"><span class="small">Protein</span><b style="color:var(--protein-text)">${r0(tot.protein)}g</b></div>
         </div>
       </div>
       <div class="row mt16" style="gap:14px">

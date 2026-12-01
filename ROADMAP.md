@@ -99,7 +99,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Add a top-level error boundary that shows a friendly "Something went wrong. Your data is safe. [Reload]" card instead of a blank screen, and records the last error in memory for the Profile → About screen. (done 2026-12-01)
 
 ## Phase 1: "Made for me": readability, tone and trust
-- [ ] Accessibility and readability pass on every screen:
+- [x] Accessibility and readability pass on every screen (done 2026-12-01; all font sizes now rem so iOS text size is respected, min text 14px, tap targets 48px, muted text darkened to #5C6762, protein text darkened, focus-visible outlines, pinch-zoom no longer blocked; follow-up: rem-ify inline px font sizes in js/screens, check large-text layouts):
   - body text ≥ 17px, line-height ≥ 1.45
   - tap targets ≥ 48px
   - AA contrast (check sage and peach text on cream; darken if needed)
@@ -239,3 +239,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Accounts added (email 6-digit code, no passwords; data backup + sync between devices; Premium follows the account). Code in js/account.js, js/screens/accountui.js and server/worker.js. Hidden until the owner buys a domain, sets up Resend and adds RESEND_API_KEY + MAIL_FROM (server/SETUP.md step 6). Photos are not synced. Do not change the sign-in method without the owner.
 - 2026-12-01: Owner: FORMA stays private for Mom until it is perfected. No domain, accounts or public launch yet. The later launch target is the iPhone App Store plus a domain. Product-quality phases come first; Premium and growth phases wait.
 - 2026-12-01: Error boundary lives in js/errors.js (ErrorBoundary + lastError()); Profile has a small "About FORMA" sheet showing the last error. accountsEnabled() skips the live server on localhost so tests have no CORS console errors.
+- 2026-12-01: Accessibility pass: --muted now #5C6762 (AA on cream); --protein-text #AE4F38 for coloured numbers; all CSS font sizes in rem; viewport no longer has maximum-scale=1.
