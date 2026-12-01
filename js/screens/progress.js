@@ -78,13 +78,13 @@ export function Progress({ params = {} }) {
     <!-- Nutrition -->
     <div class="section-title"><h2>Calories</h2><span class="small">last 14 days</span></div>
     <div class="card">
-      <div class="row between"><div><div class="tiny">Average on logged days</div><b style="font-size:20px">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
+      <div class="row between"><div><div class="tiny">Average on logged days</div><b style="font-size:1.25rem">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
         <span class="tag gray">${logged.length} days logged</span></div>
       <div class="mt12"><${BarChart} bars=${cal} target=${t.calories} /></div>
     </div>
     <div class="section-title"><h2>Protein</h2><span class="small">last 14 days</span></div>
     <div class="card">
-      <div><div class="tiny">Average on logged days</div><b style="font-size:20px">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
+      <div><div class="tiny">Average on logged days</div><b style="font-size:1.25rem">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
       <div class="mt12"><${BarChart} bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" /></div>
     </div>
 

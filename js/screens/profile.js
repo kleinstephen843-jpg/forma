@@ -41,7 +41,7 @@ export function Profile({ params = {} }) {
 
     <div class="section-title"><h2>Daily targets</h2><button class="link" onClick=${() => setSheet('targets')}>Adjust</button></div>
     <div class="card">
-      <div class="row between"><span class="small">Calories</span><b style="font-size:20px">${t.calories.toLocaleString()} kcal</b></div>
+      <div class="row between"><span class="small">Calories</span><b style="font-size:1.25rem">${t.calories.toLocaleString()} kcal</b></div>
       <div class="grid3 mt12 center">
         <div><div class="tiny">Protein</div><b style="color:var(--protein-text)">${t.protein} g</b></div>
         <div><div class="tiny">Carbs</div><b style="color:#B38A2E">${t.carbs} g</b></div>

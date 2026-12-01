@@ -76,8 +76,8 @@ export function Onboarding() {
       key: 'welcome', valid: true, render: () => html`
         <div class="center" style="padding-top:8vh">
           <img src="icons/icon.svg" alt="" width="96" height="96" style="margin:0 auto 22px;border-radius:24px;box-shadow:var(--shadow)" />
-          <h1 style="font-size:40px">Welcome to FORMA</h1>
-          <p class="sub" style="font-size:17px;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about a minute.</p>
+          <h1 style="font-size:2.5rem">Welcome to FORMA</h1>
+          <p class="sub" style="font-size:1.0625rem;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about a minute.</p>
           <div class="notice info mt24" style="text-align:left"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
         </div>`,
     },
@@ -146,7 +146,7 @@ export function Onboarding() {
       render: () => html`
         <div class="hero-card">
           <div class="small">Daily calories</div>
-          <div class="big-num" style="font-size:48px;margin:6px 0">${t.calories.toLocaleString()}</div>
+          <div class="big-num" style="font-size:3rem;margin:6px 0">${t.calories.toLocaleString()}</div>
           <div class="small">Maintenance is about ${t.tdee.toLocaleString()} kcal/day for you.
             ${f.goal === 'lose' ? ' This is a gentle deficit.' : f.goal === 'muscle' ? ' This includes a small surplus to build muscle.' : ''}</div>
         </div>
@@ -155,7 +155,7 @@ export function Onboarding() {
             <div class="card center" style="padding:14px 8px"><div class="small">${l}</div>
               <div class="stat"><span class="n" style=${`color:${c}`}>${v}</span><span class="small">g</span></div></div>`)}
         </div>
-        <div class="card tint mt12"><div class="row"><span style="font-size:24px">🗓️</span>
+        <div class="card tint mt12"><div class="row"><span style="font-size:1.5rem">🗓️</span>
           <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${f.workoutDays.map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
         <p class="tiny mt16">Targets use the Mifflin-St Jeor formula and your activity level. They’re a starting point, not medical advice — check with your doctor if you have health conditions.</p>`,
     },

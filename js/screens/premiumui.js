@@ -21,7 +21,7 @@ export function Paywall({ onManual, compact = false }) {
 
   if (!premiumConfigured()) {
     return html`<div class="drop mt12">
-      <div style="font-size:44px">✨</div>
+      <div style="font-size:2.75rem">✨</div>
       <h3 class="mt8">AI meal scanning is coming soon</h3>
       <p class="small" style="margin:6px 0 18px">FORMA Premium isn’t available yet. You can still log food by searching or typing it in.</p>
       ${onManual && html`<button class="btn block" onClick=${onManual}><${Icon} name="search" size=${20} /> Search or type food instead</button>`}
@@ -40,7 +40,7 @@ export function Paywall({ onManual, compact = false }) {
   }
 
   return html`<div class="card mt12" style="background:linear-gradient(160deg,#FFF8F3,#FBEAE1);box-shadow:none">
-    <div class="row"><span style="font-size:30px">✨</span><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div>
+    <div class="row"><span style="font-size:1.875rem">✨</span><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div>
       <h2 style="margin-top:2px">Scan meals with AI</h2></div></div>
     ${!compact && html`<div class="mt12">
       ${['Snap a photo, get calories & macros in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in Profile'].map((t) => html`
@@ -104,7 +104,7 @@ export function PremiumPanel() {
   }
   const label = p.status === 'free' ? 'Free access' : p.status === 'trialing' ? 'Free trial' : p.plan === 'year' ? 'Yearly plan' : 'Monthly plan';
   return html`<div class="card">
-    <div class="row between"><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:30px">✨</span></div>
+    <div class="row between"><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:1.875rem">✨</span></div>
     <div class="small mt8">
       ${p.status === 'free' && 'You have full Premium access with a private code.'}
       ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then ${p.plan === 'year' ? `${usd(PRICES.yearIntro)} for the first year, then ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}.`}`}

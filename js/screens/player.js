@@ -87,7 +87,7 @@ export function Player() {
         ? html`<div style="width:140px;flex:none"><${ExerciseDemo} exId=${ex.exId} key=${ex.exId} small=${true} /></div>`
         : html`<div style="width:86px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
       <div class="grow">
-        <h1 style="font-size:28px">${ex.name}</h1>
+        <h1 style="font-size:1.75rem">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         <button class="link mt8" onClick=${() => setInfo(meta)}>How to do it ›</button>
@@ -116,7 +116,7 @@ export function Player() {
     <div style="flex:1"></div>
     ${next
       ? html`<div class="card flat mt16 row"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow ellipsis">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
-      : html`<div class="card flat mt16 row"><span style="font-size:20px">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
+      : html`<div class="card flat mt16 row"><span style="font-size:1.25rem">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
     <div class="row mt12 gap8">
       <button class="icon-btn" aria-label="Previous exercise" disabled=${a.idx === 0} style=${a.idx === 0 ? 'opacity:.35' : ''} onClick=${() => go(a.idx - 1)}><${Icon} name="left" /></button>
       ${next
@@ -211,7 +211,7 @@ function RestRing({ left, total }) {
       <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="#fff" stroke-width=${stroke} stroke-linecap="round"
         stroke-dasharray=${c} stroke-dashoffset=${c * (1 - pct)} style="transition:stroke-dashoffset .5s linear" />
     </svg>
-    <div class="ring-label"><div style="font-family:var(--serif);font-size:64px;font-variant-numeric:tabular-nums">${fmtClock(Math.min(total, Math.ceil(left)))}</div></div>
+    <div class="ring-label"><div style="font-family:var(--serif);font-size:4rem;font-variant-numeric:tabular-nums">${fmtClock(Math.min(total, Math.ceil(left)))}</div></div>
   </div>`;
 }
 
@@ -241,8 +241,8 @@ function Summary({ a, units }) {
 
   return html`<div class="player" style="justify-content:flex-start">
     <div class="center" style="padding-top:6vh">
-      <div style="font-size:64px">🎉</div>
-      <h1 style="font-size:36px">Well done!</h1>
+      <div style="font-size:4rem">🎉</div>
+      <h1 style="font-size:2.25rem">Well done!</h1>
       <p class="sub">You finished <b>${a.name}</b></p>
     </div>
     <div class="grid3 mt24">
@@ -251,7 +251,7 @@ function Summary({ a, units }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>
     </div>
     ${prs.length > 0 && html`<div class="card mt12" style="background:#FFF8EA">
-      <div class="row"><span style="font-size:24px">🏆</span><h3>New personal record${prs.length > 1 ? 's' : ''}!</h3></div>
+      <div class="row"><span style="font-size:1.5rem">🏆</span><h3>New personal record${prs.length > 1 ? 's' : ''}!</h3></div>
       ${prs.map((p) => html`<div class="row between mt8"><span>${p.name}</span><span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>`}
     <div class="card mt12">

@@ -69,7 +69,7 @@ export function Nutrition({ params = {} }) {
     <div class="card mt12">
       <div class="row" style="gap:18px">
         <${Ring} value=${tot.calories} max=${t.calories} size=${132} stroke=${12} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
-          <div><div class="big-num" style="font-size:28px">${Math.abs(r0(left)).toLocaleString()}</div><div class="tiny">${left < 0 ? 'over' : 'remaining'}</div></div>
+          <div><div class="big-num" style="font-size:1.75rem">${Math.abs(r0(left)).toLocaleString()}</div><div class="tiny">${left < 0 ? 'over' : 'remaining'}</div></div>
         </${Ring}>
         <div class="col grow" style="gap:8px">
           <div class="row between"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
@@ -258,10 +258,10 @@ function ServingSheet({ food, onBack, onSave, onClose }) {
         <${Stepper} value=${qty} step=${0.25} min=${0.25} max=${20} onChange=${setQty} ariaLabel="servings" /></div>
       <div class="divider"></div>
       <div class="grid2" style="grid-template-columns:repeat(4,1fr);text-align:center">
-        <div><div class="stat"><div class="n" style="font-size:22px">${v.calories}</div><div class="l">kcal</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:22px;color:var(--protein-text)">${r0(v.protein)}</div><div class="l">protein</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:22px;color:#B38A2E">${r0(v.carbs)}</div><div class="l">carbs</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:22px;color:var(--fat)">${r0(v.fat)}</div><div class="l">fat</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem">${v.calories}</div><div class="l">kcal</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--protein-text)">${r0(v.protein)}</div><div class="l">protein</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:#B38A2E">${r0(v.carbs)}</div><div class="l">carbs</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--fat)">${r0(v.fat)}</div><div class="l">fat</div></div></div>
       </div>
     </div>
     <button class="btn block mt16" onClick=${() => onSave(qty)}>Add to diary</button>
@@ -394,7 +394,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     ${!keyOk && html`<${Paywall} onManual=${manual} />`}
 
     ${keyOk && !photo && html`<div class="drop mt12">
-      <div style="font-size:44px">📸</div>
+      <div style="font-size:2.75rem">📸</div>
       <h3 class="mt8">Snap your plate</h3>
       <p class="small" style="margin:6px 0 18px">Take the photo from above, in good light, with the whole plate in view.</p>
       <div class="grid2">
@@ -433,7 +433,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
         <${Icon} name="plus" size=${18} /> Add a missing item</button>
 
       <div class="card tint mt16">
-        <div class="row between"><b>Estimated total</b><b style="font-size:20px">≈ ${r0(totals.calories)} kcal</b></div>
+        <div class="row between"><b>Estimated total</b><b style="font-size:1.25rem">≈ ${r0(totals.calories)} kcal</b></div>
         <div class="small mt8" style="color:var(--sage-d)">${r0(totals.protein)}g protein · ${r0(totals.carbs)}g carbs · ${r0(totals.fat)}g fat</div>
       </div>
       <div class="small mt16" style="font-weight:600;margin-bottom:6px">Add to</div>
@@ -456,7 +456,7 @@ function ScanItem({ x, onChange, onRemove }) {
         <div class="row mt8" style="gap:6px"><span class="conf" title=${x.confidence + ' confidence'}>${[1, 2, 3].map((i) => html`<i class=${i <= confN ? 'on' : ''}></i>`)}</span>
           <span class="tiny">${x.confidence} confidence</span></div>
       </div>
-      <div style="text-align:right"><b style="font-size:18px">≈${r0(x.calories * x.scale)}</b><div class="tiny">kcal</div></div>
+      <div style="text-align:right"><b style="font-size:1.125rem">≈${r0(x.calories * x.scale)}</b><div class="tiny">kcal</div></div>
     </div>
     <div class="small mt12" style="margin-bottom:6px">Portion size</div>
     <div class="portion-grid">

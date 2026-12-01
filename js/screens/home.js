@@ -38,7 +38,7 @@ export function Home() {
       <div class="row between"><h3>Today’s nutrition</h3><span class="link">Diary ›</span></div>
       <div class="row mt12" style="gap:18px">
         <${Ring} value=${tot.calories} max=${t.calories} size=${138} stroke=${13} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
-          <div><div class="big-num" style="font-size:30px">${Math.abs(r0(left)).toLocaleString()}</div>
+          <div><div class="big-num" style="font-size:1.875rem">${Math.abs(r0(left)).toLocaleString()}</div>
           <div class="tiny">${left < 0 ? 'kcal over' : 'kcal left'}</div></div>
         </${Ring}>
         <div class="col grow" style="gap:10px">
@@ -70,18 +70,18 @@ export function Home() {
     <!-- Today's workout -->
     <div class="section-title"><h2>Today’s workout</h2><a href="#" onClick=${(e) => { e.preventDefault(); nav.go('workouts', { tab: 'plan' }); }}>Plan ›</a></div>
     ${doneToday.length
-      ? html`<div class="card tint"><div class="row"><span style="font-size:30px">🎉</span>
+      ? html`<div class="card tint"><div class="row"><span style="font-size:1.875rem">🎉</span>
           <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
       : routine
         ? html`<div class="hero-card">
             <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#fff;margin-top:4px">${routine.name}</h2>
               <div class="small mt8">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
-              <span style="font-size:34px">💪</span></div>
+              <span style="font-size:2.125rem">💪</span></div>
             <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">${byId[x.exId]?.name}</span>`)}
               ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">+${routine.exercises.length - 4}</span>`}</div>
             <button class="btn white block mt16" onClick=${() => startWorkout(routine)}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
           </div>`
-        : html`<div class="card"><div class="row"><span style="font-size:30px">🌿</span>
+        : html`<div class="card"><div class="row"><span style="font-size:1.875rem">🌿</span>
             <div class="grow"><h3>Rest day</h3><div class="small">Nothing scheduled. A walk or stretch is always a good idea.</div></div></div>
             <div class="grid2 mt16">
               <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>
@@ -104,7 +104,7 @@ export function Home() {
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days logged</div></div></div>
     </div>
     ${needsBackup(s) && html`<div class="card peach mt16 row" style="padding:14px">
-      <span style="font-size:24px">💾</span>
+      <span style="font-size:1.5rem">💾</span>
       <div class="grow"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
       <button class="btn sm" onClick=${() => nav.go('profile', { open: 'backup' })}>Back up</button>
     </div>`}

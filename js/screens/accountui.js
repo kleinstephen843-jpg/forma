@@ -77,7 +77,7 @@ export function SignInSheet({ onClose, onDone }) {
       <p class="sub" style="margin-top:0">We sent a 6-digit code to <b>${email.trim()}</b>. It works for 10 minutes. Check your spam folder if you don’t see it.</p>
       <label class="field"><span>Code</span>
         <input class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"
-          style="font-size:28px;letter-spacing:8px;text-align:center" value=${code}
+          style="font-size:1.75rem;letter-spacing:8px;text-align:center" value=${code}
           onInput=${(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
           onKeyDown=${(e) => e.key === 'Enter' && code.length === 6 && !busy && check()} /></label>
       ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
