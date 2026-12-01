@@ -127,7 +127,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - [x] (done 2026-12-01) Quiz part 2: add a skip option to the remaining optional steps (experience, activity, equipment, diet); add a short 'why we ask' line under each question; check at 21px root font.
 - [x] (done 2026-12-01) Program generator in `js/programs.js`: from the quiz answers, build a **4-week plan** (2-4 workouts a week) using exercises that fit her equipment, avoid her trouble spots (or use gentle versions), and progress weekly (sets, reps or harder variants). Pure functions with unit-style tests in `tests/`.
 - [x] (done 2026-12-01) Program variety follow-up: in buildProgram, do not use the same move in two workouts of the same week when another allowed move exists (e.g. a 2-day body-weight plan currently repeats "superman"), and when a slot has no allowed move (e.g. push with wrists + shoulders + body-weight only) fill it with the next best slot (core/glute/balance) so short plans still have 3+ different moves. Add tests.
-- [ ] "Your plan is ready" reveal screen at the end of onboarding:
+- [x] (done 2026-12-01; premium offer deliberately omitted while private, only the plan and one Start button) "Your plan is ready" reveal screen at the end of onboarding:
   - her goal, a simple 4-week visual and this week's workouts
   - her calorie and protein targets explained in one line each
   - then the Premium offer. While paused it shows "Coming soon · Have a code?", and **"Continue free"** is always visible and equally easy.
@@ -250,3 +250,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Quiz answers are stored as optional profile fields: focus ('stronger'|'joints'|'tone'|'lose'|'energy'), trouble (['knees','back','shoulders','hips','wrists']), minutes (10-45), feeling. The programs.js generator should read these. The quiz still ends on the existing summary; the 'plan ready' reveal is a later task.
 - 2026-12-01: Quiz part 2: every optional step (focus, feeling, trouble, experience, activity, equipment, diet) has 'Skip this one'; skipping keeps defaults. A `WHY` map in onboarding.js gives each question a small ⓘ 'why we ask' line (.why in app.css).
 - 2026-12-01: programs.js pickFor borrows an unused move from FALLBACK slots (core, glute, single, ...) before repeating a move, so short plans stay varied.
+- 2026-12-01: Plan reveal screen has no Premium/'Coming soon' block (private stage, no sales copy); onboarding saves optional `plan` (4-week program + startedAt) in state, ready for plan follow-through.

@@ -61,9 +61,14 @@ async function main() {
   for (let i = 0; i < 2; i++) await cont(); // days, diet
   check(await page.evaluate(() => true), 'quiz steps done');
   await shot('onboarding-summary');
+  await cont();
+  await page.getByText(/Your plan is ready/).waitFor();
+  await page.waitForTimeout(600);
+  await shot('onboarding-plan');
   await page.getByRole('button', { name: /Start using FORMA/ }).click();
   await page.waitForSelector('nav.tabbar');
   check(await page.evaluate(() => !!JSON.parse(localStorage.getItem('unfold:v1')).profile), 'profile saved to unfold:v1');
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).plan?.weeks?.length === 4), 'plan saved (4 weeks)');
   check(await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('unfold:v1')).profile; return p.focus === 'joints' && p.trouble.includes('knees') && p.minutes === 30; }), 'quiz answers saved on profile');
 
   step('all 5 tabs');

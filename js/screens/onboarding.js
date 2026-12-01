@@ -4,6 +4,7 @@ import { store, uid } from '../store.js';
 import { Icon, NumInput, Seg } from '../ui.js';
 import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
+import { buildProgram } from '../programs.js';
 import { SignInSheet, useAccountsEnabled } from './accountui.js';
 
 export const EQUIP_OPTIONS = [
@@ -66,6 +67,7 @@ export function starterRoutine(profile) {
 }
 
 const WHY = {
+  plan: 'Built from your answers. Nothing is locked in: change anything later.',
   about: 'We use your age to estimate how much energy your body needs. Nothing else.',
   body: 'Height and weight help us set calorie and protein targets that fit you.',
   goal: 'Your goal shapes your calorie target. You can change it any time.',
@@ -218,6 +220,26 @@ export function Onboarding() {
           <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${f.workoutDays.map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
         <p class="tiny mt16">Targets use the Mifflin-St Jeor formula and your activity level. They’re a starting point, not medical advice — check with your doctor if you have health conditions.</p>`,
     },
+    {
+      key: 'plan', valid: true, title: `Your plan is ready, ${f.name.trim() || 'friend'}`,
+      sub: `A gentle 4-week start${f.focus ? ': ' + (FOCUS.find((x) => x.id === f.focus) || {}).label.toLowerCase() : ''}.`,
+      render: () => {
+        const prog = buildProgram(profile);
+        const w1 = prog.weeks[0];
+        const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
+        return html`
+          <div class="grid2" style="gap:8px">${prog.weeks.map((w) => html`
+            <div class=${'card' + (w.week === 1 ? ' tint' : '')} style="padding:12px;margin:0">
+              <div class="small"><b>Week ${w.week}</b>${w.week === 1 ? ' · this week' : ''}</div>
+              <div class="small" style="margin-top:4px">${w.note}</div></div>`)}</div>
+          <h2 style="margin:22px 0 8px">This week</h2>
+          ${w1.workouts.map((wk, i) => html`<div class="card mt8"><b>${wk.name}</b>
+            <div class="small" style="margin-top:4px">${wk.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
+            <div class="tiny" style="margin-top:6px">${wk.exercises.length} moves · about ${prog.minutes} min${f.workoutDays[i] != null ? ' · ' + DOW[[...f.workoutDays].sort()[i]] : ''}</div></div>`)}
+          <div class="card mt12"><div class="small"><b>${t.calories.toLocaleString()} calories</b> a day is your starting point, based on your body and goal.</div>
+            <div class="small" style="margin-top:8px"><b>${t.protein} g protein</b> a day helps you keep and build strength.</div></div>`;
+      },
+    },
   ];
   const cur = steps[step];
   const last = step === steps.length - 1;
@@ -229,6 +251,7 @@ export function Onboarding() {
       s.targets = { auto: true, ...suggestTargets(profile) };
       s.weights = [{ date: ymd(), kg: profile.weightKg }];
       s.routines = [routine];
+      s.plan = { ...buildProgram(profile), startedAt: Date.now() };
       s.schedule = { weekly: Object.fromEntries(profile.workoutDays.map((d) => [d, routine.id])), dates: {} };
     });
   }

@@ -123,3 +123,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - programs.js: when a slot has no unused allowed move, it now borrows a fresh one from neighbouring slots (FALLBACK order) before repeating. 2-day body-weight plan no longer repeats "superman"; wrists+shoulders+no equipment still gives 3+ different moves. 6 new checks in tests/programs.mjs.
 - Verified: node --check; tests/programs.mjs all pass; tests/smoke.mjs passes, zero console errors. No UI change, so no screenshots. sw.js -> forma-v33.
 - Next: "Your plan is ready" reveal screen. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 2 "Your plan is ready" reveal
+- Onboarding gets a final step after the targets summary: 4-week visual (Week 1 highlighted), this week's workouts with move names, minutes and day, one-line calorie and protein explanations. Finishing saves an optional `plan` field (buildProgram output + startedAt) next to the unchanged starter routine; unfold:v1 shape otherwise untouched. No Premium block (private stage).
+- Verified: node --check; tests/smoke.mjs all pass (extended: plan step and saved plan), zero console errors; tests/programs.mjs pass; reviewed 390x844 onboarding-plan screenshot (caught and fixed a mid-fade capture by waiting). sw.js -> forma-v34.
+- Next: Home card "Get your 4-week plan" for existing users. Owner items: none.
