@@ -1,7 +1,7 @@
 // FORMA Premium server: a Cloudflare Worker.
 //
 // It does three things:
-//   1. Sells "FORMA Premium" through Stripe Checkout: $28/month or $280/year, with a 7-day free trial.
+//   1. Sells "FORMA Premium" through Stripe Checkout: $19.99/month or $109.99/year ($64.99 first year), with a 7-day free trial.
 //   2. Gives each subscriber (or holder of a private free code) a signed access token.
 //   3. Runs the AI meal scan with Claude using YOUR Anthropic key, so app users never need their own.
 //
@@ -21,9 +21,26 @@
 
 const MODEL = 'claude-opus-5-5';
 const PLANS = {
-  month: { amount: 2800, interval: 'month', label: 'FORMA Premium (monthly)' },
-  year: { amount: 28000, interval: 'year', label: 'FORMA Premium (yearly)' },
+  month: { amount: 1999, interval: 'month', label: 'FORMA Premium (monthly)' },
+  // Yearly is $109.99; new members pay $64.99 for their first year (a $45.00 discount).
+  year: { amount: 10999, interval: 'year', label: 'FORMA Premium (yearly)', introOff: 4500 },
 };
+// The discount lasts 12 months from signup, which covers the free trial and the first paid year,
+// so the renewal one year later is charged the regular price.
+const FIRST_YEAR_COUPON = 'forma-first-year-4500';
+
+/** Make sure the first-year coupon exists in Stripe (created once, then reused). */
+async function ensureFirstYearCoupon(env) {
+  const res = await fetch('https://api.stripe.com/v1/coupons/' + FIRST_YEAR_COUPON, {
+    headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY },
+  });
+  if (res.ok) return FIRST_YEAR_COUPON;
+  await stripe(env, 'POST', '/coupons', {
+    id: FIRST_YEAR_COUPON, name: 'First year $64.99', amount_off: PLANS.year.introOff, currency: 'usd',
+    duration: 'repeating', duration_in_months: 12,
+  });
+  return FIRST_YEAR_COUPON;
+}
 const TRIAL_DAYS = 7;
 const MAX_IMAGE_BYTES = 4_000_000;
 
@@ -109,12 +126,16 @@ async function checkout(env, { plan, claimId }) {
   const p = PLANS[plan];
   if (!p || !/^[a-z0-9]{16,64}$/.test(claimId || '')) throw new HttpError(400, 'bad_request', 'Invalid request.');
   const app = env.APP_URL;
+  // Stripe doesn't allow a preset discount and customer promo codes together, so pick one.
+  const offer = p.introOff
+    ? { discounts: { 0: { coupon: await ensureFirstYearCoupon(env) } } }
+    : { allow_promotion_codes: 'true' };
   const session = await stripe(env, 'POST', '/checkout/sessions', {
     mode: 'subscription',
     line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: p.amount, recurring: { interval: p.interval }, product_data: { name: p.label } } } },
     subscription_data: { trial_period_days: TRIAL_DAYS, metadata: { app: 'forma' } },
     payment_method_collection: 'always',
-    allow_promotion_codes: 'true',
+    ...offer,
     client_reference_id: claimId,
     success_url: `${app}?premium=success#profile`,
     cancel_url: `${app}?premium=cancel#profile`,

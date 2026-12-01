@@ -8,7 +8,7 @@ import {
 } from '../premium.js';
 import { fmtDate, ymd } from '../calc.js';
 
-const savings = PRICES.month * 12 - PRICES.year;
+const usd = (n) => '$' + n.toFixed(2);
 const fmtDay = (ms) => (ms ? fmtDate(ymd(new Date(ms))) : '');
 
 /** Sales card shown where a Premium feature is needed. */
@@ -50,13 +50,13 @@ export function Paywall({ onManual, compact = false }) {
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
     <div class="grid2 mt16">
       <button class=${'option' + (plan === 'year' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('year')}>
-        <span class="tag">Save $${savings}</span><b class="mt8">$${PRICES.year} / year</b><span class="tiny">≈ $${(PRICES.year / 12).toFixed(2)} a month</span></button>
+        <span class="tag">Best value</span><b class="mt8">${usd(PRICES.yearIntro)} first year</b><span class="tiny">then ${usd(PRICES.year)}/year</span></button>
       <button class=${'option' + (plan === 'month' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('month')}>
-        <span class="tag gray">Flexible</span><b class="mt8">$${PRICES.month} / month</b><span class="tiny">Billed monthly</span></button>
+        <span class="tag gray">Flexible</span><b class="mt8">${usd(PRICES.month)} / month</b><span class="tiny">Billed monthly</span></button>
     </div>
     ${PURCHASES_OPEN
       ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start ${TRIAL_DAYS}-day free trial`}</button>
-        <p class="tiny center mt8" style="margin-bottom:0">Free for ${TRIAL_DAYS} days, then $${plan === 'year' ? PRICES.year + '/year' : PRICES.month + '/month'}. Cancel before the trial ends and you won’t be charged. Secure checkout by Stripe.</p>`
+        <p class="tiny center mt8" style="margin-bottom:0">Free for ${TRIAL_DAYS} days, then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before you’re charged. Cancel anytime in Profile. Secure checkout by Stripe.</p>`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
         <p class="tiny center mt8" style="margin-bottom:0">Subscriptions open soon, with a ${TRIAL_DAYS}-day free trial. Have a code? You can unlock Premium now.</p>`}
     <p class="tiny center mt8" style="margin-bottom:0"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
@@ -107,7 +107,7 @@ export function PremiumPanel() {
     <div class="row between"><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:30px">✨</span></div>
     <div class="small mt8">
       ${p.status === 'free' && 'You have full Premium access with a private code.'}
-      ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then $${p.plan === 'year' ? PRICES.year + '/year' : PRICES.month + '/month'}.`}`}
+      ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then ${p.plan === 'year' ? `${usd(PRICES.yearIntro)} for the first year, then ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}.`}`}
       ${p.status === 'active' && (p.cancelAtPeriodEnd ? `Canceled. Access until ${fmtDay(p.renews)}.` : `Renews ${fmtDay(p.renews)}.`)}
     </div>
     ${p.status !== 'free' && html`<button class="btn secondary block mt12" disabled=${busy} onClick=${async () => { setBusy(true); try { await openPortal(); } catch (e) { toast(e.message, 'error'); setBusy(false); } }}>
