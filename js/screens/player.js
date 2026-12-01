@@ -86,6 +86,7 @@ export function Player() {
       <div class="grow">
         <h1 style="font-size:28px">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest</div>
+        ${lastTime(s.history, ex.exId, units, ex.unit)}
         <button class="link mt8" onClick=${() => setInfo(meta)}>How to do it ›</button>
       </div>
     </div>
@@ -133,6 +134,19 @@ export function Player() {
       <button class="btn ghost block mt8" onClick=${() => setAsk(false)}>Keep going</button>
     </${Sheet}>`}
   </div>`;
+}
+
+/** "Last time: 12.5 lb × 10 · 3 sets" from the most recent workout that included this exercise. */
+function lastTime(history, exId, units, unit) {
+  for (let i = history.length - 1; i >= 0; i--) {
+    const e = history[i].exercises.find((x) => x.exId === exId);
+    const done = e?.sets.filter((x) => x.done) || [];
+    if (!done.length) continue;
+    const best = done.reduce((a, b) => (+b.weight > +a.weight || (+b.weight === +a.weight && b.reps > a.reps) ? b : a));
+    const w = +best.weight ? `${weightOut(best.weight, units)} ${wUnit(units)} × ` : '';
+    return html`<div class="tag gray mt8">Last time: ${w}${best.reps} ${unit === 'sec' ? 'sec' : 'reps'} · ${done.length} set${done.length > 1 ? 's' : ''}</div>`;
+  }
+  return null;
 }
 
 /** Small self-ticking clock so only this text re-renders each second. */

@@ -18,6 +18,8 @@ function defaults() {
     targets: { auto: true, calories: 2000, protein: 100, carbs: 225, fat: 67 },
     diary: {},                // 'YYYY-MM-DD' -> { breakfast:[], lunch:[], dinner:[], snacks:[] }
     recentFoods: [],          // last foods used, for quick add
+    savedMeals: [],           // { id, name, items:[{ name, serving, qty, base }] }
+    water: {},                // 'YYYY-MM-DD' -> glasses
     routines: [],             // saved workouts
     schedule: { weekly: {}, dates: {} }, // weekly: dow(0-6) -> routineId ; dates: ymd -> routineId | 'rest'
     history: [],              // completed workouts

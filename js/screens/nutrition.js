@@ -93,8 +93,16 @@ export function Nutrition({ params = {} }) {
       </div>
     </div>
 
-    ${MEALS.map((m) => html`<${MealCard} meal=${m} items=${day[m.id]} onAdd=${() => setSheet({ kind: 'add', meal: m.id })}
-      onEdit=${(item) => setSheet({ kind: 'edit', meal: m.id, item })} />`)}
+    <${WaterCard} date=${date} />
+
+    ${MEALS.map((m) => {
+      const prev = (s.diary[ymd(addDays(parseYmd(date), -1))] || emptyDay())[m.id];
+      return html`<${MealCard} meal=${m} items=${day[m.id]} prevItems=${prev}
+        onAdd=${() => setSheet({ kind: 'add', meal: m.id })}
+        onEdit=${(item) => setSheet({ kind: 'edit', meal: m.id, item })}
+        onCopyPrev=${() => { addItems(date, m.id, prev.map((it) => ({ ...it, id: uid(), createdAt: Date.now() }))); toast(`Copied yesterday’s ${m.label.toLowerCase()}`); }}
+        onSave=${() => setSheet({ kind: 'savemeal', meal: m.id })} />`;
+    })}
 
     <div class="section-title"><h2>Last 7 days</h2><span class="small">kcal · dashed = target</span></div>
     <div class="card"><${BarChart} bars=${week} target=${t.calories} /></div>
@@ -104,11 +112,57 @@ export function Nutrition({ params = {} }) {
     ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onManual=${() => setTimeout(() => setSheet({ kind: 'add', meal: sheet.meal }), 0)} />`}
     ${sheet?.kind === 'edit' && html`<${EditItemSheet} date=${date} meal=${sheet.meal} item=${sheet.item} onClose=${() => setSheet(null)} />`}
+    ${sheet?.kind === 'savemeal' && html`<${SaveMealSheet} items=${day[sheet.meal]} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
   </div>`;
 }
 
-function MealCard({ meal, items, onAdd, onEdit }) {
+// ---------- Water ----------
+const WATER_GOAL = 8;
+function WaterCard({ date }) {
+  const s = useStore();
+  const n = s.water?.[date] || 0;
+  const set = (v) => store.update((st) => { st.water ||= {}; st.water[date] = Math.max(0, Math.min(16, v)); });
+  const bump = (d) => store.update((st) => { st.water ||= {}; st.water[date] = Math.max(0, Math.min(16, (st.water[date] || 0) + d)); });
+  return html`<div class="card mt12">
+    <div class="row between">
+      <div><h3>Water</h3><div class="tiny">${n} of ${WATER_GOAL} glasses${n >= WATER_GOAL ? ' · goal reached 🎉' : ''}</div></div>
+      <div class="row gap8">
+        <button class="icon-btn soft" aria-label="Remove a glass" onClick=${() => bump(-1)}><${Icon} name="minus" size=${20} /></button>
+        <button class="icon-btn soft" aria-label="Add a glass of water" onClick=${() => bump(1)}><${Icon} name="plus" size=${20} /></button>
+      </div>
+    </div>
+    <div class="water-row mt12" role="group" aria-label="Glasses of water">
+      ${Array.from({ length: Math.max(WATER_GOAL, n) }, (_, i) => html`<button class=${'glass' + (i < n ? ' on' : '')}
+        aria-label=${`${i + 1} glass${i ? 'es' : ''}`} onClick=${() => set(i < n ? i : i + 1)}><span></span></button>`)}
+    </div>
+  </div>`;
+}
+
+// ---------- Saved meals ----------
+function SaveMealSheet({ items, meal, onClose }) {
+  const label = MEALS.find((m) => m.id === meal).label;
+  const [name, setName] = useState(items.length === 1 ? items[0].name : `My ${label.toLowerCase()}`);
   const tot = sumItems(items);
+  function save() {
+    store.update((st) => {
+      st.savedMeals ||= [];
+      st.savedMeals.unshift({ id: uid(), name: name.trim() || `My ${label.toLowerCase()}`, createdAt: Date.now(),
+        items: items.map(({ name, serving, qty, base, source, estimated, portion }) => ({ name, serving, qty, base, source: source === 'ai-photo' ? 'saved-meal' : source, estimated, portion })) });
+    });
+    toast('Meal saved — find it under Add food → Meals'); onClose();
+  }
+  return html`<${Sheet} title="Save as a meal" onClose=${onClose}>
+    <p class="sub" style="margin-top:-4px">Log all ${items.length} item${items.length > 1 ? 's' : ''} again with one tap next time.</p>
+    <label class="field"><span>Meal name</span><input class="input" value=${name} onInput=${(e) => setName(e.target.value)} /></label>
+    <div class="card flat" style="padding:4px 14px">${items.map((it) => html`<div class="list-item"><span class="grow ellipsis">${it.name}</span><span class="small">${r0(it.calories)} kcal</span></div>`)}</div>
+    <div class="card tint mt12 row between"><span>Total</span><b>${r0(tot.calories)} kcal</b></div>
+    <button class="btn block mt16" onClick=${save}>Save meal</button>
+  </${Sheet}>`;
+}
+
+function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSave }) {
+  const tot = sumItems(items);
+  const prevTot = sumItems(prevItems);
   return html`<div class="card mt12">
     <div class="row">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
@@ -123,6 +177,9 @@ function MealCard({ meal, items, onAdd, onEdit }) {
           <div class="tiny">${it.qty !== 1 ? `${it.qty} × ` : ''}${it.serving}${it.source === 'ai-photo' ? ' · ' : ''}${it.source === 'ai-photo' && html`<span class="tag peach" style="font-size:10.5px;padding:1px 6px">AI estimate</span>`}</div></div>
         <span style="font-weight:600">${r0(it.calories)}</span>
       </button>`)}</div>`}
+    ${items.length > 0 && html`<button class="link mt8" onClick=${onSave}>☆ Save as a meal</button>`}
+    ${!items.length && prevItems.length > 0 && html`<button class="btn secondary sm block mt12" onClick=${onCopyPrev}>
+      <${Icon} name="copy" size=${16} /> Same as yesterday (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}, ${r0(prevTot.calories)} kcal)</button>`}
   </div>`;
 }
 
@@ -153,7 +210,20 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">AI estimates calories & macros — you review before saving</span></span>
       <${Icon} name="right" size=${18} />
     </button>
-    <div class="mt16"><${Seg} value=${mode} onChange=${setMode} options=${[{ id: 'search', label: 'Search' }, { id: 'recent', label: 'Recent' }, { id: 'manual', label: 'Manual' }]} /></div>
+    <div class="mt16"><${Seg} value=${mode} onChange=${setMode} options=${[{ id: 'search', label: 'Search' }, { id: 'meals', label: 'Meals' }, { id: 'recent', label: 'Recent' }, { id: 'manual', label: 'Manual' }]} /></div>
+
+    ${mode === 'meals' && html`<div class="card mt12" style="padding:4px 14px">
+      ${!(s.savedMeals || []).length && html`<div class="empty"><div class="em">⭐</div>Save a meal you eat often (tap “Save as a meal” under any meal in your diary) and add it here in one tap.</div>`}
+      ${(s.savedMeals || []).map((sm) => {
+        const kcal = sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0);
+        return html`<div class="list-item">
+          <button class="grow" style="text-align:left" onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
+            <div style="font-weight:500">${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''} · ${r0(kcal)} kcal</div></button>
+          <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => store.update((st) => { st.savedMeals = st.savedMeals.filter((x) => x.id !== sm.id); })}><${Icon} name="trash" size=${18} /></button>
+          <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}><${Icon} name="plus" size=${18} /></button>
+        </div>`;
+      })}
+    </div>`}
 
     ${mode === 'search' && html`<div class="mt12">
       <div class="input-unit"><input class="input" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => setQ(e.target.value)} autofocus />

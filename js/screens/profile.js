@@ -11,7 +11,7 @@ import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 export function Profile({ params = {} }) {
   const s = useStore();
   const p = s.profile;
-  const [sheet, setSheet] = useState(null);
+  const [sheet, setSheet] = useState(params.open === 'backup' ? 'backup' : null);
   useEffect(() => {
     if (params.open === 'premium') document.getElementById('premium')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
@@ -65,7 +65,8 @@ export function Profile({ params = {} }) {
     </div>
 
     <button class="btn ghost block mt24" style="color:var(--danger)" onClick=${() => setSheet('reset')}>Erase all data</button>
-    <p class="tiny center">FORMA · v1.0 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
+    <p class="tiny center"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of service</a></p>
+    <p class="tiny center">FORMA · v1.1 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
 
     ${sheet === 'edit' && html`<${EditProfileSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'targets' && html`<${TargetsSheet} onClose=${() => setSheet(null)} />`}
@@ -170,7 +171,8 @@ function BackupSheet({ onClose }) {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `unfold-backup-${ymd()}.json`;
+    a.download = `forma-backup-${ymd()}.json`;
+    store.update((st) => { st.settings.lastBackup = Date.now(); });
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast('Backup file created');

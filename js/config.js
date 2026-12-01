@@ -7,4 +7,6 @@ const devApi = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (() => { t
 export const PREMIUM_API = devApi || LIVE_API;
 
 export const PRICES = { month: 28, year: 280 };
+// Flip to true once Stripe is in live mode (and set PURCHASES_ENABLED=true on the server).
+export const PURCHASES_OPEN = false;
 export const TRIAL_DAYS = 7;

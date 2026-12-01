@@ -2,7 +2,7 @@
 import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Seg, Notice, toast, confetti } from '../ui.js';
-import { PRICES, TRIAL_DAYS } from '../config.js';
+import { PRICES, TRIAL_DAYS, PURCHASES_OPEN } from '../config.js';
 import {
   premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium,
 } from '../premium.js';
@@ -54,8 +54,12 @@ export function Paywall({ onManual, compact = false }) {
       <button class=${'option' + (plan === 'month' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('month')}>
         <span class="tag gray">Flexible</span><b class="mt8">$${PRICES.month} / month</b><span class="tiny">Billed monthly</span></button>
     </div>
-    <button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start ${TRIAL_DAYS}-day free trial`}</button>
-    <p class="tiny center mt8" style="margin-bottom:0">Free for ${TRIAL_DAYS} days, then $${plan === 'year' ? PRICES.year + '/year' : PRICES.month + '/month'}. Cancel before the trial ends and you won’t be charged. Secure checkout by Stripe.</p>
+    ${PURCHASES_OPEN
+      ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start ${TRIAL_DAYS}-day free trial`}</button>
+        <p class="tiny center mt8" style="margin-bottom:0">Free for ${TRIAL_DAYS} days, then $${plan === 'year' ? PRICES.year + '/year' : PRICES.month + '/month'}. Cancel before the trial ends and you won’t be charged. Secure checkout by Stripe.</p>`
+      : html`<button class="btn peach block mt16" disabled>Coming soon</button>
+        <p class="tiny center mt8" style="margin-bottom:0">Subscriptions open soon, with a ${TRIAL_DAYS}-day free trial. Have a code? You can unlock Premium now.</p>`}
+    <p class="tiny center mt8" style="margin-bottom:0"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
     <${CodeEntry} />
     ${onManual && html`<button class="btn ghost block mt8" onClick=${onManual}>Search or type food instead</button>`}
@@ -74,7 +78,7 @@ export function CodeEntry() {
     catch (e) { setErr(e.message); }
     setBusy(false);
   }
-  if (!open) return html`<button class="link mt12" style="display:block;margin-left:auto;margin-right:auto" onClick=${() => setOpen(true)}>Have a code?</button>`;
+  if (!open) return html`<button class=${PURCHASES_OPEN ? 'link mt12' : 'btn secondary block mt12'} style=${PURCHASES_OPEN ? 'display:block;margin-left:auto;margin-right:auto' : ''} onClick=${() => setOpen(true)}>Have a code?</button>`;
   return html`<div class="mt12">
     <label class="field" style="margin-bottom:8px"><span>Code or access key</span>
       <input class="input" autocapitalize="characters" autocomplete="off" spellcheck="false" value=${code} onInput=${(e) => setCode(e.target.value)} placeholder="Enter your code" /></label>

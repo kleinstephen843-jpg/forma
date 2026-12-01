@@ -102,6 +102,10 @@ function form(obj, prefix = '', out = new URLSearchParams()) {
 
 /** Start checkout. The app passes a random claimId so it can pick up the result later. */
 async function checkout(env, { plan, claimId }) {
+  // Purchases stay off until Stripe live mode is ready. Turn on with a text variable PURCHASES_ENABLED = true.
+  if (String(env.PURCHASES_ENABLED || '').toLowerCase() !== 'true') {
+    throw new HttpError(403, 'purchases_disabled', 'Subscriptions aren’t open yet. Check back soon!');
+  }
   const p = PLANS[plan];
   if (!p || !/^[a-z0-9]{16,64}$/.test(claimId || '')) throw new HttpError(400, 'bad_request', 'Invalid request.');
   const app = env.APP_URL;

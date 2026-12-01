@@ -103,6 +103,11 @@ export function Home() {
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${workoutStreakWeeks(s)}</div><div class="l">Week streak</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days logged</div></div></div>
     </div>
+    ${needsBackup(s) && html`<div class="card peach mt16 row" style="padding:14px">
+      <span style="font-size:24px">💾</span>
+      <div class="grow"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
+      <button class="btn sm" onClick=${() => nav.go('profile', { open: 'backup' })}>Back up</button>
+    </div>`}
     ${store.saveError() && html`<div class="notice err mt16"><${Icon} name="alert" size=${18} /><div>Your phone’s storage is full, so recent changes may not be saved. Delete some progress photos or free up space.</div></div>`}
   </div>`;
 }
@@ -110,5 +115,12 @@ export function Home() {
 export function estMinutes(r) {
   const sec = r.exercises.reduce((t, x) => t + x.sets * (40 + (x.rest || 60)), 0);
   return Math.max(10, Math.round(sec / 60 / 5) * 5);
+}
+/** Nudge a backup every 2 weeks once there's real data worth keeping. */
+function needsBackup(s) {
+  const twoWeeks = 14 * 86400000;
+  const hasData = s.history.length >= 2 || loggedDays(s) >= 5;
+  const since = s.settings.lastBackup || s.profile?.createdAt || Date.now();
+  return hasData && Date.now() - since > twoWeeks;
 }
 const loggedDays = (s) => Object.values(s.diary).filter((d) => dayTotals(d).calories > 0).length;
