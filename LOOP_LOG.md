@@ -143,3 +143,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - New 'You showed up N days this week' card on Home: a workout, a food log or a glass of water all count; shows '2 rest days free this week' and 'Rest days never break your streak', no red marks. Week streak (Home + Progress) now counts weeks with any workout or 3+ days showed up. Pure functions in calc.js; unfold:v1 shape untouched.
 - Verified: node --check; tests/streaks.mjs (7 checks), tests/programs.mjs, tests/smoke.mjs all pass (extended for the card), zero console errors; reviewed 390x844 home-streak screenshot (first version had wrapping chips, simplified to plain lines). sw.js -> forma-v38.
 - Next: weekly recap card (Phase 4). Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 4 weekly recap
+- Home 'Last week, nicely done' card (Mon-Wed, dismissible with 'Got it'): workouts + minutes, protein-goal days, water days, strength wins ('Goblet squat up 6.2 lb!'), one kind tip. Pure weeklyRecap() in calc.js; optional settings.recapSeen; unfold:v1 shape untouched.
+- Verified: node --check; tests/recap.mjs, streaks, programs, smoke all pass; Playwright with a faked Monday clock at 390x844, reviewed screenshot (clean, dismiss works), zero console errors. sw.js -> forma-v39.
+- Next: milestones and badges (Phase 4). Owner items: none.

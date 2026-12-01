@@ -204,3 +204,39 @@ export function activeWeeksStreak(state, now = new Date()) {
   while (ok(ymd(wk))) { n++; wk = addDays(wk, -7); }
   return n;
 }
+
+// ---------- weekly recap (shown on Home early in the week) ----------
+/** Recap of the Mon-Sun week before `now`. Returns null when she did nothing that week. */
+export function weeklyRecap(state, now = new Date()) {
+  const thisWk = startOfWeek(now), lastWk = addDays(thisWk, -7);
+  const a = ymd(lastWk), b = ymd(addDays(thisWk, -1));
+  const inWeek = (ds) => ds >= a && ds <= b;
+  const hist = (state.history || []).filter((h) => inWeek(h.date));
+  const days = [0, 1, 2, 3, 4, 5, 6].map((i) => ymd(addDays(lastWk, i)));
+  const t = currentTargets(state);
+  const proteinDays = days.filter((d) => state.diary?.[d] && dayTotals(state.diary[d]).protein >= (t.protein || 0) * 0.9 && t.protein > 0).length;
+  const waterDays = days.filter((d) => (state.water?.[d] || 0) > 0).length;
+  const upDays = showedUpDates(state);
+  const showed = days.filter((d) => upDays.has(d)).length;
+  if (!showed) return null;
+  // strength wins: heaviest weight this week beats everything before it
+  const before = {}, wk = {};
+  for (const h of state.history || []) {
+    if (h.date > b) continue;
+    const bucket = inWeek(h.date) ? wk : before;
+    for (const ex of h.exercises || []) for (const s of ex.sets || []) {
+      if (!s.done || !(+s.weight > 0)) continue;
+      const cur = bucket[ex.exId];
+      if (!cur || +s.weight > cur.weight) bucket[ex.exId] = { weight: +s.weight, name: ex.name };
+    }
+  }
+  const wins = Object.entries(wk).filter(([id, v]) => before[id] && v.weight > before[id].weight)
+    .map(([id, v]) => ({ exId: id, name: v.name, gainKg: v.weight - before[id].weight }));
+  const minutes = Math.round(hist.reduce((n, h) => n + (h.durationSec || 0), 0) / 60);
+  let tip;
+  if (!hist.length) tip = 'This week, how about one short workout? Ten easy minutes is plenty.';
+  else if (proteinDays < 3 && days.some((d) => state.diary?.[d])) tip = 'A little protein at each meal helps. Eggs, yogurt or beans are easy ideas.';
+  else if (hist.length >= 3) tip = 'Lovely rhythm. Keep this week just as friendly.';
+  else tip = 'Keep it gentle this week. One more workout than last time is a great goal.';
+  return { weekStart: a, workouts: hist.length, minutes, proteinDays, waterDays, showed, wins, tip };
+}

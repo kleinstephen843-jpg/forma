@@ -5,7 +5,7 @@ import { nav } from '../nav.js';
 import { Icon, Ring, MacroBar, InfoTip } from '../ui.js';
 import {
   ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays,
-  DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration,
+  DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
 import { startWorkout } from './player.js';
@@ -133,6 +133,7 @@ export function Home() {
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days logged</div></div></div>
     </div>
+    <${Recap} s=${s} />
     <${ShowedUp} s=${s} wk=${wk} />
     ${needsBackup(s) && html`<div class="card peach mt16 row" style="padding:14px">
       <span style="font-size:1.5rem">💾</span>
@@ -166,5 +167,25 @@ function ShowedUp({ s, wk }) {
         <div class="small">A workout, a meal or a glass of water all count.${days > 1 ? ` ${days} days in a row.` : ''}</div></div></div>
     <div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
     <div class="small">Rest days never break your streak.</div>
+  </div>`;
+}
+
+/** Monday recap of last week. Shows Mon-Wed until she taps "Got it". Always kind, never a scorecard. */
+function Recap({ s }) {
+  const now = new Date(), dow = (now.getDay() + 6) % 7; // Mon=0
+  const r = dow <= 2 ? weeklyRecap(s, now) : null;
+  if (!r || s.settings.recapSeen === r.weekStart) return null;
+  const units = s.profile.units;
+  const line = (icon, text) => html`<div class="row" style="gap:10px;padding:4px 0"><span aria-hidden="true">${icon}</span><span>${text}</span></div>`;
+  return html`<div class="card tint mt12" style="padding:16px">
+    <h3>Last week, nicely done 🌿</h3>
+    <div class="mt8">
+      ${r.workouts ? line('💪', `${r.workouts} ${r.workouts === 1 ? 'workout' : 'workouts'}${r.minutes ? `, ${r.minutes} minutes moving` : ''}`) : line('💪', 'A rest week for workouts, and that is okay')}
+      ${r.proteinDays ? line('🥚', `Protein goal reached on ${r.proteinDays} ${r.proteinDays === 1 ? 'day' : 'days'}`) : null}
+      ${r.waterDays ? line('💧', `Water logged on ${r.waterDays} ${r.waterDays === 1 ? 'day' : 'days'}`) : null}
+      ${r.wins.slice(0, 2).map((w) => line('⭐', `${w.name} up ${weightOut(w.gainKg, units)} ${wUnit(units)}!`))}
+    </div>
+    <div class="small mt8">${r.tip}</div>
+    <button class="btn secondary sm mt12" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.recapSeen = r.weekStart; })}>Got it</button>
   </div>`;
 }
