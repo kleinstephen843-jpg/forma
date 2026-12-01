@@ -43,7 +43,7 @@ export function Paywall({ onManual, compact = false }) {
     <div class="row"><span style="font-size:1.875rem">✨</span><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div>
       <h2 style="margin-top:2px">Scan meals with AI</h2></div></div>
     ${!compact && html`<div class="mt12">
-      ${['Snap a photo, get calories & macros in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in Profile'].map((t) => html`
+      ${['Snap a photo and get an estimate in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in Profile'].map((t) => html`
         <div class="row" style="gap:8px;margin-bottom:6px"><span style="color:var(--sage)"><${Icon} name="check" size=${18} stroke=${2.6} /></span><span class="small" style="color:var(--ink-2)">${t}</span></div>`)}
     </div>`}
     ${pending && html`<div class="mt12"><${Notice} kind="info">Finished paying? Tap below to unlock.</${Notice}>

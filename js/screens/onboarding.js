@@ -147,8 +147,8 @@ export function Onboarding() {
         <div class="hero-card">
           <div class="small">Daily calories</div>
           <div class="big-num" style="font-size:3rem;margin:6px 0">${t.calories.toLocaleString()}</div>
-          <div class="small">Maintenance is about ${t.tdee.toLocaleString()} kcal/day for you.
-            ${f.goal === 'lose' ? ' This is a gentle deficit.' : f.goal === 'muscle' ? ' This includes a small surplus to build muscle.' : ''}</div>
+          <div class="small">Your body uses about ${t.tdee.toLocaleString()} calories on a typical day.
+            ${f.goal === 'lose' ? ' Your goal is a little lower, so the change stays gentle.' : f.goal === 'muscle' ? ' Your goal is a little higher, to help build muscle.' : ''}</div>
         </div>
         <div class="grid3 mt12">
           ${[['Protein', t.protein, 'var(--protein)'], ['Carbs', t.carbs, 'var(--carbs)'], ['Fat', t.fat, 'var(--fat)']].map(([l, v, c]) => html`

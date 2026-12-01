@@ -391,3 +391,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* ===== Accessibility: visible keyboard focus ===== */
 :focus-visible { outline: 3px solid var(--sage-d); outline-offset: 2px; }
 .input:focus-visible { outline-offset: 0; }
+
+/* ⓘ plain-language tip button (48px tap target, small glyph) */
+.info-tip{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;margin:-12px -8px;padding:0;background:none;border:0;color:var(--sage-d);cursor:pointer;vertical-align:middle}
+.info-tip svg{opacity:.85}

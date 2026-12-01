@@ -1,7 +1,7 @@
 // START WORKOUT: guided player with sets, rest timer, next-up preview and a summary.
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
-import { Icon, Sheet, confetti, Confirm, toast } from '../ui.js';
+import { Icon, Sheet, confetti, Confirm, toast, InfoTip } from '../ui.js';
 import { MiniBody } from '../anatomy.js';
 import { ExerciseDemo, hasDemo } from '../demos.js';
 import { byId, MUSCLES } from '../data/exercises.js';
@@ -88,7 +88,7 @@ export function Player() {
         : html`<div style="width:86px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
       <div class="grow">
         <h1 style="font-size:1.75rem">${ex.name}</h1>
-        <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest</div>
+        <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         <button class="link mt8" onClick=${() => setInfo(meta)}>How to do it ›</button>
       </div>

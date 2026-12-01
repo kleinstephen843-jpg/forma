@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid, emptyDay } from '../store.js';
 import { nav } from '../nav.js';
-import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper } from '../ui.js';
+import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper, InfoTip } from '../ui.js';
 import { BarChart } from '../charts.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
 import { searchFoods } from '../data/foods.js';
@@ -86,7 +86,8 @@ export function Nutrition({ params = {} }) {
         })}
       </div>
       <div class="legend mt8">${MEALS.map((m) => html`<span><i style=${`background:${mealColors[m.id]}`}></i>${m.label} ${r0(sumItems(day[m.id]).calories)}</span>`)}</div>
-      <div class="row mt16" style="gap:14px">
+      <div class="row between mt16"><span class="small">Protein, carbs and fat</span><${InfoTip} id="macros" /></div>
+      <div class="row mt8" style="gap:14px">
         <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
         <${MacroBar} label="Carbs" value=${tot.carbs} target=${t.carbs} color="var(--carbs)" />
         <${MacroBar} label="Fat" value=${tot.fat} target=${t.fat} color="var(--fat)" />
@@ -207,7 +208,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     <div class="muscle-pills" style="margin-bottom:8px">${MEALS.map((m) => html`<button class=${'chip sm' + (meal === m.id ? ' on' : '')} onClick=${() => setMeal(m.id)}>${m.label}</button>`)}</div>
     <button class="card peach row" style="width:100%;text-align:left;padding:16px" onClick=${onScan}>
       <span class="thumb peach" style="background:#fff"><${Icon} name="camera" /></span>
-      <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">AI estimates calories & macros — you review before saving</span></span>
+      <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">The AI makes an estimate. You check it before it’s saved.</span></span>
       <${Icon} name="right" size=${18} />
     </button>
     <div class="mt16"><${Seg} value=${mode} onChange=${setMode} options=${[{ id: 'search', label: 'Search' }, { id: 'meals', label: 'Meals' }, { id: 'recent', label: 'Recent' }, { id: 'manual', label: 'Manual' }]} /></div>

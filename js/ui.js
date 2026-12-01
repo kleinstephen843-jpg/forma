@@ -107,6 +107,26 @@ export function Sheet({ title, onClose, children, full = false, right = null }) 
   </div>`;
 }
 
+
+// ---------- Plain-language tips (the little ⓘ) ----------
+export const TIPS = {
+  macros: ['What are macros?', 'Macros are the three main parts of food: protein, carbs and fat. Each one does a different job, so it helps to see all three. You don\u2019t need to hit them exactly. Close is great.'],
+  protein: ['Why protein?', 'Protein helps your body keep and build muscle, which matters more as we get older. Spreading it across the day, a little at each meal, works well.'],
+  carbs: ['What are carbs?', 'Carbs are your body\u2019s main fuel: fruit, grains, beans, potatoes and more. Choosing whole, fiber-rich ones tends to keep you fuller longer.'],
+  reps: ['What are reps and sets?', 'A rep is one time doing a move, like one sit down and stand up. A set is a group of reps, followed by a rest. \u201c3 sets of 10\u201d means 10 reps, rest, three times.'],
+  calories: ['What is a calorie target?', 'Calories are the energy in food. Your target is a gentle guide based on your body and goal. It is an estimate, not a test. Some days will be higher and some lower.'],
+};
+export function InfoTip({ id, label }) {
+  const [open, setOpen] = useState(false);
+  const t = TIPS[id];
+  if (!t) return null;
+  return html`<button type="button" class="info-tip" aria-label=${'Explain: ' + (label || t[0])} onClick=${(e) => { e.stopPropagation(); setOpen(true); }}><${Icon} name="info" size=${20} /></button>
+    ${open && html`<${Sheet} title=${t[0]} onClose=${() => setOpen(false)}>
+      <p style="font-size:1.0625rem">${t[1]}</p>
+      <button class="btn block mt16" onClick=${() => setOpen(false)}>Got it</button>
+    </${Sheet}>`}`;
+}
+
 // ---------- Ring ----------
 export function Ring({ value, max, size = 150, stroke = 14, color = 'var(--sage)', track = '#EEEAE3', children }) {
   const r = (size - stroke) / 2;

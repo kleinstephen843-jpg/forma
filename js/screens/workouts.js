@@ -1,7 +1,7 @@
 // WORKOUTS: interactive body map → exercises → build, save and start workouts.
 import { html, useState } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
-import { Icon, Sheet, Seg, Stepper, toast, Confirm, Notice } from '../ui.js';
+import { Icon, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import { ExerciseDemo, hasDemo } from '../demos.js';
 import { BodyMap, MiniBody, VIEW_MUSCLES } from '../anatomy.js';
 import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, youtubeUrl } from '../data/exercises.js';
@@ -152,7 +152,8 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
 
     <h3 class="mt16" style="margin-bottom:10px">Your level</h3>
     <${Seg} value=${level} onChange=${setLevel} options=${LEVELS} />
-    <div class="grid3 mt12">
+    <div class="row between mt12"><span class="small">A good amount for your level</span><${InfoTip} id="reps" label="sets and reps" /></div>
+    <div class="grid3 mt8">
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.sets}</div><div class="l">sets</div></div></div>
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.reps}</div><div class="l">${unit}</div></div></div>
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.rest}s</div><div class="l">rest</div></div></div>

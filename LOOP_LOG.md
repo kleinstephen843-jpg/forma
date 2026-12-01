@@ -72,3 +72,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Tab bar: label font now min(0.78rem, 3.4vw), nowrap, tighter padding, so five labels fit at 21px root text. All inline px font sizes in js/screens converted to rem.
 - Verified: node --check on screens; tests/smoke.mjs passes, zero console errors; Playwright at 390x844 with root 21px, reviewed Home, Nutrition, Workouts: tab bar clean, no overlap. (Profile screenshot crashed only because my hand-made test profile lacked fields; the error boundary caught it. Full smoke test with real onboarding is fine.) sw.js -> forma-v20.
 - Next: plain-language copy pass (COPY.md). Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 1 plain-language copy pass, part 1
+- Added COPY.md (voice, word swaps, explain-in-place rules). New InfoTip (ⓘ, 48px tap target) in js/ui.js opening a short sheet; tips for macros, protein, carbs, reps/sets, calories placed on Nutrition, exercise sheet, Player and Daily targets. Reworded onboarding calorie note (no "maintenance/deficit"), targets sheet, scanner and paywall lines.
+- Verified: node --check on changed JS; tests/smoke.mjs passes, zero console errors; reviewed exercise sheet, Nutrition and Player screenshots at 390x844 (ⓘ visible; in the Player it wraps to its own line, acceptable). sw.js -> forma-v21.
+- Next: copy pass part 2 (remaining screens), then Gentle versions. Owner items: none.
