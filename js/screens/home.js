@@ -11,6 +11,8 @@ import { byId } from '../data/exercises.js';
 import { startWorkout } from './player.js';
 import { PlanSheet } from './getplan.js';
 import { useState } from '../lib.js';
+import { nextPlanStep, routineFor } from '../planprogress.js';
+import { uid } from '../store.js';
 
 export function Home() {
   const s = useStore();
@@ -19,7 +21,10 @@ export function Home() {
   const t = currentTargets(s);
   const tot = dayTotals(s.diary[today]);
   const left = t.calories - tot.calories;
-  const routine = workoutForDate(s, today);
+  const step = nextPlanStep(s);
+  const rawRoutine = workoutForDate(s, today);
+  // A scheduled plan workout is shown by the plan card instead, so it is never listed twice.
+  const routine = step && rawRoutine?.note === 'From your 4-week plan' ? null : rawRoutine;
   const doneToday = completedOn(s, today);
   const units = s.profile.units;
   const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
@@ -46,6 +51,17 @@ export function Home() {
       </div>
     </div>`}
     ${planOpen && html`<${PlanSheet} onClose=${() => setPlanOpen(false)} />`}
+
+    ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
+      <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · your 4-week plan' : 'Next up · your 4-week plan'}</div>
+        <h2 style="color:#fff;margin-top:4px">Week ${step.item.week} · ${step.item.name}</h2>
+        <div class="small mt8">${step.item.workout.exercises.length} exercises · about ${estMinutes({ exercises: step.item.workout.exercises })} min</div></div>
+        <span style="font-size:2.125rem">🗓️</span></div>
+      <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
+      <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
+    </div>`}
+    ${step?.finished && html`<div class="card tint mt16"><div class="row"><span style="font-size:1.875rem">🌟</span>
+      <div class="grow"><h3>You finished your 4-week plan!</h3><div class="small">Wonderful work. Keep going with your own workouts in the Planner.</div></div></div></div>`}
 
     <!-- Calories -->
     <button class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
@@ -83,7 +99,7 @@ export function Home() {
 
     <!-- Today's workout -->
     <div class="section-title"><h2>Today’s workout</h2><a href="#" onClick=${(e) => { e.preventDefault(); nav.go('workouts', { tab: 'plan' }); }}>Plan ›</a></div>
-    ${doneToday.length
+    ${!doneToday.length && step && !step.finished && rawRoutine && !routine ? html`<div class="small" style="margin-bottom:4px">Your plan’s next workout is at the top of this page.</div>` : doneToday.length
       ? html`<div class="card tint"><div class="row"><span style="font-size:1.875rem">🎉</span>
           <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
       : routine

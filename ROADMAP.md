@@ -132,7 +132,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - her calorie and protein targets explained in one line each
   - then the Premium offer. While paused it shows "Coming soon · Have a code?", and **"Continue free"** is always visible and equally easy.
 - [x] (done 2026-12-01) Existing users get the new plan too: a Home card "Get your 4-week plan" opens the short quiz (only the new questions) and adds the plan to the Planner without touching existing routines.
-- [ ] Plan follow-through. Home shows "Today: Week 2 · Workout B" with one big Start button; finishing advances the plan. Missed days quietly shift instead of showing failure.
+- [x] (done 2026-12-01) Plan follow-through. Home shows "Today: Week 2 · Workout B" with one big Start button; finishing advances the plan. Missed days quietly shift instead of showing failure.
 
 ## Phase 3: Premium that's worth it (build it all behind the paused flag)
 - [ ] Decide and document in `ROADMAP.md` (here) what Premium includes, without removing current free features. Suggested Premium: unlimited AI scans, all multi-week programs beyond the first, smart progression, deeper insights. Free: everything that's free today, plus the first program.
@@ -253,3 +253,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Plan reveal screen has no Premium/'Coming soon' block (private stage, no sales copy); onboarding saves optional `plan` (4-week program + startedAt) in state, ready for plan follow-through.
 - 2026-12-01: Home card 'Get your 4-week plan' (js/screens/getplan.js) shows only when profile exists and no `plan`; 'Not now' sets optional settings.planCardHidden. Adding saves `plan`, appends 'Plan: <name>' routines (week 1), fills only EMPTY weekly schedule days; existing routines and schedule never changed.
 - 2026-12-01: Get-your-plan (js/screens/getplan.js) puts the plan on her workout days by default, because existing users' days already point at their current routine. A switch on the preview keeps the current days instead. Old routines are never changed or removed. tests/smoke.mjs checks this.
+- 2026-12-01: Plan follow-through: progress is counted by finished plan workouts (history[].planIdx, optional), not by calendar, so missed days just wait. js/planprogress.js has nextPlanStep/routineFor. Home shows a 'Next up · Week N · Workout X' card; a scheduled 'Plan:' routine is not listed twice.

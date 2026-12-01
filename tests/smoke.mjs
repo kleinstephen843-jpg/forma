@@ -184,6 +184,27 @@ async function main() {
   check(planIds.includes(after2.schedule.weekly[1]) && planIds.includes(after2.schedule.weekly[3]), 'plan placed on her workout days');
   check(after2.routines.some((r) => r.id === 'r1' && r.exercises.length === 1), 'old routine still saved, unchanged');
   check(!(await page2.$('text=Get your 4-week plan')), 'plan card gone after adding');
+  // Plan follow-through: Home shows the next plan workout; finishing it advances to the next one.
+  await page2.evaluate(() => window.unfold.nav.go('home'));
+  await page2.waitForSelector('text=Week 1 ·');
+  check(await page2.isVisible('text=Workout 1 of'), 'home shows next plan workout (1)');
+  await page2.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/home-planstep.png' : '/tmp/home-planstep.png' });
+  await page2.getByRole('button', { name: /Start workout/ }).first().click();
+  await page2.waitForSelector('.player');
+  await page2.evaluate(() => window.unfold.store.update((s) => { s.active.exercises = s.active.exercises.slice(0, 1); s.active.exercises[0].sets = s.active.exercises[0].sets.slice(0, 1); s.active.idx = 0; }));
+  await page2.waitForTimeout(300);
+  await page2.locator('.set-check').first().click();
+  await page2.getByRole('button', { name: /Finish|Complete workout/ }).first().click();
+  await page2.waitForTimeout(800);
+  await page2.getByRole('button', { name: /Save & close/ }).click();
+  await page2.waitForTimeout(500);
+  check(await page2.evaluate(() => window.unfold.store.get().history.slice(-1)[0]?.planIdx === 0), 'plan workout tagged planIdx 0');
+  await page2.evaluate(() => window.unfold.nav.go('home'));
+  await page2.waitForTimeout(500);
+  check(!(await page2.isVisible('text=Workout 2 of')), 'no second plan card on the day she already trained');
+  await page2.evaluate(() => window.unfold.store.update((s) => { s.history[s.history.length - 1].date = '2000-01-01'; }));
+  await page2.waitForSelector('text=Workout 2 of');
+  check(true, 'next plan workout shown after the first is done');
   await page2.close();
 
   check(errors.length === 0, 'zero console errors' + (errors.length ? '\n    ' + errors.join('\n    ') : ''));

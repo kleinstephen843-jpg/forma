@@ -133,3 +133,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - New Home card "Get your 4-week plan" (only when no plan yet; "Not now" hides it). Opens a 3-question sheet (focus, go-easy spots, minutes) then a preview; "Add to my planner" saves the plan, adds week-1 routines and fills only empty weekdays. Existing routines/schedule untouched (smoke test asserts it).
 - Verified: node --check; tests/smoke.mjs all pass (extended), zero console errors; reviewed preview screenshot at 390x844 (home card shot caught mid-fade, layout looked fine). sw.js -> forma-v35, getplan.js in SHELL.
 - Next: Plan follow-through (Home "Today: Week 2 · Workout B"). Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 2 plan follow-through
+- Home now shows 'Next up · your 4-week plan: Week N · Workout X' with one Start button and 'Workout k of n'. Finishing tags the history entry (optional planIdx) and the next workout appears; missed days just wait, no failure messaging. Finished plan shows a kind congratulation card. New js/planprogress.js; startWorkout(routine, meta) accepts planIdx. Scheduled 'Plan:' routines are not shown twice.
+- Verified: node --check; tests/smoke.mjs all pass (new checks: plan card, planIdx tagging, advance), zero console errors; tests/programs.mjs pass; reviewed 390x844 home screenshot (clean). sw.js -> forma-v37, planprogress.js in SHELL.
+- Next: Phase 4 (forgiving streaks). Owner items: none.

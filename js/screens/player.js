@@ -8,7 +8,7 @@ import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
 
-export function startWorkout(routine) {
+export function startWorkout(routine, meta = {}) {
   const s = store.get();
   const last = {};
   for (const h of s.history) for (const e of h.exercises) {
@@ -17,7 +17,7 @@ export function startWorkout(routine) {
   }
   store.update((st) => {
     st.active = {
-      id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), idx: 0, restUntil: null, restTotal: 0,
+      id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), ...(typeof meta.planIdx === 'number' ? { planIdx: meta.planIdx } : {}), idx: 0, restUntil: null, restTotal: 0,
       exercises: routine.exercises.filter((x) => byId[x.exId]).map((x) => ({
         exId: x.exId, name: byId[x.exId].name, rest: x.rest, unit: byId[x.exId].unit,
         sets: Array.from({ length: x.sets }, () => ({ reps: x.reps, weight: last[x.exId] ?? '', done: false })),
@@ -236,7 +236,7 @@ function Summary({ a, units }) {
     store.update((st) => {
       st.history.push({
         id: a.id, routineId: a.routineId, name: a.name, date: ymd(new Date(a.startedAt)),
-        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}),
+        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}), ...(typeof a.planIdx === 'number' ? { planIdx: a.planIdx } : {}),
         prs: prs.map((p) => ({ exId: p.exId, name: p.name, weight: p.weight, reps: p.reps })),
       });
       st.active = null;
