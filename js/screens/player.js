@@ -1,0 +1,209 @@
+// START WORKOUT: guided player with sets, rest timer, next-up preview and a summary.
+import { html, useState, useEffect } from '../lib.js';
+import { useStore, store, uid } from '../store.js';
+import { Icon, Sheet, confetti, Confirm, toast } from '../ui.js';
+import { MiniBody } from '../anatomy.js';
+import { byId, MUSCLES } from '../data/exercises.js';
+import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
+import { ExerciseSheet } from './workouts.js';
+
+export function startWorkout(routine) {
+  const s = store.get();
+  const last = {};
+  for (const h of s.history) for (const e of h.exercises) {
+    const w = e.sets.filter((x) => x.done && x.weight).map((x) => x.weight);
+    if (w.length) last[e.exId] = w[w.length - 1];
+  }
+  store.update((st) => {
+    st.active = {
+      id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), idx: 0, restUntil: null, restTotal: 0,
+      exercises: routine.exercises.filter((x) => byId[x.exId]).map((x) => ({
+        exId: x.exId, name: byId[x.exId].name, rest: x.rest, unit: byId[x.exId].unit,
+        sets: Array.from({ length: x.sets }, () => ({ reps: x.reps, weight: last[x.exId] ?? '', done: false })),
+      })),
+    };
+  });
+  window.scrollTo({ top: 0 });
+}
+
+function beep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.22].forEach((t) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.18);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.2);
+    });
+  } catch {}
+  try { navigator.vibrate?.([180, 80, 180]); } catch {}
+}
+
+export function Player() {
+  const s = useStore();
+  const a = s.active;
+  const units = s.profile.units;
+  const [now, setNow] = useState(Date.now());
+  const [ask, setAsk] = useState(false);
+  const [info, setInfo] = useState(null);
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, []);
+
+  const resting = a.restUntil && now < a.restUntil;
+  useEffect(() => {
+    if (a.restUntil && now >= a.restUntil) { beep(); store.update((st) => { st.active.restUntil = null; }); }
+  }, [now >= (a.restUntil || Infinity)]);
+
+  if (a.finished) return html`<${Summary} a=${a} units=${units} />`;
+
+  const ex = a.exercises[a.idx];
+  const meta = byId[ex.exId];
+  const next = a.exercises[a.idx + 1];
+  const allDone = ex.sets.every((x) => x.done);
+  const activeSet = ex.sets.findIndex((x) => !x.done);
+  const doneSets = a.exercises.reduce((t, e) => t + e.sets.filter((x) => x.done).length, 0);
+  const totalSets = a.exercises.reduce((t, e) => t + e.sets.length, 0);
+
+  const upd = (fn) => store.update((st) => fn(st.active));
+  function toggleSet(i) {
+    const wasDone = ex.sets[i].done;
+    upd((st) => {
+      st.exercises[st.idx].sets[i].done = !wasDone;
+      const lastSetOfWorkout = !wasDone && st.idx === st.exercises.length - 1 && st.exercises[st.idx].sets.every((x) => x.done);
+      if (!wasDone && ex.rest > 0 && !lastSetOfWorkout) { st.restUntil = Date.now() + ex.rest * 1000; st.restTotal = ex.rest; }
+    });
+  }
+  const go = (i) => upd((st) => { st.idx = i; st.restUntil = null; });
+  function finish() { upd((st) => { st.finished = true; st.endedAt = Date.now(); st.restUntil = null; }); }
+
+  return html`<div class="player">
+    <div class="row between">
+      <button class="icon-btn" aria-label="End workout" onClick=${() => setAsk(true)}><${Icon} name="x" /></button>
+      <div class="center"><div class="tiny">${a.name}</div><b style="font-variant-numeric:tabular-nums">${fmtClock((now - a.startedAt) / 1000)}</b></div>
+      <button class="btn secondary sm" onClick=${finish}>Finish</button>
+    </div>
+    <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>
+    <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets}/${totalSets} sets done</div>
+
+    <div class="row mt16" style="gap:14px" key=${a.idx}>
+      <div style="width:86px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>
+      <div class="grow">
+        <h1 style="font-size:28px">${ex.name}</h1>
+        <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest</div>
+        <button class="link mt8" onClick=${() => setInfo(meta)}>How to do it ›</button>
+      </div>
+    </div>
+
+    <div class="card mt16" style="padding:10px 14px">
+      <div class="set-row" style="padding-top:2px"><span class="tiny center">Set</span><span class="tiny center">${wUnit(units)}</span><span class="tiny center">${ex.unit === 'sec' ? 'Sec' : 'Reps'}</span><span class="tiny center">Done</span></div>
+      ${ex.sets.map((st, i) => html`<div class=${'set-row' + (i === activeSet ? ' active' : '')}>
+        <span class="n">${i + 1}</span>
+        <input class="input" inputmode="decimal" placeholder="—" aria-label=${`Set ${i + 1} weight`}
+          value=${st.weight === '' ? '' : weightOut(st.weight, units)}
+          onChange=${(e) => upd((x) => { x.exercises[x.idx].sets[i].weight = e.target.value === '' ? '' : weightIn(e.target.value, units); })} />
+        <input class="input" inputmode="numeric" aria-label=${`Set ${i + 1} reps`} value=${st.reps}
+          onChange=${(e) => upd((x) => { x.exercises[x.idx].sets[i].reps = +e.target.value || 0; })} />
+        <button class=${'set-check' + (st.done ? ' on' : '')} aria-label=${st.done ? 'Mark set not done' : 'Complete set'} onClick=${() => toggleSet(i)}><${Icon} name="check" size=${22} stroke=${3} /></button>
+      </div>`)}
+      <div class="row between mt8">
+        <button class="link" onClick=${() => upd((x) => { const e = x.exercises[x.idx]; const l = e.sets[e.sets.length - 1]; e.sets.push({ ...l, done: false }); })}>+ Add set</button>
+        ${ex.sets.length > 1 && html`<button class="link" style="color:var(--muted)" onClick=${() => upd((x) => { x.exercises[x.idx].sets.pop(); })}>Remove last set</button>`}
+      </div>
+    </div>
+    <p class="tiny center mt8">Weight is optional — leave blank for bodyweight moves.</p>
+
+    <div style="flex:1"></div>
+    ${next
+      ? html`<div class="card flat mt16 row"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow ellipsis">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
+      : html`<div class="card flat mt16 row"><span style="font-size:20px">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
+    <div class="row mt12 gap8">
+      <button class="icon-btn" aria-label="Previous exercise" disabled=${a.idx === 0} style=${a.idx === 0 ? 'opacity:.35' : ''} onClick=${() => go(a.idx - 1)}><${Icon} name="left" /></button>
+      ${next
+        ? html`<button class=${'btn grow ' + (allDone ? '' : 'secondary')} onClick=${() => go(a.idx + 1)}>${allDone ? 'Next exercise' : 'Skip to next'} <${Icon} name="right" size=${18} /></button>`
+        : html`<button class="btn grow peach" onClick=${finish}><${Icon} name="check" size=${18} /> Complete workout</button>`}
+    </div>
+
+    ${resting && html`<div class="rest-overlay" role="timer" aria-live="polite">
+      <div class="eyebrow" style="color:rgba(255,255,255,.75)">Rest</div>
+      <${RestRing} left=${(a.restUntil - now) / 1000} total=${a.restTotal} />
+      <div class="center" style="color:rgba(255,255,255,.85)">${allDone && next ? html`Up next: <b>${next.name}</b>` : html`Next: set ${activeSet + 1} of ${ex.name}`}</div>
+      <div class="row gap8">
+        <button class="btn white sm" onClick=${() => upd((x) => { x.restUntil += 15000; x.restTotal += 15; })}>+15s</button>
+        <button class="btn white sm" onClick=${() => upd((x) => { x.restUntil = null; if (allDone && next) x.idx += 1; })}>Skip rest</button>
+      </div>
+    </div>`}
+
+    ${info && html`<${ExerciseSheet} ex=${info} readOnly onClose=${() => setInfo(null)} />`}
+    ${ask && html`<${Sheet} title="End workout?" onClose=${() => setAsk(false)}>
+      <p class="sub" style="margin-top:0">You’ve completed ${doneSets} of ${totalSets} sets.</p>
+      <button class="btn block" disabled=${!doneSets} onClick=${() => { setAsk(false); finish(); }}>Save & finish</button>
+      <button class="btn danger block mt8" onClick=${() => { store.update((st) => { st.active = null; }); toast('Workout discarded'); }}>Discard workout</button>
+      <button class="btn ghost block mt8" onClick=${() => setAsk(false)}>Keep going</button>
+    </${Sheet}>`}
+  </div>`;
+}
+
+function RestRing({ left, total }) {
+  const size = 220, stroke = 12, r = (size - stroke) / 2, c = 2 * Math.PI * r;
+  const pct = total > 0 ? Math.max(0, left / total) : 0;
+  return html`<div class="ring-wrap" style=${`width:${size}px;height:${size}px`}>
+    <svg width=${size} height=${size} style="transform:rotate(-90deg)">
+      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="rgba(255,255,255,.18)" stroke-width=${stroke} />
+      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="#fff" stroke-width=${stroke} stroke-linecap="round"
+        stroke-dasharray=${c} stroke-dashoffset=${c * (1 - pct)} style="transition:stroke-dashoffset .5s linear" />
+    </svg>
+    <div class="ring-label"><div style="font-family:var(--serif);font-size:64px;font-variant-numeric:tabular-nums">${fmtClock(Math.min(total, Math.ceil(left)))}</div></div>
+  </div>`;
+}
+
+function Summary({ a, units }) {
+  const s = store.get();
+  const before = personalRecords(s.history);
+  const duration = Math.round(((a.endedAt || Date.now()) - a.startedAt) / 1000);
+  const exercises = a.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, weight: x.weight === '' ? 0 : +x.weight })) }));
+  const totalSets = exercises.reduce((t, e) => t + e.sets.filter((x) => x.done).length, 0);
+  const volume = exercises.reduce((t, e) => t + e.sets.filter((x) => x.done).reduce((u, x) => u + x.weight * x.reps, 0), 0);
+  const after = personalRecords([{ date: ymd(), exercises }]);
+  const prs = Object.values(after).filter((p) => p.weight > 0 && (!before[p.exId] || p.weight > before[p.exId].weight));
+  const muscles = [...new Set(exercises.filter((e) => e.sets.some((x) => x.done)).flatMap((e) => byId[e.exId]?.primary || []))];
+
+  useEffect(() => { confetti(); }, []);
+  function done() {
+    store.update((st) => {
+      st.history.push({
+        id: a.id, routineId: a.routineId, name: a.name, date: ymd(new Date(a.startedAt)),
+        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises,
+        prs: prs.map((p) => ({ exId: p.exId, name: p.name, weight: p.weight, reps: p.reps })),
+      });
+      st.active = null;
+    });
+    toast('Workout saved to your history');
+  }
+
+  return html`<div class="player" style="justify-content:flex-start">
+    <div class="center" style="padding-top:6vh">
+      <div style="font-size:64px">🎉</div>
+      <h1 style="font-size:36px">Well done!</h1>
+      <p class="sub">You finished <b>${a.name}</b></p>
+    </div>
+    <div class="grid3 mt24">
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${totalSets}</div><div class="l">Sets</div></div></div>
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>
+    </div>
+    ${prs.length > 0 && html`<div class="card mt12" style="background:#FFF8EA">
+      <div class="row"><span style="font-size:24px">🏆</span><h3>New personal record${prs.length > 1 ? 's' : ''}!</h3></div>
+      ${prs.map((p) => html`<div class="row between mt8"><span>${p.name}</span><span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
+    </div>`}
+    <div class="card mt12">
+      <h3>Muscles worked</h3>
+      <div class="chips mt8">${muscles.map((m) => html`<span class="tag peach">${MUSCLES[m].name}</span>`)}</div>
+      <div class="divider"></div>
+      ${exercises.map((e) => html`<div class="row between" style="padding:4px 0"><span class="small" style="color:var(--ink-2)">${e.name}</span>
+        <span class="small">${e.sets.filter((x) => x.done).length}/${e.sets.length} sets</span></div>`)}
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn block mt24" onClick=${done}>Save & close</button>
+  </div>`;
+}

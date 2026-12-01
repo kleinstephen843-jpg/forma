@@ -1,0 +1,49 @@
+// Unfold app shell: tabs, navigation, overlays.
+import { html, render, useState, useEffect } from './lib.js';
+import { store, useStore } from './store.js';
+import { Icon } from './ui.js';
+import { nav } from './nav.js';
+import { Onboarding } from './screens/onboarding.js';
+import { Home } from './screens/home.js';
+import { Nutrition } from './screens/nutrition.js';
+import { Workouts } from './screens/workouts.js';
+import { Progress } from './screens/progress.js';
+import { Profile } from './screens/profile.js';
+import { Player } from './screens/player.js';
+
+const TABS = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'nutrition', label: 'Nutrition', icon: 'bowl' },
+  { id: 'workouts', label: 'Workouts', icon: 'dumbbell' },
+  { id: 'progress', label: 'Progress', icon: 'chart' },
+  { id: 'profile', label: 'Profile', icon: 'user' },
+];
+
+function App() {
+  const state = useStore();
+  const [route, setRoute] = useState(() => {
+    const h = location.hash.slice(1);
+    return TABS.some((t) => t.id === h) ? { tab: h, params: {} } : nav.state;
+  });
+  useEffect(() => { nav.state = route; }, []);
+  useEffect(() => nav.listen(setRoute), []);
+
+  if (!state.profile) return html`<${Onboarding} />`;
+  if (state.active) return html`<${Player} />`;
+
+  const Screen = { home: Home, nutrition: Nutrition, workouts: Workouts, progress: Progress, profile: Profile }[route.tab] || Home;
+  return html`
+    <main key=${route.tab}><${Screen} params=${route.params} /></main>
+    <nav class="tabbar" aria-label="Main">
+      ${TABS.map((t) => html`<button class=${'tab' + (route.tab === t.id ? ' on' : '')}
+          aria-current=${route.tab === t.id ? 'page' : null} onClick=${() => nav.go(t.id)}>
+        <span class="pill"><${Icon} name=${t.icon} size=${24} stroke=${route.tab === t.id ? 2.2 : 1.9} /></span>
+        ${t.label}
+      </button>`)}
+    </nav>`;
+}
+
+render(html`<${App} />`, document.getElementById('app'));
+
+// expose for debugging in dev tools
+window.unfold = { store, nav };

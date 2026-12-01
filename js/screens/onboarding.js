@@ -1,0 +1,190 @@
+// First-run onboarding: a few friendly questions → personalized targets + a starter workout.
+import { html, useState } from '../lib.js';
+import { store, uid } from '../store.js';
+import { Icon, NumInput, Seg } from '../ui.js';
+import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
+import { EXERCISES, hasEquipment } from '../data/exercises.js';
+
+export const EQUIP_OPTIONS = [
+  { id: 'none', label: 'Just my body', emoji: '🧘' },
+  { id: 'dumbbells', label: 'Dumbbells', emoji: '🏋️' },
+  { id: 'bands', label: 'Resistance bands', emoji: '➰' },
+  { id: 'bench', label: 'A bench', emoji: '🪑' },
+  { id: 'kettlebell', label: 'Kettlebell', emoji: '🔔' },
+  { id: 'gym', label: 'A full gym', emoji: '🏢' },
+];
+export const DIETS = ['No preference', 'Vegetarian', 'Vegan', 'Pescatarian', 'Mediterranean', 'Gluten-free', 'Dairy-free', 'Lower carb', 'High protein'];
+export const EXPERIENCE = [
+  { id: 'beginner', label: 'New to this', sub: 'Little or no strength training', emoji: '🌱' },
+  { id: 'intermediate', label: 'Some experience', sub: 'I’ve worked out on and off', emoji: '🌿' },
+  { id: 'advanced', label: 'Experienced', sub: 'I train regularly', emoji: '🌳' },
+];
+
+/** Build a balanced full-body starter workout from the equipment she has. */
+export function starterRoutine(profile) {
+  const owned = profile.equipment || ['none'];
+  const level = profile.experience || 'beginner';
+  const pick = (ids) => ids.map((id) => EXERCISES.find((e) => e.id === id)).find((e) => e && hasEquipment(e, owned));
+  const slots = [
+    ['leg-press', 'goblet-squat', 'squat'],
+    ['machine-chest-press', 'db-chest-press', 'pushup'],
+    ['seated-row', 'db-row', 'band-pull-apart', 'superman'],
+    ['rdl', 'hip-thrust', 'glute-bridge'],
+    ['shoulder-press', 'lateral-raise', 'band-pull-apart', 'bird-dog'],
+    ['dead-bug', 'plank'],
+  ];
+  const chosen = [...new Set(slots.map(pick).filter(Boolean))];
+  return {
+    id: uid(),
+    name: 'Full Body Starter',
+    note: 'Made for you from your answers',
+    exercises: chosen.map((e) => ({ uid: uid(), exId: e.id, sets: e.dose[level].sets, reps: e.dose[level].reps, rest: e.dose[level].rest })),
+    createdAt: Date.now(), updatedAt: Date.now(),
+  };
+}
+
+export function Onboarding() {
+  const [step, setStep] = useState(0);
+  const [f, setF] = useState({
+    name: '', sex: 'female', age: '', units: 'imperial',
+    ft: '', inch: '', cm: '', weight: '',
+    experience: 'beginner', goal: 'health', activity: 'light',
+    equipment: ['none'], workoutDays: [1, 3, 5], diet: ['No preference'],
+  });
+  const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
+  const toggle = (k, v, single = null) => setF((s) => {
+    let arr = s[k].includes(v) ? s[k].filter((x) => x !== v) : [...s[k], v];
+    if (single && v === single) arr = s[k].includes(v) ? [] : [single];
+    else if (single) arr = arr.filter((x) => x !== single);
+    return { ...s, [k]: arr };
+  });
+
+  const heightCm = f.units === 'metric' ? Number(f.cm) : (Number(f.ft) * 12 + Number(f.inch || 0)) * CM_PER_IN;
+  const weightKg = f.units === 'metric' ? Number(f.weight) : lbToKg(Number(f.weight));
+  const profile = {
+    name: f.name.trim(), sex: f.sex, age: Number(f.age), heightCm, weightKg, units: f.units,
+    experience: f.experience, goal: f.goal, activity: f.activity,
+    equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet,
+  };
+  const t = suggestTargets(profile);
+
+  const steps = [
+    {
+      key: 'welcome', valid: true, render: () => html`
+        <div class="center" style="padding-top:8vh">
+          <img src="icons/icon.svg" alt="" width="96" height="96" style="margin:0 auto 22px;border-radius:24px;box-shadow:var(--shadow)" />
+          <h1 style="font-size:40px">Welcome to Unfold</h1>
+          <p class="sub" style="font-size:17px;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about a minute.</p>
+          <div class="notice info mt24" style="text-align:left"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
+        </div>`,
+    },
+    {
+      key: 'name', valid: f.name.trim().length > 0, title: 'What should we call you?', render: () => html`
+        <input class="input" autofocus placeholder="Your first name" value=${f.name} onInput=${(e) => set('name', e.target.value)} />`,
+    },
+    {
+      key: 'about', valid: Number(f.age) >= 13 && Number(f.age) <= 100, title: 'A little about you',
+      sub: 'Used only to estimate your daily energy needs.', render: () => html`
+        <label class="field"><span>Age</span><${NumInput} value=${f.age} onChange=${(v) => set('age', v)} placeholder="e.g. 48" unit="years" ariaLabel="Age" /></label>
+        <label class="field"><span>Body type for calorie formula</span>
+          <${Seg} value=${f.sex} onChange=${(v) => set('sex', v)} options=${[{ id: 'female', label: 'Female' }, { id: 'male', label: 'Male' }]} /></label>`,
+    },
+    {
+      key: 'body', valid: heightCm > 120 && heightCm < 230 && weightKg > 30 && weightKg < 300, title: 'Height & weight',
+      sub: 'You can update your weight any time in Progress.', render: () => html`
+        <div class="mt8" style="margin-bottom:16px"><${Seg} value=${f.units} onChange=${(v) => set('units', v)}
+          options=${[{ id: 'imperial', label: 'lb / ft' }, { id: 'metric', label: 'kg / cm' }]} /></div>
+        ${f.units === 'imperial'
+          ? html`<label class="field"><span>Height</span><div class="grid2">
+              <${NumInput} value=${f.ft} onChange=${(v) => set('ft', v)} placeholder="5" unit="ft" ariaLabel="Feet" />
+              <${NumInput} value=${f.inch} onChange=${(v) => set('inch', v)} placeholder="5" unit="in" ariaLabel="Inches" /></div></label>`
+          : html`<label class="field"><span>Height</span><${NumInput} value=${f.cm} onChange=${(v) => set('cm', v)} placeholder="165" unit="cm" ariaLabel="Height" /></label>`}
+        <label class="field"><span>Current weight</span><${NumInput} value=${f.weight} onChange=${(v) => set('weight', v)}
+          placeholder=${f.units === 'metric' ? '68' : '150'} unit=${f.units === 'metric' ? 'kg' : 'lb'} ariaLabel="Weight" /></label>`,
+    },
+    {
+      key: 'goal', valid: !!f.goal, title: 'What’s your main goal?', sub: 'Pick what matters most right now — you can change it later.',
+      render: () => GOALS.map((g) => html`<button class=${'option' + (f.goal === g.id ? ' on' : '')} onClick=${() => set('goal', g.id)}>
+        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+        <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
+    },
+    {
+      key: 'experience', valid: true, title: 'Your fitness experience',
+      render: () => EXPERIENCE.map((g) => html`<button class=${'option' + (f.experience === g.id ? ' on' : '')} onClick=${() => set('experience', g.id)}>
+        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+        <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
+    },
+    {
+      key: 'activity', valid: true, title: 'How active is a normal day?', sub: 'Not counting workouts.',
+      render: () => ACTIVITY.map((g, i) => html`<button class=${'option' + (f.activity === g.id ? ' on' : '')} onClick=${() => set('activity', g.id)}>
+        <span class="emoji">${['🛋️', '🚶‍♀️', '🧺', '🏃‍♀️'][i]}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+        <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
+    },
+    {
+      key: 'equipment', valid: f.equipment.length > 0, title: 'What equipment do you have?', sub: 'Choose all that apply.',
+      render: () => html`<div class="grid2">${EQUIP_OPTIONS.map((g) => html`
+        <button class=${'option' + (f.equipment.includes(g.id) ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0"
+          onClick=${() => toggle('equipment', g.id)}>
+          <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`,
+    },
+    {
+      key: 'days', valid: f.workoutDays.length > 0, title: 'Which days suit you for workouts?', sub: '2–4 days a week is a great start.',
+      render: () => html`<div class="chips">${[1, 2, 3, 4, 5, 6, 0].map((d) => html`
+        <button class=${'chip' + (f.workoutDays.includes(d) ? ' on' : '')} style="min-width:64px" onClick=${() => toggle('workoutDays', d)}>${DOW[d]}</button>`)}</div>`,
+    },
+    {
+      key: 'diet', valid: f.diet.length > 0, title: 'Any eating preferences?',
+      render: () => html`<div class="chips">${DIETS.map((d) => html`
+        <button class=${'chip' + (f.diet.includes(d) ? ' on' : '')} onClick=${() => toggle('diet', d, 'No preference')}>${d}</button>`)}</div>`,
+    },
+    {
+      key: 'summary', valid: true, title: `You’re all set, ${f.name.trim() || 'friend'}`,
+      sub: 'Here are your suggested daily targets. You can adjust them any time in Profile.',
+      render: () => html`
+        <div class="hero-card">
+          <div class="small">Daily calories</div>
+          <div class="big-num" style="font-size:48px;margin:6px 0">${t.calories.toLocaleString()}</div>
+          <div class="small">Maintenance is about ${t.tdee.toLocaleString()} kcal/day for you.
+            ${f.goal === 'lose' ? ' This is a gentle deficit.' : f.goal === 'muscle' ? ' This includes a small surplus to build muscle.' : ''}</div>
+        </div>
+        <div class="grid3 mt12">
+          ${[['Protein', t.protein, 'var(--protein)'], ['Carbs', t.carbs, 'var(--carbs)'], ['Fat', t.fat, 'var(--fat)']].map(([l, v, c]) => html`
+            <div class="card center" style="padding:14px 8px"><div class="small">${l}</div>
+              <div class="stat"><span class="n" style=${`color:${c}`}>${v}</span><span class="small">g</span></div></div>`)}
+        </div>
+        <div class="card tint mt12"><div class="row"><span style="font-size:24px">🗓️</span>
+          <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${f.workoutDays.map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
+        <p class="tiny mt16">Targets use the Mifflin-St Jeor formula and your activity level. They’re a starting point, not medical advice — check with your doctor if you have health conditions.</p>`,
+    },
+  ];
+  const cur = steps[step];
+  const last = step === steps.length - 1;
+
+  function finish() {
+    const routine = starterRoutine(profile);
+    store.update((s) => {
+      s.profile = { ...profile, createdAt: Date.now() };
+      s.targets = { auto: true, ...suggestTargets(profile) };
+      s.weights = [{ date: ymd(), kg: profile.weightKg }];
+      s.routines = [routine];
+      s.schedule = { weekly: Object.fromEntries(profile.workoutDays.map((d) => [d, routine.id])), dates: {} };
+    });
+  }
+
+  return html`<div class="screen" style="padding-bottom:140px;min-height:100dvh">
+    ${step > 0 && html`<div class="row between" style="margin-bottom:22px">
+      <button class="icon-btn" aria-label="Back" onClick=${() => setStep(step - 1)}><${Icon} name="left" /></button>
+      <div class="bar" style="flex:1;margin-left:12px"><i style=${`width:${(step / (steps.length - 1)) * 100}%;background:var(--sage)`}></i></div>
+    </div>`}
+    <div key=${cur.key} style="animation:fadeUp .35s">
+      ${cur.title && html`<h1 style="margin-bottom:8px">${cur.title}</h1>`}
+      ${cur.sub && html`<p class="sub" style="margin:0 0 22px">${cur.sub}</p>`}
+      ${!cur.sub && cur.title && html`<div style="height:14px"></div>`}
+      ${cur.render()}
+    </div>
+    <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">
+      <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
+        ${step === 0 ? 'Get started' : last ? 'Start using Unfold' : 'Continue'} <${Icon} name="right" size=${18} /></button>
+    </div>
+  </div>`;
+}

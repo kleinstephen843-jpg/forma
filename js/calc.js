@@ -1,0 +1,157 @@
+// Calculations: dates, units, energy targets, totals. All pure functions.
+
+// ---------- dates ----------
+export const pad = (n) => String(n).padStart(2, '0');
+export const ymd = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const parseYmd = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+export const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+export const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const DOW_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const fmtDate = (s) => { const d = parseYmd(s); return `${DOW[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`; };
+export const fmtShort = (s) => { const d = parseYmd(s); return `${MONTHS[d.getMonth()]} ${d.getDate()}`; };
+export function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+}
+export function startOfWeek(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; } // Monday
+export function fmtDuration(sec) {
+  const m = Math.round(sec / 60);
+  if (m < 1) return '<1 min';
+  if (m < 60) return `${m} min`;
+  return `${Math.floor(m / 60)}h ${m % 60}m`;
+}
+export function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); return `${Math.floor(sec / 60)}:${pad(sec % 60)}`; }
+
+// ---------- units ----------
+export const KG_PER_LB = 0.45359237;
+export const CM_PER_IN = 2.54;
+export const kgToLb = (kg) => kg / KG_PER_LB;
+export const lbToKg = (lb) => lb * KG_PER_LB;
+export const round1 = (n) => Math.round(n * 10) / 10;
+export function weightOut(kg, units) { return units === 'metric' ? round1(kg) : round1(kgToLb(kg)); }
+export function weightIn(v, units) { return units === 'metric' ? Number(v) : lbToKg(Number(v)); }
+export const wUnit = (units) => (units === 'metric' ? 'kg' : 'lb');
+export function lenOut(cm, units) { return units === 'metric' ? round1(cm) : round1(cm / CM_PER_IN); }
+export function lenIn(v, units) { return units === 'metric' ? Number(v) : Number(v) * CM_PER_IN; }
+export const lUnit = (units) => (units === 'metric' ? 'cm' : 'in');
+export function heightLabel(cm, units) {
+  if (units === 'metric') return `${Math.round(cm)} cm`;
+  const inches = Math.round(cm / CM_PER_IN);
+  return `${Math.floor(inches / 12)}′ ${inches % 12}″`;
+}
+
+// ---------- energy & macro targets ----------
+export const ACTIVITY = [
+  { id: 'sedentary', label: 'Mostly sitting', sub: 'Desk work, little walking', factor: 1.2 },
+  { id: 'light', label: 'Lightly active', sub: 'On my feet some of the day', factor: 1.375 },
+  { id: 'moderate', label: 'Moderately active', sub: 'On my feet most of the day', factor: 1.55 },
+  { id: 'very', label: 'Very active', sub: 'Physical job or lots of activity', factor: 1.725 },
+];
+export const GOALS = [
+  { id: 'health', label: 'Feel healthier', sub: 'Energy, mobility and general fitness', emoji: '🌿' },
+  { id: 'maintain', label: 'Maintain my weight', sub: 'Stay where I am, get stronger', emoji: '⚖️' },
+  { id: 'lose', label: 'Lose weight', sub: 'A gentle, sustainable deficit', emoji: '🍃' },
+  { id: 'muscle', label: 'Build muscle & strength', sub: 'Tone up and get stronger', emoji: '💪' },
+];
+
+/** Mifflin–St Jeor resting energy, kcal/day. */
+export function bmr({ sex, weightKg, heightCm, age }) {
+  const base = 10 * weightKg + 6.25 * heightCm - 5 * age;
+  return sex === 'male' ? base + 5 : base - 161;
+}
+
+/**
+ * Suggested daily targets. Deliberately moderate:
+ *  - lose: ~15% below maintenance (never below 1200 kcal women / 1500 men)
+ *  - muscle: ~8% above maintenance
+ *  - protein g/kg: lose 1.6, muscle 1.8, otherwise 1.2
+ *  - fat 30% of calories, carbs the rest
+ */
+export function suggestTargets(p) {
+  if (!p) return { calories: 2000, protein: 100, carbs: 225, fat: 67, tdee: 2000, bmr: 1400 };
+  const act = ACTIVITY.find((a) => a.id === p.activity) || ACTIVITY[1];
+  const rest = bmr(p);
+  const tdee = rest * act.factor;
+  let cal = tdee;
+  if (p.goal === 'lose') cal = tdee * 0.85;
+  if (p.goal === 'muscle') cal = tdee * 1.08;
+  const floor = p.sex === 'male' ? 1500 : 1200;
+  cal = Math.max(floor, Math.round(cal / 10) * 10);
+  const perKg = p.goal === 'lose' ? 1.6 : p.goal === 'muscle' ? 1.8 : 1.2;
+  const protein = Math.round(p.weightKg * perKg);
+  const fat = Math.round((cal * 0.3) / 9);
+  const carbs = Math.max(50, Math.round((cal - protein * 4 - fat * 9) / 4));
+  return { calories: cal, protein, carbs, fat, tdee: Math.round(tdee), bmr: Math.round(rest) };
+}
+
+export function currentTargets(state) {
+  if (state.targets?.auto !== false) return suggestTargets(latestProfile(state));
+  return state.targets;
+}
+
+/** Profile with the most recent logged weight, so targets follow her progress. */
+export function latestProfile(state) {
+  const p = state.profile;
+  if (!p) return null;
+  const w = [...state.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
+  return w ? { ...p, weightKg: w.kg } : p;
+}
+
+// ---------- food totals ----------
+export const MEALS = [
+  { id: 'breakfast', label: 'Breakfast', icon: 'sunrise' },
+  { id: 'lunch', label: 'Lunch', icon: 'sun' },
+  { id: 'dinner', label: 'Dinner', icon: 'moon' },
+  { id: 'snacks', label: 'Snacks', icon: 'apple' },
+];
+const z = () => ({ calories: 0, protein: 0, carbs: 0, fat: 0 });
+export function sumItems(items = []) {
+  return items.reduce((t, i) => ({
+    calories: t.calories + (+i.calories || 0),
+    protein: t.protein + (+i.protein || 0),
+    carbs: t.carbs + (+i.carbs || 0),
+    fat: t.fat + (+i.fat || 0),
+  }), z());
+}
+export function dayTotals(day) {
+  if (!day) return z();
+  return sumItems([...day.breakfast, ...day.lunch, ...day.dinner, ...day.snacks]);
+}
+export const r0 = (n) => Math.round(n || 0);
+
+// ---------- workouts ----------
+export function workoutForDate(state, dateStr) {
+  const o = state.schedule.dates?.[dateStr];
+  if (o === 'rest') return null;
+  const id = o || state.schedule.weekly?.[parseYmd(dateStr).getDay()];
+  return state.routines.find((r) => r.id === id) || null;
+}
+export function completedOn(state, dateStr) {
+  return state.history.filter((h) => h.date === dateStr);
+}
+export function workoutStreakWeeks(state) {
+  // consecutive weeks (ending this week or last) with at least one workout
+  const weeks = new Set(state.history.map((h) => ymd(startOfWeek(new Date(h.startedAt)))));
+  let wk = startOfWeek(new Date());
+  if (!weeks.has(ymd(wk))) wk = addDays(wk, -7);
+  let n = 0;
+  while (weeks.has(ymd(wk))) { n++; wk = addDays(wk, -7); }
+  return n;
+}
+/** Best (heaviest) set per exercise → personal records. */
+export function personalRecords(history) {
+  const best = {};
+  for (const h of history) {
+    for (const ex of h.exercises) {
+      for (const s of ex.sets) {
+        if (!s.done) continue;
+        const w = +s.weight || 0, reps = +s.reps || 0;
+        const cur = best[ex.exId];
+        const better = !cur || w > cur.weight || (w === cur.weight && reps > cur.reps);
+        if (better) best[ex.exId] = { exId: ex.exId, name: ex.name, weight: w, reps, date: h.date };
+      }
+    }
+  }
+  return best;
+}

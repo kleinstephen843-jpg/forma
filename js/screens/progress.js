@@ -1,0 +1,236 @@
+// PROGRESS: weight, consistency, calories & protein, personal records, measurements, photos.
+import { html, useState, useEffect, useRef } from '../lib.js';
+import { useStore, store, uid } from '../store.js';
+import { Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
+import { LineChart, BarChart } from '../charts.js';
+import {
+  ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
+  weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, workoutStreakWeeks, round1,
+} from '../calc.js';
+import { putPhoto, getPhoto, delPhoto } from '../photos.js';
+import { shrinkImage } from '../ai.js';
+
+export function Progress({ params = {} }) {
+  const s = useStore();
+  const units = s.profile.units;
+  const [sheet, setSheet] = useState(params.open === 'weight' ? 'weight' : null);
+  const [range, setRange] = useState('90');
+  const t = currentTargets(s);
+
+  // weight
+  const weights = [...s.weights].sort((a, b) => a.date.localeCompare(b.date));
+  const cutoff = range === 'all' ? '' : ymd(addDays(new Date(), -Number(range)));
+  const wShown = weights.filter((w) => w.date >= cutoff);
+  const first = weights[0], last = weights[weights.length - 1];
+  const change = first && last ? weightOut(last.kg, units) - weightOut(first.kg, units) : 0;
+
+  // consistency: last 8 weeks
+  const wk0 = startOfWeek(new Date());
+  const weeks = Array.from({ length: 8 }, (_, i) => {
+    const start = addDays(wk0, (i - 7) * 7), end = addDays(start, 7);
+    const n = s.history.filter((h) => h.startedAt >= start.getTime() && h.startedAt < end.getTime()).length;
+    return { label: `${start.getMonth() + 1}/${start.getDate()}`, value: n };
+  });
+  const plannedPerWeek = Object.keys(s.schedule.weekly).length || null;
+
+  // nutrition: last 14 days
+  const days = Array.from({ length: 14 }, (_, i) => ymd(addDays(new Date(), i - 13)));
+  const cal = days.map((d) => ({ label: DOW[parseYmd(d).getDay()][0], value: dayTotals(s.diary[d]).calories }));
+  const prot = days.map((d) => ({ label: DOW[parseYmd(d).getDay()][0], value: dayTotals(s.diary[d]).protein }));
+  const logged = cal.filter((c) => c.value > 0);
+  const avgCal = logged.length ? Math.round(logged.reduce((a, b) => a + b.value, 0) / logged.length) : 0;
+  const avgProt = logged.length ? Math.round(prot.filter((p, i) => cal[i].value > 0).reduce((a, b) => a + b.value, 0) / logged.length) : 0;
+
+  const prs = Object.values(personalRecords(s.history)).filter((p) => p.weight > 0).sort((a, b) => b.date.localeCompare(a.date));
+
+  return html`<div class="screen">
+    <div class="topbar"><div><div class="eyebrow">Progress</div><h1>Your progress</h1></div>
+      <span class="tag gray" style="margin-top:8px"><${Icon} name="lock" size=${13} /> Private</span></div>
+
+    <div class="grid3">
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${workoutStreakWeeks(s)}</div><div class="l">Week streak</div></div></div>
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Records</div></div></div>
+    </div>
+
+    <!-- Weight -->
+    <div class="section-title"><h2>Body weight</h2><button class="link" onClick=${() => setSheet('weight')}>+ Log</button></div>
+    <div class="card">
+      <div class="row between">
+        <div><div class="big-num">${last ? weightOut(last.kg, units) : '—'}<span class="small"> ${wUnit(units)}</span></div>
+          <div class="tiny mt8">${last ? `Last logged ${fmtDate(last.date)}` : 'No entries yet'}</div></div>
+        ${weights.length > 1 && html`<span class=${'tag ' + (change <= 0 ? '' : 'peach')}>${change > 0 ? '+' : ''}${round1(change)} ${wUnit(units)} since ${fmtShort(first.date)}</span>`}
+      </div>
+      <div class="mt12"><${Seg} value=${range} onChange=${setRange} options=${[{ id: '30', label: '1M' }, { id: '90', label: '3M' }, { id: '365', label: '1Y' }, { id: 'all', label: 'All' }]} /></div>
+      <div class="mt12">${wShown.length >= 2
+        ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} />`
+        : html`<div class="empty small">Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.</div>`}</div>
+      ${weights.length > 0 && html`<button class="link mt8" onClick=${() => setSheet('weights')}>See all entries</button>`}
+    </div>
+
+    <!-- Consistency -->
+    <div class="section-title"><h2>Workout consistency</h2><span class="small">per week</span></div>
+    <div class="card">
+      <${BarChart} bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />
+      <p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `Dashed line = your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts → Plan to see your target.'}</p>
+    </div>
+
+    <!-- Nutrition -->
+    <div class="section-title"><h2>Calories</h2><span class="small">last 14 days</span></div>
+    <div class="card">
+      <div class="row between"><div><div class="tiny">Average on logged days</div><b style="font-size:20px">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
+        <span class="tag gray">${logged.length} days logged</span></div>
+      <div class="mt12"><${BarChart} bars=${cal} target=${t.calories} /></div>
+    </div>
+    <div class="section-title"><h2>Protein</h2><span class="small">last 14 days</span></div>
+    <div class="card">
+      <div><div class="tiny">Average on logged days</div><b style="font-size:20px">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
+      <div class="mt12"><${BarChart} bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" /></div>
+    </div>
+
+    <!-- PRs -->
+    <div class="section-title"><h2>Personal records</h2></div>
+    <div class="card" style="padding:6px 16px">
+      ${!prs.length && html`<div class="empty"><div class="em">🏆</div>Enter the weight you use during workouts and your best lifts will show up here.</div>`}
+      ${prs.map((p) => html`<div class="list-item"><span class="thumb" style="background:#F7EDD5;color:#8D6A1F"><${Icon} name="trophy" size=${20} /></span>
+        <div class="grow"><b>${p.name}</b><div class="tiny">${fmtDate(p.date)}</div></div>
+        <span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
+    </div>
+
+    <!-- Measurements -->
+    <div class="section-title"><h2>Measurements</h2><button class="link" onClick=${() => setSheet('measure')}>+ Add</button></div>
+    <${Measurements} units=${units} />
+
+    <!-- Photos -->
+    <div class="section-title"><h2>Progress photos</h2><button class="link" onClick=${() => setSheet('photo')}>+ Add</button></div>
+    <${Photos} onAdd=${() => setSheet('photo')} />
+
+    ${sheet === 'weight' && html`<${WeightSheet} units=${units} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'weights' && html`<${WeightListSheet} units=${units} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'measure' && html`<${MeasureSheet} units=${units} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'photo' && html`<${PhotoSheet} onClose=${() => setSheet(null)} />`}
+  </div>`;
+}
+
+function WeightSheet({ units, onClose }) {
+  const s = useStore();
+  const last = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
+  const [v, setV] = useState(last ? weightOut(last.kg, units) : '');
+  const [date, setDate] = useState(ymd());
+  function save() {
+    store.update((st) => {
+      st.weights = st.weights.filter((w) => w.date !== date);
+      st.weights.push({ date, kg: weightIn(v, units) });
+    });
+    toast('Weight logged'); onClose();
+  }
+  return html`<${Sheet} title="Log weight" onClose=${onClose}>
+    <label class="field"><span>Weight</span><${NumInput} value=${v} onChange=${setV} unit=${wUnit(units)} ariaLabel="Weight" /></label>
+    <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
+    <p class="tiny">Tip: weigh in the morning, after the bathroom, before eating. Day-to-day changes of 1–3 ${wUnit(units)} are normal water shifts.</p>
+    <button class="btn block mt8" disabled=${!(v > 0)} onClick=${save}>Save</button>
+  </${Sheet}>`;
+}
+
+function WeightListSheet({ units, onClose }) {
+  const s = useStore();
+  const list = [...s.weights].sort((a, b) => b.date.localeCompare(a.date));
+  return html`<${Sheet} title="Weight entries" onClose=${onClose}>
+    <div class="card" style="padding:4px 16px">${list.map((w) => html`<div class="list-item">
+      <span class="grow">${fmtDate(w.date)}</span><b>${weightOut(w.kg, units)} ${wUnit(units)}</b>
+      <button class="icon-btn plain" aria-label="Delete entry" style="color:var(--danger)" onClick=${() => store.update((st) => { st.weights = st.weights.filter((x) => x.date !== w.date); })}><${Icon} name="trash" size=${18} /></button>
+    </div>`)}</div>
+  </${Sheet}>`;
+}
+
+const MEASURES = [['waist', 'Waist'], ['hips', 'Hips'], ['chest', 'Chest / bust'], ['arm', 'Upper arm'], ['thigh', 'Thigh']];
+function Measurements({ units }) {
+  const s = useStore();
+  const list = [...s.measurements].sort((a, b) => a.date.localeCompare(b.date));
+  if (!list.length) return html`<div class="card"><div class="empty"><div class="em">📏</div>Track waist, hips and more — often more telling than the scale.</div></div>`;
+  const last = list[list.length - 1], first = list[0];
+  return html`<div class="card">
+    <div class="tiny">Latest · ${fmtDate(last.date)}</div>
+    ${MEASURES.filter(([k]) => last[k]).map(([k, l]) => {
+      const d = first !== last && first[k] ? lenOut(last[k], units) - lenOut(first[k], units) : null;
+      return html`<div class="list-item"><span class="grow">${l}</span><b>${lenOut(last[k], units)} ${lUnit(units)}</b>
+        ${d != null && html`<span class="tag ${d <= 0 ? '' : 'gray'}" style="min-width:58px;justify-content:center">${d > 0 ? '+' : ''}${round1(d)}</span>`}</div>`;
+    })}
+    ${list.length > 1 && html`<p class="tiny">Change shown since ${fmtDate(first.date)}.</p>`}
+  </div>`;
+}
+function MeasureSheet({ units, onClose }) {
+  const [f, setF] = useState({});
+  const [date, setDate] = useState(ymd());
+  function save() {
+    const entry = { id: uid(), date };
+    for (const [k] of MEASURES) if (f[k] > 0) entry[k] = lenIn(f[k], units);
+    store.update((st) => { st.measurements.push(entry); });
+    toast('Measurements saved'); onClose();
+  }
+  return html`<${Sheet} title="Add measurements" onClose=${onClose}>
+    <p class="sub" style="margin-top:-4px">Fill in any you like. Measure at the widest point, tape snug but not tight.</p>
+    <div class="grid2">${MEASURES.map(([k, l]) => html`<label class="field"><span>${l}</span>
+      <${NumInput} value=${f[k] ?? ''} onChange=${(v) => setF((s) => ({ ...s, [k]: v }))} unit=${lUnit(units)} ariaLabel=${l} /></label>`)}</div>
+    <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
+    <button class="btn block" disabled=${!MEASURES.some(([k]) => f[k] > 0)} onClick=${save}>Save</button>
+  </${Sheet}>`;
+}
+
+function Photos({ onAdd }) {
+  const s = useStore();
+  const [view, setView] = useState(null);
+  if (!s.photos.length) return html`<div class="card"><div class="empty"><div class="em">🖼️</div>Photos stay on this phone only — never uploaded.
+    <div class="mt12"><button class="btn secondary sm" onClick=${onAdd}>Add first photo</button></div></div></div>`;
+  return html`<div class="photo-grid">
+    ${[...s.photos].reverse().map((p) => html`<button class="ph" onClick=${() => setView(p)}><${PhotoImg} id=${p.id} /><span>${fmtShort(p.date)}</span></button>`)}
+    ${view && html`<${PhotoView} p=${view} onClose=${() => setView(null)} />`}
+  </div>`;
+}
+function PhotoImg({ id }) {
+  const [src, setSrc] = useState(null);
+  useEffect(() => { getPhoto(id).then(setSrc).catch(() => {}); }, [id]);
+  return src ? html`<img src=${src} alt="Progress photo" />` : null;
+}
+function PhotoView({ p, onClose }) {
+  const [ask, setAsk] = useState(false);
+  return html`<${Sheet} title=${fmtDate(p.date)} onClose=${onClose}>
+    <div style="border-radius:18px;overflow:hidden"><${PhotoImg} id=${p.id} /></div>
+    ${p.note && html`<p>${p.note}</p>`}
+    <button class="btn danger block mt12" onClick=${() => setAsk(true)}><${Icon} name="trash" size=${18} /> Delete photo</button>
+    ${ask && html`<${Confirm} title="Delete this photo?" message="It will be permanently removed from this phone." onClose=${() => setAsk(false)}
+      onConfirm=${async () => { await delPhoto(p.id).catch(() => {}); store.update((st) => { st.photos = st.photos.filter((x) => x.id !== p.id); }); onClose(); toast('Photo deleted'); }} />`}
+  </${Sheet}>`;
+}
+function PhotoSheet({ onClose }) {
+  const [img, setImg] = useState(null);
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const cam = useRef(), lib = useRef();
+  async function pick(e) {
+    const f = e.target.files?.[0]; e.target.value = '';
+    if (!f) return;
+    try { setImg(await shrinkImage(f, 1080, 0.82)); } catch (err) { toast(err.message, 'error'); }
+  }
+  async function save() {
+    setBusy(true);
+    const id = 'prog-' + uid();
+    try {
+      await putPhoto(id, img);
+      store.update((st) => { st.photos.push({ id, date: ymd(), note: note.trim() }); });
+      toast('Photo saved privately'); onClose();
+    } catch {
+      toast('Couldn’t save the photo — your phone may be low on storage.', 'error'); setBusy(false);
+    }
+  }
+  return html`<${Sheet} title="Progress photo" onClose=${onClose}>
+    <input ref=${cam} type="file" accept="image/*" capture="user" hidden onChange=${pick} />
+    <input ref=${lib} type="file" accept="image/*" hidden onChange=${pick} />
+    <${Notice} kind="info">Saved only on this phone. Same spot, same light and similar clothes make comparisons easier.</${Notice}>
+    ${img ? html`<div class="mt12" style="border-radius:18px;overflow:hidden;max-height:50vh"><img src=${img} alt="Preview" style="width:100%;object-fit:cover" /></div>`
+      : html`<div class="grid2 mt12"><button class="btn" onClick=${() => cam.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
+          <button class="btn secondary" onClick=${() => lib.current.click()}><${Icon} name="image" size=${20} /> Photos</button></div>`}
+    ${img && html`<label class="field mt12"><span>Note (optional)</span><input class="input" value=${note} onInput=${(e) => setNote(e.target.value)} placeholder="How are you feeling?" /></label>
+      <button class="btn block" disabled=${busy} onClick=${save}>${busy ? 'Saving…' : 'Save photo'}</button>`}
+  </${Sheet}>`;
+}

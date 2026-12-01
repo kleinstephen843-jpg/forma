@@ -1,0 +1,180 @@
+// Shared UI: icons, sheet, toast, rings, steppers.
+import { html, render, useState, useEffect, useRef } from './lib.js';
+
+// ---------- Icons (24px stroke) ----------
+const P = {
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  bowl: 'M3 11h18a9 9 0 0 1-18 0zM7 7c0-1.5 1-2.5 2-3M12 7c0-2 1-3 2.5-4M17 7c0-1 .5-2 1.5-2.5M8 20h8',
+  dumbbell: 'M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  user: 'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  camera: 'M3 8a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  image: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+  x: 'M6 6l12 12M18 6 6 18',
+  check: 'M4.5 12.5l5 5L20 7',
+  right: 'M9 5l7 7-7 7',
+  left: 'M15 5l-7 7 7 7',
+  down: 'M5 9l7 7 7-7',
+  up: 'M5 15l7-7 7 7',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  play: 'M7 4.5v15l13-7.5z',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  flame: 'M12 21c4 0 7-2.8 7-6.8 0-4.4-4-6.7-4.5-10.7C11.5 5.5 10 8 10 10.5 8.5 9.8 8 8.5 8 7.5 6 9.3 5 11.6 5 14.2 5 18.2 8 21 12 21z',
+  calendar: 'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',
+  settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.5',
+  alert: 'M12 3 2 20h20zM12 10v4M12 17v.5',
+  sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  scale: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 10a5 5 0 0 1 7 0M12 10l1.5-2',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  sunrise: 'M3 18h18M6 14a6 6 0 0 1 12 0M12 3v4M4.5 8.5l1.5 1.5M19.5 8.5 18 10M8 21h8',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  apple: 'M12 7c-1.5-1.2-4-1.4-5.6.2C4.3 9.3 5 14 7 17c1.2 1.8 2.6 3.2 5 2.2 2.4 1 3.8-.4 5-2.2 2-3 2.7-7.7.6-9.8C16 5.6 13.5 5.8 12 7zM12 7c0-2 1-3.5 3-4',
+  trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',
+  flip: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
+  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  upload: 'M12 20V9M7 14l5-5 5 5M5 4h14',
+  heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  key: 'M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M13.2 6.3 20 13v3h-3v2h-2l-2.5-2.5',
+  ruler: 'M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2',
+  lock: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
+  video: 'M3 6h12v12H3zM15 10l6-3v10l-6-3',
+  pause: 'M8 5v14M16 5v14',
+  skip: 'M5 5l10 7-10 7zM19 5v14',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
+  copy: 'M8 8h12v12H8zM4 16V4h12',
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+};
+export function Icon({ name, size = 22, stroke = 2, fill = 'none', style = '' }) {
+  return html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill=${fill} stroke="currentColor"
+    stroke-width=${stroke} stroke-linecap="round" stroke-linejoin="round" style=${style} aria-hidden="true">
+    <path d=${P[name] || ''} /></svg>`;
+}
+
+// ---------- Toast ----------
+let toastHost;
+export function toast(msg, kind = 'ok') {
+  if (!toastHost) { toastHost = document.createElement('div'); document.body.appendChild(toastHost); }
+  render(html`<div class=${'toast ' + (kind === 'error' ? 'error' : '')} role="status">
+    <${Icon} name=${kind === 'error' ? 'alert' : 'check'} size=${18} /> ${msg}</div>`, toastHost);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => render(null, toastHost), 2600);
+}
+
+// ---------- Confetti ----------
+export function confetti() {
+  const host = document.createElement('div');
+  host.className = 'confetti';
+  const colors = ['#4F7F6E', '#E39A78', '#E2B357', '#8C86C9', '#A9CDBF'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = Math.random() * 0.6 + 's';
+    p.style.transform = `rotate(${Math.random() * 360}deg)`;
+    host.appendChild(p);
+  }
+  document.body.appendChild(host);
+  setTimeout(() => host.remove(), 3600);
+}
+
+// ---------- Sheet (bottom drawer) ----------
+export function Sheet({ title, onClose, children, full = false, right = null }) {
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => e.key === 'Escape' && onClose?.();
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, []);
+  return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && onClose?.()}>
+    <div class=${'sheet' + (full ? ' full' : '')} role="dialog" aria-modal="true" aria-label=${title}>
+      ${!full && html`<div class="sheet-handle"></div>`}
+      ${title && html`<div class="sheet-head">
+        <h2>${title}</h2>
+        <div class="row gap8">${right}
+          <button class="icon-btn plain" aria-label="Close" onClick=${onClose}><${Icon} name="x" /></button>
+        </div>
+      </div>`}
+      ${children}
+    </div>
+  </div>`;
+}
+
+// ---------- Ring ----------
+export function Ring({ value, max, size = 150, stroke = 14, color = 'var(--sage)', track = '#EEEAE3', children }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const pct = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
+  const [shown, setShown] = useState(0);
+  useEffect(() => { const t = requestAnimationFrame(() => setShown(pct)); return () => cancelAnimationFrame(t); }, [pct]);
+  return html`<div class="ring-wrap" style=${`width:${size}px;height:${size}px`}>
+    <svg width=${size} height=${size} style="transform:rotate(-90deg)">
+      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke=${track} stroke-width=${stroke} />
+      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke=${color} stroke-width=${stroke}
+        stroke-linecap="round" stroke-dasharray=${c} stroke-dashoffset=${c * (1 - shown)} />
+    </svg>
+    <div class="ring-label">${children}</div>
+  </div>`;
+}
+
+export function MacroBar({ label, value, target, color, unit = 'g' }) {
+  const pct = target > 0 ? Math.min(100, (value / target) * 100) : 0;
+  return html`<div class="macro">
+    <div class="l">${label}</div>
+    <div class="bar"><i style=${`width:${pct}%;background:${color}`}></i></div>
+    <div class="mt8"><span class="v">${Math.round(value)}</span><span class="small"> / ${Math.round(target)}${unit}</span></div>
+  </div>`;
+}
+
+// ---------- Stepper ----------
+export function Stepper({ value, onChange, step = 1, min = 0, max = 999, ariaLabel }) {
+  const set = (v) => {
+    const n = Math.min(max, Math.max(min, Math.round(Number(v) / step) * step));
+    if (!Number.isNaN(n)) onChange(n);
+  };
+  return html`<div class="stepper">
+    <button type="button" aria-label=${'Decrease ' + (ariaLabel || '')} onClick=${() => set(value - step)}>−</button>
+    <input inputmode="numeric" aria-label=${ariaLabel} value=${value}
+      onChange=${(e) => set(e.target.value)} onFocus=${(e) => e.target.select()} />
+    <button type="button" aria-label=${'Increase ' + (ariaLabel || '')} onClick=${() => set(value + step)}>+</button>
+  </div>`;
+}
+
+export function Seg({ options, value, onChange }) {
+  return html`<div class="seg" role="tablist">
+    ${options.map((o) => html`<button role="tab" aria-selected=${value === o.id} class=${value === o.id ? 'on' : ''}
+      onClick=${() => onChange(o.id)}>${o.label}</button>`)}
+  </div>`;
+}
+
+export function Notice({ kind = 'info', children }) {
+  const icon = kind === 'warn' ? 'info' : kind === 'err' ? 'alert' : 'info';
+  return html`<div class=${'notice ' + kind}><${Icon} name=${icon} size=${18} /><div>${children}</div></div>`;
+}
+
+export function Confirm({ title, message, confirmLabel = 'Delete', onConfirm, onClose, danger = true }) {
+  return html`<${Sheet} title=${title} onClose=${onClose}>
+    <p class="sub" style="margin-top:0">${message}</p>
+    <div class="grid2 mt16">
+      <button class="btn secondary" onClick=${onClose}>Cancel</button>
+      <button class=${'btn ' + (danger ? 'danger' : '')} onClick=${() => { onConfirm(); onClose(); }}>${confirmLabel}</button>
+    </div>
+  </${Sheet}>`;
+}
+
+/** Number input that keeps a local string while typing. */
+export function NumInput({ value, onChange, placeholder, unit, step = 'any', ariaLabel }) {
+  const [s, setS] = useState(value ?? '');
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } setS(value ?? ''); }, [value]);
+  return html`<div class="input-unit">
+    <input class="input" type="number" inputmode="decimal" step=${step} placeholder=${placeholder} aria-label=${ariaLabel}
+      value=${s} onInput=${(e) => { setS(e.target.value); onChange(e.target.value === '' ? '' : Number(e.target.value)); }} />
+    ${unit && html`<em>${unit}</em>`}
+  </div>`;
+}

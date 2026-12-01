@@ -1,0 +1,114 @@
+// HOME: today at a glance — calories, macros, today's workout, this week.
+import { html } from '../lib.js';
+import { useStore, store } from '../store.js';
+import { nav } from '../nav.js';
+import { Icon, Ring, MacroBar } from '../ui.js';
+import {
+  ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays,
+  DOW, fmtDate, r0, workoutStreakWeeks, weightOut, wUnit, fmtDuration,
+} from '../calc.js';
+import { byId } from '../data/exercises.js';
+import { startWorkout } from './player.js';
+
+export function Home() {
+  const s = useStore();
+  const today = ymd();
+  const t = currentTargets(s);
+  const tot = dayTotals(s.diary[today]);
+  const left = t.calories - tot.calories;
+  const routine = workoutForDate(s, today);
+  const doneToday = completedOn(s, today);
+  const units = s.profile.units;
+  const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
+  const wk = startOfWeek(new Date());
+  const weekDone = s.history.filter((h) => new Date(h.startedAt) >= wk).length;
+  const weekPlanned = [0, 1, 2, 3, 4, 5, 6].filter((i) => workoutForDate(s, ymd(addDays(wk, i)))).length;
+
+  return html`<div class="screen">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">${fmtDate(today)}</div>
+        <h1>${greeting()},<br />${s.profile.name}</h1>
+      </div>
+      <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
+    </div>
+
+    <!-- Calories -->
+    <button class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
+      <div class="row between"><h3>Today’s nutrition</h3><span class="link">Diary ›</span></div>
+      <div class="row mt12" style="gap:18px">
+        <${Ring} value=${tot.calories} max=${t.calories} size=${138} stroke=${13} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
+          <div><div class="big-num" style="font-size:30px">${Math.abs(r0(left)).toLocaleString()}</div>
+          <div class="tiny">${left < 0 ? 'kcal over' : 'kcal left'}</div></div>
+        </${Ring}>
+        <div class="col grow" style="gap:10px">
+          <div class="row between"><span class="small">Eaten</span><b>${r0(tot.calories).toLocaleString()}</b></div>
+          <div class="row between"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
+          <div class="divider" style="margin:2px 0"></div>
+          <div class="row between"><span class="small">Protein</span><b style="color:var(--protein)">${r0(tot.protein)}g</b></div>
+        </div>
+      </div>
+      <div class="row mt16" style="gap:14px">
+        <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
+        <${MacroBar} label="Carbs" value=${tot.carbs} target=${t.carbs} color="var(--carbs)" />
+        <${MacroBar} label="Fat" value=${tot.fat} target=${t.fat} color="var(--fat)" />
+      </div>
+    </button>
+
+    <!-- Quick actions -->
+    <div class="grid2 mt12">
+      <button class="card peach row" style="padding:16px" onClick=${() => nav.go('nutrition', { open: 'scan' })}>
+        <span class="thumb peach" style="background:#fff"><${Icon} name="camera" /></span>
+        <span class="col" style="text-align:left"><b>Scan a meal</b><span class="tiny">Photo → calories</span></span>
+      </button>
+      <button class="card tint row" style="padding:16px" onClick=${() => nav.go('progress', { open: 'weight' })}>
+        <span class="thumb" style="background:#fff"><${Icon} name="scale" /></span>
+        <span class="col" style="text-align:left"><b>Log weight</b><span class="tiny">${lastW ? `${weightOut(lastW.kg, units)} ${wUnit(units)}` : 'Add today'}</span></span>
+      </button>
+    </div>
+
+    <!-- Today's workout -->
+    <div class="section-title"><h2>Today’s workout</h2><a href="#" onClick=${(e) => { e.preventDefault(); nav.go('workouts', { tab: 'plan' }); }}>Plan ›</a></div>
+    ${doneToday.length
+      ? html`<div class="card tint"><div class="row"><span style="font-size:30px">🎉</span>
+          <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
+      : routine
+        ? html`<div class="hero-card">
+            <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#fff;margin-top:4px">${routine.name}</h2>
+              <div class="small mt8">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
+              <span style="font-size:34px">💪</span></div>
+            <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">${byId[x.exId]?.name}</span>`)}
+              ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">+${routine.exercises.length - 4}</span>`}</div>
+            <button class="btn white block mt16" onClick=${() => startWorkout(routine)}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
+          </div>`
+        : html`<div class="card"><div class="row"><span style="font-size:30px">🌿</span>
+            <div class="grow"><h3>Rest day</h3><div class="small">Nothing scheduled. A walk or stretch is always a good idea.</div></div></div>
+            <div class="grid2 mt16">
+              <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>
+              <button class="btn secondary sm" onClick=${() => nav.go('workouts', { tab: 'mine' })}>My workouts</button>
+            </div></div>`}
+
+    <!-- This week -->
+    <div class="section-title"><h2>This week</h2><span class="small">${weekDone} of ${weekPlanned || '—'} done</span></div>
+    <div class="week-strip">
+      ${[0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const d = addDays(wk, i), ds = ymd(d);
+        const done = completedOn(s, ds).length > 0, plan = !!workoutForDate(s, ds);
+        return html`<button class=${'day-pill' + (ds === today ? ' today' : '')} onClick=${() => nav.go('workouts', { tab: 'plan', date: ds })}>
+          ${DOW[d.getDay()][0]}<b>${d.getDate()}</b><i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
+      })}
+    </div>
+    <div class="grid3 mt12">
+      <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
+      <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${workoutStreakWeeks(s)}</div><div class="l">Week streak</div></div></div>
+      <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days logged</div></div></div>
+    </div>
+    ${store.saveError() && html`<div class="notice err mt16"><${Icon} name="alert" size=${18} /><div>Your phone’s storage is full, so recent changes may not be saved. Delete some progress photos or free up space.</div></div>`}
+  </div>`;
+}
+
+export function estMinutes(r) {
+  const sec = r.exercises.reduce((t, x) => t + x.sets * (40 + (x.rest || 60)), 0);
+  return Math.max(10, Math.round(sec / 60 / 5) * 5);
+}
+const loggedDays = (s) => Object.values(s.diary).filter((d) => dayTotals(d).calories > 0).length;
