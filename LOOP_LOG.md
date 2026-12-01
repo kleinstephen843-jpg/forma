@@ -20,3 +20,12 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - sw.js bumped to forma-v11.
 - **NEEDS MANUAL WORKER REDEPLOY** (server/worker.js changed: paste into Cloudflare editor). The app works with the old worker too.
 - Next: workstream 3 (cartoon exercise demos): create js/demos.js rig + first 10-15 exercises (e.g. legs/glutes), wire into ExerciseSheet and player.
+
+## Run 3 — 2026-12-01 (UTC)
+- Workstream 3 (cartoon demos), chunk 1: added js/demos.js (figure rig: head/torso/shoulders/elbows/hands/hips/knees/feet, 2-bone IK for hands/feet, keyframe interpolation, dumbbell/bench/mat/machine props, rAF loop, prefers-reduced-motion shows still Start/Finish pair) and js/demo_poses.js (pose data). Demos done (15): crunch, reverse-crunch, plank, dead-bug, bicycle-crunch, leg-raise, side-plank, russian-twist, bird-dog, mountain-climber (all core) + db-chest-press, pushup, chest-fly, incline-press, machine-chest-press (chest).
+- Wired: ExerciseSheet shows the demo at the top (YouTube link kept as "Watch a real-person video"); player shows a small demo beside the exercise name. Exercises without a demo yet fall back to the old muscle picture.
+- Verified: node --check all changed files; Playwright contact sheet of start/end poses reviewed visually; component mounted with real Preact in normal and reduced-motion modes; app boots without errors. sw.js -> forma-v12, new files in SHELL.
+- To add a demo: add an entry to DEMOS in js/demo_poses.js (angles: 0=down, 90=right, 180=up; use foot/hand/S targets for IK; pingpong()/seq() helpers). Floor y=112, hands/feet rest at y=109.
+- Remaining demos (40): shoulders (shoulder-press, lateral-raise, front-raise, reverse-fly, arnold-press, band-pull-apart, face-pull, shrug); arms (bicep-curl, hammer-curl, concentration-curl, tricep-extension, tricep-pushdown, bench-dip, kickback, wrist-curl, farmer-carry); back (lat-pulldown, seated-row, db-row, assisted-pullup, superman, back-extension); glutes (glute-bridge, hip-thrust, donkey-kick, clamshell); legs (squat, goblet-squat, lunge, leg-press, rdl, step-up, leg-extension, leg-curl, wall-sit, calf-raise, sumo-squat, side-lunge, kb-swing).
+- Next: shoulders + arms (~15), then back + glutes, then legs. Band demo prop (`band` function in demo def) exists in the rig but is unused so far.
+- Owner items: none this run (worker redeploy from run 2 still pending).

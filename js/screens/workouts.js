@@ -2,6 +2,7 @@
 import { html, useState } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { Icon, Sheet, Seg, Stepper, toast, Confirm, Notice } from '../ui.js';
+import { ExerciseDemo, hasDemo } from '../demos.js';
 import { BodyMap, MiniBody, VIEW_MUSCLES } from '../anatomy.js';
 import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, youtubeUrl } from '../data/exercises.js';
 import { DOW } from '../calc.js';
@@ -135,6 +136,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
 
   return html`<${Sheet} title=${ex.name} onClose=${onClose}
       right=${onBack && html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`}>
+    ${hasDemo(ex.id) && html`<div class="mb12" style="margin-bottom:12px"><${ExerciseDemo} exId=${ex.id} key=${ex.id} /></div>`}
     <div class="card" style="padding:12px;display:flex;gap:14px;align-items:center">
       <div style="width:110px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:16px;padding:6px">
         <${MiniBody} primary=${ex.primary} secondary=${ex.secondary} /></div>
@@ -145,7 +147,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
       </div>
     </div>
     <p class="mt12" style="margin-bottom:0">${ex.about}</p>
-    <a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a video demo</a>
+    <a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a real-person video</a>
     <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>
 
     <h3 class="mt16" style="margin-bottom:10px">Your level</h3>

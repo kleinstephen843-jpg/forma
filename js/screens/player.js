@@ -3,6 +3,7 @@ import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { Icon, Sheet, confetti, Confirm, toast } from '../ui.js';
 import { MiniBody } from '../anatomy.js';
+import { ExerciseDemo, hasDemo } from '../demos.js';
 import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
@@ -82,7 +83,9 @@ export function Player() {
     <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets}/${totalSets} sets done</div>
 
     <div class="row mt16" style="gap:14px" key=${a.idx}>
-      <div style="width:86px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>
+      ${hasDemo(ex.exId)
+        ? html`<div style="width:140px;flex:none"><${ExerciseDemo} exId=${ex.exId} key=${ex.exId} small=${true} /></div>`
+        : html`<div style="width:86px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
       <div class="grow">
         <h1 style="font-size:28px">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest</div>
