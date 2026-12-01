@@ -87,3 +87,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Added gentle chair/wall/supported versions + cue for all 55 exercises (js/data/gentle.js, attached as ex.gentle). New Gentle mode switch in Profile (settings.gentle, optional field, no data migration). Exercise sheet shows the gentle box first when on (a short line otherwise); Player shows the gentle version under the title when on.
 - Verified: node --check on changed JS; tests/smoke.mjs passes, zero console errors; reviewed Profile toggle and exercise-sheet screenshots at 390x844 (toggle row 56px tall). sw.js -> forma-v24, gentle.js added to SHELL.
 - Next: Safety basics. Owner items: none.
+
+## Run — 2026-12-01 (UTC) Phase 1 Safety basics
+- Onboarding welcome shows "check with your doctor" note. Player shows a one-time dismissible "Stop if you feel sharp pain" tip (settings.painTipSeen). Workout summary asks "How hard did that feel?" (Easy / Just right / Tough), saved as optional history entry field `effort` (no data migration).
+- Verified: node --check; tests/smoke.mjs extended (doctor note, pain tip, effort saved) and passes with zero console errors; reviewed welcome, player and summary screenshots at 390x844 (fixed "Just right" wrapping). sw.js -> forma-v26.
+- Next: Honest-billing copy + Billing FAQ (Phase 1), then About FORMA trust page. Owner items: none.

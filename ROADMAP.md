@@ -109,7 +109,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (part 1 done 2026-12-01: COPY.md written; ⓘ InfoTip component with macros/protein/carbs/reps/calories tips on Nutrition, Workouts sheet, Player, Targets; onboarding/targets/scan jargon reworded) Plain-language copy pass. Write a `COPY.md` style guide (voice: warm, calm, adult, confident; short sentences; never shame; never "senior" or "elderly"; positive about midlife and menopause). Then rewrite the app text to follow it, explaining "macros", "protein target" and "reps" in place with a small ⓘ tip.
   - [x] (done 2026-12-01) Copy pass part 2: read every remaining screen (home, progress, planner, workouts lists, profile, premiumui, accountui, empty states, toasts, errors) against COPY.md; replace jargon (kcal-only phrasing, 'deficit', 'volume', 'PR') and any guilt-toned words; add InfoTip for 'PR' and 'Rest'.
 - [x] "Gentle version" for every exercise. Add an optional `gentle` field (a chair or wall or supported version, with a one-line cue) to all 55 exercises. Add a **Gentle mode** toggle in Profile (stored in `settings`) that shows the gentle version first in the exercise sheet and player. (done 2026-12-01)
-- [ ] Safety basics:
+- [x] (done 2026-12-01) Safety basics:
   - a one-time "Check with your doctor before starting a new exercise program" note in onboarding
   - "Stop if you feel sharp pain" in the player's first-use tip
   - a "How hard did that feel?" (easy / just right / tough) prompt after each workout, stored per session for later progression
@@ -243,3 +243,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Error boundary lives in js/errors.js (ErrorBoundary + lastError()); Profile has a small "About FORMA" sheet showing the last error. accountsEnabled() skips the live server on localhost so tests have no CORS console errors.
 - 2026-12-01: Accessibility pass: --muted now #5C6762 (AA on cream); --protein-text #AE4F38 for coloured numbers; all CSS font sizes in rem; viewport no longer has maximum-scale=1.
 - 2026-12-01: Gentle versions live in js/data/gentle.js (id -> [how, cue]) and are attached as `ex.gentle` in exercises.js. `settings.gentle` (Profile toggle) shows the gentle box first in the exercise sheet and a one-line version in the Player; when off, a small gentle line still shows lower in the sheet.
+- 2026-12-01: Safety basics: doctor note on onboarding welcome; one-time 'Stop if you feel sharp pain' banner in Player (settings.painTipSeen); post-workout 'How hard did that feel?' saved as optional history[].effort ('easy'|'just-right'|'tough') for later progression.

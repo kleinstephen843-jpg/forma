@@ -48,6 +48,7 @@ export function Player() {
   const units = s.profile.units;
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
+  const painTip = !s.settings.painTipSeen;
   // Note: no timer lives here on purpose. Ticking clocks are their own small components,
   // so the set inputs below never re-render (and lose typing) while she enters weight/reps.
 
@@ -79,6 +80,8 @@ export function Player() {
       <div class="center"><div class="tiny">${a.name}</div><${Elapsed} since=${a.startedAt} /></div>
       <button class="btn secondary sm" onClick=${finish}>Finish</button>
     </div>
+    ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div style="flex:1">Go at your own pace. Stop if you feel sharp pain.
+      <button class="link" style="display:block;min-height:48px" onClick=${() => store.update((st) => { st.settings.painTipSeen = true; })}>Got it</button></div></div>`}
     <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>
     <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets}/${totalSets} sets done</div>
 
@@ -218,6 +221,7 @@ function RestRing({ left, total }) {
 
 function Summary({ a, units }) {
   const s = store.get();
+  const [effort, setEffort] = useState(null);
   const before = personalRecords(s.history);
   const duration = Math.round(((a.endedAt || Date.now()) - a.startedAt) / 1000);
   const exercises = a.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, weight: x.weight === '' ? 0 : +x.weight })) }));
@@ -232,7 +236,7 @@ function Summary({ a, units }) {
     store.update((st) => {
       st.history.push({
         id: a.id, routineId: a.routineId, name: a.name, date: ymd(new Date(a.startedAt)),
-        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises,
+        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}),
         prs: prs.map((p) => ({ exId: p.exId, name: p.name, weight: p.weight, reps: p.reps })),
       });
       st.active = null;
@@ -261,6 +265,13 @@ function Summary({ a, units }) {
       <div class="divider"></div>
       ${exercises.map((e) => html`<div class="row between" style="padding:4px 0"><span class="small" style="color:var(--ink-2)">${e.name}</span>
         <span class="small">${e.sets.filter((x) => x.done).length}/${e.sets.length} sets</span></div>`)}
+    </div>
+    <div class="card mt12" role="group" aria-label="How hard did that feel?">
+      <h3>How hard did that feel?</h3>
+      <div class="row mt8" style="gap:8px">
+        ${[['easy', 'Easy'], ['just-right', 'Just right'], ['tough', 'Tough']].map(([id, label]) => html`<button key=${id} class=${'btn grow ' + (effort === id ? '' : 'secondary')} style="white-space:nowrap;padding-left:6px;padding-right:6px" aria-pressed=${effort === id} onClick=${() => setEffort(effort === id ? null : id)}>${label}</button>`)}
+      </div>
+      <p class="tiny mt8">Just for you. It helps pick your next workout.</p>
     </div>
     <div style="flex:1"></div>
     <button class="btn block mt24" onClick=${done}>Save & close</button>

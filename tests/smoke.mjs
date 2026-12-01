@@ -32,6 +32,8 @@ async function main() {
 
   step('onboarding');
   await page.goto(URL);
+  await page.getByText(/check with your doctor/i).waitFor();
+  await shot('welcome');
   await page.getByRole('button', { name: /Get started/ }).click();
   await page.getByPlaceholder('Your first name').fill('Test');
   await cont();
@@ -86,12 +88,16 @@ async function main() {
   await page.waitForSelector('.player');
   await page.evaluate(() => window.unfold.store.update((s) => { s.active.exercises = s.active.exercises.slice(0, 1); s.active.exercises[0].sets = s.active.exercises[0].sets.slice(0, 1); s.active.idx = 0; }));
   await page.waitForTimeout(300);
+  await page.getByText(/Stop if you feel sharp pain/).waitFor();
   await shot('player');
   await page.locator('.set-check').first().click();
   await page.getByRole('button', { name: /Finish|Complete workout/ }).first().click();
   await page.waitForTimeout(800);
+  await page.getByRole('button', { name: 'Just right' }).click();
+  await page.waitForTimeout(500);
   await shot('summary');
   await page.getByRole('button', { name: /Save & close/ }).click();
+  if ((await page.evaluate(() => window.unfold.store.get().history.slice(-1)[0]?.effort)) !== 'just-right') throw new Error('effort not saved');
   await page.waitForTimeout(500);
   await shot('after-workout');
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).history.length >= 1), 'workout saved to history');

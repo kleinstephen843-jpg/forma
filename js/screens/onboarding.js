@@ -79,6 +79,7 @@ export function Onboarding() {
           <h1 style="font-size:2.5rem">Welcome to FORMA</h1>
           <p class="sub" style="font-size:1.0625rem;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about a minute.</p>
           <div class="notice info mt24" style="text-align:left"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
+          <div class="notice info mt12" style="text-align:left"><${Icon} name="heart" size=${18} /><div>Please check with your doctor before starting a new exercise program.</div></div>
         </div>`,
     },
     {
