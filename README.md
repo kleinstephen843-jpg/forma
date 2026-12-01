@@ -1,6 +1,6 @@
-# Unfold: Fitness & Nutrition
+# FORMA: Fitness & Nutrition
 
-Unfold is a mobile-first fitness app (an installable PWA) with no build step: plain HTML/CSS/JS, using Preact and htm from a CDN.
+FORMA is a mobile-first fitness app (an installable PWA) with no build step: plain HTML/CSS/JS, using Preact and htm from a CDN.
 
 ## Run it on this PC
 ```powershell

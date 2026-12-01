@@ -1,4 +1,4 @@
-// Unfold data store: one JSON document saved in this phone's localStorage.
+// FORMA data store: one JSON document saved in this phone's localStorage.
 // Nothing leaves the device except food photos she chooses to scan (sent to the AI service).
 import { useState, useEffect } from './lib.js';
 

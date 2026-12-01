@@ -1,4 +1,4 @@
-// AI food photo recognition. Photos go to the Unfold Premium server, which asks Claude to estimate
+// AI food photo recognition. Photos go to the FORMA Premium server, which asks Claude to estimate
 // the foods, portions, calories and macros. Results are always shown as editable estimates.
 import { scanMeal } from './premium.js';
 

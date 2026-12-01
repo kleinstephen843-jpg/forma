@@ -1,4 +1,4 @@
-// Unfold Premium on the phone: checkout, unlocking, status and AI scans (all through the Unfold server).
+// FORMA Premium on the phone: checkout, unlocking, status and AI scans (all through the FORMA server).
 import { store } from './store.js';
 import { PREMIUM_API } from './config.js';
 
@@ -11,7 +11,7 @@ export const premium = (s = store.get()) => s.settings.premium || null;
 export const isPremium = (s = store.get()) => !!premium(s)?.active;
 
 async function call(path, body) {
-  if (!PREMIUM_API) throw new PremiumError('setup', 'Unfold Premium isn’t available yet.');
+  if (!PREMIUM_API) throw new PremiumError('setup', 'FORMA Premium isn’t available yet.');
   if (!navigator.onLine) throw new PremiumError('offline', 'You’re offline. Connect to the internet and try again.');
   let res;
   try {
@@ -19,7 +19,7 @@ async function call(path, body) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
   } catch {
-    throw new PremiumError('offline', 'Couldn’t reach Unfold’s server. Check your connection and try again.');
+    throw new PremiumError('offline', 'Couldn’t reach FORMA’s server. Check your connection and try again.');
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new PremiumError(data.error || 'server', data.message || 'Something went wrong. Please try again.');
@@ -93,12 +93,12 @@ export function forgetPremium() {
   store.update((s) => { delete s.settings.premium; delete s.settings.pendingClaim; });
 }
 
-/** Send a meal photo to the Unfold server for an AI estimate. */
+/** Send a meal photo to the FORMA server for an AI estimate. */
 export async function scanMeal(dataUrl, hint) {
   // Development-only hook for testing the review screen on localhost; never active on a real phone.
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__unfoldScanMock) return structuredClone(window.__unfoldScanMock);
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'The AI scanner is part of Unfold Premium.');
+  if (!p?.token) throw new PremiumError('premium_required', 'The AI scanner is part of FORMA Premium.');
   try {
     return await call('/scan', { token: p.token, image: dataUrl, hint });
   } catch (e) {

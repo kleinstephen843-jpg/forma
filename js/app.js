@@ -1,4 +1,4 @@
-// Unfold app shell: tabs, navigation, overlays.
+// FORMA app shell: tabs, navigation, overlays.
 import { html, render, useState, useEffect } from './lib.js';
 import { store, useStore } from './store.js';
 import { Icon, toast, confetti } from './ui.js';
@@ -53,7 +53,7 @@ if (ret) {
     checkPendingClaim().then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('unfold:premium-unlocked')); });
   }
 }
-window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('Unfold Premium unlocked — happy scanning!'); });
+window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('FORMA Premium unlocked — happy scanning!'); });
 
 render(html`<${App} />`, document.getElementById('app'));
 

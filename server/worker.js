@@ -1,7 +1,7 @@
-// Unfold Premium server: a Cloudflare Worker.
+// FORMA Premium server: a Cloudflare Worker.
 //
 // It does three things:
-//   1. Sells "Unfold Premium" through Stripe Checkout: $28/month or $280/year, with a 7-day free trial.
+//   1. Sells "FORMA Premium" through Stripe Checkout: $28/month or $280/year, with a 7-day free trial.
 //   2. Gives each subscriber (or holder of a private free code) a signed access token.
 //   3. Runs the AI meal scan with Claude using YOUR Anthropic key, so app users never need their own.
 //
@@ -21,8 +21,8 @@
 
 const MODEL = 'claude-opus-5-5';
 const PLANS = {
-  month: { amount: 2800, interval: 'month', label: 'Unfold Premium (monthly)' },
-  year: { amount: 28000, interval: 'year', label: 'Unfold Premium (yearly)' },
+  month: { amount: 2800, interval: 'month', label: 'FORMA Premium (monthly)' },
+  year: { amount: 28000, interval: 'year', label: 'FORMA Premium (yearly)' },
 };
 const TRIAL_DAYS = 7;
 const MAX_IMAGE_BYTES = 4_000_000;
@@ -250,9 +250,9 @@ The user will review and correct these estimates, so keep names short and plain 
 
 async function scan(env, { token, image, hint }) {
   const t = await verify(env, token);
-  if (!t) throw new HttpError(402, 'premium_required', 'The AI scanner is part of Unfold Premium.');
+  if (!t) throw new HttpError(402, 'premium_required', 'The AI scanner is part of FORMA Premium.');
   const a = await access(env, t);
-  if (!a.active) throw new HttpError(402, 'premium_required', 'Your Unfold Premium isn’t active. Renew it in Profile to keep scanning.');
+  if (!a.active) throw new HttpError(402, 'premium_required', 'Your FORMA Premium isn’t active. Renew it in Profile to keep scanning.');
 
   if (typeof image !== 'string' || !image.startsWith('data:image/jpeg;base64,')) throw new HttpError(400, 'bad_image', 'That photo couldn’t be read.');
   const data = image.slice('data:image/jpeg;base64,'.length);

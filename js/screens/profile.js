@@ -65,7 +65,7 @@ export function Profile({ params = {} }) {
     </div>
 
     <button class="btn ghost block mt24" style="color:var(--danger)" onClick=${() => setSheet('reset')}>Erase all data</button>
-    <p class="tiny center">Unfold · v1.0 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
+    <p class="tiny center">FORMA · v1.0 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
 
     ${sheet === 'edit' && html`<${EditProfileSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'targets' && html`<${TargetsSheet} onClose=${() => setSheet(null)} />`}
@@ -75,8 +75,8 @@ export function Profile({ params = {} }) {
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>
-      <p>Everything in Unfold — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. There is no account.</p>
-      <p>The exceptions: when you scan a meal with <b>Unfold Premium</b>, that photo goes through Unfold’s server to Anthropic’s Claude AI to be analyzed, and isn’t stored. Subscriptions are handled by Stripe, which keeps your email and payment details — Unfold never sees your card.</p>
+      <p>Everything in FORMA — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. There is no account.</p>
+      <p>The exceptions: when you scan a meal with <b>FORMA Premium</b>, that photo goes through FORMA’s server to Anthropic’s Claude AI to be analyzed, and isn’t stored. Subscriptions are handled by Stripe, which keeps your email and payment details — FORMA never sees your card.</p>
       <p class="small">Because data lives on this phone, clearing your browser data or deleting the app removes it. Use <b>Back up & restore</b> now and then.</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Got it</button></${Sheet}>`}
     ${sheet === 'reset' && html`<${Confirm} title="Erase everything?" message="This permanently deletes your profile, diary, workouts, history and measurements from this phone. It cannot be undone."
@@ -184,7 +184,7 @@ function BackupSheet({ onClose }) {
       const { premium, pendingClaim } = store.get().settings;
       store.replace({ ...data, settings: { ...data.settings, premium, pendingClaim } });
       toast('Data restored'); onClose();
-    } catch { setErr('That file isn’t an Unfold backup.'); }
+    } catch { setErr('That file isn’t a FORMA backup.'); }
   }
   return html`<${Sheet} title="Back up & restore" onClose=${onClose}>
     <p style="margin-top:-4px">Save a backup file of your profile, diary, workouts and progress. Photos and your Premium access aren’t included (Premium stays on this phone).</p>

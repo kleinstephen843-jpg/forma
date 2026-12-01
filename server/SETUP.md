@@ -1,4 +1,4 @@
-# Turning on Unfold Premium
+# Turning on FORMA Premium
 
 Premium lets anyone scan meals with AI for **$28/month or $280/year, with a 7-day free trial**. You need two free accounts. The steps take about 20 minutes.
 

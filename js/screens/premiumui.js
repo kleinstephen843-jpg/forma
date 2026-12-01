@@ -1,4 +1,4 @@
-// Unfold Premium screens: the paywall, code redemption and subscription details.
+// FORMA Premium screens: the paywall, code redemption and subscription details.
 import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Seg, Notice, toast, confetti } from '../ui.js';
@@ -23,7 +23,7 @@ export function Paywall({ onManual, compact = false }) {
     return html`<div class="drop mt12">
       <div style="font-size:44px">✨</div>
       <h3 class="mt8">AI meal scanning is coming soon</h3>
-      <p class="small" style="margin:6px 0 18px">Unfold Premium isn’t available yet. You can still log food by searching or typing it in.</p>
+      <p class="small" style="margin:6px 0 18px">FORMA Premium isn’t available yet. You can still log food by searching or typing it in.</p>
       ${onManual && html`<button class="btn block" onClick=${onManual}><${Icon} name="search" size=${20} /> Search or type food instead</button>`}
     </div>`;
   }
@@ -36,11 +36,11 @@ export function Paywall({ onManual, compact = false }) {
     setBusy(true);
     const ok = await checkPendingClaim();
     setBusy(false);
-    if (ok) { confetti(); toast('Unfold Premium unlocked'); } else toast('Not finished yet. Complete checkout first.', 'error');
+    if (ok) { confetti(); toast('FORMA Premium unlocked'); } else toast('Not finished yet. Complete checkout first.', 'error');
   }
 
   return html`<div class="card mt12" style="background:linear-gradient(160deg,#FFF8F3,#FBEAE1);box-shadow:none">
-    <div class="row"><span style="font-size:30px">✨</span><div><div class="eyebrow" style="color:#B4613F">Unfold Premium</div>
+    <div class="row"><span style="font-size:30px">✨</span><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div>
       <h2 style="margin-top:2px">Scan meals with AI</h2></div></div>
     ${!compact && html`<div class="mt12">
       ${['Snap a photo, get calories & macros in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in Profile'].map((t) => html`
@@ -70,7 +70,7 @@ export function CodeEntry() {
   const [err, setErr] = useState(null);
   async function go() {
     setBusy(true); setErr(null);
-    try { await redeemCode(code); confetti(); toast('Unfold Premium unlocked'); setOpen(false); }
+    try { await redeemCode(code); confetti(); toast('FORMA Premium unlocked'); setOpen(false); }
     catch (e) { setErr(e.message); }
     setBusy(false);
   }
@@ -100,7 +100,7 @@ export function PremiumPanel() {
   }
   const label = p.status === 'free' ? 'Free access' : p.status === 'trialing' ? 'Free trial' : p.plan === 'year' ? 'Yearly plan' : 'Monthly plan';
   return html`<div class="card">
-    <div class="row between"><div><div class="eyebrow" style="color:#B4613F">Unfold Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:30px">✨</span></div>
+    <div class="row between"><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:30px">✨</span></div>
     <div class="small mt8">
       ${p.status === 'free' && 'You have full Premium access with a private code.'}
       ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then $${p.plan === 'year' ? PRICES.year + '/year' : PRICES.month + '/month'}.`}`}

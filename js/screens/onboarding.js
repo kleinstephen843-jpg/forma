@@ -73,7 +73,7 @@ export function Onboarding() {
       key: 'welcome', valid: true, render: () => html`
         <div class="center" style="padding-top:8vh">
           <img src="icons/icon.svg" alt="" width="96" height="96" style="margin:0 auto 22px;border-radius:24px;box-shadow:var(--shadow)" />
-          <h1 style="font-size:40px">Welcome to Unfold</h1>
+          <h1 style="font-size:40px">Welcome to FORMA</h1>
           <p class="sub" style="font-size:17px;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about a minute.</p>
           <div class="notice info mt24" style="text-align:left"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
         </div>`,
@@ -184,7 +184,7 @@ export function Onboarding() {
     </div>
     <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
-        ${step === 0 ? 'Get started' : last ? 'Start using Unfold' : 'Continue'} <${Icon} name="right" size=${18} /></button>
+        ${step === 0 ? 'Get started' : last ? 'Start using FORMA' : 'Continue'} <${Icon} name="right" size=${18} /></button>
     </div>
   </div>`;
 }
