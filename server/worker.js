@@ -269,6 +269,14 @@ For each item, estimate the portion actually shown (use plate size, utensils and
 then estimate calories, protein, carbohydrate and fat for that portion using typical USDA-style values.
 Include likely cooking oil, butter, dressing or sauce as its own item when it is visible or very likely.
 Be realistic rather than optimistic: do not round portions down. Use "low" confidence when food is hidden or ambiguous.
+Portion guidance: a standard dinner plate is about 10-11 inches (26 cm) across; a fork is about 7 inches; a cupped adult hand holds about 1 cup.
+Reference sizes: 3 oz (85 g) cooked meat or fish is about a deck of cards; 1 cup cooked rice or pasta is about a baseball (about 160-200 g); 1 tablespoon of oil, butter or dressing is about 100-120 kcal.
+Give "grams" as the weight of the portion as served (cooked weight for cooked foods). Make "portion" a short plain description such as "1 cup" or "1 medium fillet (about 5 oz)".
+Make the calories roughly consistent with the macros (about 4 kcal per gram of protein and carbs, 9 per gram of fat).
+For mixed dishes (stir fry, casserole, sandwich, salad) list the main components separately when you can tell them apart; otherwise list the dish as one item and say so in notes.
+For packaged items or restaurant meals, use the typical published nutrition for that item when you can recognise it.
+Never include more than 12 items; group small garnishes together.
+If the photo is blurry, too dark, or only partly shows the food, still give your best estimate with "low" confidence and say what would help in notes.
 If the photo is not food, set is_food to false and return no items.
 The user will review and correct these estimates, so keep names short and plain (e.g. "Grilled chicken breast").
 "notes" is one or two short sentences on what was uncertain.`;
@@ -296,7 +304,16 @@ async function scan(env, { token, image, hint }) {
     env.FORMA_KV.put(tKey, String(Number(tot || 0) + 1), { expirationTtl: 172800 }),
   ]);
 
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
+  // The scan didn't produce a result, so give the person their scan back.
+  const refund = () => Promise.all([
+    env.FORMA_KV.put(uKey, String(Number(u || 0)), { expirationTtl: 172800 }),
+    env.FORMA_KV.get(tKey).then((n) => env.FORMA_KV.put(tKey, String(Math.max(0, Number(n || 1) - 1)), { expirationTtl: 172800 })),
+  ]).catch(() => {});
+
+  let res;
+  try {
+    res = await fetch('https://api.anthropic.com/v1/messages', {
+    signal: AbortSignal.timeout(85000),
     method: 'POST',
     headers: {
       Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(),
@@ -318,9 +335,15 @@ async function scan(env, { token, image, hint }) {
         ],
       }],
     }),
-  });
+    });
+  } catch (e) {
+    await refund();
+    console.error('Anthropic fetch failed', e);
+    throw new HttpError(504, 'timeout', 'The AI took too long. Please try again in a moment.');
+  }
   const out = await res.json().catch(() => null);
   if (!res.ok || !out) {
+    await refund();
     console.error('Anthropic error', res.status, out);
     if (res.status === 429 || res.status === 529) throw new HttpError(503, 'busy', 'The AI is busy right now. Please try again in a minute.');
     throw new HttpError(502, 'ai', 'The AI couldn’t analyze that photo. Please try again.');
@@ -328,6 +351,13 @@ async function scan(env, { token, image, hint }) {
   if (out.stop_reason === 'refusal') throw new HttpError(422, 'refusal', 'The AI couldn’t analyze this photo. Try another picture or add food manually.');
   const text = (out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
   let result;
-  try { result = JSON.parse(text); } catch { throw new HttpError(502, 'ai', 'The AI response was incomplete. Please try again.'); }
+  try { result = JSON.parse(text); } catch { await refund(); throw new HttpError(502, 'ai', 'The AI response was incomplete. Please try again.'); }
+  // Clean up numbers so the app never receives negative or absurd values.
+  const clamp = (n, max) => Math.min(max, Math.max(0, Number(n) || 0));
+  result.items = (Array.isArray(result.items) ? result.items : []).slice(0, 12).map((it) => ({
+    ...it, name: String(it.name || '').slice(0, 80), portion: String(it.portion || '').slice(0, 80),
+    grams: clamp(it.grams, 3000), calories: clamp(it.calories, 3000),
+    protein_g: clamp(it.protein_g, 300), carbs_g: clamp(it.carbs_g, 500), fat_g: clamp(it.fat_g, 300),
+  }));
   return { ...result, model: out.model, scansLeftToday: Math.max(0, perUser - Number(u || 0) - 1) };
 }

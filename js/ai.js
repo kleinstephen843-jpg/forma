@@ -13,18 +13,28 @@ export async function shrinkImage(file, max = 1280, quality = 0.85) {
     const img = await new Promise((res, rej) => {
       const i = new Image();
       i.onload = () => res(i);
-      i.onerror = () => rej(new ScanError('image', 'That file could not be opened as a picture.'));
+      i.onerror = () => rej(new ScanError('image', 'That photo couldn’t be opened. Try taking a new picture, or pick a JPG or PNG from Photos.'));
       i.src = url;
     });
     const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
     const w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
-    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);   // PNGs with transparency become white, not black
+    ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL('image/jpeg', quality);
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+/** Shrink a photo for the scanner, lowering quality if needed so the upload stays small and fast. */
+export async function prepareScanPhoto(file) {
+  let url = await shrinkImage(file, 1280, 0.85);
+  if (url.length > 1_800_000) url = await shrinkImage(file, 1024, 0.75);
+  if (url.length > 3_000_000) throw new ScanError('too_big', 'That photo is too large to send. Try a smaller one.');
+  return url;
 }
 
 /** @returns {Promise<{is_food:boolean, meal_title:string, items:Array, notes:string, model:string, scansLeftToday?:number}>} */
@@ -35,9 +45,10 @@ export async function analyzeMealPhoto(dataUrl, { hint = '' } = {}) {
   } catch (e) {
     throw new ScanError(e.kind || 'unknown', e.message || 'Something went wrong while scanning. Please try again.');
   }
-  data.items = (data.items || []).map((it) => ({
-    name: it.name,
-    portion: it.portion,
+  if (!data || typeof data !== 'object') throw new ScanError('ai', 'The scanner sent back something unexpected. Please try again.');
+  data.items = (Array.isArray(data.items) ? data.items : []).filter((it) => it && it.name).map((it) => ({
+    name: String(it.name).slice(0, 80),
+    portion: it.portion || '1 portion',
     grams: Math.round(it.grams || 0),
     calories: Math.round(it.calories || 0),
     protein: Math.round((it.protein_g ?? it.protein ?? 0) * 10) / 10,

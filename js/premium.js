@@ -10,19 +10,29 @@ export const premiumConfigured = () => !!PREMIUM_API;
 export const premium = (s = store.get()) => s.settings.premium || null;
 export const isPremium = (s = store.get()) => !!premium(s)?.active;
 
-async function call(path, body) {
+async function call(path, body, { timeout = 30000 } = {}) {
   if (!PREMIUM_API) throw new PremiumError('setup', 'FORMA Premium isn’t available yet.');
   if (!navigator.onLine) throw new PremiumError('offline', 'You’re offline. Connect to the internet and try again.');
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
   let res;
   try {
     res = await fetch(PREMIUM_API.replace(/\/$/, '') + path, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal,
     });
-  } catch {
+  } catch (e) {
+    if (e?.name === 'AbortError') throw new PremiumError('timeout', 'That took too long. Check your connection and try again.');
     throw new PremiumError('offline', 'Couldn’t reach FORMA’s server. Check your connection and try again.');
+  } finally {
+    clearTimeout(timer);
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new PremiumError(data.error || 'server', data.message || 'Something went wrong. Please try again.');
+  if (!res.ok) {
+    const fallback = res.status === 413 ? 'That photo is too large. Try a different one.'
+      : res.status >= 500 ? 'FORMA’s server had a hiccup. Please try again in a minute.'
+      : 'Something went wrong. Please try again.';
+    throw new PremiumError(data.error || 'server', data.message || fallback);
+  }
   return data;
 }
 
@@ -100,7 +110,13 @@ export async function scanMeal(dataUrl, hint) {
   const p = premium();
   if (!p?.token) throw new PremiumError('premium_required', 'The AI scanner is part of FORMA Premium.');
   try {
-    return await call('/scan', { token: p.token, image: dataUrl, hint });
+    // Scans can take a while; allow up to 75 seconds. A failed request that never reached the server
+    // is retried once automatically (no charge is possible because nothing was received).
+    const req = () => call('/scan', { token: p.token, image: dataUrl, hint }, { timeout: 75000 });
+    try { return await req(); } catch (e) {
+      if (e.kind === 'offline' && navigator.onLine) { await new Promise((r) => setTimeout(r, 1200)); return await req(); }
+      throw e;
+    }
   } catch (e) {
     if (e.kind === 'premium_required') refreshStatus({ force: true });
     throw e;

@@ -6,7 +6,7 @@ import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper } fr
 import { BarChart } from '../charts.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
 import { searchFoods } from '../data/foods.js';
-import { analyzeMealPhoto, shrinkImage } from '../ai.js';
+import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
 import { isPremium } from '../premium.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
@@ -346,7 +346,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     e.target.value = '';
     if (!file) return;
     try {
-      const url = await shrinkImage(file);
+      const url = await prepareScanPhoto(file);
       setPhoto(url); setPhase('ready'); setError(null);
     } catch (err) { setError(err.message); setPhase('error'); }
   }
@@ -354,8 +354,12 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     setPhase('analyzing'); setError(null);
     try {
       const r = await analyzeMealPhoto(photo, { hint });
-      if (!r.is_food || !r.items.length) {
-        setError('This doesn’t look like food to the AI. Try another photo, or add the food manually.');
+      if (!r.is_food) {
+        setError('I couldn’t see any food in that photo. Try again from above with the whole plate in view and good light — or add the food by search.');
+        setPhase('error'); return;
+      }
+      if (!r.items.length) {
+        setError('I couldn’t pick out the foods in that photo. Try a closer, brighter picture, or add the food by search.');
         setPhase('error'); return;
       }
       setResult(r);
@@ -409,7 +413,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     </div>`}
 
     ${phase === 'analyzing' && html`<div class="card mt16 row"><div class="spinner dark"></div>
-      <div><b>Identifying foods…</b><div class="small">Estimating portions and nutrition. This usually takes 10–30 seconds.</div></div></div>`}
+      <div><b>Identifying foods…</b><div class="small">Estimating portions and nutrition. This usually takes 10–30 seconds — please keep this screen open.</div></div></div>`}
 
     ${phase === 'error' && html`<div class="mt16">
       <${Notice} kind="err">${error}</${Notice}>
