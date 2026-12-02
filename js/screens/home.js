@@ -14,6 +14,7 @@ import { useState } from '../lib.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge } from '../reminders.js';
+import { welcomeBack, easyRestartRoutine } from '../welcomeback.js';
 
 export function Home() {
   const s = useStore();
@@ -54,6 +55,18 @@ export function Home() {
     ${planOpen && html`<${PlanSheet} onClose=${() => setPlanOpen(false)} />`}
 
     ${(() => {
+      const wb = welcomeBack(s, { doneToday: doneToday.length > 0 });
+      return wb && html`<div class="hero-card mt16" role="status">
+        <div class="row between top"><div><h2 style="color:#fff">Welcome back!</h2>
+          <div class="small mt8">Here’s an easy 10-minute workout to restart. No pressure, just a gentle start.</div></div>
+          <span style="font-size:2.125rem" aria-hidden="true">🌿</span></div>
+        <button class="btn white block mt16" onClick=${() => startWorkout(easyRestartRoutine(uid))}><${Icon} name="play" size=${18} fill="currentColor" /> Start easy workout</button>
+        <button class="btn ghost block mt8" style="min-height:48px;color:#fff" onClick=${() => store.update((d) => { d.settings.welcomeSeen = today; })}>Not today</button>
+      </div>`;
+    })()}
+
+    ${(() => {
+      if (welcomeBack(s, { doneToday: doneToday.length > 0 })) return null;
       const nudge = todayNudge(s, { today, hour: new Date().getHours(), routineToday: !!rawRoutine, doneToday: doneToday.length > 0 });
       return nudge && html`<div class="card peach mt16" style="padding:14px" role="status">
         <div class="row" style="align-items:flex-start"><span style="font-size:1.5rem" aria-hidden="true">🌤️</span>

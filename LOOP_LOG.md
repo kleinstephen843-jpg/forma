@@ -165,3 +165,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 4 'Look how far you've come'. Progress now has a card with first-vs-latest photo side by side (private note) and 'You've got stronger' (first vs best weight per exercise, biggest gains). Hidden if nothing to show. calc.js strengthHighlights/photoPair, css .compare. sw.js -> forma-v42.
 - Verified: node --check; tests/howfar (new), milestones, streaks, recap, reminders, programs, smoke all pass; Playwright 390x844 with seeded photos+history, reviewed screenshot (clean, large text), zero console errors.
 - Next: 'Gentle re-engagement' welcome-back card (Phase 4). Owner items: none.
+
+
+## Run — 2026-12-02 (UTC, hourly improver)
+- Did: Phase 4 'Gentle re-engagement'. New js/welcomeback.js; Home shows a 'Welcome back!' card after 4+ days with no workout/food/water: one tap starts an easy 10-minute no-equipment routine (squat, glute bridge, bird dog, calf raise, dead bug); 'Not today' hides it for the day (optional settings.welcomeSeen). No guilt wording or missed-day counts; replaces the afternoon nudge while shown. sw.js -> forma-v43, welcomeback.js in SHELL.
+- Verified: node --check; tests/welcomeback.mjs (new, 8 checks), smoke, reminders, recap, streaks all pass; Playwright 390x844 reviewed card + player screenshots (clean, buttons >=48px), zero console errors.
+- Next: Phase 5 'mobility and balance moves' with demos. Owner items: none.

@@ -1,0 +1,14 @@
+import { welcomeBack, daysAway, easyRestartRoutine } from '../js/welcomeback.js';
+import { byId } from '../js/data/exercises.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const now = new Date(2026, 11, 10, 9);
+const st = (d, extra = {}) => ({ history: [{ date: d }], diary: {}, water: {}, settings: {}, ...extra });
+ok(welcomeBack({ history: [], diary: {}, water: {}, settings: {} }, { now }) === null, 'new user: nothing');
+ok(daysAway(st('2026-12-06'), now) === 4, 'days away');
+ok(welcomeBack(st('2026-12-06'), { now })?.days === 4, '4 days -> show');
+ok(welcomeBack(st('2026-12-07'), { now }) === null, '3 days -> no');
+ok(welcomeBack(st('2026-12-01', { settings: { welcomeSeen: '2026-12-10' } }), { now }) === null, 'dismissed today');
+ok(welcomeBack(st('2026-12-01'), { now, doneToday: true }) === null, 'done today');
+ok(welcomeBack(st('2026-12-01', { water: { '2026-12-09': 3 } }), { now }) === null, 'water yesterday counts');
+const r = easyRestartRoutine(() => 'u'); ok(r.exercises.length === 5 && r.exercises.every((x) => byId[x.exId]), 'routine ids valid');
+console.log(bad ? 'FAILED' : 'welcomeback ok'); process.exit(bad ? 1 : 0);
