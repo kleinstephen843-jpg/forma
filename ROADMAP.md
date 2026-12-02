@@ -163,7 +163,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 
 ## Phase 5: Content depth: programs and moves women 45-60 need
 - [x] (done 2026-12-02) Add mobility and balance moves, each with a demo in `demo_poses.js`: about 12 total (e.g. cat-cow, hip flexor stretch, chest opener, hamstring stretch, single-leg balance, heel-to-toe walk, sit-to-stand, wall angels, ankle circles, child's pose, thread-the-needle, standing march).
-- [ ] Warm-up and cool-down: every guided workout gets an automatic 3-minute warm-up and 2-minute cool-down (skippable) built from those moves.
+- [x] Warm-up and cool-down: every guided workout gets an automatic 3-minute warm-up and 2-minute cool-down (skippable) built from those moves. (done 2026-12-02)
 - [ ] Program library (each one a 4-8 week program from the generator's building blocks, with a short friendly intro):
   - "Strong at 50 (beginner)"
   - "Kind to your joints"
@@ -257,3 +257,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-02: Reminders: js/reminders.js (buildIcs, todayNudge, pure, tests/reminders.mjs). Calendar events use floating local times and a 10-minute alarm. Only optional settings.nudgeSeen (a date) is stored. No push, no sign-in, nothing leaves the phone.
 - 2026-12-02: 'Look how far you've come' card in Progress (HowFar in progress.js) shows first vs latest photo (needs 2) and up to 4 exercises where best weight beats first logged weight (calc.js strengthHighlights, photoPair; tests/howfar.mjs). Hidden when there is nothing to show. No new stored data.
 - 2026-12-02: Welcome-back card keys off last 'showed up' day (workout, food or water), shows at 4+ days, never mentions missed days; replaces the afternoon nudge while visible; optional settings.welcomeSeen.
+- 2026-12-02: Warm-up/cool-down live in player.js (stretchPlan, Stretch). They are stages of `active` (stage/si/warm/cool), NOT exercises, so history, sets, volume and PRs are unaffected. Warm-up = 4 moves x 45s at start; cool-down = 3 moves x 40s after 'Complete workout' (top-right Finish still ends instantly). Moves chosen by whether the workout is mostly lower body. Profile toggle 'Warm-up and cool-down' (optional settings.noWarmup).

@@ -177,3 +177,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 5 'mobility and balance moves'. 12 new exercises flagged `mobility: true` (cat-cow, hip flexor stretch, chest opener, seated hamstring stretch, single-leg balance, heel-to-toe walk, sit-to-stand, wall angels, ankle circles, child's pose, thread the needle, standing march), each with steps, tips, easier/harder versions, a chair/wall Gentle version and a cartoon demo in demo_poses.js. New `mobility` dose kind. They appear under their muscle groups; programs/generators unchanged (explicit ids). Library now 67 exercises. sw.js -> forma-v44.
 - Verified: node --check; contact sheets of all 12 demos reviewed and fixed (stiff knees, sit-to-stand torso kink); smoke extended (Child's Pose listed under Back, sheet shows demo) and passes with zero console errors; reviewed 390x844 sheet screenshot. Caught and fixed a crash (missing level arg) before commit. All other tests pass.
 - Next: 'Warm-up and cool-down' (auto 3-min warm-up / 2-min cool-down from the `mobility` moves, skippable). Owner items: none.
+
+
+## Run — 2026-12-02 (UTC, hourly improver)
+- Did: Phase 5 'Warm-up and cool-down'. Every guided workout starts with a 3-minute warm-up (4 mobility moves, 45s each, demo + steps + gentle line when Gentle mode is on) and 'Complete workout' leads to a 2-minute cool-down (3 moves). Skippable at any point (X, 'Skip warm-up/cool-down'); Profile toggle 'Warm-up and cool-down' (settings.noWarmup). Stages live on `active`, not in history, so stats/PRs unchanged. sw.js -> forma-v45.
+- Verified: node --check; all tests/*.mjs pass; smoke extended (warm-up walk-through, cool-down skip) with zero console errors; reviewed 390x844 warm-up and cool-down screenshots (fixed cool-down opening scrolled down; now scrolls to top).
+- Next: Program library (Phase 5). Owner items: none.

@@ -8,6 +8,18 @@ import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
 
+// Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
+const LOWER = new Set(['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']);
+export function stretchPlan(exIds) {
+  const prim = exIds.flatMap((id) => byId[id]?.primary || []);
+  const lower = prim.filter((m) => LOWER.has(m)).length >= prim.length / 2;
+  return {
+    warm: ['standing-march', 'cat-cow', lower ? 'ankle-circles' : 'wall-angels', 'chest-opener'].filter((id) => byId[id]),
+    cool: ['childs-pose', 'hamstring-stretch', lower ? 'hip-flexor-stretch' : 'thread-the-needle'].filter((id) => byId[id]),
+  };
+}
+export const WARM_SEC = 45, COOL_SEC = 40;
+
 export function startWorkout(routine, meta = {}) {
   const s = store.get();
   const last = {};
@@ -15,8 +27,11 @@ export function startWorkout(routine, meta = {}) {
     const w = e.sets.filter((x) => x.done && x.weight).map((x) => x.weight);
     if (w.length) last[e.exId] = w[w.length - 1];
   }
+  const ids = routine.exercises.filter((x) => byId[x.exId]).map((x) => x.exId);
+  const plan = s.settings.noWarmup || !ids.length ? null : stretchPlan(ids);
   store.update((st) => {
     st.active = {
+      ...(plan ? { stage: 'warmup', si: 0, warm: plan.warm, cool: plan.cool } : {}),
       id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), ...(typeof meta.planIdx === 'number' ? { planIdx: meta.planIdx } : {}), idx: 0, restUntil: null, restTotal: 0,
       exercises: routine.exercises.filter((x) => byId[x.exId]).map((x) => ({
         exId: x.exId, name: byId[x.exId].name, rest: x.rest, unit: byId[x.exId].unit,
@@ -53,6 +68,7 @@ export function Player() {
   // so the set inputs below never re-render (and lose typing) while she enters weight/reps.
 
   if (a.finished) return html`<${Summary} a=${a} units=${units} />`;
+  if (a.stage === 'warmup' || a.stage === 'cooldown') return html`<${Stretch} a=${a} gentle=${!!s.settings.gentle} />`;
 
   const ex = a.exercises[a.idx];
   const meta = byId[ex.exId];
@@ -72,6 +88,11 @@ export function Player() {
     });
   }
   const go = (i) => upd((st) => { st.idx = i; st.restUntil = null; });
+  const doneAny = doneSets > 0;
+  function wrapUp() {
+    if (a.cool?.length && doneAny) { upd((st) => { st.stage = 'cooldown'; st.si = 0; st.restUntil = null; }); window.scrollTo({ top: 0 }); }
+    else finish();
+  }
   function finish() { upd((st) => { st.finished = true; st.endedAt = Date.now(); st.restUntil = null; }); }
 
   return html`<div class="player">
@@ -125,7 +146,7 @@ export function Player() {
       <button class="icon-btn" aria-label="Previous exercise" disabled=${a.idx === 0} style=${a.idx === 0 ? 'opacity:.35' : ''} onClick=${() => go(a.idx - 1)}><${Icon} name="left" /></button>
       ${next
         ? html`<button class=${'btn grow ' + (allDone ? '' : 'secondary')} onClick=${() => go(a.idx + 1)}>${allDone ? 'Next exercise' : 'Skip to next'} <${Icon} name="right" size=${18} /></button>`
-        : html`<button class="btn grow peach" onClick=${finish}><${Icon} name="check" size=${18} /> Complete workout</button>`}
+        : html`<button class="btn grow peach" onClick=${wrapUp}><${Icon} name="check" size=${18} /> Complete workout</button>`}
     </div>
 
     ${a.restUntil && html`<${RestOverlay} until=${a.restUntil} total=${a.restTotal}
@@ -140,6 +161,62 @@ export function Player() {
       <button class="btn danger block mt8" onClick=${() => { store.update((st) => { st.active = null; }); toast('Workout discarded'); }}>Discard workout</button>
       <button class="btn ghost block mt8" onClick=${() => setAsk(false)}>Keep going</button>
     </${Sheet}>`}
+  </div>`;
+}
+
+/** One timed warm-up / cool-down move at a time. Skippable at any point. */
+function Stretch({ a, gentle }) {
+  const warm = a.stage === 'warmup';
+  const list = (warm ? a.warm : a.cool) || [];
+  const secs = warm ? WARM_SEC : COOL_SEC;
+  const i = Math.min(a.si || 0, list.length - 1);
+  const meta = byId[list[i]];
+  const last = i >= list.length - 1;
+  const upd = (fn) => store.update((st) => st.active && fn(st.active));
+  const leave = () => { window.scrollTo({ top: 0 }); upd(leaveFn); };
+  const leaveFn = (st) => {
+    if (warm) { st.stage = 'main'; st.si = 0; } else { st.finished = true; st.endedAt = Date.now(); st.restUntil = null; }
+  };
+  const next = () => { window.scrollTo({ top: 0 }); if (last) leave(); else upd((st) => { st.si = i + 1; }); };
+  const mins = warm ? 3 : 2;
+  return html`<div class="player">
+    <div class="row between">
+      <button class="icon-btn" aria-label=${warm ? 'Skip warm-up' : 'Skip cool-down'} onClick=${leave}><${Icon} name="x" /></button>
+      <div class="center"><div class="tiny">${a.name}</div><b>${warm ? 'Warm-up' : 'Cool-down'} · about ${mins} minutes</b></div>
+      <span style="width:48px"></span>
+    </div>
+    <div class="progress-dots mt16">${list.map((_, k) => html`<i class=${k < i ? 'done' : k === i ? 'cur' : ''}></i>`)}</div>
+    <div class="tiny mt8">Move ${i + 1} of ${list.length} · nice and easy, no rushing</div>
+    <div class="center mt16" key=${list[i]}>
+      ${hasDemo(meta.id)
+        ? html`<div style="width:200px;margin:0 auto"><${ExerciseDemo} exId=${meta.id} key=${meta.id} small=${true} /></div>`
+        : html`<div style="width:120px;margin:0 auto"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
+      <h1 style="font-size:1.75rem" class="mt12">${meta.name}</h1>
+    </div>
+    <div class="card mt16">
+      ${gentle && meta.gentle
+        ? html`<div><b>Gentle:</b> ${meta.gentle.how}</div>`
+        : html`<ol style="margin:0;padding-left:1.2em">${meta.steps.slice(0, 3).map((t) => html`<li style="margin:4px 0">${t}</li>`)}</ol>`}
+      <p class="tiny mt8" style="margin-bottom:0">Stop if you feel sharp pain.</p>
+    </div>
+    <${StretchClock} key=${list[i] + i + a.stage} secs=${secs} />
+    <div style="flex:1"></div>
+    <button class="btn block mt16" onClick=${next}>${last ? (warm ? 'Start workout' : 'Finish') : 'Next move'} <${Icon} name="right" size=${18} /></button>
+    <button class="btn ghost block mt8" onClick=${leave}>${warm ? 'Skip warm-up' : 'Skip cool-down'}</button>
+  </div>`;
+}
+
+/** Gentle countdown for one stretch; a soft beep at zero, never forces her on. */
+function StretchClock({ secs }) {
+  const [t0] = useState(Date.now());
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, []);
+  const left = Math.max(0, secs - Math.floor((now - t0) / 1000));
+  const fired = useRef(false);
+  useEffect(() => { if (left === 0 && !fired.current) { fired.current = true; beep(); } }, [left]);
+  return html`<div class="center mt16" role="timer" aria-live="off">
+    <div style="font-family:var(--serif);font-size:3rem;font-variant-numeric:tabular-nums">${fmtClock(left)}</div>
+    <div class="small">${left === 0 ? 'Lovely. Tap Next when you’re ready.' : 'Take your time'}</div>
   </div>`;
 }
 

@@ -130,12 +130,19 @@ async function main() {
   if (!(await page.getByRole('button', { name: /Start/ }).count())) await page.locator('button:has-text("Saved"), button:has-text("My")').first().click();
   await page.getByRole('button', { name: /Start/ }).first().click();
   await page.waitForSelector('.player');
+  // Warm-up first: walk through every move, then the workout begins.
+  await page.getByText(/Warm-up · about 3 minutes/).waitFor();
+  await shot('warmup');
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: /Next move|Start workout/ }).click();
   await page.evaluate(() => window.unfold.store.update((s) => { s.active.exercises = s.active.exercises.slice(0, 1); s.active.exercises[0].sets = s.active.exercises[0].sets.slice(0, 1); s.active.idx = 0; }));
   await page.waitForTimeout(300);
   await page.getByText(/Stop if you feel sharp pain/).waitFor();
   await shot('player');
   await page.locator('.set-check').first().click();
-  await page.getByRole('button', { name: /Finish|Complete workout/ }).first().click();
+  await page.getByRole('button', { name: /Complete workout/ }).first().click();
+  await page.getByText(/Cool-down · about 2 minutes/).waitFor();
+  await shot('cooldown');
+  await page.getByRole('button', { name: 'Skip cool-down' }).last().click();
   await page.waitForTimeout(800);
   await page.getByRole('button', { name: 'Just right' }).click();
   await page.waitForTimeout(500);
@@ -210,10 +217,11 @@ async function main() {
   await page2.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/home-planstep.png' : '/tmp/home-planstep.png' });
   await page2.getByRole('button', { name: /Start workout/ }).first().click();
   await page2.waitForSelector('.player');
+  await page2.getByRole('button', { name: 'Skip warm-up' }).last().click();
   await page2.evaluate(() => window.unfold.store.update((s) => { s.active.exercises = s.active.exercises.slice(0, 1); s.active.exercises[0].sets = s.active.exercises[0].sets.slice(0, 1); s.active.idx = 0; }));
   await page2.waitForTimeout(300);
   await page2.locator('.set-check').first().click();
-  await page2.getByRole('button', { name: /Finish|Complete workout/ }).first().click();
+  await page2.getByRole('button', { name: /^Finish$/ }).first().click();
   await page2.waitForTimeout(800);
   await page2.getByRole('button', { name: /Save & close/ }).click();
   await page2.waitForTimeout(500);
