@@ -276,3 +276,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 8 'Dark mode'. Warm dark palette (#1C1A17 bg, not black) follows the phone setting via prefers-color-scheme; dark theme-color meta; tokens for ring/track, thumbs, gold, art backgrounds replace hard-coded inline colors; body map, badges, toast, tab bar, buttons (dark text on sage for contrast) all adapted. sw.js -> forma-v58. smoke.mjs gets SMOKE_DARK=1.
 - Verified: node --check; all tests/*.mjs pass; smoke passes in light and dark with zero console errors; reviewed dark 390x844 screenshots (home, nutrition, workouts body map, progress badges, exercise sheet, player, meal ideas); fixed white ring track, unreadable toast and hero button found on the way. Demo cartoon cards stay light (intentional).
 - Next: Phase 8 'Backup made easy'. Owner items: none.
+
+## Run — 2026-12-02 (UTC, hourly improver) — App Store launch notes
+- Did: Phase 8½. Wrote launch/APP_STORE.md (Capacitor wrap steps, $99 developer account, IAP vs web checkout incl. the US link-out ruling, health/AI review rules, privacy label answers, screenshot sizes, and a no-data-loss move plan via backup file/account). Sources cited from Apple, Capacitor, MacRumors/9to5Mac; unverified items marked (check). Docs only: no app change, sw.js unchanged.
+- Verified: fetched Apple's guidelines, privacy details and screenshot pages; no JS touched so no tests needed.
+- Next: all non-launch tasks are checked. Remaining are Phase 3 (Premium, launch prep) and Phase 7 (growth); do them hidden/off, starting with Phase 3. Pre-launch code prep to add as tasks: AI-photo consent screen, in-app account deletion. Owner items: none.

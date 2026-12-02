@@ -223,7 +223,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - [x] Part 3: loading/error messages audited (premium/account/scan/barcode were already in voice); fixed raw error text in progress photo toast, backup-restore, checkout, error boundary, scan copy; spacing on Home reviewed (done 2026-12-02)
 
 ## Phase 8½: App Store launch notes (research and docs only; nothing gets submitted)
-- [ ] Write `launch/APP_STORE.md`, a plain-English plan for the owner:
+- [x] (done 2026-12-02: launch/APP_STORE.md written with cited sources; docs only) Write `launch/APP_STORE.md`, a plain-English plan for the owner:
   - wrapping the web app as an iOS app (e.g. Capacitor) and what changes
   - Apple's rules for subscriptions (In-App Purchase vs web checkout, current US rules)
   - App Store review guidelines that apply to health/fitness apps and AI features
@@ -277,3 +277,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-02: Vendored Preact/htm into js/vendor so first-load and every SW update precache it; removes the CDN dependency for the app shell (barcode zxing fallback still CDN, optional).
 - 2026-12-02: Dark mode is pure CSS (`@media (prefers-color-scheme: dark)` at the end of css/app.css) overriding tokens; no toggle, no stored setting. Inline JS colors were moved to CSS vars (--track, --thumb-bg, --gold-soft, --art-bg...) because attribute selectors on inline styles don't match after Preact serializes them. Exercise demo drawings stay light cards on purpose. `SMOKE_DARK=1 node tests/smoke.mjs` runs the smoke test in dark mode.
 - 2026-12-02: Backup file gains optional `photoData` ({id: dataUrl}) from IndexedDB; old backups without it still restore. Never includes premium/pendingClaim/apiKey. `unfold:v1` and `unfold-photos` shapes untouched (restore only adds photos by id).
+- 2026-12-02: launch/APP_STORE.md: iOS wrapper = Capacitor (new origin, so Mom's data moves via backup file or account, old web app stays live as a safety net). Recommend IAP for Premium in the iOS app, Stripe on web; US link-out fee was unresolved in Dec 2025 sources, re-check at launch. AI scan needs a consent screen and account deletion needed before launch (code prep tasks for Phase 9).
