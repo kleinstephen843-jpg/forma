@@ -235,3 +235,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 8 'Performance' part 1. index.html now has modulepreload hints for every app module and the Preact/htm CDN bundle so the browser fetches them in parallel instead of one import at a time. sw.js -> forma-v55. Lighthouse isn't installed in the runner, so lazy-loading data and a Lighthouse run are left as a sub-task (needs async loaders for FOODS/DEMOS).
 - Verified: all tests/*.mjs pass; smoke passes with zero console errors. No visual change, so no screenshots.
 - Next: Performance part 2, then Offline task. Owner items: none.
+
+## Run — 2026-12-02 (UTC, hourly improver) — Performance part 2
+- Did: Phase 8 'Performance' part 2. Ran Lighthouse mobile on index.html: perf 0.81, accessibility 1.0 (was 0.97), best-practices 1.0. Made Google Fonts CSS non-blocking (media=print swap + noscript) and made #app a <main> landmark. Decided against lazy-loading food/demo data (tiny gain, risky async exports). sw.js -> forma-v56.
+- Verified: all tests/*.mjs and smoke pass with zero console errors; reviewed 390x844 screenshot (fonts load, no layout shift).
+- Next: 'Offline' task (vendoring Preact into the repo would help it too). Owner items: none. welcome.html Lighthouse waits for Phase 7.
