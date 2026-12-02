@@ -159,3 +159,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 4 'Reminders she controls'. New js/reminders.js; Profile row 'Calendar reminders' (pick a time, shares/downloads forma-workouts.ics with weekly repeating events + 10-min alarm for her workout days; friendly Planner link if no days); Home 'Your workout is waiting for you' nudge (12:00-21:00, workout planned, none done, 'Not today' dismiss, optional settings.nudgeSeen); server/PUSH_NOTES.md design note for real push. sw.js -> forma-v41, reminders.js in SHELL.
 - Verified: node --check; tests/reminders.mjs (12 checks), programs, streaks, recap, milestones, smoke all pass (smoke extended: calendar sheet + download, nudge at faked 3pm); reviewed 390x844 screenshots of the nudge (fixed cramped button by stacking it) and the calendar sheet; zero console errors.
 - Next: 'Look how far you've come' photo compare + strength highlights (Phase 4). Owner items: none (push needs a later worker redeploy; see server/PUSH_NOTES.md).
+
+
+## Run — 2026-12-02 (hourly improver)
+- Did: Phase 4 'Look how far you've come'. Progress now has a card with first-vs-latest photo side by side (private note) and 'You've got stronger' (first vs best weight per exercise, biggest gains). Hidden if nothing to show. calc.js strengthHighlights/photoPair, css .compare. sw.js -> forma-v42.
+- Verified: node --check; tests/howfar (new), milestones, streaks, recap, reminders, programs, smoke all pass; Playwright 390x844 with seeded photos+history, reviewed screenshot (clean, large text), zero console errors.
+- Next: 'Gentle re-engagement' welcome-back card (Phase 4). Owner items: none.

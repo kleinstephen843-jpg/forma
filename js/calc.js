@@ -240,3 +240,27 @@ export function weeklyRecap(state, now = new Date()) {
   else tip = 'Keep it gentle this week. One more workout than last time is a great goal.';
   return { weekStart: a, workouts: hist.length, minutes, proteinDays, waterDays, showed, wins, tip };
 }
+
+// ---------- "Look how far you've come" ----------
+/** Exercises where her best weight now beats her first logged weight. Biggest gains first. Weights in kg. */
+export function strengthHighlights(history, limit = 5) {
+  const rows = {};
+  const sorted = [...(history || [])].sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
+  for (const h of sorted) {
+    for (const ex of h.exercises || []) {
+      let top = 0;
+      for (const s of ex.sets || []) if (s.done && +s.weight > top) top = +s.weight;
+      if (!(top > 0)) continue;
+      const r = rows[ex.exId] || (rows[ex.exId] = { exId: ex.exId, name: ex.name, firstKg: top, firstDate: h.date, bestKg: top, bestDate: h.date });
+      if (top > r.bestKg) { r.bestKg = top; r.bestDate = h.date; }
+    }
+  }
+  return Object.values(rows).filter((r) => r.bestKg > r.firstKg)
+    .map((r) => ({ ...r, gainKg: r.bestKg - r.firstKg }))
+    .sort((a, b) => b.gainKg / b.firstKg - a.gainKg / a.firstKg).slice(0, limit);
+}
+/** First and latest photo by date (needs two on different entries), else null. */
+export function photoPair(photos) {
+  const list = [...(photos || [])].map((p, i) => ({ p, i })).sort((a, b) => a.p.date.localeCompare(b.p.date) || a.i - b.i).map((x) => x.p);
+  return list.length >= 2 ? { first: list[0], latest: list[list.length - 1] } : null;
+}

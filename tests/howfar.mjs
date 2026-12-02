@@ -1,0 +1,12 @@
+import { strengthHighlights, photoPair } from '../js/calc.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const w = (date, t, id, weight) => ({ date, startedAt: t, exercises: [{ exId: id, name: id, sets: [{ done: true, weight, reps: 8 }, { done: false, weight: 99, reps: 1 }] }] });
+ok(strengthHighlights([]).length === 0, 'empty');
+ok(strengthHighlights([w('2026-01-01', 1, 'a', 10)]).length === 0, 'one workout no gain');
+const h = strengthHighlights([w('2026-02-01', 3, 'a', 15), w('2026-01-01', 1, 'a', 10), w('2026-01-05', 2, 'b', 5), w('2026-02-02', 4, 'b', 10)]);
+ok(h.length === 2 && h[0].exId === 'b' && h[0].gainKg === 5, 'sorted by relative gain');
+ok(h[1].firstKg === 10 && h[1].bestKg === 15, 'order independent; undone sets ignored');
+ok(photoPair([{ id: 1, date: '2026-01-01' }]) === null, 'one photo');
+const p = photoPair([{ id: 2, date: '2026-03-01' }, { id: 1, date: '2026-01-01' }, { id: 3, date: '2026-02-01' }]);
+ok(p.first.id === 1 && p.latest.id === 2, 'pair');
+console.log(bad ? 'FAILED' : 'howfar ok'); process.exit(bad ? 1 : 0);

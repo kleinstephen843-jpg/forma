@@ -6,6 +6,7 @@ import { LineChart, BarChart } from '../charts.js';
 import {
   ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
+  strengthHighlights, photoPair,
 } from '../calc.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { shrinkImage } from '../ai.js';
@@ -70,6 +71,8 @@ export function Progress({ params = {} }) {
     <div class="badges">
       ${MILESTONES.map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
     </div>
+
+    <${HowFar} units=${units} />
 
     <!-- Weight -->
     <div class="section-title"><h2>Body weight</h2><button class="link" onClick=${() => setSheet('weight')}>+ Log</button></div>
@@ -195,6 +198,26 @@ function MeasureSheet({ units, onClose }) {
   </${Sheet}>`;
 }
 
+function HowFar({ units }) {
+  const s = useStore();
+  const pair = photoPair(s.photos);
+  const wins = strengthHighlights(s.history, 4);
+  if (!pair && !wins.length) return null;
+  return html`<div class="section-title"><h2>Look how far you've come</h2></div>
+    <div class="card">
+      ${pair && html`<div class="compare">
+        ${[['First', pair.first], ['Latest', pair.latest]].map(([l, p]) => html`<div><div class="ph"><${PhotoImg} id=${p.id} /></div>
+          <div class="cap"><b>${l}</b><br />${fmtDate(p.date)}</div></div>`)}
+      </div>
+      <p class="tiny" style="margin:8px 0 0"><${Icon} name="lock" size=${13} /> Only on this phone. Never uploaded.</p>`}
+      ${wins.length > 0 && html`<div class=${pair ? 'mt12' : ''}>
+        <b>You've got stronger</b>
+        ${wins.map((w) => html`<div class="list-item"><span class="thumb" style="background:#E3EEE9;color:var(--sage)"><${Icon} name="trophy" size=${20} /></span>
+          <div class="grow"><b>${w.name}</b><div class="tiny">${weightOut(w.firstKg, units)} → ${weightOut(w.bestKg, units)} ${wUnit(units)}</div></div>
+          <span class="pr-badge">+${weightOut(w.gainKg, units)} ${wUnit(units)}</span></div>`)}
+      </div>`}
+    </div>`;
+}
 function Photos({ onAdd }) {
   const s = useStore();
   const [view, setView] = useState(null);
