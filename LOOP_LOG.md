@@ -171,3 +171,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 4 'Gentle re-engagement'. New js/welcomeback.js; Home shows a 'Welcome back!' card after 4+ days with no workout/food/water: one tap starts an easy 10-minute no-equipment routine (squat, glute bridge, bird dog, calf raise, dead bug); 'Not today' hides it for the day (optional settings.welcomeSeen). No guilt wording or missed-day counts; replaces the afternoon nudge while shown. sw.js -> forma-v43, welcomeback.js in SHELL.
 - Verified: node --check; tests/welcomeback.mjs (new, 8 checks), smoke, reminders, recap, streaks all pass; Playwright 390x844 reviewed card + player screenshots (clean, buttons >=48px), zero console errors.
 - Next: Phase 5 'mobility and balance moves' with demos. Owner items: none.
+
+
+## Run — 2026-12-02 (UTC, hourly improver)
+- Did: Phase 5 'mobility and balance moves'. 12 new exercises flagged `mobility: true` (cat-cow, hip flexor stretch, chest opener, seated hamstring stretch, single-leg balance, heel-to-toe walk, sit-to-stand, wall angels, ankle circles, child's pose, thread the needle, standing march), each with steps, tips, easier/harder versions, a chair/wall Gentle version and a cartoon demo in demo_poses.js. New `mobility` dose kind. They appear under their muscle groups; programs/generators unchanged (explicit ids). Library now 67 exercises. sw.js -> forma-v44.
+- Verified: node --check; contact sheets of all 12 demos reviewed and fixed (stiff knees, sit-to-stand torso kink); smoke extended (Child's Pose listed under Back, sheet shows demo) and passes with zero console errors; reviewed 390x844 sheet screenshot. Caught and fixed a crash (missing level arg) before commit. All other tests pass.
+- Next: 'Warm-up and cool-down' (auto 3-min warm-up / 2-min cool-down from the `mobility` moves, skippable). Owner items: none.

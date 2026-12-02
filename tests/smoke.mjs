@@ -89,6 +89,18 @@ async function main() {
   await page.waitForTimeout(500);
   check((await page.locator('.sheet svg').count()) > 0, 'exercise sheet shows a demo figure');
   await shot('exercise-sheet');
+  // new mobility moves show up (Back -> Child's Pose) with a demo
+  await page.keyboard.press('Escape').catch(() => {});
+  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.waitForTimeout(300);
+  await page.locator('button:has-text("Back")').first().click();
+  await page.waitForSelector('.ex-card');
+  const kid = page.locator('.ex-card:has-text("Child")').first();
+  check((await kid.count()) > 0, 'mobility move (Child\u2019s Pose) is listed under Back');
+  await kid.click();
+  await page.waitForTimeout(600);
+  check((await page.locator('.sheet svg').count()) > 0, 'mobility move shows a demo figure');
+  await shot('mobility-sheet');
   await page.reload();
   await page.waitForSelector('nav.tabbar');
 

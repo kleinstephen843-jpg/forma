@@ -40,6 +40,7 @@ const DOSE = {
   isolation:  { beginner: [2, 12, 60], intermediate: [3, 12, 60], advanced: [4, 10, 60] },
   bodyweight: { beginner: [2, 8, 60], intermediate: [3, 12, 60], advanced: [4, 15, 60] },
   core:       { beginner: [2, 10, 45], intermediate: [3, 15, 45], advanced: [3, 20, 45] },
+  mobility:   { beginner: [1, 8, 30], intermediate: [2, 10, 30], advanced: [2, 12, 30] },
   hold:       { beginner: [2, 20, 45], intermediate: [3, 30, 45], advanced: [3, 45, 45] },
 };
 
@@ -54,6 +55,9 @@ function ex(id, name, kind, primary, secondary, equipment, level, about, steps, 
 }
 
 import { GENTLE } from './gentle.js';
+
+/** A mobility / balance move: same shape as ex(), flagged so warm-ups and cool-downs can find it. */
+const mob = (id, name, kind, primary, secondary, equipment, ...rest) => ({ ...ex(id, name, kind, primary, secondary, equipment, 'beginner', ...rest), mobility: true });
 
 export const EXERCISES = [
   // ---------- CORE ----------
@@ -344,6 +348,68 @@ export const EXERCISES = [
     ['Stand with feet a bit wider than hips, kettlebell in both hands.', 'Hinge at the hips and swing the bell back between your legs.', 'Snap your hips forward to swing it to chest height.', 'Let it fall back and repeat.'],
     ['The power comes from the hips, not the arms.', 'Keep your back flat.'],
     'Practice Romanian deadlifts first.', 'Heavier kettlebell.'),
+
+  // ---------- MOBILITY & BALANCE (gentle moves, also used for warm-ups and cool-downs) ----------
+  mob('cat-cow', 'Cat-Cow', 'mobility', ['lowerback'], ['abs'], ['mat'],
+    'A slow spine wave that loosens the back and wakes up the core.',
+    ['Come onto hands and knees, hands under shoulders and knees under hips.', 'Breathe out and round your back toward the ceiling, chin gently tucked.', 'Breathe in and let your belly sink as you lift your chest and look slightly forward.', 'Flow slowly between the two.'],
+    ['Move with your breath, not fast.', 'Keep it comfortable. You should never feel pinching.'],
+    'Do it seated in a chair, rounding and then lifting your chest.', 'Add a small pause at each end.'),
+  mob('hip-flexor-stretch', 'Hip Flexor Stretch', 'hold', ['quads'], ['glutes'], ['mat'],
+    'Opens the front of the hips, which get tight from sitting.',
+    ['Kneel on one knee with the other foot flat in front, on a folded towel or mat for comfort.', 'Tuck your tailbone under and stand tall.', 'Glide your hips forward until you feel a gentle stretch at the front of the back hip.', 'Hold, breathing slowly, then switch sides.'],
+    ['Keep your chest tall, not leaning back.', 'A mild stretch is enough.'],
+    'Stand and take a small step back, tuck your tailbone and hold a counter.', 'Reach the arm on the back-leg side up and over.'),
+  mob('chest-opener', 'Chest Opener', 'mobility', ['chest'], ['shoulders'], ['none'],
+    'Opens tight chest and shoulders so you can stand taller.',
+    ['Stand tall with feet hip-width apart.', 'Reach your arms behind you and gently clasp your hands, or just hold them back.', 'Lift your chest and breathe in. Keep your neck long.', 'Breathe out and relax your arms.'],
+    ['Don’t pinch your shoulder blades hard. Think “gentle”.', 'Keep your ribs down so your back doesn’t arch.'],
+    'Do it sitting in a chair.', 'Hold each one for a few slow breaths.'),
+  mob('hamstring-stretch', 'Seated Hamstring Stretch', 'hold', ['hamstrings'], [], ['chair'],
+    'A gentle stretch for the back of the thigh that eases the lower back.',
+    ['Sit on the front edge of a sturdy chair.', 'Straighten one leg with the heel on the floor and toes up.', 'Keep your back long and hinge forward from the hips until you feel a mild stretch.', 'Hold, then switch legs.'],
+    ['Hinge at the hips, don’t round your back.', 'Stop before it feels sharp.'],
+    'Keep a small bend in the knee.', 'Reach toward your toes.'),
+  mob('single-leg-balance', 'Single-Leg Balance', 'hold', ['glutes'], ['calves', 'quads'], ['none'],
+    'Trains the balance you need for stairs, curbs and everyday steadiness.',
+    ['Stand tall next to a counter or wall.', 'Shift your weight onto one foot and lift the other knee a little.', 'Hold, looking at a spot straight ahead.', 'Switch sides.'],
+    ['Keep a fingertip on the counter until you feel steady.', 'Stand tall, don’t lean.'],
+    'Keep the toes of the lifted foot touching the floor.', 'Let go of the counter, or close your eyes only when safely supported.'),
+  mob('heel-to-toe-walk', 'Heel-to-Toe Walk', 'mobility', ['calves'], ['adductors', 'glutes'], ['none'],
+    'A simple balance walk, like walking on a line.',
+    ['Stand next to a wall or hallway so you can touch it.', 'Step forward, placing your heel right in front of the opposite toes.', 'Keep looking ahead and walk slowly.', 'Take 8 to 10 steps, then turn and come back.'],
+    ['Slow and steady beats fast.', 'Touch the wall whenever you want to.'],
+    'Walk with feet a few inches apart.', 'Walk backward, with a hand near the wall.'),
+  mob('sit-to-stand', 'Sit to Stand', 'bodyweight', ['quads', 'glutes'], ['hamstrings'], ['chair'],
+    'The movement you do every day, practiced so it stays easy.',
+    ['Sit near the front of a sturdy chair, feet flat and hip-width apart.', 'Lean forward a little, nose over toes.', 'Press through your feet and stand all the way up.', 'Sit back down slowly, taking about three seconds.'],
+    ['Use your legs, not momentum.', 'Hands on your thighs or crossed on your chest.'],
+    'Use your hands on the chair to help.', 'Hold a light weight at your chest, or stand without using your hands.'),
+  mob('wall-angels', 'Wall Angels', 'mobility', ['lats'], ['shoulders', 'traps'], ['none'],
+    'Slides the shoulders through a full range to ease a rounded upper back.',
+    ['Stand with your back, head and arms resting on a wall, feet a little way out.', 'Bend your elbows to make “goalposts”, backs of the hands toward the wall.', 'Slowly slide your arms up as far as is comfortable.', 'Slide back down.'],
+    ['Go only as high as you can with no pinching.', 'Keep your ribs down and your lower back near the wall.'],
+    'Keep your elbows low and slide only a few inches.', 'Add a slow pause at the top.'),
+  mob('ankle-circles', 'Ankle Circles', 'mobility', ['calves'], [], ['chair'],
+    'Keeps the ankles supple, which helps balance and walking.',
+    ['Sit tall in a chair and lift one foot off the floor.', 'Slowly draw a big circle with your toes.', 'Do half your reps one way, then reverse.', 'Switch feet.'],
+    ['Move only your foot, keeping your leg still.', 'Make the circle as big as is comfortable.'],
+    'Keep the heel resting on the floor.', 'Write the alphabet with your toes.'),
+  mob('childs-pose', 'Child’s Pose', 'hold', ['lowerback'], ['lats', 'glutes'], ['mat'],
+    'A restful stretch for the back and hips, wonderful at the end of a workout.',
+    ['Kneel on a mat with knees apart and big toes together.', 'Sit your hips back toward your heels.', 'Stretch your arms forward and rest your forehead down.', 'Breathe slowly into your back.'],
+    ['If your knees are sensitive, put a pillow behind them.', 'Never force your hips down.'],
+    'Rest your forehead on a stack of pillows or a chair seat.', 'Walk your hands to one side for a side stretch.'),
+  mob('thread-the-needle', 'Thread the Needle', 'mobility', ['lats'], ['obliques', 'shoulders'], ['mat'],
+    'A gentle twist that loosens the upper back and shoulders.',
+    ['Start on hands and knees.', 'Slide one arm under your chest, palm up, and rest your shoulder and ear toward the floor.', 'Return, then reach that same arm up toward the ceiling, turning your chest open.', 'Do all reps on one side, then switch.'],
+    ['Keep your hips over your knees.', 'Twist only as far as feels good.'],
+    'Do just the “open” half, with your hand behind your head.', 'Hold each end for two slow breaths.'),
+  mob('standing-march', 'Standing March', 'mobility', ['quads'], ['abs', 'glutes'], ['none'],
+    'An easy way to warm up the whole body and practice balance.',
+    ['Stand tall, with a counter nearby if you like.', 'Lift one knee to a comfortable height.', 'Lower it and lift the other, swinging your arms gently.', 'Keep a steady, comfortable pace.'],
+    ['Stand tall, don’t lean back.', 'Lift only as high as feels easy.'],
+    'Hold a counter and lift your knees just a few inches.', 'Lift your knees higher and march faster.'),
 ];
 
 export const byId = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));

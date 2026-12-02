@@ -82,9 +82,9 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - entry `js/app.js`; screens in `js/screens/*.js`
   - styles `css/app.css`; state `js/store.js`; targets and maths `js/calc.js`; shared UI `js/ui.js`
 - **Data:**
-  - `js/data/exercises.js`: 55 exercises, with steps, tips, easier/harder versions and dose
+  - `js/data/exercises.js`: 67 exercises (12 flagged `mobility: true` for warm-ups and cool-downs), with steps, tips, easier/harder versions and dose
   - `js/data/foods.js` + `foods_more.js`: 619 foods, searched by `searchFoods()`
-- **Demos:** `js/demos.js` (figure rig, `ExerciseDemo({exId})`) + `js/demo_poses.js` (one pose entry per exercise; 55/55 done). How to add a demo is in the 2026-12-01 Run 3 entry of `LOOP_LOG.md`.
+- **Demos:** `js/demos.js` (figure rig, `ExerciseDemo({exId})`) + `js/demo_poses.js` (one pose entry per exercise; 67/67 done). How to add a demo is in the 2026-12-01 Run 3 entry of `LOOP_LOG.md`.
 - **Premium:**
   - client: `js/premium.js`, `js/ai.js`, `js/screens/premiumui.js` (paywall, code entry, panel); `js/config.js` (prices, flags)
   - server: `server/worker.js` (Cloudflare Worker at https://forma-premium.kleinstephen843.workers.dev). You can edit it but not deploy it.
@@ -162,7 +162,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Gentle re-engagement: if she's been away 4+ days, Home opens with "Welcome back! Here's an easy 10-minute workout to restart", never a guilt message. (done 2026-12-02)
 
 ## Phase 5: Content depth: programs and moves women 45-60 need
-- [ ] Add mobility and balance moves, each with a demo in `demo_poses.js`: about 12 total (e.g. cat-cow, hip flexor stretch, chest opener, hamstring stretch, single-leg balance, heel-to-toe walk, sit-to-stand, wall angels, ankle circles, child's pose, thread-the-needle, standing march).
+- [x] (done 2026-12-02) Add mobility and balance moves, each with a demo in `demo_poses.js`: about 12 total (e.g. cat-cow, hip flexor stretch, chest opener, hamstring stretch, single-leg balance, heel-to-toe walk, sit-to-stand, wall angels, ankle circles, child's pose, thread-the-needle, standing march).
 - [ ] Warm-up and cool-down: every guided workout gets an automatic 3-minute warm-up and 2-minute cool-down (skippable) built from those moves.
 - [ ] Program library (each one a 4-8 week program from the generator's building blocks, with a short friendly intro):
   - "Strong at 50 (beginner)"

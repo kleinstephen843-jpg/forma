@@ -301,4 +301,81 @@ export const DEMOS = {
       [0, { h: [80, 62], t: 112, tu: 112, ua: 40, fa: 40 }], [0.4, { h: [102, 60], t: 180, tu: 180, ua: 90, fa: 90 }],
       [0.55, { h: [102, 60], t: 180, tu: 180, ua: 90, fa: 90 }], [1, { h: [80, 62], t: 112, tu: 112, ua: 40, fa: 40 }]]),
   },
+  // ---------- MOBILITY AND BALANCE ----------
+  'cat-cow': {
+    name: 'Cat-cow', cue: 'Round your back like a cat, then gently lift your chest. Breathe slowly.', dur: 5200, scene: mat(40, 175),
+    frames: seq({ h: [100, 83], S: [134, 74], hand: [138, 109], hand2: [138, 109], th: 0, sn: 270, th2: 0, sn2: 270, ft: 180 }, [
+      [0, { S: [132, 76], tb: 1, hn: 0 }], [0.5, { S: [127, 79], tb: -1, hn: 25 }], [1, { S: [132, 76], tb: 1, hn: 0 }]]),
+  },
+  'hip-flexor-stretch': {
+    name: 'Hip flexor stretch', cue: 'Tuck your tailbone and glide your hips forward until you feel a stretch.', dur: 4800, scene: mat(40, 175),
+    frames: pingpong({ h: [94, 76], t: 180, foot: [128, 109], foot2: [70, 108], ft: 90, ft2: 0, th2: 0, ua: 0, fa: 0 }, { h: [106, 80], ua: 150, fa: 170 }),
+  },
+  'chest-opener': {
+    name: 'Chest opener', cue: 'Reach your arms back, lift your chest, and breathe in.', dur: 4400, scene: '',
+    frames: pingpong({ ...stand, h: [100, 58], ua: 5, fa: 5 }, { tu: 190, ua: 270, fa: 300, hn: -8 }),
+  },
+  'hamstring-stretch': {
+    name: 'Seated hamstring stretch', cue: 'One leg straight, heel down. Hinge forward with a long back.', dur: 5200, vb: '0 0 200 130',
+    scene: '<rect x="64" y="92" width="38" height="7" rx="3" fill="#B9AFA4"/><line x1="68" y1="99" x2="68" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="98" y1="99" x2="98" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    frames: pingpong({ h: [86, 86], t: 180, foot: [134, 108], foot2: [112, 109], ft: 150, ft2: 90, ua: 60, fa: 80 }, { t: 135, tu: 125, ua: 115, fa: 115, hn: 10 }),
+  },
+  'single-leg-balance': {
+    name: 'Single-leg balance', cue: 'Lift one knee, stand tall, and hold. Fingertips on a counter if you like.', dur: 5000, scene: '',
+    frames: pingpong({ ...stand, h: [100, 58], ua: 0, fa: 0 }, { foot2: [112, 88], ua: 55, fa: 55, ua2: 300, fa2: 300 }),
+  },
+  'heel-to-toe-walk': {
+    name: 'Heel-to-toe walk', cue: 'Place each heel right in front of the opposite toes. Arms out for balance.', dur: 4000, scene: '',
+    frames: seq({ ...stand, h: [100, 58], ua: 40, fa: 40 }, [
+      [0, { foot: [92, 109], foot2: [106, 109], ua: 40, fa: 40 }],
+      [0.25, { foot: [104, 99], foot2: [106, 109], ua: 20, fa: 20 }],
+      [0.5, { foot: [108, 109], foot2: [92, 109], ua: 40, fa: 40 }],
+      [0.75, { foot: [108, 109], foot2: [102, 99], ua: 20, fa: 20 }],
+      [1, { foot: [92, 109], foot2: [106, 109], ua: 40, fa: 40 }]]),
+  },
+  'sit-to-stand': {
+    name: 'Sit to stand', cue: 'Lean forward, press through your feet, stand tall. Sit back slowly.', dur: 5000,
+    scene: '<rect x="60" y="94" width="40" height="7" rx="3" fill="#B9AFA4"/><rect x="60" y="62" width="6" height="39" rx="3" fill="#B9AFA4"/><line x1="64" y1="101" x2="64" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="96" y1="101" x2="96" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    frames: seq({ ua: 90, fa: 90, ft: 90 }, [
+      [0, { h: [86, 88], t: 180, tu: 180, foot: [116, 109], foot2: [122, 109] }], [0.1, { h: [86, 88], t: 180, tu: 180, foot: [116, 109], foot2: [122, 109] }],
+      [0.28, { h: [94, 84], t: 148, tu: 140, foot: [116, 109], foot2: [122, 109] }],
+      [0.5, { h: [106, 61], t: 180, tu: 180, foot: [116, 109], foot2: [122, 109] }], [0.62, { h: [106, 61], t: 180, tu: 180, foot: [116, 109], foot2: [122, 109] }],
+      [0.82, { h: [94, 84], t: 148, tu: 140, foot: [116, 109], foot2: [122, 109] }],
+      [1, { h: [86, 88], t: 180, tu: 180, foot: [116, 109], foot2: [122, 109] }]]),
+  },
+  'wall-angels': {
+    name: 'Wall angels', cue: 'Back and arms against the wall. Slide your arms up and down like a snow angel.', dur: 4600,
+    scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
+    frames: pingpong({ h: [100, 58], t: 180, foot: [104, 109], foot2: [108, 109], ft: 90, ua: 5, fa: 0 }, { ua: 175, fa: 178 }),
+  },
+  'ankle-circles': {
+    name: 'Ankle circles', cue: 'Lift one foot and draw slow circles with your toes. Switch directions.', dur: 4800,
+    scene: '<rect x="64" y="92" width="38" height="7" rx="3" fill="#B9AFA4"/><line x1="68" y1="99" x2="68" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="98" y1="99" x2="98" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    frames: seq({ h: [86, 86], t: 180, foot2: [112, 109], ft2: 90, ua: 55, fa: 100, th: 92, ft: 90 }, [
+      [0, { sn: 90, ft: 140 }], [0.25, { sn: 98, ft: 90 }], [0.5, { sn: 90, ft: 40 }], [0.75, { sn: 82, ft: 90 }], [1, { sn: 90, ft: 140 }]]),
+  },
+  'childs-pose': {
+    name: 'Child’s pose', cue: 'Sit your hips back toward your heels and rest. Breathe into your back.', dur: 5600, scene: mat(35, 175),
+    frames: pingpong(
+      { h: [96, 84], t: 180, th: 0, sn: 270, th2: 0, sn2: 270, ft: 180, ua: 0, fa: 0 },
+      { h: [82, 98], t: 85, tu: 82, th: 80, sn: 270, th2: 80, sn2: 270, ua: 90, fa: 92, hn: 15 }),
+  },
+  'thread-the-needle': {
+    name: 'Thread the needle', cue: 'Slide one arm under your chest, then open it up to the ceiling.', dur: 7000, scene: mat(40, 175),
+    frames: seq({ h: [100, 83], S: [134, 74], hand: [138, 109], hand2: [138, 109], th: 0, sn: 270, th2: 0, sn2: 270, ft: 180, tb: 1 }, [
+      [0, {}], [0.08, {}],
+      [0.32, { S: [128, 88], hand2: [108, 108], hn: 15 }], [0.42, { S: [128, 88], hand2: [108, 108], hn: 15 }],
+      [0.58, {}], [0.64, {}],
+      [0.84, { hand2: undefined, ua2: 180, fa2: 180, hn: -15 }], [0.92, { hand2: undefined, ua2: 180, fa2: 180, hn: -15 }],
+      [1, {}]]),
+  },
+  'standing-march': {
+    name: 'Standing march', cue: 'March in place, lifting each knee. Swing your arms and stand tall.', dur: 3200, scene: '',
+    frames: seq({ ...stand, h: [100, 58], ua: 0, fa: 0 }, [
+      [0, { foot: [100, 109], foot2: [106, 109], ua: 330, fa: 330, ua2: 40, fa2: 40 }],
+      [0.25, { foot: [100, 109], foot2: [110, 90], ua: 40, fa: 40, ua2: 330, fa2: 330 }],
+      [0.5, { foot: [100, 109], foot2: [106, 109], ua: 330, fa: 330, ua2: 40, fa2: 40 }],
+      [0.75, { foot: [110, 90], foot2: [106, 109], ua: 40, fa: 40, ua2: 330, fa2: 330 }],
+      [1, { foot: [100, 109], foot2: [106, 109], ua: 330, fa: 330, ua2: 40, fa2: 40 }]]),
+  },
 };
