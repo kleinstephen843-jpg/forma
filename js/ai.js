@@ -40,6 +40,8 @@ export async function prepareScanPhoto(file) {
 /** @returns {Promise<{is_food:boolean, meal_title:string, items:Array, notes:string, model:string, scansLeftToday?:number}>} */
 export async function analyzeMealPhoto(dataUrl, { hint = '' } = {}) {
   let data;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false)
+    throw new ScanError('offline', 'You’re offline right now. The photo scanner needs the internet, but you can still add your food by search.');
   try {
     data = await scanMeal(dataUrl, hint);
   } catch (e) {

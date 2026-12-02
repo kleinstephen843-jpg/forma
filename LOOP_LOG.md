@@ -240,3 +240,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 8 'Performance' part 2. Ran Lighthouse mobile on index.html: perf 0.81, accessibility 1.0 (was 0.97), best-practices 1.0. Made Google Fonts CSS non-blocking (media=print swap + noscript) and made #app a <main> landmark. Decided against lazy-loading food/demo data (tiny gain, risky async exports). sw.js -> forma-v56.
 - Verified: all tests/*.mjs and smoke pass with zero console errors; reviewed 390x844 screenshot (fonts load, no layout shift).
 - Next: 'Offline' task (vendoring Preact into the repo would help it too). Owner items: none. welcome.html Lighthouse waits for Phase 7.
+
+## Run — 2026-12-02 (UTC, hourly improver) — Offline
+- Did: Phase 8 'Offline'. Vendored Preact/htm to js/vendor/preact-htm.js (lib.js, modulepreload and SHELL updated) so the whole shell precaches; offline photo scan now says 'You're offline... you can still add your food by search'; added a 'new version is ready, tap to refresh' button (48px, sage) when a new service worker takes over. sw.js -> forma-v57.
+- Verified: Playwright with the service worker registered, then context offline + reload: app renders onboarding, no page errors. node --check; all tests/*.mjs and smoke pass. Offline screenshot taken at 390x844 (renders normally); update toast not screenshot-tested (needs a live SW swap).
+- Next: Dark mode. Owner items: none.

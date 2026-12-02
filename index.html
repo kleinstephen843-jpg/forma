@@ -19,7 +19,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/app.css" />
   <!-- Fetch every app module in parallel instead of discovering them one import at a time. -->
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/htm@3.1.1/preact/standalone.module.js" crossorigin />
+  <link rel="modulepreload" href="js/vendor/preact-htm.js" />
   <link rel="modulepreload" href="js/app.js" />
   <link rel="modulepreload" href="js/errors.js" />
   <link rel="modulepreload" href="js/lib.js" />
@@ -75,6 +75,17 @@
     // Offline support in production; skipped on localhost so development edits show up immediately.
     if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      // Tell her when a newer version has taken over (only if the app was already under service-worker control).
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || window.__formaUpdateShown) return;
+        window.__formaUpdateShown = true;
+        const b = document.createElement('button');
+        b.className = 'update-toast'; b.type = 'button';
+        b.textContent = 'A new version is ready. Tap to refresh';
+        b.onclick = () => location.reload();
+        document.body.appendChild(b);
+      });
     }
   </script>
 </body>
