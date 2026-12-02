@@ -215,3 +215,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 6 'Grow the food DB' part 1. New js/data/foods_extra.js with 240 rows (228 new after de-dupe) in 5 categories: store staples (Costco/Trader Joe's/frozen/canned), Mediterranean, soups & salads, coffee & tea (Starbucks/Dunkin), wine & cocktails. DB 619 -> 847. Existing food ids unchanged. sw.js -> forma-v51, file added to SHELL. Remaining ~160 foods added as sub-task.
 - Verified: node --check; script checked every row against 4P+4C+9F (within 20%, alcohol exempt; fixed one bar); search spot-checks (pinot grigio, pumpkin spice, tzatziki, trader joes, costco, pho) return the right items; all tests/*.mjs and smoke pass, zero console errors. No UI change, so no screenshots.
 - Next: Food DB part 2, then 'Simple meal ideas'. Owner items: none.
+
+## Run — 2026-12-02 (UTC, hourly improver)
+- Did: Phase 6 'Food DB part 2': +185 foods (7 categories: cereal and bars, deli and lunch, Asian home dishes, Mexican home dishes, desserts, snacks and grandkids, frozen and Costco extras) in js/data/foods_extra.js. DB now 1,032 (goal 1,000+ met). sw.js v52. Parent task checked off.
+- Verified: node --check; script checked every row against 4P+4C+9F (within 20%; fixed Fiber One and Quest bar to net carbs); search spot-checks (cheerios, pad thai, quesadilla, cheesecake, goldfish, costco chicken, lasagna, jerky) good; all tests/*.mjs and smoke pass, zero console errors. No UI change, no screenshots.
+- Next: 'Simple meal ideas' (~30 one-tap meals). Owner items: none.
