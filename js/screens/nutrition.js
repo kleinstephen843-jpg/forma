@@ -12,6 +12,7 @@ import { isPremium } from '../premium.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
+import { scanRange } from '../scantrust.js';
 import { proteinIdeas, proteinWhy, proteinHint } from '../protein.js';
 
 const scaleItem = (base, qty) => ({
@@ -580,6 +581,9 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
 
     ${phase === 'review' && html`<div class="mt16">
       <h2>${result.meal_title}</h2>
+      ${!s.settings.scanTipSeen && html`<div class="card tint mt8" role="note"><b>First time? A quick tip</b>
+        <p class="small mt8">The AI can be off, so check the portion. Tap a size under each food if it looks like more or less than the photo shows.</p>
+        <button class="btn secondary sm mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.scanTipSeen = true; })}>Got it</button></div>`}
       <${Notice} kind="warn"><b>These are AI estimates, not exact values.</b> Photos can’t show hidden oils, sauces or exact amounts. Check each item and adjust the portion or numbers before saving.</${Notice}>
       ${result.notes && html`<p class="small mt8">${result.notes}</p>`}
       ${items.map((x) => html`<${ScanItem} x=${x} onChange=${(p) => upd(x.key, p)} onRemove=${() => setItems((xs) => xs.filter((y) => y.key !== x.key))} />`)}
@@ -601,6 +605,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
 function ScanItem({ x, onChange, onRemove }) {
   const [open, setOpen] = useState(!!x.editing);
   const confN = { low: 1, medium: 2, high: 3 }[x.confidence] || 2;
+  const rng = scanRange(x.calories, x.confidence, x.scale);
   const num = (k) => (v) => onChange({ [k]: v === '' ? 0 : +v });
   return html`<div class="card mt12" style="padding:14px">
     <div class="row top">
@@ -608,7 +613,8 @@ function ScanItem({ x, onChange, onRemove }) {
         <div style="font-weight:600">${x.name}</div>
         <div class="tiny">${x.portion}${x.grams ? ` · ~${x.grams} g` : ''}</div>
         <div class="row mt8" style="gap:6px"><span class="conf" title=${x.confidence + ' confidence'}>${[1, 2, 3].map((i) => html`<i class=${i <= confN ? 'on' : ''}></i>`)}</span>
-          <span class="tiny">${x.confidence} confidence</span></div>
+          <span class="small">${rng.label}</span></div>
+        <div class="small" style="color:var(--sage-d)">Probably ${rng.low}–${rng.high} kcal</div>
       </div>
       <div style="text-align:right"><b style="font-size:1.125rem">≈${r0(x.calories * x.scale)}</b><div class="tiny">kcal</div></div>
     </div>

@@ -225,3 +225,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 6 'Simple meal ideas'. New js/mealideas.js (30 high-protein meals from DB foods) + tests/mealideas.mjs; Nutrition got a 'Meal ideas' card and sheet (meal-slot chips, protein and kcal per meal, one-tap 'Add to Breakfast' etc., ☆ Save to Saved meals). sw.js -> forma-v53, mealideas.js in SHELL.
 - Verified: node --check; all tests/*.mjs pass; smoke extended (open sheet, save, add whole meal) with zero console errors; reviewed 390x844 screenshots of the sheet and Nutrition card (clean, large text).
 - Next: Phase 6 'Scanner trust'. Owner items: none.
+
+## Run — 2026-12-02 (UTC, hourly improver) — Scanner trust
+- Did: Phase 6 'Scanner trust'. New js/scantrust.js (plain-words label plus kcal range from AI confidence: fairly sure +/-15%, reasonable guess +/-25%, rough guess +/-40%, follows the portion chips) + tests/scantrust.mjs. ScanItem shows 'Fairly sure / Probably 205-275 kcal'; first-time 'the AI can be off, so check the portion' tip (settings.scanTipSeen, optional). Portion chips (already present) now min 48px. sw.js -> forma-v54, scantrust.js in SHELL.
+- Verified: node --check; all tests incl. smoke pass; mocked-scan Playwright run at 390x844, reviewed screenshots of the tip and item card (clean). Only console noise was my fake-premium /status CORS call in the ad-hoc test, not the app.
+- Next: Phase 8 (Phase 3/7 are launch prep). Owner items: none.

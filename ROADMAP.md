@@ -180,7 +180,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (parts 1+2 done 2026-12-02: +228 foods in js/data/foods_extra.js, DB now 847: store staples, Mediterranean, soups & salads, coffee & tea, wine & cocktails) Grow the food DB to 1,000+ with what this audience eats: Costco/Trader Joe's staples, Mediterranean, soups, salads, coffee drinks, wine (alcohol is allowed off the 4P+4C+9F check). Keep values USDA-style and spot-check them.
   - [x] Food DB part 2: add ~160 more foods to reach 1,000+ (breakfast cereals and bars, deli/lunch, Asian and Mexican home dishes, desserts, kids-and-grandkids snacks, more frozen/Costco items). Add them as a new category in foods_extra.js. (done 2026-12-02: +185 foods in 7 new categories, DB now 1,032)
 - [x] (done 2026-12-02) Simple meal ideas: about 30 easy, high-protein meals (breakfast, lunch, dinner, snacks) built from DB foods. One tap logs the whole meal, and she can save it to Saved meals.
-- [ ] Scanner trust: show a "How sure is this?" range from the AI confidence, quick portion buttons (½× 1× 1½× 2×) on every scanned item, and a "the AI can be off, so check the portion" tip the first time.
+- [x] (done 2026-12-02) Scanner trust: show a "How sure is this?" range from the AI confidence, quick portion buttons (½× 1× 1½× 2×) on every scanned item, and a "the AI can be off, so check the portion" tip the first time.
 
 ## Phase 7: Growth engine (built and ready; the owner switches it on)
 - [ ] Shareable "My week" card: a canvas image of the body map with muscles trained this week glowing in sage/peach, plus workouts, streak and the FORMA name and URL. "Share" uses the Web Share API with a download fallback. No personal numbers unless she opts in.
