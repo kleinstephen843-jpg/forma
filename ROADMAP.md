@@ -211,7 +211,8 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [ ] Referral prep **[REDEPLOY]**: "Give a friend a free month" design and code behind a flag (the worker issues a one-time code tied to the referrer's token). Off until purchases open.
 
 ## Phase 8: Polish, speed and reliability
-- [ ] Performance: Lighthouse mobile ≥ 90 for performance, accessibility and best practices on `index.html` and `welcome.html`. Lazy-load heavy data (`foods_more.js`, `demo_poses.js`) after first paint.
+- [ ] Performance (part 1 done 2026-12-02: modulepreload hints for all app modules + htm/preact in index.html so ~45 modules load in parallel, sw v55). Lighthouse mobile ≥ 90 for performance, accessibility and best practices on `index.html` and `welcome.html`. Lazy-load heavy data (`foods_more.js`, `demo_poses.js`) after first paint.
+  - [ ] Performance part 2: run Lighthouse (not installed in cloud runner; needs npm install of lighthouse) on index.html; lazy-load foods_more/foods_extra/demo_poses via dynamic import after first paint (FOODS/DEMOS are static imports in nutrition.js, mealideas.js, protein.js, demos.js, so they need an async loader). `welcome.html` target waits for Phase 7.
 - [ ] Offline: every screen works offline except AI scan and barcode lookup, which show a friendly "You're offline" message. Precache `SHELL` correctly. Show an "Update available, tap to refresh" toast when a new service worker installs.
 - [ ] Dark mode that follows the system, with warm dark tones (not pure black), checked for contrast.
 - [ ] Backup made easy: one-tap "Save a backup" uses the Web Share API to send the JSON file to Files, Notes or email, with a "restore" walkthrough. Backups must include photos (optional, with a size warning).
@@ -236,6 +237,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ---
 
 ## 📓 Decisions log (append here)
+- 2026-12-02: Performance: index.html carries modulepreload links generated from sw.js SHELL js files; when adding a new JS file, add it to both SHELL and the modulepreload list (a missing one is harmless, just slower).
 - 2026-12-02: Meal ideas: js/mealideas.js holds 30 meals (8 breakfast, 8 lunch, 8 dinner, 6 snacks) as [food name, servings] lists resolved against FOODS by exact name (tests/mealideas.mjs checks protein >= 20 g per meal, >= 8 g per snack). Nutrition has a 'Meal ideas' card and sheet; Add logs every item with source 'meal-idea'; Save copies it to savedMeals. No new stored fields.
 - 2026-12-02: Food DB part 2 added 7 categories (cereal/bars, deli, Asian, Mexican, desserts, snacks, frozen/Costco) to foods_extra.js; DB 1,032. Bars with fiber/sugar-alcohol use net carbs so 4P+4C+9F stays within 20%.
 - 2026-12-02: New foods live in js/data/foods_extra.js (EXTRA, merged after foods_more so existing ids f0.. stay stable; duplicates by name+serving are skipped). Alcohol rows are exempt from the 4P+4C+9F check; all others were checked within 20%.

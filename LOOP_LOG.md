@@ -230,3 +230,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 6 'Scanner trust'. New js/scantrust.js (plain-words label plus kcal range from AI confidence: fairly sure +/-15%, reasonable guess +/-25%, rough guess +/-40%, follows the portion chips) + tests/scantrust.mjs. ScanItem shows 'Fairly sure / Probably 205-275 kcal'; first-time 'the AI can be off, so check the portion' tip (settings.scanTipSeen, optional). Portion chips (already present) now min 48px. sw.js -> forma-v54, scantrust.js in SHELL.
 - Verified: node --check; all tests incl. smoke pass; mocked-scan Playwright run at 390x844, reviewed screenshots of the tip and item card (clean). Only console noise was my fake-premium /status CORS call in the ad-hoc test, not the app.
 - Next: Phase 8 (Phase 3/7 are launch prep). Owner items: none.
+
+## Run — 2026-12-02 (UTC, hourly improver) — Performance part 1
+- Did: Phase 8 'Performance' part 1. index.html now has modulepreload hints for every app module and the Preact/htm CDN bundle so the browser fetches them in parallel instead of one import at a time. sw.js -> forma-v55. Lighthouse isn't installed in the runner, so lazy-loading data and a Lighthouse run are left as a sub-task (needs async loaders for FOODS/DEMOS).
+- Verified: all tests/*.mjs pass; smoke passes with zero console errors. No visual change, so no screenshots.
+- Next: Performance part 2, then Offline task. Owner items: none.
