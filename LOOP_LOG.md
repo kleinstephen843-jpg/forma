@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-02 (UTC, hourly improver) — Cloud backup design doc
+- Did: wrote server/CLOUD_BACKUP.md (builds on existing account sync; on-phone encryption steps, optional photos, rejected alternatives, owner checklist, test plan). Docs only: no app or worker change, no sw bump needed. Checked off in ROADMAP + decision logged.
+- Verified: read worker sync code (limits, conflict logic) so the design matches it; no JS changed.
+- Next: Phase 8½ launch/APP_STORE.md. Owner items: none (no worker redeploy needed).
+
 ## Run — 2026-12-02 (UTC, hourly improver) — Consistency sweep part 3 (sweep complete)
 - Did: audited every loading/error message. Replaced raw err.message in Progress photo toast, friendlier backup-restore, checkout-not-finished, error-boundary and scan copy. sw v62. Final consistency sweep checked off.
 - Verified: node --check; all tests/*.mjs incl. smoke pass; Playwright 390x844 Home screenshot reviewed, zero console errors.
