@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-02 (UTC, hourly improver) — Consistency sweep part 1
+- Did: Phase 8 'Final consistency sweep' part 1. Added shared Empty component (ui.js) with one optional action button; applied to Measurements ('Add my first measurement'), Personal bests ('Go to Workouts'), Saved workouts ('Suggest one for me'), History ('Find a workout'). Copy softened per COPY.md. sw v60. Remaining empty states/loading/error copy split into Part 2 in ROADMAP.
+- Verified: node --check; all tests/*.mjs incl. smoke pass; Playwright 390x844 screenshot of Progress reviewed (buttons large, centered, clean), zero console errors. Workouts shot taken (body map unchanged).
+- Next: sweep part 2. Skipped [REDEPLOY] cloud backup design (owner not touching server). Owner items: none.
+
 ## Run — 2026-12-02 (UTC, hourly improver) — Backup made easy
 - Did: Phase 8 'Backup made easy'. New js/backup.js (pure build/parse), allPhotos() in photos.js, rewritten BackupSheet in Profile: one-tap 'Save my backup' via Web Share (Files/Notes/email) with 'Download as a file instead', optional progress photos checkbox showing size, 3-step 'Getting it back' walkthrough, photos restored into IndexedDB. Never includes Premium/claim/API key. sw v59, backup.js in SHELL, README updated.
 - Verified: node --check; tests/*.mjs incl. new tests/backup.mjs pass; smoke test zero console errors; Playwright 390x844 round trip (download with photo, delete photo, restore -> photo back); screenshot reviewed, looks clean, 48px+ targets.

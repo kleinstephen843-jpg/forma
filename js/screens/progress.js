@@ -1,7 +1,8 @@
 // PROGRESS: weight, consistency, calories & protein, personal records, measurements, photos.
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
-import { InfoTip, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
+import { nav } from '../nav.js';
+import { InfoTip, Empty, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
 import { LineChart, BarChart } from '../charts.js';
 import {
   ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
@@ -112,7 +113,7 @@ export function Progress({ params = {} }) {
     <!-- PRs -->
     <div class="section-title"><h2>Personal bests <${InfoTip} id="pr" /></h2></div>
     <div class="card" style="padding:6px 16px">
-      ${!prs.length && html`<div class="empty"><div class="em">🏆</div>Enter the weight you use during workouts and your best lifts will show up here.</div>`}
+      ${!prs.length && html`<${Empty} emoji="🏆" action="Go to Workouts" onAction=${() => nav.go('workouts')}>Enter the weight you use during workouts and your best lifts will show up here.<//>`}
       ${prs.map((p) => html`<div class="list-item"><span class="thumb" style="background:var(--gold-soft);color:var(--gold-text)"><${Icon} name="trophy" size=${20} /></span>
         <div class="grow"><b>${p.name}</b><div class="tiny">${fmtDate(p.date)}</div></div>
         <span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
@@ -120,7 +121,7 @@ export function Progress({ params = {} }) {
 
     <!-- Measurements -->
     <div class="section-title"><h2>Measurements</h2><button class="link" onClick=${() => setSheet('measure')}>+ Add</button></div>
-    <${Measurements} units=${units} />
+    <${Measurements} units=${units} onAdd=${() => setSheet('measure')} />
 
     <!-- Photos -->
     <div class="section-title"><h2>Progress photos</h2><button class="link" onClick=${() => setSheet('photo')}>+ Add</button></div>
@@ -165,10 +166,10 @@ function WeightListSheet({ units, onClose }) {
 }
 
 const MEASURES = [['waist', 'Waist'], ['hips', 'Hips'], ['chest', 'Chest / bust'], ['arm', 'Upper arm'], ['thigh', 'Thigh']];
-function Measurements({ units }) {
+function Measurements({ units, onAdd }) {
   const s = useStore();
   const list = [...s.measurements].sort((a, b) => a.date.localeCompare(b.date));
-  if (!list.length) return html`<div class="card"><div class="empty"><div class="em">📏</div>Track waist, hips and more — often more telling than the scale.</div></div>`;
+  if (!list.length) return html`<div class="card"><${Empty} emoji="📏" action="Add my first measurement" onAction=${onAdd}>Track waist, hips and more. It is often more telling than the scale.<//></div>`;
   const last = list[list.length - 1], first = list[0];
   return html`<div class="card">
     <div class="tiny">Latest · ${fmtDate(last.date)}</div>

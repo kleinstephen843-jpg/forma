@@ -1,7 +1,8 @@
 // PLAN: weekly schedule, calendar with one-off assignments, upcoming list, history.
 import { html, useState } from '../lib.js';
 import { useStore, store } from '../store.js';
-import { Icon, Sheet, toast } from '../ui.js';
+import { nav } from '../nav.js';
+import { Icon, Sheet, Empty, toast } from '../ui.js';
 import {
   ymd, parseYmd, addDays, DOW, DOW_LONG, MONTHS, fmtDate, workoutForDate, completedOn, fmtDuration, weightOut, wUnit,
 } from '../calc.js';
@@ -84,7 +85,7 @@ export function Planner({ date: initial }) {
 
     <div class="section-title"><h2>History</h2><span class="small">${s.history.length} workouts</span></div>
     <div class="card" style="padding:6px 16px">
-      ${!s.history.length && html`<div class="empty"><div class="em">📖</div>Completed workouts will appear here.</div>`}
+      ${!s.history.length && html`<${Empty} emoji="📖" action="Find a workout" onAction=${() => nav.go('workouts')}>Completed workouts will appear here.<//>`}
       ${[...s.history].reverse().slice(0, 15).map((h) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setHist(h)}>
         <span class="thumb"><${Icon} name="dumbbell" size=${20} /></span>
         <div class="grow"><b>${h.name}</b><div class="tiny">${fmtDate(h.date)} · ${fmtDuration(h.durationSec)} · ${h.totalSets} sets</div></div>

@@ -1,7 +1,7 @@
 // WORKOUTS: interactive body map → exercises → build, save and start workouts.
 import { html, useState } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
-import { Icon, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } from '../ui.js';
+import { Icon, Empty, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import { ExerciseDemo, hasDemo } from '../demos.js';
 import { BodyMap, MiniBody, VIEW_MUSCLES } from '../anatomy.js';
 import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, youtubeUrl } from '../data/exercises.js';
@@ -282,7 +282,7 @@ function MineTab({ onEdit, onBrowse }) {
       <button class="btn" onClick=${newWorkout}><${Icon} name="plus" size=${18} /> New workout</button>
       <button class="btn secondary" onClick=${suggest}><${Icon} name="sparkle" size=${18} /> Suggest one</button>
     </div>
-    ${!s.routines.length && html`<div class="empty card mt16"><div class="em">🏋️‍♀️</div>No saved workouts yet.</div>`}
+    ${!s.routines.length && html`<${Empty} card emoji="🏋️‍♀️" action="Suggest one for me" onAction=${suggest}>No saved workouts yet. Make your own, or let us suggest a gentle start.<//>`}
     ${s.routines.map((r) => {
       const days = daysFor(r.id);
       return html`<div class="card mt12">

@@ -176,6 +176,12 @@ export function Seg({ options, value, onChange }) {
   </div>`;
 }
 
+// Friendly empty state: emoji, a short warm line, and (optionally) one action button.
+export function Empty({ emoji, children, action, onAction, card = false }) {
+  return html`<div class=${'empty' + (card ? ' card' : '')}>${emoji && html`<div class="em">${emoji}</div>`}${children}
+    ${action && html`<div class="mt12"><button class="btn secondary sm" onClick=${onAction}>${action}</button></div>`}</div>`;
+}
+
 export function Notice({ kind = 'info', children }) {
   const icon = kind === 'warn' ? 'info' : kind === 'err' ? 'alert' : 'info';
   return html`<div class=${'notice ' + kind}><${Icon} name=${icon} size=${18} /><div>${children}</div></div>`;
