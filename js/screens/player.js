@@ -7,6 +7,7 @@ import { ExerciseDemo, hasDemo } from '../demos.js';
 import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
+import { suggestNext } from '../progression.js';
 
 // Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
 const LOWER = new Set(['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']);
@@ -118,6 +119,18 @@ export function Player() {
         <button class="link mt8" onClick=${() => setInfo(meta)}>How to do it ›</button>
       </div>
     </div>
+    ${(() => {
+      if (ex.sets.some((x) => x.done)) return null;
+      const sg = suggestNext(s.history, ex.exId, { units, unit: ex.unit, targetReps: Math.min(...ex.sets.map((x) => +x.reps || 0)) });
+      if (!sg || sg.kind === 'same') return null;
+      const applied = ex.sets.every((x) => Math.abs((+x.weight || 0) - sg.kg) < 0.01);
+      return html`<div class="card flat mt16" style="padding:10px 12px">
+        <div style="font-weight:700">Try ${sg.shown} ${wUnit(units)} today</div>
+        <div class="small" style="color:var(--ink-2)">${sg.text}</div>
+        ${applied ? html`<div class="tiny mt8">Added to your sets. You can change it anytime.</div>`
+          : html`<button class="btn secondary mt8" style="min-height:48px" onClick=${() => upd((x) => { x.exercises[x.idx].sets.forEach((t) => { if (!t.done) t.weight = sg.kg; }); })}>Use ${sg.shown} ${wUnit(units)}</button>`}
+      </div>`;
+    })()}
 
     <div class="card mt16" style="padding:10px 14px">
       <div class="set-row" style="padding-top:2px"><span class="tiny center">Set</span><span class="tiny center">${wUnit(units)}</span><span class="tiny center">${ex.unit === 'sec' ? 'Sec' : 'Reps'}</span><span class="tiny center">Done</span></div>

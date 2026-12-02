@@ -153,6 +153,24 @@ async function main() {
   await shot('after-workout');
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).history.length >= 1), 'workout saved to history');
 
+  step('smart progression suggestion');
+  await page.evaluate(() => window.unfold.store.update((s) => {
+    s.settings.noWarmup = true; s.settings.units = 'imperial';
+    const r = s.routines[0]; const x = r.exercises[0];
+    s.history.push({ id: 'prog1', name: r.name, date: '2000-01-02', startedAt: 946800000000, endedAt: 946803600000, effort: 'easy', exercises: [{ exId: x.exId, name: x.exId, sets: Array.from({ length: x.sets }, () => ({ reps: x.reps, weight: 4.5359237, done: true })) }] });
+  }));
+  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.waitForTimeout(300);
+  if (!(await page.getByRole('button', { name: /Start/ }).count())) await page.locator('button:has-text("Saved"), button:has-text("My")').first().click();
+  await page.getByRole('button', { name: /Start/ }).first().click();
+  await page.waitForSelector('.player');
+  await page.getByText(/Try 12\.5 lb today/).waitFor();
+  await shot('progression');
+  await page.getByRole('button', { name: /Use 12\.5 lb/ }).click();
+  await page.getByText(/Added to your sets/).waitFor();
+  check(await page.evaluate(() => window.unfold.store.get().active.exercises[0].sets.every((t) => Math.abs(t.weight - 5.6699) < 0.01)), 'tapping Use sets weights to the suggestion');
+  await page.evaluate(() => window.unfold.store.update((s) => { s.active = null; }));
+
   step('data safety: old-format v1 data survives');
   const old = {
     version: 1,

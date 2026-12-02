@@ -189,3 +189,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 5 'Program library'. Six programs (Strong at 50 8wk, Kind to your joints 6wk, Better balance 6wk, Tone at home 6wk, Walk + strength 4wk, 10-minute days 4wk) in js/library.js, built from the generator's building blocks and respecting her equipment and trouble spots. New Programs sheet (Workouts → Plan → Programs): list, friendly intro, week-1 preview, 'Start this program' (asks before replacing a current plan; old routines stay). Home shows the program name. sw.js -> forma-v46.
 - Verified: node --check; tests/library.mjs (114 checks) and all other unit tests pass; smoke extended (browse, start, confirm switch, Home name) with zero console errors; reviewed 390x844 detail and Home screenshots (list screenshot was caught mid-animation, layout is a simple card list).
 - Next: Smart progression (Phase 5). Owner items: none.
+
+## Run — 2026-12-02 (UTC), Smart progression
+- Did: Phase 5 'Smart progression'. New js/progression.js (suggestNext) + Player card 'Try 12.5 lb today' with optional 'Use' button (full width under the demo row, only before any set is done, hidden when advice is 'same'). Added to sw.js SHELL, VERSION bumped to forma-v47. No data shape changes.
+- Verified: node --check; tests/progression.mjs (11 checks) pass; tests/smoke.mjs extended (seed easy session, card appears, Use sets weights) and passes with zero console errors; reviewed 390x844 screenshot, first version cramped in the narrow column so moved it full width.
+- Next: Pelvic floor and posture basics (Phase 5). Owner items: none.

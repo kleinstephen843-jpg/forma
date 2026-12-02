@@ -171,7 +171,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - "Tone at home (bands and dumbbells)"
   - "Walk + strength"
   - "10-minute days"
-- [ ] Smart progression: use the logged weights and reps plus the "How hard did that feel?" answers to suggest next time's weight and reps ("Try 12 lb today") in the player, never pushy.
+- [x] (done 2026-12-02) Smart progression: use the logged weights and reps plus the "How hard did that feel?" answers to suggest next time's weight and reps ("Try 12 lb today") in the player, never pushy.
 - [ ] Pelvic floor and posture basics: a short educational card set (wellness language, no medical claims) plus 3-4 simple exercises with demos.
 
 ## Phase 6: Nutrition that's effortless
@@ -259,3 +259,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-02: 'Look how far you've come' card in Progress (HowFar in progress.js) shows first vs latest photo (needs 2) and up to 4 exercises where best weight beats first logged weight (calc.js strengthHighlights, photoPair; tests/howfar.mjs). Hidden when there is nothing to show. No new stored data.
 - 2026-12-02: Welcome-back card keys off last 'showed up' day (workout, food or water), shows at 4+ days, never mentions missed days; replaces the afternoon nudge while visible; optional settings.welcomeSeen.
 - 2026-12-02: Warm-up/cool-down live in player.js (stretchPlan, Stretch). They are stages of `active` (stage/si/warm/cool), NOT exercises, so history, sets, volume and PRs are unaffected. Warm-up = 4 moves x 45s at start; cool-down = 3 moves x 40s after 'Complete workout' (top-right Finish still ends instantly). Moves chosen by whether the workout is mostly lower body. Profile toggle 'Warm-up and cool-down' (optional settings.noWarmup).
+- 2026-12-02: Smart progression: js/progression.js suggestNext (pure, tests/progression.mjs). Based on the last 1-2 sessions' weights and the workout-level effort: 'easy' (reps met) or two 'just-right' at the same weight -> one small step up (2.5 lb under 30 lb, else 5; metric 1 / 2.5 kg); two 'tough' in a row at the same weight -> one step down; otherwise nothing shown. Never for timed or bodyweight moves. Shown in the Player as an optional card with a 'Use X lb' button; weights are never changed automatically.
