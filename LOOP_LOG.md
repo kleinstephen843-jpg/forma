@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-02 (UTC, hourly improver) — Backup made easy
+- Did: Phase 8 'Backup made easy'. New js/backup.js (pure build/parse), allPhotos() in photos.js, rewritten BackupSheet in Profile: one-tap 'Save my backup' via Web Share (Files/Notes/email) with 'Download as a file instead', optional progress photos checkbox showing size, 3-step 'Getting it back' walkthrough, photos restored into IndexedDB. Never includes Premium/claim/API key. sw v59, backup.js in SHELL, README updated.
+- Verified: node --check; tests/*.mjs incl. new tests/backup.mjs pass; smoke test zero console errors; Playwright 390x844 round trip (download with photo, delete photo, restore -> photo back); screenshot reviewed, looks clean, 48px+ targets.
+- Next: Phase 8 final consistency sweep (empty states, loading/error copy).
+- Owner items: none.
+
 # FORMA improvement log
 
 Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercise demos (55).

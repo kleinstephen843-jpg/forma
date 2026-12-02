@@ -1,0 +1,13 @@
+import { buildBackup, parseBackup, photoSizeMB } from '../js/backup.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const st = { version: 1, profile: { name: 'M' }, settings: { premium: { t: 'x' }, pendingClaim: 'c', apiKey: 'k', units: 'lb' }, history: [1] };
+const b = buildBackup(st, { p1: 'data:image/jpeg;base64,AAAA' });
+ok(!b.settings.premium && !b.settings.pendingClaim && !b.settings.apiKey, 'no secrets');
+ok(b.settings.units === 'lb' && b.photoData.p1, 'keeps data');
+ok(!('photoData' in buildBackup(st, null)), 'photos optional');
+const r = parseBackup(JSON.stringify(b));
+ok(r.state.profile.name === 'M' && r.photos.p1 && !('photoData' in r.state), 'round trip');
+ok(Object.keys(parseBackup(JSON.stringify(buildBackup(st, null))).photos).length === 0, 'old-style file');
+let threw = false; try { parseBackup('{"a":1}'); } catch { threw = true; } ok(threw, 'rejects junk');
+ok(photoSizeMB({ a: 'x'.repeat(2097152) }) === 2, 'size');
+if (bad) process.exit(1); console.log('backup ok');

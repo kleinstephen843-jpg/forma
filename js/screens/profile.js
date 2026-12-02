@@ -6,6 +6,8 @@ import { lastError } from '../errors.js';
 import { signedIn } from '../account.js';
 import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
+import { buildBackup, parseBackup, photoSizeMB } from '../backup.js';
+import { allPhotos, putPhoto } from '../photos.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import {
   GOALS, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
@@ -198,36 +200,60 @@ function TargetsSheet({ onClose }) {
 function BackupSheet({ onClose }) {
   const fileRef = useRef();
   const [err, setErr] = useState(null);
-  function exportData() {
-    const { premium, pendingClaim, apiKey, ...settings } = store.get().settings;
-    const data = { ...store.get(), settings, exportedAt: new Date().toISOString() };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `forma-backup-${ymd()}.json`;
-    store.update((st) => { st.settings.lastBackup = Date.now(); });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast('Backup file created');
+  const [withPhotos, setWithPhotos] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [mb, setMb] = useState(0);
+  const photoCount = store.get().photos?.length || 0;
+  useEffect(() => { if (photoCount) allPhotos().then((p) => setMb(photoSizeMB(p))).catch(() => {}); }, []);
+  async function exportData(share) {
+    setBusy(true); setErr(null);
+    try {
+      const photos = withPhotos && photoCount ? await allPhotos().catch(() => null) : null;
+      const data = buildBackup(store.get(), photos);
+      const name = `forma-backup-${ymd()}.json`;
+      const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
+      if (share && navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'My FORMA backup' }); }
+        catch (e) { if (e?.name === 'AbortError') { setBusy(false); return; } throw e; }
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(file); a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }
+      store.update((st) => { st.settings.lastBackup = Date.now(); });
+      toast('Backup saved ✓');
+    } catch { setErr('Couldn’t make the backup just now. Your data is safe. Please try again.'); }
+    setBusy(false);
   }
   async function importData(e) {
     const f = e.target.files?.[0]; e.target.value = '';
     if (!f) return;
     try {
-      const data = JSON.parse(await f.text());
-      if (!data || data.version !== 1 || !data.profile) throw new Error();
+      const { state, photos } = parseBackup(await f.text());
       const { premium, pendingClaim } = store.get().settings;
-      store.replace({ ...data, settings: { ...data.settings, premium, pendingClaim } });
+      for (const id in photos) await putPhoto(id, photos[id]);
+      store.replace({ ...state, settings: { ...state.settings, premium, pendingClaim } });
       toast('Data restored'); onClose();
     } catch { setErr('That file isn’t a FORMA backup.'); }
   }
+  const canShare = typeof navigator !== 'undefined' && !!navigator.share;
   return html`<${Sheet} title="Back up & restore" onClose=${onClose}>
-    <p style="margin-top:-4px">Save a backup file of your profile, diary, workouts and progress. Photos and your Premium access aren’t included (Premium stays on this phone).</p>
-    <button class="btn block" onClick=${exportData}><${Icon} name="download" size=${18} /> Download backup</button>
+    <p style="margin-top:-4px">Save a copy of your profile, diary, workouts and progress, so a lost or new phone never means starting over. Your Premium access stays on this phone.</p>
+    ${photoCount > 0 && html`<label class="row" style="min-height:48px;gap:10px">
+      <input type="checkbox" checked=${withPhotos} onChange=${(e) => setWithPhotos(e.target.checked)} style="width:22px;height:22px;accent-color:var(--sage,#4F7F6E)" />
+      <span class="grow">Include my ${photoCount} progress ${photoCount === 1 ? 'photo' : 'photos'}${mb >= 1 ? html` <span class="small">(about ${mb} MB, a bigger file)</span>` : ''}</span></label>`}
+    <button class="btn block mt8" disabled=${busy} onClick=${() => exportData(canShare)}><${Icon} name="download" size=${18} /> ${canShare ? 'Save my backup (Files, Notes or email)' : 'Download my backup'}</button>
+    ${canShare && html`<button class="btn secondary block mt8" disabled=${busy} onClick=${() => exportData(false)}>Download as a file instead</button>`}
+    <h3 class="mt12" style="margin-bottom:4px">Getting it back</h3>
+    <ol class="small" style="margin:0 0 8px 18px;padding:0;line-height:1.5">
+      <li>Open FORMA on your phone, then <b>Profile → Back up & restore</b>.</li>
+      <li>Tap <b>Restore from a backup</b>.</li>
+      <li>Pick your <b>forma-backup</b> file from Files, iCloud Drive or wherever you saved it.</li>
+    </ol>
     <input ref=${fileRef} type="file" accept="application/json,.json" hidden onChange=${importData} />
-    <button class="btn secondary block mt8" onClick=${() => fileRef.current.click()}><${Icon} name="upload" size=${18} /> Restore from file</button>
+    <button class="btn secondary block" onClick=${() => fileRef.current.click()}><${Icon} name="upload" size=${18} /> Restore from a backup</button>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
-    <p class="tiny mt12">Restoring replaces what’s currently in the app.</p>
+    <p class="tiny mt12">Restoring replaces what’s currently in the app, so only do it on a new phone or if something went missing.</p>
   </${Sheet}>`;
 }
 

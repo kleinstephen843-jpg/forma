@@ -22,3 +22,15 @@ async function tx(mode, fn) {
 export const putPhoto = (id, dataUrl) => tx('readwrite', (s) => s.put(dataUrl, id));
 export const getPhoto = (id) => tx('readonly', (s) => s.get(id));
 export const delPhoto = (id) => tx('readwrite', (s) => s.delete(id));
+/** Every stored photo as { id: dataUrl }, for backups. */
+export async function allPhotos() {
+  const db = await open();
+  return new Promise((res, rej) => {
+    const out = {};
+    const t = db.transaction(STORE, 'readonly');
+    const r = t.objectStore(STORE).openCursor();
+    r.onsuccess = () => { const c = r.result; if (c) { out[c.key] = c.value; c.continue(); } };
+    t.oncomplete = () => res(out);
+    t.onerror = () => rej(t.error);
+  });
+}
