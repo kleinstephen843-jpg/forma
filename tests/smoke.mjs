@@ -176,6 +176,21 @@ async function main() {
   await page.waitForTimeout(300);
   check(await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('unfold:v1')).diary; return Object.values(d).some((x) => Object.values(x).flat().some((i) => i.source === 'database' && i.protein >= 8)); }), 'protein idea logged from the ideas list');
 
+  step('meal ideas');
+  await page.evaluate(() => window.unfold.nav.go('nutrition'));
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: /Meal ideas/ }).first().click();
+  await page.getByText(/Simple meals with plenty of protein/).waitFor();
+  await page.locator('.overlay').getByRole('button', { name: 'Breakfast', exact: true }).click();
+  await page.waitForTimeout(300); await shot('meal-ideas');
+  const before = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('unfold:v1')).diary).flatMap((x) => Object.values(x).flat()).length);
+  await page.locator('.overlay').getByRole('button', { name: /^Save / }).first().click();
+  await page.waitForTimeout(200);
+  check(await page.evaluate(() => (JSON.parse(localStorage.getItem('unfold:v1')).savedMeals || []).some((m) => m.items.length >= 2)), 'meal idea saved to Saved meals');
+  await page.locator('.overlay').getByRole('button', { name: /^Add to Breakfast/ }).first().click();
+  await page.waitForTimeout(300);
+  check(await page.evaluate((b) => Object.values(JSON.parse(localStorage.getItem('unfold:v1')).diary).flatMap((x) => Object.values(x).flat()).filter((i) => i.source === 'meal-idea').length >= 2, before), 'whole meal idea logged in one tap');
+
   step('1-exercise workout');
   await page.evaluate(() => window.unfold.nav.go('workouts'));
   await page.waitForTimeout(300);

@@ -11,6 +11,7 @@ import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.j
 import { isPremium } from '../premium.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
+import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
 import { proteinIdeas, proteinWhy, proteinHint } from '../protein.js';
 
 const scaleItem = (base, qty) => ({
@@ -107,6 +108,12 @@ export function Nutrition({ params = {} }) {
       <${Icon} name="right" size=${18} />
     </button>
 
+    <button class="card row mt12" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'mealideas', meal: defaultMeal() })}>
+      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🍽️</span>
+      <span class="grow col"><b>Meal ideas</b><span class="tiny">Easy, filling meals. One tap adds the whole meal.</span></span>
+      <${Icon} name="right" size=${18} />
+    </button>
+
     <${WaterCard} date=${date} />
 
     ${MEALS.map((m) => {
@@ -126,6 +133,7 @@ export function Nutrition({ params = {} }) {
     ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onManual=${() => setTimeout(() => setSheet({ kind: 'add', meal: sheet.meal }), 0)} />`}
     ${sheet?.kind === 'ideas' && html`<${IdeasSheet} date=${date} meal=${sheet.meal} target=${t.protein} onClose=${() => setSheet(null)} />`}
+    ${sheet?.kind === 'mealideas' && html`<${MealIdeasSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'edit' && html`<${EditItemSheet} date=${date} meal=${sheet.meal} item=${sheet.item} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'savemeal' && html`<${SaveMealSheet} items=${day[sheet.meal]} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
   </div>`;
@@ -275,6 +283,41 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     </div>`}
 
     ${mode === 'manual' && html`<${ManualForm} onSave=${(food) => { addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(`Added to ${label}`); onClose(); }} />`}
+  </${Sheet}>`;
+}
+
+// ---------- Meal ideas ----------
+const MEAL_IDEAS = buildMealIdeas(FOODS);
+function MealIdeasSheet({ date, meal, onClose }) {
+  const s = useStore();
+  const [slot, setSlot] = useState(meal);
+  const list = ideasFor(MEAL_IDEAS, slot);
+  const label = MEALS.find((x) => x.id === slot).label;
+  const saved = (m) => (s.savedMeals || []).some((x) => x.name === m.name);
+  function add(m) {
+    addItems(date, slot, m.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'meal-idea' })));
+    toast(`${m.name} added to ${label}`); onClose();
+  }
+  function save(m) {
+    store.update((st) => { st.savedMeals ||= []; st.savedMeals.unshift({ id: uid(), name: m.name, createdAt: Date.now(), items: m.items.map((it) => ({ ...it, source: 'meal-idea' })) }); });
+    toast('Saved. Find it under Add food, then Meals');
+  }
+  return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
+    <p class="small">Simple meals with plenty of protein, made from foods in your list. Tap Add to put the whole meal in your diary. You can change any item afterwards.</p>
+    <div class="muscle-pills mt12" style="margin-bottom:8px">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} onClick=${() => setSlot(id)}>${l}</button>`)}</div>
+    ${list.map((m) => html`<div class="card mt12">
+      <div class="row between" style="align-items:flex-start;gap:10px">
+        <b style="font-size:1.0625rem">${m.name}</b>
+        <span style="text-align:right;white-space:nowrap"><b style="color:var(--protein-text)">${m.protein} g</b><div class="tiny">${m.calories} kcal</div></span>
+      </div>
+      <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>
+      <div class="tiny mt8">${m.hint}</div>
+      <div class="row mt12" style="gap:10px">
+        <button class="btn sm grow" onClick=${() => add(m)}>Add to ${label}</button>
+        <button class="btn secondary sm" disabled=${saved(m)} aria-label=${'Save ' + m.name + ' to saved meals'} onClick=${() => save(m)}>${saved(m) ? '★ Saved' : '☆ Save'}</button>
+      </div>
+    </div>`)}
+    <p class="tiny mt12">Amounts are typical; adjust to what you actually eat.</p>
   </${Sheet}>`;
 }
 

@@ -1,9 +1,9 @@
 // FORMA service worker: offline app shell + runtime cache for CDN libraries.
-const VERSION = 'forma-v52';
+const VERSION = 'forma-v53';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './privacy.html', './terms.html',
   './js/app.js', './js/errors.js', './js/lib.js', './js/nav.js', './js/store.js', './js/calc.js', './js/ui.js', './js/charts.js',
-  './js/anatomy.js', './js/demos.js', './js/demo_poses.js', './js/data/gentle.js', './js/programs.js', './js/library.js', './js/progression.js', './js/planprogress.js', './js/milestones.js', './js/reminders.js', './js/welcomeback.js', './js/ai.js', './js/barcode.js', './js/protein.js', './js/photos.js', './js/config.js', './js/premium.js', './js/screens/premiumui.js', './js/account.js', './js/screens/accountui.js',
+  './js/anatomy.js', './js/demos.js', './js/demo_poses.js', './js/data/gentle.js', './js/programs.js', './js/library.js', './js/progression.js', './js/planprogress.js', './js/milestones.js', './js/reminders.js', './js/welcomeback.js', './js/ai.js', './js/barcode.js', './js/protein.js', './js/mealideas.js', './js/photos.js', './js/config.js', './js/premium.js', './js/screens/premiumui.js', './js/account.js', './js/screens/accountui.js',
   './js/data/exercises.js', './js/data/foods.js', './js/data/foods_more.js', './js/data/foods_extra.js',
   './js/screens/onboarding.js', './js/screens/getplan.js', './js/screens/programs.js', './js/screens/basics.js', './js/screens/home.js', './js/screens/nutrition.js',
   './js/screens/workouts.js', './js/screens/planner.js', './js/screens/player.js',

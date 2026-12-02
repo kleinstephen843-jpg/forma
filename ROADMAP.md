@@ -179,7 +179,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Protein made simple (done 2026-12-02): a protein target suited to women 50+ (explain why in plain words), a "protein ideas" list from the food DB, and a gentle end-of-day hint if she's far under.
 - [x] (parts 1+2 done 2026-12-02: +228 foods in js/data/foods_extra.js, DB now 847: store staples, Mediterranean, soups & salads, coffee & tea, wine & cocktails) Grow the food DB to 1,000+ with what this audience eats: Costco/Trader Joe's staples, Mediterranean, soups, salads, coffee drinks, wine (alcohol is allowed off the 4P+4C+9F check). Keep values USDA-style and spot-check them.
   - [x] Food DB part 2: add ~160 more foods to reach 1,000+ (breakfast cereals and bars, deli/lunch, Asian and Mexican home dishes, desserts, kids-and-grandkids snacks, more frozen/Costco items). Add them as a new category in foods_extra.js. (done 2026-12-02: +185 foods in 7 new categories, DB now 1,032)
-- [ ] Simple meal ideas: about 30 easy, high-protein meals (breakfast, lunch, dinner, snacks) built from DB foods. One tap logs the whole meal, and she can save it to Saved meals.
+- [x] (done 2026-12-02) Simple meal ideas: about 30 easy, high-protein meals (breakfast, lunch, dinner, snacks) built from DB foods. One tap logs the whole meal, and she can save it to Saved meals.
 - [ ] Scanner trust: show a "How sure is this?" range from the AI confidence, quick portion buttons (½× 1× 1½× 2×) on every scanned item, and a "the AI can be off, so check the portion" tip the first time.
 
 ## Phase 7: Growth engine (built and ready; the owner switches it on)
@@ -236,6 +236,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ---
 
 ## 📓 Decisions log (append here)
+- 2026-12-02: Meal ideas: js/mealideas.js holds 30 meals (8 breakfast, 8 lunch, 8 dinner, 6 snacks) as [food name, servings] lists resolved against FOODS by exact name (tests/mealideas.mjs checks protein >= 20 g per meal, >= 8 g per snack). Nutrition has a 'Meal ideas' card and sheet; Add logs every item with source 'meal-idea'; Save copies it to savedMeals. No new stored fields.
 - 2026-12-02: Food DB part 2 added 7 categories (cereal/bars, deli, Asian, Mexican, desserts, snacks, frozen/Costco) to foods_extra.js; DB 1,032. Bars with fiber/sugar-alcohol use net carbs so 4P+4C+9F stays within 20%.
 - 2026-12-02: New foods live in js/data/foods_extra.js (EXTRA, merged after foods_more so existing ids f0.. stay stable; duplicates by name+serving are skipped). Alcohol rows are exempt from the 4P+4C+9F check; all others were checked within 20%.
 - 2026-12-02: Program library: js/library.js (PROGRAMS, buildLibraryProgram; tests/library.mjs) holds 6 programs of 4-8 weeks, built from the generator's pickFor (now exported, accepts a list of ids as a slot). UI is js/screens/programs.js, opened from Workouts → Plan → 'Programs'. Starting one sets `plan` (now with optional id/name) and adds 'Plan:' routines with the same note as before; replacing an existing plan asks first and never removes routines. Home shows the program's own name.
