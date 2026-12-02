@@ -219,7 +219,8 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [ ] **[REDEPLOY]** Optional cloud backup design (encrypted on the device with a passphrase, stored in KV under her Premium token) so a lost phone doesn't lose everything. Write a design doc first; build only if it stays simple.
 - [ ] Final consistency sweep: spacing, icons, empty states (every list has a friendly empty state with one action), loading states and error messages, all in the `COPY.md` voice.
   - [x] Part 1: shared `Empty` component in js/ui.js; empty states now offer one action (measurements, personal bests, saved workouts, history) (done 2026-12-02)
-  - [ ] Part 2: sweep remaining screens for spacing/icon consistency, loading and error messages in the COPY.md voice (nutrition empty states, planner 'Upcoming', workout builder 'No exercises yet' still lack an action)
+  - [x] Part 2: remaining empty states now use the shared Empty component with one action (nutrition Meals/Recent/no-match, planner Upcoming, progress weight trend, exercise equipment filter, builder) (done 2026-12-02)
+  - [ ] Part 3: sweep spacing/icon consistency and loading/error messages (premium.js/account.js/scan errors) in the COPY.md voice
 
 ## Phase 8½: App Store launch notes (research and docs only; nothing gets submitted)
 - [ ] Write `launch/APP_STORE.md`, a plain-English plan for the owner:

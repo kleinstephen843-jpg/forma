@@ -86,7 +86,7 @@ export function Progress({ params = {} }) {
       <div class="mt12"><${Seg} value=${range} onChange=${setRange} options=${[{ id: '30', label: '1M' }, { id: '90', label: '3M' }, { id: '365', label: '1Y' }, { id: 'all', label: 'All' }]} /></div>
       <div class="mt12">${wShown.length >= 2
         ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} />`
-        : html`<div class="empty small">Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.</div>`}</div>
+        : html`<${Empty} action="Log my weight" onAction=${() => setSheet('weight')}>Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.<//>`}</div>
       ${weights.length > 0 && html`<button class="link mt8" onClick=${() => setSheet('weights')}>See all entries</button>`}
     </div>
 

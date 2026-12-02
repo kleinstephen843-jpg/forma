@@ -110,7 +110,7 @@ function MuscleSheet({ group, muscle: m0, onClose }) {
       <input type="checkbox" checked=${mine} onChange=${(e) => setMine(e.target.checked)} style="width:22px;height:22px;accent-color:var(--sage)" />
     </label>
     ${shown.map((e) => html`<${ExCard} ex=${e} onOpen=${() => setDetail(e)} />`)}
-    ${!shown.length && html`<div class="empty"><div class="em">🔎</div>No exercises match your equipment. Turn off the filter to see all.</div>`}
+    ${!shown.length && html`<${Empty} emoji="🔎" action="Show all exercises" onAction=${() => setMine(false)}>No exercises match your equipment.<//>`}
     ${mine && hidden > 0 && html`<p class="tiny center mt12">${hidden} more need equipment you don’t have.</p>`}
   </${Sheet}>`;
 }
@@ -220,7 +220,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
     <label class="field"><span>Workout name</span>
       <input class="input" value=${d.name} onInput=${(e) => upd((dr) => { dr.name = e.target.value; })} placeholder="e.g. Upper Body Day" /></label>
 
-    ${!d.exercises.length && html`<div class="empty card"><div class="em">🫥</div>No exercises yet.<br />Tap muscles on the body map to add some.</div>`}
+    ${!d.exercises.length && html`<${Empty} card emoji="💪">No exercises yet.<br />Tap a muscle on the body map to add some.<//>`}
     ${d.exercises.map((x, i) => {
       const ex = byId[x.exId];
       return html`<div class="b-row" key=${x.uid}>

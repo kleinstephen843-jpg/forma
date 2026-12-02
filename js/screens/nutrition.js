@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid, emptyDay } from '../store.js';
 import { nav } from '../nav.js';
-import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper, InfoTip } from '../ui.js';
+import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper, InfoTip, Empty } from '../ui.js';
 import { BarChart } from '../charts.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
 import { searchFoods, FOODS } from '../data/foods.js';
@@ -251,7 +251,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     <div class="mt16"><${Seg} value=${mode} onChange=${setMode} options=${[{ id: 'search', label: 'Search' }, { id: 'meals', label: 'Meals' }, { id: 'recent', label: 'Recent' }, { id: 'manual', label: 'Manual' }]} /></div>
 
     ${mode === 'meals' && html`<div class="card mt12" style="padding:4px 14px">
-      ${!(s.savedMeals || []).length && html`<div class="empty"><div class="em">⭐</div>Save a meal you eat often (tap “Save as a meal” under any meal in your diary) and add it here in one tap.</div>`}
+      ${!(s.savedMeals || []).length && html`<${Empty} emoji="⭐" action="Search for a food" onAction=${() => setMode('search')}>Save a meal you eat often (tap “Save as a meal” under any meal in your diary) and add it here in one tap.<//>`}
       ${(s.savedMeals || []).map((sm) => {
         const kcal = sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0);
         return html`<div class="list-item">
@@ -268,7 +268,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
         <em><${Icon} name="search" size=${18} /></em></div>
       <div class="card mt12" style="padding:4px 14px">
         ${!q && html`<div class="empty"><div class="em">🥗</div>Type to search ${'100+'} common foods.</div>`}
-        ${q && !results.length && html`<div class="empty">No match. Try fewer words, or use <a href="#" onClick=${(e) => { e.preventDefault(); setMode('manual'); }}>Manual</a>.</div>`}
+        ${q && !results.length && html`<${Empty} action="Add it by hand" onAction=${() => setMode('manual')}>No match yet. Try fewer words, or add it yourself.<//>`}
         ${results.map((f) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setPicked(f)}>
           <div class="grow"><div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving} · ${r0(f.protein)}P ${r0(f.carbs)}C ${r0(f.fat)}F</div></div>
           <b>${f.calories}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
@@ -277,7 +277,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     </div>`}
 
     ${mode === 'recent' && html`<div class="card mt12" style="padding:4px 14px">
-      ${!s.recentFoods.length && html`<div class="empty"><div class="em">🕘</div>Foods you add will show up here for quick logging.</div>`}
+      ${!s.recentFoods.length && html`<${Empty} emoji="🕘" action="Search for a food" onAction=${() => setMode('search')}>Foods you add will show up here for quick logging.<//>`}
       ${s.recentFoods.map((f) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setPicked({ ...f, source: 'recent' })}>
         <div class="grow"><div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving}</div></div>
         <b>${r0(f.calories)}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}

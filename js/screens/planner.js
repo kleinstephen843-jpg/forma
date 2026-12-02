@@ -77,7 +77,7 @@ export function Planner({ date: initial }) {
 
     <div class="section-title"><h2>Upcoming</h2></div>
     <div class="card" style="padding:6px 16px">
-      ${!upcoming.length && html`<div class="empty">Nothing planned in the next two weeks.</div>`}
+      ${!upcoming.length && html`<${Empty} emoji="🗓️" action="Plan my week" onAction=${() => setWeekly(true)}>Nothing planned in the next two weeks.<//>`}
       ${upcoming.map((u) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => { setSel(u.d); setMonth(new Date(parseYmd(u.d).getFullYear(), parseYmd(u.d).getMonth(), 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
         <span class="thumb peach"><${Icon} name="calendar" size=${20} /></span>
         <div class="grow"><b>${u.r.name}</b><div class="tiny">${u.d === today ? 'Today' : fmtDate(u.d)}</div></div><${Icon} name="right" size=${18} /></button>`)}

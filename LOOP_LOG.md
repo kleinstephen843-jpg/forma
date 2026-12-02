@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-02 (UTC, hourly improver) — Consistency sweep part 2
+- Did: Phase 8 sweep part 2. Converted remaining ad-hoc empty states to the shared Empty component with one action: Nutrition add-food (Meals, Recent, no-match -> 'Add it by hand'), Planner 'Upcoming' ('Plan my week'), Progress weight trend ('Log my weight'), exercise equipment filter ('Show all exercises'), workout builder. sw v61.
+- Verified: node --check; all tests/*.mjs incl. smoke pass; Playwright 390x844 screenshots of Planner and Add food > Recent reviewed (centered, 48px-ish buttons, clean), zero console errors.
+- Next: sweep part 3 (spacing/icons, loading and error copy). Owner items: none.
+
 ## Run — 2026-12-02 (UTC, hourly improver) — Consistency sweep part 1
 - Did: Phase 8 'Final consistency sweep' part 1. Added shared Empty component (ui.js) with one optional action button; applied to Measurements ('Add my first measurement'), Personal bests ('Go to Workouts'), Saved workouts ('Suggest one for me'), History ('Find a workout'). Copy softened per COPY.md. sw v60. Remaining empty states/loading/error copy split into Part 2 in ROADMAP.
 - Verified: node --check; all tests/*.mjs incl. smoke pass; Playwright 390x844 screenshot of Progress reviewed (buttons large, centered, clean), zero console errors. Workouts shot taken (body map unchanged).
