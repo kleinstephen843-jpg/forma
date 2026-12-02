@@ -234,7 +234,7 @@ function BackupSheet({ onClose }) {
       for (const id in photos) await putPhoto(id, photos[id]);
       store.replace({ ...state, settings: { ...state.settings, premium, pendingClaim } });
       toast('Data restored'); onClose();
-    } catch { setErr('That file isn’t a FORMA backup.'); }
+    } catch { setErr('That file doesn’t look like a FORMA backup. Pick the .json file you saved, and try again.'); }
   }
   const canShare = typeof navigator !== 'undefined' && !!navigator.share;
   return html`<${Sheet} title="Back up & restore" onClose=${onClose}>

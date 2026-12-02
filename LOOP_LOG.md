@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-02 (UTC, hourly improver) — Consistency sweep part 3 (sweep complete)
+- Did: audited every loading/error message. Replaced raw err.message in Progress photo toast, friendlier backup-restore, checkout-not-finished, error-boundary and scan copy. sw v62. Final consistency sweep checked off.
+- Verified: node --check; all tests/*.mjs incl. smoke pass; Playwright 390x844 Home screenshot reviewed, zero console errors.
+- Next: Phase 8½ launch/APP_STORE.md (docs only). Owner items: none.
+
 ## Run — 2026-12-02 (UTC, hourly improver) — Consistency sweep part 2
 - Did: Phase 8 sweep part 2. Converted remaining ad-hoc empty states to the shared Empty component with one action: Nutrition add-food (Meals, Recent, no-match -> 'Add it by hand'), Planner 'Upcoming' ('Plan my week'), Progress weight trend ('Log my weight'), exercise equipment filter ('Show all exercises'), workout builder. sw v61.
 - Verified: node --check; all tests/*.mjs incl. smoke pass; Playwright 390x844 screenshots of Planner and Add food > Recent reviewed (centered, 48px-ish buttons, clean), zero console errors.

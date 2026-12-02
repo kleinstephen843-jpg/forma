@@ -252,7 +252,7 @@ function PhotoSheet({ onClose }) {
   async function pick(e) {
     const f = e.target.files?.[0]; e.target.value = '';
     if (!f) return;
-    try { setImg(await shrinkImage(f, 1080, 0.82)); } catch (err) { toast(err.message, 'error'); }
+    try { setImg(await shrinkImage(f, 1080, 0.82)); } catch (err) { toast('That photo couldn’t be opened. Try another one from Photos.', 'error'); }
   }
   async function save() {
     setBusy(true);
@@ -262,7 +262,7 @@ function PhotoSheet({ onClose }) {
       store.update((st) => { st.photos.push({ id, date: ymd(), note: note.trim() }); });
       toast('Photo saved privately'); onClose();
     } catch {
-      toast('Couldn’t save the photo — your phone may be low on storage.', 'error'); setBusy(false);
+      toast('Couldn’t save that photo. Your phone may be low on space, so try again after clearing some.', 'error'); setBusy(false);
     }
   }
   return html`<${Sheet} title="Progress photo" onClose=${onClose}>

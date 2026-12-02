@@ -51,7 +51,7 @@ export function Paywall({ onManual, compact = false }) {
     setBusy(true);
     const ok = await checkPendingClaim();
     setBusy(false);
-    if (ok) { confetti(); toast('FORMA Premium unlocked'); } else toast('Not finished yet. Complete checkout first.', 'error');
+    if (ok) { confetti(); toast('FORMA Premium unlocked'); } else toast('Checkout isn’t finished yet. Finish it, then tap here again.', 'error');
   }
 
   return html`<div class="card mt12" style="background:var(--peach-soft);box-shadow:none">

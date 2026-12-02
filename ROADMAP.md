@@ -217,10 +217,10 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Dark mode that follows the system, with warm dark tones (not pure black), checked for contrast. (done 2026-12-02)
 - [x] (done 2026-12-02; sheet has Save my backup via the share sheet, Download fallback, optional photos with size shown, 3-step restore walkthrough, photos restored to IndexedDB; js/backup.js + tests/backup.mjs; sw v59) Backup made easy: one-tap "Save a backup" uses the Web Share API to send the JSON file to Files, Notes or email, with a "restore" walkthrough. Backups must include photos (optional, with a size warning).
 - [ ] **[REDEPLOY]** Optional cloud backup design (encrypted on the device with a passphrase, stored in KV under her Premium token) so a lost phone doesn't lose everything. Write a design doc first; build only if it stays simple.
-- [ ] Final consistency sweep: spacing, icons, empty states (every list has a friendly empty state with one action), loading states and error messages, all in the `COPY.md` voice.
+- [x] (done 2026-12-02) Final consistency sweep: spacing, icons, empty states (every list has a friendly empty state with one action), loading states and error messages, all in the `COPY.md` voice.
   - [x] Part 1: shared `Empty` component in js/ui.js; empty states now offer one action (measurements, personal bests, saved workouts, history) (done 2026-12-02)
   - [x] Part 2: remaining empty states now use the shared Empty component with one action (nutrition Meals/Recent/no-match, planner Upcoming, progress weight trend, exercise equipment filter, builder) (done 2026-12-02)
-  - [ ] Part 3: sweep spacing/icon consistency and loading/error messages (premium.js/account.js/scan errors) in the COPY.md voice
+  - [x] Part 3: loading/error messages audited (premium/account/scan/barcode were already in voice); fixed raw error text in progress photo toast, backup-restore, checkout, error boundary, scan copy; spacing on Home reviewed (done 2026-12-02)
 
 ## Phase 8½: App Store launch notes (research and docs only; nothing gets submitted)
 - [ ] Write `launch/APP_STORE.md`, a plain-English plan for the owner:

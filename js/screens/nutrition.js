@@ -510,7 +510,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     try {
       const r = await analyzeMealPhoto(photo, { hint });
       if (!r.is_food) {
-        setError('I couldn’t see any food in that photo. Try again from above with the whole plate in view and good light — or add the food by search.');
+        setError('I couldn’t see any food in that photo. Try again from above with the whole plate in view and good light, or add the food by search.');
         setPhase('error'); return;
       }
       if (!r.items.length) {
