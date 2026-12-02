@@ -210,3 +210,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: node --check on changed JS; all tests/*.mjs pass; smoke extended with a protein-ideas step (46+ checks, zero console errors); reviewed 390x844 screenshots of the Nutrition card and the sheet, fixed cut-off filter chips by wrapping them. The evening hint is unit-tested but not screenshotted (depends on clock).
 - Next: Phase 6 'Grow the food DB to 1,000+'. Owner items: none.
 
+
+## Run — 2026-12-02 (UTC, hourly improver) — Food DB part 1
+- Did: Phase 6 'Grow the food DB' part 1. New js/data/foods_extra.js with 240 rows (228 new after de-dupe) in 5 categories: store staples (Costco/Trader Joe's/frozen/canned), Mediterranean, soups & salads, coffee & tea (Starbucks/Dunkin), wine & cocktails. DB 619 -> 847. Existing food ids unchanged. sw.js -> forma-v51, file added to SHELL. Remaining ~160 foods added as sub-task.
+- Verified: node --check; script checked every row against 4P+4C+9F (within 20%, alcohol exempt; fixed one bar); search spot-checks (pinot grigio, pumpkin spice, tzatziki, trader joes, costco, pho) return the right items; all tests/*.mjs and smoke pass, zero console errors. No UI change, so no screenshots.
+- Next: Food DB part 2, then 'Simple meal ideas'. Owner items: none.

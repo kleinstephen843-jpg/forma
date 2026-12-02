@@ -1,4 +1,6 @@
-import { MORE } from './foods_more.js';
+import { MORE as MORE_BASE } from './foods_more.js';
+import { EXTRA } from './foods_extra.js';
+const MORE = { ...MORE_BASE, ...EXTRA };
 
 // Common foods (reference data). Values are typical averages per listed serving (USDA-style),
 // so they're good estimates, not exact for every brand.
