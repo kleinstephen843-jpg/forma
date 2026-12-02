@@ -150,6 +150,20 @@ async function main() {
   check(await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('unfold:v1')).diary).some((d) => JSON.stringify(d).toLowerCase().includes('banana'))), 'banana logged in diary');
   await shot('food-logged');
 
+  step('barcode lookup (mocked Open Food Facts)');
+  await page.route('**/*openfoodfacts.org/**', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ status: 1, product: { product_name: 'Test Yogurt', brands: 'Acme', serving_size: '150 g', serving_quantity: 150, nutriments: { 'energy-kcal_100g': 60, proteins_100g: 10, carbohydrates_100g: 4, fat_100g: 0.5 } } }) }));
+  await page.getByRole('button', { name: /Add food to/ }).first().click();
+  await page.getByText('Scan a barcode').first().click();
+  await page.getByPlaceholder(/012345678905/).fill('012345678905');
+  await page.waitForTimeout(500); await shot('barcode-sheet');
+  await page.getByRole('button', { name: 'Look it up' }).click();
+  await page.getByText('Check the numbers').waitFor();
+  await page.waitForTimeout(1500); await shot('barcode-found');
+  check(await page.evaluate(() => [...document.querySelectorAll('input')].some((i) => i.value === 'Acme Test Yogurt')), 'barcode food prefilled');
+  await page.getByRole('button', { name: 'Save food' }).click();
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => (JSON.parse(localStorage.getItem('unfold:v1')).myFoods || []).some((f) => f.barcode === '012345678905')), 'scanned food saved to My foods');
+
   step('1-exercise workout');
   await page.evaluate(() => window.unfold.nav.go('workouts'));
   await page.waitForTimeout(300);

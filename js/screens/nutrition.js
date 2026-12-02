@@ -7,6 +7,7 @@ import { BarChart } from '../charts.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
 import { searchFoods } from '../data/foods.js';
 import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
+import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
 import { isPremium } from '../premium.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
@@ -197,9 +198,18 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   const [mode, setMode] = useState('search');
   const [q, setQ] = useState('');
   const [picked, setPicked] = useState(null);
-  const results = searchFoods(q);
+  const [barcode, setBarcode] = useState(false);
+  const mine = q ? (s.myFoods || []).filter((f) => q.toLowerCase().split(/\s+/).every((w) => f.name.toLowerCase().includes(w))) : [];
+  const results = [...mine.map((f) => ({ ...f, source: 'barcode' })), ...searchFoods(q)];
   const label = MEALS.find((m) => m.id === meal).label;
 
+  if (barcode) {
+    return html`<${BarcodeSheet} onBack=${() => setBarcode(false)} onClose=${onClose}
+      onSave=${(food) => {
+        store.update((st) => { st.myFoods = [food, ...(st.myFoods || []).filter((f) => !f.barcode || f.barcode !== food.barcode)].slice(0, 200); });
+        addItems(date, meal, [makeItem(food, 1, { source: 'barcode' })]); toast(`Added to ${label}`); onClose();
+      }} />`;
+  }
   if (picked) {
     return html`<${ServingSheet} food=${picked} meal=${meal} onBack=${() => setPicked(null)}
       onSave=${(qty) => { addItems(date, meal, [makeItem(picked, qty, { source: picked.source || 'database' })]); toast(`Added to ${label}`); onClose(); }} onClose=${onClose} />`;
@@ -209,6 +219,11 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     <button class="card peach row" style="width:100%;text-align:left;padding:16px" onClick=${onScan}>
       <span class="thumb peach" style="background:#fff"><${Icon} name="camera" /></span>
       <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">The AI makes an estimate. You check it before it’s saved.</span></span>
+      <${Icon} name="right" size=${18} />
+    </button>
+    <button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => setBarcode(true)}>
+      <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="search" /></span>
+      <span class="grow col"><b>Scan a barcode</b><span class="tiny">For packaged foods. You can check the numbers before saving.</span></span>
       <${Icon} name="right" size=${18} />
     </button>
     <div class="mt16"><${Seg} value=${mode} onChange=${setMode} options=${[{ id: 'search', label: 'Search' }, { id: 'meals', label: 'Meals' }, { id: 'recent', label: 'Recent' }, { id: 'manual', label: 'Manual' }]} /></div>
@@ -247,6 +262,62 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     </div>`}
 
     ${mode === 'manual' && html`<${ManualForm} onSave=${(food) => { addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(`Added to ${label}`); onClose(); }} />`}
+  </${Sheet}>`;
+}
+
+// ---------- Barcode ----------
+function BarcodeSheet({ onBack, onClose, onSave }) {
+  const [phase, setPhase] = useState('scan'); // scan | looking | found | problem
+  const [cam, setCam] = useState('starting'); // starting | on | off
+  const [code, setCode] = useState('');
+  const [food, setFood] = useState(null);
+  const [why, setWhy] = useState('');
+  const vid = useRef(null);
+  async function go(c) {
+    const cc = cleanCode(c);
+    if (!validCode(cc)) { setWhy('That number looks too short. Barcodes have 8 to 13 digits.'); setPhase('problem'); return; }
+    setPhase('looking');
+    const r = await lookupBarcode(cc);
+    if (r.ok) { setFood(r.food); setPhase('found'); return; }
+    setWhy(r.reason === 'offline' ? 'You’re offline right now. Barcode lookup needs the internet, but you can still add this food by hand.'
+      : r.reason === 'notfound' ? 'We couldn’t find that one. You can add it by hand using the label.'
+      : 'Something went wrong looking that up. Try again, or add it by hand.');
+    setPhase('problem');
+  }
+  useEffect(() => {
+    if (phase !== 'scan' || !vid.current) return;
+    let stop = null, dead = false;
+    setCam('starting');
+    startScanning(vid.current, (c) => { if (!dead) go(c); })
+      .then((st) => { if (dead) st(); else { stop = st; setCam('on'); } })
+      .catch(() => { if (!dead) setCam('off'); });
+    return () => { dead = true; if (stop) stop(); };
+  }, [phase]);
+  const back = html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`;
+  if (phase === 'found') {
+    return html`<${Sheet} title="Check the numbers" onClose=${onClose} right=${back}>
+      <p class="small">Found it. Numbers come from a shared public list and can be off, so compare with the label.</p>
+      <${ManualForm} initial=${{ ...food, calories: String(food.calories), protein: String(food.protein), carbs: String(food.carbs), fat: String(food.fat) }}
+        onSave=${(f) => onSave({ ...f, barcode: food.barcode })} />
+    </${Sheet}>`;
+  }
+  if (phase === 'problem') {
+    return html`<${Sheet} title="Scan a barcode" onClose=${onClose} right=${back}>
+      <div class="card"><p style="margin:0">${why}</p></div>
+      <button class="btn block mt16" onClick=${() => setPhase('scan')}>Try again</button>
+      <button class="btn ghost block mt8" onClick=${onBack}>Add it by hand</button>
+    </${Sheet}>`;
+  }
+  return html`<${Sheet} title="Scan a barcode" onClose=${onClose} right=${back}>
+    <div style=${'border-radius:18px;overflow:hidden;background:#222;aspect-ratio:4/3;position:relative;' + (cam === 'off' ? 'display:none' : '')}>
+      <video ref=${vid} muted playsinline style="width:100%;height:100%;object-fit:cover"></video>
+      <div style="position:absolute;left:12%;right:12%;top:38%;bottom:38%;border:3px solid #fff;border-radius:12px;opacity:.85"></div>
+    </div>
+    ${cam === 'off' && html`<div class="card"><p style="margin:0">The camera isn’t available, so type the number printed under the barcode instead.</p></div>`}
+    ${cam === 'on' && html`<p class="small center mt8">Hold the barcode inside the box.</p>`}
+    <label class="field mt16"><span>Or type the number under the barcode</span>
+      <input class="input" inputmode="numeric" placeholder="e.g. 012345678905" value=${code} onInput=${(e) => setCode(e.target.value)} /></label>
+    <button class="btn block" disabled=${!cleanCode(code) || phase === 'looking'} onClick=${() => go(code)}>${phase === 'looking' ? 'Looking it up…' : 'Look it up'}</button>
   </${Sheet}>`;
 }
 

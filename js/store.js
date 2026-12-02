@@ -18,6 +18,7 @@ function defaults() {
     targets: { auto: true, calories: 2000, protein: 100, carbs: 225, fat: 67 },
     diary: {},                // 'YYYY-MM-DD' -> { breakfast:[], lunch:[], dinner:[], snacks:[] }
     recentFoods: [],          // last foods used, for quick add
+    myFoods: [],              // packaged foods she scanned: { name, serving, calories, protein, carbs, fat, barcode }
     savedMeals: [],           // { id, name, items:[{ name, serving, qty, base }] }
     water: {},                // 'YYYY-MM-DD' -> glasses
     routines: [],             // saved workouts

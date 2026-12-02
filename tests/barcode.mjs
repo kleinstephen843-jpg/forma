@@ -1,0 +1,14 @@
+import { parseProduct, lookupBarcode, validCode, cleanCode } from '../js/barcode.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.error('✗', m); } else console.log('✓', m); };
+ok(validCode('0 12345 67890 5') && !validCode('123'), 'validCode');
+ok(cleanCode('12-34') === '1234', 'cleanCode');
+const a = parseProduct({ product_name: 'Greek Yogurt', brands: 'Fage, Other', serving_size: '170 g', serving_quantity: '170', nutriments: { 'energy-kcal_100g': 59, proteins_100g: 10, carbohydrates_100g: 3.6, fat_100g: 0.4 } });
+ok(a.name === 'Fage Greek Yogurt' && a.calories === 100 && a.protein === 17 && a.serving === '170 g', 'per-serving scaling');
+const b = parseProduct({ product_name: 'Oats', nutriments: { energy_100g: 1500, proteins_100g: 13, carbohydrates_100g: 60, fat_100g: 7 } });
+ok(b.serving === '100 g' && b.calories === 359, 'kJ fallback, 100 g');
+ok(parseProduct({ product_name: 'x', nutriments: {} }) === null && parseProduct(null) === null, 'junk -> null');
+const f = await lookupBarcode('12345678', async () => ({ ok: true, status: 200, json: async () => ({ status: 1, product: { product_name: 'Bar', nutriments: { 'energy-kcal_100g': 400 } } }) }));
+ok(f.ok && f.food.barcode === '12345678', 'lookup ok');
+ok((await lookupBarcode('12345678', async () => ({ ok: true, status: 200, json: async () => ({ status: 0 }) }))).reason === 'notfound', 'notfound');
+ok((await lookupBarcode('12345678', async () => { throw new Error('x'); })).reason === 'error', 'error');
+process.exit(bad ? 1 : 0);
