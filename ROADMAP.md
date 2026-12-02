@@ -157,10 +157,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Forgiving streaks: "days you showed up" counts any workout, food log or water. Show 2 free "rest passes" a week, with no red X's and no guilt. Celebrate week streaks, not just day streaks. (done 2026-12-01)
 - [x] (done 2026-12-01) Weekly recap card every Monday on Home: workouts done, protein days hit, water, strength wins ("Goblet squat up 5 lb!"), and one kind suggestion for this week.
 - [x] Milestones and badges, drawn in SVG in the house style: first workout, 10 workouts, first PR, 7-day food log, 30 days with FORMA. Shown in Progress, with confetti once. (done 2026-12-01)
-- [ ] Reminders she controls. iOS web push isn't available without a server, so:
-  1. "Add my workout days to my calendar" (generate an `.ics` file with repeating events and a FORMA link)
-  2. an in-app "Today" nudge banner
-  3. a design note for real web push **[REDEPLOY]** for later
+- [x] (done 2026-12-02) Reminders she controls: Profile → Calendar reminders makes a repeating `.ics` (share sheet or download) for her workout days at a time she picks; Home shows a gentle "Your workout is waiting" nudge from midday to 9pm when a workout is planned and not done ("Not today" hides it for the day); web push design note in `server/PUSH_NOTES.md` [REDEPLOY, not built].
 - [ ] "Look how far you've come": side-by-side photo compare (first vs latest, private, on-device) and strength-over-time highlights in Progress.
 - [ ] Gentle re-engagement: if she's been away 4+ days, Home opens with "Welcome back! Here's an easy 10-minute workout to restart", never a guilt message.
 
@@ -257,3 +254,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-01: Forgiving streaks live in js/calc.js (showedUpDates, showedUpStreak, activeWeeksStreak). A day counts for any workout, food log or water; 2 missed days per Mon-Sun week are free rest passes (today never counts against her). 'Week streak' now counts weeks with a workout OR 3+ days showed up (never lower than before). Home has a 'You showed up N days' card. Unit tests in tests/streaks.mjs.
 - 2026-12-01: Weekly recap: calc.js weeklyRecap(state, now) summarises last Mon-Sun week (workouts, minutes, protein-goal days at 90% of target, water days, strength wins vs earlier history, one kind tip). Home shows it Mon-Wed until she taps 'Got it' (optional settings.recapSeen = week start). Hidden if she did nothing that week. tests/recap.mjs.
 - 2026-12-01: Badges: js/milestones.js computes earned badges from state (no new data shape). Only optional settings.badgesSeen (ids) is stored so confetti + toast fire once per badge on Progress. 'First PR' = any lift heavier than an earlier workout's best for that exercise. '7-day food log' = 7 different days with food logged (not consecutive). Locked badges show a plain hint, no guilt. tests/milestones.mjs.
+- 2026-12-02: Reminders: js/reminders.js (buildIcs, todayNudge, pure, tests/reminders.mjs). Calendar events use floating local times and a 10-minute alarm. Only optional settings.nudgeSeen (a date) is stored. No push, no sign-in, nothing leaves the phone.

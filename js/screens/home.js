@@ -13,6 +13,7 @@ import { PlanSheet } from './getplan.js';
 import { useState } from '../lib.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
+import { todayNudge } from '../reminders.js';
 
 export function Home() {
   const s = useStore();
@@ -51,6 +52,15 @@ export function Home() {
       </div>
     </div>`}
     ${planOpen && html`<${PlanSheet} onClose=${() => setPlanOpen(false)} />`}
+
+    ${(() => {
+      const nudge = todayNudge(s, { today, hour: new Date().getHours(), routineToday: !!rawRoutine, doneToday: doneToday.length > 0 });
+      return nudge && html`<div class="card peach mt16" style="padding:14px" role="status">
+        <div class="row" style="align-items:flex-start"><span style="font-size:1.5rem" aria-hidden="true">🌤️</span>
+          <div class="grow"><b>${nudge.title}</b><div class="small">${nudge.text}</div></div></div>
+        <button class="btn ghost sm mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.nudgeSeen = today; })}>Not today</button>
+      </div>`;
+    })()}
 
     ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
       <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · your 4-week plan' : 'Next up · your 4-week plan'}</div>

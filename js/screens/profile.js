@@ -5,10 +5,12 @@ import { AccountPanel } from './accountui.js';
 import { lastError } from '../errors.js';
 import { signedIn } from '../account.js';
 import { useStore, store } from '../store.js';
+import { nav } from '../nav.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import {
   GOALS, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
 } from '../calc.js';
+import { buildIcs, workoutDays } from '../reminders.js';
 import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 
 export function Profile({ params = {} }) {
@@ -63,6 +65,7 @@ export function Profile({ params = {} }) {
         <span class="grow"><b>Gentle mode</b><div class="small">Show easier chair or wall versions first</div></span>
         <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (s.settings.gentle ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (s.settings.gentle ? '25px' : '3px')}></span></span>
       </button>
+      <${Row} icon="calendar" label="Calendar reminders" value="Add your workout days to your phone’s calendar" onClick=${() => setSheet('calendar')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
       <${Row} icon="info" label="About FORMA" value="Who made it, and how it works" onClick=${() => setSheet('about')} />
       <${Row} icon="lock" label="Privacy" value=${signedIn() ? 'On this phone + your account backup' : 'Your data stays on this phone'} onClick=${() => setSheet('privacy')} />
@@ -85,6 +88,7 @@ export function Profile({ params = {} }) {
       <${Seg} value=${p.units} onChange=${(v) => store.update((st) => { st.profile.units = v; })} options=${[{ id: 'imperial', label: 'lb / ft / in' }, { id: 'metric', label: 'kg / cm' }]} />
       <p class="tiny mt12">Your data is stored precisely, so switching back and forth loses nothing.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
+    ${sheet === 'calendar' && html`<${CalendarSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'about' && html`<${Sheet} title="About FORMA" onClose=${() => setSheet(null)}>
       <p><b>Why FORMA exists.</b> FORMA was made for my mom, who wanted one simple, kind place for her workouts and meals. If it works for her, it should work for you.</p>
@@ -219,5 +223,38 @@ function BackupSheet({ onClose }) {
     <button class="btn secondary block mt8" onClick=${() => fileRef.current.click()}><${Icon} name="upload" size=${18} /> Restore from file</button>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
     <p class="tiny mt12">Restoring replaces what’s currently in the app.</p>
+  </${Sheet}>`;
+}
+
+const TIMES = [[7, 0], [8, 0], [9, 0], [10, 0], [12, 0], [15, 0], [17, 0], [18, 0], [19, 0]];
+const timeLabel = ([h, m]) => `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+
+/** Gives her a calendar file with repeating workout-day reminders. Her phone's Calendar does the reminding. */
+function CalendarSheet({ onClose }) {
+  const s = useStore();
+  const days = workoutDays(s);
+  const [t, setT] = useState(2);
+  async function add() {
+    const ics = buildIcs(s, { hour: TIMES[t][0], minute: TIMES[t][1], url: location.origin + location.pathname.replace(/[^/]*$/, '') });
+    if (!ics) return;
+    const file = new File([ics], 'forma-workouts.ics', { type: 'text/calendar' });
+    try {
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'FORMA workout days' }); onClose(); return; }
+    } catch (e) { if (e?.name === 'AbortError') return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = 'forma-workouts.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Calendar file saved. Open it to add the reminders.');
+  }
+  return html`<${Sheet} title="Calendar reminders" onClose=${onClose}>
+    ${days.length
+      ? html`<p>Your phone’s Calendar can remind you on your workout days. This adds a repeating event for each one, with a nudge 10 minutes before.</p>
+        <div class="chips">${days.map((d) => html`<span class="tag">${DOW[d.dow]}</span>`)}</div>
+        <label class="field mt12"><span>What time suits you?</span>
+          <select class="input" value=${t} onChange=${(e) => setT(Number(e.target.value))}>${TIMES.map((x, i) => html`<option value=${i}>${timeLabel(x)}</option>`)}</select></label>
+        <button class="btn block" onClick=${add}><${Icon} name="calendar" size=${18} /> Add to my calendar</button>
+        <p class="tiny mt12">You choose what to keep. Delete the events in Calendar any time. Nothing leaves your phone.</p>`
+      : html`<p>You haven’t picked workout days yet. Choose them in the Planner, then come back here.</p>
+        <button class="btn block" onClick=${() => { onClose(); nav.go('workouts', { tab: 'plan' }); }}>Open the Planner</button>`}
   </${Sheet}>`;
 }

@@ -1,0 +1,20 @@
+import { buildIcs, workoutDays, todayNudge } from '../js/reminders.js';
+let failed = false;
+const check = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) failed = true; };
+const st = { routines: [{ id: 'a', name: 'Plan: Week 1, Workout A' }, { id: 'b', name: 'Legs, core; more' }], schedule: { weekly: { 1: 'a', 4: 'b' } }, settings: {} };
+check(workoutDays(st).length === 2 && workoutDays(st)[0].dow === 1, 'workoutDays sorted');
+const now = new Date(2026, 11, 2, 10, 0); // Wed
+const ics = buildIcs(st, { hour: 8, minute: 30, url: 'https://x.test/forma/', now });
+check(ics.startsWith('BEGIN:VCALENDAR') && ics.trimEnd().endsWith('END:VCALENDAR'), 'calendar wrapper');
+check((ics.match(/BEGIN:VEVENT/g) || []).length === 2, 'two events');
+check(ics.includes('RRULE:FREQ=WEEKLY;BYDAY=MO') && ics.includes('RRULE:FREQ=WEEKLY;BYDAY=TH'), 'weekly repeat on right days');
+check(ics.includes('DTSTART:20261207T083000') && ics.includes('DTSTART:20261203T083000'), 'first dates are next Mon/Thu');
+check(ics.includes('Legs\\, core\; more'), 'text escaped');
+check(ics.split('\r\n').every((l) => l.length <= 75), 'lines folded to 75');
+check(buildIcs({ routines: [], schedule: { weekly: {} } }) === null, 'null with no days');
+const n = (o) => todayNudge(st, { today: '2026-12-02', hour: 14, routineToday: true, doneToday: false, ...o });
+check(n({}) && /waiting/.test(n({}).title), 'nudge shows afternoon');
+check(!n({ hour: 9 }) && !n({ hour: 22 }), 'no nudge morning or late night');
+check(!n({ doneToday: true }) && !n({ routineToday: false }), 'no nudge when done or rest day');
+check(!todayNudge({ ...st, settings: { nudgeSeen: '2026-12-02' } }, { today: '2026-12-02', hour: 14, routineToday: true, doneToday: false }), 'dismissed stays dismissed');
+process.exit(failed ? 1 : 0);

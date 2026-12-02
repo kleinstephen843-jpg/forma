@@ -212,6 +212,29 @@ async function main() {
   await page2.evaluate(() => window.unfold.store.update((s) => { s.history[s.history.length - 1].date = '2000-01-01'; }));
   await page2.waitForSelector('text=Workout 2 of');
   check(true, 'next plan workout shown after the first is done');
+  // Reminders: calendar sheet in Profile, and the Today nudge on Home (afternoon, workout planned, none done).
+  await page2.evaluate(() => window.unfold.nav.go('profile'));
+  await page2.getByText('Calendar reminders').first().click();
+  await page2.waitForSelector('text=Add to my calendar');
+  await page2.waitForTimeout(700);
+  await page2.screenshot({ path: (process.env.SHOTS || '/tmp') + '/calendar-sheet.png' });
+  const dl = page2.waitForEvent('download', { timeout: 5000 }).catch(() => null);
+  await page2.getByRole('button', { name: /Add to my calendar/ }).click();
+  const d = await dl;
+  check(!d || d.suggestedFilename() === 'forma-workouts.ics', 'calendar file is forma-workouts.ics');
+  await page2.keyboard.press('Escape');
+  await page2.evaluate(() => { window.unfold.store.update((s) => { s.history = []; delete s.settings.nudgeSeen; }); window.unfold.nav.go('home'); });
+  const nowD = new Date(); nowD.setHours(15, 0, 0, 0);
+  await page2.clock.setFixedTime(nowD); // pretend it is 3pm so the nudge is testable at any hour
+  await page2.evaluate(() => window.unfold.nav.go('workouts'));
+  await page2.evaluate(() => window.unfold.nav.go('home'));
+  if (await page2.evaluate(() => Object.keys(window.unfold.store.get().schedule.weekly).includes(String(new Date().getDay())))) {
+    await page2.waitForSelector('text=Your workout is waiting for you');
+    await page2.waitForTimeout(900);
+    await page2.screenshot({ path: (process.env.SHOTS || '/tmp') + '/home-nudge.png' });
+    await page2.getByRole('button', { name: 'Not today' }).click();
+    check(!(await page2.isVisible('text=Your workout is waiting for you')), 'nudge dismissed');
+  }
   await page2.close();
 
   check(errors.length === 0, 'zero console errors' + (errors.length ? '\n    ' + errors.join('\n    ') : ''));
