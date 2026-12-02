@@ -5,12 +5,13 @@ import { nav } from '../nav.js';
 import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper, InfoTip } from '../ui.js';
 import { BarChart } from '../charts.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
-import { searchFoods } from '../data/foods.js';
+import { searchFoods, FOODS } from '../data/foods.js';
 import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
 import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
 import { isPremium } from '../premium.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
+import { proteinIdeas, proteinWhy, proteinHint } from '../protein.js';
 
 const scaleItem = (base, qty) => ({
   calories: Math.round(base.calories * qty),
@@ -47,6 +48,8 @@ export function Nutrition({ params = {} }) {
   const tot = dayTotals(day);
   const left = t.calories - tot.calories;
   const isToday = date === ymd();
+  const logged = MEALS.some((m) => (day[m.id] || []).length > 0);
+  const hint = isToday ? proteinHint(tot.protein, t.protein, new Date().getHours(), logged) : null;
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(parseYmd(date), i - 6);
@@ -95,6 +98,15 @@ export function Nutrition({ params = {} }) {
       </div>
     </div>
 
+    ${hint && html`<div class="card tint mt12"><div class="row" style="gap:12px;align-items:flex-start"><span style="font-size:1.5rem">🥚</span>
+      <div class="grow"><div style="font-weight:500">A gentle protein note</div><div class="small" style="margin-top:4px">${hint.text}</div>
+      <button class="btn secondary sm mt8" onClick=${() => setSheet({ kind: 'ideas', meal: defaultMeal() })}>See protein ideas</button></div></div></div>`}
+    <button class="card row mt12" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'ideas', meal: defaultMeal() })}>
+      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🥚</span>
+      <span class="grow col"><b>Protein ideas</b><span class="tiny">Easy foods that help you reach about ${t.protein} g</span></span>
+      <${Icon} name="right" size=${18} />
+    </button>
+
     <${WaterCard} date=${date} />
 
     ${MEALS.map((m) => {
@@ -113,6 +125,7 @@ export function Nutrition({ params = {} }) {
       onScan=${() => setSheet({ kind: 'scan', meal: sheet.meal })} />`}
     ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onManual=${() => setTimeout(() => setSheet({ kind: 'add', meal: sheet.meal }), 0)} />`}
+    ${sheet?.kind === 'ideas' && html`<${IdeasSheet} date=${date} meal=${sheet.meal} target=${t.protein} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'edit' && html`<${EditItemSheet} date=${date} meal=${sheet.meal} item=${sheet.item} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'savemeal' && html`<${SaveMealSheet} items=${day[sheet.meal]} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
   </div>`;
@@ -262,6 +275,32 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     </div>`}
 
     ${mode === 'manual' && html`<${ManualForm} onSave=${(food) => { addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(`Added to ${label}`); onClose(); }} />`}
+  </${Sheet}>`;
+}
+
+// ---------- Protein ideas ----------
+const IDEA_GROUPS = [['all', 'All'], ['quick', 'Quick'], ['dairy', 'Dairy, eggs'], ['meat', 'Meat, fish'], ['plant', 'Plants']];
+function IdeasSheet({ date, meal, target, onClose }) {
+  const [group, setGroup] = useState('all');
+  const [picked, setPicked] = useState(null);
+  const [m, setM] = useState(meal);
+  const list = proteinIdeas(FOODS, group).slice(0, 40);
+  const label = MEALS.find((x) => x.id === m).label;
+  if (picked) {
+    return html`<${ServingSheet} food=${picked} meal=${m} onBack=${() => setPicked(null)} onClose=${onClose}
+      onSave=${(qty) => { addItems(date, m, [makeItem(picked, qty, { source: 'database' })]); toast(`Added to ${label}`); onClose(); }} />`;
+  }
+  return html`<${Sheet} title="Protein ideas" onClose=${onClose}>
+    <p class="small">${proteinWhy(target)}</p>
+    <div class="row mt12" style="flex-wrap:wrap;gap:8px">${IDEA_GROUPS.map(([id, l]) => html`<button class=${'chip sm' + (group === id ? ' on' : '')} onClick=${() => setGroup(id)}>${l}</button>`)}</div>
+    <div class="tiny mt8">Adding to</div>
+    <div class="muscle-pills" style="margin-bottom:8px">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
+    <div class="card mt8" style="padding:4px 14px">
+      ${list.map((f) => html`<button class="list-item" style="width:100%;text-align:left;min-height:56px" onClick=${() => setPicked(f)}>
+        <div class="grow"><div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving} · ${f.calories} kcal</div></div>
+        <b style="color:var(--protein-text)">${r0(f.protein)} g</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
+    </div>
+    <p class="tiny mt8">Values are typical averages; brands vary.</p>
   </${Sheet}>`;
 }
 

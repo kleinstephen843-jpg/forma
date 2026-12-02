@@ -111,7 +111,7 @@ export function Sheet({ title, onClose, children, full = false, right = null }) 
 // ---------- Plain-language tips (the little ⓘ) ----------
 export const TIPS = {
   macros: ['What are macros?', 'Macros are the three main parts of food: protein, carbs and fat. Each one does a different job, so it helps to see all three. You don\u2019t need to hit them exactly. Close is great.'],
-  protein: ['Why protein?', 'Protein helps your body keep and build muscle, which matters more as we get older. Spreading it across the day, a little at each meal, works well.'],
+  protein: ['Why protein?', 'After 50, our bodies need a little more protein to keep muscle strong, and it helps you feel full. A little at each meal works well. It\u2019s a guide, not a test.'],
   carbs: ['What are carbs?', 'Carbs are your body\u2019s main fuel: fruit, grains, beans, potatoes and more. Choosing whole, fiber-rich ones tends to keep you fuller longer.'],
   reps: ['What are reps and sets?', 'A rep is one time doing a move, like one sit down and stand up. A set is a group of reps, followed by a rest. \u201c3 sets of 10\u201d means 10 reps, rest, three times.'],
   pr: ['What is a personal best?', 'A personal best is the most weight you have lifted in a move so far. Beating it is a lovely thing to notice, but a steady week matters just as much.'],

@@ -205,3 +205,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: node --check; all tests/*.mjs pass incl. new tests/barcode.mjs; smoke extended with mocked OFF lookup and zero console errors; reviewed 390x844 screenshots of the sheet (camera-unavailable path) and found form. Live camera/ZXing path not testable here.
 - Next: Phase 6 'Protein made simple'. Owner items: none (suggest trying a real barcode on her iPhone).
 
+## Run — 2026-12-02 (UTC, hourly improver) — Protein made simple
+- Did: Phase 6 'Protein made simple'. New js/protein.js + tests/protein.mjs; Nutrition got a 'Protein ideas' card and sheet (plain-words why for women 50+, filter chips, tap-to-log via the normal serving sheet) and an after-4pm gentle protein note when well under target. Updated the ⓘ protein tip. sw.js -> forma-v50 (protein.js added to SHELL).
+- Verified: node --check on changed JS; all tests/*.mjs pass; smoke extended with a protein-ideas step (46+ checks, zero console errors); reviewed 390x844 screenshots of the Nutrition card and the sheet, fixed cut-off filter chips by wrapping them. The evening hint is unit-tested but not screenshotted (depends on clock).
+- Next: Phase 6 'Grow the food DB to 1,000+'. Owner items: none.
+

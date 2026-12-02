@@ -1,0 +1,17 @@
+import { proteinIdeas, proteinWhy, proteinHint } from '../js/protein.js';
+import { FOODS } from '../js/data/foods.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const all = proteinIdeas(FOODS);
+ok(all.length >= 40, 'enough ideas ' + all.length);
+ok(all.every((f) => f.category !== 'Restaurants' && f.protein >= 8 && f.calories <= 450), 'sane filter');
+ok(proteinIdeas(FOODS, 'plant').length >= 6, 'plant ideas');
+ok(proteinIdeas(FOODS, 'dairy').length >= 5, 'dairy ideas');
+ok(proteinIdeas(FOODS, 'meat').length >= 10, 'meat ideas');
+ok(proteinIdeas(FOODS, 'quick').length >= 5, 'quick ideas');
+ok(/90 g/.test(proteinWhy(90)) && /After 50/.test(proteinWhy(90)), 'why text');
+ok(proteinHint(20, 90, 10, true) === null, 'morning silent');
+ok(proteinHint(20, 90, 18, false) === null, 'nothing logged silent');
+ok(proteinHint(70, 90, 18, true) === null, 'close enough silent');
+const h = proteinHint(30, 90, 18, true);
+ok(h && h.gap === 60 && !/should|failed|behind/i.test(h.text), 'hint');
+console.log(bad ? 'FAILED' : 'protein ok'); process.exit(bad ? 1 : 0);

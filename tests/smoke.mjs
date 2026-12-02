@@ -164,6 +164,18 @@ async function main() {
   await page.waitForTimeout(300);
   check(await page.evaluate(() => (JSON.parse(localStorage.getItem('unfold:v1')).myFoods || []).some((f) => f.barcode === '012345678905')), 'scanned food saved to My foods');
 
+  step('protein ideas');
+  await page.evaluate(() => window.unfold.nav.go('nutrition'));
+  await page.waitForTimeout(300); await shot('nutrition-protein');
+  await page.getByRole('button', { name: /Protein ideas/ }).first().click();
+  await page.getByText(/After 50, our bodies need/).waitFor();
+  await page.waitForTimeout(300); await shot('protein-ideas');
+  await page.getByRole('button', { name: 'Plants' }).click();
+  await page.locator('.overlay .list-item').first().click();
+  await page.getByRole('button', { name: 'Add to diary' }).click();
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('unfold:v1')).diary; return Object.values(d).some((x) => Object.values(x).flat().some((i) => i.source === 'database' && i.protein >= 8)); }), 'protein idea logged from the ideas list');
+
   step('1-exercise workout');
   await page.evaluate(() => window.unfold.nav.go('workouts'));
   await page.waitForTimeout(300);
