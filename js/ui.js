@@ -130,7 +130,7 @@ export function InfoTip({ id, label }) {
 }
 
 // ---------- Ring ----------
-export function Ring({ value, max, size = 150, stroke = 14, color = 'var(--sage)', track = '#EEEAE3', children }) {
+export function Ring({ value, max, size = 150, stroke = 14, color = 'var(--sage)', track = 'var(--track)', children }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const pct = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
@@ -138,7 +138,7 @@ export function Ring({ value, max, size = 150, stroke = 14, color = 'var(--sage)
   useEffect(() => { const t = requestAnimationFrame(() => setShown(pct)); return () => cancelAnimationFrame(t); }, [pct]);
   return html`<div class="ring-wrap" style=${`width:${size}px;height:${size}px`}>
     <svg width=${size} height=${size} style="transform:rotate(-90deg)">
-      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke=${track} stroke-width=${stroke} />
+      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" style=${`stroke:${track}`} stroke-width=${stroke} />
       <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke=${color} stroke-width=${stroke}
         stroke-linecap="round" stroke-dasharray=${c} stroke-dashoffset=${c * (1 - shown)} />
     </svg>

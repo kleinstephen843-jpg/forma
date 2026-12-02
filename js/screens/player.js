@@ -110,7 +110,7 @@ export function Player() {
     <div class="row mt16" style="gap:14px" key=${a.idx}>
       ${hasDemo(ex.exId)
         ? html`<div style="width:140px;flex:none"><${ExerciseDemo} exId=${ex.exId} key=${ex.exId} small=${true} /></div>`
-        : html`<div style="width:86px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
+        : html`<div style="width:86px;flex:none;background:var(--art-bg);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
       <div class="grow">
         <h1 style="font-size:1.75rem">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
@@ -345,7 +345,7 @@ function Summary({ a, units }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${totalSets}</div><div class="l">Sets</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>
     </div>
-    ${prs.length > 0 && html`<div class="card mt12" style="background:#FFF8EA">
+    ${prs.length > 0 && html`<div class="card mt12" style="background:var(--gold-soft)">
       <div class="row"><span style="font-size:1.5rem">🏆</span><h3>New personal best${prs.length > 1 ? 's' : ''}!</h3></div>
       ${prs.map((p) => html`<div class="row between mt8"><span>${p.name}</span><span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>`}

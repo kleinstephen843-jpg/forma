@@ -245,3 +245,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 8 'Offline'. Vendored Preact/htm to js/vendor/preact-htm.js (lib.js, modulepreload and SHELL updated) so the whole shell precaches; offline photo scan now says 'You're offline... you can still add your food by search'; added a 'new version is ready, tap to refresh' button (48px, sage) when a new service worker takes over. sw.js -> forma-v57.
 - Verified: Playwright with the service worker registered, then context offline + reload: app renders onboarding, no page errors. node --check; all tests/*.mjs and smoke pass. Offline screenshot taken at 390x844 (renders normally); update toast not screenshot-tested (needs a live SW swap).
 - Next: Dark mode. Owner items: none.
+
+## Run — 2026-12-02 (UTC, hourly improver) — Dark mode
+- Did: Phase 8 'Dark mode'. Warm dark palette (#1C1A17 bg, not black) follows the phone setting via prefers-color-scheme; dark theme-color meta; tokens for ring/track, thumbs, gold, art backgrounds replace hard-coded inline colors; body map, badges, toast, tab bar, buttons (dark text on sage for contrast) all adapted. sw.js -> forma-v58. smoke.mjs gets SMOKE_DARK=1.
+- Verified: node --check; all tests/*.mjs pass; smoke passes in light and dark with zero console errors; reviewed dark 390x844 screenshots (home, nutrition, workouts body map, progress badges, exercise sheet, player, meal ideas); fixed white ring track, unreadable toast and hero button found on the way. Demo cartoon cards stay light (intentional).
+- Next: Phase 8 'Backup made easy'. Owner items: none.

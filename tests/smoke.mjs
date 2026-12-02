@@ -22,7 +22,7 @@ const check = (ok, m) => { if (!ok) { failed = true; console.error('  ✗ FAIL:'
 async function main() {
   await new Promise((r) => setTimeout(r, 800));
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', colorScheme: process.env.SMOKE_DARK ? 'dark' : 'light' });
   const page = await ctx.newPage();
   page.setDefaultTimeout(8000);
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });

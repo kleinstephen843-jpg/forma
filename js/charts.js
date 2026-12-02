@@ -28,12 +28,12 @@ export function LineChart({ points, color = 'var(--sage)', target = null, unit =
     <defs><linearGradient id=${id} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color=${color} stop-opacity=".22" /><stop offset="1" stop-color=${color} stop-opacity="0" />
     </linearGradient></defs>
-    ${ticks(lo, hi).map((t) => html`<line x1=${PL} x2=${W - PR} y1=${y(t)} y2=${y(t)} stroke="#EEE9E1" />
+    ${ticks(lo, hi).map((t) => html`<line x1=${PL} x2=${W - PR} y1=${y(t)} y2=${y(t)} style="stroke:var(--track)" />
       <text x=${PL - 6} y=${y(t) + 4} text-anchor="end">${hi - lo < 8 ? t.toFixed(1) : fmt(t)}</text>`)}
     ${target != null && html`<line x1=${PL} x2=${W - PR} y1=${y(target)} y2=${y(target)} stroke="var(--peach)" stroke-dasharray="4 4" stroke-width="1.5" />`}
     <path d=${area} fill=${`url(#${id})`} />
     <path d=${d} fill="none" stroke=${color} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-    ${points.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.value)} r=${i === points.length - 1 ? 4.5 : 3} fill="#fff" stroke=${color} stroke-width="2"><title>${p.label}: ${p.value}${unit}</title></circle>`)}
+    ${points.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.value)} r=${i === points.length - 1 ? 4.5 : 3} style="fill:var(--surface)" stroke=${color} stroke-width="2"><title>${p.label}: ${p.value}${unit}</title></circle>`)}
     ${points.map((p, i) => (i % labelEvery === 0 || i === points.length - 1) && html`<text x=${x(i)} y=${H - 6} text-anchor="middle">${p.label}</text>`)}
   </svg>`;
 }
@@ -52,7 +52,7 @@ export function BarChart({ bars, color = 'var(--sage)', target = null, overColor
   const bw = (W - PL - PR) / bars.length;
   const y = (v) => PT + (1 - v / max) * (H - PT - PB);
   return html`<svg class="chart" viewBox=${`0 0 ${W} ${H}`} role="img" aria-label="Bar chart">
-    ${ticks(0, max, Math.round(max / step)).map((t) => html`<line x1=${PL} x2=${W - PR} y1=${y(t)} y2=${y(t)} stroke="#EEE9E1" />
+    ${ticks(0, max, Math.round(max / step)).map((t) => html`<line x1=${PL} x2=${W - PR} y1=${y(t)} y2=${y(t)} style="stroke:var(--track)" />
       <text x=${PL - 6} y=${y(t) + 4} text-anchor="end">${fmt(t)}</text>`)}
     ${bars.map((b, i) => {
       const h = Math.max(b.value > 0 ? 3 : 0, H - PB - y(b.value));

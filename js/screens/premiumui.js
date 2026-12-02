@@ -54,8 +54,8 @@ export function Paywall({ onManual, compact = false }) {
     if (ok) { confetti(); toast('FORMA Premium unlocked'); } else toast('Not finished yet. Complete checkout first.', 'error');
   }
 
-  return html`<div class="card mt12" style="background:linear-gradient(160deg,#FFF8F3,#FBEAE1);box-shadow:none">
-    <div class="row"><span style="font-size:1.875rem">✨</span><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div>
+  return html`<div class="card mt12" style="background:var(--peach-soft);box-shadow:none">
+    <div class="row"><span style="font-size:1.875rem">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div>
       <h2 style="margin-top:2px">Scan meals with AI</h2></div></div>
     ${!compact && html`<div class="mt12">
       ${['Snap a photo and get an estimate in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in two taps'].map((t) => html`
@@ -120,7 +120,7 @@ export function PremiumPanel() {
   }
   const label = p.status === 'free' ? 'Free access' : p.status === 'trialing' ? 'Free trial' : p.plan === 'year' ? 'Yearly plan' : 'Monthly plan';
   return html`<div class="card">
-    <div class="row between"><div><div class="eyebrow" style="color:#B4613F">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:1.875rem">✨</span></div>
+    <div class="row between"><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:1.875rem">✨</span></div>
     <div class="small mt8">
       ${p.status === 'free' && 'You have full Premium access with a private code.'}
       ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then ${p.plan === 'year' ? `${usd(PRICES.yearIntro)} for the first year, then ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}.`}`}

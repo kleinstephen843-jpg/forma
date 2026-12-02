@@ -111,11 +111,11 @@ export function Home() {
     <!-- Quick actions -->
     <div class="grid2 mt12">
       <button class="card peach row" style="padding:16px" onClick=${() => nav.go('nutrition', { open: 'scan' })}>
-        <span class="thumb peach" style="background:#fff"><${Icon} name="camera" /></span>
+        <span class="thumb peach" style="background:var(--thumb-bg)"><${Icon} name="camera" /></span>
         <span class="col" style="text-align:left"><b>Scan a meal</b><span class="tiny">Photo → calories</span></span>
       </button>
       <button class="card tint row" style="padding:16px" onClick=${() => nav.go('progress', { open: 'weight' })}>
-        <span class="thumb" style="background:#fff"><${Icon} name="scale" /></span>
+        <span class="thumb" style="background:var(--thumb-bg)"><${Icon} name="scale" /></span>
         <span class="col" style="text-align:left"><b>Log weight</b><span class="tiny">${lastW ? `${weightOut(lastW.kg, units)} ${wUnit(units)}` : 'Add today'}</span></span>
       </button>
     </div>

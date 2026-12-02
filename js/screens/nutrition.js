@@ -84,7 +84,7 @@ export function Nutrition({ params = {} }) {
         </div>
       </div>
       <!-- calories by meal -->
-      <div class="mt16" style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:#EEEAE3">
+      <div class="mt16" style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--track)">
         ${MEALS.map((m) => {
           const c = sumItems(day[m.id]).calories;
           const w = Math.min(100, (c / Math.max(t.calories, tot.calories)) * 100);
@@ -239,7 +239,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   return html`<${Sheet} title="Add food" onClose=${onClose}>
     <div class="muscle-pills" style="margin-bottom:8px">${MEALS.map((m) => html`<button class=${'chip sm' + (meal === m.id ? ' on' : '')} onClick=${() => setMeal(m.id)}>${m.label}</button>`)}</div>
     <button class="card peach row" style="width:100%;text-align:left;padding:16px" onClick=${onScan}>
-      <span class="thumb peach" style="background:#fff"><${Icon} name="camera" /></span>
+      <span class="thumb peach" style="background:var(--thumb-bg)"><${Icon} name="camera" /></span>
       <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">The AI makes an estimate. You check it before it’s saved.</span></span>
       <${Icon} name="right" size=${18} />
     </button>
@@ -415,7 +415,7 @@ function ServingSheet({ food, onBack, onSave, onClose }) {
       <div class="grid2" style="grid-template-columns:repeat(4,1fr);text-align:center">
         <div><div class="stat"><div class="n" style="font-size:1.375rem">${v.calories}</div><div class="l">kcal</div></div></div>
         <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--protein-text)">${r0(v.protein)}</div><div class="l">protein</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:#B38A2E">${r0(v.carbs)}</div><div class="l">carbs</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--carbs-text)">${r0(v.carbs)}</div><div class="l">carbs</div></div></div>
         <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--fat)">${r0(v.fat)}</div><div class="l">fat</div></div></div>
       </div>
     </div>

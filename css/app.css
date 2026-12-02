@@ -28,6 +28,13 @@
   --tabbar: 74px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
+  --track: #EEEAE3;
+  --thumb-bg: #FFFFFF;
+  --carbs-text: #B38A2E;
+  --gold-soft: #F7EDD5;
+  --gold-text: #8D6A1F;
+  --peach-text: #B4613F;
+  --art-bg: linear-gradient(160deg, #FBF6F1, #F2E8DE);
   color-scheme: light;
 }
 
@@ -290,7 +297,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* ===== Exercise ===== */
 .ex-card { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); width: 100%; text-align: left; }
 .ex-card + .ex-card { margin-top: 10px; }
-.ex-art { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(160deg, #FBF6F1, #F2E8DE); display: grid; place-items: center; flex: none; overflow: hidden; }
+.ex-art { width: 64px; height: 64px; border-radius: 16px; background: var(--art-bg); display: grid; place-items: center; flex: none; overflow: hidden; }
 .ex-art svg { width: 56px; height: 56px; }
 .steps { padding-left: 0; list-style: none; counter-reset: s; margin: 0; }
 .steps li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
@@ -416,3 +423,69 @@ textarea.input { min-height: 90px; resize: vertical; }
 .compare .ph { aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #E9E3DA; }
 .compare .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .compare .cap { text-align: center; font-size: 1rem; margin-top: 6px; line-height: 1.3; }
+
+/* ===== Dark mode: follows the phone's setting. Warm, soft tones (never pure black). ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1C1A17;
+    --surface: #27241F;
+    --surface-2: #2F2B25;
+    --ink: #F1ECE4;
+    --ink-2: #CFC8BD;
+    --muted: #B3ABA0;
+    --line: #3C3730;
+    --sage: #6FA896;
+    --sage-d: #8FC4B1;
+    --sage-soft: #26362F;
+    --peach: #E39A78;
+    --peach-soft: #3E2D25;
+    --protein-text: #F0A58C;
+    --danger: #E7786B;
+    --danger-soft: #3F2623;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .25);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, .55);
+    --track: #3C3730;
+    --thumb-bg: #3A352E;
+    --carbs-text: #E2B357;
+    --gold-soft: #3B3220;
+    --gold-text: #E9C77A;
+    --peach-text: #F0A58C;
+    --art-bg: linear-gradient(160deg, #3A332C, #2F2A24);
+    color-scheme: dark;
+  }
+  body { background: var(--bg); }
+  .btn, .chip.on, .option.on .check, .set-check.on, .day-pill.sel, .month-grid .c.sel { color: #11201A; }
+  .btn.peach { color: #2A1710; }
+  .btn.white { color: #3B6556; }
+  .day-pill.sel, .day-pill.sel b { color: #11201A; }
+  .day-pill.sel .dot.done, .day-pill.sel .dot.plan { background: #11201A; }
+  .tag.peach, .thumb.peach { color: #F0A58C; }
+  .tag.gold, .pr-badge { background: #3B3220; color: #E9C77A; }
+  .tag.gray { background: #38342D; }
+  .tag.lav { background: #302E45; color: #BDB8EE; }
+  .seg { background: #1F1D19; }
+  .option.on { background: #26362F; }
+  .tabbar { background: rgba(28, 26, 23, .92); }
+  .sheet-handle { background: #4A443B; }
+  .bar, .conf i, .player .progress-dots i { background: #3C3730; }
+  .notice.warn { background: #3B3220; color: #E9C77A; }
+  .notice.err { background: var(--danger-soft); color: #F2A79E; }
+  .month-grid .c.out { color: #6D665B; }
+  .set-row.active { background: #332D26; }
+  .scan-photo, .photo-grid .ph, .compare .ph { background: #332F29; }
+  .drop { border-color: #4A443B; }
+  .glass { background: #22303A; border-color: #3E5766; }
+  .badge { background: var(--surface); }
+  /* body map keeps readable contrast on dark */
+  .body-svg .skin { fill: #3A322B; stroke: #54493F; }
+  .body-svg .muscle { fill: #5A4539; stroke: #27241F; }
+  .body-svg .muscle:hover, .body-svg .muscle:focus-visible { fill: #8A5E49; }
+  .body-svg .muscle.hint { fill: #8A5E49; }
+  .body-svg .detail { stroke: rgba(240, 210, 190, .22); }
+  .body-svg .face { stroke: #6B5E50; }
+  .mini-body .muscle { fill: #4A4037; stroke: #27241F; }
+  .mini-body .muscle.sec { fill: #7A5744; }
+  .mini-body .skin { fill: #3A322B; stroke: #54493F; }
+  .toast, .workout-bar { background: #F1ECE4; color: #1C1A17; }
+  .toast *, .workout-bar * { color: inherit; }
+}

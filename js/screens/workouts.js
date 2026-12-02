@@ -150,7 +150,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
     ${hasDemo(ex.id) && html`<div class="mb12" style="margin-bottom:12px"><${ExerciseDemo} exId=${ex.id} key=${ex.id} /></div>`}
     ${gentleOn && ex.gentle && html`<div class="notice info" id="gentle-box" style="margin:0 0 12px"><${Icon} name="heart" size=${18} /><div><b>Gentle version:</b> ${ex.gentle.how}<div class="small mt8">${ex.gentle.cue}</div></div></div>`}
     <div class="card" style="padding:12px;display:flex;gap:14px;align-items:center">
-      <div style="width:110px;flex:none;background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:16px;padding:6px">
+      <div style="width:110px;flex:none;background:var(--art-bg);border-radius:16px;padding:6px">
         <${MiniBody} primary=${ex.primary} secondary=${ex.secondary} /></div>
       <div class="col" style="gap:8px">
         <div><div class="tiny">Main muscles</div><b>${ex.primary.map((m) => MUSCLES[m].name).join(', ')}</b></div>

@@ -113,7 +113,7 @@ export function Progress({ params = {} }) {
     <div class="section-title"><h2>Personal bests <${InfoTip} id="pr" /></h2></div>
     <div class="card" style="padding:6px 16px">
       ${!prs.length && html`<div class="empty"><div class="em">🏆</div>Enter the weight you use during workouts and your best lifts will show up here.</div>`}
-      ${prs.map((p) => html`<div class="list-item"><span class="thumb" style="background:#F7EDD5;color:#8D6A1F"><${Icon} name="trophy" size=${20} /></span>
+      ${prs.map((p) => html`<div class="list-item"><span class="thumb" style="background:var(--gold-soft);color:var(--gold-text)"><${Icon} name="trophy" size=${20} /></span>
         <div class="grow"><b>${p.name}</b><div class="tiny">${fmtDate(p.date)}</div></div>
         <span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>
@@ -212,7 +212,7 @@ function HowFar({ units }) {
       <p class="tiny" style="margin:8px 0 0"><${Icon} name="lock" size=${13} /> Only on this phone. Never uploaded.</p>`}
       ${wins.length > 0 && html`<div class=${pair ? 'mt12' : ''}>
         <b>You've got stronger</b>
-        ${wins.map((w) => html`<div class="list-item"><span class="thumb" style="background:#E3EEE9;color:var(--sage)"><${Icon} name="trophy" size=${20} /></span>
+        ${wins.map((w) => html`<div class="list-item"><span class="thumb" style="background:var(--sage-soft);color:var(--sage)"><${Icon} name="trophy" size=${20} /></span>
           <div class="grow"><b>${w.name}</b><div class="tiny">${weightOut(w.firstKg, units)} → ${weightOut(w.bestKg, units)} ${wUnit(units)}</div></div>
           <span class="pr-badge">+${weightOut(w.gainKg, units)} ${wUnit(units)}</span></div>`)}
       </div>`}
@@ -286,7 +286,7 @@ const BADGE_ICON = {
 function Badge({ m, on }) {
   return html`<div class=${'badge' + (on ? ' on' : '')} aria-label=${m.title + (on ? ', earned' : ', not yet. ' + m.hint)}>
     <svg viewBox="-24 -24 48 48" width="64" height="64" aria-hidden="true">
-      <circle r="22" fill=${on ? m.color : '#E8E3DA'} />
+      <circle r="22" style=${on ? null : 'fill:var(--track)'} fill=${on ? m.color : '#E8E3DA'} />
       <circle r="18" fill="none" stroke="#fff" stroke-opacity=${on ? 0.55 : 0.8} stroke-width="1.5" stroke-dasharray="3 3" />
       ${m.id === 'ten-workouts' && html`<text y="7" text-anchor="middle" font-size="19" font-weight="700" font-family="inherit" fill=${on ? '#fff' : '#B9B2A6'}>10</text>`}
       <path d=${BADGE_ICON[m.id]} fill=${m.id === 'thirty-days' ? (on ? '#fff' : '#B9B2A6') : 'none'} stroke=${on ? '#fff' : '#B9B2A6'} stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />

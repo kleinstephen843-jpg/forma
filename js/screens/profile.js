@@ -46,7 +46,7 @@ export function Profile({ params = {} }) {
       <div class="row between"><span class="small">Calories</span><b style="font-size:1.25rem">${t.calories.toLocaleString()} kcal</b></div>
       <div class="grid3 mt12 center">
         <div><div class="tiny">Protein</div><b style="color:var(--protein-text)">${t.protein} g</b></div>
-        <div><div class="tiny">Carbs</div><b style="color:#B38A2E">${t.carbs} g</b></div>
+        <div><div class="tiny">Carbs</div><b style="color:var(--carbs-text)">${t.carbs} g</b></div>
         <div><div class="tiny">Fat</div><b style="color:var(--fat)">${t.fat} g</b></div>
       </div>
       <div class="tiny mt12">${s.targets.auto !== false ? 'Calculated for you · updates when you log a new weight' : 'Custom targets'}</div>
