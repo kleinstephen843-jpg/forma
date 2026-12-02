@@ -164,7 +164,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ## Phase 5: Content depth: programs and moves women 45-60 need
 - [x] (done 2026-12-02) Add mobility and balance moves, each with a demo in `demo_poses.js`: about 12 total (e.g. cat-cow, hip flexor stretch, chest opener, hamstring stretch, single-leg balance, heel-to-toe walk, sit-to-stand, wall angels, ankle circles, child's pose, thread-the-needle, standing march).
 - [x] Warm-up and cool-down: every guided workout gets an automatic 3-minute warm-up and 2-minute cool-down (skippable) built from those moves. (done 2026-12-02)
-- [ ] Program library (each one a 4-8 week program from the generator's building blocks, with a short friendly intro):
+- [x] (done 2026-12-02) Program library (each one a 4-8 week program from the generator's building blocks, with a short friendly intro):
   - "Strong at 50 (beginner)"
   - "Kind to your joints"
   - "Better balance"
@@ -235,6 +235,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ---
 
 ## 📓 Decisions log (append here)
+- 2026-12-02: Program library: js/library.js (PROGRAMS, buildLibraryProgram; tests/library.mjs) holds 6 programs of 4-8 weeks, built from the generator's pickFor (now exported, accepts a list of ids as a slot). UI is js/screens/programs.js, opened from Workouts → Plan → 'Programs'. Starting one sets `plan` (now with optional id/name) and adds 'Plan:' routines with the same note as before; replacing an existing plan asks first and never removes routines. Home shows the program's own name.
 - 2026-12-01: Prices set by the owner: $19.99/mo, $109.99/yr, $64.99 first year, 7-day trial. Purchases paused until the owner has a bank account.
 - 2026-12-01: Earlier work done: 619 foods + smart search, scanner hardening, 55/55 cartoon demos.
 - 2026-12-01: Accounts added (email 6-digit code, no passwords; data backup + sync between devices; Premium follows the account). Code in js/account.js, js/screens/accountui.js and server/worker.js. Hidden until the owner buys a domain, sets up Resend and adds RESEND_API_KEY + MAIL_FROM (server/SETUP.md step 6). Photos are not synced. Do not change the sign-in method without the owner.

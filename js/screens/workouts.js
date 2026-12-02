@@ -9,6 +9,7 @@ import { DOW } from '../calc.js';
 import { starterRoutine } from './onboarding.js';
 import { startWorkout } from './player.js';
 import { Planner } from './planner.js';
+import { ProgramsSheet } from './programs.js';
 import { estMinutes } from './home.js';
 
 const LEVELS = [{ id: 'beginner', label: 'Beginner' }, { id: 'intermediate', label: 'Intermediate' }, { id: 'advanced', label: 'Advanced' }];
@@ -18,6 +19,7 @@ export function Workouts({ params = {} }) {
   const s = useStore();
   const [tab, setTab] = useState(params.tab || 'body');
   const [builder, setBuilder] = useState(false);
+  const [progs, setProgs] = useState(false);
   const draft = s.draft;
 
   return html`<div class="screen">
@@ -28,7 +30,10 @@ export function Workouts({ params = {} }) {
     <div class="mt16">
       ${tab === 'body' && html`<${BodyTab} />`}
       ${tab === 'mine' && html`<${MineTab} onEdit=${() => setBuilder(true)} onBrowse=${() => setTab('body')} />`}
-      ${tab === 'plan' && html`<${Planner} date=${params.date} />`}
+      ${tab === 'plan' && html`<button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setProgs(true)}>
+        <span style="font-size:1.75rem">📚</span><span class="grow"><b>Programs</b><div class="small">Step-by-step plans for strength, balance, joints and busy days</div></span><${Icon} name="right" size=${18} /></button>
+      <${Planner} date=${params.date} />`}
+    ${progs && html`<${ProgramsSheet} onClose=${() => setProgs(false)} />`}
     </div>
     ${draft && tab !== 'plan' && html`<div class="workout-bar">
       <span class="count">${draft.exercises.length}</span>

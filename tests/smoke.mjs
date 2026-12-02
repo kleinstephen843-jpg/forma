@@ -255,6 +255,25 @@ async function main() {
     await page2.getByRole('button', { name: 'Not today' }).click();
     check(!(await page2.isVisible('text=Your workout is waiting for you')), 'nudge dismissed');
   }
+  // Program library: browse, read the intro, switch the plan (with a confirm), Home shows the program name.
+  step('program library');
+  const SH = process.env.SHOTS || '/tmp';
+  await page2.evaluate(() => window.unfold.nav.go('workouts', { tab: 'plan' }));
+  await page2.click('text=Step-by-step plans');
+  await page2.waitForSelector('text=Better balance');
+  await page2.screenshot({ path: SH + '/programs-list.png' });
+  await page2.click('text=Better balance');
+  await page2.waitForSelector('text=Start this program');
+  await page2.screenshot({ path: SH + '/programs-detail.png' });
+  await page2.click('text=Start this program');
+  await page2.click('button:has-text("Switch")');
+  await page2.waitForSelector('text=is in your Planner');
+  const afterP = await page2.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));
+  check(afterP.plan?.id === 'balance' && afterP.plan.weeks.length === 6, 'library program replaces the plan (6 weeks)');
+  check(afterP.routines.some((r) => r.id === 'r1'), 'old routine still saved after switching programs');
+  await page2.evaluate(() => window.unfold.nav.go('home'));
+  await page2.waitForSelector('text=Better balance');
+  await page2.screenshot({ path: SH + '/programs-home.png' });
   await page2.close();
 
   check(errors.length === 0, 'zero console errors' + (errors.length ? '\n    ' + errors.join('\n    ') : ''));

@@ -76,7 +76,7 @@ export function Home() {
     })()}
 
     ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
-      <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · your 4-week plan' : 'Next up · your 4-week plan'}</div>
+      <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · ' + (s.plan?.name || 'your 4-week plan') : 'Next up · ' + (s.plan?.name || 'your 4-week plan')}</div>
         <h2 style="color:#fff;margin-top:4px">Week ${step.item.week} · ${step.item.name}</h2>
         <div class="small mt8">${step.item.workout.exercises.length} exercises · about ${estMinutes({ exercises: step.item.workout.exercises })} min</div></div>
         <span style="font-size:2.125rem">🗓️</span></div>
@@ -84,7 +84,7 @@ export function Home() {
       <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
     </div>`}
     ${step?.finished && html`<div class="card tint mt16"><div class="row"><span style="font-size:1.875rem">🌟</span>
-      <div class="grow"><h3>You finished your 4-week plan!</h3><div class="small">Wonderful work. Keep going with your own workouts in the Planner.</div></div></div></div>`}
+      <div class="grow"><h3>You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Keep going with your own workouts in the Planner.</div></div></div></div>`}
 
     <!-- Calories -->
     <button class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>

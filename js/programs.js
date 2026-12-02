@@ -42,14 +42,14 @@ const PROGRESSION = [{ sets: 0, reps: -2, note: 'Easy start: learn the moves' },
 
 export function clampDays(n) { return Math.max(2, Math.min(4, Number(n) || 3)); }
 
-function avoidSet(profile) {
+export function avoidSet(profile) {
   const s = new Set();
   for (const t of profile.trouble || []) for (const id of AVOID[t] || []) s.add(id);
   return s;
 }
 
-function pickFor(slot, owned, avoid, used, focus) {
-  let ids = SLOTS[slot];
+export function pickFor(slot, owned, avoid, used, focus) {
+  let ids = Array.isArray(slot) ? slot : SLOTS[slot];
   if (focus === 'joints' && slot === 'single') ids = [...ids].sort((a, b) => (b === 'calf-raise') - (a === 'calf-raise'));
   const ok = (id) => { const e = EXERCISES.find((x) => x.id === id); return e && !avoid.has(id) && hasEquipment(e, owned); };
   const fresh = ids.find((id) => ok(id) && !used.has(id));

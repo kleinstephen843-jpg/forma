@@ -1,0 +1,92 @@
+// Program library: six friendly multi-week programs built from the same moves as the plan generator.
+// Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
+// buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
+import { EXERCISES } from './data/exercises.js';
+import { pickFor, avoidSet } from './programs.js';
+
+const L = (...ids) => ids; // a slot written as a list of move ids, best first
+
+export const PROGRAMS = [
+  { id: 'strong50', emoji: '💪', name: 'Strong at 50', tag: 'Beginner', weeks: 8, days: 3, moves: 5, level: 'beginner',
+    intro: 'Eight weeks to build the strength that makes daily life easier: stairs, groceries, getting up off the floor. Start light, move well, add a little each week.',
+    note: 'Needs no special equipment to start.',
+    workouts: [['Full Body A', ['squat', 'push', 'pull', 'core']], ['Full Body B', ['hinge', 'shoulder', 'pull', 'single', 'core']], ['Full Body C', ['squat', 'push', 'glute', 'arms', 'core']]] },
+  { id: 'joints', emoji: '🌿', name: 'Kind to your joints', tag: 'Gentle', weeks: 6, days: 3, moves: 5, level: 'beginner', maxSets: 3, avoid: ['knees', 'wrists'],
+    intro: 'Six weeks of smooth, low-impact moves that keep muscles strong around your knees, hips and shoulders. Everything is slow and controlled, and there is nothing that jars.',
+    note: 'Skips moves that are hard on knees and wrists.',
+    workouts: [
+      ['Lower, gently', [L('sit-to-stand', 'glute-bridge'), L('hip-thrust', 'glute-bridge', 'donkey-kick'), L('clamshell', 'calf-raise'), L('dead-bug', 'bird-dog'), L('hip-flexor-stretch', 'childs-pose')]],
+      ['Upper, gently', [L('seated-row', 'db-row', 'band-pull-apart'), L('machine-chest-press', 'chest-opener'), L('wall-angels', 'reverse-fly'), L('bicep-curl', 'hammer-curl'), L('dead-bug', 'reverse-crunch')]],
+      ['Whole body, easy', [L('goblet-squat', 'sit-to-stand'), L('rdl', 'glute-bridge'), L('seated-row', 'db-row', 'superman'), L('standing-march', 'calf-raise'), L('cat-cow', 'childs-pose')]]] },
+  { id: 'balance', emoji: '🧘', name: 'Better balance', tag: 'Steady', weeks: 6, days: 3, moves: 5, level: 'beginner', maxSets: 3,
+    intro: 'Six weeks to feel steadier on your feet. Short balance practice plus the leg and core strength that keeps you upright. Keep a counter or chair within reach.',
+    note: 'A chair or counter nearby is a good idea.',
+    workouts: [
+      ['Steady A', [L('single-leg-balance'), L('sit-to-stand', 'squat'), L('heel-to-toe-walk'), L('calf-raise'), L('dead-bug', 'bird-dog')]],
+      ['Steady B', [L('standing-march'), L('side-lunge', 'clamshell', 'glute-bridge'), L('single-leg-balance'), L('step-up', 'calf-raise'), L('bird-dog', 'plank')]],
+      ['Steady C', [L('heel-to-toe-walk'), L('glute-bridge', 'hip-thrust'), L('single-leg-balance'), L('sit-to-stand', 'goblet-squat'), L('ankle-circles', 'cat-cow')]]] },
+  { id: 'tone', emoji: '🏡', name: 'Tone at home', tag: 'Dumbbells and bands', weeks: 6, days: 3, moves: 5, level: 'beginner',
+    intro: 'Six weeks of shaping and strengthening with a pair of dumbbells and a resistance band. Short, satisfying sessions you can do in the living room.',
+    note: 'Best with light dumbbells and a band. Without them, you get bodyweight versions.',
+    workouts: [
+      ['Arms and shoulders', [L('shoulder-press', 'lateral-raise', 'pushup'), L('db-row', 'band-pull-apart'), L('bicep-curl', 'hammer-curl'), L('tricep-extension', 'kickback'), L('dead-bug', 'plank')]],
+      ['Legs and glutes', [L('goblet-squat', 'squat'), L('rdl', 'glute-bridge'), L('hip-thrust', 'glute-bridge'), L('step-up', 'lunge', 'calf-raise'), L('clamshell', 'donkey-kick')]],
+      ['Back and core', [L('db-row', 'band-pull-apart'), L('db-chest-press', 'pushup'), L('reverse-fly', 'band-pull-apart'), L('bird-dog', 'plank'), L('reverse-crunch', 'crunch')]]] },
+  { id: 'walkstrength', emoji: '🚶‍♀️', name: 'Walk + strength', tag: 'Two days a week', weeks: 4, days: 2, moves: 5, level: 'beginner',
+    intro: 'Four weeks that pair two short strength days with easy walking. Walk for 20 to 30 minutes on a few other days if you can, at a pace where you could still chat. Strength days are in your plan; the walks are up to you.',
+    note: 'Two strength sessions a week, plus walks of your own.',
+    workouts: [['Strength day 1', ['squat', 'push', 'pull', 'hinge', 'core']], ['Strength day 2', ['hinge', 'shoulder', 'pull', 'single', 'core']]] },
+  { id: 'tenmin', emoji: '⏱️', name: '10-minute days', tag: 'Short and sweet', weeks: 4, days: 4, moves: 3, level: 'beginner',
+    intro: 'Four weeks of workouts that take about ten minutes: three moves, done well. Perfect for busy days, and a great way to make showing up a habit.',
+    note: 'Three moves a day, four days a week.',
+    workouts: [['Legs and core', ['squat', 'core', 'glute']], ['Upper body', ['push', 'pull', 'arms']], ['Hips and back', ['hinge', 'core', 'single']], ['Shoulders and balance', ['shoulder', 'pull', L('single-leg-balance', 'standing-march', 'calf-raise')]]] },
+];
+
+export const programById = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function weekNote(w, n) {
+  if (w === 0) return 'Easy start: learn the moves';
+  if (w === n - 1) return 'Strongest week';
+  if (w === Math.floor(n / 2)) return 'One more round';
+  return w % 2 ? 'Settle in' : 'Keep building';
+}
+
+/** Build the whole program for her (equipment, trouble spots and experience respected). */
+export function buildLibraryProgram(id, profile = {}) {
+  const prog = programById[id];
+  if (!prog) return null;
+  const owned = profile.equipment && profile.equipment.length ? profile.equipment : ['none'];
+  const avoid = avoidSet({ trouble: [...new Set([...(profile.trouble || []), ...(prog.avoid || [])])] });
+  const level = prog.level;
+  const used = new Set();
+  const plan = prog.workouts.map(([name, slots], i) => {
+    const picks = [];
+    for (const s of slots) { const mid = pickFor(s, owned, avoid, used, profile.focus); if (mid && !picks.includes(mid)) { picks.push(mid); used.add(mid); } }
+    return { name, letter: LETTERS[i], ids: picks.slice(0, prog.moves) };
+  });
+  const n = prog.weeks;
+  const weeks = Array.from({ length: n }, (_, w) => {
+    const dReps = w % 2 === 0 ? -2 : 0, dSets = w >= n / 2 ? 1 : 0;
+    return {
+      week: w + 1, note: weekNote(w, n),
+      workouts: plan.map((wk) => ({
+        name: wk.name, letter: wk.letter,
+        exercises: wk.ids.map((exId) => {
+          const e = EXERCISES.find((x) => x.id === exId);
+          const d = e.dose[level];
+          const hold = e.unit === 'sec';
+          const reps = Math.max(hold ? 15 : 6, d.reps + (hold ? dReps * 2.5 : dReps));
+          return { exId, sets: Math.min(prog.maxSets || 4, d.sets + dSets), reps: Math.round(reps), rest: d.rest };
+        }),
+      })),
+    };
+  });
+  return { version: 1, id: prog.id, name: prog.name, level, daysPerWeek: prog.days, minutes: prog.moves * 3 + 2, focus: profile.focus || '', weeks };
+}
+
+/** Rough minutes for one workout of the program (for the picker). */
+export function programMinutes(p) {
+  const w = p.weeks[0].workouts[0];
+  return Math.round(w.exercises.reduce((m, x) => m + x.sets * (x.reps * 3 + x.rest) / 60 + 0.3, 0) + 1);
+}

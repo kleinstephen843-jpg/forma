@@ -183,3 +183,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 5 'Warm-up and cool-down'. Every guided workout starts with a 3-minute warm-up (4 mobility moves, 45s each, demo + steps + gentle line when Gentle mode is on) and 'Complete workout' leads to a 2-minute cool-down (3 moves). Skippable at any point (X, 'Skip warm-up/cool-down'); Profile toggle 'Warm-up and cool-down' (settings.noWarmup). Stages live on `active`, not in history, so stats/PRs unchanged. sw.js -> forma-v45.
 - Verified: node --check; all tests/*.mjs pass; smoke extended (warm-up walk-through, cool-down skip) with zero console errors; reviewed 390x844 warm-up and cool-down screenshots (fixed cool-down opening scrolled down; now scrolls to top).
 - Next: Program library (Phase 5). Owner items: none.
+
+
+## Run — 2026-12-02 (UTC, hourly improver)
+- Did: Phase 5 'Program library'. Six programs (Strong at 50 8wk, Kind to your joints 6wk, Better balance 6wk, Tone at home 6wk, Walk + strength 4wk, 10-minute days 4wk) in js/library.js, built from the generator's building blocks and respecting her equipment and trouble spots. New Programs sheet (Workouts → Plan → Programs): list, friendly intro, week-1 preview, 'Start this program' (asks before replacing a current plan; old routines stay). Home shows the program name. sw.js -> forma-v46.
+- Verified: node --check; tests/library.mjs (114 checks) and all other unit tests pass; smoke extended (browse, start, confirm switch, Home name) with zero console errors; reviewed 390x844 detail and Home screenshots (list screenshot was caught mid-animation, layout is a simple card list).
+- Next: Smart progression (Phase 5). Owner items: none.
