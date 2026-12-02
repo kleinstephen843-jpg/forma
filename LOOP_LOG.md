@@ -194,3 +194,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 5 'Smart progression'. New js/progression.js (suggestNext) + Player card 'Try 12.5 lb today' with optional 'Use' button (full width under the demo row, only before any set is done, hidden when advice is 'same'). Added to sw.js SHELL, VERSION bumped to forma-v47. No data shape changes.
 - Verified: node --check; tests/progression.mjs (11 checks) pass; tests/smoke.mjs extended (seed easy session, card appears, Use sets weights) and passes with zero console errors; reviewed 390x844 screenshot, first version cramped in the narrow column so moved it full width.
 - Next: Pelvic floor and posture basics (Phase 5). Owner items: none.
+
+## Run — 2026-12-02 (UTC, hourly improver)
+- Did: Phase 5 'Pelvic floor and posture basics' (last Phase 5 task). 4 new gentle moves with cartoon demos and chair/wall versions (Pelvic Floor Lift, Pelvic Tilt, Chin Tuck, Wall Posture Stand; library now 71). New js/screens/basics.js: five short education cards (what it is, breathe first, gentle lifts, standing tall, kinder neck) with 'See the move' buttons, opened from Workouts -> Plan -> 'Posture and pelvic floor'. Wellness language and a see-your-doctor note; no medical claims. sw.js -> forma-v48, basics.js in SHELL.
+- Verified: node --check; all tests/*.mjs pass; smoke extended (open sheet, open each of the 4 moves, demo renders) with zero console errors; reviewed 390x844 screenshots of the sheet, pelvic floor lift, chin tuck and wall stand demos (clean, large text).
+- Next: Phase 6 'Barcode scanning' (Phase 3 and 7 are launch prep, deferred). Owner items: none.

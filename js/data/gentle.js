@@ -68,4 +68,8 @@ export const GENTLE = {
   'childs-pose': ['Sit in a chair, slide your hands forward on your thighs and lean forward gently. Rest.', 'Breathe slowly.'],
   'thread-the-needle': ['Sit tall in a chair and gently turn your chest to one side, one hand on your opposite knee. Switch sides.', 'Turn from your middle, not your neck.'],
   'standing-march': ['Sit in a chair and lift one knee at a time, as if marching.', 'Keep it easy and steady.'],
+  'pelvic-floor-lift': ['Sit tall in a chair with feet flat. Breathe out and gently lift inside, then let go.', 'Gentle and small. Keep breathing.'],
+  'pelvic-tilt': ['Sit tall on the front of a chair and slowly tuck, then untuck, your tailbone.', 'Tiny rocking movements.'],
+  'chin-tuck': ['Sit tall in a chair with your back supported and glide your head gently back.', 'Keep your nose level.'],
+  'wall-stand': ['Sit with your back against a firm chair back and sit tall for a few breaths.', 'Relax your shoulders.'],
 };

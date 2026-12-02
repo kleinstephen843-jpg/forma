@@ -82,9 +82,9 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - entry `js/app.js`; screens in `js/screens/*.js`
   - styles `css/app.css`; state `js/store.js`; targets and maths `js/calc.js`; shared UI `js/ui.js`
 - **Data:**
-  - `js/data/exercises.js`: 67 exercises (12 flagged `mobility: true` for warm-ups and cool-downs), with steps, tips, easier/harder versions and dose
+  - `js/data/exercises.js`: 71 exercises (16 flagged `mobility: true` for warm-ups and cool-downs), with steps, tips, easier/harder versions and dose
   - `js/data/foods.js` + `foods_more.js`: 619 foods, searched by `searchFoods()`
-- **Demos:** `js/demos.js` (figure rig, `ExerciseDemo({exId})`) + `js/demo_poses.js` (one pose entry per exercise; 67/67 done). How to add a demo is in the 2026-12-01 Run 3 entry of `LOOP_LOG.md`.
+- **Demos:** `js/demos.js` (figure rig, `ExerciseDemo({exId})`) + `js/demo_poses.js` (one pose entry per exercise; 71/71 done). How to add a demo is in the 2026-12-01 Run 3 entry of `LOOP_LOG.md`.
 - **Premium:**
   - client: `js/premium.js`, `js/ai.js`, `js/screens/premiumui.js` (paywall, code entry, panel); `js/config.js` (prices, flags)
   - server: `server/worker.js` (Cloudflare Worker at https://forma-premium.kleinstephen843.workers.dev). You can edit it but not deploy it.
@@ -172,7 +172,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - "Walk + strength"
   - "10-minute days"
 - [x] (done 2026-12-02) Smart progression: use the logged weights and reps plus the "How hard did that feel?" answers to suggest next time's weight and reps ("Try 12 lb today") in the player, never pushy.
-- [ ] Pelvic floor and posture basics: a short educational card set (wellness language, no medical claims) plus 3-4 simple exercises with demos.
+- [x] Pelvic floor and posture basics: a short educational card set (wellness language, no medical claims) plus 3-4 simple exercises with demos. (done 2026-12-02)
 
 ## Phase 6: Nutrition that's effortless
 - [ ] Barcode scanning: use `BarcodeDetector` where available, otherwise a lightweight CDN ZXing build. Look up the code on the Open Food Facts public API (no key), pre-fill the food for editing and save it to her own foods. Must fail gracefully offline.
@@ -260,3 +260,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-02: Welcome-back card keys off last 'showed up' day (workout, food or water), shows at 4+ days, never mentions missed days; replaces the afternoon nudge while visible; optional settings.welcomeSeen.
 - 2026-12-02: Warm-up/cool-down live in player.js (stretchPlan, Stretch). They are stages of `active` (stage/si/warm/cool), NOT exercises, so history, sets, volume and PRs are unaffected. Warm-up = 4 moves x 45s at start; cool-down = 3 moves x 40s after 'Complete workout' (top-right Finish still ends instantly). Moves chosen by whether the workout is mostly lower body. Profile toggle 'Warm-up and cool-down' (optional settings.noWarmup).
 - 2026-12-02: Smart progression: js/progression.js suggestNext (pure, tests/progression.mjs). Based on the last 1-2 sessions' weights and the workout-level effort: 'easy' (reps met) or two 'just-right' at the same weight -> one small step up (2.5 lb under 30 lb, else 5; metric 1 / 2.5 kg); two 'tough' in a row at the same weight -> one step down; otherwise nothing shown. Never for timed or bodyweight moves. Shown in the Player as an optional card with a 'Use X lb' button; weights are never changed automatically.
+- 2026-12-02: Pelvic floor and posture basics: 4 new `mobility`-flagged moves (pelvic-floor-lift, pelvic-tilt, chin-tuck, wall-stand) with demos and gentle versions; js/screens/basics.js is a 5-card education sheet opened from Workouts → Plan → 'Posture and pelvic floor'. Wellness wording only, doctor note at the top. Warm-up/cool-down lists unchanged (explicit ids).

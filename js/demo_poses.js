@@ -378,4 +378,22 @@ export const DEMOS = {
       [0.75, { foot: [110, 90], foot2: [106, 109], ua: 40, fa: 40, ua2: 330, fa2: 330 }],
       [1, { foot: [100, 109], foot2: [106, 109], ua: 330, fa: 330, ua2: 40, fa2: 40 }]]),
   },
+  // ---------- PELVIC FLOOR AND POSTURE ----------
+  'pelvic-floor-lift': {
+    name: 'Pelvic floor lift', cue: 'Breathe out, gently squeeze and lift inside. Let go and rest.', dur: 6000, scene: mat(35, 175),
+    frames: pingpong({ S: [76, 106], h: [112, 106], tb: 1, ua: 95, fa: 95, foot: [140, 109], foot2: [144, 109], ft: 90 }, { h: [112, 103] }),
+  },
+  'pelvic-tilt': {
+    name: 'Pelvic tilt', cue: 'Flatten your lower back to the floor, then let it soften. Rock slowly.', dur: 4600, scene: mat(35, 175),
+    frames: pingpong({ S: [76, 106], h: [112, 106], tb: 1, ua: 95, fa: 95, foot: [140, 109], foot2: [144, 109], ft: 90 }, { h: [112, 102], tb: -1 }),
+  },
+  'chin-tuck': {
+    name: 'Chin tuck', cue: 'Glide your head straight back, nose level. Hold a breath, relax.', dur: 4000, scene: '',
+    frames: pingpong({ ...stand, h: [100, 58], ua: 5, fa: 5, hn: 8 }, { hn: -10 }),
+  },
+  'wall-stand': {
+    name: 'Wall posture stand', cue: 'Bottom, shoulders and head lightly on the wall. Stand tall and breathe.', dur: 4600,
+    scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
+    frames: pingpong({ h: [100, 58], t: 180, foot: [104, 109], foot2: [108, 109], ft: 90, ua: 5, fa: 0 }, { tu: 183, hn: -6 }),
+  },
 };

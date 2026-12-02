@@ -103,6 +103,32 @@ async function main() {
   await shot('mobility-sheet');
   await page.reload();
   await page.waitForSelector('nav.tabbar');
+  // posture and pelvic floor basics sheet
+  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.waitForTimeout(300);
+  await page.getByText('Plan', { exact: true }).first().click();
+  await page.getByText('Posture and pelvic floor').first().click();
+  await page.getByText('Breathe first').waitFor();
+  await page.waitForTimeout(600);
+  await shot('basics-sheet');
+  await page.getByText('Pelvic Floor Lift').first().click();
+  await page.waitForTimeout(600);
+  check((await page.locator('.sheet svg').count()) > 0, 'pelvic floor move shows a demo figure');
+  await shot('pelvic-sheet');
+  for (const [nm, f] of [['Wall Posture Stand', 'wall-stand'], ['Chin Tuck', 'chin-tuck']]) {
+    await page.locator('button[aria-label="Back"]').first().click();
+    await page.getByText('See the move: ' + nm).click();
+    await page.waitForTimeout(1500);
+    check((await page.locator('.sheet svg').count()) > 0, nm + ' shows a demo figure');
+    await shot(f + '-sheet');
+  }
+  await page.locator('button[aria-label="Back"]').first().click();
+  await page.getByText('See the move: Pelvic Tilt').click();
+  await page.waitForTimeout(1500);
+  check((await page.locator('.sheet svg').count()) > 0, 'Pelvic Tilt shows a demo figure');
+  await shot('pelvic-tilt-sheet');
+  await page.reload();
+  await page.waitForSelector('nav.tabbar');
 
   step('About FORMA trust sheet');
   await page.evaluate(() => window.unfold.nav.go('profile'));

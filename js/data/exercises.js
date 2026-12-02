@@ -410,6 +410,27 @@ export const EXERCISES = [
     ['Stand tall, with a counter nearby if you like.', 'Lift one knee to a comfortable height.', 'Lower it and lift the other, swinging your arms gently.', 'Keep a steady, comfortable pace.'],
     ['Stand tall, don’t lean back.', 'Lift only as high as feels easy.'],
     'Hold a counter and lift your knees just a few inches.', 'Lift your knees higher and march faster.'),
+  // ---------- PELVIC FLOOR AND POSTURE BASICS (gentle, wellness only) ----------
+  mob('pelvic-floor-lift', 'Pelvic Floor Lift', 'hold', ['abs'], ['glutes'], ['mat'],
+    'A quiet “squeeze and lift” inside the pelvis. Many women add it to their routine for everyday support and confidence.',
+    ['Lie on your back with knees bent and feet flat. Let your belly be soft.', 'Breathe in. As you breathe out, gently squeeze and lift the muscles you would use to stop passing wind or urine, like closing a small elevator door.', 'Hold lightly while you keep breathing. Don’t clench your bottom, thighs or tummy.', 'Let go fully and rest for a breath before the next one.'],
+    ['Small and gentle is right. This is not a big squeeze.', 'Keep breathing the whole time. If you feel yourself holding your breath, soften.', 'Never practice it while actually passing urine.'],
+    'Do it sitting in a chair, or just 3 seconds at a time.', 'Hold a little longer, or do it while standing.'),
+  mob('pelvic-tilt', 'Pelvic Tilt', 'mobility', ['lowerback'], ['abs'], ['mat'],
+    'A small rocking move that loosens the lower back and wakes up the deep tummy muscles.',
+    ['Lie on your back with knees bent and feet flat.', 'Breathe out and gently flatten your lower back toward the floor by tucking your tailbone.', 'Breathe in and let a small curve come back.', 'Rock slowly, using a small movement.'],
+    ['This is a tiny move. Think “rock”, not “push”.', 'Keep your legs and shoulders relaxed.'],
+    'Do it sitting tall in a chair, tucking and untucking your tailbone.', 'Add a slow glute squeeze as you tuck.'),
+  mob('chin-tuck', 'Chin Tuck', 'mobility', ['traps'], ['lats'], ['none'],
+    'A small head glide that helps your neck line up over your shoulders, handy after time at a screen.',
+    ['Sit or stand tall with your eyes looking straight ahead.', 'Gently glide your head straight back, as if making a soft double chin. Don’t tip your head down.', 'Hold for a slow breath, then relax.', 'Repeat, keeping the move small.'],
+    ['Your nose stays level, you are sliding back, not nodding.', 'Stop if it pinches or feels sharp.'],
+    'Rest your head on a pillow or against a wall and press back lightly.', 'Hold each one for three slow breaths.'),
+  mob('wall-stand', 'Wall Posture Stand', 'hold', ['lats'], ['traps', 'abs'], ['none'],
+    'A simple way to feel what standing tall is like, then take it with you.',
+    ['Stand with your back to a wall, heels a few inches out.', 'Let your bottom, shoulders and the back of your head lightly touch the wall.', 'Gently draw your tummy in and lift your chest. Keep your chin level.', 'Hold and breathe, then step away and try to keep the same tall feeling.'],
+    ['Don’t force your head back. Lightly touching is enough.', 'A small space behind your lower back is normal.'],
+    'Stand with only your shoulders touching the wall.', 'Add slow arm slides up the wall.'),
 ];
 
 export const byId = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
