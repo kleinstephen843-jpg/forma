@@ -287,7 +287,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Item 7 (content): add a 7th library program of a new kind (e.g. 'Stronger back and posture', 6 weeks, 3 short days using pickFor with back-friendly moves); update the program count in tests/library.mjs. (done 2026-12-03, sw v85)
 
 ## Phase 16: From the seventh rescore (2026-12-03)
-- [x] Item 1 (first 2 minutes) (done 2026-12-03, sw v88: tests/skipsetup.mjs): add a "Skip setup, show me around" path at the very start of onboarding that lands on Home with sensible defaults (everything editable later in Profile); extend tests/firstminutes.mjs to play it.
+- [x] Item 1 (first 2 minutes) (done 2026-12-03, sw v88: tests/skipsetup.mjs): add a "Skip setup, show me around" path at the very start of onboarding that lands on Home with sensible defaults (everything editable later in Profile); extend tests/firstminutes.mjs to play it. (done 2026-12-03)
 - [x] Item 2 (readable): run tests/contrast.mjs and tests/dynamictype.mjs also on the Programs, Library and exercise sheets, and fix any clipped text or low-contrast pair they find. (done 2026-12-03, sw v87: both tests now visit Programs, a program's detail and My workouts; fixed out-of-month calendar day contrast, 1.79 light / 2.73 dark)
 - [x] Item 5 (habit loop): add a "Pick your reminder time" step on the reminders explainer with one-tap choices (morning, lunch, evening) saved locally, and test it. (done 2026-12-03, sw v86: Morning/Lunch/Evening chips on Calendar reminders, saved as settings.reminderHour; tests/remindertime.mjs)
 - [x] Item 7 (content): add an 8th library program for "Balance and falls prevention" (6 weeks, 3 short days, every move with a wall/chair option) and update tests/library.mjs. (done 2026-12-03: no change; 'Better balance' already exists as a program, the rescore missed it. A new content idea is needed next rescore)
@@ -302,7 +302,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, tests/interrupted.mjs, no app change needed: the workout, set values and rest timer all survive a reload and can be saved) Item 10 (rock solid): add a test that interrupts a workout mid-set (reload the page) and checks the in-progress workout is recoverable without data loss.
 
 ## Phase 18: From the ninth rescore (2026-12-03)
-- [ ] Item 1 (first 2 minutes): add a one-line "Your first week" checklist card on Home for new profiles (log a meal, try a workout, add water) that ticks itself from existing logs and hides after 7 days; no sales copy; test it.
+- [x] Item 1 (first 2 minutes): add a one-line "Your first week" checklist card on Home for new profiles (log a meal, try a workout, add water) that ticks itself from existing logs and hides after 7 days; no sales copy; test it.
 - [ ] Item 2 (readable): extend tests/contrast.mjs and dynamictype.mjs to the Programs detail "Start" confirm, the player rest screen and the workout summary sheet.
 - [ ] Item 5 (habit loop): add a gentle Sunday "Plan your week" card on Home that opens the planner with this week's empty days highlighted; no guilt wording; test it.
 - [ ] Item 7 (content): add a 10th library program for "Pelvic floor and core, gently" (4 weeks, 3 x 10 min, using existing mobility moves with chair options); update tests/library.mjs.
@@ -357,3 +357,4 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-03: Paywall copy/features/default plan live in `PAYWALL_VARIANTS` in js/config.js (switch via `PAYWALL_VARIANT`). Yearly card shows the honest first-year monthly equivalent (about $5.42/month, then $109.99/year); no timers or urgency. Purchases still paused.
 
 - 2026-12-03: My week card shows only counts, minutes, week streak and muscles trained; never weight, food or photos. Lives on Progress behind a plain button, no sales copy.
+- 2026-12-03: First-week card (js/firstweek.js) uses profile.createdAt, shows only after the first-meal hint is gone, ticks from real logs, 7 days max, dismissible; no sales copy.

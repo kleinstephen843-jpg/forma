@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 18 task 1: first-week card
+Added js/firstweek.js + Home card (3 self-ticking items, hides after 7 days or on tap, waits for first-meal hint). Tests: tests/firstweek.mjs, tests/firstweekcard.mjs (390x844, tap target >=48, no console errors); screenshot reviewed. sw.js forma-v93. Next: Phase 18 contrast/Dynamic Type extension, Sunday plan card. Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: ninth rubric scoring
 tests/run-all.sh ALL PASS before scoring. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
 1. First 2 minutes: 9 (no first-week guidance after onboarding; still no stranger test). 2. Readable: 9 (player rest screen and summary sheet not in contrast/Dynamic Type tests). 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (no weekly planning prompt; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (no core/pelvic floor program). 8. Nutrition: 9 (only protein quick lists; scan allowance needs server). 9. Growth-ready: 8 (nothing seen by real traffic; wiring is launch-time). 10. Rock solid: 9 (storage-full behaviour untested).

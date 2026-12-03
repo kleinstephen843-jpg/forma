@@ -1,0 +1,15 @@
+import { firstWeek } from '../js/firstweek.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const now = new Date(2026, 11, 10, 9); const day = 86400000;
+const meal = { breakfast: [], lunch: [{ calories: 200, protein: 1, carbs: 1, fat: 1, qty: 1 }], dinner: [], snacks: [] };
+const st = (over = {}) => ({ profile: { createdAt: now.getTime() - 2 * day }, history: [], diary: {}, water: {}, settings: {}, ...over });
+ok(firstWeek({ history: [], diary: {}, water: {}, settings: {} }, now) === null, 'no profile');
+let r = firstWeek(st(), now);
+ok(r && r.items.length === 3 && !r.allDone && r.items.every((i) => !i.done), 'new profile shows 3 empty');
+r = firstWeek(st({ water: { '2026-12-09': 2 } }), now); ok(r.items.find((i) => i.id === 'water').done, 'water ticks');
+r = firstWeek(st({ history: [{ date: '2026-12-09' }] }), now); ok(r.items.find((i) => i.id === 'workout').done, 'workout ticks');
+r = firstWeek(st({ diary: { '2026-12-09': meal } }), now); ok(r.items.find((i) => i.id === 'meal').done, 'meal ticks ' + JSON.stringify(r));
+r = firstWeek(st({ water: { a: 1 }, history: [{}], diary: { d: meal } }), now); ok(r.allDone, 'all done');
+ok(firstWeek(st({ profile: { createdAt: now.getTime() - 8 * day } }), now) === null, 'hides after 7 days');
+ok(firstWeek(st({ settings: { firstWeekHidden: true } }), now) === null, 'dismissed');
+console.log(bad ? 'FAILED' : 'firstweek ok'); process.exit(bad ? 1 : 0);

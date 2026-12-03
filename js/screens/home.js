@@ -14,6 +14,7 @@ import { useState } from '../lib.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
+import { firstWeek } from '../firstweek.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 
 export function Home() {
@@ -61,6 +62,17 @@ export function Home() {
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.firstMealHintHidden = true; })}>Not now</button>
       </div>
     </div>`}
+    ${(() => {
+      if (!(loggedDays(s) > 0 || s.history.length > 0 || s.settings.firstMealHintHidden)) return null;
+      const fw = firstWeek(s);
+      return fw && html`<div class="card tint mt16" style="padding:16px" role="status" id="first-week">
+        <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem" aria-hidden="true">🌱</span>
+          <div class="grow"><h3>${fw.allDone ? 'A lovely first week' : 'Your first week'}</h3>
+            <div class="small" style="margin-top:4px">${fw.allDone ? 'You have tried all three. Keep going at your own pace.' : 'Three small things to try. No rush.'}</div></div></div>
+        <div class="col mt12" style="gap:8px">${fw.items.map((i) => html`<div class="row" style="min-height:48px;gap:12px"><span role="img" aria-label=${i.done ? 'Done' : 'Not yet'} style="font-size:1.375rem">${i.done ? '✅' : '⚪'}</span><span style="font-size:1.0625rem;${i.done ? 'text-decoration:line-through;opacity:.7' : ''}">${i.label}</span></div>`)}</div>
+        <button class="btn ghost block mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.firstWeekHidden = true; })}>${fw.allDone ? 'Close' : 'Hide this'}</button>
+      </div>`;
+    })()}
     ${s.profile && !s.plan && !s.settings.planCardHidden && html`<div class="card tint mt16" style="padding:16px">
       <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🗓️</span>
         <div class="grow"><h3>Get your 4-week plan</h3>
