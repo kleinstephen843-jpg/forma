@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 8: recently logged foods
+- Did: Add food > Search now lists up to 6 recently logged foods before typing (tap food, tap Add = 2 taps). New tests/recentfoods.mjs. sw.js v74.
+- Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.
+- Next: only Phase 11 item 9/10 (launch prep wiring, wait) remains; next run does Phase 9 rescore. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 5: reminders explainer
 - Did: 3-step 'Getting reminders on iPhone' list inside the Calendar reminders sheet (Home Screen, Add All, allow Calendar alerts). No sales copy. sw.js v73.
 - Verified: node --check, all tests pass, screenshot at 390x844 reviewed.

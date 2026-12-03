@@ -267,7 +267,11 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       <div class="input-unit"><input class="input" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => setQ(e.target.value)} autofocus />
         <em><${Icon} name="search" size=${18} /></em></div>
       <div class="card mt12" style="padding:4px 14px">
-        ${!q && html`<div class="empty"><div class="em">🥗</div>Type to search ${'100+'} common foods.</div>`}
+        ${!q && !s.recentFoods.length && html`<div class="empty"><div class="em">🥗</div>Type to search ${'100+'} common foods.</div>`}
+        ${!q && s.recentFoods.length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="recent-title">Recently logged</div>
+          ${s.recentFoods.slice(0, 6).map((f) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setPicked({ ...f, source: 'recent' })}>
+            <div class="grow"><div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving}</div></div>
+            <b>${r0(f.calories)}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
         ${q && !results.length && html`<${Empty} action="Add it by hand" onAction=${() => setMode('manual')}>No match yet. Try fewer words, or add it yourself.<//>`}
         ${results.map((f) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setPicked(f)}>
           <div class="grow"><div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving} · ${r0(f.protein)}P ${r0(f.carbs)}C ${r0(f.fat)}F</div></div>
