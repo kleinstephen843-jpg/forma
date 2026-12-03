@@ -235,7 +235,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   Cite sources. Docs only: don't change the app, sign up for anything or spend money.
 
 ## Phase 9: Forever loop (when every task above is checked)
-- [ ] (rescored 2026-12-03 nine times; repeat when Phase 18 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+- [ ] (rescored 2026-12-03 ten times; repeat when Phase 19 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
 ---
 
@@ -308,6 +308,13 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03: 'Pelvic floor and core, gently' is the 9th library program (the library had 8, not 9; the roadmap count was off); tests/library.mjs expects 9; sw v96) Item 7 (content): add a 10th library program for "Pelvic floor and core, gently" (4 weeks, 3 x 10 min, using existing mobility moves with chair options); update tests/library.mjs.
 - [x] (done 2026-12-03: 'Fresh, light snacks' sheet (fruit and vegetables <=135 kcal, no processed items) via waterRichIdeas in js/protein.js, button under Protein ideas; foods data has no fibre numbers so the list is category-based; tests/freshsnacks.mjs + protein.mjs, sw v97) Item 8 (nutrition): add a "Water-rich snacks" or fibre quick list next to Protein ideas, reusing foods data; test it.
 - [x] (done 2026-12-03: tests/storagefull.mjs fills localStorage, checks the friendly notice on all 5 tabs, no crash, clears when space frees; the notice moved from Home to app.js so every tab shows it; sw v98) Item 10 (rock solid): add a test that fills the browser storage quota (large photo blobs) and checks a friendly message appears instead of a silent save failure.
+
+## Phase 19: From the tenth rescore (2026-12-03)
+- [ ] Item 1 (first 2 minutes): add a test that the First-week card, Sunday card and storage notice never stack above the fold on a brand-new profile at 160% text (Home must still show the main action first).
+- [ ] Item 5 (habit loop): let the Sunday card also offer "Repeat last week's plan" when last week had workouts; test it.
+- [ ] Item 7 (content): add a gentle "Seated strength" (chair-only) library program, 4 weeks, and update tests/library.mjs.
+- [ ] Item 8 (nutrition): add a "Lower sodium picks" quick list from existing foods, plain wording, no medical claims.
+- [ ] Item 10 (rock solid): test that a corrupted 'unfold-photos' IndexedDB store or a blocked IndexedDB leaves the app usable with a friendly note.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: index.html skips service-worker registration on exact 'localhost'/127.0.0.1, so tests/offline.mjs uses http://forma.localhost:PORT (a secure context that still registers the worker).
