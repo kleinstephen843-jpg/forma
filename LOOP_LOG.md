@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19 task 1: no stacked Home cards
+The new test found a real problem: a new profile on a Sunday at 160% text stacked 4 helper cards and pushed Today's nutrition to y=1995. Home now shows one helper at a time (starter > first meal > first week > Sunday > get-plan). tests/homestack.mjs added; firstweekcard, sundayplan, skipsetup, firstminutes, smoke pass. Screenshot at 160% reviewed (clean, nutrition card above the fold). sw.js forma-v99. Next: Sunday "Repeat last week", seated strength program, lower sodium list, IndexedDB corruption test.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 9: tenth rubric scoring
 Full tests/run-all.sh green apart from one fixed false alarm before scoring.
 1. First 2 minutes: 9 (three cards can stack on Home for new users; no stranger test). 2. Readable: 10 (contrast and 160% text now cover player rest and summary). 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (no repeat-last-week; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (no chair-only strength program). 8. Nutrition: 9 (no lower-sodium list; scan allowance needs server). 9. Growth-ready: 8 (not seen by real traffic; wiring is launch-time). 10. Rock solid: 9 (blocked/corrupt photo storage untested).

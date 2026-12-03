@@ -310,7 +310,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03: tests/storagefull.mjs fills localStorage, checks the friendly notice on all 5 tabs, no crash, clears when space frees; the notice moved from Home to app.js so every tab shows it; sw v98) Item 10 (rock solid): add a test that fills the browser storage quota (large photo blobs) and checks a friendly message appears instead of a silent save failure.
 
 ## Phase 19: From the tenth rescore (2026-12-03)
-- [ ] Item 1 (first 2 minutes): add a test that the First-week card, Sunday card and storage notice never stack above the fold on a brand-new profile at 160% text (Home must still show the main action first).
+- [x] (done 2026-12-03: Home now shows ONE helper card at a time (starter > first meal > first week > Sunday > get-plan), tests/homestack.mjs, sw v99) Item 1 (first 2 minutes): add a test that the First-week card, Sunday card and storage notice never stack above the fold on a brand-new profile at 160% text (Home must still show the main action first).
 - [ ] Item 5 (habit loop): let the Sunday card also offer "Repeat last week's plan" when last week had workouts; test it.
 - [ ] Item 7 (content): add a gentle "Seated strength" (chair-only) library program, 4 weeks, and update tests/library.mjs.
 - [ ] Item 8 (nutrition): add a "Lower sodium picks" quick list from existing foods, plain wording, no medical claims.
@@ -365,3 +365,5 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 
 - 2026-12-03: My week card shows only counts, minutes, week streak and muscles trained; never weight, food or photos. Lives on Progress behind a plain button, no sales copy.
 - 2026-12-03: First-week card (js/firstweek.js) uses profile.createdAt, shows only after the first-meal hint is gone, ticks from real logs, 7 days max, dismissible; no sales copy.
+
+- 2026-12-03: Home helper cards (starter hint, first meal, first week, Sunday plan, get-plan) are mutually exclusive in that priority order, so the nutrition card is always above the fold even at 160% text.

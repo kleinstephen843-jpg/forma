@@ -30,6 +30,12 @@ export function Home() {
   // A scheduled plan workout is shown by the plan card instead, so it is never listed twice.
   const routine = step && rawRoutine?.note === 'From your 4-week plan' ? null : rawRoutine;
   const doneToday = completedOn(s, today);
+  // Only ONE helper card at a time, so the main actions are never pushed below the fold.
+  const showStarter = s.settings.starterDefaults && !s.settings.starterHintHidden;
+  const showFirstMeal = !showStarter && loggedDays(s) === 0 && s.history.length === 0 && !s.settings.firstMealHintHidden;
+  const fw = !showFirstMeal && !showStarter && (loggedDays(s) > 0 || s.history.length > 0 || s.settings.firstMealHintHidden) ? firstWeek(s) : null;
+  const sp = !showFirstMeal && !showStarter && !fw ? sundayPlan(s) : null;
+  const showGetPlan = !showFirstMeal && !showStarter && !fw && !sp && s.profile && !s.plan && !s.settings.planCardHidden;
   const units = s.profile.units;
   const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
   const wk = startOfWeek(new Date());
@@ -45,7 +51,7 @@ export function Home() {
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
 
-    ${s.settings.starterDefaults && !s.settings.starterHintHidden && html`<div class="card tint mt16" style="padding:16px" role="status">
+    ${showStarter && html`<div class="card tint mt16" style="padding:16px" role="status">
       <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🌿</span>
         <div class="grow"><h3>Using starter settings</h3>
           <div class="small" style="margin-top:4px">Make them yours in Profile whenever you like.</div></div></div>
@@ -54,7 +60,7 @@ export function Home() {
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.starterHintHidden = true; })}>Not now</button>
       </div>
     </div>`}
-    ${loggedDays(s) === 0 && s.history.length === 0 && !s.settings.firstMealHintHidden && html`<div class="card tint mt16" style="padding:16px" role="status">
+    ${showFirstMeal && html`<div class="card tint mt16" style="padding:16px" role="status">
       <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🍽️</span>
         <div class="grow"><h3>Log your first meal</h3>
           <div class="small" style="margin-top:4px">Tap the button and pick something you ate today. It takes about a minute.</div></div></div>
@@ -64,8 +70,6 @@ export function Home() {
       </div>
     </div>`}
     ${(() => {
-      if (!(loggedDays(s) > 0 || s.history.length > 0 || s.settings.firstMealHintHidden)) return null;
-      const fw = firstWeek(s);
       return fw && html`<div class="card tint mt16" style="padding:16px" role="status" id="first-week">
         <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem" aria-hidden="true">🌱</span>
           <div class="grow"><h3>${fw.allDone ? 'A lovely first week' : 'Your first week'}</h3>
@@ -75,7 +79,6 @@ export function Home() {
       </div>`;
     })()}
     ${(() => {
-      const sp = sundayPlan(s);
       return sp && html`<div class="card tint mt16" style="padding:16px" role="status" id="sunday-plan">
         <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem" aria-hidden="true">🗓️</span>
           <div class="grow"><h3>Plan your week</h3>
@@ -86,7 +89,7 @@ export function Home() {
         </div>
       </div>`;
     })()}
-    ${s.profile && !s.plan && !s.settings.planCardHidden && html`<div class="card tint mt16" style="padding:16px">
+    ${showGetPlan && html`<div class="card tint mt16" style="padding:16px">
       <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🗓️</span>
         <div class="grow"><h3>Get your 4-week plan</h3>
           <div class="small" style="margin-top:4px">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
