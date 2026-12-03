@@ -299,7 +299,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, sw v90: restDayStretchRoutine in welcomeback.js, player meta.noWarmup, tests/reststretch.mjs) Item 5 (habit loop): add a gentle "No workout today? Here is a 5-minute stretch" one-tap card on rest days that opens an existing mobility move set (no new stored fields); test it.
 - [x] (done 2026-12-03, sw v91: 8th program, library had 7, not 8) Item 7 (content): add a 9th library program for "Desk-worker reset" (4 weeks, 3 x 10 min, mobility and posture, chair options); update tests/library.mjs.
 - [x] (done 2026-12-03, sw v92: new "Under 200 calories" chip in the Protein ideas sheet, tests/proteinlight.mjs) Item 8 (nutrition): add a "Protein ideas under 200 calories" quick list to the protein tip on Nutrition, reusing existing foods data; test it.
-- [ ] Item 10 (rock solid): add a test that interrupts a workout mid-set (reload the page) and checks the in-progress workout is recoverable without data loss.
+- [x] (done 2026-12-03, tests/interrupted.mjs, no app change needed: the workout, set values and rest timer all survive a reload and can be saved) Item 10 (rock solid): add a test that interrupts a workout mid-set (reload the page) and checks the in-progress workout is recoverable without data loss.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: index.html skips service-worker registration on exact 'localhost'/127.0.0.1, so tests/offline.mjs uses http://forma.localhost:PORT (a secure context that still registers the worker).
