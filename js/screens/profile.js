@@ -87,7 +87,7 @@ export function Profile({ params = {} }) {
     <div class="card mt12" style="padding:4px 16px">
       <div class="list-item"><span class="grow small">Equipment</span><span class="small" style="color:var(--ink-2);text-align:right">${(p.equipment || []).map((e) => EQUIP_OPTIONS.find((o) => o.id === e)?.label).join(', ')}</span></div>
       <div class="list-item"><span class="grow small">Workout days</span><span class="small" style="color:var(--ink-2)">${(p.workoutDays || []).map((d) => DOW[d]).join(', ')}</span></div>
-      <div class="list-item"><span class="grow small">Eating style</span><span class="small" style="color:var(--ink-2);text-align:right">${(p.diet || []).join(', ')}</span></div>
+      <div class="list-item"><span class="grow small">Eating style</span><span class="small" style="color:var(--ink-2);text-align:right">${[].concat(p.diet || []).join(', ')}</span></div>
       <div class="list-item"><span class="grow small">Experience</span><span class="small" style="color:var(--ink-2)">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
     </div>
 
@@ -171,7 +171,7 @@ function EditProfileSheet({ onClose }) {
     <div class="field"><span class="small" style="font-weight:600;display:block;margin:0 2px 8px">Preferred workout days</span>
       <div class="chips">${[1, 2, 3, 4, 5, 6, 0].map((d) => html`<button class=${'chip sm' + ((f.workoutDays || []).includes(d) ? ' on' : '')} onClick=${() => toggle('workoutDays', d)}>${DOW[d]}</button>`)}</div></div>
     <div class="field"><span class="small" style="font-weight:600;display:block;margin:0 2px 8px">Eating style</span>
-      <div class="chips">${DIETS.map((d) => html`<button class=${'chip sm' + ((f.diet || []).includes(d) ? ' on' : '')} onClick=${() => toggle('diet', d)}>${d}</button>`)}</div></div>
+      <div class="chips">${DIETS.map((d) => html`<button class=${'chip sm' + ([].concat(f.diet || []).includes(d) ? ' on' : '')} onClick=${() => toggle('diet', d)}>${d}</button>`)}</div></div>
     <button class="btn block mt12" onClick=${save}>Save changes</button>
   </${Sheet}>`;
 }

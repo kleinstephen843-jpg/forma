@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19¾ task A1: prove the 7 features as a user
+Added tests/lib/seed.mjs (seeded 6-week profile + empty profile, iPhone UA, touch) and tests/a1.mjs (walk, fix past workout with Undo, My foods, Sounds, empty profile, regression). Created QA.md. FOUND AND FIXED a blocker: Profile crashed ("FORMA needs a quick reload") if `profile.diet` was text instead of a list; now tolerated, with a test that failed before the fix. Screenshots reviewed (walk sheet, fix sheet, Home, Progress, empty Home): sheets look calm and large; logged 3 cosmetic issues in QA.md (toast covers content, squeezed Scan/Log weight cards, red 0g protein). Verified: node --check, tests/a1.mjs, full tests/run-all.sh. Next: A2 core-journey proof. Owner items: none.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 8: Features wrap-up (phase finished)
 tests/wrapup.mjs: seeded 6-week profile (14 workouts, weigh-ins, a walk, a goal) at 390x844: Home has exactly 5 cards above "This week" (limit 5), every tab renders, no sideways scroll, no console errors. Home screenshot reviewed: calm, nothing crowded. README got a "What it does" feature list. ROADMAP "Current stage" now records the feature freeze (bug fixes, tests, speed only until the owner brings feedback; no Features rescore). Full suite ALL PASS after the goal-weight commit. Next: Phase 19¾ A1 (re-test the 7 new features end to end). Owner items: none new.
 
