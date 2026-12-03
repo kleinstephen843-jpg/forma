@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: eighth rubric scoring
+tests/run-all.sh ALL PASS before scoring. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
+1. First 2 minutes: 9 (skip path added; still no stranger test). 2. Readable: 9 (sheets beyond Programs not yet covered). 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (rest days give no gentle prompt; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (no desk/posture reset program). 8. Nutrition: 9 (scan allowance needs server; no quick protein list). 9. Growth-ready: 8 (nothing seen by real traffic; wiring is launch-time). 10. Rock solid: 9 (interrupted-workout recovery untested).
+- Did: added Phase 17 (6 tasks) to ROADMAP.md. No app change, no sw bump.
+- Next: Phase 17 tasks. Owner items: Mom's first-two-minutes notes; redeploy unlocks 8/9.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 item 1: Skip setup path
 - Did: "Skip setup, show me around" button on the welcome step; builds a gentle default profile (age 55, 5'4", 150 lb, 20 min, 3 days, bodyweight) with targets, starter routine and 4-week plan, all editable in Profile. sw.js v88. tests/skipsetup.mjs added.
 - Verified: node --check, tests/skipsetup.mjs, run-all.sh; reviewed welcome and Home screenshots at 390x844 (button 48px+, Home renders with plan).
