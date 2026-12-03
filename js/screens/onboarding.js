@@ -106,6 +106,7 @@ export function Onboarding() {
     equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet,
     focus: f.focus || undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined,
   };
+  const profileNow = profile;
   const t = suggestTargets(profile);
 
   const steps = [
@@ -244,7 +245,19 @@ export function Onboarding() {
   const cur = steps[step];
   const last = step === steps.length - 1;
 
-  function finish() {
+  // "Show me around": gentle defaults, all editable later in Profile.
+  function skipSetup() {
+    const d = { ...f, name: f.name.trim() || 'Friend', age: 55, ft: 5, inch: 4, weight: 150, units: 'imperial' };
+    const hcm = (5 * 12 + 4) * CM_PER_IN, wkg = lbToKg(150);
+    const pr = {
+      name: d.name, sex: d.sex, age: 55, heightCm: hcm, weightKg: wkg, units: 'imperial',
+      experience: 'beginner', goal: 'health', activity: 'light', equipment: ['none'], workoutDays: [1, 3, 5],
+      diet: ['No preference'], trouble: [], minutes: 20, focus: 'stronger',
+    };
+    finish(pr);
+  }
+  function finish(over) {
+    const profile = over && over.name ? over : profileNow;
     const routine = starterRoutine(profile);
     store.update((s) => {
       s.profile = { ...profile, createdAt: Date.now() };
@@ -272,6 +285,7 @@ export function Onboarding() {
       ${cur.skip && html`<button class="btn ghost block" style="margin-bottom:8px" onClick=${() => setStep(step + 1)}>Skip this one</button>`}
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
         ${step === 0 ? 'Get started' : last ? 'Start using FORMA' : 'Continue'} <${Icon} name="right" size=${18} /></button>
+      ${step === 0 && html`<button class="btn ghost block mt8" onClick=${skipSetup}>Skip setup, show me around</button>`}
       ${step === 0 && accountsOn && html`<button class="btn ghost block mt8" onClick=${() => setSignIn(true)}>I already have an account</button>`}
     </div>
     ${signIn && html`<${SignInSheet} onClose=${() => setSignIn(false)} />`}

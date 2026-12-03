@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 item 1: Skip setup path
+- Did: "Skip setup, show me around" button on the welcome step; builds a gentle default profile (age 55, 5'4", 150 lb, 20 min, 3 days, bodyweight) with targets, starter routine and 4-week plan, all editable in Profile. sw.js v88. tests/skipsetup.mjs added.
+- Verified: node --check, tests/skipsetup.mjs, run-all.sh; reviewed welcome and Home screenshots at 390x844 (button 48px+, Home renders with plan).
+- Next: every Phase 16 task is done; Phase 9 rescore is due next run. Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 item 2: contrast and large text on more screens
 - Did: tests/contrast.mjs and tests/dynamictype.mjs now also check Programs, a program's detail and My workouts. Found and fixed out-of-month calendar days (contrast 1.79 light, 2.73 dark; now the muted text colour, lighter weight). sw.js v87.
 - Verified: node tests/contrast.mjs ok, node tests/dynamictype.mjs ok at 130% and 160%, run-all.sh; reviewed the 160% Programs and program-detail screenshots (wrap cleanly, no clipping).
