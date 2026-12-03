@@ -7,7 +7,7 @@ import { LineChart, BarChart } from '../charts.js';
 import {
   ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
-  strengthHighlights, photoPair, sinceStarted,
+  strengthHighlights, photoPair, sinceStarted, bestWeek,
 } from '../calc.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { shrinkImage } from '../ai.js';
@@ -209,6 +209,7 @@ function SinceStarted({ units }) {
   const r = sinceStarted(s);
   if (!r) return null;
   const weeks = Math.round(r.days / 7);
+  const bw = bestWeek(s);
   return html`<div class="section-title"><h2>Since you started</h2></div>
     <div class="card">
       <p style="margin:0;font-size:1.0625rem">You began on <b>${fmtDate(r.firstDate)}</b>. That's about ${weeks} weeks of showing up for yourself.</p>
@@ -216,6 +217,7 @@ function SinceStarted({ units }) {
         <div class="stat center"><div class="n">${r.workouts}</div><div class="l">${r.workouts === 1 ? 'workout' : 'workouts'}</div></div>
         <div class="stat center"><div class="n">${weeks}</div><div class="l">weeks</div></div>
       </div>
+      ${bw && html`<p class="small mt12" style="margin-bottom:0">🌟 Your best week so far: <b>${bw.workouts} workouts</b>, the week of ${fmtDate(bw.weekStart)}.</p>`}
       ${r.best && html`<div class="list-item mt12"><span class="thumb" style="background:var(--sage-soft);color:var(--sage)"><${Icon} name="trophy" size=${20} /></span>
         <div class="grow"><b>${r.best.name}</b><div class="tiny">${weightOut(r.best.firstKg, units)} → ${weightOut(r.best.bestKg, units)} ${wUnit(units)}</div></div>
         <span class="pr-badge">+${weightOut(r.best.gainKg, units)} ${wUnit(units)}</span></div>`}

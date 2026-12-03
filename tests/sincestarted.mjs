@@ -1,4 +1,4 @@
-import { sinceStarted } from '../js/calc.js';
+import { sinceStarted, bestWeek } from '../js/calc.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const now = new Date(2026, 11, 20, 12);
 const w = (d, weight) => ({ date: d, startedAt: new Date(d + 'T10:00:00').getTime(), exercises: [{ exId: 'a', name: 'Squat', sets: [{ done: true, weight, reps: 8 }] }] });
@@ -10,4 +10,10 @@ const r2 = sinceStarted({ history: [w('2026-10-01', 10)] }, now);
 ok(r2 && r2.best === null, 'no gain');
 const r3 = sinceStarted({ history: [{ startedAt: new Date(2026, 9, 1, 10).getTime(), exercises: [] }] }, now);
 ok(r3 && r3.firstDate === '2026-10-01', 'old entries without a date');
+const at = (y, m, d) => ({ startedAt: new Date(y, m, d, 10).getTime(), exercises: [] });
+ok(bestWeek({ history: [] }, now) === null, 'bestWeek empty');
+ok(bestWeek({ history: [at(2026, 11, 14), at(2026, 11, 15)] }, now) === null, 'bestWeek under 3 weeks');
+const bw = bestWeek({ history: [at(2026, 10, 2), at(2026, 10, 9), at(2026, 10, 10), at(2026, 10, 11), at(2026, 11, 15)] }, now);
+ok(bw && bw.workouts === 3 && bw.weekStart === '2026-11-09', 'bestWeek picks busiest week ' + JSON.stringify(bw));
+ok(bestWeek({ history: [at(2026, 10, 2), at(2026, 10, 12), at(2026, 11, 15)] }, now) === null, 'one per week: nothing to brag about');
 console.log(bad ? 'FAILED' : 'sincestarted ok'); process.exit(bad ? 1 : 0);

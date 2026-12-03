@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 6: best week so far
+- Did: bestWeek() in js/calc.js; a "Your best week so far" line inside the Since-you-started card on Progress (only after 3 weeks and 2+ workouts in a week). Tests in tests/sincestarted.mjs. sw.js v79.
+- Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.
+- Next: Phase 13 items 7, 3. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 5: evening check-in
 - Did: eveningCheckin() in js/reminders.js; a kind "Evening check-in" card on Home from 6pm to 10pm listing what is still open (water, a meal, a walk), dismissible with "Not tonight", hidden for new users. Tests added to tests/reminders.mjs. sw.js v78.
 - Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 (7pm, faked clock) reviewed.

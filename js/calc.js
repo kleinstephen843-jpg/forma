@@ -284,3 +284,15 @@ export function storedCounts(state) {
   const foods = days.reduce((n, d) => n + ['breakfast', 'lunch', 'dinner', 'snacks'].reduce((m, k) => m + ((d && d[k]) || []).length, 0), 0);
   return { foods, workouts: (state.history || []).length, photos: (state.photos || []).length, weighIns: (state.weights || []).length };
 }
+
+/** Most workouts in any Mon-Sun week, from her logs. null until 3 weeks of use or under 2 workouts in a week. */
+export function bestWeek(state, now = new Date()) {
+  const hist = (state.history || []).filter((h) => h.startedAt);
+  if (!hist.length) return null;
+  const first = Math.min(...hist.map((h) => h.startedAt));
+  if (now.getTime() - first < 21 * 86400000) return null;
+  const cnt = {};
+  for (const h of hist) { const k = ymd(startOfWeek(new Date(h.startedAt))); cnt[k] = (cnt[k] || 0) + 1; }
+  const [weekStart, workouts] = Object.entries(cnt).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0];
+  return workouts >= 2 ? { workouts, weekStart } : null;
+}
