@@ -275,8 +275,8 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, sw v82) Item 1 (first 2 minutes): add a one-screen "what to expect" line at the start of onboarding ("About 2 minutes, you can skip anything") and re-run tests/firstminutes.mjs; keep Skip on every step.
 - [x] (done 2026-12-03, sw v83) Item 5 (habit loop): add a gentle "tomorrow's plan" peek on the evening check-in so she has a reason to come back; no guilt wording; test it.
 - [x] Item 9 (growth-ready), part 1: worker `/event` + `/stats` written behind EVENTS_ENABLED / STATS_TOKEN, tested in tests/events.mjs (done 2026-12-03; app does not send events yet, that wiring is [REDEPLOY])
-  - [ ] Part 2: referral code endpoint behind a REFERRALS_ENABLED flag with a tests/referral.mjs using the same fake-KV pattern.
-  - [ ] [REDEPLOY] Part 3: app sends events only when /event answers ok:true; document EVENTS_ENABLED and STATS_TOKEN in server/SETUP.md.
+  - [x] Part 2: referral code endpoints (/referral/create, /referral/use) behind REFERRALS_ENABLED, tests/referral.mjs (done 2026-12-03; max 3 one-time codes per member; the free month itself is applied in Stripe by the owner)
+  - [ ] [REDEPLOY] Part 3: app sends events only when /event answers ok:true; document EVENTS_ENABLED, STATS_TOKEN and REFERRALS_ENABLED in server/SETUP.md, and wire the in-app friend-code UI (off until purchases open).
 - [x] (done 2026-12-03, tests/offline.mjs; no app change) Item 10 (rock solid): add a test that runs the smoke path with the service worker offline after first load and checks zero console errors.
 
 ## Phase 15: From the sixth rescore (2026-12-03)

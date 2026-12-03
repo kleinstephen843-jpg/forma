@@ -18,6 +18,7 @@
 //   DAILY_SCANS_PER_USER  (text, default 20)
 //   DAILY_SCANS_TOTAL     (text, default 400)   hard cap on your total AI spend per day
 //   EVENTS_ENABLED       (text, "true" to count anonymous funnel steps at /event; off by default)
+//   REFERRALS_ENABLED    (text, "true" to let paying members issue one-time friend codes; off by default)
 //   STATS_TOKEN          (secret) lets you read the counts at /stats; keep it to yourself
 //   RESEND_API_KEY + MAIL_FROM   turn on accounts (email-code sign-in and data sync); see "accounts" below
 // Binding: a KV namespace bound as  FORMA_KV
@@ -78,6 +79,8 @@ export default {
         case '/portal': return json(await portal(env, body));
         case '/scan': return json(await scan(env, body));
         case '/event': return json(await recordEvent(env, req, body));
+        case '/referral/create': return json(await referralCreate(env, body));
+        case '/referral/use': return json(await referralUse(env, body));
         case '/stats': return json(await eventStats(env, body));
         case '/auth/config': return json({ enabled: mailReady(env) });
         case '/auth/start': return json(await authStart(env, req, body));
@@ -309,6 +312,32 @@ async function eventStats(env, body) {
     for (const step of EVENT_STEPS) out[day][step] = Number((await env.FORMA_KV.get('ev:' + day + ':' + step)) || 0);
   }
   return { days: out };
+}
+
+// ---------------------------------------------------------------- friend codes (off unless REFERRALS_ENABLED=true)
+// A paying member can make up to 3 one-time codes. Using a code marks it used; the free month itself is
+// applied by you in Stripe (or in checkout once wired), so this only issues and validates codes.
+const referralsOn = (env) => String(env.REFERRALS_ENABLED || '').toLowerCase() === 'true';
+async function referralCreate(env, { token }) {
+  if (!referralsOn(env)) return { ok: false };
+  const t = await verify(env, token);
+  if (!t || !t.cid) throw new HttpError(403, 'members_only', 'Friend codes are for members.');
+  const made = Number((await env.FORMA_KV.get('refn:' + t.cid)) || 0);
+  if (made >= 3) throw new HttpError(429, 'enough_codes', 'You have already shared 3 codes.');
+  const raw = crypto.getRandomValues(new Uint8Array(6));
+  const code = 'FRIEND-' + Array.from(raw, (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+  await env.FORMA_KV.put('ref:' + code, JSON.stringify({ cid: t.cid, used: false }), { expirationTtl: 60 * 60 * 24 * 90 });
+  await env.FORMA_KV.put('refn:' + t.cid, String(made + 1));
+  return { ok: true, code };
+}
+async function referralUse(env, { code }) {
+  if (!referralsOn(env)) return { ok: false };
+  await limit(env, 'refuse', 200, 3600);
+  const key = 'ref:' + String(code || '').trim().toUpperCase();
+  const rec = await env.FORMA_KV.get(key, 'json');
+  if (!rec || rec.used) throw new HttpError(400, 'bad_code', 'That code isn’t valid.');
+  await env.FORMA_KV.put(key, JSON.stringify({ ...rec, used: true }), { expirationTtl: 60 * 60 * 24 * 90 });
+  return { ok: true };
 }
 
 async function sendCodeEmail(env, to, code) {

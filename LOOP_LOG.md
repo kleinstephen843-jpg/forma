@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 9 part 2: friend codes in the worker
+- Did: /referral/create (members only, max 3 codes each) and /referral/use (one-time) in server/worker.js, off unless REFERRALS_ENABLED=true. tests/referral.mjs with fake KV. No app change, no sw bump.
+- Verified: node --check, tests/referral.mjs, tests/run-all.sh.
+- Next: only [OWNER]/[REDEPLOY] and launch-wiring tasks remain; next run does a Phase 9 rescore. Owner items: at redeploy set REFERRALS_ENABLED only when purchases open.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 9 part 1: worker /event and /stats
 - Did: server/worker.js now has /event (counts anonymous step names per day, off unless EVENTS_ENABLED=true, global rate cap, 120-day expiry) and /stats (needs STATS_TOKEN). No ids, IPs or cookies stored. tests/events.mjs uses a fake KV. No app change, no sw bump.
 - Verified: node --check worker.js, tests/events.mjs passes, tests/run-all.sh ALL PASS.
