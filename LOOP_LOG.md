@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 10: corrupt-data test
+- Did: tests/corrupt.mjs feeds 5 kinds of bad 'unfold:v1' data; app loads with zero errors and leaves the stored data untouched. No app change.
+- Verified: node tests/corrupt.mjs passes; all earlier tests passed this run.
+- Next: Phase 13 items 5, 6, 7, 3. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: fourth rubric scoring
 All 26 tests/*.mjs pass. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
 1. First 2 minutes: 8 (still no stranger test). 2. Readable: 9. 3. Kind and plain: 9 (full wording sweep not done). 4. Trust: 9 (live billing unverified). 5. Habit loop: 8 (no evening nudge, iOS reminders unproven). 6. Progress: 9 (no best-week moment). 7. Content: 9 (few short routines). 8. Nutrition: 9 (scan allowance needs server). 9. Growth-ready: 7 (funnel/referral need server). 10. Rock solid: 9 (corrupt-data test missing).

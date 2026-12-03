@@ -269,7 +269,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [ ] Item 6 (progress): a "Best week so far" line on Progress (most workouts in a week, from existing logs via calc.js), shown only after 3 weeks of use; test it.
 - [ ] Item 7 (content): add 3 more gentle 10-minute "reset" routines (desk, bedtime, morning stiffness) as one-tap Quick workouts, each move with an easier version; guard with tests/gentle.mjs.
 - [ ] Item 3 (kind and plain): sweep all strings in js/ for words on the COPY.md banned list plus "failed", "missed", "behind"; reword kindly; add the words to the existing copy test.
-- [ ] Item 10 (rock solid): add a test that corrupts each localStorage key in turn (bad JSON, wrong types) and checks the app still loads with zero console errors and the 'unfold:v1' data is not overwritten.
+- [x] (done 2026-12-03: tests/corrupt.mjs, 5 corruptions, no code change needed, no sw bump) Item 10 (rock solid): add a test that corrupts each localStorage key in turn (bad JSON, wrong types) and checks the app still loads with zero console errors and the 'unfold:v1' data is not overwritten.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: tests/contrast.mjs checks computed text/background contrast (AA) on all 5 tabs, light and dark. New text tokens --fat-text and --danger-text; --carbs-text and --peach-text darkened in light mode. Elements over gradients/images are skipped.
