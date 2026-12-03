@@ -43,6 +43,15 @@ export function Home() {
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
 
+    ${loggedDays(s) === 0 && s.history.length === 0 && !s.settings.firstMealHintHidden && html`<div class="card tint mt16" style="padding:16px" role="status">
+      <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🍽️</span>
+        <div class="grow"><h3>Log your first meal</h3>
+          <div class="small" style="margin-top:4px">Tap the button and pick something you ate today. It takes about a minute.</div></div></div>
+      <div class="grid2 mt12">
+        <button class="btn" onClick=${() => nav.go('nutrition')}>Log a meal</button>
+        <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.firstMealHintHidden = true; })}>Not now</button>
+      </div>
+    </div>`}
     ${s.profile && !s.plan && !s.settings.planCardHidden && html`<div class="card tint mt16" style="padding:16px">
       <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🗓️</span>
         <div class="grow"><h3>Get your 4-week plan</h3>

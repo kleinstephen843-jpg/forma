@@ -346,3 +346,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: moved guide text to marketing/guides_data.py; build_guides.py now supports paragraphs + bullet lists. All 8 guides expanded (about 470-690 words, FAQ, doctor notes, cited sources). Still unlinked from the app.
 - Verified: screenshot at 390x844 reviewed, no console errors, no horizontal scroll, all tests/*.mjs pass.
 - Next: Phase 10 first-2-minutes Playwright test, Dynamic Type sweep. Owner items: none.
+
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: first-meal hint + first-minutes test
+- Did: Home card 'Log your first meal' (Log a meal / Not now) for brand-new profiles with nothing logged; tests/firstminutes.mjs (150% text, counts taps, 21 screenshots); sw v66.
+- Verified: reviewed Home hint and diary screenshots at 390x844; zero console errors; all tests pass.
+- Found: at 150% text the meal header macro line wraps awkwardly; queued for the Dynamic Type sweep.
+- Next: Dynamic Type sweep, jargon sweep. Owner items: none.
