@@ -6,6 +6,7 @@ import { lastError } from '../errors.js';
 import { signedIn } from '../account.js';
 import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
+import { storedCounts } from '../calc.js';
 import { buildBackup, parseBackup, photoSizeMB } from '../backup.js';
 import { allPhotos, putPhoto } from '../photos.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip } from '../ui.js';
@@ -113,6 +114,9 @@ export function Profile({ params = {} }) {
         ? html`<p>Your FORMA data is saved on this phone <b>and backed up to your FORMA account</b> (stored securely on FORMA’s server at Cloudflare) so you can use it on other devices. Progress photos stay only on this phone. You can delete your account any time in Profile.</p>`
         : html`<p>Everything in FORMA — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. If you create an account, a backup is also kept in your FORMA account.</p>`}
       <p>The exceptions: when you scan a meal with <b>FORMA Premium</b>, that photo goes through FORMA’s server to Anthropic’s Claude AI to be analyzed, and isn’t stored. Subscriptions are handled by Stripe, which keeps your email and payment details — FORMA never sees your card.</p>
+      ${(() => { const c = storedCounts(s); const row = (n, one, many) => html`<div class="row between" style="padding:8px 0"><span>${n === 1 ? one : many}</span><b>${n}</b></div>`;
+        return html`<div class="card flat" id="stored-counts" style="padding:4px 14px"><div class="eyebrow" style="padding:10px 0 0">What is saved on this phone</div>
+          ${row(c.foods, 'Food logged', 'Foods logged')}${row(c.workouts, 'Workout finished', 'Workouts finished')}${row(c.weighIns, 'Weigh-in', 'Weigh-ins')}${row(c.photos, 'Progress photo', 'Progress photos')}</div>`; })()}
       <p class="small">Because data lives on this phone, clearing your browser data or deleting the app removes it. Use <b>Back up & restore</b> now and then.</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Got it</button></${Sheet}>`}
     ${sheet === 'reset' && html`<${Confirm} title="Erase everything?" message="This permanently deletes your profile, diary, workouts, history and measurements from this phone. It cannot be undone."

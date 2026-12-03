@@ -276,3 +276,11 @@ export function sinceStarted(state, now = new Date()) {
   const firstDate = first.date || `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   return { firstDate, days, workouts: state.history.length, best };
 }
+
+// ---------- "What stays on your phone" (privacy made visible) ----------
+/** Counts of what is stored on this phone. Pure; never leaves the device. */
+export function storedCounts(state) {
+  const days = Object.values(state.diary || {});
+  const foods = days.reduce((n, d) => n + ['breakfast', 'lunch', 'dinner', 'snacks'].reduce((m, k) => m + ((d && d[k]) || []).length, 0), 0);
+  return { foods, workouts: (state.history || []).length, photos: (state.photos || []).length, weighIns: (state.weights || []).length };
+}
