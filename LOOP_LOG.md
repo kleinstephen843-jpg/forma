@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 1: shorter onboarding
+- Did: merged experience + activity into one skippable screen; one fewer tap. sw.js v71.
+- Verified: node --check, all tests/*.mjs pass (smoke updated), screenshot of merged step at 390x844 with 150% text looked fine.
+- Next: Phase 11 item 2 (contrast test). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 11: no duplicate lift row
 - Did: 'Look how far you've come' no longer repeats the biggest lift gain once 'Since you started' shows it. sw.js v70.
 - Verified: node --check, smoke, howfar and a11y tests pass.

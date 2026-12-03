@@ -74,8 +74,7 @@ const WHY = {
   focus: 'This helps us choose which exercises to show you first.',
   feeling: 'So we can set a pace that feels right for you.',
   trouble: 'So we can lean on gentler moves for anything that bothers you.',
-  experience: 'So your first workouts feel doable, not too easy or too hard.',
-  activity: 'Your daily movement changes how many calories your body uses.',
+  level: 'Experience keeps first workouts doable; daily movement changes how many calories your body uses.',
   equipment: 'So we only suggest moves you can do with what you have.',
   days: 'So your plan fits the days and time you really have.',
   diet: 'So the foods we suggest fit how you like to eat.',
@@ -170,16 +169,17 @@ export function Onboarding() {
           <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`,
     },
     {
-      key: 'experience', skip: true, valid: true, title: 'Your fitness experience',
-      render: () => EXPERIENCE.map((g) => html`<button class=${'option' + (f.experience === g.id ? ' on' : '')} onClick=${() => set('experience', g.id)}>
-        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
-        <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
-    },
-    {
-      key: 'activity', skip: true, valid: true, title: 'How active is a normal day?', sub: 'Not counting workouts.',
-      render: () => ACTIVITY.map((g, i) => html`<button class=${'option' + (f.activity === g.id ? ' on' : '')} onClick=${() => set('activity', g.id)}>
-        <span class="emoji">${['🛋️', '🚶‍♀️', '🧺', '🏃‍♀️'][i]}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
-        <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
+      key: 'level', skip: true, valid: true, title: 'A bit more about you', sub: 'Two quick ones. Skip if you like.',
+      render: () => html`
+        <h2 style="margin:0 0 8px">Your fitness experience</h2>
+        ${EXPERIENCE.map((g) => html`<button class=${'option' + (f.experience === g.id ? ' on' : '')} onClick=${() => set('experience', g.id)}>
+          <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+          <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`)}
+        <h2 style="margin:22px 0 4px">How active is a normal day?</h2>
+        <div class="small" style="margin-bottom:8px">Not counting workouts.</div>
+        ${ACTIVITY.map((g, i) => html`<button class=${'option' + (f.activity === g.id ? ' on' : '')} onClick=${() => set('activity', g.id)}>
+          <span class="emoji">${['🛋️', '🚶‍♀️', '🧺', '🏃‍♀️'][i]}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+          <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`)}`,
     },
     {
       key: 'equipment', skip: true, valid: f.equipment.length > 0, title: 'What equipment do you have?', sub: 'Choose all that apply.',

@@ -55,8 +55,7 @@ async function main() {
   await cont();
   await page.getByText('Your fitness experience').waitFor();
   check(await page.locator('.why').count() === 1, 'why-we-ask line shown');
-  await page.getByRole('button', { name: /Skip this one/ }).click(); // experience skipped
-  await page.getByRole('button', { name: /Skip this one/ }).click(); // activity skipped
+  await page.getByRole('button', { name: /Skip this one/ }).click(); // experience + activity skipped
   await page.getByRole('button', { name: /Skip this one/ }).click(); // equipment skipped
   for (let i = 0; i < 2; i++) await cont(); // days, diet
   check(await page.evaluate(() => true), 'quiz steps done');
