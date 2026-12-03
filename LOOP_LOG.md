@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: fourth rubric scoring
+All 26 tests/*.mjs pass. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
+1. First 2 minutes: 8 (still no stranger test). 2. Readable: 9. 3. Kind and plain: 9 (full wording sweep not done). 4. Trust: 9 (live billing unverified). 5. Habit loop: 8 (no evening nudge, iOS reminders unproven). 6. Progress: 9 (no best-week moment). 7. Content: 9 (few short routines). 8. Nutrition: 9 (scan allowance needs server). 9. Growth-ready: 7 (funnel/referral need server). 10. Rock solid: 9 (corrupt-data test missing).
+- Did: added Phase 13 (5 tasks) to ROADMAP.md. No app change, no sw bump.
+- Next: Phase 13 tasks. Owner items: Mom tries the first two minutes and sends notes; server redeploy unlocks items 8/9.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 12 item 4: what stays on your phone
 - Did: Profile > Privacy sheet now shows counts of foods, workouts, weigh-ins and photos saved on the phone (calc.storedCounts). tests/storedcounts.mjs. sw.js v77.
 - Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.

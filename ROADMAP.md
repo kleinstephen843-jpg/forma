@@ -235,7 +235,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   Cite sources. Docs only: don't change the app, sign up for anything or spend money.
 
 ## Phase 9: Forever loop (when every task above is checked)
-- [ ] Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+- [ ] (rescored 2026-12-03 four times; repeat when Phase 13 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
 ---
 
@@ -263,6 +263,13 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, sw v75: up to 3 saved meals above Recently logged in Add food > Search, 1 tap to add; tests/recentfoods.mjs) Item 8: make the saved-meals list reachable from the same Add food screen as recent foods (one tap to a saved meal), and test it.
 - [x] (done 2026-12-03, sw v76: js/data/why.js, 10 moves, shown as 'Why this move' on the exercise sheet; tests/why.mjs) Item 7: add a 1-line "why this move" note to the 10 most-used exercises (plain words, no medical claims) and guard it with a test.
 - [x] (done 2026-12-03, sw v77: counts card in the Privacy sheet via calc.storedCounts; tests/storedcounts.mjs) Item 4: add a Profile "What stays on your phone" summary that counts stored items (meals, workouts, photos) so privacy is visible, not just stated.
+
+## Phase 13: From the fourth rescore (2026-12-03)
+- [ ] Item 5 (habit loop): add a gentle "evening check-in" card on Home after 6pm (one line: water, food or a walk still to do today), dismissible for the day, with no guilt wording; test it.
+- [ ] Item 6 (progress): a "Best week so far" line on Progress (most workouts in a week, from existing logs via calc.js), shown only after 3 weeks of use; test it.
+- [ ] Item 7 (content): add 3 more gentle 10-minute "reset" routines (desk, bedtime, morning stiffness) as one-tap Quick workouts, each move with an easier version; guard with tests/gentle.mjs.
+- [ ] Item 3 (kind and plain): sweep all strings in js/ for words on the COPY.md banned list plus "failed", "missed", "behind"; reword kindly; add the words to the existing copy test.
+- [ ] Item 10 (rock solid): add a test that corrupts each localStorage key in turn (bad JSON, wrong types) and checks the app still loads with zero console errors and the 'unfold:v1' data is not overwritten.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: tests/contrast.mjs checks computed text/background contrast (AA) on all 5 tabs, light and dark. New text tokens --fat-text and --danger-text; --carbs-text and --peach-text darkened in light mode. Elements over gradients/images are skipped.
