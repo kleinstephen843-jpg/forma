@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: first-load measurement
+- Did: measured a cold first load at 390x844 with 4x CPU throttling (3 runs): ready 430-540 ms, first paint 90-140 ms, 55 files, 635 KB raw (113 KB of that is the two web fonts, which don't block rendering). Largest app files are nutrition.js and exercises.js at about 43 KB each. No offender worth fixing, so no app change and no sw bump. Left the welcome.html/guides offline-cache note for launch.
+- Verified: ran the measurement script; nothing in the repo changed besides docs.
+- Next: only [OWNER]/[REDEPLOY] items and the Phase 9 rescore remain. Owner items: collect Mom's feedback after a week; owner-run checks in server/GO_LIVE.md.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: gentle-option audit
 - Did: audited every exercise for an easier/chair option. All 71 have one in js/data/gentle.js, so no gaps. Added tests/gentle.mjs (every move has [how, cue], no stray entries, no banned words). No app change, so no sw bump.
 - Verified: tests/gentle.mjs passes.
