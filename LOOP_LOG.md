@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 5: reminders explainer
+- Did: 3-step 'Getting reminders on iPhone' list inside the Calendar reminders sheet (Home Screen, Add All, allow Calendar alerts). No sales copy. sw.js v73.
+- Verified: node --check, all tests pass, screenshot at 390x844 reviewed.
+- Next: Phase 11 item 8 (recently logged foods). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 2: contrast test
 - Did: added tests/contrast.mjs (AA on 5 tabs, light+dark); fixed 6 failing pairs (carbs/fat numbers, Erase all data, Premium eyebrow). sw.js v72.
 - Verified: all tests/*.mjs pass, zero console errors.

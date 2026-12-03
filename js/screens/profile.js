@@ -284,6 +284,12 @@ function CalendarSheet({ onClose }) {
         <label class="field mt12"><span>What time suits you?</span>
           <select class="input" value=${t} onChange=${(e) => setT(Number(e.target.value))}>${TIMES.map((x, i) => html`<option value=${i}>${timeLabel(x)}</option>`)}</select></label>
         <button class="btn block" onClick=${add}><${Icon} name="calendar" size=${18} /> Add to my calendar</button>
+        <h3 class="mt16" style="margin-bottom:8px">Getting reminders on iPhone</h3>
+        <ol class="small" style="padding-left:22px;margin:0;line-height:1.6">
+          <li>Keep FORMA handy: in Safari tap Share, then <b>Add to Home Screen</b>.</li>
+          <li>Tap <b>Add to my calendar</b> above, then <b>Add All</b> in the window that opens.</li>
+          <li>Let Calendar alert you: Settings, then Notifications, then Calendar, then turn on <b>Allow Notifications</b>.</li>
+        </ol>
         <p class="tiny mt12">You choose what to keep. Delete the events in Calendar any time. Nothing leaves your phone.</p>`
       : html`<p>You haven’t picked workout days yet. Choose them in the Planner, then come back here.</p>
         <button class="btn block" onClick=${() => { onClose(); nav.go('workouts', { tab: 'plan' }); }}>Open the Planner</button>`}
