@@ -235,7 +235,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   Cite sources. Docs only: don't change the app, sign up for anything or spend money.
 
 ## Phase 9: Forever loop (when every task above is checked)
-- [ ] (rescored 2026-12-03 eight times; repeat when Phase 17 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+- [ ] (rescored 2026-12-03 nine times; repeat when Phase 18 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
 ---
 
@@ -300,6 +300,14 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, sw v91: 8th program, library had 7, not 8) Item 7 (content): add a 9th library program for "Desk-worker reset" (4 weeks, 3 x 10 min, mobility and posture, chair options); update tests/library.mjs.
 - [x] (done 2026-12-03, sw v92: new "Under 200 calories" chip in the Protein ideas sheet, tests/proteinlight.mjs) Item 8 (nutrition): add a "Protein ideas under 200 calories" quick list to the protein tip on Nutrition, reusing existing foods data; test it.
 - [x] (done 2026-12-03, tests/interrupted.mjs, no app change needed: the workout, set values and rest timer all survive a reload and can be saved) Item 10 (rock solid): add a test that interrupts a workout mid-set (reload the page) and checks the in-progress workout is recoverable without data loss.
+
+## Phase 18: From the ninth rescore (2026-12-03)
+- [ ] Item 1 (first 2 minutes): add a one-line "Your first week" checklist card on Home for new profiles (log a meal, try a workout, add water) that ticks itself from existing logs and hides after 7 days; no sales copy; test it.
+- [ ] Item 2 (readable): extend tests/contrast.mjs and dynamictype.mjs to the Programs detail "Start" confirm, the player rest screen and the workout summary sheet.
+- [ ] Item 5 (habit loop): add a gentle Sunday "Plan your week" card on Home that opens the planner with this week's empty days highlighted; no guilt wording; test it.
+- [ ] Item 7 (content): add a 10th library program for "Pelvic floor and core, gently" (4 weeks, 3 x 10 min, using existing mobility moves with chair options); update tests/library.mjs.
+- [ ] Item 8 (nutrition): add a "Water-rich snacks" or fibre quick list next to Protein ideas, reusing foods data; test it.
+- [ ] Item 10 (rock solid): add a test that fills the browser storage quota (large photo blobs) and checks a friendly message appears instead of a silent save failure.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: index.html skips service-worker registration on exact 'localhost'/127.0.0.1, so tests/offline.mjs uses http://forma.localhost:PORT (a secure context that still registers the worker).

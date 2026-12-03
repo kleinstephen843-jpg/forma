@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: ninth rubric scoring
+tests/run-all.sh ALL PASS before scoring. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
+1. First 2 minutes: 9 (no first-week guidance after onboarding; still no stranger test). 2. Readable: 9 (player rest screen and summary sheet not in contrast/Dynamic Type tests). 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (no weekly planning prompt; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (no core/pelvic floor program). 8. Nutrition: 9 (only protein quick lists; scan allowance needs server). 9. Growth-ready: 8 (nothing seen by real traffic; wiring is launch-time). 10. Rock solid: 9 (storage-full behaviour untested).
+- Did: added Phase 18 (6 tasks) to ROADMAP.md. No app change, no sw bump.
+- Next: Phase 18 tasks. Owner items: Mom's first-two-minutes notes; redeploy unlocks 8/9.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 10: interrupted workout recovery
 - Did: tests/interrupted.mjs starts a workout, edits reps, completes a set, reloads mid-rest, checks the stored active workout is byte-identical, the player and rest screen return, then finishes and saves to history. No app change, no sw bump. Phase 17 is now complete.
 - Verified: new test passes; reviewed rest-timer and summary screenshots at 390x844. Full run-all.sh was ALL PASS earlier this run (before the last three small changes; those had targeted tests).
