@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 item 2: contrast and large text on more screens
+- Did: tests/contrast.mjs and tests/dynamictype.mjs now also check Programs, a program's detail and My workouts. Found and fixed out-of-month calendar days (contrast 1.79 light, 2.73 dark; now the muted text colour, lighter weight). sw.js v87.
+- Verified: node tests/contrast.mjs ok, node tests/dynamictype.mjs ok at 130% and 160%, run-all.sh; reviewed the 160% Programs and program-detail screenshots (wrap cleanly, no clipping).
+- Next: Phase 16 item 1 (skip-setup path). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 items 5 and 7
 - Did: Calendar reminders sheet now has three big one-tap time chips (Morning 9:00, Lunch 12:00, Evening 6:00), choice remembered in settings.reminderHour, dropdown kept for other times. Item 7 balance program already exists ('Better balance'), marked done with no change. sw.js v86.
 - Verified: node --check, tests/remindertime.mjs, run-all.sh; screenshot at 390x844 reviewed (chips 48px, selected state clear), zero console errors.

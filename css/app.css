@@ -341,7 +341,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
 .month-grid .h { font-size: 0.8125rem; color: var(--muted); font-weight: 700; padding: 4px 0; }
 .month-grid .c { aspect-ratio: 1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 0.875rem; font-weight: 600; }
-.month-grid .c.out { color: #C8C1B6; }
+.month-grid .c.out { color: var(--muted); font-weight: 400; }
 .month-grid .c.today { background: var(--sage-soft); color: var(--sage-d); }
 .month-grid .c.sel { background: var(--sage); color: #fff; }
 
@@ -478,7 +478,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   .bar, .conf i, .player .progress-dots i { background: #3C3730; }
   .notice.warn { background: #3B3220; color: #E9C77A; }
   .notice.err { background: var(--danger-soft); color: #F2A79E; }
-  .month-grid .c.out { color: #6D665B; }
+  .month-grid .c.out { color: var(--muted); }
   .set-row.active { background: #332D26; }
   .scan-photo, .photo-grid .ph, .compare .ph { background: #332F29; }
   .drop { border-color: #4A443B; }

@@ -11,13 +11,7 @@ p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pagee
 await p.addInitScript(() => { if (localStorage.getItem('unfold:v1')) return; localStorage.setItem('unfold:v1', JSON.stringify({ version: 1, profile: { name: 'Mom', units: 'imperial', sex: 'f', age: 58, heightCm: 165, weightKg: 70, goal: 'maintain', activity: 'light', createdAt: Date.now(), equipment: [] }, settings: { onboarded: true } })); });
 await p.goto('http://127.0.0.1:5195/'); await p.waitForTimeout(700);
 const bad = [];
-for (const scale of [1.3, 1.6]) {
-  await p.addStyleTag({ content: `html{font-size:${16 * scale}px !important}` }).catch(() => {});
-  await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
-  for (const tab of ['Home', 'Nutrition', 'Workouts', 'Progress', 'Profile']) {
-    const t = p.getByText(tab, { exact: true }).last(); if (await t.count()) { await t.click(); await p.waitForTimeout(400); } else bad.push(`${scale}x ${tab}: tab button not found`);
-    if (await p.getByText('FORMA needs a quick reload').count()) bad.push(`${scale}x ${tab}: crash screen shown`);
-    const r = await p.evaluate(() => {
+const checkLayout = () => {
       const out = []; const W = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth > W + 1) out.push('page scrolls sideways: ' + document.documentElement.scrollWidth);
       for (const e of document.querySelectorAll('body *')) {
@@ -29,10 +23,29 @@ for (const scale of [1.3, 1.6]) {
         if ((cs.overflow === 'hidden' || cs.overflowX === 'hidden') && cs.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2 && (e.innerText || '').trim()) out.push('clipped: ' + e.tagName + '.' + e.className + ' ' + (e.innerText || '').slice(0, 30));
       }
       return out;
-    });
+    };
+for (const scale of [1.3, 1.6]) {
+  await p.addStyleTag({ content: `html{font-size:${16 * scale}px !important}` }).catch(() => {});
+  await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
+  for (const tab of ['Home', 'Nutrition', 'Workouts', 'Progress', 'Profile']) {
+    const t = p.getByText(tab, { exact: true }).last(); if (await t.count()) { await t.click(); await p.waitForTimeout(400); } else bad.push(`${scale}x ${tab}: tab button not found`);
+    if (await p.getByText('FORMA needs a quick reload').count()) bad.push(`${scale}x ${tab}: crash screen shown`);
+    const r = await p.evaluate(checkLayout);
     r.forEach((x) => bad.push(`${scale}x ${tab}: ${x}`));
     if (shots) await p.screenshot({ path: `${shots}/dt-${scale}-${tab}.png` });
   }
+  // Programs sheet and a program's detail, at this text size
+  await p.getByText('Workouts', { exact: true }).last().click(); await p.waitForTimeout(300);
+  await p.getByText('Plan', { exact: true }).first().click(); await p.waitForTimeout(300);
+  await p.getByText('Programs', { exact: true }).first().click(); await p.waitForTimeout(600);
+  for (const [label, act] of [['Programs', null], ['Program detail', async () => { await p.getByText('Better balance').first().click(); await p.waitForTimeout(600); }]]) {
+    if (act) await act();
+    const r2 = await p.evaluate(checkLayout);
+    r2.forEach((x) => bad.push(`${scale}x ${label}: ${x}`));
+    if (shots) await p.screenshot({ path: `${shots}/dt-${scale}-${label.replace(' ', '')}.png` });
+  }
+  await p.reload(); await p.waitForTimeout(500);
+  await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
 }
 bad.forEach((x) => console.log('FAIL', x)); errs.forEach((x) => console.log('FAIL console', x));
 await b.close(); srv.kill();

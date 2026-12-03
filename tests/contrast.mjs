@@ -34,6 +34,17 @@ for (const scheme of ['light', 'dark']) {
     const t = p.getByText(tab, { exact: true }).last(); if (await t.count()) { await t.click(); await p.waitForTimeout(900); }
     (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} ${tab}: ${x}`));
   }
+  // Programs sheet, one program's detail, and the exercise sheet (opened from the Body map)
+  await p.getByText('Workouts', { exact: true }).last().click(); await p.waitForTimeout(500);
+  await p.getByText('Plan', { exact: true }).first().click(); await p.waitForTimeout(500);
+  await p.getByText('Programs', { exact: true }).first().click(); await p.waitForTimeout(900);
+  (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} Programs: ${x}`));
+  const prog = p.getByText('Better balance').first(); if (await prog.count()) { await prog.click(); await p.waitForTimeout(900); (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} Program detail: ${x}`)); }
+  await p.reload(); await p.waitForTimeout(900);
+  await p.getByText('Workouts', { exact: true }).last().click(); await p.waitForTimeout(500);
+  await p.getByText('Plan', { exact: true }).first().click(); await p.waitForTimeout(300);
+  await p.getByText('My workouts', { exact: true }).first().click(); await p.waitForTimeout(700);
+  (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} My workouts: ${x}`));
   await ctx.close();
 }
 bad.forEach((x) => console.log('FAIL', x)); errs.forEach((x) => console.log('FAIL console', x));
