@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: third rubric scoring
+Every other task is [OWNER]/[REDEPLOY] or launch-wiring (wait). All tests/*.mjs pass.
+1. First 2 minutes: 8 (unchanged; no stranger has tried it). 2. Readable: 9 (contrast + Dynamic Type tests now automated). 3. Kind and plain: 9. 4. Trust: 9 (live billing unverified). 5. Habit loop: 8 (iOS reminders unproven). 6. Progress: 9. 7. Content: 9. 8. Nutrition: 9 (recent foods added; scan allowance is [REDEPLOY]). 9. Growth-ready: 7 (funnel/referral need server). 10. Rock solid: 9.
+- Did: added Phase 12 (4 tasks) to ROADMAP.md. No app change, no sw bump.
+- Next: Phase 12 tasks. Owner items: Mom tries the first two minutes and sends notes; server redeploy unlocks items 8/9.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 8: recently logged foods
 - Did: Add food > Search now lists up to 6 recently logged foods before typing (tap food, tap Add = 2 taps). New tests/recentfoods.mjs. sw.js v74.
 - Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.
