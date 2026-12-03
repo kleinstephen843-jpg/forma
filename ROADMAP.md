@@ -297,7 +297,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Item 1 (first 2 minutes) (done 2026-12-03, sw v89): after "Skip setup", show a one-line Home hint "Using starter settings. Make them yours in Profile" with a "Personalise" button that opens the Profile basics; dismissible; test it.
 - [x] Item 2 (readable) (done 2026-12-03, tests only via tests/lib/sheets.mjs; no contrast or layout failures; Calendar sheet is checked in its empty state): extend tests/contrast.mjs and dynamictype.mjs to the exercise detail sheet, food search sheet and Calendar reminders sheet.
 - [x] (done 2026-12-03, sw v90: restDayStretchRoutine in welcomeback.js, player meta.noWarmup, tests/reststretch.mjs) Item 5 (habit loop): add a gentle "No workout today? Here is a 5-minute stretch" one-tap card on rest days that opens an existing mobility move set (no new stored fields); test it.
-- [ ] Item 7 (content): add a 9th library program for "Desk-worker reset" (4 weeks, 3 x 10 min, mobility and posture, chair options); update tests/library.mjs.
+- [x] (done 2026-12-03, sw v91: 8th program, library had 7, not 8) Item 7 (content): add a 9th library program for "Desk-worker reset" (4 weeks, 3 x 10 min, mobility and posture, chair options); update tests/library.mjs.
 - [ ] Item 8 (nutrition): add a "Protein ideas under 200 calories" quick list to the protein tip on Nutrition, reusing existing foods data; test it.
 - [ ] Item 10 (rock solid): add a test that interrupts a workout mid-set (reload the page) and checks the in-progress workout is recoverable without data loss.
 

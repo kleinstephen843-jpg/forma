@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 7: Desk-worker reset
+- Did: js/library.js now has 8 programs; "Desk-worker reset" (4 weeks, 3 days, 3 short chair/wall-friendly mobility moves per session). tests/library.mjs expects 8. sw.js v91. (Roadmap said 9th; library actually had 7.)
+- Verified: library, programs, contrast, dynamictype, copy, smoke tests pass; reviewed program detail screenshot at 390x844.
+- Next: Phase 17 item 8 (protein ideas under 200 calories), then item 10. Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 5: rest-day stretch
 - Did: Home Rest-day card has "Try a 5-minute stretch" (5 existing mobility moves, no warm-up, no new stored fields). startWorkout accepts meta.noWarmup. sw.js v90. tests/reststretch.mjs.
 - Verified: node --check, run-all.sh ALL PASS, reviewed Home and player screenshots at 390x844 (first showed an unwanted warm-up; fixed).

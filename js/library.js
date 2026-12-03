@@ -1,4 +1,4 @@
-// Program library: seven friendly multi-week programs built from the same moves as the plan generator.
+// Program library: eight friendly multi-week programs built from the same moves as the plan generator.
 // Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
@@ -47,6 +47,13 @@ export const PROGRAMS = [
       ['Back and shoulders', [L('seated-row', 'db-row', 'band-pull-apart'), L('wall-angels', 'reverse-fly'), L('chin-tuck'), L('superman', 'bird-dog'), L('chest-opener', 'cat-cow')]],
       ['Core and hips', [L('dead-bug', 'bird-dog'), L('glute-bridge', 'hip-thrust'), L('pelvic-tilt'), L('hip-flexor-stretch', 'childs-pose'), L('wall-stand', 'cat-cow')]],
       ['Whole body, tall', [L('sit-to-stand', 'goblet-squat'), L('standing-march', 'calf-raise'), L('single-leg-balance'), L('wall-angels', 'chest-opener', 'cat-cow'), L('childs-pose', 'cat-cow')]]] },
+  { id: 'desk', emoji: '🪑', name: 'Desk-worker reset', tag: 'Chair friendly', weeks: 4, days: 3, moves: 3, level: 'beginner', maxSets: 3,
+    intro: 'Four weeks of short sessions to undo a day of sitting: open your chest, ease your neck and hips, and wake up your legs. Mostly slow stretches and posture moves, and a chair is all you need.',
+    note: 'Three moves, three days a week. A chair or a wall is plenty.',
+    workouts: [
+      ['Open up', [L('chest-opener'), L('chin-tuck'), L('hip-flexor-stretch', 'calf-raise')]],
+      ['Neck, back and hips', [L('wall-angels'), L('cat-cow', 'heel-to-toe-walk'), L('hamstring-stretch', 'ankle-circles', 'standing-march')]],
+      ['Stand tall', [L('sit-to-stand', 'squat'), L('wall-stand', 'single-leg-balance'), L('thread-the-needle', 'glute-bridge', 'pelvic-tilt')]]] },
 ];
 
 export const programById = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));
