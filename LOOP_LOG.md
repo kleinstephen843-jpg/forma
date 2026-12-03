@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 15 item 10: one-command check
+- Did: tests/run-all.sh (node --check on every js file, then all tests/*.mjs, prints ALL PASS or counts). No app change, no sw bump.
+- Verified: prints ALL PASS.
+- Next: Phase 15 items 7, 4, 8. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: sixth rubric scoring
 All 29 tests/*.mjs pass. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
 1. First 2 minutes: 8 (expectation line added; still no stranger test). 2. Readable: 9. 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified; on-phone data list would help). 5. Habit loop: 9 (tomorrow peek added; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (6 programs; one walking-based program missing). 8. Nutrition: 9 (no one-tap repeat of yesterday; scan allowance needs server). 9. Growth-ready: 7 (/event, referral and scan allowance need redeploy). 10. Rock solid: 10 (corrupt-data and offline tests exist; one-command check would help runs).
