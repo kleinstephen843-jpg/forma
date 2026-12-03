@@ -17,6 +17,8 @@
 // Optional:
 //   DAILY_SCANS_PER_USER  (text, default 20)
 //   DAILY_SCANS_TOTAL     (text, default 400)   hard cap on your total AI spend per day
+//   EVENTS_ENABLED       (text, "true" to count anonymous funnel steps at /event; off by default)
+//   STATS_TOKEN          (secret) lets you read the counts at /stats; keep it to yourself
 //   RESEND_API_KEY + MAIL_FROM   turn on accounts (email-code sign-in and data sync); see "accounts" below
 // Binding: a KV namespace bound as  FORMA_KV
 
@@ -75,6 +77,8 @@ export default {
         case '/status': return json(await status(env, body));
         case '/portal': return json(await portal(env, body));
         case '/scan': return json(await scan(env, body));
+        case '/event': return json(await recordEvent(env, req, body));
+        case '/stats': return json(await eventStats(env, body));
         case '/auth/config': return json({ enabled: mailReady(env) });
         case '/auth/start': return json(await authStart(env, req, body));
         case '/auth/verify': return json(await authVerify(env, body));
@@ -277,6 +281,34 @@ async function limit(env, key, max, seconds) {
   const n = Number((await env.FORMA_KV.get(k)) || 0);
   if (n >= max) throw new HttpError(429, 'slow_down', 'Too many tries. Please wait a few minutes and try again.');
   await env.FORMA_KV.put(k, String(n + 1), { expirationTtl: seconds + 60 });
+}
+
+// ---------------------------------------------------------------- anonymous funnel counts
+// Off unless EVENTS_ENABLED=true. Stores only a count per step name per day: no ids, no IPs, no cookies.
+const EVENT_STEPS = ['landing_view', 'quiz_start', 'quiz_done', 'plan_seen', 'paywall_seen', 'trial_start', 'first_workout', 'day7_return'];
+async function recordEvent(env, req, body) {
+  if (String(env.EVENTS_ENABLED || '').toLowerCase() !== 'true') return { ok: false };
+  const step = String(body && body.step || '');
+  if (!EVENT_STEPS.includes(step)) throw new HttpError(400, 'bad_step', 'Unknown step.');
+  // A global (not per-person) cap keeps a flood from filling storage.
+  await limit(env, 'event', 5000, 3600);
+  const day = new Date().toISOString().slice(0, 10);
+  const k = 'ev:' + day + ':' + step;
+  const n = Number((await env.FORMA_KV.get(k)) || 0);
+  await env.FORMA_KV.put(k, String(n + 1), { expirationTtl: 60 * 60 * 24 * 120 });
+  return { ok: true };
+}
+async function eventStats(env, body) {
+  const tok = String(env.STATS_TOKEN || '');
+  if (tok.length < 16 || !body || body.token !== tok) throw new HttpError(403, 'forbidden', 'Not allowed.');
+  const days = Math.min(30, Math.max(1, Number(body.days) || 7));
+  const out = {};
+  for (let i = 0; i < days; i++) {
+    const day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    out[day] = {};
+    for (const step of EVENT_STEPS) out[day][step] = Number((await env.FORMA_KV.get('ev:' + day + ':' + step)) || 0);
+  }
+  return { days: out };
 }
 
 async function sendCodeEmail(env, to, code) {

@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 9 part 1: worker /event and /stats
+- Did: server/worker.js now has /event (counts anonymous step names per day, off unless EVENTS_ENABLED=true, global rate cap, 120-day expiry) and /stats (needs STATS_TOKEN). No ids, IPs or cookies stored. tests/events.mjs uses a fake KV. No app change, no sw bump.
+- Verified: node --check worker.js, tests/events.mjs passes, tests/run-all.sh ALL PASS.
+- Next: referral endpoint behind a flag (part 2). Owner items: at the next redeploy set EVENTS_ENABLED and STATS_TOKEN only if you want funnel counts.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 15: 7th program
 - Did: 'Stronger back and posture' (6 weeks, 3 days, 5 gentle moves each, no heavy lifting) added to js/library.js; tests/library.mjs now expects 7 programs and checks all equipment kits. sw.js v85.
 - Verified: node --check, tests/run-all.sh ALL PASS; Programs list screenshot at 390x844 reviewed, zero console errors.
