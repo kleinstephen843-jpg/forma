@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 3: Premium scope decision
+- Did: first unchecked allowed task was Phase 3 'decide what Premium includes' (Phases 0-8½ all checked). Wrote the free vs Premium split into the ROADMAP Decisions log and checked the task off. Docs only: no app change, no sw bump, nothing to redeploy.
+- Verified: checked js/config.js and premiumui.js so the scope matches what is live (purchases paused, no new sales copy added). No JS changed; no screenshots needed.
+- Next: Phase 3 'Paywall polish' is launch prep and hidden-only; [REDEPLOY] items are skipped per stage rules, so the next run likely takes Phase 7 'My week' card or the paywall config object. Owner items: none.
+
 ## Run — 2026-12-02 (UTC, hourly improver) — Cloud backup design doc
 - Did: wrote server/CLOUD_BACKUP.md (builds on existing account sync; on-phone encryption steps, optional photos, rejected alternatives, owner checklist, test plan). Docs only: no app or worker change, no sw bump needed. Checked off in ROADMAP + decision logged.
 - Verified: read worker sync code (limits, conflict logic) so the design matches it; no JS changed.
