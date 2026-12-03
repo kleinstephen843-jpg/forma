@@ -250,6 +250,14 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03: measured, no fix needed; numbers in LOOP_LOG.md. The offline-cache-at-launch note stays as a launch reminder in server/GO_LIVE.md terms) Item 10: measure and log first-load size and time on a throttled 4x CPU profile; fix the worst offender. Also add welcome.html and guides/ to the offline cache only when they get linked at launch.
 - [ ] Items 5 and 9: owner-run checks listed in server/GO_LIVE.md need the owner; [OWNER] collect Mom's feedback after one week of real use.
 
+## Phase 11: From the second rescore (2026-12-03)
+- [ ] Item 1: shorten onboarding with skips (currently 15 taps) by merging the two lightest optional steps into one screen; keep every Skip and re-run tests/firstminutes.mjs.
+- [ ] Item 2: run a WCAG contrast check (computed colors, light and dark) over every text/background pair on the 5 tabs and fix any under AA; add it as tests/contrast.mjs.
+- [ ] Item 5: a gentle in-app "reminders" explainer on Profile that shows what iPhone needs (add to Home Screen, allow calendar alerts) in 3 plain steps; no sales copy.
+- [ ] Item 6: stop duplicating the strongest-lift row (it now shows in both "Since you started" and "Look how far you've come"); show the stronger list only once.
+- [ ] Item 8: add 'recently logged' foods to the top of Add food search so repeat meals take 2 taps; test it.
+- [ ] Item 9/10: when launch nears, wire welcome.html and guides/ into sw.js SHELL and re-run tests (launch prep, keep unlinked until then).
+
 ## 📓 Decisions log (append here)
 - 2026-12-03: First-load measurement (Chromium, 4x CPU throttle, no network throttle, service worker blocked = true cold start): app ready ~430-540 ms, first paint ~90-140 ms, 55 files, ~635 KB raw of which ~113 KB is the two Google font files (loaded without blocking render). Biggest app files: nutrition.js 43 KB, exercises.js 42 KB, foods_more.js 30 KB. Not worth splitting; GitHub Pages gzips them. Re-measure if the food or exercise data doubles.
 - 2026-12-03: 'Since you started' (calc.js sinceStarted, pure) shows on Progress once the oldest workout is 30+ days old: start date, workouts, weeks, biggest lift gain. Old history entries may lack `date`, so it falls back to startedAt (the smoke test's old-data check caught this).

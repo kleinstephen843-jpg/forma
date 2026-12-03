@@ -1,5 +1,19 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: second rubric scoring
+Still no real stranger has used it, so scores stay honest, not generous.
+1. First 2 minutes: 8. Hint card and test exist (20 taps incl. 15 in onboarding); not yet tried by a new user.
+2. Readable and tappable: 9. Dynamic Type 130/160% sweep and aria-label audit pass; a contrast check over every pair is still not automated.
+3. Kind and plain: 9. Jargon sweep done (deficit, macros, P/C/F removed). Held at 9 until a real person reads it.
+4. Trust: 9. Unchanged; live billing and backup text unverified in production.
+5. Habit loop: 8. Reminders on iOS still unproven on a real phone.
+6. Progress she can feel: 9. 'Since you started' card added; needs months of real data to judge.
+7. Content depth: 9. Audit found all 71 moves have a gentle version, guarded by a test.
+8. Nutrition: 8. Repeat meals could be faster; scan allowance is [REDEPLOY].
+9. Growth-ready: 7. Unchanged; funnel/referral need the server.
+10. Rock solid: 9. Cold load ~0.45s at 4x CPU, all tests green; offline cache for welcome/guides waits for launch.
+- Next: Phase 11 added to ROADMAP.md (6 tasks). Owner items: Mom (or anyone new) tries the first two minutes and sends notes; collect feedback after a week.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: first-load measurement
 - Did: measured a cold first load at 390x844 with 4x CPU throttling (3 runs): ready 430-540 ms, first paint 90-140 ms, 55 files, 635 KB raw (113 KB of that is the two web fonts, which don't block rendering). Largest app files are nutrition.js and exercises.js at about 43 KB each. No offender worth fixing, so no app change and no sw bump. Left the welcome.html/guides offline-cache note for launch.
 - Verified: ran the measurement script; nothing in the repo changed besides docs.
