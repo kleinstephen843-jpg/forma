@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 1: onboarding expectation line
+- Did: welcome screen now says "about 2 minutes, and you can skip anything". sw.js v82.
+- Verified: node --check, all tests/*.mjs pass (firstminutes included). No layout change beyond a few words; screenshot not retaken.
+- Next: Phase 14 items 5, 10 (item 9 needs redeploy). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: fifth rubric scoring
 All 28 tests/*.mjs pass. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
 1. First 2 minutes: 8 (still no stranger test; Mom's notes needed). 2. Readable: 9 (contrast and Dynamic Type tests pass). 3. Kind and plain: 10 (copy sweep and banned-word test in place). 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (evening check-in added; iOS reminders unproven). 6. Progress: 10 (best week, since started, how far you've come). 7. Content: 9 (only 3 resets added; more programs would help). 8. Nutrition: 9 (scan allowance needs server). 9. Growth-ready: 7 (funnel/referral need redeploy). 10. Rock solid: 9 (offline smoke test missing).
