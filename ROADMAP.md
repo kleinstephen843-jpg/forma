@@ -265,7 +265,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, sw v77: counts card in the Privacy sheet via calc.storedCounts; tests/storedcounts.mjs) Item 4: add a Profile "What stays on your phone" summary that counts stored items (meals, workouts, photos) so privacy is visible, not just stated.
 
 ## Phase 13: From the fourth rescore (2026-12-03)
-- [ ] Item 5 (habit loop): add a gentle "evening check-in" card on Home after 6pm (one line: water, food or a walk still to do today), dismissible for the day, with no guilt wording; test it.
+- [x] Item 5 (habit loop): add a gentle "evening check-in" card on Home after 6pm (one line: water, food or a walk still to do today), dismissible for the day, with no guilt wording; test it. (done 2026-12-03)
 - [ ] Item 6 (progress): a "Best week so far" line on Progress (most workouts in a week, from existing logs via calc.js), shown only after 3 weeks of use; test it.
 - [ ] Item 7 (content): add 3 more gentle 10-minute "reset" routines (desk, bedtime, morning stiffness) as one-tap Quick workouts, each move with an easier version; guard with tests/gentle.mjs.
 - [ ] Item 3 (kind and plain): sweep all strings in js/ for words on the COPY.md banned list plus "failed", "missed", "behind"; reword kindly; add the words to the existing copy test.

@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 5: evening check-in
+- Did: eveningCheckin() in js/reminders.js; a kind "Evening check-in" card on Home from 6pm to 10pm listing what is still open (water, a meal, a walk), dismissible with "Not tonight", hidden for new users. Tests added to tests/reminders.mjs. sw.js v78.
+- Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 (7pm, faked clock) reviewed.
+- Next: Phase 13 items 6, 7, 3. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 10: corrupt-data test
 - Did: tests/corrupt.mjs feeds 5 kinds of bad 'unfold:v1' data; app loads with zero errors and leaves the stored data untouched. No app change.
 - Verified: node tests/corrupt.mjs passes; all earlier tests passed this run.

@@ -13,7 +13,7 @@ import { PlanSheet } from './getplan.js';
 import { useState } from '../lib.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
-import { todayNudge } from '../reminders.js';
+import { todayNudge, eveningCheckin } from '../reminders.js';
 import { welcomeBack, easyRestartRoutine } from '../welcomeback.js';
 
 export function Home() {
@@ -81,6 +81,16 @@ export function Home() {
         <div class="row" style="align-items:flex-start"><span style="font-size:1.5rem" aria-hidden="true">🌤️</span>
           <div class="grow"><b>${nudge.title}</b><div class="small">${nudge.text}</div></div></div>
         <button class="btn ghost sm mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.nudgeSeen = today; })}>Not today</button>
+      </div>`;
+    })()}
+
+    ${(() => {
+      if (welcomeBack(s, { doneToday: doneToday.length > 0 })) return null;
+      const ev = eveningCheckin(s, { today, hour: new Date().getHours(), doneToday: doneToday.length > 0 });
+      return ev && html`<div class="card tint mt16" style="padding:14px" role="status">
+        <div class="row" style="align-items:flex-start"><span style="font-size:1.5rem" aria-hidden="true">🌙</span>
+          <div class="grow"><b>${ev.title}</b><div class="small">${ev.text}</div></div></div>
+        <button class="btn ghost sm mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.eveningSeen = today; })}>Not tonight</button>
       </div>`;
     })()}
 

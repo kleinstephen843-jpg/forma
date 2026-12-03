@@ -61,3 +61,21 @@ export function todayNudge(state, { today, hour, routineToday, doneToday }) {
     text: hour >= 17 ? 'Evening is a lovely time to move. Even 10 minutes counts.' : 'Whenever you are ready today. Even 10 minutes counts.',
   };
 }
+
+/**
+ * Evening check-in: after 6pm, one gentle line about something still open today.
+ * Needs some history so brand-new users are left alone. Never guilt, always optional.
+ */
+export function eveningCheckin(state, { today, hour, doneToday, waterGoal = 8 }) {
+  if (state.settings?.eveningSeen === today) return null;
+  if (hour < 18 || hour >= 22) return null;
+  const used = (state.history?.length || 0) + Object.keys(state.diary || {}).length + Object.keys(state.water || {}).length;
+  if (!used) return null;
+  const open = [];
+  if ((state.water?.[today] || 0) < waterGoal) open.push('a glass of water');
+  if (!(state.diary?.[today] && Object.values(state.diary[today]).some((v) => (Array.isArray(v) ? v.length : v)))) open.push('logging a meal');
+  if (!doneToday) open.push('a short walk');
+  if (!open.length) return null;
+  const line = open.length === 1 ? open[0] : open.slice(0, -1).join(', ') + ' or ' + open[open.length - 1];
+  return { title: 'Evening check-in', text: `If you have a moment tonight: ${line}. Only if it feels good.`, open };
+}
