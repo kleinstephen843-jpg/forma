@@ -224,7 +224,8 @@ function SinceStarted({ units }) {
 function HowFar({ units }) {
   const s = useStore();
   const pair = photoPair(s.photos);
-  const wins = strengthHighlights(s.history, 4);
+  // The 'Since you started' card already shows her biggest lift gain, so don't list it twice.
+  const wins = strengthHighlights(s.history, 4).slice(sinceStarted(s)?.best ? 1 : 0);
   if (!pair && !wins.length) return null;
   return html`<div class="section-title"><h2>Look how far you've come</h2></div>
     <div class="card">

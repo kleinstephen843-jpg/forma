@@ -254,7 +254,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [ ] Item 1: shorten onboarding with skips (currently 15 taps) by merging the two lightest optional steps into one screen; keep every Skip and re-run tests/firstminutes.mjs.
 - [ ] Item 2: run a WCAG contrast check (computed colors, light and dark) over every text/background pair on the 5 tabs and fix any under AA; add it as tests/contrast.mjs.
 - [ ] Item 5: a gentle in-app "reminders" explainer on Profile that shows what iPhone needs (add to Home Screen, allow calendar alerts) in 3 plain steps; no sales copy.
-- [ ] Item 6: stop duplicating the strongest-lift row (it now shows in both "Since you started" and "Look how far you've come"); show the stronger list only once.
+- [x] (done 2026-12-03, sw v70) Item 6: stop duplicating the strongest-lift row (it now shows in both "Since you started" and "Look how far you've come"); show the stronger list only once.
 - [ ] Item 8: add 'recently logged' foods to the top of Add food search so repeat meals take 2 taps; test it.
 - [ ] Item 9/10: when launch nears, wire welcome.html and guides/ into sw.js SHELL and re-run tests (launch prep, keep unlinked until then).
 

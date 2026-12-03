@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 11: no duplicate lift row
+- Did: 'Look how far you've come' no longer repeats the biggest lift gain once 'Since you started' shows it. sw.js v70.
+- Verified: node --check, smoke, howfar and a11y tests pass.
+- Next: Phase 11 item 8 (recently logged foods). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: second rubric scoring
 Still no real stranger has used it, so scores stay honest, not generous.
 1. First 2 minutes: 8. Hint card and test exist (20 taps incl. 15 in onboarding); not yet tried by a new user.
