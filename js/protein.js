@@ -13,6 +13,7 @@ export function proteinIdeas(foods, group = 'all') {
     if (group === 'dairy') return f.category === 'Dairy & eggs';
     if (group === 'meat') return f.category === 'Meat & fish' && !plant(f);
     if (group === 'quick') return shake(f);
+    if (group === 'light') return f.calories <= 200;
     return true;
   });
   list.sort((a, b) => b.protein / b.calories - a.protein / a.calories);

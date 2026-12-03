@@ -8,6 +8,7 @@ ok(proteinIdeas(FOODS, 'plant').length >= 6, 'plant ideas');
 ok(proteinIdeas(FOODS, 'dairy').length >= 5, 'dairy ideas');
 ok(proteinIdeas(FOODS, 'meat').length >= 10, 'meat ideas');
 ok(proteinIdeas(FOODS, 'quick').length >= 5, 'quick ideas');
+const light = proteinIdeas(FOODS, 'light'); ok(light.length >= 10, 'light ideas ' + light.length); ok(light.every((f) => f.calories <= 200 && f.protein >= 8), 'light under 200 kcal');
 ok(/90 g/.test(proteinWhy(90)) && /After 50/.test(proteinWhy(90)), 'why text');
 ok(proteinHint(20, 90, 10, true) === null, 'morning silent');
 ok(proteinHint(20, 90, 18, false) === null, 'nothing logged silent');

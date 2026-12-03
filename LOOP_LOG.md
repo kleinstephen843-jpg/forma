@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 8: protein under 200 calories
+- Did: Protein ideas sheet gets an "Under 200 calories" chip (proteinIdeas group 'light', reuses foods data). sw.js v92. tests/proteinlight.mjs plus a case in tests/protein.mjs.
+- Verified: node --check, protein, proteinlight, copy, a11y, contrast, dynamictype pass; reviewed sheet screenshot at 390x844.
+- Next: Phase 17 item 10 (interrupt-workout recovery test). Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 7: Desk-worker reset
 - Did: js/library.js now has 8 programs; "Desk-worker reset" (4 weeks, 3 days, 3 short chair/wall-friendly mobility moves per session). tests/library.mjs expects 8. sw.js v91. (Roadmap said 9th; library actually had 7.)
 - Verified: library, programs, contrast, dynamictype, copy, smoke tests pass; reviewed program detail screenshot at 390x844.

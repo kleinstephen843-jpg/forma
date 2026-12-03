@@ -331,7 +331,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
 }
 
 // ---------- Protein ideas ----------
-const IDEA_GROUPS = [['all', 'All'], ['quick', 'Quick'], ['dairy', 'Dairy, eggs'], ['meat', 'Meat, fish'], ['plant', 'Plants']];
+const IDEA_GROUPS = [['all', 'All'], ['quick', 'Quick'], ['light', 'Under 200 calories'], ['dairy', 'Dairy, eggs'], ['meat', 'Meat, fish'], ['plant', 'Plants']];
 function IdeasSheet({ date, meal, target, onClose }) {
   const [group, setGroup] = useState('all');
   const [picked, setPicked] = useState(null);
