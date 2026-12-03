@@ -133,6 +133,7 @@ export function completedOn(state, dateStr) {
 export function workoutStreakWeeks(state) {
   // consecutive weeks (ending this week or last) with at least one workout
   const weeks = new Set(state.history.map((h) => ymd(startOfWeek(new Date(h.startedAt)))));
+  for (const a of state.activities || []) if (a.date) weeks.add(ymd(startOfWeek(parseYmd(a.date))));
   let wk = startOfWeek(new Date());
   if (!weeks.has(ymd(wk))) wk = addDays(wk, -7);
   let n = 0;
@@ -161,6 +162,7 @@ export function personalRecords(history) {
 export function showedUpDates(state) {
   const set = new Set();
   for (const h of state.history || []) if (h.date) set.add(h.date);
+  for (const a of state.activities || []) if (a.date) set.add(a.date);
   for (const [d, day] of Object.entries(state.diary || {})) if (day && dayTotals(day).calories > 0) set.add(d);
   for (const [d, n] of Object.entries(state.water || {})) if (n > 0) set.add(d);
   return set;
@@ -197,6 +199,7 @@ export function activeWeeksStreak(state, now = new Date()) {
   const cnt = {};
   for (const ds of set) { const k = ymd(startOfWeek(parseYmd(ds))); cnt[k] = (cnt[k] || 0) + 1; }
   const wkW = new Set(state.history.map((h) => ymd(startOfWeek(new Date(h.startedAt)))));
+  for (const a of state.activities || []) if (a.date) wkW.add(ymd(startOfWeek(parseYmd(a.date))));
   const ok = (k) => (cnt[k] || 0) >= 3 || wkW.has(k);
   let wk = startOfWeek(now);
   if (!ok(ymd(wk))) wk = addDays(wk, -7);
@@ -232,13 +235,15 @@ export function weeklyRecap(state, now = new Date()) {
   }
   const wins = Object.entries(wk).filter(([id, v]) => before[id] && v.weight > before[id].weight)
     .map(([id, v]) => ({ exId: id, name: v.name, gainKg: v.weight - before[id].weight }));
+  const acts = (state.activities || []).filter((x) => inWeek(x.date));
   const minutes = Math.round(hist.reduce((n, h) => n + (h.durationSec || 0), 0) / 60);
   let tip;
-  if (!hist.length) tip = 'This week, how about one short workout? Ten easy minutes is plenty.';
+  if (!hist.length && acts.length) tip = 'You kept moving with other activity. That counts. A short workout this week would be lovely too.';
+  else if (!hist.length) tip = 'This week, how about one short workout? Ten easy minutes is plenty.';
   else if (proteinDays < 3 && days.some((d) => state.diary?.[d])) tip = 'A little protein at each meal helps. Eggs, yogurt or beans are easy ideas.';
   else if (hist.length >= 3) tip = 'Lovely rhythm. Keep this week just as friendly.';
   else tip = 'Keep it gentle this week. One more workout than last time is a great goal.';
-  return { weekStart: a, workouts: hist.length, minutes, proteinDays, waterDays, showed, wins, tip };
+  return { weekStart: a, workouts: hist.length, minutes, activities: acts.length, activityMinutes: acts.reduce((n, x) => n + x.minutes, 0), proteinDays, waterDays, showed, wins, tip };
 }
 
 // ---------- "Look how far you've come" ----------

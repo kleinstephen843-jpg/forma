@@ -2,7 +2,7 @@
 // Private by default: no weight, no food, no photos. Only counts, streak and the FORMA name.
 import { byId } from './data/exercises.js';
 import { VIEW_MUSCLES, bodyShapes } from './anatomy.js';
-import { startOfWeek, activeWeeksStreak } from './calc.js';
+import { startOfWeek, activeWeeksStreak, ymd as ymdOf } from './calc.js';
 
 /** Muscles trained since Monday (primary = strong glow, secondary = soft), plus counts. Pure. */
 export function weekSummary(state, now = new Date()) {
@@ -20,7 +20,10 @@ export function weekSummary(state, now = new Date()) {
     }
   }
   secondary.forEach((m) => primary.has(m) && secondary.delete(m));
-  return { workouts: hist.length, minutes, primary: [...primary], secondary: [...secondary], streak: activeWeeksStreak(state, now) };
+  const a0 = ymdOf(new Date(start)), a1 = ymdOf(new Date(end - 1));
+  const acts = (state.activities || []).filter((x) => x.date >= a0 && x.date <= a1);
+  minutes += acts.reduce((n, x) => n + x.minutes, 0);
+  return { workouts: hist.length, activities: acts.length, minutes, primary: [...primary], secondary: [...secondary], streak: activeWeeksStreak(state, now) };
 }
 
 const W = 1080, H = 1350;
@@ -47,10 +50,11 @@ export function drawWeekCard(canvas, sum) {
   ctx.textAlign = 'center'; ctx.fillStyle = '#2F4A3F';
   ctx.font = '700 64px Georgia, serif'; ctx.fillText('My week', W / 2, 110);
   ctx.font = '400 34px system-ui, sans-serif'; ctx.fillStyle = '#5F7A6E';
-  ctx.fillText(sum.workouts ? 'Getting stronger, my way' : 'A fresh week, at my own pace', W / 2, 160);
+  ctx.fillText(sum.workouts || sum.activities ? 'Getting stronger, my way' : 'A fresh week, at my own pace', W / 2, 160);
   const sc = 2.05;
   figure(ctx, 'front', 150, 215, sc, sum); figure(ctx, 'back', 560, 215, sc, sum);
   const stats = [[sum.workouts, sum.workouts === 1 ? 'workout' : 'workouts']];
+  if (sum.activities) stats.push([sum.activities, sum.activities === 1 ? 'walk or activity' : 'walks and activities']);
   if (sum.minutes) stats.push([sum.minutes, 'minutes']);
   if (sum.streak > 1) stats.push([sum.streak, 'week streak']);
   const gap = W / (stats.length + 1);

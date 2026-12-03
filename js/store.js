@@ -24,6 +24,7 @@ function defaults() {
     routines: [],             // saved workouts
     schedule: { weekly: {}, dates: {} }, // weekly: dow(0-6) -> routineId ; dates: ymd -> routineId | 'rest'
     history: [],              // completed workouts
+    activities: [],           // walks and other activity: { id, date, type, minutes, felt?, startedAt }
     weights: [],              // { date, kg }
     measurements: [],         // { id, date, waist, hips, chest, arm, thigh } in cm
     photos: [],               // { id, date, note } (image blob kept in IndexedDB)

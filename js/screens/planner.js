@@ -8,6 +8,8 @@ import {
 } from '../calc.js';
 import { startWorkout } from './player.js';
 import { repeatPlanFromPlanTab } from '../sundayplan.js';
+import { ActivitySheet } from './activity.js';
+import { typeOf, activitiesOn } from '../activities.js';
 
 export function Planner({ date: initial, highlight = [] }) {
   const s = useStore();
@@ -16,6 +18,7 @@ export function Planner({ date: initial, highlight = [] }) {
   const [month, setMonth] = useState(() => { const d = parseYmd(initial || today); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const [weekly, setWeekly] = useState(false);
   const [hist, setHist] = useState(null);
+  const [actEdit, setActEdit] = useState(null);
 
   const first = new Date(month);
   const offset = (first.getDay() + 6) % 7; // Monday start
@@ -60,6 +63,9 @@ export function Planner({ date: initial, highlight = [] }) {
       ${selDone.map((h) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setHist(h)}>
         <span class="thumb"><${Icon} name="check" stroke=${2.5} /></span>
         <div class="grow"><b>${h.name}</b><div class="tiny">Completed · ${fmtDuration(h.durationSec)} · ${h.totalSets} sets</div></div><${Icon} name="right" size=${18} /></button>`)}
+      ${activitiesOn(s, sel).map((a) => html`<button class="list-item act-row" style="width:100%;text-align:left" onClick=${() => setActEdit(a.id)}>
+        <span class="thumb peach" style="font-size:1.25rem">${typeOf(a.type).emoji}</span>
+        <div class="grow"><b>${typeOf(a.type).label}</b><div class="tiny">${a.minutes} min${a.felt ? ' · ' + ({ easy: 'felt easy', good: 'felt just right', tough: 'felt tough' })[a.felt] : ''}</div></div><${Icon} name="right" size=${18} /></button>`)}
       ${!selDone.length && html`<h3 class="mt8">${selRoutine ? selRoutine.name : 'Rest day'}</h3>
         <div class="small">${selRoutine ? `${selRoutine.exercises.length} exercises${override ? ' · just this day' : ' · weekly'}` : 'No workout planned'}</div>`}
       <label class="field mt12" style="margin-bottom:0"><span>Plan for this day</span>
@@ -86,16 +92,22 @@ export function Planner({ date: initial, highlight = [] }) {
         <div class="grow"><b>${u.r.name}</b><div class="tiny">${u.d === today ? 'Today' : fmtDate(u.d)}</div></div><${Icon} name="right" size=${18} /></button>`)}
     </div>
 
-    <div class="section-title"><h2>History</h2><span class="small">${s.history.length} workouts</span></div>
+    <div class="section-title"><h2>History</h2><span class="small">${s.history.length} workouts${(s.activities || []).length ? ` · ${s.activities.length} other` : ""}</span></div>
     <div class="card" style="padding:6px 16px">
-      ${!s.history.length && html`<${Empty} emoji="📖" action="Find a workout" onAction=${() => nav.go('workouts')}>Completed workouts will appear here.<//>`}
-      ${[...s.history].reverse().slice(0, 15).map((h) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setHist(h)}>
-        <span class="thumb"><${Icon} name="dumbbell" size=${20} /></span>
-        <div class="grow"><b>${h.name}</b><div class="tiny">${fmtDate(h.date)} · ${fmtDuration(h.durationSec)} · ${h.totalSets} sets</div></div>
-        ${h.prs?.length > 0 && html`<span class="tag gold">🏆 ${h.prs.length}</span>`}</button>`)}
+      ${!s.history.length && !(s.activities || []).length && html`<${Empty} emoji="📖" action="Find a workout" onAction=${() => nav.go('workouts')}>Completed workouts will appear here.<//>`}
+      ${[...s.history.map((h) => ({ h, date: h.date, t: h.startedAt || 0 })), ...(s.activities || []).map((a) => ({ a, date: a.date, t: a.startedAt || 0 }))]
+        .sort((x, y) => y.date.localeCompare(x.date) || y.t - x.t).slice(0, 15).map((it) => it.a
+        ? html`<button class="list-item act-row" style="width:100%;text-align:left" onClick=${() => setActEdit(it.a.id)}>
+            <span class="thumb peach" style="font-size:1.25rem">${typeOf(it.a.type).emoji}</span>
+            <div class="grow"><b>${typeOf(it.a.type).label}</b><div class="tiny">${fmtDate(it.a.date)} · ${it.a.minutes} min</div></div><${Icon} name="right" size=${18} /></button>`
+        : html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setHist(it.h)}>
+            <span class="thumb"><${Icon} name="dumbbell" size=${20} /></span>
+            <div class="grow"><b>${it.h.name}</b><div class="tiny">${fmtDate(it.h.date)} · ${fmtDuration(it.h.durationSec)} · ${it.h.totalSets} sets</div></div>
+            ${it.h.prs?.length > 0 && html`<span class="tag gold">🏆 ${it.h.prs.length}</span>`}</button>`)}
     </div>
 
     ${weekly && html`<${WeeklySheet} onClose=${() => setWeekly(false)} />`}
+    ${actEdit && html`<${ActivitySheet} editId=${actEdit} onClose=${() => setActEdit(null)} />`}
     ${hist && html`<${HistorySheet} h=${hist} onClose=${() => setHist(null)} />`}
   </div>`;
 }

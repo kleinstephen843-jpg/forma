@@ -16,11 +16,13 @@ import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
 import { firstWeek } from '../firstweek.js';
 import { sundayPlan } from '../sundayplan.js';
+import { ActivitySheet } from './activity.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 
 export function Home() {
   const s = useStore();
   const [planOpen, setPlanOpen] = useState(false);
+  const [actOpen, setActOpen] = useState(false);
   const today = ymd();
   const t = currentTargets(s);
   const tot = dayTotals(s.diary[today]);
@@ -39,7 +41,7 @@ export function Home() {
   const units = s.profile.units;
   const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
   const wk = startOfWeek(new Date());
-  const weekDone = s.history.filter((h) => new Date(h.startedAt) >= wk).length;
+  const weekDone = s.history.filter((h) => new Date(h.startedAt) >= wk).length + (s.activities || []).filter((x) => x.date >= ymd(wk)).length;
   const weekPlanned = [0, 1, 2, 3, 4, 5, 6].filter((i) => workoutForDate(s, ymd(addDays(wk, i)))).length;
 
   return html`<div class="screen">
@@ -100,6 +102,7 @@ export function Home() {
       </div>
     </div>`}
     ${planOpen && html`<${PlanSheet} onClose=${() => setPlanOpen(false)} />`}
+    ${actOpen && html`<${ActivitySheet} onClose=${() => setActOpen(false)} />`}
 
     ${(() => {
       const wb = welcomeBack(s, { doneToday: doneToday.length > 0 });
@@ -197,7 +200,8 @@ export function Home() {
             <div class="grid2 mt16">
               <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>
               <button class="btn secondary sm" onClick=${() => nav.go('workouts', { tab: 'mine' })}>My workouts</button>
-            </div></div>`}
+            </div>
+            <button class="btn secondary block mt8" id="log-activity-home" style="min-height:48px" onClick=${() => setActOpen(true)}>🚶 Log a walk or other activity</button></div>`}
 
     <!-- This week -->
     <div class="section-title"><h2>This week</h2><span class="small">${weekDone} of ${weekPlanned || '—'} done</span></div>
@@ -261,6 +265,7 @@ function Recap({ s }) {
     <h3>Last week, nicely done 🌿</h3>
     <div class="mt8">
       ${r.workouts ? line('💪', `${r.workouts} ${r.workouts === 1 ? 'workout' : 'workouts'}${r.minutes ? `, ${r.minutes} minutes moving` : ''}`) : line('💪', 'A rest week for workouts, and that is okay')}
+      ${r.activities > 0 && line('🚶', `${r.activities} ${r.activities === 1 ? 'walk or activity' : 'walks and activities'}, ${r.activityMinutes} minutes`)}
       ${r.proteinDays ? line('🥚', `Protein goal reached on ${r.proteinDays} ${r.proteinDays === 1 ? 'day' : 'days'}`) : null}
       ${r.waterDays ? line('💧', `Water logged on ${r.waterDays} ${r.waterDays === 1 ? 'day' : 'days'}`) : null}
       ${r.wins.slice(0, 2).map((w) => line('⭐', `${w.name} up ${weightOut(w.gainKg, units)} ${wUnit(units)}!`))}

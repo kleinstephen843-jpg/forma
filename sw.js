@@ -1,5 +1,5 @@
 // FORMA service worker: offline app shell + runtime cache for CDN libraries.
-const VERSION = 'forma-v105';
+const VERSION = 'forma-v106';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './privacy.html', './terms.html',
   './js/app.js', './js/source.js', './js/errors.js', './js/lib.js', './js/vendor/preact-htm.js', './js/nav.js', './js/store.js', './js/calc.js', './js/ui.js', './js/charts.js',
@@ -8,7 +8,7 @@ const SHELL = [
   './js/data/exercises.js', './js/data/foods.js', './js/data/foods_more.js', './js/data/foods_extra.js',
   './js/screens/onboarding.js', './js/screens/getplan.js', './js/screens/programs.js', './js/screens/basics.js', './js/screens/home.js', './js/screens/nutrition.js',
   './js/screens/workouts.js', './js/screens/planner.js', './js/screens/player.js',
-  './js/screens/progress.js', './js/screens/profile.js',
+  './js/screens/progress.js', './js/screens/profile.js', './js/activities.js', './js/screens/activity.js',
   './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
 ];
 

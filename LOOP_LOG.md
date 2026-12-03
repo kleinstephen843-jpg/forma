@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 2: Log other activity
+New js/activities.js (pure: types, cleanActivity validation, totals), js/screens/activity.js (sheet: type chips, minutes + quick chips, today/yesterday, how it felt, edit, delete with confirm, recent list). Entry on Home rest-day card and Workouts > Plan. Counts in showed-up days, week streak, weekly recap, My week card, Progress bars, Home week count; rows with own icon in Plan history and selected day. New tests/activity.mjs (validation, counts, UI log/edit/delete, zero console errors). Screenshots reviewed: sheet and plan tab clean, 48px targets. Also earlier this run: Short on time program and Plan-tab repeat button (Phase 20 tasks 1-2). Verified: backup/homestack/weekcard/recap/streaks/library/offline/smoke/dynamictype pass. sw forma-v106 (new files in SHELL).
+Next: Fix a past workout (19½ task 3). Owner items: unchanged.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 1: screen awake + chime + Sounds switch
 New js/awake.js: Screen Wake Lock held while the player is open (re-acquired when the app returns to view, released on exit, skipped silently if unsupported); soft two-note sine chime from a shared AudioContext that is created/resumed on the first tap (iOS rule) plus vibration; Profile "Sounds" switch (settings.noSounds, default on). Warm-up/cool-down timers and rest end share it. tests/awake.mjs (mock wakeLock, audio unlock, release). Profile screenshot reviewed. sw.js forma-v104. Next: Log other activity.
 

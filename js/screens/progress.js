@@ -33,7 +33,7 @@ export function Progress({ params = {} }) {
   const wk0 = startOfWeek(new Date());
   const weeks = Array.from({ length: 8 }, (_, i) => {
     const start = addDays(wk0, (i - 7) * 7), end = addDays(start, 7);
-    const n = s.history.filter((h) => h.startedAt >= start.getTime() && h.startedAt < end.getTime()).length;
+    const n = s.history.filter((h) => h.startedAt >= start.getTime() && h.startedAt < end.getTime()).length + (s.activities || []).filter((x) => x.date >= ymd(start) && x.date < ymd(end)).length;
     return { label: `${start.getMonth() + 1}/${start.getDate()}`, value: n };
   });
   const plannedPerWeek = Object.keys(s.schedule.weekly).length || null;
