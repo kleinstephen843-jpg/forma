@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: seventh rubric scoring
+tests/run-all.sh ALL PASS before scoring. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
+1. First 2 minutes: 8 (no stranger has tried it; Mom's notes needed). 2. Readable: 9 (Dynamic Type and contrast tests cover the 5 tabs, not yet Programs/Library sheets). 3. Kind and plain: 10 (copy test). 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (reminder time is not yet a one-tap choice; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (7 programs; balance program missing). 8. Nutrition: 9 (scan allowance needs server). 9. Growth-ready: 8 (pages, guides, kit, worker endpoints built; app wiring is REDEPLOY and nothing seen by real traffic). 10. Rock solid: 9 (no big-data performance test).
+- Did: added Phase 16 (5 tasks) to ROADMAP.md. No app change, no sw bump.
+- Next: Phase 16 tasks. Owner items: Mom tries the first two minutes and sends notes; redeploy unlocks items 8/9.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 9 part 2: friend codes in the worker
 - Did: /referral/create (members only, max 3 codes each) and /referral/use (one-time) in server/worker.js, off unless REFERRALS_ENABLED=true. tests/referral.mjs with fake KV. No app change, no sw bump.
 - Verified: node --check, tests/referral.mjs, tests/run-all.sh.
