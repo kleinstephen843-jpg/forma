@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19 task 3: Seated strength program
+10th library program (4 weeks, 3 x ~12 min), chair-friendly whitelist, dumbbell/band moves used when she has them and chair/mobility moves otherwise. tests/library.mjs (10 programs, 185 checks incl. seated-only moves) pass, copy and programs pass. Screenshot of the detail sheet reviewed. sw.js forma-v101. Next: lower sodium list, IndexedDB corruption test.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19 task 2: repeat last week's plan
 Sunday card now offers "Repeat last week's plan (N workouts)" when the last 7 days had workouts of routines that still exist; places them on the same weekday next week, only on open days, then hides the card. tests/sundayplan.mjs extended (mapping, deleted routine ignored, busy day kept, tap target, schedule saved). Screenshot reviewed. sw.js forma-v100. Next: seated strength, lower sodium list, IndexedDB test.
 

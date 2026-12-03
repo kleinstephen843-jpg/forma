@@ -5,7 +5,7 @@ import { byId, hasEquipment } from '../js/data/exercises.js';
 let bad = 0;
 const t = (ok, m) => { if (!ok) { bad++; console.error('✗', m); } else console.log('✓', m); };
 const all = (p) => p.weeks.flatMap((w) => w.workouts.flatMap((x) => x.exercises));
-t(PROGRAMS.length === 9, 'nine programs');
+t(PROGRAMS.length === 10, 'ten programs');
 const kits = [['none'], ['none', 'mat', 'chair'], ['dumbbells', 'bands', 'mat', 'bench', 'chair', 'step']];
 for (const pr of PROGRAMS) for (const eq of kits) {
   const p = buildLibraryProgram(pr.id, { equipment: eq });
@@ -17,8 +17,12 @@ for (const pr of PROGRAMS) for (const eq of kits) {
   t(all(p).every((x) => byId[x.exId] && x.sets >= 1 && x.reps >= 6 && x.rest >= 0), `${tag}: valid moves`);
   t(all(p).every((x) => hasEquipment(byId[x.exId], eq)), `${tag}: only equipment she has`);
   const ids = p.weeks[0].workouts.flatMap((w) => w.exercises.map((x) => x.exId));
-  t(new Set(ids).size === ids.length, `${tag}: no repeats in a week`);
+  if (!pr.seated) t(new Set(ids).size === ids.length, `${tag}: no repeats in a week`);
 }
+const sea = buildLibraryProgram('seated', { equipment: ['none', 'mat', 'chair'] });
+const STANDING = ['squat', 'lunge', 'plank', 'bird-dog', 'dead-bug', 'glute-bridge', 'wall-stand', 'single-leg-balance', 'standing-march', 'heel-to-toe-walk', 'childs-pose'];
+t(all(sea).every((x) => PROGRAMS.find((q) => q.id === 'seated').only.includes(x.exId)) && all(sea).every((x) => !STANDING.includes(x.exId)), 'seated program has only chair-friendly moves');
+t(new Set(sea.weeks[0].workouts.map((w) => w.exercises.map((x) => x.exId).join())).size === 3, 'seated: three different workouts');
 const j = buildLibraryProgram('joints', { equipment: ['none', 'mat', 'chair'] });
 t(all(j).every((x) => !AVOID.knees.includes(x.exId) && !AVOID.wrists.includes(x.exId)), 'joints avoids knee and wrist moves');
 const sh = buildLibraryProgram('strong50', { equipment: ['dumbbells'], trouble: ['shoulders'] });

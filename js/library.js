@@ -1,4 +1,4 @@
-// Program library: nine friendly multi-week programs built from the same moves as the plan generator.
+// Program library: ten friendly multi-week programs built from the same moves as the plan generator.
 // Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
@@ -61,6 +61,14 @@ export const PROGRAMS = [
       ['Breathe and lift', [L('pelvic-floor-lift', 'pelvic-tilt', 'wall-stand'), L('pelvic-tilt', 'standing-march'), L('glute-bridge', 'sit-to-stand'), L('cat-cow', 'childs-pose', 'ankle-circles')]],
       ['Steady core', [L('dead-bug', 'bird-dog', 'standing-march'), L('pelvic-floor-lift', 'wall-stand', 'chest-opener'), L('clamshell', 'calf-raise', 'sit-to-stand'), L('childs-pose', 'cat-cow', 'ankle-circles')]],
       ['Stand tall', [L('wall-stand', 'standing-march', 'chest-opener'), L('sit-to-stand', 'squat'), L('pelvic-tilt', 'pelvic-floor-lift', 'hamstring-stretch', 'chest-opener'), L('childs-pose', 'cat-cow', 'ankle-circles')]]] },
+  { id: 'seated', emoji: '🪑', name: 'Seated strength', tag: 'Chair only', weeks: 4, days: 3, moves: 4, level: 'beginner', maxSets: 3, seated: true,
+    only: ['sit-to-stand', 'calf-raise', 'cat-cow', 'chest-opener', 'pelvic-floor-lift', 'pelvic-tilt', 'hamstring-stretch', 'ankle-circles', 'shoulder-press', 'lateral-raise', 'bicep-curl', 'hammer-curl', 'reverse-fly', 'band-pull-apart'],
+    intro: 'Four weeks of strength you can do from a sturdy chair: legs, arms, shoulders and posture. Light dumbbells or a band make it stronger, and without them you still get a good, steady workout.',
+    note: 'Sit tall on a sturdy chair, feet flat. Everything here is seated or done holding the chair. Stop if anything feels uncomfortable.',
+    workouts: [
+      ['Legs and balance', [L('sit-to-stand', 'calf-raise'), L('calf-raise', 'ankle-circles'), L('hamstring-stretch', 'ankle-circles'), L('pelvic-tilt', 'cat-cow')]],
+      ['Arms and shoulders', [L('shoulder-press', 'chest-opener'), L('bicep-curl', 'cat-cow'), L('reverse-fly', 'band-pull-apart', 'pelvic-floor-lift'), L('chest-opener', 'pelvic-tilt', 'ankle-circles')]],
+      ['Whole body, seated', [L('sit-to-stand', 'calf-raise'), L('hammer-curl', 'pelvic-floor-lift', 'cat-cow'), L('lateral-raise', 'chest-opener', 'pelvic-tilt'), L('hamstring-stretch', 'ankle-circles')]]] },
 ];
 
 export const programById = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));
@@ -79,6 +87,7 @@ export function buildLibraryProgram(id, profile = {}) {
   if (!prog) return null;
   const owned = profile.equipment && profile.equipment.length ? profile.equipment : ['none'];
   const avoid = avoidSet({ trouble: [...new Set([...(profile.trouble || []), ...(prog.avoid || [])])] });
+  if (prog.only) for (const e of EXERCISES) if (!prog.only.includes(e.id)) avoid.add(e.id);
   const level = prog.level;
   const used = new Set();
   const plan = prog.workouts.map(([name, slots], i) => {
