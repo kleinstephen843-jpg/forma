@@ -1,5 +1,19 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: Rubric scoring
+Scores are honest and based on what the log, tests and screenshots show. I have not tested with a real first-time 55-year-old, so item 1 can't claim more than 8.
+1. First 2 minutes: 8. Onboarding, plan and first-log nudges exist and smoke tests walk them, but no real stranger has tried it.
+2. Readable and tappable: 8. Large text and 48px+ buttons are verified in screenshots; iOS Dynamic Type and a full contrast sweep were not re-run recently.
+3. Kind and plain: 9. COPY.md voice followed everywhere I looked; rest passes forgive streaks. A full-app copy read for jargon is overdue.
+4. Trust: 9. Honest estimates, privacy page, no fake proof. Cloud backup and live billing text are still unverified in production.
+5. Habit loop: 8. Streak that forgives, recap, reminders exist; reminders on iOS depend on the owner's phone and are not proven.
+6. Progress she can feel: 8. Charts, PRs, photos, badges and the new share card exist; no long-term "since you started" story page tested with real months of data.
+7. Content depth: 8. Programs and gentle versions are in; breadth of chair options per move not audited.
+8. Nutrition: 8. Search, saved meals, scan and barcode exist; the free-scan allowance and live scanning are [REDEPLOY].
+9. Growth-ready: 7. Landing page, source tags, guides, creator kit and share card are built; funnel analytics and referral need the server (REDEPLOY), and nothing has been seen by real traffic.
+10. Rock solid: 8. Zero console errors in smoke runs and many unit tests; no real old-iPhone performance test and offline caching of new pages (welcome, guides) not wired.
+- Next: Phase 10 tasks added to ROADMAP.md. Owner items: have Mom (or another new user) try the first two minutes and send notes.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Creator kit
 - Did: marketing/CREATOR_KIT.md (UGC brief, 15 hooks, 10 headlines, $20-50/day test plan with the 30% trial-to-paid rule, per-creator ?src links). Docs only; sw.js unchanged. The [OWNER] recruiting task stays unchecked.
 - Verified: reread against COPY.md voice and hard rules (no prices, no fake proof, no medical claims).

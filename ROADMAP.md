@@ -239,6 +239,16 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 
 ---
 
+## Phase 10: From the Phase 9 scoring (2026-12-03)
+- [ ] Item 1 (first 2 minutes): add a Playwright test that plays a brand-new user with large text on, finishing onboarding to the first logged food in under 12 taps, and screenshot every step for review.
+- [ ] Item 1: add one short, skippable "tap here to log your first meal" hint on Home for a brand-new profile (no sales copy).
+- [ ] Item 2: run the app at iOS Dynamic Type sizes (font scale 1.3 and 1.6 in Chromium) across all tabs and fix clipped or overlapping text; test every icon-only button has an aria-label.
+- [ ] Item 3: do a jargon sweep of every screen's strings against COPY.md and fix what slipped through.
+- [ ] Item 6: a "Since you started" Progress card (first workout date, workouts so far, strongest lift gain) shown after 30 days of use.
+- [ ] Item 7: audit that every exercise has an easier or chair option; list gaps in the log and fill them.
+- [ ] Item 10: measure and log first-load size and time on a throttled 4x CPU profile; fix the worst offender. Also add welcome.html and guides/ to the offline cache only when they get linked at launch.
+- [ ] Items 5 and 9: owner-run checks listed in server/GO_LIVE.md need the owner; [OWNER] collect Mom's feedback after one week of real use.
+
 ## 📓 Decisions log (append here)
 - 2026-12-02: Cloud backup = existing account sync plus optional end-to-end encryption (PBKDF2→AES-GCM, passphrase kept on the phone) and later optional resized photos; design in server/CLOUD_BACKUP.md, not built until accounts are live.
 - 2026-12-02: Lighthouse (npm i lighthouse in a temp dir, CHROME_PATH=/opt/pw-browsers/chromium, --form-factor=mobile) on index.html: perf 0.81 (LCP ~5s under throttling, dominated by the Preact CDN fetch and Google font CSS), a11y 1.0, best-practices 1.0. Fonts CSS now loads with media=print onload swap (not render-blocking); #app is a <main>. Lazy-loading foods/demo data skipped: only ~57 KB raw/~15 KB gzipped, and FOODS is a sync export used at module load, so async loading adds risk for little gain. A bigger win later would be self-hosting/bundling Preact (needs a build step or vendored file; vendoring preact into js/vendor is allowed and would also help offline).
