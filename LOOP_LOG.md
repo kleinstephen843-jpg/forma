@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 3: Paywall polish
+- Did: paywall feature list now uses icons from a `PAYWALL_VARIANTS` config (js/config.js) with a default plan; yearly card shows "about $5.42/month, then $109.99/year" (computed from PRICES). Billing FAQ link, first-year price, no urgency were already present. Still shows "Coming soon" (purchases paused). sw.js -> forma-v63.
+- Verified: node --check on changed JS; tests/smoke.mjs passes with zero console errors; Playwright 390x844 screenshot of the paywall reviewed (readable, no cramped text, buttons tall).
+- Next: Phase 3 [REDEPLOY]/[OWNER] tasks are skipped while private; next allowed work is Phase 7 prep (launch prep) or Phase 9 scoring.
+- Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 3: Premium scope decision
 - Did: first unchecked allowed task was Phase 3 'decide what Premium includes' (Phases 0-8½ all checked). Wrote the free vs Premium split into the ROADMAP Decisions log and checked the task off. Docs only: no app change, no sw bump, nothing to redeploy.
 - Verified: checked js/config.js and premiumui.js so the scope matches what is live (purchases paused, no new sales copy added). No JS changed; no screenshots needed.

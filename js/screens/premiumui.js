@@ -2,7 +2,7 @@
 import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
-import { PRICES, TRIAL_DAYS, PURCHASES_OPEN } from '../config.js';
+import { PRICES, TRIAL_DAYS, PURCHASES_OPEN, PAYWALL_VARIANT, PAYWALL_VARIANTS } from '../config.js';
 import {
   premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium,
 } from '../premium.js';
@@ -29,7 +29,8 @@ export function BillingFAQ() {
 /** Sales card shown where a Premium feature is needed. */
 export function Paywall({ onManual, compact = false }) {
   const s = useStore();
-  const [plan, setPlan] = useState('year');
+  const V = PAYWALL_VARIANTS[PAYWALL_VARIANT];
+  const [plan, setPlan] = useState(V.defaultPlan);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const pending = s.settings.pendingClaim;
@@ -56,16 +57,16 @@ export function Paywall({ onManual, compact = false }) {
 
   return html`<div class="card mt12" style="background:var(--peach-soft);box-shadow:none">
     <div class="row"><span style="font-size:1.875rem">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div>
-      <h2 style="margin-top:2px">Scan meals with AI</h2></div></div>
+      <h2 style="margin-top:2px">${V.title}</h2></div></div>
     ${!compact && html`<div class="mt12">
-      ${['Snap a photo and get an estimate in seconds', 'Edit portions before anything is saved', 'Up to 20 scans a day', 'Cancel anytime in two taps'].map((t) => html`
-        <div class="row" style="gap:8px;margin-bottom:6px"><span style="color:var(--sage)"><${Icon} name="check" size=${18} stroke=${2.6} /></span><span class="small" style="color:var(--ink-2)">${t}</span></div>`)}
+      ${V.features.map((f) => html`
+        <div class="row" style="gap:10px;margin-bottom:8px;min-height:28px"><span style="color:var(--sage)"><${Icon} name=${f.icon} size=${20} stroke=${2.2} /></span><span class="small" style="color:var(--ink-2)">${f.text}</span></div>`)}
     </div>`}
     ${pending && html`<div class="mt12"><${Notice} kind="info">Finished paying? Tap below to unlock.</${Notice}>
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
     <div class="grid2 mt16">
       <button class=${'option' + (plan === 'year' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('year')}>
-        <span class="tag">Best value</span><b class="mt8">${usd(PRICES.yearIntro)} first year</b><span class="tiny">then ${usd(PRICES.year)}/year</span></button>
+        <span class="tag">Best value</span><b class="mt8">${usd(PRICES.yearIntro)} first year</b><span class="tiny">about ${usd(PRICES.yearIntro / 12)}/month, then ${usd(PRICES.year)}/year</span></button>
       <button class=${'option' + (plan === 'month' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('month')}>
         <span class="tag gray">Flexible</span><b class="mt8">${usd(PRICES.month)} / month</b><span class="tiny">Billed monthly</span></button>
     </div>

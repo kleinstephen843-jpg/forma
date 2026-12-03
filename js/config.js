@@ -11,3 +11,19 @@ export const PRICES = { month: 19.99, year: 109.99, yearIntro: 64.99 };
 // Flip to true once Stripe is in live mode (and set PURCHASES_ENABLED=true on the server).
 export const PURCHASES_OPEN = false;
 export const TRIAL_DAYS = 7;
+
+// Paywall copy and layout live here so a future A/B test only swaps the variant name.
+// Each feature uses an icon name from ui.js. Prices always come from PRICES (never typed twice).
+export const PAYWALL_VARIANT = 'a';
+export const PAYWALL_VARIANTS = {
+  a: {
+    title: 'Scan meals with AI',
+    defaultPlan: 'year',
+    features: [
+      { icon: 'camera', text: 'Snap a photo and get an estimate in seconds' },
+      { icon: 'check', text: 'Edit portions before anything is saved' },
+      { icon: 'chart', text: 'Up to 20 scans a day' },
+      { icon: 'lock', text: 'Cancel anytime in two taps' },
+    ],
+  },
+};
