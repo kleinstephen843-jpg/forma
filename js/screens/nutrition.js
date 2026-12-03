@@ -13,6 +13,7 @@ import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
 import { scanRange } from '../scantrust.js';
+import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
 import { proteinIdeas, proteinWhy, proteinHint, waterRichIdeas, lowerSaltIdeas } from '../protein.js';
 
 const scaleItem = (base, qty) => ({
@@ -235,14 +236,16 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   const [q, setQ] = useState('');
   const [picked, setPicked] = useState(null);
   const [barcode, setBarcode] = useState(false);
-  const mine = q ? (s.myFoods || []).filter((f) => q.toLowerCase().split(/\s+/).every((w) => f.name.toLowerCase().includes(w))) : [];
-  const results = [...mine.map((f) => ({ ...f, source: 'barcode' })), ...searchFoods(q)];
+  const [editMine, setEditMine] = useState(null);
+  const [showAllMine, setShowAllMine] = useState(false);
+  const mine = q ? matchMyFoods(s.myFoods || [], q) : [];
+  const results = [...mine.map((f) => ({ ...f, source: 'my-food', mine: true })), ...searchFoods(q).filter((f) => !mine.some((m) => m.name === f.name && m.serving === f.serving))];
   const label = MEALS.find((m) => m.id === meal).label;
 
   if (barcode) {
     return html`<${BarcodeSheet} onBack=${() => setBarcode(false)} onClose=${onClose}
       onSave=${(food) => {
-        store.update((st) => { st.myFoods = [food, ...(st.myFoods || []).filter((f) => !f.barcode || f.barcode !== food.barcode)].slice(0, 200); });
+        store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); });
         addItems(date, meal, [makeItem(food, 1, { source: 'barcode' })]); toast(`Added to ${label}`); onClose();
       }} />`;
   }
@@ -281,6 +284,13 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       <div class="input-unit"><input class="input" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => setQ(e.target.value)} autofocus />
         <em><${Icon} name="search" size=${18} /></em></div>
       <div class="card mt12" style="padding:4px 14px">
+        ${!q && (s.myFoods || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="myfoods-title">My foods</div>
+          ${(showAllMine ? s.myFoods : s.myFoods.slice(0, 5)).map((f) => html`<div class="list-item" key=${idOf(f)}>
+            <button class="grow" style="text-align:left;min-height:48px" aria-label=${'Add ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}>
+              <div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving} · ${r0(f.calories)} kcal</div></button>
+            <button class="icon-btn plain" aria-label=${'Edit ' + f.name} onClick=${() => setEditMine(f)}><${Icon} name="edit" size=${18} /></button>
+            <button class="fab-add" aria-label=${'Log ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}><${Icon} name="plus" size=${18} /></button></div>`)}
+          ${s.myFoods.length > 5 && html`<button class="link" style="min-height:48px" onClick=${() => setShowAllMine(!showAllMine)}>${showAllMine ? 'Show fewer' : `Show all ${s.myFoods.length}`}</button>`}`}
         ${!q && (s.savedMeals || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="saved-title">Your saved meals</div>
           ${s.savedMeals.slice(0, 3).map((sm) => html`<button class="list-item" style="width:100%;text-align:left" aria-label=${'Add saved meal ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
             <div class="grow"><div style="font-weight:500">⭐ ${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}</div></div>
@@ -292,7 +302,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
             <b>${r0(f.calories)}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
         ${q && !results.length && html`<${Empty} action="Add it by hand" onAction=${() => setMode('manual')}>No match yet. Try fewer words, or add it yourself.<//>`}
         ${results.map((f) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setPicked(f)}>
-          <div class="grow"><div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving} · ${r0(f.protein)}P ${r0(f.carbs)}C ${r0(f.fat)}F</div></div>
+          <div class="grow"><div style="font-weight:500">${f.name}${f.mine && html` <span class="tag" style="font-size:0.75rem">My food</span>`}</div><div class="tiny">${f.serving} · ${r0(f.protein)}P ${r0(f.carbs)}C ${r0(f.fat)}F</div></div>
           <b>${f.calories}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
       </div>
       <p class="tiny mt8">Values are typical averages; brands vary.</p>
@@ -305,7 +315,9 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
         <b>${r0(f.calories)}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
     </div>`}
 
-    ${mode === 'manual' && html`<${ManualForm} onSave=${(food) => { addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(`Added to ${label}`); onClose(); }} />`}
+    ${mode === 'manual' && html`<${ManualForm} onSave=${(food) => { store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); }); addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(`Added to ${label}. Saved in My foods.`); onClose(); }} />
+      <p class="tiny center">Foods you add by hand are kept in My foods, so you only type them once.</p>`}
+    ${editMine && html`<${MyFoodSheet} food=${editMine} onClose=${() => setEditMine(null)} />`}
   </${Sheet}>`;
 }
 
@@ -486,8 +498,31 @@ function ManualForm({ onSave, initial }) {
   </div>`;
 }
 
+// ---------- Edit or delete one of My foods ----------
+function MyFoodSheet({ food, onClose }) {
+  const id = idOf(food);
+  const [f, setF] = useState({ name: food.name, serving: food.serving, calories: food.calories, protein: food.protein, carbs: food.carbs, fat: food.fat });
+  const [ask, setAsk] = useState(false);
+  const set = (k) => (v) => setF((x) => ({ ...x, [k]: v }));
+  return html`<${Sheet} title="Edit My food" onClose=${onClose}>
+    <label class="field"><span>Food name</span><input class="input" value=${f.name} onInput=${(e) => set('name')(e.target.value)} /></label>
+    <label class="field"><span>Serving</span><input class="input" value=${f.serving} onInput=${(e) => set('serving')(e.target.value)} /></label>
+    <label class="field"><span>Calories</span><${NumInput} value=${f.calories} onChange=${set('calories')} unit="kcal" ariaLabel="Calories" /></label>
+    <div class="grid3">
+      <label class="field"><span>Protein</span><${NumInput} value=${f.protein} onChange=${set('protein')} unit="g" ariaLabel="Protein" /></label>
+      <label class="field"><span>Carbs</span><${NumInput} value=${f.carbs} onChange=${set('carbs')} unit="g" ariaLabel="Carbs" /></label>
+      <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" ariaLabel="Fat" /></label>
+    </div>
+    <p class="tiny">Changing a My food does not change meals you already logged.</p>
+    <button class="btn block" disabled=${!String(f.name).trim()} onClick=${() => { store.update((st) => { st.myFoods = updateMyFood(st.myFoods, id, f); }); toast('Saved'); onClose(); }}>Save changes</button>
+    ${!ask && html`<button class="btn ghost block mt8" style="color:var(--danger-text)" onClick=${() => setAsk(true)}>Delete from My foods</button>`}
+    ${ask && html`<div class="grid2 mt8"><button class="btn secondary" onClick=${() => setAsk(false)}>Keep it</button><button class="btn danger" onClick=${() => { store.update((st) => { st.myFoods = removeMyFood(st.myFoods, id); }); toast('Deleted'); onClose(); }}>Yes, delete</button></div>`}
+  </${Sheet}>`;
+}
+
 // ---------- Edit diary item ----------
 function EditItemSheet({ date, meal, item, onClose }) {
+  const s0 = useStore();
   const [qty, setQty] = useState(item.qty || 1);
   const [base, setBase] = useState(item.base || { calories: item.calories, protein: item.protein, carbs: item.carbs, fat: item.fat });
   const [name, setName] = useState(item.name);
@@ -523,6 +558,8 @@ function EditItemSheet({ date, meal, item, onClose }) {
     <div class="small" style="margin:0 2px 6px;font-weight:600">Meal</div>
     <div class="chips">${MEALS.map((m) => html`<button class=${'chip sm' + (toMeal === m.id ? ' on' : '')} onClick=${() => setToMeal(m.id)}>${m.label}</button>`)}</div>
     <div class="card tint mt16 row between"><span>Total</span><b>${v.calories} calories · ${r0(v.protein)}g protein</b></div>
+    ${(() => { const f = { ...itemToFood(item), name, calories: base.calories, protein: base.protein, carbs: base.carbs, fat: base.fat }; const have = hasMyFood(s0.myFoods, f);
+      return html`<button class="btn secondary block mt12" style="min-height:48px" disabled=${have} onClick=${() => { store.update((st) => { st.myFoods = addMyFood(st.myFoods, f, uid); }); toast('Saved in My foods'); }}>${have ? '✓ In My foods' : '☆ Make this a My food'}</button>`; })()}
     <div class="grid2 mt16"><button class="btn danger" onClick=${remove}><${Icon} name="trash" size=${18} /> Remove</button><button class="btn" onClick=${save}>Save</button></div>
   </${Sheet}>`;
 }
