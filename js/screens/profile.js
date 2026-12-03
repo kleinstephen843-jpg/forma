@@ -273,7 +273,10 @@ const timeLabel = ([h, m]) => `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0
 function CalendarSheet({ onClose }) {
   const s = useStore();
   const days = workoutDays(s);
-  const [t, setT] = useState(2);
+  const saved = TIMES.findIndex((x) => x[0] === s.settings.reminderHour);
+  const [t, setT] = useState(saved >= 0 ? saved : 2);
+  const PICKS = [['Morning', 2], ['Lunch', 4], ['Evening', 7]];
+  const pick = (i) => { setT(i); store.update((st) => { st.settings.reminderHour = TIMES[i][0]; }); };
   async function add() {
     const ics = buildIcs(s, { hour: TIMES[t][0], minute: TIMES[t][1], url: location.origin + location.pathname.replace(/[^/]*$/, '') });
     if (!ics) return;
@@ -290,8 +293,10 @@ function CalendarSheet({ onClose }) {
     ${days.length
       ? html`<p>Your phone’s Calendar can remind you on your workout days. This adds a repeating event for each one, with a nudge 10 minutes before.</p>
         <div class="chips">${days.map((d) => html`<span class="tag">${DOW[d.dow]}</span>`)}</div>
-        <label class="field mt12"><span>What time suits you?</span>
-          <select class="input" value=${t} onChange=${(e) => setT(Number(e.target.value))}>${TIMES.map((x, i) => html`<option value=${i}>${timeLabel(x)}</option>`)}</select></label>
+        <div class="mt12"><b>What time suits you?</b></div>
+        <div class="chips mt8" role="group" aria-label="Reminder time">${PICKS.map(([n, i]) => html`<button style="min-height:48px" class=${'chip' + (t === i ? ' on' : '')} aria-pressed=${t === i} onClick=${() => pick(i)}>${n} · ${timeLabel(TIMES[i])}</button>`)}</div>
+        <label class="field mt12"><span>Or pick another time</span>
+          <select class="input" value=${t} onChange=${(e) => pick(Number(e.target.value))}>${TIMES.map((x, i) => html`<option value=${i}>${timeLabel(x)}</option>`)}</select></label>
         <button class="btn block" onClick=${add}><${Icon} name="calendar" size=${18} /> Add to my calendar</button>
         <h3 class="mt16" style="margin-bottom:8px">Getting reminders on iPhone</h3>
         <ol class="small" style="padding-left:22px;margin:0;line-height:1.6">

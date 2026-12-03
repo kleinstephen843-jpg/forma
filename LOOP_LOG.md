@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 items 5 and 7
+- Did: Calendar reminders sheet now has three big one-tap time chips (Morning 9:00, Lunch 12:00, Evening 6:00), choice remembered in settings.reminderHour, dropdown kept for other times. Item 7 balance program already exists ('Better balance'), marked done with no change. sw.js v86.
+- Verified: node --check, tests/remindertime.mjs, run-all.sh; screenshot at 390x844 reviewed (chips 48px, selected state clear), zero console errors.
+- Next: Phase 16 items 1 and 2. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 item 10: a year of data
 - Did: tests/bigdata.mjs seeds ~3200 entries (a year of food, water, workouts, weights); Home 76 ms, Nutrition 59 ms, Progress 105 ms, zero console errors. No app change, no sw bump.
 - Verified: node tests/bigdata.mjs passes; run-all.sh.
