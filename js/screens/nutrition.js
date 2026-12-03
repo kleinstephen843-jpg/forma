@@ -532,8 +532,11 @@ function EditItemSheet({ date, meal, item, onClose }) {
   function save() {
     store.update((s) => {
       const d = s.diary[date];
+      const next = { ...item, name, qty, base, ...v, estimated: item.source === 'ai-photo', edited: true };
+      const at = d[meal].findIndex((i) => i.id === item.id);
+      if (toMeal === meal && at >= 0) { d[meal][at] = next; return; } // same meal: keep its place in the list
       d[meal] = d[meal].filter((i) => i.id !== item.id);
-      d[toMeal].push({ ...item, name, qty, base, ...v, estimated: item.source === 'ai-photo', edited: true });
+      (d[toMeal] ||= []).push(next);
     });
     toast('Saved'); onClose();
   }

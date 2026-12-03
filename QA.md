@@ -9,6 +9,11 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 | 2 | Any (toast) | Save a walk or earn badges: the dark toast sits over cards and the tab bar area, covering text (Home "Scan a meal", Progress "Since you started") | cosmetic | open (C5 motion/touch task) | |
 | 3 | Home | New profile: "Scan a meal" and "Log weight" cards squeeze their text to 3 lines at 390 px | cosmetic | open (C2 consistency sweep) | |
 | 4 | Home | New profile with nothing eaten: protein "0g" is drawn in red/rust, which reads as a scolding | cosmetic | open (C2/C6) | |
+| 5 | Nutrition > edit a logged food | Log 2 foods in a meal, tap the first, change calories, Save | annoying (the edited food jumped to the bottom of its meal) | fixed, `tests/a2.mjs` journey 2 failed before | A2 commit |
+| 6 | Welcome screen after Erase all data / new phone | Erase all data, or open the app on a new phone | annoying (no "Restore from a backup" on the first screen; she must finish setup, then Profile > Back up & restore. It works, but the backup text promises "a new phone never means starting over") | open, see Ideas for the owner | |
+| 7 | Nutrition ring at 160% text | Set text to 160%, open Nutrition | cosmetic ("1,260 remaining" is wider than the ring and touches its stroke) | open (C2/C7) | |
+| 8 | Toast after Erase all data | Back up, then Erase: "Backup saved" toast sits on the main button of the Welcome screen | cosmetic (same toast issue as #2) | open (C5) | |
+| 9 | Progress photos | Add 2 photos | annoying: the roadmap's "compare photos" has no side-by-side view; photos open one at a time | open, see Ideas for the owner (feature freeze) | |
 
 ## Checked and fine (A1, both profiles)
 - Walk or other activity: saves for today, listed in Plan history and the selected day, Home still shows "showed up" week line, delete works, edit works (also `tests/activity.mjs`).
@@ -18,9 +23,22 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - Brand-new profile: all five tabs render, no sideways scroll, no "NaN/undefined" text, no goal text.
 - Swap a move, workout notes, goal weight, screen-awake/chime: covered by their own UI tests (`swap.mjs`, `notes.mjs`, `goalweight.mjs`, `awake.mjs`), all passing.
 
+## Checked and fine (A2, seeded profile unless noted)
+- 1 New user: setup, plan ("Week 1 · Full Body A", "Workout 1 of 12"), first workout saved as plan step 1, first meal logged; Home has no NaN.
+- 2 Scan: mock scanner, honest "AI estimates" warning, portion 1.5x kept, 2 items saved as estimates, edit later keeps its place, delete one.
+- 3 Add food 5 ways: search, barcode (mock lookup, also saved to My foods), Recent, saved meal, "Same as yesterday" (copies with fresh ids).
+- 4 Body map to workout: Legs, 2 moves, Review, repeat on Thursday, Start, warm-up, all sets, cool-down, "Just right", saved to history with effort.
+- 5 Nine days later with missed workouts: "Welcome back! Here's an easy 10-minute workout", no shame wording, the plan still waits at Workout 2 of 12.
+- 6 Weight (155.5 lb stored as 70.5 kg), waist 33 in stored in cm, two photos with notes shown and openable.
+- 7 Backup file holds both photos and no secrets; Erase wipes data and photos; restore brings back every count (workouts, weights, measurements, photos, walks, routines, diary days, calories, water); restoring twice changes nothing.
+- 8 Units to kg (Home, Progress, past workout all follow), Gentle mode (gentle box first), warm-ups off (player starts at the first exercise), Sounds off, all four survive a reload; every tab fits at 160% text with no sideways scroll.
+- Not covered here: crossing a month/year boundary (B5) and a long-running plan with a real week rollover (covered by `tests/sundayplan.mjs`, `tests/welcomeback.mjs`).
+
 ## Needs a real iPhone
 - Screen stays awake during a workout (Wake Lock) and the chime/buzz after a rest (iOS audio unlock rules).
 - Barcode camera scanning and the live AI meal scan.
 
 ## Ideas for the owner
-- None yet.
+- A "Restore from a backup" link on the first Welcome screen (new phone / after erase). Needs your OK: it is a new control, and the freeze says bug fixes only.
+- A side-by-side "compare two photos" view in Progress.
+- After the first workout, the "Your first week" card sits above the next plan step; the plan card is still on Home, just lower.
