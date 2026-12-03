@@ -86,7 +86,7 @@ export function Home() {
 
     ${(() => {
       if (welcomeBack(s, { doneToday: doneToday.length > 0 })) return null;
-      const ev = eveningCheckin(s, { today, hour: new Date().getHours(), doneToday: doneToday.length > 0 });
+      const ev = eveningCheckin(s, { today, hour: new Date().getHours(), doneToday: doneToday.length > 0, tomorrow: workoutForDate(s, ymd(addDays(new Date(), 1)))?.name || null });
       return ev && html`<div class="card tint mt16" style="padding:14px" role="status">
         <div class="row" style="align-items:flex-start"><span style="font-size:1.5rem" aria-hidden="true">🌙</span>
           <div class="grow"><b>${ev.title}</b><div class="small">${ev.text}</div></div></div>

@@ -26,4 +26,7 @@ check(!eveningCheckin({ history: [], diary: {}, water: {}, settings: {} }, { tod
 check(!ev({}, { ...hs, settings: { eveningSeen: '2026-12-02' } }), 'dismissed stays dismissed');
 check(!ev({ doneToday: true }, { ...hs, water: { '2026-12-02': 8 }, diary: { '2026-12-02': { breakfast: [{}], lunch: [], dinner: [], snacks: [] } } }), 'all done: nothing');
 check(!/miss|fail|behind|should|forgot/i.test(ev().text), 'no guilt words');
+check(/Tomorrow: Legs day\./.test(ev({ tomorrow: 'Legs day' }).text), 'tomorrow peek names the workout');
+check(/Tomorrow is an easy day/.test(ev().text), 'rest day tomorrow is kind');
+check(!/miss|fail|behind|should|forgot/i.test(ev({ tomorrow: 'Legs day' }).text), 'peek has no guilt words');
 process.exit(failed ? 1 : 0);

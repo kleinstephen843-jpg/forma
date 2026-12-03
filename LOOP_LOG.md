@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 5: tomorrow's peek
+- Did: evening check-in card now ends with "Tomorrow: <workout name>." or "Tomorrow is an easy day." (eveningCheckin takes optional `tomorrow`; Home passes workoutForDate for tomorrow). sw.js v83.
+- Verified: node --check, all tests/*.mjs pass (3 new reminders checks, incl. no guilt words); 390x844 screenshot at faked 7pm reviewed, zero console errors.
+- Next: Phase 14 item 10 (offline smoke test); item 9 is [REDEPLOY]. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 1: onboarding expectation line
 - Did: welcome screen now says "about 2 minutes, and you can skip anything". sw.js v82.
 - Verified: node --check, all tests/*.mjs pass (firstminutes included). No layout change beyond a few words; screenshot not retaken.
