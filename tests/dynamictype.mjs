@@ -15,6 +15,7 @@ const checkLayout = () => {
       const out = []; const W = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth > W + 1) out.push('page scrolls sideways: ' + document.documentElement.scrollWidth);
       for (const e of document.querySelectorAll('body *')) {
+        if (e.tagName === 'I' && !(e.innerText || '').trim()) continue; // confetti and dots
         if (!e.offsetParent && getComputedStyle(e).position !== 'fixed') continue;
         const cs = getComputedStyle(e), r = e.getBoundingClientRect();
         if (!r.width || cs.visibility === 'hidden') continue;

@@ -217,7 +217,6 @@ export function Home() {
       <div class="grow"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
       <button class="btn sm" onClick=${() => nav.go('profile', { open: 'backup' })}>Back up</button>
     </div>`}
-    ${store.saveError() && html`<div class="notice err mt16"><${Icon} name="alert" size=${18} /><div>Your phone’s storage is full, so recent changes may not be saved. Delete some progress photos or free up space.</div></div>`}
   </div>`;
 }
 

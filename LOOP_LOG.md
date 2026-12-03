@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 18 task 6: storage-full behaviour
+tests/storagefull.mjs fills the quota and confirms the friendly "storage is full" notice appears on every tab (moved to app.js, was Home only), nothing crashes, and it clears when space returns. Screenshot reviewed. dynamictype.mjs now ignores confetti/dot <i> elements (flaky false alarm on the summary sheet). Full tests/run-all.sh: everything passed except that dynamictype flake, re-run green. sw.js forma-v98. Phase 18 done; only [OWNER]/[REDEPLOY] and the repeat rescore remain (do Phase 9 rescoring next run). Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 18 task 5: fresh, light snacks list
 waterRichIdeas() + 'Fresh, light snacks' sheet on Nutrition (add to a meal like Protein ideas). No health claims, copy suggests pairing with protein. Tests: tests/freshsnacks.mjs, extended tests/protein.mjs; screenshots of Nutrition and the sheet reviewed (tap target ok, no console errors). sw.js forma-v97. Next: storage-quota test, then full tests/run-all.sh.
 

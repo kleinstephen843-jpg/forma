@@ -38,7 +38,9 @@ function App() {
 
   const Screen = { home: Home, nutrition: Nutrition, workouts: Workouts, progress: Progress, profile: Profile }[route.tab] || Home;
   return html`
-    <main key=${route.tab + JSON.stringify(route.params || {})}><${Screen} params=${route.params} /></main>
+    <main key=${route.tab + JSON.stringify(route.params || {})}>
+      ${store.saveError() && html`<div class="notice err" id="storage-full" role="alert" style="margin:0 0 12px;border-radius:14px"><${Icon} name="alert" size=${18} /><div>Your phone’s storage is full, so recent changes may not be saved. Delete some progress photos or free up space on your phone.</div></div>`}
+      <${Screen} params=${route.params} /></main>
     <nav class="tabbar" aria-label="Main">
       ${TABS.map((t) => html`<button class=${'tab' + (route.tab === t.id ? ' on' : '')}
           aria-current=${route.tab === t.id ? 'page' : null} onClick=${() => nav.go(t.id)}>
