@@ -29,7 +29,7 @@ export function startWorkout(routine, meta = {}) {
     if (w.length) last[e.exId] = w[w.length - 1];
   }
   const ids = routine.exercises.filter((x) => byId[x.exId]).map((x) => x.exId);
-  const plan = s.settings.noWarmup || !ids.length ? null : stretchPlan(ids);
+  const plan = s.settings.noWarmup || meta.noWarmup || !ids.length ? null : stretchPlan(ids);
   store.update((st) => {
     st.active = {
       ...(plan ? { stage: 'warmup', si: 0, warm: plan.warm, cool: plan.cool } : {}),

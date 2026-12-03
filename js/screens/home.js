@@ -14,7 +14,7 @@ import { useState } from '../lib.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
-import { welcomeBack, easyRestartRoutine } from '../welcomeback.js';
+import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 
 export function Home() {
   const s = useStore();
@@ -164,6 +164,7 @@ export function Home() {
           </div>`
         : html`<div class="card"><div class="row"><span style="font-size:1.875rem">🌿</span>
             <div class="grow"><h3>Rest day</h3><div class="small">Nothing scheduled. A walk or stretch is always a good idea.</div></div></div>
+            <button class="btn block mt16" id="rest-stretch" onClick=${() => startWorkout(restDayStretchRoutine(uid), { noWarmup: true })}><${Icon} name="play" size=${18} fill="currentColor" /> Try a 5-minute stretch</button>
             <div class="grid2 mt16">
               <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>
               <button class="btn secondary sm" onClick=${() => nav.go('workouts', { tab: 'mine' })}>My workouts</button>

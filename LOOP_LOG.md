@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 5: rest-day stretch
+- Did: Home Rest-day card has "Try a 5-minute stretch" (5 existing mobility moves, no warm-up, no new stored fields). startWorkout accepts meta.noWarmup. sw.js v90. tests/reststretch.mjs.
+- Verified: node --check, run-all.sh ALL PASS, reviewed Home and player screenshots at 390x844 (first showed an unwanted warm-up; fixed).
+- Next: Phase 17 item 7 (Desk-worker reset program). Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 2: sheets in readability tests
 - Did: tests/lib/sheets.mjs opens the exercise sheet, food search sheet and Calendar reminders sheet; tests/contrast.mjs (light+dark) and tests/dynamictype.mjs (130%/160%) now visit them. No app change, no sw bump.
 - Verified: both tests pass; reviewed 160% exercise and Calendar screenshots at 390x844.

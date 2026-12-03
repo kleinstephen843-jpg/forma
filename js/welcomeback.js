@@ -30,3 +30,12 @@ export function easyRestartRoutine(uid) {
     exercises: [mk('squat', 2, 8), mk('glute-bridge', 2, 10), mk('bird-dog', 2, 6), mk('calf-raise', 2, 10), mk('dead-bug', 2, 6)],
   };
 }
+
+/** A gentle 5-minute stretch for rest days: existing mobility moves only, mostly standing or on a chair. */
+export function restDayStretchRoutine(uid) {
+  const mk = (exId, sets, reps) => ({ uid: uid(), exId, sets, reps, rest: 15 });
+  return {
+    id: 'rest-stretch', name: '5-minute gentle stretch',
+    exercises: [mk('chest-opener', 1, 8), mk('hamstring-stretch', 1, 25), mk('wall-angels', 1, 8), mk('ankle-circles', 1, 10), mk('childs-pose', 1, 30)],
+  };
+}
