@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: Dynamic Type sweep
+- Did: new tests/dynamictype.mjs (130% and 160% text on all 5 tabs: sideways scroll, off-screen, clipped text, crash screen). Found the a11y test had been skipping the Nutrition tab (it looked for "Food"); fixed. Found Profile crashing when a profile lacks equipment/workoutDays/diet lists; hardened. Fixed Nutrition calorie summary and macro bars wrapping badly and Home "My workouts" button overflowing at large text (css/app.css, ui.js, nutrition.js). sw.js v67.
+- Verified: all tests/*.mjs pass, node --check, zero console errors; reviewed 1.6x Home, Nutrition, Workouts screenshots.
+- Next: Phase 10 item 3 (jargon sweep). Owner items: none.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: aria-label audit
 - Did: tests/a11y.mjs checks every visible button/link on Home, Food, Workouts, Progress, Profile has text or an aria-label. Passed first try, so no app change. Dynamic Type sweep left open in ROADMAP item.
 - Verified: test passes, zero console errors.

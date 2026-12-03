@@ -10,7 +10,7 @@ p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pagee
 await p.addInitScript(() => { if (localStorage.getItem('unfold:v1')) return; localStorage.setItem('unfold:v1', JSON.stringify({ version: 1, profile: { name: 'Mom', units: 'imperial', sex: 'f', age: 58, heightCm: 165, weightKg: 70, goal: 'maintain', activity: 'light', createdAt: Date.now(), equipment: [] }, settings: { onboarded: true } })); });
 await p.goto('http://127.0.0.1:5194/'); await p.waitForTimeout(700);
 const bad = [];
-for (const tab of ['Home', 'Food', 'Workouts', 'Progress', 'Profile']) {
+for (const tab of ['Home', 'Nutrition', 'Workouts', 'Progress', 'Profile']) {
   const t = p.getByText(tab, { exact: true }).last(); if (await t.count()) { await t.click(); await p.waitForTimeout(400); }
   const r = await p.evaluate(() => [...document.querySelectorAll('button,[role=button],a')].filter((e) => e.offsetParent && !(e.innerText || '').trim() && !e.getAttribute('aria-label') && !e.getAttribute('title')).map((e) => e.outerHTML.slice(0, 100)));
   r.forEach((h) => bad.push(tab + ': ' + h));

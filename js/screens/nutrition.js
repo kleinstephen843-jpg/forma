@@ -77,7 +77,7 @@ export function Nutrition({ params = {} }) {
         <${Ring} value=${tot.calories} max=${t.calories} size=${132} stroke=${12} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
           <div><div class="big-num" style="font-size:1.75rem">${Math.abs(r0(left)).toLocaleString()}</div><div class="tiny">${left < 0 ? 'over' : 'remaining'}</div></div>
         </${Ring}>
-        <div class="col grow" style="gap:8px">
+        <div class="col grow cal-side" style="gap:8px">
           <div class="row between"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
           <div class="row between"><span class="small">Eaten</span><b>${r0(tot.calories).toLocaleString()}</b></div>
           <div class="row between"><span class="small">${left < 0 ? 'Over' : 'Remaining'}</span><b style=${`color:${left < 0 ? 'var(--peach)' : 'var(--sage-d)'}`}>${Math.abs(r0(left)).toLocaleString()}</b></div>
@@ -93,7 +93,7 @@ export function Nutrition({ params = {} }) {
       </div>
       <div class="legend mt8">${MEALS.map((m) => html`<span><i style=${`background:${mealColors[m.id]}`}></i>${m.label} ${r0(sumItems(day[m.id]).calories)}</span>`)}</div>
       <div class="row between mt16"><span class="small">Protein, carbs and fat</span><${InfoTip} id="macros" /></div>
-      <div class="row mt8" style="gap:14px">
+      <div class="row macro-row mt8" style="gap:14px">
         <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
         <${MacroBar} label="Carbs" value=${tot.carbs} target=${t.carbs} color="var(--carbs)" />
         <${MacroBar} label="Fat" value=${tot.fat} target=${t.fat} color="var(--fat)" />

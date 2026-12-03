@@ -151,7 +151,7 @@ export function MacroBar({ label, value, target, color, unit = 'g' }) {
   return html`<div class="macro">
     <div class="l">${label}</div>
     <div class="bar"><i style=${`width:${pct}%;background:${color}`}></i></div>
-    <div class="mt8"><span class="v">${Math.round(value)}</span><span class="small"> / ${Math.round(target)}${unit}</span></div>
+    <div class="mt8"><span class="v">${Math.round(value)}</span><span class="small" style="white-space:nowrap"> / ${Math.round(target)}${unit}</span></div>
   </div>`;
 }
 
