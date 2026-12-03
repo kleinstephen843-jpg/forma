@@ -102,6 +102,11 @@ export function Profile({ params = {} }) {
       <p><b>Why FORMA exists.</b> FORMA was made for my mom, who wanted one simple, kind place for her workouts and meals. If it works for her, it should work for you.</p>
       <p><b>How the food scanner works.</b> When you scan a meal, an AI makes its best guess at what is on the plate. It can be off, so every guess is yours to check and change before you save it.</p>
       <p><b>Where your data lives.</b> Your diary, workouts, weight and photos are saved on this phone. Nobody else can see them.</p>
+      <ul class="small" id="keeps-list" style="margin:-4px 0 12px;padding-left:20px">
+        <li>Kept on your phone: your food diary, workouts, weight, measurements and photos.</li>
+        <li>Sent out only if you choose: a photo you scan (to guess the meal), or a backup if you sign in.</li>
+        <li>Never sold, and never shown to anyone else.</li>
+      </ul>
       <p><b>Not medical advice.</b> FORMA is a wellness app. Talk to your doctor before starting a new exercise or eating plan.</p>
       <!-- TODO-OWNER: at launch, replace this line with a real contact email link -->
       <p><b>Say hello.</b> Questions or ideas? Tell the person who set up FORMA for you. They’d love to hear it.</p>

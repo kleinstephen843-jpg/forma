@@ -280,7 +280,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ## Phase 15: From the sixth rescore (2026-12-03)
 - [ ] Item 7 (content): add a 7th library program, "Walk and strengthen" (6 weeks, short strength days between walking days, easier versions throughout), built with pickFor in js/library.js; extend tests/library.mjs.
 - [x] Item 10 (rock solid): add tests/run-all.sh that runs node --check on every js file plus every tests/*.mjs and prints one pass/fail line, so each run verifies in one command. (done 2026-12-03)
-- [ ] Item 4 (trust): add a plain "What FORMA keeps on your phone" list to the About FORMA sheet (food, workouts, photos, nothing sent unless she scans or signs in); check with tests/copy.mjs.
+- [x] Item 4 (trust): add a plain "What FORMA keeps on your phone" list to the About FORMA sheet (food, workouts, photos, nothing sent unless she scans or signs in); check with tests/copy.mjs. (done 2026-12-03, sw v84, tests/aboutkeeps.mjs)
 - [ ] Item 8 (nutrition): add a "Same as yesterday" one-tap on empty meal slots that copies yesterday's meal (logs through the existing food path, no new stored fields); test it.
 
 ## 📓 Decisions log (append here)

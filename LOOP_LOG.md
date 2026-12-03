@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 15 item 4: what stays on the phone
+- Did: About FORMA now has a 3-line plain list (kept on phone / sent only if she chooses / never sold). tests/aboutkeeps.mjs checks it. sw.js v84.
+- Verified: tests/run-all.sh ALL PASS; screenshot at 390x844 reviewed (readable, no clipping).
+- Next: Phase 15 items 7 and 8. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 15 item 10: one-command check
 - Did: tests/run-all.sh (node --check on every js file, then all tests/*.mjs, prints ALL PASS or counts). No app change, no sw bump.
 - Verified: prints ALL PASS.
