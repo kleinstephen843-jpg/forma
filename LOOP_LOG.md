@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 2: sheets in readability tests
+- Did: tests/lib/sheets.mjs opens the exercise sheet, food search sheet and Calendar reminders sheet; tests/contrast.mjs (light+dark) and tests/dynamictype.mjs (130%/160%) now visit them. No app change, no sw bump.
+- Verified: both tests pass; reviewed 160% exercise and Calendar screenshots at 390x844.
+- Next: Phase 17 item 5 (rest-day stretch card). Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 1: starter-settings hint
 - Did: after Skip setup, Home shows "Using starter settings" with Personalise (opens Profile) and Not now (saved as settings.starterHintHidden). sw.js v89. Extended tests/skipsetup.mjs.
 - Verified: node --check, skipsetup test, run-all.sh; reviewed Home screenshot at 390x844.

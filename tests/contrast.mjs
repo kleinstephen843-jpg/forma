@@ -1,5 +1,5 @@
 // WCAG AA contrast for every visible text element on the 5 tabs, light and dark. Run: node tests/contrast.mjs
-import { createRequire } from 'node:module'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path';
+import { createRequire } from 'node:module'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path'; import { SHEETS, reset } from './lib/sheets.mjs';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const srv = spawn('python3', ['-m', 'http.server', '5196', '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
@@ -45,6 +45,7 @@ for (const scheme of ['light', 'dark']) {
   await p.getByText('Plan', { exact: true }).first().click(); await p.waitForTimeout(300);
   await p.getByText('My workouts', { exact: true }).first().click(); await p.waitForTimeout(700);
   (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} My workouts: ${x}`));
+  for (const [label, open] of SHEETS) { await reset(p); await open(p); (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} ${label}: ${x}`)); }
   await ctx.close();
 }
 bad.forEach((x) => console.log('FAIL', x)); errs.forEach((x) => console.log('FAIL console', x));

@@ -1,5 +1,5 @@
 // Dynamic Type sweep: at 130% and 160% text, no tab may scroll sideways or clip text. Run: node tests/dynamictype.mjs [--shots dir]
-import { createRequire } from 'node:module'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path';
+import { createRequire } from 'node:module'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path'; import { SHEETS, reset } from './lib/sheets.mjs';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
@@ -44,7 +44,12 @@ for (const scale of [1.3, 1.6]) {
     r2.forEach((x) => bad.push(`${scale}x ${label}: ${x}`));
     if (shots) await p.screenshot({ path: `${shots}/dt-${scale}-${label.replace(' ', '')}.png` });
   }
-  await p.reload(); await p.waitForTimeout(500);
+  for (const [label, open] of SHEETS) {
+    await reset(p); await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
+    await open(p); const r3 = await p.evaluate(checkLayout); r3.forEach((x) => bad.push(`${scale}x ${label}: ${x}`));
+    if (shots) await p.screenshot({ path: `${shots}/dt-${scale}-${label.replace(/ /g, '')}.png` });
+  }
+  await reset(p);
   await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
 }
 bad.forEach((x) => console.log('FAIL', x)); errs.forEach((x) => console.log('FAIL console', x));
