@@ -235,7 +235,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   Cite sources. Docs only: don't change the app, sign up for anything or spend money.
 
 ## Phase 9: Forever loop (when every task above is checked)
-- [ ] (rescored 2026-12-03 five times; repeat when Phase 14 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+- [ ] (rescored 2026-12-03 six times; repeat when Phase 15 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
 ---
 
@@ -276,6 +276,12 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, sw v83) Item 5 (habit loop): add a gentle "tomorrow's plan" peek on the evening check-in so she has a reason to come back; no guilt wording; test it.
 - [ ] Item 9 (growth-ready): [REDEPLOY] items remain; prepare worker code and tests for /event and referral behind flags so the redeploy is one step.
 - [x] (done 2026-12-03, tests/offline.mjs; no app change) Item 10 (rock solid): add a test that runs the smoke path with the service worker offline after first load and checks zero console errors.
+
+## Phase 15: From the sixth rescore (2026-12-03)
+- [ ] Item 7 (content): add a 7th library program, "Walk and strengthen" (6 weeks, short strength days between walking days, easier versions throughout), built with pickFor in js/library.js; extend tests/library.mjs.
+- [ ] Item 10 (rock solid): add tests/run-all.sh that runs node --check on every js file plus every tests/*.mjs and prints one pass/fail line, so each run verifies in one command.
+- [ ] Item 4 (trust): add a plain "What FORMA keeps on your phone" list to the About FORMA sheet (food, workouts, photos, nothing sent unless she scans or signs in); check with tests/copy.mjs.
+- [ ] Item 8 (nutrition): add a "Same as yesterday" one-tap on empty meal slots that copies yesterday's meal (logs through the existing food path, no new stored fields); test it.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: index.html skips service-worker registration on exact 'localhost'/127.0.0.1, so tests/offline.mjs uses http://forma.localhost:PORT (a secure context that still registers the worker).
