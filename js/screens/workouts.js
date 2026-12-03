@@ -6,6 +6,7 @@ import { ExerciseDemo, hasDemo } from '../demos.js';
 import { BodyMap, MiniBody, VIEW_MUSCLES } from '../anatomy.js';
 import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, youtubeUrl } from '../data/exercises.js';
 import { WHY } from '../data/why.js';
+import { RESETS, resetRoutine } from '../data/resets.js';
 import { DOW } from '../calc.js';
 import { starterRoutine } from './onboarding.js';
 import { startWorkout } from './player.js';
@@ -303,6 +304,12 @@ function MineTab({ onEdit, onBrowse }) {
         </div>
       </div>`;
     })}
+    <div class="section-title"><h2>Gentle 10-minute resets</h2></div>
+    ${RESETS.map((r) => html`<div class="card mt12">
+      <div class="row"><span style="font-size:1.75rem" aria-hidden="true">${r.emoji}</span>
+        <div class="grow"><h3>${r.name}</h3><div class="small">${r.blurb}</div><div class="tiny">${r.exercises.length} gentle moves · about 10 min · every move has an easier version</div></div></div>
+      <button class="btn secondary block mt12" style="min-height:48px" onClick=${() => startWorkout(resetRoutine(r, uid))}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
+    </div>`)}
     ${s.routines.length > 0 && html`<p class="tiny center mt16">Your workout history is kept even if you delete a workout.</p>`}
     ${confirm && html`<${Confirm} title=${`Delete “${confirm.name}”?`} message="It will be removed from your schedule too. Past workout history stays."
       onClose=${() => setConfirm(null)} onConfirm=${() => store.update((st) => {

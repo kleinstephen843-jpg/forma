@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 7: gentle 10-minute resets
+- Did: js/data/resets.js with Desk reset, Bedtime wind-down and Morning stiffness (5-6 beginner moves each, all with easier versions). Shown as "Gentle 10-minute resets" under My workouts, one tap Start. Guarded by tests/gentle.mjs. sw.js v80 (resets.js cached).
+- Verified: node --check, all tests pass, zero console errors, screenshots at 390x844 reviewed (list and player).
+- Next: Phase 13 item 3 (copy sweep). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 6: best week so far
 - Did: bestWeek() in js/calc.js; a "Your best week so far" line inside the Since-you-started card on Progress (only after 3 weeks and 2+ workouts in a week). Tests in tests/sincestarted.mjs. sw.js v79.
 - Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.
