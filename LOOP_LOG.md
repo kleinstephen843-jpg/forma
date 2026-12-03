@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Landing page welcome.html
+- Did: welcome.html (hero + animated glowing body figure with reduced-motion fallback, 3 benefits, honest-billing promise with no prices typed, iPhone add-to-home-screen steps, SEO + Open Graph meta, light/dark) and marketing/og.png (1200x630, drawn from the real body-map paths). CTA goes to the app and keeps ?src/utm tags. Not linked from the app. sw.js unchanged.
+- Verified: 390x844 full-page screenshot reviewed (no horizontal scroll, buttons 56px, zero console errors); og.png viewed.
+- Next: web quiz funnel (store ?src in settings), then guides/, marketing/ kit. Owner items: none.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Shareable "My week" card
 - Did: js/weekcard.js (weekSummary + canvas card with front/back body glowing for trained muscles + share/download fallback), `bodyShapes` export in anatomy.js, "Share my week" button + preview sheet on Progress. sw.js -> forma-v64 (weekcard.js in SHELL).
 - Verified: node --check; all tests/*.mjs pass incl. new tests/weekcard.mjs; smoke zero console errors; 390x844 screenshot of the sheet reviewed (readable, muscles glow, Share button tall).

@@ -184,7 +184,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 
 ## Phase 7: Growth engine (built and ready; the owner switches it on)
 - [x] Shareable "My week" card: a canvas image of the body map with muscles trained this week glowing in sage/peach, plus workouts, streak and the FORMA name and URL. "Share" uses the Web Share API with a download fallback. No personal numbers unless she opts in. (done 2026-12-03: js/weekcard.js, "Share my week" button on Progress; counts only)
-- [ ] Landing page `welcome.html` for people who aren't installed yet:
+- [x] Landing page `welcome.html` (done 2026-12-03: welcome.html + marketing/og.png; not linked from the app; CTA keeps ?src/utm tags) for people who aren't installed yet:
   - hero ("Get stronger at your own pace"), 3 benefits and the honest-billing promise
   - animated demo figure, "Start your free plan" → the quiz
   - add-to-home-screen help for iPhone
