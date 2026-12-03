@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: Since you started card
+- Did: Progress now has a 'Since you started' card after 30 days of use (start date, workouts, weeks, biggest lift gain). New pure calc.js sinceStarted + tests/sincestarted.mjs. sw.js v69.
+- Verified: node --check, all tests/*.mjs pass. The smoke test's old-data check caught a crash on old history entries with no date; fixed with a startedAt fallback and a test. Reviewed 390x844 screenshot with seeded 6-week history: clean, no console errors.
+- Next: Phase 10 item 7 (easier/chair option audit). Owner items: none.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: jargon sweep
 - Did: grepped every screen string against COPY.md. Fixed: "sustainable deficit" goal sub-line, "calculated from macros" button, "kcal" inside sentences on Profile, "P/C/F" shorthand on the custom food total. kcal kept as the small unit beside numbers. sw.js v68.
 - Verified: node --check, all tests/*.mjs pass.

@@ -1,0 +1,13 @@
+import { sinceStarted } from '../js/calc.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const now = new Date(2026, 11, 20, 12);
+const w = (d, weight) => ({ date: d, startedAt: new Date(d + 'T10:00:00').getTime(), exercises: [{ exId: 'a', name: 'Squat', sets: [{ done: true, weight, reps: 8 }] }] });
+ok(sinceStarted({ history: [] }, now) === null, 'empty');
+ok(sinceStarted({ history: [w('2026-12-10', 10)] }, now) === null, 'under 30 days');
+const r = sinceStarted({ history: [w('2026-11-15', 10), w('2026-12-15', 15)] }, now);
+ok(r && r.days >= 30 && r.workouts === 2 && r.best.gainKg === 5, 'after 30 days ' + JSON.stringify(r));
+const r2 = sinceStarted({ history: [w('2026-10-01', 10)] }, now);
+ok(r2 && r2.best === null, 'no gain');
+const r3 = sinceStarted({ history: [{ startedAt: new Date(2026, 9, 1, 10).getTime(), exercises: [] }] }, now);
+ok(r3 && r3.firstDate === '2026-10-01', 'old entries without a date');
+console.log(bad ? 'FAILED' : 'sincestarted ok'); process.exit(bad ? 1 : 0);

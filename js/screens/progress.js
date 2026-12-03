@@ -7,7 +7,7 @@ import { LineChart, BarChart } from '../charts.js';
 import {
   ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
-  strengthHighlights, photoPair,
+  strengthHighlights, photoPair, sinceStarted,
 } from '../calc.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { shrinkImage } from '../ai.js';
@@ -77,6 +77,7 @@ export function Progress({ params = {} }) {
       ${MILESTONES.map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
     </div>
 
+    <${SinceStarted} units=${units} />
     <${HowFar} units=${units} />
 
     <!-- Weight -->
@@ -203,6 +204,23 @@ function MeasureSheet({ units, onClose }) {
   </${Sheet}>`;
 }
 
+function SinceStarted({ units }) {
+  const s = useStore();
+  const r = sinceStarted(s);
+  if (!r) return null;
+  const weeks = Math.round(r.days / 7);
+  return html`<div class="section-title"><h2>Since you started</h2></div>
+    <div class="card">
+      <p style="margin:0;font-size:1.0625rem">You began on <b>${fmtDate(r.firstDate)}</b>. That's about ${weeks} weeks of showing up for yourself.</p>
+      <div class="grid2 mt12">
+        <div class="stat center"><div class="n">${r.workouts}</div><div class="l">${r.workouts === 1 ? 'workout' : 'workouts'}</div></div>
+        <div class="stat center"><div class="n">${weeks}</div><div class="l">weeks</div></div>
+      </div>
+      ${r.best && html`<div class="list-item mt12"><span class="thumb" style="background:var(--sage-soft);color:var(--sage)"><${Icon} name="trophy" size=${20} /></span>
+        <div class="grow"><b>${r.best.name}</b><div class="tiny">${weightOut(r.best.firstKg, units)} → ${weightOut(r.best.bestKg, units)} ${wUnit(units)}</div></div>
+        <span class="pr-badge">+${weightOut(r.best.gainKg, units)} ${wUnit(units)}</span></div>`}
+    </div>`;
+}
 function HowFar({ units }) {
   const s = useStore();
   const pair = photoPair(s.photos);

@@ -264,3 +264,15 @@ export function photoPair(photos) {
   const list = [...(photos || [])].map((p, i) => ({ p, i })).sort((a, b) => a.p.date.localeCompare(b.p.date) || a.i - b.i).map((x) => x.p);
   return list.length >= 2 ? { first: list[0], latest: list[list.length - 1] } : null;
 }
+/** "Since you started": shown once her first workout is 30+ days old. Pure. Returns null before that. */
+export function sinceStarted(state, now = new Date()) {
+  const hist = (state.history || []).filter((h) => h.startedAt);
+  if (!hist.length) return null;
+  const first = hist.reduce((a, b) => (b.startedAt < a.startedAt ? b : a));
+  const days = Math.floor((now.getTime() - first.startedAt) / 86400000);
+  if (days < 30) return null;
+  const best = strengthHighlights(state.history, 1)[0] || null;
+  const d = new Date(first.startedAt);
+  const firstDate = first.date || `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return { firstDate, days, workouts: state.history.length, best };
+}
