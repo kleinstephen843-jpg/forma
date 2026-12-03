@@ -56,5 +56,16 @@ ok(sundayPlan(stBusy, sun).repeat.length === 1, 'busy day not overwritten');
   const d = await q.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).schedule.dates);
   ok(d['2026-12-08'] === 'r1' && d['2026-12-11'] === 'r1', 'scheduled: ' + JSON.stringify(d));
   ok(await q.locator('#sunday-plan').count() === 0, 'card gone after repeat'); }
+// Plan tab button: same action on a non-Sunday (Wednesday 2026-12-09), same open-days rule
+{ const wed = new Date(2026, 11, 9, 10); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await ctx.clock.setFixedTime(wed);
+  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { ...stR, version: 1, settings: { firstMealHintHidden: true, planCardHidden: true } });
+  const q = await ctx.newPage(); q.on('console', (m) => m.type() === 'error' && errs.push(m.text())); await q.goto('http://127.0.0.1:5197/'); await q.waitForTimeout(700);
+  await q.evaluate(() => window.unfold.nav.go('workouts', { tab: 'plan' })); await q.waitForTimeout(500);
+  const rb = q.locator('#repeat-week-plan'); ok(await rb.count() === 1, 'plan-tab repeat button'); ok((await rb.boundingBox()).height >= 48, 'plan-tab tap target');
+  if (OUT) await q.screenshot({ path: path.join(OUT, 'plan-repeat.png') });
+  await rb.click(); await q.waitForTimeout(400);
+  const d = await q.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).schedule.dates);
+  ok(Object.values(d).filter((v) => v === 'r1').length >= 1, 'plan-tab repeat scheduled: ' + JSON.stringify(d));
+  ok(await q.locator('#repeat-week-plan').count() === 0, 'plan-tab button gone after repeat'); }
 errs.forEach((e) => { bad++; console.log('FAIL console', e); });
 await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'sundayplan ok'); process.exit(bad ? 1 : 0);

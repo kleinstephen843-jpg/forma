@@ -1,11 +1,11 @@
 // Unit tests for js/library.js. Run: node tests/library.mjs
-import { PROGRAMS, buildLibraryProgram } from '../js/library.js';
+import { PROGRAMS, buildLibraryProgram, programMinutes } from '../js/library.js';
 import { AVOID } from '../js/programs.js';
 import { byId, hasEquipment } from '../js/data/exercises.js';
 let bad = 0;
 const t = (ok, m) => { if (!ok) { bad++; console.error('✗', m); } else console.log('✓', m); };
 const all = (p) => p.weeks.flatMap((w) => w.workouts.flatMap((x) => x.exercises));
-t(PROGRAMS.length === 10, 'ten programs');
+t(PROGRAMS.length === 11, 'eleven programs');
 const kits = [['none'], ['none', 'mat', 'chair'], ['dumbbells', 'bands', 'mat', 'bench', 'chair', 'step']];
 for (const pr of PROGRAMS) for (const eq of kits) {
   const p = buildLibraryProgram(pr.id, { equipment: eq });
@@ -19,6 +19,8 @@ for (const pr of PROGRAMS) for (const eq of kits) {
   const ids = p.weeks[0].workouts.flatMap((w) => w.exercises.map((x) => x.exId));
   if (!pr.seated) t(new Set(ids).size === ids.length, `${tag}: no repeats in a week`);
 }
+const sh5 = buildLibraryProgram('short', { equipment: ['none'] });
+t(programMinutes(sh5) <= 6 && sh5.weeks.length === 4 && all(sh5).every((x) => x.sets === 1), 'short program is about five minutes, one set each');
 const sea = buildLibraryProgram('seated', { equipment: ['none', 'mat', 'chair'] });
 const STANDING = ['squat', 'lunge', 'plank', 'bird-dog', 'dead-bug', 'glute-bridge', 'wall-stand', 'single-leg-balance', 'standing-march', 'heel-to-toe-walk', 'childs-pose'];
 t(all(sea).every((x) => PROGRAMS.find((q) => q.id === 'seated').only.includes(x.exId)) && all(sea).every((x) => !STANDING.includes(x.exId)), 'seated program has only chair-friendly moves');

@@ -422,9 +422,10 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 
 ### When this phase is done
 - [ ] D1. Re-score Features, Reliability and Looks honestly in `LOOP_LOG.md`, each with evidence from `QA.md`. List what only the owner can do next (a week of real use by Mom on her iPhone; the "Needs a real iPhone" list). Then continue with Phase 20. Do not add new feature work.
+- 2026-12-03: 'Short on time' program uses maxSets 1 and maxRest 15 (new optional program fields) so a workout is about 5 minutes; Plan-tab 'Repeat last week' (repeatPlanFromPlanTab) works any day, same open-days rule, shows only when something can be repeated.
 
 ## Phase 20: From the eleventh rescore (2026-12-03)
-- [ ] Item 7 (content): add a "Short on time" 5-minute program (4 weeks, 3 x 5 min) built from existing moves; update tests/library.mjs.
-- [ ] Item 5 (habit loop): make the Sunday "Repeat last week" button also work from the Plan tab (same action, same open-days rule); test it.
+- [x] Item 7 (content): add a "Short on time" 5-minute program (4 weeks, 3 x 5 min) built from existing moves; update tests/library.mjs. (done 2026-12-03)
+- [x] Item 5 (habit loop): make the Sunday "Repeat last week" button also work from the Plan tab (same action, same open-days rule); test it. (done 2026-12-03)
 - [ ] Item 10 (rock solid): test that the app survives a service-worker update mid-workout (version bump while the player is open) without losing the active workout.
 - [ ] Item 8 (nutrition): let the Lower-salt and Fresh snack sheets show a tiny "already logged today" tick for foods in today's diary; test it.

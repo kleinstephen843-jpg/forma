@@ -7,6 +7,7 @@ import {
   ymd, parseYmd, addDays, DOW, DOW_LONG, MONTHS, fmtDate, workoutForDate, completedOn, fmtDuration, weightOut, wUnit,
 } from '../calc.js';
 import { startWorkout } from './player.js';
+import { repeatPlanFromPlanTab } from '../sundayplan.js';
 
 export function Planner({ date: initial, highlight = [] }) {
   const s = useStore();
@@ -34,7 +35,9 @@ export function Planner({ date: initial, highlight = [] }) {
     toast('Plan updated');
   }
 
+  const rep = repeatPlanFromPlanTab(s);
   return html`<div>
+    ${rep.length > 0 && html`<button class="btn secondary block" id="repeat-week-plan" style="min-height:48px;margin-bottom:12px" onClick=${() => { store.update((d) => { for (const r of rep) d.schedule.dates[r.date] = r.routineId; }); toast('Last week’s plan is set for next week'); }}>Repeat last week’s plan (${rep.length} ${rep.length === 1 ? 'workout' : 'workouts'})</button>`}
     <div class="card">
       <div class="row between">
         <button class="icon-btn plain" aria-label="Previous month" onClick=${() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><${Icon} name="left" /></button>

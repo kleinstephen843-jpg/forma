@@ -30,3 +30,11 @@ export function repeatLastWeek(state, now, openDays) {
   }
   return [...out.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
+
+/** Same idea from the Plan tab on any day: next 7 days' open days, filled from the last 7 days. -> [{date, routineId, name}] */
+export function repeatPlanFromPlanTab(state, now = new Date()) {
+  if (!state.profile) return [];
+  const week = Array.from({ length: 7 }, (_, i) => ymdOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1 + i)));
+  const openDays = week.filter((d) => !workoutForDate(state, d) && state.schedule?.dates?.[d] !== 'rest');
+  return openDays.length ? repeatLastWeek(state, now, openDays) : [];
+}

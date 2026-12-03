@@ -358,6 +358,12 @@ async function main() {
   await page2.evaluate(() => window.unfold.nav.go('home'));
   await page2.waitForSelector('text=Better balance');
   await page2.screenshot({ path: SH + '/programs-home.png' });
+  await page2.evaluate(() => window.unfold.nav.go('workouts', { tab: 'plan' }));
+  await page2.click('text=Step-by-step plans');
+  await page2.click('text=Short on time');
+  await page2.waitForSelector('text=Start this program');
+  await page2.screenshot({ path: SH + '/programs-short.png' });
+  check(await page2.isVisible('text=Five minutes is enough to count'), 'short program detail shows');
   await page2.close();
 
   check(errors.length === 0, 'zero console errors' + (errors.length ? '\n    ' + errors.join('\n    ') : ''));

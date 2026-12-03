@@ -1,4 +1,4 @@
-// Program library: ten friendly multi-week programs built from the same moves as the plan generator.
+// Program library: eleven friendly multi-week programs built from the same moves as the plan generator.
 // Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
@@ -69,6 +69,13 @@ export const PROGRAMS = [
       ['Legs and balance', [L('sit-to-stand', 'calf-raise'), L('calf-raise', 'ankle-circles'), L('hamstring-stretch', 'ankle-circles'), L('pelvic-tilt', 'cat-cow')]],
       ['Arms and shoulders', [L('shoulder-press', 'chest-opener'), L('bicep-curl', 'cat-cow'), L('reverse-fly', 'band-pull-apart', 'pelvic-floor-lift'), L('chest-opener', 'pelvic-tilt', 'ankle-circles')]],
       ['Whole body, seated', [L('sit-to-stand', 'calf-raise'), L('hammer-curl', 'pelvic-floor-lift', 'cat-cow'), L('lateral-raise', 'chest-opener', 'pelvic-tilt'), L('hamstring-stretch', 'ankle-circles')]]] },
+  { id: 'short', emoji: '⏱️', name: 'Short on time', tag: '5 minutes', weeks: 4, days: 3, moves: 4, level: 'beginner', maxSets: 1, maxRest: 15,
+    intro: 'Four weeks of three little workouts, about five minutes each. One set of each move, no equipment needed. Short and regular beats long and rare.',
+    note: 'Five minutes is enough to count. Stop if anything feels uncomfortable.',
+    workouts: [
+      ['Legs and core', [L('sit-to-stand', 'squat'), L('glute-bridge', 'pelvic-tilt'), L('dead-bug', 'bird-dog', 'standing-march'), L('cat-cow', 'childs-pose')]],
+      ['Posture and core', [L('wall-angels', 'chest-opener', 'band-pull-apart'), L('push', 'chest-opener'), L('superman', 'reverse-fly', 'pelvic-tilt'), L('chest-opener', 'cat-cow')]],
+      ['Whole body', [L('squat', 'sit-to-stand'), L('glute-bridge', 'clamshell'), L('standing-march', 'calf-raise'), L('childs-pose', 'cat-cow', 'ankle-circles')]]] },
 ];
 
 export const programById = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));
@@ -107,7 +114,7 @@ export function buildLibraryProgram(id, profile = {}) {
           const d = e.dose[level];
           const hold = e.unit === 'sec';
           const reps = Math.max(hold ? 15 : 6, d.reps + (hold ? dReps * 2.5 : dReps));
-          return { exId, sets: Math.min(prog.maxSets || 4, d.sets + dSets), reps: Math.round(reps), rest: d.rest };
+          return { exId, sets: Math.min(prog.maxSets || 4, d.sets + dSets), reps: Math.round(reps), rest: Math.min(prog.maxRest || 999, d.rest) };
         }),
       })),
     };

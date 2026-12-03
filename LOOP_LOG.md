@@ -3,6 +3,12 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 1: screen awake + chime + Sounds switch
 New js/awake.js: Screen Wake Lock held while the player is open (re-acquired when the app returns to view, released on exit, skipped silently if unsupported); soft two-note sine chime from a shared AudioContext that is created/resumed on the first tap (iOS rule) plus vibration; Profile "Sounds" switch (settings.noSounds, default on). Warm-up/cool-down timers and rest end share it. tests/awake.mjs (mock wakeLock, audio unlock, release). Profile screenshot reviewed. sw.js forma-v104. Next: Log other activity.
 
+## Run — 2026-12-03 (UTC, improver) — Phase 20 tasks 1-2
+1. "Short on time" program (4 wks x 3 x ~5 min, 1 set each, no equipment) added to js/library.js; tests/library.mjs updated (11 programs, 5 min check); smoke step views it. Screenshot programs-short.png reviewed: clean.
+2. Plan tab "Repeat last week's plan" button (any day, same open-days rule) via repeatPlanFromPlanTab in js/sundayplan.js; tests/sundayplan.mjs extended. Screenshot plan-repeat.png reviewed: clear, 48px+.
+Verified: node --check all JS, library/sundayplan/smoke pass (zero console errors). sw forma-v104. Note: running run-all concurrently causes port clashes; contrast/dynamictype are slow (>100s).
+Next: Phase 20 tasks 3-4 (SW update mid-workout, logged-today tick). Owner items: unchanged.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 9: eleventh rubric scoring
 Full tests/run-all.sh ALL PASS (after Phase 19 tasks 1-5, sw forma-v103).
 1. First 2 minutes: 10 (one helper card at a time, tested at 160%; stranger test still owner-side). 2. Readable: 10. 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (repeat only on Home; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (no 5-minute program). 8. Nutrition: 9 (no sodium data; scan allowance needs server). 9. Growth-ready: 8 (no real traffic; wiring is launch-time). 10. Rock solid: 9 (SW update mid-workout untested).
