@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 16 item 10: a year of data
+- Did: tests/bigdata.mjs seeds ~3200 entries (a year of food, water, workouts, weights); Home 76 ms, Nutrition 59 ms, Progress 105 ms, zero console errors. No app change, no sw bump.
+- Verified: node tests/bigdata.mjs passes; run-all.sh.
+- Next: Phase 16 items 1, 2, 5, 7. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: seventh rubric scoring
 tests/run-all.sh ALL PASS before scoring. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
 1. First 2 minutes: 8 (no stranger has tried it; Mom's notes needed). 2. Readable: 9 (Dynamic Type and contrast tests cover the 5 tabs, not yet Programs/Library sheets). 3. Kind and plain: 10 (copy test). 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (reminder time is not yet a one-tap choice; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (7 programs; balance program missing). 8. Nutrition: 9 (scan allowance needs server). 9. Growth-ready: 8 (pages, guides, kit, worker endpoints built; app wiring is REDEPLOY and nothing seen by real traffic). 10. Rock solid: 9 (no big-data performance test).

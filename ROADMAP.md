@@ -291,7 +291,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [ ] Item 2 (readable): run tests/contrast.mjs and tests/dynamictype.mjs also on the Programs, Library and exercise sheets, and fix any clipped text or low-contrast pair they find.
 - [ ] Item 5 (habit loop): add a "Pick your reminder time" step on the reminders explainer with one-tap choices (morning, lunch, evening) saved locally, and test it.
 - [ ] Item 7 (content): add an 8th library program for "Balance and falls prevention" (6 weeks, 3 short days, every move with a wall/chair option) and update tests/library.mjs.
-- [ ] Item 10 (rock solid): add a test that fills localStorage with a year of fake logs (about 3000 entries) and checks Home, Progress and Nutrition each render under 1.5 s with zero console errors.
+- [x] Item 10 (rock solid): add a test that fills localStorage with a year of fake logs (about 3000 entries) and checks Home, Progress and Nutrition each render under 1.5 s with zero console errors. (done 2026-12-03: tests/bigdata.mjs, 3225 entries, tabs render in 60-105 ms, no app change)
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: index.html skips service-worker registration on exact 'localhost'/127.0.0.1, so tests/offline.mjs uses http://forma.localhost:PORT (a secure context that still registers the worker).
