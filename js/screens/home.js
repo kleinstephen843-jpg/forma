@@ -15,6 +15,7 @@ import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
 import { firstWeek } from '../firstweek.js';
+import { sundayPlan } from '../sundayplan.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 
 export function Home() {
@@ -71,6 +72,18 @@ export function Home() {
             <div class="small" style="margin-top:4px">${fw.allDone ? 'You have tried all three. Keep going at your own pace.' : 'Three small things to try. No rush.'}</div></div></div>
         <div class="col mt12" style="gap:8px">${fw.items.map((i) => html`<div class="row" style="min-height:48px;gap:12px"><span role="img" aria-label=${i.done ? 'Done' : 'Not yet'} style="font-size:1.375rem">${i.done ? '✅' : '⚪'}</span><span style="font-size:1.0625rem;${i.done ? 'text-decoration:line-through;opacity:.7' : ''}">${i.label}</span></div>`)}</div>
         <button class="btn ghost block mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.firstWeekHidden = true; })}>${fw.allDone ? 'Close' : 'Hide this'}</button>
+      </div>`;
+    })()}
+    ${(() => {
+      const sp = sundayPlan(s);
+      return sp && html`<div class="card tint mt16" style="padding:16px" role="status" id="sunday-plan">
+        <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem" aria-hidden="true">🗓️</span>
+          <div class="grow"><h3>Plan your week</h3>
+            <div class="small" style="margin-top:4px">Sunday is a nice time to look ahead. ${sp.openDays.length === 1 ? '1 day' : sp.openDays.length + ' days'} next week ${sp.openDays.length === 1 ? 'is' : 'are'} still open. Plan as little or as much as you like.</div></div></div>
+        <div class="grid2 mt12">
+          <button class="btn" style="min-height:48px" onClick=${() => nav.go('workouts', { tab: 'plan', date: sp.openDays[0], highlight: sp.openDays })}>Open planner</button>
+          <button class="btn ghost" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.sundayPlanDismissed = ymd(); })}>Not today</button>
+        </div>
       </div>`;
     })()}
     ${s.profile && !s.plan && !s.settings.planCardHidden && html`<div class="card tint mt16" style="padding:16px">

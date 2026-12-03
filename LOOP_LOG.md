@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 18 task 3: Sunday "Plan your week"
+js/sundayplan.js (pure) + Home card on Sundays listing open days of the coming week; "Open planner" jumps to Plan with open days outlined (legend "Still open"); "Not today" hides it for that day. Tests: tests/sundayplan.mjs (fixed clock on Sunday/Monday, 390x844, tap >=48, no guilt wording, no console errors); screenshots reviewed. sw.js forma-v95 (shell list updated). Next: pelvic floor program, fibre list, storage-quota test.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 18 task 2: readability coverage
 Extended shared tests/lib/sheets.mjs with Program start confirm, Player rest screen and Workout summary sheet, so contrast.mjs and dynamictype.mjs (130%/160%) cover them. Contrast found peach tags at 3.8:1 in the summary; fixed with --peach-text. Both tests pass; screenshots at 160% of program detail and Plan reviewed (clean). sw.js forma-v94. Full run-all not re-run this run (each test is slow); only contrast and dynamictype re-run. Next: Sunday plan card, pelvic-floor program, fibre list, storage-quota test. Owner items unchanged.
 

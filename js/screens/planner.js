@@ -8,7 +8,7 @@ import {
 } from '../calc.js';
 import { startWorkout } from './player.js';
 
-export function Planner({ date: initial }) {
+export function Planner({ date: initial, highlight = [] }) {
   const s = useStore();
   const today = ymd();
   const [sel, setSel] = useState(initial || today);
@@ -45,11 +45,11 @@ export function Planner({ date: initial }) {
         ${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => html`<div class="h">${d}</div>`)}
         ${cells.map((d) => {
           const ds = ymd(d), done = completedOn(s, ds).length > 0, plan = !!workoutForDate(s, ds);
-          const cls = ['c', d.getMonth() !== month.getMonth() ? 'out' : '', ds === today ? 'today' : '', ds === sel ? 'sel' : ''].join(' ');
+          const cls = ['c', highlight.includes(ds) && !done && !plan ? 'open' : '', d.getMonth() !== month.getMonth() ? 'out' : '', ds === today ? 'today' : '', ds === sel ? 'sel' : ''].join(' ');
           return html`<button class=${cls} onClick=${() => setSel(ds)} aria-label=${fmtDate(ds)}>${d.getDate()}<i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
         })}
       </div>
-      <div class="legend mt8" style="justify-content:center"><span><i style="background:var(--peach);border-radius:50%"></i>Planned</span><span><i style="background:var(--sage);border-radius:50%"></i>Completed</span></div>
+      <div class="legend mt8" style="justify-content:center"><span><i style="background:var(--peach);border-radius:50%"></i>Planned</span><span><i style="background:var(--sage);border-radius:50%"></i>Completed</span>${highlight.length > 0 && html`<span><i style="border:2px solid var(--sage);border-radius:50%;background:none"></i>Still open</span>`}</div>
     </div>
 
     <div class="card mt12">

@@ -38,7 +38,7 @@ export function Workouts({ params = {} }) {
         <span style="font-size:1.75rem">📚</span><span class="grow"><b>Programs</b><div class="small">Step-by-step plans for strength, balance, joints and busy days</div></span><${Icon} name="right" size=${18} /></button>
       <button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setBasics(true)}>
         <span style="font-size:1.75rem">🌸</span><span class="grow"><b>Posture and pelvic floor</b><div class="small">Short ideas and gentle moves, at your pace</div></span><${Icon} name="right" size=${18} /></button>
-      <${Planner} date=${params.date} />`}
+      <${Planner} date=${params.date} highlight=${params.highlight} />`}
     ${progs && html`<${ProgramsSheet} onClose=${() => setProgs(false)} />`}
     ${basics && html`<${BasicsSheet} onClose=${() => setBasics(false)} />`}
     </div>
