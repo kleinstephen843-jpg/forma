@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 12 item 5: forgiving streak and kind recap tests
+- Did: added a gap-week case to tests/streaks.mjs (one missed day keeps the streak, long gap resets quietly) and patchy-week cases to tests/recap.mjs (water-only week still recaps, tips contain no guilt words, empty week gives no recap). No app change, no sw bump.
+- Verified: node tests/streaks.mjs and recap.mjs pass; all tests passed earlier this run.
+- Next: Phase 12 item 8 (saved meals from Add food). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: third rubric scoring
 Every other task is [OWNER]/[REDEPLOY] or launch-wiring (wait). All tests/*.mjs pass.
 1. First 2 minutes: 8 (unchanged; no stranger has tried it). 2. Readable: 9 (contrast + Dynamic Type tests now automated). 3. Kind and plain: 9. 4. Trust: 9 (live billing unverified). 5. Habit loop: 8 (iOS reminders unproven). 6. Progress: 9. 7. Content: 9. 8. Nutrition: 9 (recent foods added; scan allowance is [REDEPLOY]). 9. Growth-ready: 7 (funnel/referral need server). 10. Rock solid: 9.

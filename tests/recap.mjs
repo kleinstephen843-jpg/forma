@@ -13,4 +13,14 @@ r = weeklyRecap({ ...base, history: [h('2026-12-01', 10)] }, now);
 ok(r.wins.length === 0, 'no earlier -> no win');
 r = weeklyRecap({ ...base, history: [h('2026-12-08', 10)] }, now);
 ok(r === null, 'this week excluded');
+// A patchy week (one water day, no workouts, no food) still gets a recap, with a kind tip and no guilt words
+const guilt = /miss|fail|behind|lazy|should have|only|streak|broke|lost/i;
+r = weeklyRecap({ ...base, history: [], water: { '2026-12-02': 3 } }, now);
+ok(r && r.workouts === 0 && r.waterDays === 1, 'water-only week still recaps ' + JSON.stringify(r));
+ok(r && /how about one short workout/.test(r.tip) && !guilt.test(r.tip), 'kind tip for a rest week: ' + (r && r.tip));
+// One workout, a gap, then nothing else: gentle goal, no guilt
+r = weeklyRecap({ ...base, history: [h('2026-12-04', 10)] }, now);
+ok(r && r.workouts === 1 && !guilt.test(r.tip), 'one-workout tip is kind: ' + (r && r.tip));
+// A week with nothing at all shows no recap (no empty scorecard)
+ok(weeklyRecap({ ...base, history: [h('2026-11-10', 10)] }, now) === null, 'empty last week -> null');
 console.log(bad ? 'FAILED' : 'recap ok'); process.exit(bad ? 1 : 0);

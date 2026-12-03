@@ -13,4 +13,8 @@ ok(r.days === 1, 'broken by 3 misses ' + JSON.stringify(r));
 ok(activeWeeksStreak(st(['2026-12-01']), now) === 1, 'week with one workout');
 ok(activeWeeksStreak(st([], { '2026-12-01': 1, '2026-12-02': 1, '2026-12-03': 1 }), now) === 1, '3 days = week');
 ok(activeWeeksStreak(st([], { '2026-12-01': 1 }), now) === 0, '1 water day not a week');
+// A gap of one missed day mid-week keeps the streak and says so (rest day pass), a fully empty week resets it
+r = showedUpStreak(st(['2026-11-30', '2026-12-02', '2026-12-03']), now);
+ok(r.days === 3 && r.passesLeft === 1, 'streak survives one gap ' + JSON.stringify(r));
+ok(showedUpStreak(st(['2026-11-20']), now).days === 0, 'long gap resets quietly');
 console.log(bad ? 'FAILED' : 'streaks ok'); process.exit(bad ? 1 : 0);
