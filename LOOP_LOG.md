@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: aria-label audit
+- Did: tests/a11y.mjs checks every visible button/link on Home, Food, Workouts, Progress, Profile has text or an aria-label. Passed first try, so no app change. Dynamic Type sweep left open in ROADMAP item.
+- Verified: test passes, zero console errors.
+- Next: Phase 10 remaining items. Owner items: none.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: Rubric scoring
 Scores are honest and based on what the log, tests and screenshots show. I have not tested with a real first-time 55-year-old, so item 1 can't claim more than 8.
 1. First 2 minutes: 8. Onboarding, plan and first-log nudges exist and smoke tests walk them, but no real stranger has tried it.

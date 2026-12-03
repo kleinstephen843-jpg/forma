@@ -242,7 +242,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ## Phase 10: From the Phase 9 scoring (2026-12-03)
 - [ ] Item 1 (first 2 minutes): add a Playwright test that plays a brand-new user with large text on, finishing onboarding to the first logged food in under 12 taps, and screenshot every step for review.
 - [ ] Item 1: add one short, skippable "tap here to log your first meal" hint on Home for a brand-new profile (no sales copy).
-- [ ] Item 2: run the app at iOS Dynamic Type sizes (font scale 1.3 and 1.6 in Chromium) across all tabs and fix clipped or overlapping text; test every icon-only button has an aria-label.
+- [ ] Item 2: run the app at iOS Dynamic Type sizes (font scale 1.3 and 1.6 in Chromium) across all tabs and fix clipped or overlapping text; (done 2026-12-03: tests/a11y.mjs, every visible button on all 5 tabs has a name; the Dynamic Type sweep part is still open).
 - [ ] Item 3: do a jargon sweep of every screen's strings against COPY.md and fix what slipped through.
 - [ ] Item 6: a "Since you started" Progress card (first workout date, workouts so far, strongest lift gain) shown after 30 days of use.
 - [ ] Item 7: audit that every exercise has an easier or chair option; list gaps in the log and fill them.
