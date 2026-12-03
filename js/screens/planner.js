@@ -9,6 +9,7 @@ import {
 import { startWorkout } from './player.js';
 import { editWorkout, deleteWorkout, restoreWorkout } from '../historyedit.js';
 import { repeatPlanFromPlanTab } from '../sundayplan.js';
+import { cleanNote, NOTE_MAX } from '../notes.js';
 import { ActivitySheet } from './activity.js';
 import { typeOf, activitiesOn } from '../activities.js';
 
@@ -103,7 +104,7 @@ export function Planner({ date: initial, highlight = [] }) {
             <div class="grow"><b>${typeOf(it.a.type).label}</b><div class="tiny">${fmtDate(it.a.date)} · ${it.a.minutes} min</div></div><${Icon} name="right" size=${18} /></button>`
         : html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setHist(it.h)}>
             <span class="thumb"><${Icon} name="dumbbell" size=${20} /></span>
-            <div class="grow"><b>${it.h.name}</b><div class="tiny">${fmtDate(it.h.date)} · ${fmtDuration(it.h.durationSec)} · ${it.h.totalSets ?? (it.h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div></div>
+            <div class="grow"><b>${it.h.name}</b><div class="tiny">${fmtDate(it.h.date)} · ${fmtDuration(it.h.durationSec)} · ${it.h.totalSets ?? (it.h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div>${it.h.note && html`<div class="tiny" style="font-style:italic">“${it.h.note}”</div>`}</div>
             ${it.h.prs?.length > 0 && html`<span class="tag gold">🏆 ${it.h.prs.length}</span>`}</button>`)}
     </div>
 
@@ -151,6 +152,8 @@ function HistorySheet({ h: h0, onClose }) {
   if (!editing) return html`<${Sheet} title=${h.name} onClose=${onClose}>
     <div class="small" style="margin-top:-8px">${fmtDate(h.date)} · ${fmtDuration(h.durationSec)} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div>
     ${h.prs?.length > 0 && html`<div class="chips mt12">${h.prs.map((p) => html`<span class="pr-badge">🏆 ${p.name} ${weightOut(p.weight, units)} ${wUnit(units)}</span>`)}</div>`}
+    <label class="field mt12"><span>Note</span><input class="input" id="history-note" maxlength=${NOTE_MAX} placeholder="Add a note, e.g. knee felt off" defaultValue=${h.note || ''}
+      onBlur=${(e) => { const v = cleanNote(e.target.value); if (v !== (h.note || '')) { store.update((st) => { const x = st.history.find((q) => q.id === h.id); if (x) { if (v) x.note = v; else delete x.note; } }); toast('Note saved'); } }} /></label>
     ${h.exercises.map((e) => html`<div class="card mt12" style="padding:14px">
       <b>${e.name}</b>
       ${e.sets.map((x, i) => html`<div class="row between small" style="padding:3px 0;color:${x.done ? 'var(--ink-2)' : 'var(--muted)'}">

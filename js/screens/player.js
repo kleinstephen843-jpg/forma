@@ -8,6 +8,7 @@ import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
 import { suggestNext } from '../progression.js';
+import { cleanNote, lastNoteFor, NOTE_MAX } from '../notes.js';
 import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
 import { chime, unlockAudio, keepAwake } from '../awake.js';
@@ -98,6 +99,7 @@ export function Player() {
     ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div style="flex:1">Go at your own pace. Stop if you feel sharp pain.
       <button class="link" style="display:block;min-height:48px" onClick=${() => store.update((st) => { st.settings.painTipSeen = true; })}>Got it</button></div></div>`}
     <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>
+    ${(() => { const ln = lastNoteFor(s.history, a.routineId, a.name); return ln && html`<div class="small mt8" id="last-note" style="color:var(--ink-2)">Last time you wrote: “${ln.text}”</div>`; })()}
     <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets}/${totalSets} sets done</div>
 
     <div class="row mt16" style="gap:14px" key=${a.idx}>
@@ -316,6 +318,7 @@ function RestRing({ left, total }) {
 function Summary({ a, units }) {
   const s = store.get();
   const [effort, setEffort] = useState(null);
+  const [note, setNote] = useState('');
   const before = personalRecords(s.history);
   const duration = Math.round(((a.endedAt || Date.now()) - a.startedAt) / 1000);
   const exercises = a.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, weight: x.weight === '' ? 0 : +x.weight })) }));
@@ -330,7 +333,7 @@ function Summary({ a, units }) {
     store.update((st) => {
       st.history.push({
         id: a.id, routineId: a.routineId, name: a.name, date: ymd(new Date(a.startedAt)),
-        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}), ...(typeof a.planIdx === 'number' ? { planIdx: a.planIdx } : {}),
+        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}), ...(cleanNote(note) ? { note: cleanNote(note) } : {}), ...(typeof a.planIdx === 'number' ? { planIdx: a.planIdx } : {}),
         prs: prs.map((p) => ({ exId: p.exId, name: p.name, weight: p.weight, reps: p.reps })),
       });
       st.active = null;
@@ -367,6 +370,8 @@ function Summary({ a, units }) {
       </div>
       <p class="tiny mt8">Just for you. It helps pick your next workout.</p>
     </div>
+    <label class="card mt12" style="display:block"><h3>A note for next time <span class="tiny" style="font-weight:400">(optional)</span></h3>
+      <input class="input mt8" id="workout-note" maxlength=${NOTE_MAX} placeholder="e.g. knee felt off, used 8 lb" value=${note} onInput=${(e) => setNote(e.target.value)} /></label>
     <div style="flex:1"></div>
     <button class="btn block mt24" onClick=${done}>Save & close</button>
   </div>`;

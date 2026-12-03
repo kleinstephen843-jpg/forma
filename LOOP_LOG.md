@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 6: Workout notes
+js/notes.js (cleanNote: one line, max 120; lastNoteFor: same saved workout, newest). Note box on the "Well done" summary, saved as optional `note` on the history entry; shown in the Plan history list and editable in the workout's history sheet (clearing removes the field); the player shows "Last time you wrote: ..." for the same workout. tests/notes.mjs (pure + full journey). Screenshots (summary, player) reviewed. sw.js forma-v111. Next: Optional goal weight.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 5: My foods
 It existed only for barcode scans (search-only, no edit, no delete). Now: js/myfoods.js (pure: dedupe by barcode or name+serving, clamp/clean numbers, ids with a fallback for old entries that have none); a "My foods" list at the top of Add food > Search (newest first, 48px edit and add buttons, show all); search shows My foods first with a "My food" tag; foods typed by hand are saved automatically; Edit My food sheet with a confirm delete; "Make this a My food" on any diary item (turns into "In My foods"). Old saved entries keep working. tests/myfoods.mjs. Screenshots (list, edit sheet) reviewed. sw.js forma-v110. Next: Workout notes.
 
