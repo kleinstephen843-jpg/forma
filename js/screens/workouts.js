@@ -5,6 +5,7 @@ import { Icon, Empty, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } fro
 import { ExerciseDemo, hasDemo } from '../demos.js';
 import { BodyMap, MiniBody, VIEW_MUSCLES } from '../anatomy.js';
 import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, youtubeUrl } from '../data/exercises.js';
+import { WHY } from '../data/why.js';
 import { DOW } from '../calc.js';
 import { starterRoutine } from './onboarding.js';
 import { startWorkout } from './player.js';
@@ -158,6 +159,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
         <div><div class="tiny">Equipment</div><span class="small" style="color:var(--ink-2)">${ex.equipment.map((q) => EQUIPMENT[q]).join(', ')}</span></div>
       </div>
     </div>
+    ${WHY[ex.id] && html`<p class="mt12" id="why-move" style="margin-bottom:0"><b>Why this move:</b> ${WHY[ex.id]}</p>`}
     <p class="mt12" style="margin-bottom:0">${ex.about}</p>
     <a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a real-person video</a>
     <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>

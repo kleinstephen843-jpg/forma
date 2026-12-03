@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 12 item 7: why-this-move notes
+- Did: js/data/why.js with a plain sentence for 10 common moves, shown as 'Why this move' on the exercise sheet. tests/why.mjs guards length, real ids and banned/medical words. sw.js v76 (why.js added to cache).
+- Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.
+- Next: Phase 12 item 4 (what stays on your phone). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 12 item 8: saved meals in Add food
 - Did: 'Your saved meals' (up to 3) now shows above Recently logged on Add food > Search; one tap logs the whole meal. Test added to tests/recentfoods.mjs. sw.js v75.
 - Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.
