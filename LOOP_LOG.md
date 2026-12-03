@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 18 task 5: fresh, light snacks list
+waterRichIdeas() + 'Fresh, light snacks' sheet on Nutrition (add to a meal like Protein ideas). No health claims, copy suggests pairing with protein. Tests: tests/freshsnacks.mjs, extended tests/protein.mjs; screenshots of Nutrition and the sheet reviewed (tap target ok, no console errors). sw.js forma-v97. Next: storage-quota test, then full tests/run-all.sh.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 18 task 4: pelvic floor and core program
 Added 'Pelvic floor and core, gently' (4 weeks, 3 x ~9 min) to js/library.js using existing pelvic-floor-lift, pelvic-tilt, dead-bug, wall-stand, bridge and mobility moves with chair/wall-friendly fallbacks, no plank. Doctor caution in the note, no medical claims. tests/library.mjs now 9 programs, all 168+ checks pass for 3 equipment kits. Screenshot of the detail sheet reviewed. sw.js forma-v96. Next: fibre list, storage-quota test.
 

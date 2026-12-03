@@ -13,7 +13,7 @@ import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
 import { scanRange } from '../scantrust.js';
-import { proteinIdeas, proteinWhy, proteinHint } from '../protein.js';
+import { proteinIdeas, proteinWhy, proteinHint, waterRichIdeas } from '../protein.js';
 
 const scaleItem = (base, qty) => ({
   calories: Math.round(base.calories * qty),
@@ -109,6 +109,12 @@ export function Nutrition({ params = {} }) {
       <${Icon} name="right" size=${18} />
     </button>
 
+    <button class="card row mt12" id="water-rich-open" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'fresh', meal: defaultMeal() })}>
+      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🍓</span>
+      <span class="grow col"><b>Fresh, light snacks</b><span class="tiny">Fruit and vegetables that fill you up gently</span></span>
+      <${Icon} name="right" size=${18} />
+    </button>
+
     <button class="card row mt12" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'mealideas', meal: defaultMeal() })}>
       <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🍽️</span>
       <span class="grow col"><b>Meal ideas</b><span class="tiny">Easy, filling meals. One tap adds the whole meal.</span></span>
@@ -133,6 +139,7 @@ export function Nutrition({ params = {} }) {
       onScan=${() => setSheet({ kind: 'scan', meal: sheet.meal })} />`}
     ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onManual=${() => setTimeout(() => setSheet({ kind: 'add', meal: sheet.meal }), 0)} />`}
+    ${sheet?.kind === 'fresh' && html`<${FreshSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'ideas' && html`<${IdeasSheet} date=${date} meal=${sheet.meal} target=${t.protein} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'mealideas' && html`<${MealIdeasSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'edit' && html`<${EditItemSheet} date=${date} meal=${sheet.meal} item=${sheet.item} onClose=${() => setSheet(null)} />`}
@@ -327,6 +334,29 @@ function MealIdeasSheet({ date, meal, onClose }) {
       </div>
     </div>`)}
     <p class="tiny mt12">Amounts are typical; adjust to what you actually eat.</p>
+  </${Sheet}>`;
+}
+
+// ---------- Fresh, light snacks ----------
+function FreshSheet({ date, meal, onClose }) {
+  const [picked, setPicked] = useState(null);
+  const [m, setM] = useState(meal);
+  const list = waterRichIdeas(FOODS);
+  const label = MEALS.find((x) => x.id === m).label;
+  if (picked) {
+    return html`<${ServingSheet} food=${picked} meal=${m} onBack=${() => setPicked(null)} onClose=${onClose}
+      onSave=${(qty) => { addItems(date, m, [makeItem(picked, qty, { source: 'database' })]); toast(`Added to ${label}`); onClose(); }} />`;
+  }
+  return html`<${Sheet} title="Fresh, light snacks" onClose=${onClose}>
+    <p class="small">Fruit and vegetables are mostly water, so they are light and filling, and they bring a little fibre too. Pair one with something that has protein, like yogurt or cheese, for a snack that lasts.</p>
+    <div class="tiny mt8">Adding to</div>
+    <div class="muscle-pills" style="margin-bottom:8px">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
+    <div class="card mt8" style="padding:4px 14px">
+      ${list.map((f) => html`<button class="list-item" style="width:100%;text-align:left;min-height:56px" onClick=${() => setPicked(f)}>
+        <div class="grow"><div style="font-weight:500">${f.name}</div><div class="tiny">${f.serving}</div></div>
+        <b>${f.calories} kcal</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
+    </div>
+    <p class="tiny mt8">Values are typical averages; brands vary.</p>
   </${Sheet}>`;
 }
 

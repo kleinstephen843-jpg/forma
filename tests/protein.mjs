@@ -1,4 +1,4 @@
-import { proteinIdeas, proteinWhy, proteinHint } from '../js/protein.js';
+import { proteinIdeas, proteinWhy, proteinHint, waterRichIdeas } from '../js/protein.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const all = proteinIdeas(FOODS);
@@ -15,4 +15,5 @@ ok(proteinHint(20, 90, 18, false) === null, 'nothing logged silent');
 ok(proteinHint(70, 90, 18, true) === null, 'close enough silent');
 const h = proteinHint(30, 90, 18, true);
 ok(h && h.gap === 60 && !/should|failed|behind/i.test(h.text), 'hint');
+const wr = waterRichIdeas(FOODS); ok(wr.length >= 20, 'fresh snacks ' + wr.length); ok(wr.every((f) => ['Fruit', 'Vegetables'].includes(f.category) && f.calories <= 135), 'fresh snacks are fruit/veg and light'); ok(!wr.some((f) => /juice|dried|fries|pickle|olive|salsa/i.test(f.name)), 'no processed items'); ok(wr.some((f) => /strawberr/i.test(f.name)) && wr.some((f) => /cucumber/i.test(f.name)), 'has strawberries and cucumber');
 console.log(bad ? 'FAILED' : 'protein ok'); process.exit(bad ? 1 : 0);

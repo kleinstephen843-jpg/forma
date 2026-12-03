@@ -32,3 +32,10 @@ export function proteinHint(eatenG, targetG, hour, hasLoggedAnything) {
   const gap = Math.round(targetG - eatenG);
   return { gap, text: `You’re at ${Math.round(eatenG)} g of about ${targetG} g protein today. Something small with protein would help, like yogurt, eggs or a handful of nuts. No pressure.` };
 }
+
+// Water-rich, light snacks (fruit and vegetables): good for fullness and a little fibre. Names only; no health claims.
+const NOT_FRESH = /dried|raisin|dates|sauce|juice|mashed|hash|fries|guacamole|coleslaw|potato|corn|fruit cup|canned|pumpkin|cooked|sautéed|peas|edamame|beets|squash|kimchi|olives|pickles|salsa|sauerkraut|onion|rice|lemon/i;
+export function waterRichIdeas(foods) {
+  return foods.filter((f) => (f.category === 'Fruit' || f.category === 'Vegetables') && f.calories <= 135 && !NOT_FRESH.test(f.name))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
