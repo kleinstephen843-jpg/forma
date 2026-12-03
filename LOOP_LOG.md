@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19 task 2: repeat last week's plan
+Sunday card now offers "Repeat last week's plan (N workouts)" when the last 7 days had workouts of routines that still exist; places them on the same weekday next week, only on open days, then hides the card. tests/sundayplan.mjs extended (mapping, deleted routine ignored, busy day kept, tap target, schedule saved). Screenshot reviewed. sw.js forma-v100. Next: seated strength, lower sodium list, IndexedDB test.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19 task 1: no stacked Home cards
 The new test found a real problem: a new profile on a Sunday at 160% text stacked 4 helper cards and pushed Today's nutrition to y=1995. Home now shows one helper at a time (starter > first meal > first week > Sunday > get-plan). tests/homestack.mjs added; firstweekcard, sundayplan, skipsetup, firstminutes, smoke pass. Screenshot at 160% reviewed (clean, nutrition card above the fold). sw.js forma-v99. Next: Sunday "Repeat last week", seated strength program, lower sodium list, IndexedDB corruption test.
 

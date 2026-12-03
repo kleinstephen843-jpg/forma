@@ -35,5 +35,26 @@ p = await open(sun);
 await p.getByRole('button', { name: 'Not today' }).click(); await p.waitForTimeout(300);
 ok(await p.locator('#sunday-plan').count() === 0, 'hidden after Not today');
 p = await open(mon); ok(await p.locator('#sunday-plan').count() === 0, 'absent on Monday');
+// repeat last week
+const rt = { id: 'r1', name: 'Easy strength', exercises: [] };
+const stR = { ...st, routines: [rt], history: [
+  { id: 'h1', routineId: 'r1', name: 'Easy strength', date: '2026-12-01', startedAt: new Date(2026, 11, 1, 9).getTime() },
+  { id: 'h2', routineId: 'r1', name: 'Easy strength', date: '2026-12-04', startedAt: new Date(2026, 11, 4, 9).getTime() },
+  { id: 'h3', routineId: 'gone', name: 'Old', date: '2026-12-02', startedAt: new Date(2026, 11, 2, 9).getTime() },
+  { id: 'h4', routineId: 'r1', name: 'Easy strength', date: '2026-11-20', startedAt: new Date(2026, 10, 20, 9).getTime() }] };
+const rr = sundayPlan(stR, sun).repeat; ok(rr.length === 2 && rr[0].date === '2026-12-08' && rr[1].date === '2026-12-11', 'repeat maps Tue/Fri: ' + JSON.stringify(rr));
+ok(sundayPlan(st, sun).repeat.length === 0, 'no repeat without history');
+const stBusy = { ...stR, schedule: { weekly: {}, dates: { '2026-12-08': 'r1' } } };
+ok(sundayPlan(stBusy, sun).repeat.length === 1, 'busy day not overwritten');
+{ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await ctx.clock.setFixedTime(sun);
+  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { version: 1, profile: { name: 'Test', sex: 'female', age: 57, heightCm: 163, weightKg: 68, units: 'imperial', goal: 'tone', activity: 'light', equipment: ['none'], workoutDays: [], diet: 'any', trouble: [], minutes: 30, createdAt: sun.getTime() - 40 * 86400000 }, routines: [rt], history: stR.history, settings: { firstMealHintHidden: true, planCardHidden: true } });
+  const q = await ctx.newPage(); q.on('console', (m) => m.type() === 'error' && errs.push(m.text())); await q.goto('http://127.0.0.1:5197/'); await q.waitForTimeout(700);
+  const rb = q.locator('#repeat-week'); ok(await rb.count() === 1, 'repeat button'); ok((await rb.boundingBox()).height >= 48, 'repeat tap target');
+  ok(/Repeat last week.s plan \(2 workouts\)/.test(await rb.innerText()), 'repeat text');
+  if (OUT) await q.locator('#sunday-plan').screenshot({ path: path.join(OUT, 'sunday-repeat.png') });
+  await rb.click(); await q.waitForTimeout(400);
+  const d = await q.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).schedule.dates);
+  ok(d['2026-12-08'] === 'r1' && d['2026-12-11'] === 'r1', 'scheduled: ' + JSON.stringify(d));
+  ok(await q.locator('#sunday-plan').count() === 0, 'card gone after repeat'); }
 errs.forEach((e) => { bad++; console.log('FAIL console', e); });
 await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'sundayplan ok'); process.exit(bad ? 1 : 0);

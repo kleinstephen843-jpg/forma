@@ -2,7 +2,7 @@
 import { html } from '../lib.js';
 import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
-import { Icon, Ring, MacroBar, InfoTip } from '../ui.js';
+import { Icon, Ring, MacroBar, InfoTip, toast } from '../ui.js';
 import {
   ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays,
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap,
@@ -87,6 +87,7 @@ export function Home() {
           <button class="btn" style="min-height:48px" onClick=${() => nav.go('workouts', { tab: 'plan', date: sp.openDays[0], highlight: sp.openDays })}>Open planner</button>
           <button class="btn ghost" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.sundayPlanDismissed = ymd(); })}>Not today</button>
         </div>
+        ${sp.repeat.length > 0 && html`<button class="btn secondary block mt8" id="repeat-week" style="min-height:48px" onClick=${() => { store.update((d) => { for (const r of sp.repeat) d.schedule.dates[r.date] = r.routineId; d.settings.sundayPlanDismissed = ymd(); }); toast('Last week’s plan is set for next week'); }}>Repeat last week’s plan (${sp.repeat.length} ${sp.repeat.length === 1 ? 'workout' : 'workouts'})</button>`}
       </div>`;
     })()}
     ${showGetPlan && html`<div class="card tint mt16" style="padding:16px">

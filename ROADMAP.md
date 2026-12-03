@@ -311,7 +311,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 
 ## Phase 19: From the tenth rescore (2026-12-03)
 - [x] (done 2026-12-03: Home now shows ONE helper card at a time (starter > first meal > first week > Sunday > get-plan), tests/homestack.mjs, sw v99) Item 1 (first 2 minutes): add a test that the First-week card, Sunday card and storage notice never stack above the fold on a brand-new profile at 160% text (Home must still show the main action first).
-- [ ] Item 5 (habit loop): let the Sunday card also offer "Repeat last week's plan" when last week had workouts; test it.
+- [x] (done 2026-12-03: repeatLastWeek in js/sundayplan.js, button on the Sunday card, only fills open days, tests in tests/sundayplan.mjs, sw v100) Item 5 (habit loop): let the Sunday card also offer "Repeat last week's plan" when last week had workouts; test it.
 - [ ] Item 7 (content): add a gentle "Seated strength" (chair-only) library program, 4 weeks, and update tests/library.mjs.
 - [ ] Item 8 (nutrition): add a "Lower sodium picks" quick list from existing foods, plain wording, no medical claims.
 - [ ] Item 10 (rock solid): test that a corrupted 'unfold-photos' IndexedDB store or a blocked IndexedDB leaves the app usable with a friendly note.
