@@ -45,7 +45,7 @@ for (const scheme of ['light', 'dark']) {
   await p.getByText('Plan', { exact: true }).first().click(); await p.waitForTimeout(300);
   await p.getByText('My workouts', { exact: true }).first().click(); await p.waitForTimeout(700);
   (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} My workouts: ${x}`));
-  for (const [label, open] of SHEETS) { await reset(p); await open(p); (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} ${label}: ${x}`)); }
+  for (const [label, open] of SHEETS) {  await reset(p); await open(p); (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} ${label}: ${x}`)); }
   await ctx.close();
 }
 bad.forEach((x) => console.log('FAIL', x)); errs.forEach((x) => console.log('FAIL console', x));

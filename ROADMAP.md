@@ -303,7 +303,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 
 ## Phase 18: From the ninth rescore (2026-12-03)
 - [x] Item 1 (first 2 minutes): add a one-line "Your first week" checklist card on Home for new profiles (log a meal, try a workout, add water) that ticks itself from existing logs and hides after 7 days; no sales copy; test it.
-- [ ] Item 2 (readable): extend tests/contrast.mjs and dynamictype.mjs to the Programs detail "Start" confirm, the player rest screen and the workout summary sheet.
+- [x] (done 2026-12-03: tests/lib/sheets.mjs now opens the Program start confirm, player rest screen and workout summary for both tests; found and fixed low-contrast peach tags (.tag.peach, .thumb.peach now use --peach-text), sw v94) Item 2 (readable): extend tests/contrast.mjs and dynamictype.mjs to the Programs detail "Start" confirm, the player rest screen and the workout summary sheet.
 - [ ] Item 5 (habit loop): add a gentle Sunday "Plan your week" card on Home that opens the planner with this week's empty days highlighted; no guilt wording; test it.
 - [ ] Item 7 (content): add a 10th library program for "Pelvic floor and core, gently" (4 weeks, 3 x 10 min, using existing mobility moves with chair options); update tests/library.mjs.
 - [ ] Item 8 (nutrition): add a "Water-rich snacks" or fibre quick list next to Protein ideas, reusing foods data; test it.

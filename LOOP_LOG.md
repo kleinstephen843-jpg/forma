@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 18 task 2: readability coverage
+Extended shared tests/lib/sheets.mjs with Program start confirm, Player rest screen and Workout summary sheet, so contrast.mjs and dynamictype.mjs (130%/160%) cover them. Contrast found peach tags at 3.8:1 in the summary; fixed with --peach-text. Both tests pass; screenshots at 160% of program detail and Plan reviewed (clean). sw.js forma-v94. Full run-all not re-run this run (each test is slow); only contrast and dynamictype re-run. Next: Sunday plan card, pelvic-floor program, fibre list, storage-quota test. Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 18 task 1: first-week card
 Added js/firstweek.js + Home card (3 self-ticking items, hides after 7 days or on tap, waits for first-meal hint). Tests: tests/firstweek.mjs, tests/firstweekcard.mjs (390x844, tap target >=48, no console errors); screenshot reviewed. sw.js forma-v93. Next: Phase 18 contrast/Dynamic Type extension, Sunday plan card. Owner items unchanged.
 
