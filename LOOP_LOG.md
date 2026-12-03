@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 3: Go-live checklist (code prep)
+- Did: wrote server/GO_LIVE.md (live Stripe key, PURCHASES_ENABLED, PURCHASES_OPEN, live portal, Stripe trial-reminder emails, real-card test + refund, quick rollback, nevers). Roadmap item left unchecked because it is [OWNER]. Docs only, no app change, sw.js unchanged.
+- Verified: checked names against server/worker.js (PURCHASES_ENABLED, APP_URL) and js/config.js (PURCHASES_OPEN). No JS touched so no tests/screenshots.
+- Next: remaining Phase 3 items are [REDEPLOY]/[OWNER] (skipped). Then Phase 7 (launch prep, keep hidden), Phase 9 scoring. Owner items: the live switch when ready.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 3: Paywall polish
 - Did: paywall feature list now uses icons from a `PAYWALL_VARIANTS` config (js/config.js) with a default plan; yearly card shows "about $5.42/month, then $109.99/year" (computed from PRICES). Billing FAQ link, first-year price, no urgency were already present. Still shows "Coming soon" (purchases paused). sw.js -> forma-v63.
 - Verified: node --check on changed JS; tests/smoke.mjs passes with zero console errors; Playwright 390x844 screenshot of the paywall reviewed (readable, no cramped text, buttons tall).

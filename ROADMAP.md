@@ -145,7 +145,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - variants defined in one config object, so future A/B tests are easy
 - [ ] **[REDEPLOY]** "Try 3 scans free": a server-side free-scan allowance per device (a random device id the app creates, rate-limited per IP in KV) so people can feel the best feature before paying. The app falls back to the current paywall if the old worker answers with an error.
 - [ ] **[REDEPLOY]** Trial and renewal reminder support. The worker records trial end dates (from Stripe webhooks or `/status`). Prepare an `/remind` design note in `server/SETUP.md` for the owner (Stripe's built-in trial reminder email is the simple path; document how to turn it on).
-- [ ] **[OWNER]** Go-live switch (only after the owner has a bank account and finishes Stripe). Code prep: a `server/GO_LIVE.md` checklist listing:
+- [ ] **[OWNER]** (code prep done 2026-12-03: server/GO_LIVE.md written; the owner still has to do the live switch) Go-live switch (only after the owner has a bank account and finishes Stripe). Code prep: a `server/GO_LIVE.md` checklist listing:
   - the live Stripe key
   - `PURCHASES_ENABLED=true`
   - `PURCHASES_OPEN=true`
