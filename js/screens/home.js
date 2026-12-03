@@ -43,6 +43,15 @@ export function Home() {
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
 
+    ${s.settings.starterDefaults && !s.settings.starterHintHidden && html`<div class="card tint mt16" style="padding:16px" role="status">
+      <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🌿</span>
+        <div class="grow"><h3>Using starter settings</h3>
+          <div class="small" style="margin-top:4px">Make them yours in Profile whenever you like.</div></div></div>
+      <div class="grid2 mt12">
+        <button class="btn" onClick=${() => nav.go('profile')}>Personalise</button>
+        <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.starterHintHidden = true; })}>Not now</button>
+      </div>
+    </div>`}
     ${loggedDays(s) === 0 && s.history.length === 0 && !s.settings.firstMealHintHidden && html`<div class="card tint mt16" style="padding:16px" role="status">
       <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🍽️</span>
         <div class="grow"><h3>Log your first meal</h3>

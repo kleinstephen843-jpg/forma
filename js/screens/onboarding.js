@@ -255,6 +255,7 @@ export function Onboarding() {
       diet: ['No preference'], trouble: [], minutes: 20, focus: 'stronger',
     };
     finish(pr);
+    store.update((x) => { x.settings = { ...(x.settings || {}), starterDefaults: true }; });
   }
   function finish(over) {
     const profile = over && over.name ? over : profileNow;

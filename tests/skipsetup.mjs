@@ -18,6 +18,13 @@ const st = await p.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1') |
 if (!st.profile || !st.targets || !st.plan) bad.push('profile/targets/plan missing');
 if (!(st.targets && st.targets.calories > 1000)) bad.push('bad calories');
 if (await p.getByText('Skip setup').count()) bad.push('still on onboarding');
+if (!(await p.getByText('Using starter settings').count())) bad.push('starter hint missing');
+await p.getByRole('button', { name: 'Personalise' }).click(); await p.waitForTimeout(300);
+if (!(await p.getByText(/Profile/).count())) bad.push('Personalise did not open Profile');
+await p.getByRole('button', { name: /Home/ }).first().click(); await p.waitForTimeout(300);
+await p.getByRole('button', { name: 'Not now' }).first().click(); await p.waitForTimeout(300);
+const hid = await p.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).settings.starterHintHidden);
+if (!hid) bad.push('hint not dismissed');
 for (const t of ['Nutrition', 'Progress']) { await p.getByRole('button', { name: new RegExp(t) }).first().click().catch(() => {}); await p.waitForTimeout(250); }
 errs.forEach((e) => bad.push('console ' + e)); bad.forEach((x) => console.log('FAIL', x));
 await b.close(); srv.kill(); console.log(bad.length ? 'FAILED' : 'skip setup ok'); process.exit(bad.length ? 1 : 0);

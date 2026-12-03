@@ -294,7 +294,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Item 10 (rock solid): add a test that fills localStorage with a year of fake logs (about 3000 entries) and checks Home, Progress and Nutrition each render under 1.5 s with zero console errors. (done 2026-12-03: tests/bigdata.mjs, 3225 entries, tabs render in 60-105 ms, no app change)
 
 ## Phase 17: From the eighth rescore (2026-12-03)
-- [ ] Item 1 (first 2 minutes): after "Skip setup", show a one-line Home hint "Using starter settings. Make them yours in Profile" with a "Personalise" button that opens the Profile basics; dismissible; test it.
+- [x] Item 1 (first 2 minutes) (done 2026-12-03, sw v89): after "Skip setup", show a one-line Home hint "Using starter settings. Make them yours in Profile" with a "Personalise" button that opens the Profile basics; dismissible; test it.
 - [ ] Item 2 (readable): extend tests/contrast.mjs and dynamictype.mjs to the exercise detail sheet, food search sheet and Calendar reminders sheet.
 - [ ] Item 5 (habit loop): add a gentle "No workout today? Here is a 5-minute stretch" one-tap card on rest days that opens an existing mobility move set (no new stored fields); test it.
 - [ ] Item 7 (content): add a 9th library program for "Desk-worker reset" (4 weeks, 3 x 10 min, mobility and posture, chair options); update tests/library.mjs.

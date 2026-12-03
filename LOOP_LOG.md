@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 17 item 1: starter-settings hint
+- Did: after Skip setup, Home shows "Using starter settings" with Personalise (opens Profile) and Not now (saved as settings.starterHintHidden). sw.js v89. Extended tests/skipsetup.mjs.
+- Verified: node --check, skipsetup test, run-all.sh; reviewed Home screenshot at 390x844.
+- Next: Phase 17 item 2 onward. Owner items unchanged.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: eighth rubric scoring
 tests/run-all.sh ALL PASS before scoring. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
 1. First 2 minutes: 9 (skip path added; still no stranger test). 2. Readable: 9 (sheets beyond Programs not yet covered). 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (rest days give no gentle prompt; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (no desk/posture reset program). 8. Nutrition: 9 (scan allowance needs server; no quick protein list). 9. Growth-ready: 8 (nothing seen by real traffic; wiring is launch-time). 10. Rock solid: 9 (interrupted-workout recovery untested).
