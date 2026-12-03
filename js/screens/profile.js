@@ -217,7 +217,8 @@ function BackupSheet({ onClose }) {
   async function exportData(share) {
     setBusy(true); setErr(null);
     try {
-      const photos = withPhotos && photoCount ? await allPhotos().catch(() => null) : null;
+      let photosFailed = false;
+      const photos = withPhotos && photoCount ? await allPhotos().catch(() => { photosFailed = true; return null; }) : null;
       const data = buildBackup(store.get(), photos);
       const name = `forma-backup-${ymd()}.json`;
       const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
@@ -230,7 +231,7 @@ function BackupSheet({ onClose }) {
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       }
       store.update((st) => { st.settings.lastBackup = Date.now(); });
-      toast('Backup saved ✓');
+      toast(photosFailed ? 'Backup saved ✓ (your photos could not be included this time)' : 'Backup saved ✓');
     } catch { setErr('Couldn’t make the backup just now. Your data is safe. Please try again.'); }
     setBusy(false);
   }

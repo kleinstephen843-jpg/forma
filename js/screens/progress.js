@@ -256,8 +256,10 @@ function Photos({ onAdd }) {
 }
 function PhotoImg({ id }) {
   const [src, setSrc] = useState(null);
-  useEffect(() => { getPhoto(id).then(setSrc).catch(() => {}); }, [id]);
-  return src ? html`<img src=${src} alt="Progress photo" />` : null;
+  const [bad, setBad] = useState(false);
+  useEffect(() => { getPhoto(id).then((v) => (typeof v === 'string' && v.startsWith('data:image') ? setSrc(v) : setBad(true))).catch(() => setBad(true)); }, [id]);
+  if (bad) return html`<div class="photo-missing" role="img" aria-label="Photo unavailable" style="padding:12px;text-align:center;font-size:.875rem;color:var(--muted)">🖼️<br />Can’t open this photo</div>`;
+  return src ? html`<img src=${src} alt="Progress photo" onError=${() => { setSrc(null); setBad(true); }} />` : null;
 }
 function PhotoView({ p, onClose }) {
   const [ask, setAsk] = useState(false);

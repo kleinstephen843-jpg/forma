@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19 task 5: blocked/corrupt photo storage
+Real gap found: tiles were blank with no explanation. PhotoImg now shows a friendly "Can't open this photo" tile when IndexedDB is blocked, errors, or holds non-image data; failed photo saves already toast kindly; backup says when photos could not be included. tests/photosfail.mjs covers blocked, open-error and garbage cases (app loads, Progress works, no console errors). Screenshot reviewed. sw.js forma-v103. Phase 19 done; only [OWNER]/[REDEPLOY] and the Phase 9 rescore remain.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19 task 4: Lower-salt picks
 New Nutrition card + sheet (reuses the Fresh snacks sheet) listing 20 plain whole foods; no sodium numbers exist so no amounts, copy says check labels and ask your doctor. tests/lowersalt.mjs (opens, adds to diary, no processed foods, no medical wording) + freshsnacks, protein, copy pass; sheet screenshot reviewed. sw.js forma-v102. Next: IndexedDB corruption test.
 

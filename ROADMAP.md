@@ -314,7 +314,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03: repeatLastWeek in js/sundayplan.js, button on the Sunday card, only fills open days, tests in tests/sundayplan.mjs, sw v100) Item 5 (habit loop): let the Sunday card also offer "Repeat last week's plan" when last week had workouts; test it.
 - [x] (done 2026-12-03: 'Seated strength' is the 10th library program, whitelisted to chair-friendly moves via `only` in js/library.js, tests/library.mjs expects 10, sw v101) Item 7 (content): add a gentle "Seated strength" (chair-only) library program, 4 weeks, and update tests/library.mjs.
 - [x] (done 2026-12-03: 'Lower-salt picks' sheet on Nutrition, a named list of plain whole foods (js/protein.js lowerSaltIdeas) because the foods data has no sodium numbers; tests/lowersalt.mjs, sw v102) Item 8 (nutrition): add a "Lower sodium picks" quick list from existing foods, plain wording, no medical claims.
-- [ ] Item 10 (rock solid): test that a corrupted 'unfold-photos' IndexedDB store or a blocked IndexedDB leaves the app usable with a friendly note.
+- [x] (done 2026-12-03: PhotoImg shows 'Can't open this photo' when IndexedDB is blocked, errors or holds garbage; backup toast says when photos could not be included; tests/photosfail.mjs, sw v103) Item 10 (rock solid): test that a corrupted 'unfold-photos' IndexedDB store or a blocked IndexedDB leaves the app usable with a friendly note.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: index.html skips service-worker registration on exact 'localhost'/127.0.0.1, so tests/offline.mjs uses http://forma.localhost:PORT (a secure context that still registers the worker).
