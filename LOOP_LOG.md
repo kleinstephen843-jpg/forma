@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: gentle-option audit
+- Did: audited every exercise for an easier/chair option. All 71 have one in js/data/gentle.js, so no gaps. Added tests/gentle.mjs (every move has [how, cue], no stray entries, no banned words). No app change, so no sw bump.
+- Verified: tests/gentle.mjs passes.
+- Next: Phase 10 item 10 (first-load size/time). Owner items: none.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: Since you started card
 - Did: Progress now has a 'Since you started' card after 30 days of use (start date, workouts, weeks, biggest lift gain). New pure calc.js sinceStarted + tests/sincestarted.mjs. sw.js v69.
 - Verified: node --check, all tests/*.mjs pass. The smoke test's old-data check caught a crash on old history entries with no date; fixed with a startedAt fallback and a test. Reviewed 390x844 screenshot with seeded 6-week history: clean, no console errors.
