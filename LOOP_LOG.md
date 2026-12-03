@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 3: kind-words sweep
+- Did: swept js/ for shaming, labelling and blunt-error wording. Replaced "Something went wrong" (5 places, plus the crash screen, now "FORMA needs a quick reload") with kinder next-step text. New tests/copy.mjs scans every shipped js file for banned words. dynamictype test updated for the new crash heading. sw.js v81. No "failed/missed/behind" found in user-facing text.
+- Verified: node --check on all js, all tests/*.mjs pass.
+- Next: Phase 13 is done. Only [OWNER]/[REDEPLOY] and launch-wiring tasks remain; next run does a Phase 9 rescore. Owner items: server/worker.js 500 message wording at next redeploy.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 7: gentle 10-minute resets
 - Did: js/data/resets.js with Desk reset, Bedtime wind-down and Morning stiffness (5-6 beginner moves each, all with easier versions). Shown as "Gentle 10-minute resets" under My workouts, one tap Start. Guarded by tests/gentle.mjs. sw.js v80 (resets.js cached).
 - Verified: node --check, all tests pass, zero console errors, screenshots at 390x844 reviewed (list and player).

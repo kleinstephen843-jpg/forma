@@ -106,7 +106,7 @@ export function Profile({ params = {} }) {
       <!-- TODO-OWNER: at launch, replace this line with a real contact email link -->
       <p><b>Say hello.</b> Questions or ideas? Tell the person who set up FORMA for you. They’d love to hear it.</p>
       <hr style="border:0;border-top:1px solid var(--line);margin:16px 0" />
-      <p class="small">FORMA · v1.1. If something ever looks wrong, close and reopen FORMA first.</p>
+      <p class="small">FORMA · v1.1. If something ever looks off, close and reopen FORMA first.</p>
       <p class="tiny">${lastError() ? 'Last problem this session: ' + lastError().message : 'No problems this session.'}</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>

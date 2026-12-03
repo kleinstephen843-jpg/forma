@@ -17,7 +17,7 @@ export class ErrorBoundary extends Component {
     if (!this.state.failed) return this.props.children;
     return html`<main style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px">
       <div class="card center" style="max-width:420px">
-        <h2>Something went wrong</h2>
+        <h2>FORMA needs a quick reload</h2>
         <p>Your data is safe. It’s saved on this phone. Reloading usually fixes it.</p>
         <button class="btn block" onClick=${() => location.reload()}>Reload FORMA</button>
         <button class="btn ghost block mt12" onClick=${() => this.setState({ failed: false })}>Try again</button>

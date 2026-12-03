@@ -48,7 +48,7 @@ async function call(path, body, { timeout = 30000 } = {}) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && acct) { writeAcct(null); }
-    throw new PremiumError(data.error || 'server', data.message || (res.status === 404 ? 'Accounts aren’t switched on yet.' : 'Something went wrong. Please try again.'));
+    throw new PremiumError(data.error || 'server', data.message || (res.status === 404 ? 'Accounts aren’t switched on yet.' : 'That didn’t work this time. Please try again.'));
   }
   return data;
 }

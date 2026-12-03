@@ -45,7 +45,7 @@ export async function analyzeMealPhoto(dataUrl, { hint = '' } = {}) {
   try {
     data = await scanMeal(dataUrl, hint);
   } catch (e) {
-    throw new ScanError(e.kind || 'unknown', e.message || 'Something went wrong while scanning. Please try again.');
+    throw new ScanError(e.kind || 'unknown', e.message || 'The scan didn’t work this time. Please try again.');
   }
   if (!data || typeof data !== 'object') throw new ScanError('ai', 'The scanner sent back something unexpected. Please try again.');
   data.items = (Array.isArray(data.items) ? data.items : []).filter((it) => it && it.name).map((it) => ({

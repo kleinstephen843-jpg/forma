@@ -372,7 +372,7 @@ function BarcodeSheet({ onBack, onClose, onSave }) {
     if (r.ok) { setFood(r.food); setPhase('found'); return; }
     setWhy(r.reason === 'offline' ? 'You’re offline right now. Barcode lookup needs the internet, but you can still add this food by hand.'
       : r.reason === 'notfound' ? 'We couldn’t find that one. You can add it by hand using the label.'
-      : 'Something went wrong looking that up. Try again, or add it by hand.');
+      : 'That didn’t come up this time. Try again, or add it by hand.');
     setPhase('problem');
   }
   useEffect(() => {

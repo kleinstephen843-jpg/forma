@@ -16,7 +16,7 @@ for (const scale of [1.3, 1.6]) {
   await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
   for (const tab of ['Home', 'Nutrition', 'Workouts', 'Progress', 'Profile']) {
     const t = p.getByText(tab, { exact: true }).last(); if (await t.count()) { await t.click(); await p.waitForTimeout(400); } else bad.push(`${scale}x ${tab}: tab button not found`);
-    if (await p.getByText('Something went wrong').count()) bad.push(`${scale}x ${tab}: crash screen shown`);
+    if (await p.getByText('FORMA needs a quick reload').count()) bad.push(`${scale}x ${tab}: crash screen shown`);
     const r = await p.evaluate(() => {
       const out = []; const W = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth > W + 1) out.push('page scrolls sideways: ' + document.documentElement.scrollWidth);

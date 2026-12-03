@@ -30,7 +30,7 @@ async function call(path, body, { timeout = 30000 } = {}) {
   if (!res.ok) {
     const fallback = res.status === 413 ? 'That photo is too large. Try a different one.'
       : res.status >= 500 ? 'FORMA’s server had a hiccup. Please try again in a minute.'
-      : 'Something went wrong. Please try again.';
+      : 'That didn’t work this time. Please try again.';
     throw new PremiumError(data.error || 'server', data.message || fallback);
   }
   return data;
