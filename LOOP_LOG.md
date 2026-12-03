@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 10: offline test
+- Did: tests/offline.mjs loads the app with the service worker, goes offline, reloads and visits all 5 tabs; checks data untouched and zero console errors. No app change.
+- Verified: passes; all tests/*.mjs pass.
+- Next: Phase 14 item 9 is [REDEPLOY] (worker /event and referral behind flags); launch wiring waits for launch. Only [OWNER]/[REDEPLOY] tasks remain, so the next run rescoring is Phase 9. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 14 item 5: tomorrow's peek
 - Did: evening check-in card now ends with "Tomorrow: <workout name>." or "Tomorrow is an easy day." (eveningCheckin takes optional `tomorrow`; Home passes workoutForDate for tomorrow). sw.js v83.
 - Verified: node --check, all tests/*.mjs pass (3 new reminders checks, incl. no guilt words); 390x844 screenshot at faked 7pm reviewed, zero console errors.
