@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19 task 4: Lower-salt picks
+New Nutrition card + sheet (reuses the Fresh snacks sheet) listing 20 plain whole foods; no sodium numbers exist so no amounts, copy says check labels and ask your doctor. tests/lowersalt.mjs (opens, adds to diary, no processed foods, no medical wording) + freshsnacks, protein, copy pass; sheet screenshot reviewed. sw.js forma-v102. Next: IndexedDB corruption test.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19 task 3: Seated strength program
 10th library program (4 weeks, 3 x ~12 min), chair-friendly whitelist, dumbbell/band moves used when she has them and chair/mobility moves otherwise. tests/library.mjs (10 programs, 185 checks incl. seated-only moves) pass, copy and programs pass. Screenshot of the detail sheet reviewed. sw.js forma-v101. Next: lower sodium list, IndexedDB corruption test.
 

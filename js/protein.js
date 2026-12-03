@@ -39,3 +39,12 @@ export function waterRichIdeas(foods) {
   return foods.filter((f) => (f.category === 'Fruit' || f.category === 'Vegetables') && f.calories <= 135 && !NOT_FRESH.test(f.name))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+// Lower-salt picks: plain, home-cooked whole foods by exact name (the foods data has no sodium numbers, so no claims about amounts).
+export const LOWER_SALT_NAMES = ['Egg, large (boiled or poached)', 'Egg whites', 'Oatmeal, cooked with water', 'Greek yogurt, plain nonfat', 'Milk, 2%', 'Banana', 'Avocado', 'Sweet potato, baked', 'Potato, baked',
+  'Chicken breast, baked', 'Turkey breast, roasted', 'Salmon, baked', 'Cod, baked', 'Shrimp, cooked', 'Tofu, firm', 'Lentils, cooked', 'Brown rice, cooked', 'Quinoa, cooked', 'Walnuts', 'Almonds'];
+export function lowerSaltIdeas(foods) {
+  const out = [];
+  for (const n of LOWER_SALT_NAMES) { const f = foods.find((x) => x.name === n); if (f) out.push(f); }
+  return out;
+}
