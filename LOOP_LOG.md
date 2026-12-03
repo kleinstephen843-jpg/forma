@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 15 items 7 and 8: already existed
+- Did: checked library.js and nutrition.js; 'Walk + strength' and 'Same as yesterday' are already built (the sixth rescore missed them). Marked both done with no code change and added one replacement content task (a 7th program of a new kind). No sw bump.
+- Next: Phase 15 replacement content task (Stronger back and posture program). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 15 item 4: what stays on the phone
 - Did: About FORMA now has a 3-line plain list (kept on phone / sent only if she chooses / never sold). tests/aboutkeeps.mjs checks it. sw.js v84.
 - Verified: tests/run-all.sh ALL PASS; screenshot at 390x844 reviewed (readable, no clipping).
