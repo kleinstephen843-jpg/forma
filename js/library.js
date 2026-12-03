@@ -1,4 +1,4 @@
-// Program library: six friendly multi-week programs built from the same moves as the plan generator.
+// Program library: seven friendly multi-week programs built from the same moves as the plan generator.
 // Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
@@ -40,6 +40,13 @@ export const PROGRAMS = [
     intro: 'Four weeks of workouts that take about ten minutes: three moves, done well. Perfect for busy days, and a great way to make showing up a habit.',
     note: 'Three moves a day, four days a week.',
     workouts: [['Legs and core', ['squat', 'core', 'glute']], ['Upper body', ['push', 'pull', 'arms']], ['Hips and back', ['hinge', 'core', 'single']], ['Shoulders and balance', ['shoulder', 'pull', L('single-leg-balance', 'standing-march', 'calf-raise')]]] },
+  { id: 'posture', emoji: '🪷', name: 'Stronger back and posture', tag: 'Standing tall', weeks: 6, days: 3, moves: 5, level: 'beginner', maxSets: 3,
+    intro: 'Six weeks of easy back, shoulder and core work to help you stand and sit a little taller. Short sessions, slow and controlled, with no heavy lifting.',
+    note: 'Gentle on knees and wrists; a chair or wall is all you need.',
+    workouts: [
+      ['Back and shoulders', [L('seated-row', 'db-row', 'band-pull-apart'), L('wall-angels', 'reverse-fly'), L('chin-tuck'), L('superman', 'bird-dog'), L('chest-opener', 'cat-cow')]],
+      ['Core and hips', [L('dead-bug', 'bird-dog'), L('glute-bridge', 'hip-thrust'), L('pelvic-tilt'), L('hip-flexor-stretch', 'childs-pose'), L('wall-stand', 'cat-cow')]],
+      ['Whole body, tall', [L('sit-to-stand', 'goblet-squat'), L('standing-march', 'calf-raise'), L('single-leg-balance'), L('wall-angels', 'chest-opener', 'cat-cow'), L('childs-pose', 'cat-cow')]]] },
 ];
 
 export const programById = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));

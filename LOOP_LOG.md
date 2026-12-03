@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 15: 7th program
+- Did: 'Stronger back and posture' (6 weeks, 3 days, 5 gentle moves each, no heavy lifting) added to js/library.js; tests/library.mjs now expects 7 programs and checks all equipment kits. sw.js v85.
+- Verified: node --check, tests/run-all.sh ALL PASS; Programs list screenshot at 390x844 reviewed, zero console errors.
+- Next: Phase 15 is done. Only [OWNER]/[REDEPLOY] and launch-wiring tasks remain; next run does a Phase 9 rescore. Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 15 items 7 and 8: already existed
 - Did: checked library.js and nutrition.js; 'Walk + strength' and 'Same as yesterday' are already built (the sixth rescore missed them). Marked both done with no code change and added one replacement content task (a 7th program of a new kind). No sw bump.
 - Next: Phase 15 replacement content task (Stronger back and posture program). Owner items: none new.
