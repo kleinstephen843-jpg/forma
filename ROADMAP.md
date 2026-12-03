@@ -235,7 +235,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   Cite sources. Docs only: don't change the app, sign up for anything or spend money.
 
 ## Phase 9: Forever loop (when every task above is checked)
-- [ ] (rescored 2026-12-03 four times; repeat when Phase 13 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+- [ ] (rescored 2026-12-03 five times; repeat when Phase 14 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
 ---
 
@@ -270,6 +270,12 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] Item 7 (content): add 3 more gentle 10-minute "reset" routines (desk, bedtime, morning stiffness) as one-tap Quick workouts, each move with an easier version; guard with tests/gentle.mjs. (done 2026-12-03; shown under My workouts)
 - [x] Item 3 (kind and plain): sweep all strings in js/ for words on the COPY.md banned list plus "failed", "missed", "behind"; reword kindly; add the words to the existing copy test. (done 2026-12-03; server/worker.js still says "Something went wrong" in one 500 message, left for the next [REDEPLOY])
 - [x] (done 2026-12-03: tests/corrupt.mjs, 5 corruptions, no code change needed, no sw bump) Item 10 (rock solid): add a test that corrupts each localStorage key in turn (bad JSON, wrong types) and checks the app still loads with zero console errors and the 'unfold:v1' data is not overwritten.
+
+## Phase 14: From the fifth rescore (2026-12-03)
+- [ ] Item 1 (first 2 minutes): add a one-screen "what to expect" line at the start of onboarding ("About 2 minutes, you can skip anything") and re-run tests/firstminutes.mjs; keep Skip on every step.
+- [ ] Item 5 (habit loop): add a gentle "tomorrow's plan" peek on the evening check-in so she has a reason to come back; no guilt wording; test it.
+- [ ] Item 9 (growth-ready): [REDEPLOY] items remain; prepare worker code and tests for /event and referral behind flags so the redeploy is one step.
+- [ ] Item 10 (rock solid): add a test that runs the smoke path with the service worker offline after first load and checks zero console errors.
 
 ## 📓 Decisions log (append here)
 - 2026-12-03: tests/contrast.mjs checks computed text/background contrast (AA) on all 5 tabs, light and dark. New text tokens --fat-text and --danger-text; --carbs-text and --peach-text darkened in light mode. Elements over gradients/images are skipped.

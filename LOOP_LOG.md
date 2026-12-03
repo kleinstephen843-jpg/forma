@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 9: fifth rubric scoring
+All 28 tests/*.mjs pass. Only [OWNER]/[REDEPLOY] and launch-wiring tasks were left.
+1. First 2 minutes: 8 (still no stranger test; Mom's notes needed). 2. Readable: 9 (contrast and Dynamic Type tests pass). 3. Kind and plain: 10 (copy sweep and banned-word test in place). 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (evening check-in added; iOS reminders unproven). 6. Progress: 10 (best week, since started, how far you've come). 7. Content: 9 (only 3 resets added; more programs would help). 8. Nutrition: 9 (scan allowance needs server). 9. Growth-ready: 7 (funnel/referral need redeploy). 10. Rock solid: 9 (offline smoke test missing).
+- Did: added Phase 14 (4 tasks) to ROADMAP.md. No app change, no sw bump.
+- Next: Phase 14 tasks. Owner items: Mom tries the first two minutes and sends notes; server redeploy unlocks items 8/9.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 13 item 3: kind-words sweep
 - Did: swept js/ for shaming, labelling and blunt-error wording. Replaced "Something went wrong" (5 places, plus the crash screen, now "FORMA needs a quick reload") with kinder next-step text. New tests/copy.mjs scans every shipped js file for banned words. dynamictype test updated for the new crash heading. sw.js v81. No "failed/missed/behind" found in user-facing text.
 - Verified: node --check on all js, all tests/*.mjs pass.
