@@ -16,7 +16,7 @@ export function greeting() {
 }
 export function startOfWeek(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; } // Monday
 export function fmtDuration(sec) {
-  const m = Math.round(sec / 60);
+  const m = Math.round((Number(sec) || 0) / 60); // old or imported workouts may have no duration
   if (m < 1) return '<1 min';
   if (m < 60) return `${m} min`;
   return `${Math.floor(m / 60)}h ${m % 60}m`;
