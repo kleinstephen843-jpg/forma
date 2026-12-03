@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 18 task 4: pelvic floor and core program
+Added 'Pelvic floor and core, gently' (4 weeks, 3 x ~9 min) to js/library.js using existing pelvic-floor-lift, pelvic-tilt, dead-bug, wall-stand, bridge and mobility moves with chair/wall-friendly fallbacks, no plank. Doctor caution in the note, no medical claims. tests/library.mjs now 9 programs, all 168+ checks pass for 3 equipment kits. Screenshot of the detail sheet reviewed. sw.js forma-v96. Next: fibre list, storage-quota test.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 18 task 3: Sunday "Plan your week"
 js/sundayplan.js (pure) + Home card on Sundays listing open days of the coming week; "Open planner" jumps to Plan with open days outlined (legend "Still open"); "Not today" hides it for that day. Tests: tests/sundayplan.mjs (fixed clock on Sunday/Monday, 390x844, tap >=48, no guilt wording, no console errors); screenshots reviewed. sw.js forma-v95 (shell list updated). Next: pelvic floor program, fibre list, storage-quota test.
 

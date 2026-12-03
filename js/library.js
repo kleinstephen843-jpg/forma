@@ -1,4 +1,4 @@
-// Program library: eight friendly multi-week programs built from the same moves as the plan generator.
+// Program library: nine friendly multi-week programs built from the same moves as the plan generator.
 // Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
@@ -54,6 +54,13 @@ export const PROGRAMS = [
       ['Open up', [L('chest-opener'), L('chin-tuck'), L('hip-flexor-stretch', 'calf-raise')]],
       ['Neck, back and hips', [L('wall-angels'), L('cat-cow', 'heel-to-toe-walk'), L('hamstring-stretch', 'ankle-circles', 'standing-march')]],
       ['Stand tall', [L('sit-to-stand', 'squat'), L('wall-stand', 'single-leg-balance'), L('thread-the-needle', 'glute-bridge', 'pelvic-tilt')]]] },
+  { id: 'core', emoji: '🌸', name: 'Pelvic floor and core, gently', tag: 'Gentle', weeks: 4, days: 3, moves: 4, level: 'beginner', maxSets: 3,
+    intro: 'Four weeks of quiet, gentle moves to support your pelvic floor and deep core: slow breathing, small lifts and steady posture. About ten minutes each, and a chair or wall always works.',
+    note: 'Slow and gentle. Stop if anything feels uncomfortable, and ask your doctor if you have concerns.',
+    workouts: [
+      ['Breathe and lift', [L('pelvic-floor-lift', 'pelvic-tilt', 'wall-stand'), L('pelvic-tilt', 'standing-march'), L('glute-bridge', 'sit-to-stand'), L('cat-cow', 'childs-pose', 'ankle-circles')]],
+      ['Steady core', [L('dead-bug', 'bird-dog', 'standing-march'), L('pelvic-floor-lift', 'wall-stand', 'chest-opener'), L('clamshell', 'calf-raise', 'sit-to-stand'), L('childs-pose', 'cat-cow', 'ankle-circles')]],
+      ['Stand tall', [L('wall-stand', 'standing-march', 'chest-opener'), L('sit-to-stand', 'squat'), L('pelvic-tilt', 'pelvic-floor-lift', 'hamstring-stretch', 'chest-opener'), L('childs-pose', 'cat-cow', 'ankle-circles')]]] },
 ];
 
 export const programById = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));
