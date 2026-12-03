@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: SEO guides
+- Did: 8 honest guides + guides/index.html (canonical, OG meta, wellness disclaimer, CTA to the app with ?src=guide-<slug>). Generator kept at marketing/build_guides.py. Wording avoids medical claims ("may help"). Not linked from the app. sw.js unchanged.
+- Verified: all 9 pages load at 390px with no horizontal overflow and zero console errors; screenshot reviewed.
+- Next: creator kit in marketing/. Owner items: none (owner may want to proofread guide advice before launch).
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Quiz funnel / source tags
 - Did: js/source.js (parse and clean ?src/?utm_*, store first one in settings.source, local only), called at app start. welcome.html already passes tags through. Decision: the funnel's quiz is the existing onboarding, avoiding a second copy. sw.js -> forma-v65.
 - Verified: node --check, new tests/source.mjs, all tests pass, smoke zero console errors. No visible UI change.
