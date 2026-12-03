@@ -73,6 +73,11 @@ export function Profile({ params = {} }) {
         <span class="grow"><b>Warm-up and cool-down</b><div class="small">A few easy stretches before and after workouts</div></span>
         <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noWarmup ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (!s.settings.noWarmup ? '25px' : '3px')}></span></span>
       </button>
+      <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!s.settings.noSounds}
+        onClick=${() => store.update((st) => { st.settings.noSounds = !st.settings.noSounds; })}>
+        <span class="grow"><b>Sounds</b><div class="small">A soft chime when a rest is over</div></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noSounds ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (!s.settings.noSounds ? '25px' : '3px')}></span></span>
+      </button>
       <${Row} icon="calendar" label="Calendar reminders" value="Add your workout days to your phone’s calendar" onClick=${() => setSheet('calendar')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
       <${Row} icon="info" label="About FORMA" value="Who made it, and how it works" onClick=${() => setSheet('about')} />

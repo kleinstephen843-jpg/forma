@@ -8,6 +8,7 @@ import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
 import { suggestNext } from '../progression.js';
+import { chime, unlockAudio, keepAwake } from '../awake.js';
 
 // Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
 const LOWER = new Set(['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']);
@@ -43,20 +44,7 @@ export function startWorkout(routine, meta = {}) {
   window.scrollTo({ top: 0 });
 }
 
-function beep() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [0, 0.22].forEach((t) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
-      g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.18);
-      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.2);
-    });
-  } catch {}
-  try { navigator.vibrate?.([180, 80, 180]); } catch {}
-}
+const beep = chime;
 
 export function Player() {
   const s = useStore();
@@ -65,6 +53,8 @@ export function Player() {
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
   const painTip = !s.settings.painTipSeen;
+  useEffect(() => keepAwake(), []);
+  useEffect(() => { const f = () => unlockAudio(); document.addEventListener('pointerdown', f, true); return () => document.removeEventListener('pointerdown', f, true); }, []);
   // Note: no timer lives here on purpose. Ticking clocks are their own small components,
   // so the set inputs below never re-render (and lose typing) while she enters weight/reps.
 
