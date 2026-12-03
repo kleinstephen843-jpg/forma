@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 9: eleventh rubric scoring
+Full tests/run-all.sh ALL PASS (after Phase 19 tasks 1-5, sw forma-v103).
+1. First 2 minutes: 10 (one helper card at a time, tested at 160%; stranger test still owner-side). 2. Readable: 10. 3. Kind and plain: 10. 4. Trust: 9 (live billing unverified). 5. Habit loop: 9 (repeat only on Home; iOS reminders unproven). 6. Progress: 10. 7. Content: 9 (no 5-minute program). 8. Nutrition: 9 (no sodium data; scan allowance needs server). 9. Growth-ready: 8 (no real traffic; wiring is launch-time). 10. Rock solid: 9 (SW update mid-workout untested).
+- Did: added Phase 20 (4 tasks). No app change.
+- Next: Phase 20. Owner items: Mom's feedback; redeploy unlocks 4/8/9.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19 task 5: blocked/corrupt photo storage
 Real gap found: tiles were blank with no explanation. PhotoImg now shows a friendly "Can't open this photo" tile when IndexedDB is blocked, errors, or holds non-image data; failed photo saves already toast kindly; backup says when photos could not be included. tests/photosfail.mjs covers blocked, open-error and garbage cases (app loads, Progress works, no console errors). Screenshot reviewed. sw.js forma-v103. Phase 19 done; only [OWNER]/[REDEPLOY] and the Phase 9 rescore remain.
 

@@ -235,7 +235,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   Cite sources. Docs only: don't change the app, sign up for anything or spend money.
 
 ## Phase 9: Forever loop (when every task above is checked)
-- [ ] (rescored 2026-12-03 ten times; repeat when Phase 19 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+- [ ] (rescored 2026-12-03 eleven times; repeat when Phase 20 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
 ---
 
@@ -369,3 +369,9 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - 2026-12-03: Home helper cards (starter hint, first meal, first week, Sunday plan, get-plan) are mutually exclusive in that priority order, so the nutrition card is always above the fold even at 160% text.
 - 2026-12-03: Library programs can set `only: [ids]` (whitelist) and `seated: true`; seated programs may repeat a move across the week's workouts because few chair moves exist.
 - 2026-12-03: Foods data has no sodium numbers, so 'Lower-salt picks' is a hand-named list of plain whole foods with a 'check the label, ask your doctor' note; no amounts or health claims.
+
+## Phase 20: From the eleventh rescore (2026-12-03)
+- [ ] Item 7 (content): add a "Short on time" 5-minute program (4 weeks, 3 x 5 min) built from existing moves; update tests/library.mjs.
+- [ ] Item 5 (habit loop): make the Sunday "Repeat last week" button also work from the Plan tab (same action, same open-days rule); test it.
+- [ ] Item 10 (rock solid): test that the app survives a service-worker update mid-workout (version bump while the player is open) without losing the active workout.
+- [ ] Item 8 (nutrition): let the Lower-salt and Fresh snack sheets show a tiny "already logged today" tick for foods in today's diary; test it.
