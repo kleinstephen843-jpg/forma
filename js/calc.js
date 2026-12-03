@@ -51,7 +51,7 @@ export const ACTIVITY = [
 export const GOALS = [
   { id: 'health', label: 'Feel healthier', sub: 'Energy, mobility and general fitness', emoji: '🌿' },
   { id: 'maintain', label: 'Maintain my weight', sub: 'Stay where I am, get stronger', emoji: '⚖️' },
-  { id: 'lose', label: 'Lose weight', sub: 'A gentle, sustainable deficit', emoji: '🍃' },
+  { id: 'lose', label: 'Lose weight', sub: 'Gentle and steady, easy to keep up', emoji: '🍃' },
   { id: 'muscle', label: 'Build muscle & strength', sub: 'Tone up and get stronger', emoji: '💪' },
 ];
 

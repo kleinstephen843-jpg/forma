@@ -436,7 +436,7 @@ function ManualForm({ onSave, initial }) {
       <label class="field"><span>Carbs</span><${NumInput} value=${f.carbs} onChange=${set('carbs')} unit="g" placeholder="0" ariaLabel="Carbs" /></label>
       <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" placeholder="0" ariaLabel="Fat" /></label>
     </div>
-    ${f.calories === '' && fromMacros > 0 && html`<button class="link" style="margin-bottom:12px" onClick=${() => set('calories')(fromMacros)}>Use ${fromMacros} kcal (calculated from macros)</button>`}
+    ${f.calories === '' && fromMacros > 0 && html`<button class="link" style="margin-bottom:12px" onClick=${() => set('calories')(fromMacros)}>Use ${fromMacros} calories (worked out from protein, carbs and fat)</button>`}
     <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: f.name.trim(), calories: +f.calories || 0, protein: +f.protein || 0, carbs: +f.carbs || 0, fat: +f.fat || 0 })}>Save food</button>
   </div>`;
 }
@@ -477,7 +477,7 @@ function EditItemSheet({ date, meal, item, onClose }) {
     </div>
     <div class="small" style="margin:0 2px 6px;font-weight:600">Meal</div>
     <div class="chips">${MEALS.map((m) => html`<button class=${'chip sm' + (toMeal === m.id ? ' on' : '')} onClick=${() => setToMeal(m.id)}>${m.label}</button>`)}</div>
-    <div class="card tint mt16 row between"><span>Total</span><b>${v.calories} kcal · ${r0(v.protein)}P ${r0(v.carbs)}C ${r0(v.fat)}F</b></div>
+    <div class="card tint mt16 row between"><span>Total</span><b>${v.calories} calories · ${r0(v.protein)}g protein</b></div>
     <div class="grid2 mt16"><button class="btn danger" onClick=${remove}><${Icon} name="trash" size=${18} /> Remove</button><button class="btn" onClick=${save}>Save</button></div>
   </${Sheet}>`;
 }

@@ -182,7 +182,7 @@ function TargetsSheet({ onClose }) {
         <div class="row between mt8"><span>Carbs</span><b>${sug.carbs} g</b></div>
         <div class="row between mt8"><span>Fat</span><b>${sug.fat} g</b></div>
         <div class="divider"></div>
-        <div class="tiny">Your body uses about ${sug.bmr} kcal at rest and about ${sug.tdee} kcal on a typical day. These are estimates from your age, height, weight, activity and goal.</div>
+        <div class="tiny">Your body uses about ${sug.bmr} calories at rest and about ${sug.tdee} calories on a typical day. These are estimates from your age, height, weight, activity and goal.</div>
       </div>`
       : html`<div class="mt12">
         <label class="field"><span>Calories</span><${NumInput} value=${f.calories} onChange=${set('calories')} unit="kcal" ariaLabel="Calories" /></label>
@@ -191,7 +191,7 @@ function TargetsSheet({ onClose }) {
           <label class="field"><span>Carbs</span><${NumInput} value=${f.carbs} onChange=${set('carbs')} unit="g" ariaLabel="Carbs" /></label>
           <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" ariaLabel="Fat" /></label>
         </div>
-        <p class="tiny">Protein, carbs and fat add up to ${Math.round(macroCal)} kcal${Math.abs(macroCal - f.calories) > 50 ? `, which is ${Math.round(macroCal - f.calories) > 0 ? 'more' : 'less'} than your calorie goal` : ', right on your goal ✓'}.</p>
+        <p class="tiny">Protein, carbs and fat add up to ${Math.round(macroCal)} calories${Math.abs(macroCal - f.calories) > 50 ? `, which is ${Math.round(macroCal - f.calories) > 0 ? 'more' : 'less'} than your calorie goal` : ', right on your goal ✓'}.</p>
       </div>`}
     <button class="btn block mt12" disabled=${!auto && !(f.calories > 0)} onClick=${save}>Save</button>
   </${Sheet}>`;
