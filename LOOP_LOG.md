@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 8: Features wrap-up (phase finished)
+tests/wrapup.mjs: seeded 6-week profile (14 workouts, weigh-ins, a walk, a goal) at 390x844: Home has exactly 5 cards above "This week" (limit 5), every tab renders, no sideways scroll, no console errors. Home screenshot reviewed: calm, nothing crowded. README got a "What it does" feature list. ROADMAP "Current stage" now records the feature freeze (bug fixes, tests, speed only until the owner brings feedback; no Features rescore). Full suite ALL PASS after the goal-weight commit. Next: Phase 19¾ A1 (re-test the 7 new features end to end). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 7: Optional goal weight
 Progress > Body weight: "Set a goal (optional)" opens a sheet (validated 30-300 kg, units follow her setting, "Remove my goal"). With a goal: dashed peach goal line on the chart, a legend line, and one kind sentence from js/goalweight.js (toward / steady / other way / around goal; no deadlines, no red). With none: nothing extra shows. Stored as optional profile.goalKg. tests/goalweight.mjs (pure + UI journey, negative input blocked, removal clears it). Screenshot of the chart reviewed. sw.js forma-v112 (goalweight.js added to SHELL). Next: Features wrap-up (last task of Phase 19½).
 

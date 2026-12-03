@@ -27,6 +27,13 @@ It then opens full-screen like a normal app and works offline (except the AI sca
 - Results are always shown as **estimates** with confidence levels. She can change portions, numbers or items, add missing ones, and nothing is saved until she taps "Add to diary".
 - Without a key, the scanner explains how to set it up. Search (100+ foods), Recent and Manual entry all work without it.
 
+## What it does
+- Home: today's nutrition, next workout (or a 5-minute stretch on rest days), the week strip, streaks, a gentle recap.
+- Workouts: body-map builder, a 4-week plan, programs library, swap a move, rest chime and screen-awake, a note after each workout, log a walk or other activity, fix or delete past workouts.
+- Nutrition: photo scan (needs a key), search, barcode, recent, saved meals, My foods (edit, delete), protein help.
+- Progress: weight with an optional goal line and kind 4-week note, measurements, photos, personal bests, badges, share My week.
+- Profile: units, Gentle mode, sounds, text size, reminders, back up and restore.
+
 ## Where data lives
 - Everything is stored on the phone: `localStorage` for the data and IndexedDB for photos. There's no account and no server.
 - **Profile → Back up & restore** downloads a JSON backup. Photos can be included (optional); Premium access and the API key never are.
