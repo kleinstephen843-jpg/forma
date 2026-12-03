@@ -59,12 +59,15 @@ export function Icon({ name, size = 22, stroke = 2, fill = 'none', style = '' })
 
 // ---------- Toast ----------
 let toastHost;
-export function toast(msg, kind = 'ok') {
+/** opts: { action: 'Undo', onAction: fn, ms: 6000 } adds one big tap-able button (used for Undo). */
+export function toast(msg, kind = 'ok', opts = null) {
   if (!toastHost) { toastHost = document.createElement('div'); document.body.appendChild(toastHost); }
+  const close = () => { clearTimeout(toast._t); render(null, toastHost); };
   render(html`<div class=${'toast ' + (kind === 'error' ? 'error' : '')} role="status">
-    <${Icon} name=${kind === 'error' ? 'alert' : 'check'} size=${18} /> ${msg}</div>`, toastHost);
+    <${Icon} name=${kind === 'error' ? 'alert' : 'check'} size=${18} /> ${msg}
+    ${opts?.action && html`<button class="toast-action" onClick=${() => { close(); opts.onAction?.(); }}>${opts.action}</button>`}</div>`, toastHost);
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => render(null, toastHost), 2600);
+  toast._t = setTimeout(() => render(null, toastHost), opts?.ms || 2600);
 }
 
 // ---------- Confetti ----------

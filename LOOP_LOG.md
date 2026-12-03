@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 3: Fix a past workout
+History sheet gets "Fix this workout": edit weight/reps/skipped per set, change the day, or delete (confirm, then 6-second Undo toast). js/historyedit.js recomputes totalSets, volume and pb markers across all workouts. tests/fixworkout.mjs: delete a pb workout moves the pb to the next, undo restores, edit pb down, skipped sets, date move keeps plan step, nasty input, UI (kg conversion, 48px targets, undo). Screenshots fix-sheet and fix-undo reviewed: clear. smoke/activity/milestones pass, zero console errors. sw forma-v107.
+Next: Swap a move (19½ task 4). Owner items: unchanged.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 2: Log other activity
 New js/activities.js (pure: types, cleanActivity validation, totals), js/screens/activity.js (sheet: type chips, minutes + quick chips, today/yesterday, how it felt, edit, delete with confirm, recent list). Entry on Home rest-day card and Workouts > Plan. Counts in showed-up days, week streak, weekly recap, My week card, Progress bars, Home week count; rows with own icon in Plan history and selected day. New tests/activity.mjs (validation, counts, UI log/edit/delete, zero console errors). Screenshots reviewed: sheet and plan tab clean, 48px targets. Also earlier this run: Short on time program and Plan-tab repeat button (Phase 20 tasks 1-2). Verified: backup/homestack/weekcard/recap/streaks/library/offline/smoke/dynamictype pass. sw forma-v106 (new files in SHELL).
 Next: Fix a past workout (19½ task 3). Owner items: unchanged.

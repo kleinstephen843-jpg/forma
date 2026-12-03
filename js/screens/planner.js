@@ -4,9 +4,10 @@ import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
 import { Icon, Sheet, Empty, toast } from '../ui.js';
 import {
-  ymd, parseYmd, addDays, DOW, DOW_LONG, MONTHS, fmtDate, workoutForDate, completedOn, fmtDuration, weightOut, wUnit,
+  ymd, parseYmd, addDays, DOW, DOW_LONG, MONTHS, fmtDate, workoutForDate, completedOn, fmtDuration, weightOut, weightIn, wUnit,
 } from '../calc.js';
 import { startWorkout } from './player.js';
+import { editWorkout, deleteWorkout, restoreWorkout } from '../historyedit.js';
 import { repeatPlanFromPlanTab } from '../sundayplan.js';
 import { ActivitySheet } from './activity.js';
 import { typeOf, activitiesOn } from '../activities.js';
@@ -126,10 +127,28 @@ function WeeklySheet({ onClose }) {
   </${Sheet}>`;
 }
 
-function HistorySheet({ h, onClose }) {
+function HistorySheet({ h: h0, onClose }) {
   const s = useStore();
   const units = s.profile.units;
-  return html`<${Sheet} title=${h.name} onClose=${onClose}>
+  const h = s.history.find((x) => x.id === h0.id) || h0;
+  const [editing, setEditing] = useState(false);
+  const [date, setDate] = useState(h.date);
+  const [rows, setRows] = useState(() => h.exercises.map((e) => e.sets.map((x) => ({ weight: x.weight ? String(weightOut(x.weight, units)) : '', reps: String(x.reps ?? ''), done: !!x.done }))));
+  const [confirmDel, setConfirmDel] = useState(false);
+  const setRow = (i, j, patch) => setRows((r) => r.map((a, ii) => (ii === i ? a.map((b, jj) => (jj === j ? { ...b, ...patch } : b)) : a)));
+  function save() {
+    const sets = rows.map((a) => a.map((x) => ({ weight: x.weight === '' ? 0 : weightIn(String(x.weight).replace(',', '.'), units), reps: x.reps, done: x.done })));
+    store.update((st) => { editWorkout(st, h.id, { date, sets }); });
+    toast('Workout updated');
+    setEditing(false);
+  }
+  function remove() {
+    let removed = null;
+    store.update((st) => { removed = deleteWorkout(st, h.id); });
+    onClose();
+    toast('Workout deleted', 'ok', { action: 'Undo', ms: 6000, onAction: () => { store.update((st) => restoreWorkout(st, removed)); toast('Workout is back'); } });
+  }
+  if (!editing) return html`<${Sheet} title=${h.name} onClose=${onClose}>
     <div class="small" style="margin-top:-8px">${fmtDate(h.date)} · ${fmtDuration(h.durationSec)} · ${h.totalSets} sets</div>
     ${h.prs?.length > 0 && html`<div class="chips mt12">${h.prs.map((p) => html`<span class="pr-badge">🏆 ${p.name} ${weightOut(p.weight, units)} ${wUnit(units)}</span>`)}</div>`}
     ${h.exercises.map((e) => html`<div class="card mt12" style="padding:14px">
@@ -137,5 +156,23 @@ function HistorySheet({ h, onClose }) {
       ${e.sets.map((x, i) => html`<div class="row between small" style="padding:3px 0;color:${x.done ? 'var(--ink-2)' : 'var(--muted)'}">
         <span>Set ${i + 1}</span><span>${x.weight ? `${weightOut(x.weight, units)} ${wUnit(units)} × ` : ''}${x.reps} ${e.unit === 'sec' ? 'sec' : 'reps'} ${x.done ? '✓' : '(skipped)'}</span></div>`)}
     </div>`)}
+    <button class="btn secondary block mt16" id="fix-workout" style="min-height:48px" onClick=${() => setEditing(true)}>Fix this workout</button>
+  </${Sheet}>`;
+  return html`<${Sheet} title=${'Fix: ' + h.name} onClose=${onClose}>
+    <p class="sub" style="margin-top:-4px">Change a number, the day, or remove the whole workout. Your personal bests update to match.</p>
+    <label class="field"><span>Day</span><input class="input" id="fix-date" type="date" max=${ymd()} value=${date} onInput=${(e) => e.target.value && setDate(e.target.value)} /></label>
+    ${h.exercises.map((e, i) => html`<div class="card mt12" style="padding:14px">
+      <b>${e.name}</b>
+      ${e.sets.map((x, j) => html`<div class="row mt8" style="gap:8px;align-items:center">
+        <span class="small" style="width:44px">Set ${j + 1}</span>
+        ${e.unit !== 'sec' && html`<input class="input fix-w" aria-label=${`Set ${j + 1} weight in ${wUnit(units)}`} type="number" inputmode="decimal" placeholder=${wUnit(units)} style="width:84px;min-height:48px" value=${rows[i][j].weight} onInput=${(ev) => setRow(i, j, { weight: ev.target.value })} />`}
+        <input class="input fix-r" aria-label=${`Set ${j + 1} ${e.unit === 'sec' ? 'seconds' : 'reps'}`} type="number" inputmode="numeric" placeholder=${e.unit === 'sec' ? 'sec' : 'reps'} style="width:84px;min-height:48px" value=${rows[i][j].reps} onInput=${(ev) => setRow(i, j, { reps: ev.target.value })} />
+        <button class=${'chip sm' + (rows[i][j].done ? ' on' : '')} style="min-height:48px" aria-pressed=${rows[i][j].done} onClick=${() => setRow(i, j, { done: !rows[i][j].done })}>${rows[i][j].done ? 'Done' : 'Skipped'}</button>
+      </div>`)}
+    </div>`)}
+    <button class="btn block mt16" id="fix-save" onClick=${save}>Save changes</button>
+    <button class="btn ghost block mt8" style="min-height:48px" onClick=${() => setEditing(false)}>Cancel</button>
+    ${!confirmDel && html`<button class="btn ghost block mt16" id="fix-del" style="min-height:48px;color:var(--danger)" onClick=${() => setConfirmDel(true)}>Delete this workout</button>`}
+    ${confirmDel && html`<div class="card mt16"><div class="small">Delete this whole workout? You can undo for a few seconds.</div><div class="grid2 mt8"><button class="btn secondary" style="min-height:48px" onClick=${() => setConfirmDel(false)}>Keep it</button><button class="btn" id="fix-del-yes" style="min-height:48px" onClick=${remove}>Delete</button></div></div>`}
   </${Sheet}>`;
 }
