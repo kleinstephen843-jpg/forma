@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Creator kit
+- Did: marketing/CREATOR_KIT.md (UGC brief, 15 hooks, 10 headlines, $20-50/day test plan with the 30% trial-to-paid rule, per-creator ?src links). Docs only; sw.js unchanged. The [OWNER] recruiting task stays unchecked.
+- Verified: reread against COPY.md voice and hard rules (no prices, no fake proof, no medical claims).
+- Next: remaining Phase 7 are [REDEPLOY]/[OWNER]. Phase 8/8½ and earlier phases: checking whether any unchecked non-owner tasks remain, then Phase 9. Owner items: recruit creators when launching.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: SEO guides
 - Did: 8 honest guides + guides/index.html (canonical, OG meta, wellness disclaimer, CTA to the app with ?src=guide-<slug>). Generator kept at marketing/build_guides.py. Wording avoids medical claims ("may help"). Not linked from the app. sw.js unchanged.
 - Verified: all 9 pages load at 390px with no horizontal overflow and zero console errors; screenshot reviewed.

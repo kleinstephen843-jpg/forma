@@ -202,12 +202,12 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - better balance exercises
   - how many steps vs strength
   - realistic calorie tracking
-- [ ] Creator kit in `marketing/` for the owner:
+- [x] Creator kit in `marketing/` (done 2026-12-03: marketing/CREATOR_KIT.md) for the owner:
   - a UGC creator brief (who: women 45-60; what to show: real use of the body map, scanner, demos)
   - 15 short video hook and script ideas
   - 10 ad headlines and texts that follow the honesty rules
   - a simple $20-50/day test plan, with the rule "keep what beats 30% trial-to-paid"
-- [ ] **[OWNER]** Recruit 3-5 creators ($50-150 each), run a small paid test, and send real numbers back. Code prep: per-creator `?src=` links documented in `marketing/`.
+- [ ] **[OWNER]** (code prep done 2026-12-03: links in marketing/CREATOR_KIT.md section 5) Recruit 3-5 creators ($50-150 each), run a small paid test, and send real numbers back. Code prep: per-creator `?src=` links documented in `marketing/`.
 - [ ] Referral prep **[REDEPLOY]**: "Give a friend a free month" design and code behind a flag (the worker issues a one-time code tied to the referrer's token). Off until purchases open.
 
 ## Phase 8: Polish, speed and reliability
