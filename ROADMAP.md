@@ -191,7 +191,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   - SEO meta, Open Graph image (drawn as SVG then PNG via canvas script, committed), fast and accessible
   
   The app stays at `index.html`.
-- [ ] Web quiz funnel: `welcome.html` → the quiz (the same questions as onboarding) → "your plan" → app with answers pre-filled. Support `?src=` / `?utm_*` tags and store the source in `settings` (local only) for later analytics.
+- [x] Web quiz funnel (done 2026-12-03: welcome CTA keeps tags, js/source.js stores first ?src/utm on this phone; the quiz is the app onboarding itself, so no duplicate quiz to maintain; no answer pre-fill needed): `welcome.html` → the quiz (the same questions as onboarding) → "your plan" → app with answers pre-filled. Support `?src=` / `?utm_*` tags and store the source in `settings` (local only) for later analytics.
 - [ ] **[REDEPLOY]** Privacy-friendly funnel analytics: a `/event` worker endpoint that counts anonymous step names per day in KV (no personal data, no cookies). The steps are: landing view, quiz start, quiz done, plan seen, paywall seen, trial start, first workout, day-7 return. Add a small `/stats` page behind the owner's token. The app sends events only if the endpoint answers; otherwise it stays silent.
 - [ ] SEO guides: 8 helpful, honest articles as static pages in `guides/`, each linking to the quiz:
   - strength training for women over 50

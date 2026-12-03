@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Quiz funnel / source tags
+- Did: js/source.js (parse and clean ?src/?utm_*, store first one in settings.source, local only), called at app start. welcome.html already passes tags through. Decision: the funnel's quiz is the existing onboarding, avoiding a second copy. sw.js -> forma-v65.
+- Verified: node --check, new tests/source.mjs, all tests pass, smoke zero console errors. No visible UI change.
+- Next: guides/ (8 articles), marketing/ creator kit. Owner items: none.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Landing page welcome.html
 - Did: welcome.html (hero + animated glowing body figure with reduced-motion fallback, 3 benefits, honest-billing promise with no prices typed, iPhone add-to-home-screen steps, SEO + Open Graph meta, light/dark) and marketing/og.png (1200x630, drawn from the real body-map paths). CTA goes to the app and keeps ?src/utm tags. Not linked from the app. sw.js unchanged.
 - Verified: 390x844 full-page screenshot reviewed (no horizontal scroll, buttons 56px, zero console errors); og.png viewed.

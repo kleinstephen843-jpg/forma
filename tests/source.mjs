@@ -1,0 +1,11 @@
+import { parseSource, captureSource } from '../js/source.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+ok(parseSource('') === null && parseSource('?x=1') === null, 'none');
+ok(parseSource('?src=Creator_1').src === 'creator_1', 'src lowercase');
+const r = parseSource('?utm_source=ig&utm_medium=reel&utm_campaign=<b>x</b>');
+ok(r.src === 'ig' && r.medium === 'reel' && r.campaign === 'bxb', 'utm cleaned ' + JSON.stringify(r));
+ok(parseSource('?src=' + 'a'.repeat(99)).src.length === 40, 'capped');
+let st = { settings: {} }; const fake = { get: () => st, update: (f) => f(st) };
+ok(captureSource(fake, '?src=a') && st.settings.source.src === 'a', 'saved');
+ok(!captureSource(fake, '?src=b') && st.settings.source.src === 'a', 'first wins');
+console.log(bad ? 'FAILED' : 'source ok'); process.exit(bad ? 1 : 0);
