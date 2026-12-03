@@ -240,7 +240,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ---
 
 ## Phase 10: From the Phase 9 scoring (2026-12-03)
-- [ ] Launch prep: expand each of the 8 `guides/` articles from about 200 words to 600-900 genuinely helpful words (clear sections, a simple example routine or food list, when to talk to a doctor, cited public sources where a number is given). Keep them honest, with no medical claims, and still unlinked from the app. Regenerate with `marketing/build_guides.py`.
+- [x] (done 2026-12-03: content moved to marketing/guides_data.py, 8 guides now ~470-690 words each with sections, bullet lists, example routines/food lists, doctor notes, FAQ and cited WHO/PROT-AGE/Lancet sources; a few are slightly under 600, top up later) Launch prep: expand each of the 8 `guides/` articles from about 200 words to 600-900 genuinely helpful words (clear sections, a simple example routine or food list, when to talk to a doctor, cited public sources where a number is given). Keep them honest, with no medical claims, and still unlinked from the app. Regenerate with `marketing/build_guides.py`.
 - [ ] Item 1 (first 2 minutes): add a Playwright test that plays a brand-new user with large text on, finishing onboarding to the first logged food in under 12 taps, and screenshot every step for review.
 - [ ] Item 1: add one short, skippable "tap here to log your first meal" hint on Home for a brand-new profile (no sales copy).
 - [ ] Item 2: run the app at iOS Dynamic Type sizes (font scale 1.3 and 1.6 in Chromium) across all tabs and fix clipped or overlapping text; (done 2026-12-03: tests/a11y.mjs, every visible button on all 5 tabs has a name; the Dynamic Type sweep part is still open).

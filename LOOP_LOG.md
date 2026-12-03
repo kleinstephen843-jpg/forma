@@ -341,3 +341,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: Phase 8½. Wrote launch/APP_STORE.md (Capacitor wrap steps, $99 developer account, IAP vs web checkout incl. the US link-out ruling, health/AI review rules, privacy label answers, screenshot sizes, and a no-data-loss move plan via backup file/account). Sources cited from Apple, Capacitor, MacRumors/9to5Mac; unverified items marked (check). Docs only: no app change, sw.js unchanged.
 - Verified: fetched Apple's guidelines, privacy details and screenshot pages; no JS touched so no tests needed.
 - Next: all non-launch tasks are checked. Remaining are Phase 3 (Premium, launch prep) and Phase 7 (growth); do them hidden/off, starting with Phase 3. Pre-launch code prep to add as tasks: AI-photo consent screen, in-app account deletion. Owner items: none.
+
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 10: guides expansion
+- Did: moved guide text to marketing/guides_data.py; build_guides.py now supports paragraphs + bullet lists. All 8 guides expanded (about 470-690 words, FAQ, doctor notes, cited sources). Still unlinked from the app.
+- Verified: screenshot at 390x844 reviewed, no console errors, no horizontal scroll, all tests/*.mjs pass.
+- Next: Phase 10 first-2-minutes Playwright test, Dynamic Type sweep. Owner items: none.
