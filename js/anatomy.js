@@ -98,6 +98,9 @@ export function BodyMap({ view = 'front', selected, onSelect, hint = [], mini = 
   </svg>`;
 }
 
+/** Raw path data so other modules (the share card) can draw the same figure on a canvas. */
+export const bodyShapes = (view) => ({ outline: OUTLINE_D, muscles: PATHS[view] });
+
 /** Small body thumbnail that highlights the muscles an exercise works. */
 export function MiniBody({ primary = [], secondary = [] }) {
   const score = (v) => primary.filter((m) => VIEW_MUSCLES[v].includes(m)).length * 2 +

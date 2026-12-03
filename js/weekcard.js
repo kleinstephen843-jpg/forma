@@ -1,0 +1,78 @@
+// "My week" share card: a picture of the body map with this week's trained muscles glowing.
+// Private by default: no weight, no food, no photos. Only counts, streak and the FORMA name.
+import { byId } from './data/exercises.js';
+import { VIEW_MUSCLES, bodyShapes } from './anatomy.js';
+import { startOfWeek, activeWeeksStreak } from './calc.js';
+
+/** Muscles trained since Monday (primary = strong glow, secondary = soft), plus counts. Pure. */
+export function weekSummary(state, now = new Date()) {
+  const start = startOfWeek(now).getTime(), end = start + 7 * 86400000;
+  const hist = (state.history || []).filter((h) => h.startedAt >= start && h.startedAt < end);
+  const primary = new Set(), secondary = new Set();
+  let minutes = 0;
+  for (const h of hist) {
+    minutes += Math.round((h.durationSec || 0) / 60);
+    for (const x of h.exercises || []) {
+      if (!(x.sets || []).some((st) => st.done)) continue;
+      const ex = byId[x.exId]; if (!ex) continue;
+      ex.primary.forEach((m) => primary.add(m));
+      (ex.secondary || []).forEach((m) => secondary.add(m));
+    }
+  }
+  secondary.forEach((m) => primary.has(m) && secondary.delete(m));
+  return { workouts: hist.length, minutes, primary: [...primary], secondary: [...secondary], streak: activeWeeksStreak(state, now) };
+}
+
+const W = 1080, H = 1350;
+function figure(ctx, view, ox, oy, scale, sum) {
+  const { outline, muscles } = bodyShapes(view);
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale); ctx.translate(-22, -6);
+  ctx.fillStyle = '#F3E6DC'; ctx.beginPath(); ctx.ellipse(100, 30, 17, 21, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fill(new Path2D(outline));
+  for (const m of VIEW_MUSCLES[view]) {
+    const lvl = sum.primary.includes(m) ? 2 : sum.secondary.includes(m) ? 1 : 0;
+    ctx.fillStyle = lvl === 2 ? '#E3865E' : lvl === 1 ? '#F1B79C' : '#E8DCD3';
+    ctx.strokeStyle = '#FBF6F1'; ctx.lineWidth = 1.4;
+    ctx.shadowColor = lvl === 2 ? 'rgba(227,134,94,.7)' : 'transparent'; ctx.shadowBlur = lvl === 2 ? 14 : 0;
+    for (const d of muscles[m]) { const p = new Path2D(d); ctx.fill(p); ctx.stroke(p); }
+  }
+  ctx.restore();
+}
+
+export function drawWeekCard(canvas, sum) {
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F6EFE7'); g.addColorStop(1, '#DCE8DD');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#2F4A3F';
+  ctx.font = '700 64px Georgia, serif'; ctx.fillText('My week', W / 2, 110);
+  ctx.font = '400 34px system-ui, sans-serif'; ctx.fillStyle = '#5F7A6E';
+  ctx.fillText(sum.workouts ? 'Getting stronger, my way' : 'A fresh week, at my own pace', W / 2, 160);
+  const sc = 2.05;
+  figure(ctx, 'front', 150, 215, sc, sum); figure(ctx, 'back', 560, 215, sc, sum);
+  const stats = [[sum.workouts, sum.workouts === 1 ? 'workout' : 'workouts']];
+  if (sum.minutes) stats.push([sum.minutes, 'minutes']);
+  if (sum.streak > 1) stats.push([sum.streak, 'week streak']);
+  const gap = W / (stats.length + 1);
+  stats.forEach(([n, l], i) => {
+    const x = gap * (i + 1);
+    ctx.fillStyle = '#2F4A3F'; ctx.font = '700 84px Georgia, serif'; ctx.fillText(String(n), x, 1130);
+    ctx.fillStyle = '#5F7A6E'; ctx.font = '400 32px system-ui, sans-serif'; ctx.fillText(l, x, 1175);
+  });
+  ctx.fillStyle = '#2F4A3F'; ctx.font = '700 42px Georgia, serif'; ctx.fillText('FORMA', W / 2, 1275);
+  ctx.fillStyle = '#5F7A6E'; ctx.font = '400 28px system-ui, sans-serif'; ctx.fillText('kleinstephen843-jpg.github.io/forma', W / 2, 1315);
+  return canvas;
+}
+
+/** Share through the phone's share sheet; download the picture if sharing isn't available. */
+export async function shareWeekCard(canvas) {
+  const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+  const file = new File([blob], 'my-week.png', { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'My week on FORMA' }); return 'shared'; }
+    catch (e) { if (e.name === 'AbortError') return 'cancelled'; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-week.png';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return 'downloaded';
+}

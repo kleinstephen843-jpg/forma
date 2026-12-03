@@ -13,6 +13,7 @@ import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { shrinkImage } from '../ai.js';
 import { MILESTONES, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
+import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
 export function Progress({ params = {} }) {
   const s = useStore();
@@ -66,6 +67,9 @@ export function Progress({ params = {} }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
     </div>
+
+    <button class="btn secondary block mt12" style="min-height:52px" onClick=${() => setSheet('weekcard')}>Share my week</button>
+    ${sheet === 'weekcard' && html`<${WeekCardSheet} s=${s} onClose=${() => setSheet(null)} />`}
 
     <!-- Badges -->
     <div class="section-title"><h2>Your badges</h2><span class="tiny">${earned.size} of ${MILESTONES.length}</span></div>
@@ -295,4 +299,18 @@ function Badge({ m, on }) {
     <b>${m.title}</b>
     <span class="tiny">${on ? 'Earned' : m.hint}</span>
   </div>`;
+}
+
+
+/** Preview and share the "My week" picture. Nothing personal on it except counts. */
+function WeekCardSheet({ s, onClose }) {
+  const ref = useRef(null);
+  const sum = weekSummary(s);
+  useEffect(() => { if (ref.current) drawWeekCard(ref.current, sum); }, []);
+  const go = async () => { const r = await shareWeekCard(ref.current); if (r === 'downloaded') toast('Saved. You can post it from your photos.'); };
+  return html`<${Sheet} title="My week" onClose=${onClose}>
+    <canvas ref=${ref} aria-label="Your week picture" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:16px"></canvas>
+    <p class="small center mt8">Only your counts and the muscles you trained. No weight, food or photos.</p>
+    <button class="btn block mt12" style="min-height:52px" onClick=${go}>Share</button>
+  </${Sheet}>`;
 }

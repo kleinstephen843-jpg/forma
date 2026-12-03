@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 7: Shareable "My week" card
+- Did: js/weekcard.js (weekSummary + canvas card with front/back body glowing for trained muscles + share/download fallback), `bodyShapes` export in anatomy.js, "Share my week" button + preview sheet on Progress. sw.js -> forma-v64 (weekcard.js in SHELL).
+- Verified: node --check; all tests/*.mjs pass incl. new tests/weekcard.mjs; smoke zero console errors; 390x844 screenshot of the sheet reviewed (readable, muscles glow, Share button tall).
+- Next: Phase 7 welcome.html, then quiz funnel, guides/, marketing/ (all hidden from the app). Owner items: none.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 3: Go-live checklist (code prep)
 - Did: wrote server/GO_LIVE.md (live Stripe key, PURCHASES_ENABLED, PURCHASES_OPEN, live portal, Stripe trial-reminder emails, real-card test + refund, quick rollback, nevers). Roadmap item left unchecked because it is [OWNER]. Docs only, no app change, sw.js unchanged.
 - Verified: checked names against server/worker.js (PURCHASES_ENABLED, APP_URL) and js/config.js (PURCHASES_OPEN). No JS touched so no tests/screenshots.
