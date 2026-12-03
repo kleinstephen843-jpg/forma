@@ -9,6 +9,7 @@ import {
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
   strengthHighlights, photoPair, sinceStarted, bestWeek,
 } from '../calc.js';
+import { goalSentence, validGoalKg } from '../goalweight.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { shrinkImage } from '../ai.js';
 import { MILESTONES, earnedMilestones } from '../milestones.js';
@@ -26,6 +27,7 @@ export function Progress({ params = {} }) {
   const weights = [...s.weights].sort((a, b) => a.date.localeCompare(b.date));
   const cutoff = range === 'all' ? '' : ymd(addDays(new Date(), -Number(range)));
   const wShown = weights.filter((w) => w.date >= cutoff);
+  const goalOn = validGoalKg(s.profile?.goalKg);
   const first = weights[0], last = weights[weights.length - 1];
   const change = first && last ? weightOut(last.kg, units) - weightOut(first.kg, units) : 0;
 
@@ -90,9 +92,14 @@ export function Progress({ params = {} }) {
       </div>
       <div class="mt12"><${Seg} value=${range} onChange=${setRange} options=${[{ id: '30', label: '1M' }, { id: '90', label: '3M' }, { id: '365', label: '1Y' }, { id: 'all', label: 'All' }]} /></div>
       <div class="mt12">${wShown.length >= 2
-        ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} />`
+        ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} target=${goalOn ? weightOut(s.profile.goalKg, units) : null} />`
         : html`<${Empty} action="Log my weight" onAction=${() => setSheet('weight')}>Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.<//>`}</div>
-      ${weights.length > 0 && html`<button class="link mt8" onClick=${() => setSheet('weights')}>See all entries</button>`}
+      ${goalOn && html`<p id="goal-sentence" class="mt12" style="font-size:16px;line-height:1.45;margin-bottom:0">${goalSentence(s.profile.goalKg, weights, (kg) => `${weightOut(kg, units)} ${wUnit(units)}`)}</p>
+        <div class="tiny mt8"><span style="display:inline-block;width:18px;border-top:2px dashed var(--peach);vertical-align:middle"></span> Your goal: ${weightOut(s.profile.goalKg, units)} ${wUnit(units)}</div>`}
+      <div class="row mt8" style="gap:16px;flex-wrap:wrap">
+        ${weights.length > 0 && html`<button class="link" style="min-height:48px" onClick=${() => setSheet('weights')}>See all entries</button>`}
+        <button id="goal-btn" class="link" style="min-height:48px" onClick=${() => setSheet('goal')}>${goalOn ? 'Change my goal' : 'Set a goal (optional)'}</button>
+      </div>
     </div>
 
     <!-- Consistency -->
@@ -133,6 +140,7 @@ export function Progress({ params = {} }) {
     <${Photos} onAdd=${() => setSheet('photo')} />
 
     ${sheet === 'weight' && html`<${WeightSheet} units=${units} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'goal' && html`<${GoalSheet} units=${units} onClose=${() => setSheet(null)} />`}
     ${sheet === 'weights' && html`<${WeightListSheet} units=${units} onClose=${() => setSheet(null)} />`}
     ${sheet === 'measure' && html`<${MeasureSheet} units=${units} onClose=${() => setSheet(null)} />`}
     ${sheet === 'photo' && html`<${PhotoSheet} onClose=${() => setSheet(null)} />`}
@@ -156,6 +164,23 @@ function WeightSheet({ units, onClose }) {
     <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
     <p class="tiny">Tip: weigh in the morning, after the bathroom, before eating. Day-to-day changes of 1–3 ${wUnit(units)} are normal water shifts.</p>
     <button class="btn block mt8" disabled=${!(v > 0)} onClick=${save}>Save</button>
+  </${Sheet}>`;
+}
+
+function GoalSheet({ units, onClose }) {
+  const s = useStore();
+  const cur = validGoalKg(s.profile?.goalKg) ? weightOut(s.profile.goalKg, units) : '';
+  const [v, setV] = useState(cur);
+  const kg = weightIn(v, units);
+  const ok = v !== '' && validGoalKg(kg);
+  function save() { store.update((st) => { st.profile.goalKg = Math.round(kg * 1000) / 1000; }); toast('Goal saved'); onClose(); }
+  function clear() { store.update((st) => { delete st.profile.goalKg; }); toast('Goal removed'); onClose(); }
+  return html`<${Sheet} title="My goal weight" onClose=${onClose}>
+    <p class="small">Completely optional. It adds a soft dotted line to your chart and one kind note. No deadline, ever.</p>
+    <label class="field"><span>Goal weight</span><${NumInput} value=${v} onChange=${setV} unit=${wUnit(units)} ariaLabel="Goal weight" /></label>
+    ${v !== '' && !ok && html`<p class="tiny">Please enter a weight between ${weightOut(30, units)} and ${weightOut(300, units)} ${wUnit(units)}.</p>`}
+    <button class="btn block mt8" disabled=${!ok} onClick=${save}>Save goal</button>
+    ${cur !== '' && html`<button class="btn secondary block mt8" style="min-height:52px" onClick=${clear}>Remove my goal</button>`}
   </${Sheet}>`;
 }
 

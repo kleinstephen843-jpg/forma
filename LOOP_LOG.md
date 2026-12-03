@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 7: Optional goal weight
+Progress > Body weight: "Set a goal (optional)" opens a sheet (validated 30-300 kg, units follow her setting, "Remove my goal"). With a goal: dashed peach goal line on the chart, a legend line, and one kind sentence from js/goalweight.js (toward / steady / other way / around goal; no deadlines, no red). With none: nothing extra shows. Stored as optional profile.goalKg. tests/goalweight.mjs (pure + UI journey, negative input blocked, removal clears it). Screenshot of the chart reviewed. sw.js forma-v112 (goalweight.js added to SHELL). Next: Features wrap-up (last task of Phase 19½).
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 6: Workout notes
 js/notes.js (cleanNote: one line, max 120; lastNoteFor: same saved workout, newest). Note box on the "Well done" summary, saved as optional `note` on the history entry; shown in the Plan history list and editable in the workout's history sheet (clearing removes the field); the player shows "Last time you wrote: ..." for the same workout. tests/notes.mjs (pure + full journey). Screenshots (summary, player) reviewed. sw.js forma-v111. Next: Optional goal weight.
 
