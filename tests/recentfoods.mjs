@@ -20,5 +20,13 @@ const items = await p.locator('.sheet .list-item').count();
 await p.locator('.sheet .list-item').first().click(); await p.getByRole('button', { name: 'Add to diary' }).click(); await p.waitForTimeout(500);
 const n = await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('unfold:v1')).diary || {}).reduce((t, d) => t + JSON.stringify(d).split('"name":"Banana').length - 1, 0));
 if (n < 2) bad.push('repeat did not log a second banana (' + n + ')');
+// saved meal: one tap from Add food
+await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('unfold:v1')); d.savedMeals = [{ id: 'm1', name: 'My oatmeal', createdAt: 1, items: [{ name: 'Oatmeal', serving: '1 cup', qty: 1, base: { calories: 150, protein: 5, carbs: 27, fat: 3 } }] }]; localStorage.setItem('unfold:v1', JSON.stringify(d)); });
+await p.reload(); await p.waitForTimeout(700); await open();
+if (process.env.SHOT2) await p.screenshot({ path: process.env.SHOT2 });
+if (!(await p.getByText('Your saved meals').count())) bad.push('no saved meals section');
+await p.getByRole('button', { name: 'Add saved meal My oatmeal' }).click(); await p.waitForTimeout(500);
+const o = await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('unfold:v1')).diary).includes('Oatmeal'));
+if (!o) bad.push('saved meal not logged in one tap');
 errs.forEach((e) => bad.push('console ' + e)); bad.forEach((x) => console.log('FAIL', x));
 await b.close(); srv.kill(); console.log(bad.length ? 'FAILED' : 'recentfoods ok'); process.exit(bad.length ? 1 : 0);

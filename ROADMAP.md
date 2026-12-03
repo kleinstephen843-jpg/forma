@@ -260,7 +260,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 
 ## Phase 12: From the third rescore (2026-12-03)
 - [x] (done 2026-12-03: added gap cases to tests/streaks.mjs and tests/recap.mjs, plain node tests; no app change needed, both pass) Item 5: add a Playwright test that fakes a week of app use (days with and without logs) and checks the streak forgives one missed day and the weekly recap reads kindly with a gap in it.
-- [ ] Item 8: make the saved-meals list reachable from the same Add food screen as recent foods (one tap to a saved meal), and test it.
+- [x] (done 2026-12-03, sw v75: up to 3 saved meals above Recently logged in Add food > Search, 1 tap to add; tests/recentfoods.mjs) Item 8: make the saved-meals list reachable from the same Add food screen as recent foods (one tap to a saved meal), and test it.
 - [ ] Item 7: add a 1-line "why this move" note to the 10 most-used exercises (plain words, no medical claims) and guard it with a test.
 - [ ] Item 4: add a Profile "What stays on your phone" summary that counts stored items (meals, workouts, photos) so privacy is visible, not just stated.
 

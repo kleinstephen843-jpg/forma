@@ -267,6 +267,10 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       <div class="input-unit"><input class="input" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => setQ(e.target.value)} autofocus />
         <em><${Icon} name="search" size=${18} /></em></div>
       <div class="card mt12" style="padding:4px 14px">
+        ${!q && (s.savedMeals || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="saved-title">Your saved meals</div>
+          ${s.savedMeals.slice(0, 3).map((sm) => html`<button class="list-item" style="width:100%;text-align:left" aria-label=${'Add saved meal ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
+            <div class="grow"><div style="font-weight:500">⭐ ${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}</div></div>
+            <b>${r0(sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0))}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
         ${!q && !s.recentFoods.length && html`<div class="empty"><div class="em">🥗</div>Type to search ${'100+'} common foods.</div>`}
         ${!q && s.recentFoods.length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="recent-title">Recently logged</div>
           ${s.recentFoods.slice(0, 6).map((f) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setPicked({ ...f, source: 'recent' })}>

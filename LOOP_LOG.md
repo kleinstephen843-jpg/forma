@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 12 item 8: saved meals in Add food
+- Did: 'Your saved meals' (up to 3) now shows above Recently logged on Add food > Search; one tap logs the whole meal. Test added to tests/recentfoods.mjs. sw.js v75.
+- Verified: node --check, all tests pass, zero console errors, screenshot at 390x844 reviewed.
+- Next: Phase 12 item 7 (why-this-move notes), then item 4 (privacy summary). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 12 item 5: forgiving streak and kind recap tests
 - Did: added a gap-week case to tests/streaks.mjs (one missed day keeps the streak, long gap resets quietly) and patchy-week cases to tests/recap.mjs (water-only week still recaps, tips contain no guilt words, empty week gives no recap). No app change, no sw bump.
 - Verified: node tests/streaks.mjs and recap.mjs pass; all tests passed earlier this run.
