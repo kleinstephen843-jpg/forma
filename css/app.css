@@ -30,10 +30,12 @@
   --safe-t: env(safe-area-inset-top, 0px);
   --track: #EEEAE3;
   --thumb-bg: #FFFFFF;
-  --carbs-text: #B38A2E;
+  --carbs-text: #8A6516;
+  --fat-text: #6A63B0;
+  --danger-text: #B0443A;
   --gold-soft: #F7EDD5;
   --gold-text: #8D6A1F;
-  --peach-text: #B4613F;
+  --peach-text: #9A4F2E;
   --art-bg: linear-gradient(160deg, #FBF6F1, #F2E8DE);
   color-scheme: light;
 }
@@ -131,7 +133,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .btn.ghost { background: transparent; color: var(--sage-d); }
 .btn.white { background: #fff; color: var(--sage-d); }
 .btn.peach { background: var(--peach); color: #fff; }
-.btn.danger { background: var(--danger-soft); color: var(--danger); }
+.btn.danger { background: var(--danger-soft); color: var(--danger-text); }
 .btn.sm { min-height: 48px; padding: 0 16px; font-size: 0.9375rem; border-radius: 12px; }
 .icon-btn {
   width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
@@ -451,6 +453,8 @@ textarea.input { min-height: 90px; resize: vertical; }
     --track: #3C3730;
     --thumb-bg: #3A352E;
     --carbs-text: #E2B357;
+    --fat-text: #8C86C9;
+    --danger-text: #E7786B;
     --gold-soft: #3B3220;
     --gold-text: #E9C77A;
     --peach-text: #F0A58C;

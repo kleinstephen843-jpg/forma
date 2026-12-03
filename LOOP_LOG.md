@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 2: contrast test
+- Did: added tests/contrast.mjs (AA on 5 tabs, light+dark); fixed 6 failing pairs (carbs/fat numbers, Erase all data, Premium eyebrow). sw.js v72.
+- Verified: all tests/*.mjs pass, zero console errors.
+- Next: Phase 11 item 5 (reminders explainer). Owner items: none new.
+
 ## Run — 2026-12-03 (UTC, hourly improver) — Phase 11 item 1: shorter onboarding
 - Did: merged experience + activity into one skippable screen; one fewer tap. sw.js v71.
 - Verified: node --check, all tests/*.mjs pass (smoke updated), screenshot of merged step at 390x844 with 150% text looked fine.

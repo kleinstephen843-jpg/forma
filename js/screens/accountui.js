@@ -152,7 +152,7 @@ export function AccountPanel() {
     <p class="tiny" style="margin:8px 0 0">Your workouts, meals and progress are backed up. Progress photos stay on this phone.</p>
     <div class="row between mt12">
       <button class="link" onClick=${() => setSheet('signout')}>Sign out</button>
-      <button class="link" style="color:var(--danger)" onClick=${() => setSheet('delete')}>Delete account</button>
+      <button class="link" style="color:var(--danger-text)" onClick=${() => setSheet('delete')}>Delete account</button>
     </div>
     ${sheet === 'signout' && html`<${Confirm} title="Sign out?" danger=${false} confirmLabel="Sign out"
       message="Your data stays on this phone. Sign in again any time to keep backing it up."

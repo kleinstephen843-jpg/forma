@@ -49,7 +49,7 @@ export function Profile({ params = {} }) {
       <div class="grid3 mt12 center">
         <div><div class="tiny">Protein</div><b style="color:var(--protein-text)">${t.protein} g</b></div>
         <div><div class="tiny">Carbs</div><b style="color:var(--carbs-text)">${t.carbs} g</b></div>
-        <div><div class="tiny">Fat</div><b style="color:var(--fat)">${t.fat} g</b></div>
+        <div><div class="tiny">Fat</div><b style="color:var(--fat-text)">${t.fat} g</b></div>
       </div>
       <div class="tiny mt12">${s.targets.auto !== false ? 'Calculated for you · updates when you log a new weight' : 'Custom targets'}</div>
     </div>
@@ -85,7 +85,7 @@ export function Profile({ params = {} }) {
       <div class="list-item"><span class="grow small">Experience</span><span class="small" style="color:var(--ink-2)">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
     </div>
 
-    <button class="btn ghost block mt24" style="color:var(--danger)" onClick=${() => setSheet('reset')}>Erase all data</button>
+    <button class="btn ghost block mt24" style="color:var(--danger-text)" onClick=${() => setSheet('reset')}>Erase all data</button>
     <p class="tiny center"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of service</a></p>
     <p class="tiny center">FORMA · v1.1 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
 

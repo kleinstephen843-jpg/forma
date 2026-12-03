@@ -136,7 +136,7 @@ export function PremiumPanel() {
       <p class="small" style="margin-top:0">Copy this access key and enter it under “Have a code?” on your other device. Keep it private.</p>
       <textarea class="input" readonly style="font-size:1rem;min-height:80px" onFocus=${(e) => e.target.select()}>${p.token}</textarea>
       <button class="btn secondary sm mt8" onClick=${() => navigator.clipboard?.writeText(p.token).then(() => toast('Copied'), () => {})}>Copy key</button>
-      <button class="link mt12" style="display:block;color:var(--danger)" onClick=${() => { forgetPremium(); toast('Premium removed from this device'); }}>Remove Premium from this device</button>
+      <button class="link mt12" style="display:block;color:var(--danger-text)" onClick=${() => { forgetPremium(); toast('Premium removed from this device'); }}>Remove Premium from this device</button>
     </div>`}
   </div>`;
 }

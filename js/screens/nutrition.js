@@ -416,7 +416,7 @@ function ServingSheet({ food, onBack, onSave, onClose }) {
         <div><div class="stat"><div class="n" style="font-size:1.375rem">${v.calories}</div><div class="l">kcal</div></div></div>
         <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--protein-text)">${r0(v.protein)}</div><div class="l">protein</div></div></div>
         <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--carbs-text)">${r0(v.carbs)}</div><div class="l">carbs</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--fat)">${r0(v.fat)}</div><div class="l">fat</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--fat-text)">${r0(v.fat)}</div><div class="l">fat</div></div></div>
       </div>
     </div>
     <button class="btn block mt16" onClick=${() => onSave(qty)}>Add to diary</button>
@@ -624,7 +624,7 @@ function ScanItem({ x, onChange, onRemove }) {
     </div>
     <div class="row between mt12">
       <button class="link" onClick=${() => setOpen(!open)}>${open ? 'Done editing' : 'Edit details'}</button>
-      <button class="link" style="color:var(--danger)" onClick=${onRemove}>Remove</button>
+      <button class="link" style="color:var(--danger-text)" onClick=${onRemove}>Remove</button>
     </div>
     ${open && html`<div class="mt12">
       <label class="field"><span>Food</span><input class="input" value=${x.name} onInput=${(e) => onChange({ name: e.target.value })} /></label>

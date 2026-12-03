@@ -229,7 +229,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
           <div class="grow"><b>${ex.name}</b><div class="tiny">${ex.primary.map((m) => MUSCLES[m].name).join(', ')}</div></div>
           <button class="icon-btn plain" aria-label="Move up" disabled=${i === 0} style=${i === 0 ? 'opacity:.25' : ''} onClick=${() => move(i, -1)}><${Icon} name="up" size=${20} /></button>
           <button class="icon-btn plain" aria-label="Move down" disabled=${i === d.exercises.length - 1} style=${i === d.exercises.length - 1 ? 'opacity:.25' : ''} onClick=${() => move(i, 1)}><${Icon} name="down" size=${20} /></button>
-          <button class="icon-btn plain" aria-label="Remove" style="color:var(--danger)" onClick=${() => upd((dr) => { dr.exercises.splice(i, 1); })}><${Icon} name="trash" size=${19} /></button>
+          <button class="icon-btn plain" aria-label="Remove" style="color:var(--danger-text)" onClick=${() => upd((dr) => { dr.exercises.splice(i, 1); })}><${Icon} name="trash" size=${19} /></button>
         </div>
         <div class="b-controls">
           <div><div class="lbl">Sets</div><${Stepper} value=${x.sets} min=${1} max=${10} onChange=${(v) => upd((dr) => { dr.exercises[i].sets = v; })} ariaLabel="sets" /></div>
