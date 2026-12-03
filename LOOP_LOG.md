@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 4: Swap a move
+(Another run finished tasks 2 and 3 first; my duplicate Log-activity commit was set aside on a local backup branch and dropped.) New js/swap.js (pure: same main muscle, her equipment via hasEquipment, programs.js AVOID go-easy spots, not already in the workout, max 4) and a SwapSheet. Player: "Swap this move" (only before any set is done) with Just today / Always (updates the saved routine; remembers origId so Always still works after a today swap). Builder: swap icon per row. Moves with no fitting alternative show a kind message. tests/swap.mjs (rules for every move across 3 profiles + UI journeys). Screenshots (builder sheet, player sheet) reviewed. Next: My foods.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19½ task 3: Fix a past workout
 History sheet gets "Fix this workout": edit weight/reps/skipped per set, change the day, or delete (confirm, then 6-second Undo toast). js/historyedit.js recomputes totalSets, volume and pb markers across all workouts. tests/fixworkout.mjs: delete a pb workout moves the pb to the next, undo restores, edit pb down, skipped sets, date move keeps plan step, nasty input, UI (kg conversion, 48px targets, undo). Screenshots fix-sheet and fix-undo reviewed: clear. smoke/activity/milestones pass, zero console errors. sw forma-v107.
 Next: Swap a move (19½ task 4). Owner items: unchanged.

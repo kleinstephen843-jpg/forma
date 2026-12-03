@@ -10,6 +10,8 @@ import { RESETS, resetRoutine } from '../data/resets.js';
 import { DOW } from '../calc.js';
 import { starterRoutine } from './onboarding.js';
 import { startWorkout } from './player.js';
+import { SwapSheet } from './swap.js';
+import { swappedRow } from '../swap.js';
 import { Planner } from './planner.js';
 import { ProgramsSheet } from './programs.js';
 import { ActivitySheet } from './activity.js';
@@ -204,6 +206,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
   const [askDiscard, setAskDiscard] = useState(false);
   const [days, setDays] = useState(() => d.id ? Object.entries(s.schedule.weekly).filter(([, id]) => id === d.id).map(([k]) => +k) : []);
   const upd = (fn) => store.update((st) => { fn(st.draft); });
+  const [swapIdx, setSwapIdx] = useState(null);
 
   function move(i, dir) {
     upd((dr) => { const j = i + dir; if (j < 0 || j >= dr.exercises.length) return; [dr.exercises[i], dr.exercises[j]] = [dr.exercises[j], dr.exercises[i]]; });
@@ -235,6 +238,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
         <div class="row">
           <span class="num">${i + 1}</span>
           <div class="grow"><b>${ex.name}</b><div class="tiny">${ex.primary.map((m) => MUSCLES[m].name).join(', ')}</div></div>
+          <button class="icon-btn plain" aria-label=${'Swap ' + ex.name} onClick=${() => setSwapIdx(i)}><${Icon} name="flip" size=${19} /></button>
           <button class="icon-btn plain" aria-label="Move up" disabled=${i === 0} style=${i === 0 ? 'opacity:.25' : ''} onClick=${() => move(i, -1)}><${Icon} name="up" size=${20} /></button>
           <button class="icon-btn plain" aria-label="Move down" disabled=${i === d.exercises.length - 1} style=${i === d.exercises.length - 1 ? 'opacity:.25' : ''} onClick=${() => move(i, 1)}><${Icon} name="down" size=${20} /></button>
           <button class="icon-btn plain" aria-label="Remove" style="color:var(--danger-text)" onClick=${() => upd((dr) => { dr.exercises.splice(i, 1); })}><${Icon} name="trash" size=${19} /></button>
@@ -247,6 +251,8 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
       </div>`;
     })}
 
+    ${swapIdx !== null && d.exercises[swapIdx] && html`<${SwapSheet} ex=${byId[d.exercises[swapIdx].exId]} profile=${s.profile} taken=${d.exercises.map((x) => x.exId)} onClose=${() => setSwapIdx(null)}
+      onPick=${(id) => { const profile = s.profile; upd((dr) => { dr.exercises[swapIdx] = swappedRow(dr.exercises[swapIdx], id, profile); }); setSwapIdx(null); toast('Swapped'); }} />`}
     <button class="btn secondary block mt16" onClick=${onAddMore}><${Icon} name="plus" size=${18} /> Add exercises</button>
 
     <h3 class="mt24" style="margin-bottom:10px">Repeat every week on</h3>

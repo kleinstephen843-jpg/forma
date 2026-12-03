@@ -8,6 +8,8 @@ import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
 import { suggestNext } from '../progression.js';
+import { SwapSheet } from './swap.js';
+import { swapInActive, swapInRoutine } from '../swap.js';
 import { chime, unlockAudio, keepAwake } from '../awake.js';
 
 // Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
@@ -52,6 +54,7 @@ export function Player() {
   const units = s.profile.units;
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
+  const [swap, setSwap] = useState(false);
   const painTip = !s.settings.painTipSeen;
   useEffect(() => keepAwake(), []);
   useEffect(() => { const f = () => unlockAudio(); document.addEventListener('pointerdown', f, true); return () => document.removeEventListener('pointerdown', f, true); }, []);
@@ -106,7 +109,8 @@ export function Player() {
         <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         ${s.settings.gentle && meta.gentle && html`<div class="small mt8" style="color:var(--ink-2)"><b>Gentle:</b> ${meta.gentle.how}</div>`}
-        <button class="link mt8" onClick=${() => setInfo(meta)}>How to do it ›</button>
+        <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="link" style="min-height:48px" onClick=${() => setInfo(meta)}>How to do it ›</button>
+          ${!ex.sets.some((x) => x.done) && html`<button class="link" style="min-height:48px" onClick=${() => setSwap(true)}>Swap this move ⇄</button>`}</div>
       </div>
     </div>
     ${(() => {
@@ -157,6 +161,16 @@ export function Player() {
       onAdd=${() => upd((x) => { x.restUntil += 15000; x.restTotal += 15; })}
       onSkip=${() => upd((x) => { x.restUntil = null; if (allDone && next) x.idx += 1; })} />`}
 
+    ${swap && html`<${SwapSheet} ex=${meta} profile=${s.profile} taken=${a.exercises.map((e) => e.exId)} allowAlways=${!!a.routineId && s.routines.some((r) => r.id === a.routineId)} onClose=${() => setSwap(false)}
+      onPick=${(id, always) => {
+        const oldId = ex.origId || ex.exId;
+        store.update((st) => {
+          swapInActive(st.active, id, st.profile);
+          if (always) { const r = st.routines.find((q) => q.id === st.active.routineId); if (r) swapInRoutine(r, oldId, id, st.profile); }
+        });
+        setSwap(false);
+        toast(always ? 'Swapped. Saved in this workout.' : 'Swapped for today');
+      }} />`}
     ${info && html`<${ExerciseSheet} ex=${info} readOnly onClose=${() => setInfo(null)} />`}
     ${ask && html`<${Sheet} title="End workout?" onClose=${() => setAsk(false)}>
       <p class="sub" style="margin-top:0">You’ve completed ${doneSets} of ${totalSets} sets.</p>

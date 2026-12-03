@@ -3,7 +3,7 @@ const VERSION = 'forma-v108';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './privacy.html', './terms.html',
   './js/app.js', './js/source.js', './js/errors.js', './js/lib.js', './js/vendor/preact-htm.js', './js/nav.js', './js/store.js', './js/calc.js', './js/ui.js', './js/charts.js',
-  './js/anatomy.js', './js/weekcard.js', './js/demos.js', './js/demo_poses.js', './js/data/gentle.js', './js/data/why.js', './js/data/resets.js', './js/programs.js', './js/library.js', './js/progression.js', './js/awake.js', './js/planprogress.js', './js/milestones.js', './js/reminders.js', './js/welcomeback.js', './js/firstweek.js', './js/sundayplan.js', './js/ai.js', './js/barcode.js', './js/protein.js', './js/backup.js', './js/mealideas.js',
+  './js/anatomy.js', './js/weekcard.js', './js/demos.js', './js/demo_poses.js', './js/data/gentle.js', './js/data/why.js', './js/data/resets.js', './js/programs.js', './js/library.js', './js/progression.js', './js/awake.js', './js/swap.js', './js/screens/swap.js', './js/planprogress.js', './js/milestones.js', './js/reminders.js', './js/welcomeback.js', './js/firstweek.js', './js/sundayplan.js', './js/ai.js', './js/barcode.js', './js/protein.js', './js/backup.js', './js/mealideas.js',
   './js/scantrust.js', './js/photos.js', './js/config.js', './js/premium.js', './js/screens/premiumui.js', './js/account.js', './js/screens/accountui.js',
   './js/data/exercises.js', './js/data/foods.js', './js/data/foods_more.js', './js/data/foods_extra.js',
   './js/screens/onboarding.js', './js/screens/getplan.js', './js/screens/programs.js', './js/screens/basics.js', './js/screens/home.js', './js/screens/nutrition.js',
