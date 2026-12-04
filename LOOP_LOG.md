@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — C2: consistency sweep
+- Did: wrote a measuring audit (tap targets under 48 px, text under 14 px, radii off the scale) over 5 tabs and 6 sheets in light and dark. Fixed: tab labels, tags, PR badges, day pills, calendar heads now 14 px; chips, section links, calendar cells, water glasses (48 wide), stepper fields, week-strip pills all reach 48 px; hero-card and segmented-control radii use tokens. sw.js v127.
+- Verified: node --check all JS; tests/run-all.sh ALL PASS. Reviewed light+dark screenshots of Home, Workouts, Nutrition, Profile (tab bar fits at 14 px, nothing cramped). Zero console errors in audit.
+- Not done: body-map SVG hit areas (C4); inline-style cleanup split out as C2b. Next: C3 figure upgrade. Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — C1: DESIGN.md and tokens
 - Did: DESIGN.md (house style rules). css/app.css gained --radius-md/--radius-lg, --sp-1..6 and --t-press/sheet/page; every 14/18/22/28 px radius now uses a token (same values, so nothing moved). Another run had already finished B10, so I dropped my duplicate.
 - Verified: smoke, contrast, dynamictype, a11y pass; sw.js v126. No screenshots reviewed (values identical).
