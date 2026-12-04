@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — health check
+No unchecked tasks except [OWNER]/[REDEPLOY] and the repeat rescore (scores unchanged: no new real-user evidence since the twelfth). Full tests/run-all.sh: ALL PASS. No code changed, sw.js not bumped. Owner items unchanged (Mom's week, real-iPhone list, server redeploy, go-live).
+
 ## Run — 2026-12-04 (UTC, improver) — Phase 21 items 5/8, 9, 10
 Docs/tests only; sw.js not bumped. New tests/size.mjs (shell 73 files, 651 KB; limits 90/800/700 JS). QA.md 'Mom's first week' checklist. server/GO_LIVE.md section G launch-day wiring order. Phase 21 now only has owner items. Owner: run Mom's week checklist. Next: Phase 21 is done; only OWNER/REDEPLOY tasks remain.
 
