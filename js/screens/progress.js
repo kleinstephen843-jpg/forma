@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { nav } from '../nav.js';
-import { InfoTip, Empty, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
+import { InfoTip, Empty, Art, Skeleton, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
 import { cleanText } from '../clean.js';
 import { LineChart, BarChart } from '../charts.js';
 import {
@@ -288,8 +288,7 @@ function HowFar({ units }) {
 function Photos({ onAdd }) {
   const s = useStore();
   const [view, setView] = useState(null);
-  if (!s.photos.length) return html`<div class="card"><div class="empty"><div class="em">🖼️</div>Photos stay on this phone only — never uploaded.
-    <div class="mt12"><button class="btn secondary sm" onClick=${onAdd}>Add first photo</button></div></div></div>`;
+  if (!s.photos.length) return html`<div class="card"><${Empty} art="photo" action="Add first photo" onAction=${onAdd}>Photos stay on this phone only — never uploaded.<//></div>`;
   return html`<div class="photo-grid">
     ${[...s.photos].reverse().map((p) => html`<button class="ph" onClick=${() => setView(p)}><${PhotoImg} id=${p.id} /><span>${fmtShort(p.date)}</span></button>`)}
     ${view && html`<${PhotoView} p=${view} onClose=${() => setView(null)} />`}
@@ -299,8 +298,8 @@ function PhotoImg({ id }) {
   const [src, setSrc] = useState(null);
   const [bad, setBad] = useState(false);
   useEffect(() => { getPhoto(id).then((v) => (typeof v === 'string' && v.startsWith('data:image') ? setSrc(v) : setBad(true))).catch(() => setBad(true)); }, [id]);
-  if (bad) return html`<div class="photo-missing" role="img" aria-label="Photo unavailable" style="padding:12px;text-align:center;font-size:.875rem;color:var(--muted)">🖼️<br />Can’t open this photo</div>`;
-  return src ? html`<img src=${src} alt="Progress photo" onError=${() => { setSrc(null); setBad(true); }} />` : null;
+  if (bad) return html`<div class="photo-missing" role="img" aria-label="Photo unavailable" style="padding:12px;text-align:center;font-size:.875rem;color:var(--muted)"><${Art} name="photo" size=${44} /><br />Can’t open this photo</div>`;
+  return src ? html`<img src=${src} alt="Progress photo" onError=${() => { setSrc(null); setBad(true); }} />` : html`<${Skeleton} h="100%" w="100%" r=${0} label="Loading photo" />`;
 }
 function PhotoView({ p, onClose }) {
   const [ask, setAsk] = useState(false);

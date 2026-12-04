@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — C6: empty, loading and error states
+- Did: js/ui.js gained `Art` (11 SVG illustrations in cream/sage/peach, no emoji), `Empty` now draws art (old emoji props map to it), new `ErrorState` (one calm line + one action) and `Skeleton` (soft pulse, still under reduced-motion). Progress photo tiles show a skeleton while loading and art if a photo is missing; the Photos and Nutrition-search empties and the crash screen use the art. sw.js v133.
+- Verified: node --check; tests/c6.mjs (brand-new profile, all tabs, no emoji in empties, art >= 40 px); c5, a11y; full tests/run-all.sh. Reviewed a light and a dark gallery of every illustration, plus the Progress and Workouts fresh-profile screenshots.
+- Next: C7 charts and numbers. Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — C2: consistency sweep
 - Did: wrote a measuring audit (tap targets under 48 px, text under 14 px, radii off the scale) over 5 tabs and 6 sheets in light and dark. Fixed: tab labels, tags, PR badges, day pills, calendar heads now 14 px; chips, section links, calendar cells, water glasses (48 wide), stepper fields, week-strip pills all reach 48 px; hero-card and segmented-control radii use tokens. sw.js v127.
 - Verified: node --check all JS; tests/run-all.sh ALL PASS. Reviewed light+dark screenshots of Home, Workouts, Nutrition, Profile (tab bar fits at 14 px, nothing cramped). Zero console errors in audit.

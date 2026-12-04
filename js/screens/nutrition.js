@@ -301,7 +301,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
           ${s.savedMeals.slice(0, 3).map((sm) => html`<button class="u-wl list-item" aria-label=${'Add saved meal ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
             <div class="grow"><div class="u-fw5">⭐ ${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}</div></div>
             <b>${r0(sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0))}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
-        ${!q && !s.recentFoods.length && html`<div class="empty"><div class="em">🥗</div>Type to search ${'100+'} common foods.</div>`}
+        ${!q && !s.recentFoods.length && html`<${Empty} art="bowl">Type to search ${'100+'} common foods.<//>`}
         ${!q && s.recentFoods.length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="recent-title">Recently logged</div>
           ${s.recentFoods.slice(0, 6).map((f) => html`<button class="u-wl list-item" onClick=${() => setPicked({ ...f, source: 'recent' })}>
             <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}</div></div>
