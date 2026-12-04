@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — B8: speed and smoothness
+- New `tests/b8.mjs`: year of data, CPU slowed 4x. First load ~600 ms, tab switches 28-96 ms (first Progress visit ~220 ms slowed), layout shift 0.001, no tab above 440 DOM nodes. The only unbounded list was the weight entries sheet: now 40 rows plus a 48 px "Show more" button. Looked at the screenshot at 390x844.
+- QA.md B8 section has before/after. sw.js v123.
+- Next: B9 (code health). Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — B7: iPhone specifics in WebKit
 - Installed Playwright WebKit and added `tests/run-webkit.sh` + `tests/lib/webkit-preload.mjs` (whole suite runs in WebKit with no per-test edits). Whole suite passes in WebKit (offline.mjs excluded: Playwright WebKit can't do offline with a service worker; listed under Needs a real iPhone).
 - Real bug found and fixed: a 40-letter unbroken name widened the Profile page sideways in WebKit. `overflow-wrap: anywhere` on .screen/.sheet; looked at the screenshot at 390x844 (name wraps on two lines, nothing cut). Two test-only WebKit differences fixed (CORS on mocks, no mouse wheel). `js/errors.js` 100vh -> 100dvh.

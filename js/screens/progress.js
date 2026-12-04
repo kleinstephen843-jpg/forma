@@ -190,12 +190,14 @@ function GoalSheet({ units, onClose }) {
 
 function WeightListSheet({ units, onClose }) {
   const s = useStore();
+  const [shown, setShown] = useState(40); // a year of weights is 100+ rows: draw 40, then more on request
   const list = [...s.weights].sort((a, b) => b.date.localeCompare(a.date));
   return html`<${Sheet} title="Weight entries" onClose=${onClose}>
-    <div class="card" style="padding:4px 16px">${list.map((w) => html`<div class="list-item">
+    <div class="card" style="padding:4px 16px">${list.slice(0, shown).map((w) => html`<div class="list-item">
       <span class="grow">${fmtDate(w.date)}</span><b>${weightOut(w.kg, units)} ${wUnit(units)}</b>
       <button class="icon-btn plain" aria-label="Delete entry" style="color:var(--danger-text)" onClick=${() => store.update((st) => { st.weights = st.weights.filter((x) => x.date !== w.date); })}><${Icon} name="trash" size=${18} /></button>
     </div>`)}</div>
+    ${list.length > shown && html`<button class="btn secondary block mt12" id="wt-more" onClick=${() => setShown((n) => n + 40)}>Show more (${list.length - shown} older)</button>`}
   </${Sheet}>`;
 }
 
