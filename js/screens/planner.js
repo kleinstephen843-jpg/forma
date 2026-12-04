@@ -94,7 +94,7 @@ export function Planner({ date: initial, highlight = [] }) {
         <div class="grow"><b>${u.r.name}</b><div class="tiny">${u.d === today ? 'Today' : fmtDate(u.d)}</div></div><${Icon} name="right" size=${18} /></button>`)}
     </div>
 
-    <div class="section-title"><h2>History</h2><span class="small">${s.history.length} workouts${(s.activities || []).length ? ` · ${s.activities.length} other` : ""}</span></div>
+    <div class="section-title" id="past-workouts"><h2>Past workouts</h2><span class="small">${s.history.length} workouts${(s.activities || []).length ? ` · ${s.activities.length} other` : ""}</span></div>
     <div class="card" style="padding:6px 16px">
       ${!s.history.length && !(s.activities || []).length && html`<${Empty} emoji="📖" action="Find a workout" onAction=${() => nav.go('workouts')}>Completed workouts will appear here.<//>`}
       ${[...s.history.map((h) => ({ h, date: h.date, t: h.startedAt || 0 })), ...(s.activities || []).map((a) => ({ a, date: a.date, t: a.startedAt || 0 }))]

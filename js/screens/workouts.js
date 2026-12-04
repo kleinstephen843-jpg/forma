@@ -36,7 +36,10 @@ export function Workouts({ params = {} }) {
     </div>
     <${Seg} value=${tab} onChange=${setTab} options=${[{ id: 'body', label: 'Body map' }, { id: 'mine', label: 'My workouts' }, { id: 'plan', label: 'Plan' }]} />
     <div class="mt16">
-      ${tab === 'body' && html`<${BodyTab} />`}
+      ${tab === 'body' && html`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <button class="btn secondary" id="quick-walk" style="flex:1 1 150px;min-height:48px;padding:6px 8px;font-size:.9375rem;min-width:0" onClick=${() => setActSheet(true)}>🚶 Log a walk</button>
+        <button class="btn secondary" id="quick-past" style="flex:1 1 150px;min-height:48px;padding:6px 8px;font-size:.9375rem;min-width:0" onClick=${() => { setTab('plan'); setTimeout(() => document.getElementById('past-workouts')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }}>📖 Past workouts</button>
+      </div><${BodyTab} />`}
       ${tab === 'mine' && html`<${MineTab} onEdit=${() => setBuilder(true)} onBrowse=${() => setTab('body')} />`}
       ${tab === 'plan' && html`<button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setProgs(true)}>
         <span style="font-size:1.75rem">📚</span><span class="grow"><b>Programs</b><div class="small">Step-by-step plans for strength, balance, joints and busy days</div></span><${Icon} name="right" size=${18} /></button>

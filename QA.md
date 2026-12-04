@@ -15,6 +15,18 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 | 8 | Toast after Erase all data | Back up, then Erase: "Backup saved" toast sits on the main button of the Welcome screen | cosmetic (same toast issue as #2) | open (C5) | |
 | 9 | Progress photos | Add 2 photos | annoying: the roadmap's "compare photos" has no side-by-side view; photos open one at a time | open, see Ideas for the owner (feature freeze) | |
 
+## Find-ability (A3): taps from the bottom tab bar (the tab tap counts as 1)
+| Thing | Taps now | Path | Note |
+|---|---|---|---|
+| Log a walk or other activity | 2 | Workouts > "Log a walk" | was 3 (Workouts > Plan > card); new buttons on the first Workouts screen, `tests/a3.mjs` |
+| Past workouts (fix one) | 2 | Workouts > "Past workouts", then tap a row | was 3-4; list is titled "Past workouts" and the page scrolls to it |
+| Programs library | 3 | Workouts > Plan > Programs | within 3 |
+| Swap a move | 2-3 | Home or Workouts > Start, then "Swap this move" under the move | read from code, not driven here (`tests/swap.mjs` covers the swap itself) |
+| My foods, saved meals, barcode scan | 3 | Nutrition > add food > top of the sheet | read from code |
+| Gentle mode, calendar reminders, back up | 2 | Profile > the row | read from code |
+| Share my week | 2 | Progress > "Share my week" | read from code |
+| Goal weight | 2 | Progress > weight chart > "Set a goal weight" | read from code, not re-driven here |
+
 ## Checked and fine (A1, both profiles)
 - Walk or other activity: saves for today, listed in Plan history and the selected day, Home still shows "showed up" week line, delete works, edit works (also `tests/activity.mjs`).
 - Fix a past workout: edit a weight (entered in lb, stored in kg), count unchanged, new weight reaches Progress, delete then Undo restores the edited workout (also `tests/fixworkout.mjs`).

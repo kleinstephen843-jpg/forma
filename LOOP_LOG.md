@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task A3: find-ability
+- Did: first Workouts screen (Body map tab) now has two 48px buttons, "Log a walk" and "Past workouts" (walk sheet opens; the other jumps to the Plan tab's list, now titled "Past workouts"). sw.js forma-v115. New tests/a3.mjs. Tap counts recorded in QA.md.
+- Verified: node --check; a3 passes on seeded and empty profiles (no console errors, no sideways scroll); reviewed 390x844 screenshots: first version wrapped "Past workouts" to two lines, fixed with a wrapping row (also needed so 160% text has no sideways scroll; dynamictype test caught it); list screenshot lands with the heading at the top.
+- Honest note: tap counts for swap, My foods, barcode, Profile rows and goal weight were read from code, not re-driven.
+- Next: B1 (audit part 1). Owner items: none.
+
 ## Run — 2026-12-03 (UTC, improver) — Phase 19¾ task A2: core-journey proof
 Added tests/a2.mjs: all 8 journeys driven through the real UI (iPhone UA, touch, 390x844): (1) new user setup to plan to first workout to first meal, (2) mock scan with portion change, later edit and delete, (3) add food by search, barcode (mocked lookup), Recent, saved meal, Same as yesterday, (4) body map to saved workout, scheduled, played with warm-up and cool-down, effort saved, (5) nine days later with missed workouts the plan waits kindly, (6) weight, waist, two photos, (7) backup file, Erase all, restore, every count and both photos match, restoring twice changes nothing, (8) kg, Gentle mode, warm-ups off, Sounds off all survive a reload and every tab fits at 160% text. FOUND AND FIXED: editing a logged food moved it to the bottom of its meal (now stays in place; the test failed before). Logged in QA.md: no Restore link on the first Welcome screen (works via Profile), Nutrition ring too tight at 160% text, toast over the main button, no side-by-side photo compare. Bumped sw.js to v114. Screenshots reviewed: scan review, barcode found, same-as-yesterday, scheduled Home, player, cool-down, photos, after-erase Welcome, new-user Home, 9-days-later Home, Nutrition and Progress at 160%. Verified: node --check, tests/run-all.sh. Next: A3 find-ability check. Owner items: none new (two ideas in QA.md).
 
