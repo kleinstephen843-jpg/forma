@@ -10,6 +10,7 @@ import { storedCounts } from '../calc.js';
 import { buildBackup, parseBackup, photoSizeMB } from '../backup.js';
 import { allPhotos, putPhoto } from '../photos.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip } from '../ui.js';
+import { clampNum, cleanText } from '../clean.js';
 import {
   GOALS, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
 } from '../calc.js';
@@ -144,10 +145,12 @@ function EditProfileSheet({ onClose }) {
   });
   const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
   const toggle = (k, v) => setF((x) => ({ ...x, [k]: x[k].includes(v) ? x[k].filter((y) => y !== v) : [...x[k], v] }));
+  const heightCm = imperial ? (Number(f.ft) * 12 + Number(f.inch || 0)) * CM_PER_IN : Number(f.cm);
+  const formOk = Number(f.age) >= 13 && Number(f.age) <= 100 && heightCm > 120 && heightCm < 230;
   function save() {
-    const heightCm = imperial ? (Number(f.ft) * 12 + Number(f.inch || 0)) * CM_PER_IN : Number(f.cm);
+    if (!formOk) return;
     store.update((st) => {
-      st.profile = { ...st.profile, name: f.name.trim() || st.profile.name, age: Number(f.age), sex: f.sex, heightCm,
+      st.profile = { ...st.profile, name: cleanText(f.name, 40, st.profile.name), age: Math.round(Number(f.age)), sex: f.sex, heightCm,
         goal: f.goal, activity: f.activity, experience: f.experience,
         equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet.length ? f.diet : ['No preference'] };
     });
@@ -172,7 +175,8 @@ function EditProfileSheet({ onClose }) {
       <div class="chips">${[1, 2, 3, 4, 5, 6, 0].map((d) => html`<button class=${'chip sm' + ((f.workoutDays || []).includes(d) ? ' on' : '')} onClick=${() => toggle('workoutDays', d)}>${DOW[d]}</button>`)}</div></div>
     <div class="field"><span class="small" style="font-weight:600;display:block;margin:0 2px 8px">Eating style</span>
       <div class="chips">${DIETS.map((d) => html`<button class=${'chip sm' + ([].concat(f.diet || []).includes(d) ? ' on' : '')} onClick=${() => toggle('diet', d)}>${d}</button>`)}</div></div>
-    <button class="btn block mt12" onClick=${save}>Save changes</button>
+    ${!formOk && html`<p class="tiny">Please check your age (13–100) and height.</p>`}
+    <button class="btn block mt12" disabled=${!formOk} onClick=${save}>Save changes</button>
   </${Sheet}>`;
 }
 
@@ -184,7 +188,7 @@ function TargetsSheet({ onClose }) {
   const set = (k) => (v) => setF((x) => ({ ...x, [k]: v === '' ? '' : Math.round(v) }));
   const macroCal = (+f.protein || 0) * 4 + (+f.carbs || 0) * 4 + (+f.fat || 0) * 9;
   function save() {
-    store.update((st) => { st.targets = auto ? { auto: true, ...sug } : { auto: false, calories: +f.calories, protein: +f.protein, carbs: +f.carbs, fat: +f.fat }; });
+    store.update((st) => { st.targets = auto ? { auto: true, ...sug } : { auto: false, calories: Math.round(clampNum(f.calories, 500, 6000, 0, 2000)), protein: Math.round(clampNum(f.protein, 0, 500, 0)), carbs: Math.round(clampNum(f.carbs, 0, 1000, 0)), fat: Math.round(clampNum(f.fat, 0, 500, 0)) }; });
     toast('Targets saved'); onClose();
   }
   return html`<${Sheet} title="Daily targets" onClose=${onClose}>
@@ -207,7 +211,7 @@ function TargetsSheet({ onClose }) {
         </div>
         <p class="tiny">Protein, carbs and fat add up to ${Math.round(macroCal)} calories${Math.abs(macroCal - f.calories) > 50 ? `, which is ${Math.round(macroCal - f.calories) > 0 ? 'more' : 'less'} than your calorie goal` : ', right on your goal ✓'}.</p>
       </div>`}
-    <button class="btn block mt12" disabled=${!auto && !(f.calories > 0)} onClick=${save}>Save</button>
+    <button class="btn block mt12" disabled=${!auto && !(f.calories >= 500 && f.calories <= 6000)} onClick=${save}>Save</button>
   </${Sheet}>`;
 }
 

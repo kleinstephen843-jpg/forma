@@ -17,6 +17,7 @@ import { ProgramsSheet } from './programs.js';
 import { ActivitySheet } from './activity.js';
 import { BasicsSheet } from './basics.js';
 import { estMinutes } from './home.js';
+import { cleanText } from '../clean.js';
 
 const LEVELS = [{ id: 'beginner', label: 'Beginner' }, { id: 'intermediate', label: 'Intermediate' }, { id: 'advanced', label: 'Advanced' }];
 const LEVEL_TAG = { beginner: '', intermediate: 'gold', advanced: 'peach' };
@@ -218,7 +219,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
     if (!d.exercises.length) return;
     const id = d.id || uid();
     store.update((st) => {
-      const r = { id, name: (st.draft.name || 'My Workout').trim(), exercises: st.draft.exercises, updatedAt: Date.now() };
+      const r = { id, name: cleanText(st.draft.name, 40, 'My Workout'), exercises: st.draft.exercises, updatedAt: Date.now() };
       const i = st.routines.findIndex((x) => x.id === id);
       if (i >= 0) st.routines[i] = { ...st.routines[i], ...r };
       else st.routines.push({ ...r, createdAt: Date.now() });

@@ -2,6 +2,7 @@
 import { html, useState } from '../lib.js';
 import { store, uid } from '../store.js';
 import { Icon, NumInput, Seg } from '../ui.js';
+import { cleanText } from '../clean.js';
 import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
 import { buildProgram } from '../programs.js';
@@ -101,7 +102,7 @@ export function Onboarding() {
   const heightCm = f.units === 'metric' ? Number(f.cm) : (Number(f.ft) * 12 + Number(f.inch || 0)) * CM_PER_IN;
   const weightKg = f.units === 'metric' ? Number(f.weight) : lbToKg(Number(f.weight));
   const profile = {
-    name: f.name.trim(), sex: f.sex, age: Number(f.age), heightCm, weightKg, units: f.units,
+    name: cleanText(f.name, 40), sex: f.sex, age: Number(f.age), heightCm, weightKg, units: f.units,
     experience: f.experience, goal: f.goal, activity: f.activity,
     equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet,
     focus: f.focus || undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined,

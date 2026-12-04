@@ -3,6 +3,7 @@ import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { nav } from '../nav.js';
 import { InfoTip, Empty, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
+import { cleanText } from '../clean.js';
 import { LineChart, BarChart } from '../charts.js';
 import {
   ymd, parseYmd, addDays, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
@@ -152,10 +153,12 @@ function WeightSheet({ units, onClose }) {
   const last = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
   const [v, setV] = useState(last ? weightOut(last.kg, units) : '');
   const [date, setDate] = useState(ymd());
+  const kgOk = v !== '' && weightIn(v, units) >= 25 && weightIn(v, units) <= 350;
   function save() {
+    if (!kgOk || !date) return;
     store.update((st) => {
       st.weights = st.weights.filter((w) => w.date !== date);
-      st.weights.push({ date, kg: weightIn(v, units) });
+      st.weights.push({ date, kg: Math.round(weightIn(v, units) * 1000) / 1000 });
     });
     toast('Weight logged'); onClose();
   }
@@ -163,7 +166,8 @@ function WeightSheet({ units, onClose }) {
     <label class="field"><span>Weight</span><${NumInput} value=${v} onChange=${setV} unit=${wUnit(units)} ariaLabel="Weight" /></label>
     <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
     <p class="tiny">Tip: weigh in the morning, after the bathroom, before eating. Day-to-day changes of 1–3 ${wUnit(units)} are normal water shifts.</p>
-    <button class="btn block mt8" disabled=${!(v > 0)} onClick=${save}>Save</button>
+    ${v !== '' && !kgOk && html`<p class="tiny">Please enter a weight between ${Math.round(weightOut(25, units))} and ${Math.round(weightOut(350, units))} ${wUnit(units)}.</p>`}
+    <button class="btn block mt8" disabled=${!kgOk || !date} onClick=${save}>Save</button>
   </${Sheet}>`;
 }
 
@@ -214,9 +218,11 @@ function Measurements({ units, onAdd }) {
 function MeasureSheet({ units, onClose }) {
   const [f, setF] = useState({});
   const [date, setDate] = useState(ymd());
+  const okLen = (x) => x !== '' && x !== undefined && lenIn(x, units) >= 5 && lenIn(x, units) <= 300;
   function save() {
+    if (!date) return;
     const entry = { id: uid(), date };
-    for (const [k] of MEASURES) if (f[k] > 0) entry[k] = lenIn(f[k], units);
+    for (const [k] of MEASURES) if (okLen(f[k])) entry[k] = Math.round(lenIn(f[k], units) * 10) / 10;
     store.update((st) => { st.measurements.push(entry); });
     toast('Measurements saved'); onClose();
   }
@@ -225,7 +231,7 @@ function MeasureSheet({ units, onClose }) {
     <div class="grid2">${MEASURES.map(([k, l]) => html`<label class="field"><span>${l}</span>
       <${NumInput} value=${f[k] ?? ''} onChange=${(v) => setF((s) => ({ ...s, [k]: v }))} unit=${lUnit(units)} ariaLabel=${l} /></label>`)}</div>
     <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
-    <button class="btn block" disabled=${!MEASURES.some(([k]) => f[k] > 0)} onClick=${save}>Save</button>
+    <button class="btn block" disabled=${!date || !MEASURES.some(([k]) => okLen(f[k]))} onClick=${save}>Save</button>
   </${Sheet}>`;
 }
 
@@ -311,7 +317,7 @@ function PhotoSheet({ onClose }) {
     const id = 'prog-' + uid();
     try {
       await putPhoto(id, img);
-      store.update((st) => { st.photos.push({ id, date: ymd(), note: note.trim() }); });
+      store.update((st) => { st.photos.push({ id, date: ymd(), note: cleanText(note, 120) }); });
       toast('Photo saved privately'); onClose();
     } catch {
       toast('Couldn’t save that photo. Your phone may be low on space, so try again after clearing some.', 'error'); setBusy(false);

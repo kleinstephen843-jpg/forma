@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task B4: Nasty-input pass
+- Did: new `tests/b4.mjs` types empty, 0, -5, 99999, 1e400, 12.5, 007 / emoji, 300 characters, padded text and line breaks into 20 real fields (manual food, weight, waist, edit-profile age/feet/inches/name, custom targets, activity minutes) and checks the saved data, page text and console. It found 7 real flaws (negative or 99999 calories saved to the diary, 300-character names, weight/measurement 99999, age 0, 0 ft height, 99999 calorie target); all fixed through a new `js/clean.js` (clampNum, cleanText, cleanMacros) applied in makeItem, the diary Edit food sheet, the manual form, Save-as-meal, routine name, profile, targets, weight, measurements, photo note and scan hint. Bad weight/age/height/calories now disable Save with a plain one-line hint. Data shape unchanged. sw.js v118 (clean.js added to the shell). run-all gives b4 a longer limit (900 s).
+- Verified: node --check on every js file; b4 passes (116 runs); full tests/run-all.sh: ALL PASS. Screenshot reviewed: Log weight sheet with 99999 shows the hint and a greyed Save; rounded the hint numbers to whole pounds afterwards.
+- Honest limits: iPhone number keypads drop non-numbers before the app sees them, so "abc" and comma decimals on number boxes need a real phone (noted in QA.md).
+- Next: B5 (dates and time with a fake clock). Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — B1 follow-up: touch targets
 - Another run finished B1 first (its tests/b1.mjs sweep). I added what it missed: Nutrition water glasses now 40x48, "Today" date button and "Save as a meal" link at least 48px tall; new tests/b1targets.mjs (320/390/430). sw.js bumped. Verified: node --check, b1targets, dynamictype, a11y pass; reviewed a 320px Nutrition screenshot (centred the date label).
 - Next: B2. Owner items: none.

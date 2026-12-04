@@ -9,6 +9,7 @@ import { searchFoods, FOODS } from '../data/foods.js';
 import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
 import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
 import { isPremium } from '../premium.js';
+import { clampNum, cleanText, cleanMacros } from '../clean.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
@@ -23,9 +24,9 @@ const scaleItem = (base, qty) => ({
   fat: round1(base.fat * qty),
 });
 export function makeItem(base, qty = 1, meta = {}) {
-  return { id: uid(), name: base.name, serving: base.serving || '1 serving', qty, base: {
-    calories: +base.calories || 0, protein: +base.protein || 0, carbs: +base.carbs || 0, fat: +base.fat || 0,
-  }, ...scaleItem(base, qty), source: 'manual', createdAt: Date.now(), ...meta };
+  qty = clampNum(qty, 0.1, 50, 2, 1);
+  const safe = cleanMacros(base);
+  return { id: uid(), name: cleanText(base.name, 80, 'Food'), serving: cleanText(base.serving, 60, '1 serving'), qty, base: safe, ...scaleItem(safe, qty), source: 'manual', createdAt: Date.now(), ...meta };
 }
 function addItems(date, meal, items) {
   store.update((s) => {
@@ -185,7 +186,7 @@ function SaveMealSheet({ items, meal, onClose }) {
   function save() {
     store.update((st) => {
       st.savedMeals ||= [];
-      st.savedMeals.unshift({ id: uid(), name: name.trim() || `My ${label.toLowerCase()}`, createdAt: Date.now(),
+      st.savedMeals.unshift({ id: uid(), name: cleanText(name, 40, `My ${label.toLowerCase()}`), createdAt: Date.now(),
         items: items.map(({ name, serving, qty, base, source, estimated, portion }) => ({ name, serving, qty, base, source: source === 'ai-photo' ? 'saved-meal' : source, estimated, portion })) });
     });
     toast('Meal saved — find it under Add food → Meals'); onClose();
@@ -494,7 +495,7 @@ function ManualForm({ onSave, initial }) {
       <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" placeholder="0" ariaLabel="Fat" /></label>
     </div>
     ${f.calories === '' && fromMacros > 0 && html`<button class="link" style="margin-bottom:12px" onClick=${() => set('calories')(fromMacros)}>Use ${fromMacros} calories (worked out from protein, carbs and fat)</button>`}
-    <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: f.name.trim(), calories: +f.calories || 0, protein: +f.protein || 0, carbs: +f.carbs || 0, fat: +f.fat || 0 })}>Save food</button>
+    <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: cleanText(f.name, 80), serving: cleanText(f.serving, 60, '1 serving'), ...cleanMacros(f) })}>Save food</button>
   </div>`;
 }
 
@@ -530,9 +531,10 @@ function EditItemSheet({ date, meal, item, onClose }) {
   const v = scaleItem(base, qty);
   const setB = (k) => (val) => setBase((b) => ({ ...b, [k]: val === '' ? 0 : +val }));
   function save() {
+    const cb = cleanMacros(base), cq = clampNum(qty, 0.1, 50, 2, 1);
     store.update((s) => {
       const d = s.diary[date];
-      const next = { ...item, name, qty, base, ...v, estimated: item.source === 'ai-photo', edited: true };
+      const next = { ...item, name: cleanText(name, 80, item.name), qty: cq, base: cb, ...scaleItem(cb, cq), estimated: item.source === 'ai-photo', edited: true };
       const at = d[meal].findIndex((i) => i.id === item.id);
       if (toMeal === meal && at >= 0) { d[meal][at] = next; return; } // same meal: keep its place in the list
       d[meal] = d[meal].filter((i) => i.id !== item.id);
@@ -593,7 +595,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
   async function analyze() {
     setPhase('analyzing'); setError(null);
     try {
-      const r = await analyzeMealPhoto(photo, { hint });
+      const r = await analyzeMealPhoto(photo, { hint: cleanText(hint, 120) });
       if (!r.is_food) {
         setError('I couldn’t see any food in that photo. Try again from above with the whole plate in view and good light, or add the food by search.');
         setPhase('error'); return;

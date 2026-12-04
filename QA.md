@@ -74,3 +74,10 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - `tests/b3.mjs`: Progress and Profile at 320/390/430; every Profile row opens its sheet (18 sheets), each sheet fits the width, has no NaN text, and closes by the X, by tapping the backdrop and by Escape (rotated); onboarding with Back (name and age kept), every Skip, and an emoji/space-padded name (saved trimmed).
 - Found: nothing broken. Cosmetic only, left alone: the "3 new badges" toast and confetti overlap the Progress page for a few seconds the first time badges are earned.
 - Backup/restore (twice), Erase and the code sheet are covered in `tests/a2.mjs`, `backup.mjs`, `storedcounts.mjs`; purchases stay paused.
+
+## B4 (2026-12-04): Nasty-input pass
+- `tests/b4.mjs` opens the real sheet for 20 fields (manual food name/serving/calories/protein/carbs/fat, log weight, waist, edit-profile age/feet/inches/name, custom targets x4, activity minutes), types empty, 0, -5, 99999, 1e400, 12.5, 007 (numbers) and empty, spaces, emoji, 300 characters, padded text, line breaks (text), taps Save, then checks the saved data (finite, in range, text one line and capped), the page (no NaN, no sideways scroll) and the console.
+- Found and fixed (all fail before, pass after): (1) manual food saved -5 and 99999 calories/macros straight into the diary; (2) same for the diary "Edit food" sheet and scanned-meal edits (now cleaned in makeItem and the edit save); (3) food, meal, routine and profile names could be 300 characters or contain line breaks; (4) Log weight accepted 99999 or 0.001; (5) measurements accepted 99999; (6) Edit profile saved age 0 / -5 / 99999 and heights of 0 ft; (7) custom calorie target accepted 99999 or 0.
+- Annoying but fine: number fields silently drop non-numbers on iPhone (browser behaviour), so "abc" cannot be typed there.
+- Not covered by a test (cleaned in code only): Edit My food (uses the existing cleanFood), the scan "hint" box, photo note, onboarding name. Comma decimals ("12,5") on number inputs depend on the phone's keyboard locale; the in-workout set boxes already convert commas.
+
