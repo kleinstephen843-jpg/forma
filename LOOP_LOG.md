@@ -765,3 +765,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: replaced 187 repeated single-property inline styles in js/screens with 20 `u-*` utility classes (css/app.css, !important so precedence is unchanged). sw.js v128.
 - Verified: node --check all screens; compared computed rects, colours, font and spacing of every element on Home, Workouts, Nutrition, Progress, Profile (seeded profile, 390x844) between old and new builds: 0 differences, 0 console errors. Full tests/run-all.sh was still running at commit time; result to be checked next run.
 - Next: C3 (cartoon figure upgrade). Owner items: none new.
+- Follow-up: full suite showed one failure (remindertime: chip 44.5 px, left over from C2). Fixed with `.chip{min-height:48px}`; remindertime, smoke, b1targets, a11y pass. sw.js v129. Everything else in the full suite passed.
