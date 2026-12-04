@@ -69,3 +69,8 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - Player checks that pass: rest overlay appears after a set; +15s adds exactly 15 s (double tap adds 30); reload mid-rest keeps the workout and the rest; clock jumped 130 s (phone asleep) clears the rest and elapsed reads 2:10 (timers use real timestamps, not counters); double-tap on "Complete set" completes sensibly; Previous/Next exercise; End sheet "Keep going" keeps the workout; "Save & finish" reaches the summary with no NaN. Screens reviewed: rest ring, End sheet, summary: clean.
 - Found: no bugs in these flows. (A first test failure was my own wrong assumption: "Skip rest" after the last set of a move correctly moves to the next move.)
 - Not covered yet: Planner and Programs library deep walks (sampled by the sweep only); lock-screen return needs a real iPhone.
+
+## B3 (2026-12-04): Progress, Profile, onboarding audit
+- `tests/b3.mjs`: Progress and Profile at 320/390/430; every Profile row opens its sheet (18 sheets), each sheet fits the width, has no NaN text, and closes by the X, by tapping the backdrop and by Escape (rotated); onboarding with Back (name and age kept), every Skip, and an emoji/space-padded name (saved trimmed).
+- Found: nothing broken. Cosmetic only, left alone: the "3 new badges" toast and confetti overlap the Progress page for a few seconds the first time badges are earned.
+- Backup/restore (twice), Erase and the code sheet are covered in `tests/a2.mjs`, `backup.mjs`, `storedcounts.mjs`; purchases stay paused.

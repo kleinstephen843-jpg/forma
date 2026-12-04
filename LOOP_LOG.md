@@ -702,3 +702,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: node --check, b2 passes (15 sweep taps), smoke passes, zero console errors. Reviewed rest-ring, swap, End sheet and summary screenshots: clean. No app code changed, so sw.js not bumped.
 - Honest limits: sweep is shallow (3 s tap timeouts, first 12 buttons per tab); Planner/Programs deep walks left for B4/B9; lock-screen return listed under "Needs a real iPhone".
 - Next: B3. Owner items: none.
+
+## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task B3: Progress, Profile, onboarding audit
+- Did: tests/b3.mjs. 18 Profile sheets opened at 320/390/430 and closed three ways (X, backdrop, Escape); Progress checked at three widths; onboarding Back/Skip/emoji-name walk through to the plan screen. No app bugs found.
+- Verified: b3 passes, zero console errors. Reviewed 320 Progress and the About sheet screenshots: readable, nothing clipped (only a transient badge toast over the page). No app code changed so sw.js not bumped.
+- Next: B4 (nasty-input pass). Owner items: none. (Two tasks done this run; Phase 19¾ limit.)
