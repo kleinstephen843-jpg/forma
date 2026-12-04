@@ -169,7 +169,7 @@ export function Home() {
     </button>
 
     <!-- Quick actions -->
-    <div class="grid2 mt12">
+    <div class="grid2 quick2 mt12">
       <button class="card peach row" style="padding:16px" onClick=${() => nav.go('nutrition', { open: 'scan' })}>
         <span class="thumb peach" style="background:var(--thumb-bg)"><${Icon} name="camera" /></span>
         <span class="col" style="text-align:left"><b>Scan a meal</b><span class="tiny">Photo → calories</span></span>

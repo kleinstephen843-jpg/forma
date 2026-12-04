@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task B1: Home and Nutrition audit
+- Did: tests/b1.mjs taps and double-taps visible buttons on Home and Nutrition at 320, 430 and 390 (new profile, offline). Found one real bug: at 320 px the Home "Scan a meal" and "Log weight" cards wrapped one word per line. Fixed (CSS only): cards stack under 360 px, and icon sits above the text at 360-430 px. sw.js forma-v116.
+- Verified: node --check; b1, dynamictype, a11y, homestack, smoke pass; full run-all started afterwards. Reviewed 320 and 390 Home screenshots before and after, and the 320 Nutrition diary (fine).
+- Honest limits: the sweep samples the first ~16 buttons per screen with a time cap; sheets (add food etc.) are not walked at 320 px yet.
+- Next: B2 (Workouts/Player audit). Owner items: none. (Phase 19¾ says at most 2 tasks per run: stopping here.)
+
 ## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task A3: find-ability
 - Did: first Workouts screen (Body map tab) now has two 48px buttons, "Log a walk" and "Past workouts" (walk sheet opens; the other jumps to the Plan tab's list, now titled "Past workouts"). sw.js forma-v115. New tests/a3.mjs. Tap counts recorded in QA.md.
 - Verified: node --check; a3 passes on seeded and empty profiles (no console errors, no sideways scroll); reviewed 390x844 screenshots: first version wrapped "Past workouts" to two lines, fixed with a wrapping row (also needed so 160% text has no sideways scroll; dynamictype test caught it); list screenshot lands with the heading at the top.

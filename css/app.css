@@ -499,3 +499,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   .toast, .workout-bar { background: #F1ECE4; color: #1C1A17; }
   .toast *, .workout-bar * { color: inherit; }
 }
+
+/* Home quick actions: stack on very narrow phones so the text never wraps one word per line. */
+@media (max-width: 359px) { .grid2.quick2 { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 360px) and (max-width: 430px) { .grid2.quick2 .card { flex-direction: column; align-items: flex-start; gap: 8px; } }
