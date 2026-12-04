@@ -45,14 +45,14 @@ export function Progress({ params = {} }) {
   const weeks = Array.from({ length: 8 }, (_, i) => {
     const start = addDays(wk0, (i - 7) * 7), end = addDays(start, 7);
     const n = s.history.filter((h) => histDay(h) >= ymd(start) && histDay(h) < ymd(end)).length + (s.activities || []).filter((x) => x.date >= ymd(start) && x.date < ymd(end)).length;
-    return { label: `${start.getMonth() + 1}/${start.getDate()}`, value: n };
+    return { label: `${start.getMonth() + 1}/${start.getDate()}`, full: 'Week of ' + fmtShort(ymd(start)), value: n };
   });
   const plannedPerWeek = Object.keys(s.schedule.weekly).length || null;
 
   // nutrition: last 14 days
   const days = Array.from({ length: 14 }, (_, i) => ymd(addDays(new Date(), i - 13)));
-  const cal = days.map((d) => ({ label: DOW[parseYmd(d).getDay()][0], value: dayTotals(s.diary[d]).calories }));
-  const prot = days.map((d) => ({ label: DOW[parseYmd(d).getDay()][0], value: dayTotals(s.diary[d]).protein }));
+  const cal = days.map((d) => ({ label: DOW[parseYmd(d).getDay()][0], full: fmtDate(d), value: dayTotals(s.diary[d]).calories }));
+  const prot = days.map((d) => ({ label: DOW[parseYmd(d).getDay()][0], full: fmtDate(d), value: dayTotals(s.diary[d]).protein }));
   const logged = cal.filter((c) => c.value > 0);
   const avgCal = logged.length ? Math.round(logged.reduce((a, b) => a + b.value, 0) / logged.length) : 0;
   const avgProt = logged.length ? Math.round(prot.filter((p, i) => cal[i].value > 0).reduce((a, b) => a + b.value, 0) / logged.length) : 0;
@@ -114,7 +114,7 @@ export function Progress({ params = {} }) {
     <!-- Consistency -->
     <div class="section-title"><h2>Workout consistency</h2><span class="small">per week</span></div>
     <div class="card">
-      <${BarChart} bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />
+      <${BarChart} unit=" workouts" bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />
       <p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `Dashed line = your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts → Plan to see your target.'}</p>
     </div>
 
@@ -123,12 +123,12 @@ export function Progress({ params = {} }) {
     <div class="card">
       <div class="row between"><div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
         <span class="tag gray">${logged.length} days logged</span></div>
-      <div class="mt12"><${BarChart} bars=${cal} target=${t.calories} /></div>
+      <div class="mt12"><${BarChart} unit=" kcal" bars=${cal} target=${t.calories} /></div>
     </div>
     <div class="section-title"><h2>Protein</h2><span class="small">last 14 days</span></div>
     <div class="card">
       <div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
-      <div class="mt12"><${BarChart} bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" /></div>
+      <div class="mt12"><${BarChart} unit=" g" bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" /></div>
     </div>
 
     <!-- PRs -->

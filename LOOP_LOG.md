@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — C7: charts and numbers
+- Did: js/charts.js line and bar charts got a readout above them (latest value with its unit and plain date or "Week of ..."), tap any point or bar to see it (wide invisible hit areas, selected one highlighted), every other crowded week label hidden. Tabular figures for big numbers, stat numbers, chart text and PR badges. Used on Progress and the Nutrition 7-day chart. sw.js v134.
+- Verified: node --check; tests/c7.mjs (light+dark: readout, tap changes it, tabular, no tiny text, no console errors); full run-all.sh. Reviewed light and dark crops of the consistency chart.
+- Next: C8 icon, splash and final gallery. Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — C6: empty, loading and error states
 - Did: js/ui.js gained `Art` (11 SVG illustrations in cream/sage/peach, no emoji), `Empty` now draws art (old emoji props map to it), new `ErrorState` (one calm line + one action) and `Skeleton` (soft pulse, still under reduced-motion). Progress photo tiles show a skeleton while loading and art if a photo is missing; the Photos and Nutrition-search empties and the crash screen use the art. sw.js v133.
 - Verified: node --check; tests/c6.mjs (brand-new profile, all tabs, no emoji in empties, art >= 40 px); c5, a11y; full tests/run-all.sh. Reviewed a light and a dark gallery of every illustration, plus the Progress and Workouts fresh-profile screenshots.

@@ -62,7 +62,7 @@ export function Nutrition({ params = {} }) {
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(parseYmd(date), i - 6);
-    return { label: DOW[d.getDay()][0], value: dayTotals(s.diary[ymd(d)]).calories, color: ymd(d) === date ? null : undefined, dim: false };
+    return { label: DOW[d.getDay()][0], full: fmtDate(ymd(d)), value: dayTotals(s.diary[ymd(d)]).calories, color: ymd(d) === date ? null : undefined, dim: false };
   });
   const mealColors = { breakfast: '#E2B357', lunch: '#E39A78', dinner: '#4F7F6E', snacks: '#8C86C9' };
 
@@ -146,7 +146,7 @@ export function Nutrition({ params = {} }) {
     })}
 
     <div class="section-title"><h2>Last 7 days</h2><span class="small">kcal · dashed = target</span></div>
-    <div class="card"><${BarChart} bars=${week} target=${t.calories} /></div>
+    <div class="card"><${BarChart} unit=" kcal" bars=${week} target=${t.calories} /></div>
 
     ${sheet?.kind === 'add' && html`<${AddFoodSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onScan=${() => setSheet({ kind: 'scan', meal: sheet.meal })} />`}

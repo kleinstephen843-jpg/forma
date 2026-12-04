@@ -1,5 +1,5 @@
 // Lightweight SVG charts (no library): line chart and bar chart.
-import { html } from './lib.js';
+import { html, useState } from './lib.js';
 
 const W = 340, H = 170, PL = 34, PR = 10, PT = 12, PB = 26;
 
@@ -16,7 +16,9 @@ const fmt = (v) => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.rou
 
 /** points: [{ label, value }] in time order */
 export function LineChart({ points, color = 'var(--sage)', target = null, unit = '', id = 'lc' }) {
+  const [sel, setSel] = useState(null);
   if (!points.length) return null;
+  const cur = sel != null && points[sel] ? sel : points.length - 1;
   const vals = points.map((p) => p.value).concat(target != null ? [target] : []);
   const [lo, hi] = niceRange(Math.min(...vals), Math.max(...vals));
   const x = (i) => PL + (points.length === 1 ? (W - PL - PR) / 2 : (i * (W - PL - PR)) / (points.length - 1));
@@ -24,7 +26,8 @@ export function LineChart({ points, color = 'var(--sage)', target = null, unit =
   const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ');
   const area = `${d} L${x(points.length - 1)},${H - PB} L${x(0)},${H - PB} Z`;
   const labelEvery = Math.ceil(points.length / 6);
-  return html`<svg class="chart" viewBox=${`0 0 ${W} ${H}`} role="img" aria-label="Line chart">
+  return html`<div class="chart-wrap"><div class="chart-readout" aria-live="polite"><b>${points[cur].value}${unit}</b> <span>${cur === points.length - 1 && sel == null ? 'latest, ' : ''}${points[cur].label}</span></div>
+  <svg class="chart" viewBox=${`0 0 ${W} ${H}`} role="img" aria-label=${'Line chart. Latest: ' + points[points.length - 1].value + unit}>
     <defs><linearGradient id=${id} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color=${color} stop-opacity=".22" /><stop offset="1" stop-color=${color} stop-opacity="0" />
     </linearGradient></defs>
@@ -33,9 +36,10 @@ export function LineChart({ points, color = 'var(--sage)', target = null, unit =
     ${target != null && html`<line x1=${PL} x2=${W - PR} y1=${y(target)} y2=${y(target)} stroke="var(--peach)" stroke-dasharray="4 4" stroke-width="1.5" />`}
     <path d=${area} fill=${`url(#${id})`} />
     <path d=${d} fill="none" stroke=${color} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-    ${points.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.value)} r=${i === points.length - 1 ? 4.5 : 3} style="fill:var(--surface)" stroke=${color} stroke-width="2"><title>${p.label}: ${p.value}${unit}</title></circle>`)}
+    ${points.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.value)} r=${i === cur ? 6 : 3} style=${i === cur ? 'fill:' + color : 'fill:var(--surface)'} stroke=${color} stroke-width="2"><title>${p.label}: ${p.value}${unit}</title></circle>`)}
+    ${points.map((p, i) => html`<circle class="hit" cx=${x(i)} cy=${y(p.value)} r=${Math.max(14, Math.min(24, (W - PL - PR) / points.length / 2))} fill="transparent" onClick=${() => setSel(i)} />`)}
     ${points.map((p, i) => (i % labelEvery === 0 || i === points.length - 1) && html`<text x=${x(i)} y=${H - 6} text-anchor="middle">${p.label}</text>`)}
-  </svg>`;
+  </svg></div>`;
 }
 
 /** bars: [{ label, value, color? }] */
@@ -45,24 +49,28 @@ function niceStep(raw) {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
 }
 
-export function BarChart({ bars, color = 'var(--sage)', target = null, overColor = 'var(--peach)' }) {
+export function BarChart({ bars, color = 'var(--sage)', target = null, overColor = 'var(--peach)', unit = '' }) {
+  const [sel, setSel] = useState(null);
+  const cur = sel != null && bars[sel] ? sel : bars.length - 1;
   const peak = Math.max(1, target || 0, ...bars.map((b) => b.value)) * 1.08;
   const step = Math.max(1, niceStep(peak / 3));
   const max = Math.ceil(peak / step) * step;
   const bw = (W - PL - PR) / bars.length;
   const y = (v) => PT + (1 - v / max) * (H - PT - PB);
-  return html`<svg class="chart" viewBox=${`0 0 ${W} ${H}`} role="img" aria-label="Bar chart">
+  return html`<div class="chart-wrap"><div class="chart-readout" aria-live="polite"><b>${Math.round(bars[cur].value).toLocaleString()}${unit}</b> <span>${bars[cur].full || bars[cur].label}${cur === bars.length - 1 && sel == null ? ' (latest)' : ''}</span></div>
+  <svg class="chart" viewBox=${`0 0 ${W} ${H}`} role="img" aria-label=${'Bar chart. Latest: ' + Math.round(bars[bars.length - 1].value) + unit}>
     ${ticks(0, max, Math.round(max / step)).map((t) => html`<line x1=${PL} x2=${W - PR} y1=${y(t)} y2=${y(t)} style="stroke:var(--track)" />
       <text x=${PL - 6} y=${y(t) + 4} text-anchor="end">${fmt(t)}</text>`)}
     ${bars.map((b, i) => {
       const h = Math.max(b.value > 0 ? 3 : 0, H - PB - y(b.value));
       const c = b.color || (target && b.value > target * 1.05 ? overColor : color);
       return html`<g>
-        <rect x=${PL + i * bw + bw * 0.18} y=${H - PB - h} width=${bw * 0.64} height=${h} rx=${Math.min(6, bw * 0.3)} fill=${c} opacity=${b.dim ? 0.35 : 1}>
+        <rect x=${PL + i * bw + bw * 0.18} y=${H - PB - h} width=${bw * 0.64} height=${h} rx=${Math.min(6, bw * 0.3)} fill=${c} opacity=${b.dim ? 0.35 : 1} stroke=${i === cur ? 'var(--ink)' : 'none'} stroke-width="1.5">
           <title>${b.label}: ${Math.round(b.value)}</title></rect>
-        <text x=${PL + i * bw + bw / 2} y=${H - 8} text-anchor="middle">${b.label}</text>
+        <text x=${PL + i * bw + bw / 2} y=${H - 8} text-anchor="middle" style=${i === cur ? 'font-weight:700;fill:var(--ink)' : ''}>${(b.label.length > 3 && bars.length > 6 && (bars.length - 1 - i) % 2 && i !== cur) ? '' : b.label}</text>
+        <rect x=${PL + i * bw} y=${PT} width=${bw} height=${H - PT} fill="transparent" class="hit" onClick=${() => setSel(i)} />
       </g>`;
     })}
     ${target != null && html`<line x1=${PL} x2=${W - PR} y1=${y(target)} y2=${y(target)} stroke="var(--peach)" stroke-dasharray="4 4" stroke-width="1.5" />`}
-  </svg>`;
+  </svg></div>`;
 }
