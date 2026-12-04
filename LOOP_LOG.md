@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — Phase 20 finished
+- Did: (1) Lower-salt and Fresh snack sheets show "✓ Already logged" under foods already in the diary day she is adding to (js/screens/nutrition.js). (2) tests/swupdate.mjs: real service worker, new version served mid-workout; the workout and saved sets are untouched, the "new version" toast appears, tapping it restores the workout, old cache is deleted. No app change was needed. sw.js v136.
+- Verified: node --check; loggedtick, lowersalt, freshsnacks, swupdate pass; looked at the tick screenshot and the toast-over-rest-timer screenshot at 390x844 (toast sits just below Skip rest, readable, nothing covered). Full tests/run-all.sh: ALL PASS.
+- Next: Phase 20 is done; only [OWNER]/[REDEPLOY] items and the repeat rescore remain. Owner items unchanged (real-iPhone list in QA.md, a week of use by Mom).
+
 ## Run — 2026-12-04 (UTC, improver) — D1: honest re-score after Phase 19¾
 - Features 9.5/10: all 7 Phase 19½ features and 8 core journeys proven through the real UI (a1, a2, a3); finding any feature takes 3 taps or fewer. Held back only because nothing has had a week of real use by Mom yet.
 - Reliability 9/10: zero console errors in Chromium and WebKit, nasty inputs, dates/time zones, corrupted and huge data, storage full, offline, sheets closing by back swipe, three clean full-suite runs (QA.md B10). Not verified: real keyboard, real-device scrolling, offline in real WebKit.

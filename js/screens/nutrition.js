@@ -366,8 +366,11 @@ function MealIdeasSheet({ date, meal, onClose }) {
 function FreshSheet({ date, meal, onClose, lowSalt }) {
   const [picked, setPicked] = useState(null);
   const [m, setM] = useState(meal);
+  const s = useStore();
   const list = lowSalt ? lowerSaltIdeas(FOODS) : waterRichIdeas(FOODS);
   const label = MEALS.find((x) => x.id === m).label;
+  // names already in this day's diary, so a tiny tick shows which foods she has had
+  const logged = new Set(); const dd = s.diary[date]; if (dd) for (const mm of MEALS) for (const it of dd[mm.id] || []) logged.add(it.name);
   if (picked) {
     return html`<${ServingSheet} food=${picked} meal=${m} onBack=${() => setPicked(null)} onClose=${onClose}
       onSave=${(qty) => { addItems(date, m, [makeItem(picked, qty, { source: 'database' })]); toast(`Added to ${label}`); onClose(); }} />`;
@@ -378,7 +381,7 @@ function FreshSheet({ date, meal, onClose, lowSalt }) {
     <div class="u-mb8 muscle-pills">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
     <div class="card mt8" style="padding:4px 14px">
       ${list.map((f) => html`<button class="list-item" style="width:100%;text-align:left;min-height:56px" onClick=${() => setPicked(f)}>
-        <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}</div></div>
+        <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${logged.has(f.name) ? html` · <span class="logged-tick" data-logged="1" style="color:var(--accent-text,inherit)">✓ Already logged</span>` : ''}</div></div>
         <b>${f.calories} kcal</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
     </div>
     <p class="tiny mt8">Values are typical averages; brands vary.</p>

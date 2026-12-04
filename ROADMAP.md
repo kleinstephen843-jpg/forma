@@ -436,5 +436,5 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 ## Phase 20: From the eleventh rescore (2026-12-03)
 - [x] Item 7 (content): add a "Short on time" 5-minute program (4 weeks, 3 x 5 min) built from existing moves; update tests/library.mjs. (done 2026-12-03)
 - [x] Item 5 (habit loop): make the Sunday "Repeat last week" button also work from the Plan tab (same action, same open-days rule); test it. (done 2026-12-03)
-- [ ] Item 10 (rock solid): test that the app survives a service-worker update mid-workout (version bump while the player is open) without losing the active workout.
-- [ ] Item 8 (nutrition): let the Lower-salt and Fresh snack sheets show a tiny "already logged today" tick for foods in today's diary; test it.
+- [x] Item 10 (rock solid): test that the app survives a service-worker update mid-workout (version bump while the player is open) without losing the active workout. (done 2026-12-04, tests/swupdate.mjs: real worker, version bumped in a served copy; workout screen and saved sets untouched, update toast shown, tapping it restores the workout, old cache cleaned)
+- [x] Item 8 (nutrition): let the Lower-salt and Fresh snack sheets show a tiny "already logged today" tick for foods in today's diary; test it. (done 2026-12-04, tests/loggedtick.mjs; tick follows the diary day she is adding to)
