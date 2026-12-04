@@ -65,7 +65,7 @@ export function SignInSheet({ onClose, onDone }) {
 
   return html`<${Sheet} title=${step === 'email' ? 'Sign in or create account' : 'Check your email'} onClose=${onClose}>
     ${step === 'email' ? html`
-      <p class="sub" style="margin-top:0">Your data gets backed up to your account, so you can use FORMA on a new phone and never lose your progress. No password needed.</p>
+      <p class="u-mt0 sub">Your data gets backed up to your account, so you can use FORMA on a new phone and never lose your progress. No password needed.</p>
       <label class="field"><span>Email</span>
         <input class="input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
           placeholder="you@example.com" value=${email} onInput=${(e) => setEmail(e.target.value)}
@@ -74,7 +74,7 @@ export function SignInSheet({ onClose, onDone }) {
       <button class="btn block mt8" disabled=${busy || !validEmail} onClick=${send}>${busy ? 'Sending…' : 'Email me a code'}</button>
       <p class="tiny center mt12">We’ll send a 6-digit code. New here? This creates your account.</p>`
     : html`
-      <p class="sub" style="margin-top:0">We sent a 6-digit code to <b>${email.trim()}</b>. It works for 10 minutes. Check your spam folder if you don’t see it.</p>
+      <p class="u-mt0 sub">We sent a 6-digit code to <b>${email.trim()}</b>. It works for 10 minutes. Check your spam folder if you don’t see it.</p>
       <label class="field"><span>Code</span>
         <input class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"
           style="font-size:1.75rem;letter-spacing:8px;text-align:center" value=${code}
@@ -98,7 +98,7 @@ export function KeepWhichSheet({ onClose }) {
     catch (e) { toast(e.message, 'error'); setBusy(false); }
   }
   return html`<${Sheet} title="Which data should we keep?" onClose=${() => !busy && onClose()}>
-    <p class="sub" style="margin-top:0">This phone and your account both have FORMA data, and they’re different. Pick the one with your latest workouts and meals.</p>
+    <p class="u-mt0 sub">This phone and your account both have FORMA data, and they’re different. Pick the one with your latest workouts and meals.</p>
     <button class="option" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('phone')}>
       <b>📱 Keep this phone’s data</b><span class="tiny">Your account will be updated to match this phone.</span></button>
     <button class="option mt8" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('account')}>
@@ -152,7 +152,7 @@ export function AccountPanel() {
     <p class="tiny" style="margin:8px 0 0">Your workouts, meals and progress are backed up. Progress photos stay on this phone.</p>
     <div class="row between mt12">
       <button class="link" onClick=${() => setSheet('signout')}>Sign out</button>
-      <button class="link" style="color:var(--danger-text)" onClick=${() => setSheet('delete')}>Delete account</button>
+      <button class="u-danger link" onClick=${() => setSheet('delete')}>Delete account</button>
     </div>
     ${sheet === 'signout' && html`<${Confirm} title="Sign out?" danger=${false} confirmLabel="Sign out"
       message="Your data stays on this phone. Sign in again any time to keep backing it up."

@@ -117,8 +117,8 @@ export function Onboarding() {
           <img src="icons/icon.svg" alt="" width="96" height="96" style="margin:0 auto 22px;border-radius:24px;box-shadow:var(--shadow)" />
           <h1 style="font-size:2.5rem">Welcome to FORMA</h1>
           <p class="sub" style="font-size:1.0625rem;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about 2 minutes, and you can skip anything.</p>
-          <div class="notice info mt24" style="text-align:left"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
-          <div class="notice info mt12" style="text-align:left"><${Icon} name="heart" size=${18} /><div>Please check with your doctor before starting a new exercise program.</div></div>
+          <div class="u-tl notice info mt24"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
+          <div class="u-tl notice info mt12"><${Icon} name="heart" size=${18} /><div>Please check with your doctor before starting a new exercise program.</div></div>
         </div>`,
     },
     {
@@ -178,7 +178,7 @@ export function Onboarding() {
           <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
           <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`)}
         <h2 style="margin:22px 0 4px">How active is a normal day?</h2>
-        <div class="small" style="margin-bottom:8px">Not counting workouts.</div>
+        <div class="u-mb8 small">Not counting workouts.</div>
         ${ACTIVITY.map((g, i) => html`<button class=${'option' + (f.activity === g.id ? ' on' : '')} onClick=${() => set('activity', g.id)}>
           <span class="emoji">${['🛋️', '🚶‍♀️', '🧺', '🏃‍♀️'][i]}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
           <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`)}`,
@@ -218,7 +218,7 @@ export function Onboarding() {
             <div class="card center" style="padding:14px 8px"><div class="small">${l}</div>
               <div class="stat"><span class="n" style=${`color:${c}`}>${v}</span><span class="small">g</span></div></div>`)}
         </div>
-        <div class="card tint mt12"><div class="row"><span style="font-size:1.5rem">🗓️</span>
+        <div class="card tint mt12"><div class="row"><span class="u-fs15">🗓️</span>
           <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${f.workoutDays.map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
         <p class="tiny mt16">Targets use the Mifflin-St Jeor formula and your activity level. They’re a starting point, not medical advice — check with your doctor if you have health conditions.</p>`,
     },
@@ -230,13 +230,13 @@ export function Onboarding() {
         const w1 = prog.weeks[0];
         const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
         return html`
-          <div class="grid2" style="gap:8px">${prog.weeks.map((w) => html`
+          <div class="u-g8 grid2">${prog.weeks.map((w) => html`
             <div class=${'card' + (w.week === 1 ? ' tint' : '')} style="padding:12px;margin:0">
               <div class="small"><b>Week ${w.week}</b>${w.week === 1 ? ' · this week' : ''}</div>
-              <div class="small" style="margin-top:4px">${w.note}</div></div>`)}</div>
+              <div class="u-mt4 small">${w.note}</div></div>`)}</div>
           <h2 style="margin:22px 0 8px">This week</h2>
           ${w1.workouts.map((wk, i) => html`<div class="card mt8"><b>${wk.name}</b>
-            <div class="small" style="margin-top:4px">${wk.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
+            <div class="u-mt4 small">${wk.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
             <div class="tiny" style="margin-top:6px">${wk.exercises.length} moves · about ${prog.minutes} min${f.workoutDays[i] != null ? ' · ' + DOW[[...f.workoutDays].sort()[i]] : ''}</div></div>`)}
           <div class="card mt12"><div class="small"><b>${t.calories.toLocaleString()} calories</b> a day is your starting point, based on your body and goal.</div>
             <div class="small" style="margin-top:8px"><b>${t.protein} g protein</b> a day helps you keep and build strength.</div></div>`;
@@ -277,14 +277,14 @@ export function Onboarding() {
       <div class="bar" style="flex:1;margin-left:12px"><i style=${`width:${(step / (steps.length - 1)) * 100}%;background:var(--sage)`}></i></div>
     </div>`}
     <div key=${cur.key} style="animation:fadeUp .35s">
-      ${cur.title && html`<h1 style="margin-bottom:8px">${cur.title}</h1>`}
+      ${cur.title && html`<h1 class="u-mb8">${cur.title}</h1>`}
       ${cur.sub && html`<p class="sub" style="margin:0 0 22px">${cur.sub}</p>`}
       ${WHY[cur.key] && html`<p class="why">${WHY[cur.key]}</p>`}
       ${!cur.sub && !WHY[cur.key] && cur.title && html`<div style="height:14px"></div>`}
       ${cur.render()}
     </div>
     <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">
-      ${cur.skip && html`<button class="btn ghost block" style="margin-bottom:8px" onClick=${() => setStep(step + 1)}>Skip this one</button>`}
+      ${cur.skip && html`<button class="u-mb8 btn ghost block" onClick=${() => setStep(step + 1)}>Skip this one</button>`}
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
         ${step === 0 ? 'Get started' : last ? 'Start using FORMA' : 'Continue'} <${Icon} name="right" size=${18} /></button>
       ${step === 0 && html`<button class="btn ghost block mt8" onClick=${skipSetup}>Skip setup, show me around</button>`}

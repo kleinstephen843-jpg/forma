@@ -96,10 +96,10 @@ export function Player() {
       <div class="center"><div class="tiny">${a.name}</div><${Elapsed} since=${a.startedAt} /></div>
       <button class="btn secondary sm" onClick=${finish}>Finish</button>
     </div>
-    ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div style="flex:1">Go at your own pace. Stop if you feel sharp pain.
+    ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div class="u-f1">Go at your own pace. Stop if you feel sharp pain.
       <button class="link" style="display:block;min-height:48px" onClick=${() => store.update((st) => { st.settings.painTipSeen = true; })}>Got it</button></div></div>`}
     <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>
-    ${(() => { const ln = lastNoteFor(s.history, a.routineId, a.name); return ln && html`<div class="small mt8" id="last-note" style="color:var(--ink-2)">Last time you wrote: “${ln.text}”</div>`; })()}
+    ${(() => { const ln = lastNoteFor(s.history, a.routineId, a.name); return ln && html`<div class="u-ink2 small mt8" id="last-note">Last time you wrote: “${ln.text}”</div>`; })()}
     <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets}/${totalSets} sets done</div>
 
     <div class="row mt16" style="gap:14px" key=${a.idx}>
@@ -107,12 +107,12 @@ export function Player() {
         ? html`<div style="width:140px;flex:none"><${ExerciseDemo} exId=${ex.exId} key=${ex.exId} small=${true} /></div>`
         : html`<div style="width:86px;flex:none;background:var(--art-bg);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
       <div class="grow">
-        <h1 style="font-size:1.75rem">${ex.name}</h1>
+        <h1 class="u-fs175">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
-        ${s.settings.gentle && meta.gentle && html`<div class="small mt8" style="color:var(--ink-2)"><b>Gentle:</b> ${meta.gentle.how}</div>`}
-        <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="link" style="min-height:48px" onClick=${() => setInfo(meta)}>How to do it ›</button>
-          ${!ex.sets.some((x) => x.done) && html`<button class="link" style="min-height:48px" onClick=${() => setSwap(true)}>Swap this move ⇄</button>`}</div>
+        ${s.settings.gentle && meta.gentle && html`<div class="u-ink2 small mt8"><b>Gentle:</b> ${meta.gentle.how}</div>`}
+        <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="u-mh48 link" onClick=${() => setInfo(meta)}>How to do it ›</button>
+          ${!ex.sets.some((x) => x.done) && html`<button class="u-mh48 link" onClick=${() => setSwap(true)}>Swap this move ⇄</button>`}</div>
       </div>
     </div>
     ${(() => {
@@ -122,9 +122,9 @@ export function Player() {
       const applied = ex.sets.every((x) => Math.abs((+x.weight || 0) - sg.kg) < 0.01);
       return html`<div class="card flat mt16" style="padding:10px 12px">
         <div style="font-weight:700">Try ${sg.shown} ${wUnit(units)} today</div>
-        <div class="small" style="color:var(--ink-2)">${sg.text}</div>
+        <div class="u-ink2 small">${sg.text}</div>
         ${applied ? html`<div class="tiny mt8">Added to your sets. You can change it anytime.</div>`
-          : html`<button class="btn secondary mt8" style="min-height:48px" onClick=${() => upd((x) => { x.exercises[x.idx].sets.forEach((t) => { if (!t.done) t.weight = sg.kg; }); })}>Use ${sg.shown} ${wUnit(units)}</button>`}
+          : html`<button class="u-mh48 btn secondary mt8" onClick=${() => upd((x) => { x.exercises[x.idx].sets.forEach((t) => { if (!t.done) t.weight = sg.kg; }); })}>Use ${sg.shown} ${wUnit(units)}</button>`}
       </div>`;
     })()}
 
@@ -147,10 +147,10 @@ export function Player() {
     </div>
     <p class="tiny center mt8">Weight is optional — leave blank for bodyweight moves.</p>
 
-    <div style="flex:1"></div>
+    <div class="u-f1"></div>
     ${next
       ? html`<div class="card flat mt16 row"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow ellipsis">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
-      : html`<div class="card flat mt16 row"><span style="font-size:1.25rem">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
+      : html`<div class="card flat mt16 row"><span class="u-fs125">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
     <div class="row mt12 gap8">
       <button class="icon-btn" aria-label="Previous exercise" disabled=${a.idx === 0} style=${a.idx === 0 ? 'opacity:.35' : ''} onClick=${() => go(a.idx - 1)}><${Icon} name="left" /></button>
       ${next
@@ -175,7 +175,7 @@ export function Player() {
       }} />`}
     ${info && html`<${ExerciseSheet} ex=${info} readOnly onClose=${() => setInfo(null)} />`}
     ${ask && html`<${Sheet} title="End workout?" onClose=${() => setAsk(false)}>
-      <p class="sub" style="margin-top:0">You’ve completed ${doneSets} of ${totalSets} sets.</p>
+      <p class="u-mt0 sub">You’ve completed ${doneSets} of ${totalSets} sets.</p>
       <button class="btn block" disabled=${!doneSets} onClick=${() => { setAsk(false); finish(); }}>Save & finish</button>
       <button class="btn danger block mt8" onClick=${() => { store.update((st) => { st.active = null; }); toast('Workout discarded'); }}>Discard workout</button>
       <button class="btn ghost block mt8" onClick=${() => setAsk(false)}>Keep going</button>
@@ -210,16 +210,16 @@ function Stretch({ a, gentle }) {
       ${hasDemo(meta.id)
         ? html`<div style="width:200px;margin:0 auto"><${ExerciseDemo} exId=${meta.id} key=${meta.id} small=${true} /></div>`
         : html`<div style="width:120px;margin:0 auto"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
-      <h1 style="font-size:1.75rem" class="mt12">${meta.name}</h1>
+      <h1 class="u-fs175 mt12">${meta.name}</h1>
     </div>
     <div class="card mt16">
       ${gentle && meta.gentle
         ? html`<div><b>Gentle:</b> ${meta.gentle.how}</div>`
         : html`<ol style="margin:0;padding-left:1.2em">${meta.steps.slice(0, 3).map((t) => html`<li style="margin:4px 0">${t}</li>`)}</ol>`}
-      <p class="tiny mt8" style="margin-bottom:0">Stop if you feel sharp pain.</p>
+      <p class="u-mb0 tiny mt8">Stop if you feel sharp pain.</p>
     </div>
     <${StretchClock} key=${list[i] + i + a.stage} secs=${secs} />
-    <div style="flex:1"></div>
+    <div class="u-f1"></div>
     <button class="btn block mt16" onClick=${next}>${last ? (warm ? 'Start workout' : 'Finish') : 'Next move'} <${Icon} name="right" size=${18} /></button>
     <button class="btn ghost block mt8" onClick=${leave}>${warm ? 'Skip warm-up' : 'Skip cool-down'}</button>
   </div>`;
@@ -353,26 +353,26 @@ function Summary({ a, units }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>
     </div>
     ${prs.length > 0 && html`<div class="card mt12" style="background:var(--gold-soft)">
-      <div class="row"><span style="font-size:1.5rem">🏆</span><h3>New personal best${prs.length > 1 ? 's' : ''}!</h3></div>
+      <div class="row"><span class="u-fs15">🏆</span><h3>New personal best${prs.length > 1 ? 's' : ''}!</h3></div>
       ${prs.map((p) => html`<div class="row between mt8"><span>${p.name}</span><span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>`}
     <div class="card mt12">
       <h3>Muscles worked</h3>
       <div class="chips mt8">${muscles.map((m) => html`<span class="tag peach">${MUSCLES[m].name}</span>`)}</div>
       <div class="divider"></div>
-      ${exercises.map((e) => html`<div class="row between" style="padding:4px 0"><span class="small" style="color:var(--ink-2)">${e.name}</span>
+      ${exercises.map((e) => html`<div class="row between" style="padding:4px 0"><span class="u-ink2 small">${e.name}</span>
         <span class="small">${e.sets.filter((x) => x.done).length}/${e.sets.length} sets</span></div>`)}
     </div>
     <div class="card mt12" role="group" aria-label="How hard did that feel?">
       <h3>How hard did that feel?</h3>
-      <div class="row mt8" style="gap:8px">
+      <div class="u-g8 row mt8">
         ${[['easy', 'Easy'], ['just-right', 'Just right'], ['tough', 'Tough']].map(([id, label]) => html`<button key=${id} class=${'btn grow ' + (effort === id ? '' : 'secondary')} style="white-space:nowrap;padding-left:6px;padding-right:6px" aria-pressed=${effort === id} onClick=${() => setEffort(effort === id ? null : id)}>${label}</button>`)}
       </div>
       <p class="tiny mt8">Just for you. It helps pick your next workout.</p>
     </div>
     <label class="card mt12" style="display:block"><h3>A note for next time <span class="tiny" style="font-weight:400">(optional)</span></h3>
       <input class="input mt8" id="workout-note" maxlength=${NOTE_MAX} placeholder="e.g. knee felt off, used 8 lb" value=${note} onInput=${(e) => setNote(e.target.value)} /></label>
-    <div style="flex:1"></div>
+    <div class="u-f1"></div>
     <button class="btn block mt24" onClick=${done}>Save & close</button>
   </div>`;
 }

@@ -62,15 +62,15 @@ export function Planner({ date: initial, highlight = [] }) {
 
     <div class="card mt12">
       <div class="eyebrow">${sel === today ? 'Today' : fmtDate(sel)}</div>
-      ${selDone.map((h) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setHist(h)}>
+      ${selDone.map((h) => html`<button class="u-wl list-item" onClick=${() => setHist(h)}>
         <span class="thumb"><${Icon} name="check" stroke=${2.5} /></span>
         <div class="grow"><b>${h.name}</b><div class="tiny">Completed · ${fmtDuration(h.durationSec)} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div></div><${Icon} name="right" size=${18} /></button>`)}
-      ${activitiesOn(s, sel).map((a) => html`<button class="list-item act-row" style="width:100%;text-align:left" onClick=${() => setActEdit(a.id)}>
-        <span class="thumb peach" style="font-size:1.25rem">${typeOf(a.type).emoji}</span>
+      ${activitiesOn(s, sel).map((a) => html`<button class="u-wl list-item act-row" onClick=${() => setActEdit(a.id)}>
+        <span class="u-fs125 thumb peach">${typeOf(a.type).emoji}</span>
         <div class="grow"><b>${typeOf(a.type).label}</b><div class="tiny">${a.minutes} min${a.felt ? ' · ' + ({ easy: 'felt easy', good: 'felt just right', tough: 'felt tough' })[a.felt] : ''}</div></div><${Icon} name="right" size=${18} /></button>`)}
       ${!selDone.length && html`<h3 class="mt8">${selRoutine ? selRoutine.name : 'Rest day'}</h3>
         <div class="small">${selRoutine ? `${selRoutine.exercises.length} exercises${override ? ' · just this day' : ' · weekly'}` : 'No workout planned'}</div>`}
-      <label class="field mt12" style="margin-bottom:0"><span>Plan for this day</span>
+      <label class="u-mb0 field mt12"><span>Plan for this day</span>
         <select class="input" value=${override || (s.schedule.weekly[parseYmd(sel).getDay()] ?? 'rest')} onChange=${(e) => assign(e.target.value)}>
           <option value="rest">Rest day</option>
           ${s.routines.map((r) => html`<option value=${r.id}>${r.name}</option>`)}
@@ -89,7 +89,7 @@ export function Planner({ date: initial, highlight = [] }) {
     <div class="section-title"><h2>Upcoming</h2></div>
     <div class="card" style="padding:6px 16px">
       ${!upcoming.length && html`<${Empty} emoji="🗓️" action="Plan my week" onAction=${() => setWeekly(true)}>Nothing planned in the next two weeks.<//>`}
-      ${upcoming.map((u) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => { setSel(u.d); setMonth(new Date(parseYmd(u.d).getFullYear(), parseYmd(u.d).getMonth(), 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+      ${upcoming.map((u) => html`<button class="u-wl list-item" onClick=${() => { setSel(u.d); setMonth(new Date(parseYmd(u.d).getFullYear(), parseYmd(u.d).getMonth(), 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
         <span class="thumb peach"><${Icon} name="calendar" size=${20} /></span>
         <div class="grow"><b>${u.r.name}</b><div class="tiny">${u.d === today ? 'Today' : fmtDate(u.d)}</div></div><${Icon} name="right" size=${18} /></button>`)}
     </div>
@@ -99,10 +99,10 @@ export function Planner({ date: initial, highlight = [] }) {
       ${!s.history.length && !(s.activities || []).length && html`<${Empty} emoji="📖" action="Find a workout" onAction=${() => nav.go('workouts')}>Completed workouts will appear here.<//>`}
       ${[...s.history.map((h) => ({ h, date: h.date, t: h.startedAt || 0 })), ...(s.activities || []).map((a) => ({ a, date: a.date, t: a.startedAt || 0 }))]
         .sort((x, y) => y.date.localeCompare(x.date) || y.t - x.t).slice(0, 15).map((it) => it.a
-        ? html`<button class="list-item act-row" style="width:100%;text-align:left" onClick=${() => setActEdit(it.a.id)}>
-            <span class="thumb peach" style="font-size:1.25rem">${typeOf(it.a.type).emoji}</span>
+        ? html`<button class="u-wl list-item act-row" onClick=${() => setActEdit(it.a.id)}>
+            <span class="u-fs125 thumb peach">${typeOf(it.a.type).emoji}</span>
             <div class="grow"><b>${typeOf(it.a.type).label}</b><div class="tiny">${fmtDate(it.a.date)} · ${it.a.minutes} min</div></div><${Icon} name="right" size=${18} /></button>`
-        : html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => setHist(it.h)}>
+        : html`<button class="u-wl list-item" onClick=${() => setHist(it.h)}>
             <span class="thumb"><${Icon} name="dumbbell" size=${20} /></span>
             <div class="grow"><b>${it.h.name}</b><div class="tiny">${fmtDate(it.h.date)} · ${fmtDuration(it.h.durationSec)} · ${it.h.totalSets ?? (it.h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div>${it.h.note && html`<div class="tiny" style="font-style:italic">“${it.h.note}”</div>`}</div>
             ${it.h.prs?.length > 0 && html`<span class="tag gold">🏆 ${it.h.prs.length}</span>`}</button>`)}
@@ -117,7 +117,7 @@ export function Planner({ date: initial, highlight = [] }) {
 function WeeklySheet({ onClose }) {
   const s = useStore();
   return html`<${Sheet} title="Weekly routine" onClose=${onClose}>
-    <p class="sub" style="margin-top:-4px">Pick a workout for each day. It repeats every week.</p>
+    <p class="u-mtn4 sub">Pick a workout for each day. It repeats every week.</p>
     ${[1, 2, 3, 4, 5, 6, 0].map((k) => html`<label class="field"><span>${DOW_LONG[k]}</span>
       <select class="input" value=${s.schedule.weekly[k] || 'rest'} onChange=${(e) => store.update((st) => {
         if (e.target.value === 'rest') delete st.schedule.weekly[k]; else st.schedule.weekly[k] = e.target.value;
@@ -154,28 +154,28 @@ function HistorySheet({ h: h0, onClose }) {
     ${h.prs?.length > 0 && html`<div class="chips mt12">${h.prs.map((p) => html`<span class="pr-badge">🏆 ${p.name} ${weightOut(p.weight, units)} ${wUnit(units)}</span>`)}</div>`}
     <label class="field mt12"><span>Note</span><input class="input" id="history-note" maxlength=${NOTE_MAX} placeholder="Add a note, e.g. knee felt off" defaultValue=${h.note || ''}
       onBlur=${(e) => { const v = cleanNote(e.target.value); if (v !== (h.note || '')) { store.update((st) => { const x = st.history.find((q) => q.id === h.id); if (x) { if (v) x.note = v; else delete x.note; } }); toast('Note saved'); } }} /></label>
-    ${h.exercises.map((e) => html`<div class="card mt12" style="padding:14px">
+    ${h.exercises.map((e) => html`<div class="u-p14 card mt12">
       <b>${e.name}</b>
       ${e.sets.map((x, i) => html`<div class="row between small" style="padding:3px 0;color:${x.done ? 'var(--ink-2)' : 'var(--muted)'}">
         <span>Set ${i + 1}</span><span>${x.weight ? `${weightOut(x.weight, units)} ${wUnit(units)} × ` : ''}${x.reps} ${e.unit === 'sec' ? 'sec' : 'reps'} ${x.done ? '✓' : '(skipped)'}</span></div>`)}
     </div>`)}
-    <button class="btn secondary block mt16" id="fix-workout" style="min-height:48px" onClick=${() => setEditing(true)}>Fix this workout</button>
+    <button class="u-mh48 btn secondary block mt16" id="fix-workout" onClick=${() => setEditing(true)}>Fix this workout</button>
   </${Sheet}>`;
   return html`<${Sheet} title=${'Fix: ' + h.name} onClose=${onClose}>
-    <p class="sub" style="margin-top:-4px">Change a number, the day, or remove the whole workout. Your personal bests update to match.</p>
+    <p class="u-mtn4 sub">Change a number, the day, or remove the whole workout. Your personal bests update to match.</p>
     <label class="field"><span>Day</span><input class="input" id="fix-date" type="date" max=${ymd()} value=${date} onInput=${(e) => e.target.value && setDate(e.target.value)} /></label>
-    ${h.exercises.map((e, i) => html`<div class="card mt12" style="padding:14px">
+    ${h.exercises.map((e, i) => html`<div class="u-p14 card mt12">
       <b>${e.name}</b>
       ${e.sets.map((x, j) => html`<div class="row mt8" style="gap:8px;align-items:center">
         <span class="small" style="width:44px">Set ${j + 1}</span>
         ${e.unit !== 'sec' && html`<input class="input fix-w" aria-label=${`Set ${j + 1} weight in ${wUnit(units)}`} type="number" inputmode="decimal" placeholder=${wUnit(units)} style="width:84px;min-height:48px" value=${rows[i][j].weight} onInput=${(ev) => setRow(i, j, { weight: ev.target.value })} />`}
         <input class="input fix-r" aria-label=${`Set ${j + 1} ${e.unit === 'sec' ? 'seconds' : 'reps'}`} type="number" inputmode="numeric" placeholder=${e.unit === 'sec' ? 'sec' : 'reps'} style="width:84px;min-height:48px" value=${rows[i][j].reps} onInput=${(ev) => setRow(i, j, { reps: ev.target.value })} />
-        <button class=${'chip sm' + (rows[i][j].done ? ' on' : '')} style="min-height:48px" aria-pressed=${rows[i][j].done} onClick=${() => setRow(i, j, { done: !rows[i][j].done })}>${rows[i][j].done ? 'Done' : 'Skipped'}</button>
+        <button class="u-mh48" class=${'chip sm' + (rows[i][j].done ? ' on' : '')} aria-pressed=${rows[i][j].done} onClick=${() => setRow(i, j, { done: !rows[i][j].done })}>${rows[i][j].done ? 'Done' : 'Skipped'}</button>
       </div>`)}
     </div>`)}
     <button class="btn block mt16" id="fix-save" onClick=${save}>Save changes</button>
-    <button class="btn ghost block mt8" style="min-height:48px" onClick=${() => setEditing(false)}>Cancel</button>
+    <button class="u-mh48 btn ghost block mt8" onClick=${() => setEditing(false)}>Cancel</button>
     ${!confirmDel && html`<button class="btn ghost block mt16" id="fix-del" style="min-height:48px;color:var(--danger)" onClick=${() => setConfirmDel(true)}>Delete this workout</button>`}
-    ${confirmDel && html`<div class="card mt16"><div class="small">Delete this whole workout? You can undo for a few seconds.</div><div class="grid2 mt8"><button class="btn secondary" style="min-height:48px" onClick=${() => setConfirmDel(false)}>Keep it</button><button class="btn" id="fix-del-yes" style="min-height:48px" onClick=${remove}>Delete</button></div></div>`}
+    ${confirmDel && html`<div class="card mt16"><div class="small">Delete this whole workout? You can undo for a few seconds.</div><div class="grid2 mt8"><button class="u-mh48 btn secondary" onClick=${() => setConfirmDel(false)}>Keep it</button><button class="u-mh48 btn" id="fix-del-yes" onClick=${remove}>Delete</button></div></div>`}
   </${Sheet}>`;
 }

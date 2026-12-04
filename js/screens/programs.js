@@ -45,16 +45,16 @@ export function ProgramsSheet({ onClose }) {
   </${Sheet}>`;
 
   return html`<${Sheet} title=${meta.name} onClose=${onClose}>
-    <div class="card tint" style="padding:16px"><div style="font-size:1.9rem">${meta.emoji}</div>
+    <div class="u-p16 card tint"><div style="font-size:1.9rem">${meta.emoji}</div>
       <p style="margin:8px 0 0;font-size:1.0625rem;line-height:1.5">${meta.intro}</p>
       <div class="small" style="margin-top:8px">${meta.note}</div></div>
-    <div class="grid2 mt12" style="gap:8px">
+    <div class="u-g8 grid2 mt12">
       <div class="card center" style="padding:12px;margin:0"><div class="stat"><div class="n">${meta.weeks}</div><div class="l">weeks</div></div></div>
       <div class="card center" style="padding:12px;margin:0"><div class="stat"><div class="n">${meta.days}</div><div class="l">days a week</div></div></div>
     </div>
     <h3 style="margin:18px 0 6px">Week 1 · about ${programMinutes(prog)} minutes each</h3>
     ${prog.weeks[0].workouts.map((w, i) => html`<div class="card mt8"><b>${w.name}</b>
-      <div class="small" style="margin-top:4px">${w.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
+      <div class="u-mt4 small">${w.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
       ${days[i] != null && html`<div class="tiny" style="margin-top:6px">${DOW[days[i]]}</div>`}</div>`)}
     ${days.length > 0 && days.length !== meta.days && html`<p class="small mt12">This program has ${meta.days} workout days a week. We’ll use the first ${Math.min(days.length, meta.days)} of your days.</p>`}
     <div class="mt16">

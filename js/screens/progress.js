@@ -106,8 +106,8 @@ export function Progress({ params = {} }) {
       ${goalOn && html`<p id="goal-sentence" class="mt12" style="font-size:16px;line-height:1.45;margin-bottom:0">${goalSentence(s.profile.goalKg, weights, (kg) => `${weightOut(kg, units)} ${wUnit(units)}`)}</p>
         <div class="tiny mt8"><span style="display:inline-block;width:18px;border-top:2px dashed var(--peach);vertical-align:middle"></span> Your goal: ${weightOut(s.profile.goalKg, units)} ${wUnit(units)}</div>`}
       <div class="row mt8" style="gap:16px;flex-wrap:wrap">
-        ${weights.length > 0 && html`<button class="link" style="min-height:48px" onClick=${() => setSheet('weights')}>See all entries</button>`}
-        <button id="goal-btn" class="link" style="min-height:48px" onClick=${() => setSheet('goal')}>${goalOn ? 'Change my goal' : 'Set a goal (optional)'}</button>
+        ${weights.length > 0 && html`<button class="u-mh48 link" onClick=${() => setSheet('weights')}>See all entries</button>`}
+        <button id="goal-btn" class="u-mh48 link" onClick=${() => setSheet('goal')}>${goalOn ? 'Change my goal' : 'Set a goal (optional)'}</button>
       </div>
     </div>
 
@@ -121,13 +121,13 @@ export function Progress({ params = {} }) {
     <!-- Nutrition -->
     <div class="section-title"><h2>Calories</h2><span class="small">last 14 days</span></div>
     <div class="card">
-      <div class="row between"><div><div class="tiny">Average on logged days</div><b style="font-size:1.25rem">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
+      <div class="row between"><div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
         <span class="tag gray">${logged.length} days logged</span></div>
       <div class="mt12"><${BarChart} bars=${cal} target=${t.calories} /></div>
     </div>
     <div class="section-title"><h2>Protein</h2><span class="small">last 14 days</span></div>
     <div class="card">
-      <div><div class="tiny">Average on logged days</div><b style="font-size:1.25rem">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
+      <div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
       <div class="mt12"><${BarChart} bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" /></div>
     </div>
 
@@ -203,7 +203,7 @@ function WeightListSheet({ units, onClose }) {
   return html`<${Sheet} title="Weight entries" onClose=${onClose}>
     <div class="card" style="padding:4px 16px">${list.slice(0, shown).map((w) => html`<div class="list-item">
       <span class="grow">${fmtDate(w.date)}</span><b>${weightOut(w.kg, units)} ${wUnit(units)}</b>
-      <button class="icon-btn plain" aria-label="Delete entry" style="color:var(--danger-text)" onClick=${() => store.update((st) => { st.weights = st.weights.filter((x) => x.date !== w.date); })}><${Icon} name="trash" size=${18} /></button>
+      <button class="u-danger icon-btn plain" aria-label="Delete entry" onClick=${() => store.update((st) => { st.weights = st.weights.filter((x) => x.date !== w.date); })}><${Icon} name="trash" size=${18} /></button>
     </div>`)}</div>
     ${list.length > shown && html`<button class="btn secondary block mt12" id="wt-more" onClick=${() => setShown((n) => n + 40)}>Show more (${list.length - shown} older)</button>`}
   </${Sheet}>`;
@@ -237,7 +237,7 @@ function MeasureSheet({ units, onClose }) {
     toast('Measurements saved'); onClose();
   }
   return html`<${Sheet} title="Add measurements" onClose=${onClose}>
-    <p class="sub" style="margin-top:-4px">Fill in any you like. Measure at the widest point, tape snug but not tight.</p>
+    <p class="u-mtn4 sub">Fill in any you like. Measure at the widest point, tape snug but not tight.</p>
     <div class="grid2">${MEASURES.map(([k, l]) => html`<label class="field"><span>${l}</span>
       <${NumInput} value=${f[k] ?? ''} onChange=${(v) => setF((s) => ({ ...s, [k]: v }))} unit=${lUnit(units)} ariaLabel=${l} /></label>`)}</div>
     <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
@@ -258,7 +258,7 @@ function SinceStarted({ units }) {
         <div class="stat center"><div class="n">${r.workouts}</div><div class="l">${r.workouts === 1 ? 'workout' : 'workouts'}</div></div>
         <div class="stat center"><div class="n">${weeks}</div><div class="l">weeks</div></div>
       </div>
-      ${bw && html`<p class="small mt12" style="margin-bottom:0">🌟 Your best week so far: <b>${bw.workouts} workouts</b>, the week of ${fmtDate(bw.weekStart)}.</p>`}
+      ${bw && html`<p class="u-mb0 small mt12">🌟 Your best week so far: <b>${bw.workouts} workouts</b>, the week of ${fmtDate(bw.weekStart)}.</p>`}
       ${r.best && html`<div class="list-item mt12"><span class="thumb" style="background:var(--sage-soft);color:var(--sage)"><${Icon} name="trophy" size=${20} /></span>
         <div class="grow"><b>${r.best.name}</b><div class="tiny">${weightOut(r.best.firstKg, units)} → ${weightOut(r.best.bestKg, units)} ${wUnit(units)}</div></div>
         <span class="pr-badge">+${weightOut(r.best.gainKg, units)} ${wUnit(units)}</span></div>`}

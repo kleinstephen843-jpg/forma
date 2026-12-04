@@ -511,3 +511,25 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* Home quick actions: stack on very narrow phones so the text never wraps one word per line. */
 @media (max-width: 359px) { .grid2.quick2 { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 360px) and (max-width: 430px) { .grid2.quick2 .card { flex-direction: column; align-items: flex-start; gap: 8px; } }
+
+/* Shared utilities (replace repeated inline styles; !important keeps old inline precedence) */
+.u-mh48{min-height:48px!important}
+.u-fs175{font-size:1.75rem!important}
+.u-fs125{font-size:1.25rem!important}
+.u-fs15{font-size:1.5rem!important}
+.u-fs1875{font-size:1.875rem!important}
+.u-wl{width:100%!important;text-align:left!important}
+.u-tl{text-align:left!important}
+.u-mt4{margin-top:4px!important}
+.u-mt0{margin-top:0!important}
+.u-mtn4{margin-top:-4px!important}
+.u-mb8{margin-bottom:8px!important}
+.u-mb0{margin-bottom:0!important}
+.u-ink2{color:var(--ink-2)!important}
+.u-danger{color:var(--danger-text)!important}
+.u-p16{padding:16px!important}
+.u-p14{padding:14px!important}
+.u-fw5{font-weight:500!important}
+.u-g8{gap:8px!important}
+.u-f1{flex:1!important}
+.u-aifs{align-items:flex-start!important}

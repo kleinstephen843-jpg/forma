@@ -760,3 +760,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: tests/b3.mjs. 18 Profile sheets opened at 320/390/430 and closed three ways (X, backdrop, Escape); Progress checked at three widths; onboarding Back/Skip/emoji-name walk through to the plan screen. No app bugs found.
 - Verified: b3 passes, zero console errors. Reviewed 320 Progress and the About sheet screenshots: readable, nothing clipped (only a transient badge toast over the page). No app code changed so sw.js not bumped.
 - Next: B4 (nasty-input pass). Owner items: none. (Two tasks done this run; Phase 19¾ limit.)
+
+## Run — 2026-12-04 (UTC, improver) — C2b: inline styles to classes
+- Did: replaced 187 repeated single-property inline styles in js/screens with 20 `u-*` utility classes (css/app.css, !important so precedence is unchanged). sw.js v128.
+- Verified: node --check all screens; compared computed rects, colours, font and spacing of every element on Home, Workouts, Nutrition, Progress, Profile (seeded profile, 390x844) between old and new builds: 0 differences, 0 console errors. Full tests/run-all.sh was still running at commit time; result to be checked next run.
+- Next: C3 (cartoon figure upgrade). Owner items: none new.

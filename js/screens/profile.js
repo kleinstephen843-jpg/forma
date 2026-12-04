@@ -28,7 +28,7 @@ export function Profile({ params = {} }) {
   const lp = latestProfile(s);
   const goal = GOALS.find((g) => g.id === p.goal);
 
-  const Row = ({ icon, label, value, onClick }) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${onClick}>
+  const Row = ({ icon, label, value, onClick }) => html`<button class="u-wl list-item" onClick=${onClick}>
     <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${icon} size=${20} /></span>
     <span class="grow"><b>${label}</b>${value && html`<div class="tiny">${value}</div>`}</span><${Icon} name="right" size=${18} /></button>`;
 
@@ -47,7 +47,7 @@ export function Profile({ params = {} }) {
 
     <div class="section-title"><h2>Daily targets</h2><button class="link" onClick=${() => setSheet('targets')}>Adjust</button></div>
     <div class="card">
-      <div class="row between"><span class="small">Calories</span><b style="font-size:1.25rem">${t.calories.toLocaleString()} kcal</b></div>
+      <div class="row between"><span class="small">Calories</span><b class="u-fs125">${t.calories.toLocaleString()} kcal</b></div>
       <div class="grid3 mt12 center">
         <div><div class="tiny">Protein</div><b style="color:var(--protein-text)">${t.protein} g</b></div>
         <div><div class="tiny">Carbs</div><b style="color:var(--carbs-text)">${t.carbs} g</b></div>
@@ -87,12 +87,12 @@ export function Profile({ params = {} }) {
 
     <div class="card mt12" style="padding:4px 16px">
       <div class="list-item"><span class="grow small">Equipment</span><span class="small" style="color:var(--ink-2);text-align:right">${(p.equipment || []).map((e) => EQUIP_OPTIONS.find((o) => o.id === e)?.label).join(', ')}</span></div>
-      <div class="list-item"><span class="grow small">Workout days</span><span class="small" style="color:var(--ink-2)">${(p.workoutDays || []).map((d) => DOW[d]).join(', ')}</span></div>
+      <div class="list-item"><span class="grow small">Workout days</span><span class="u-ink2 small">${(p.workoutDays || []).map((d) => DOW[d]).join(', ')}</span></div>
       <div class="list-item"><span class="grow small">Eating style</span><span class="small" style="color:var(--ink-2);text-align:right">${[].concat(p.diet || []).join(', ')}</span></div>
-      <div class="list-item"><span class="grow small">Experience</span><span class="small" style="color:var(--ink-2)">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
+      <div class="list-item"><span class="grow small">Experience</span><span class="u-ink2 small">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
     </div>
 
-    <button class="btn ghost block mt24" style="color:var(--danger-text)" onClick=${() => setSheet('reset')}>Erase all data</button>
+    <button class="u-danger btn ghost block mt24" onClick=${() => setSheet('reset')}>Erase all data</button>
     <p class="tiny center"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of service</a></p>
     <p class="tiny center">FORMA · v1.1 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
 
@@ -257,7 +257,7 @@ function BackupSheet({ onClose }) {
   }
   const canShare = typeof navigator !== 'undefined' && !!navigator.share;
   return html`<${Sheet} title="Back up & restore" onClose=${onClose}>
-    <p style="margin-top:-4px">Save a copy of your profile, diary, workouts and progress, so a lost or new phone never means starting over. Your Premium access stays on this phone.</p>
+    <p class="u-mtn4">Save a copy of your profile, diary, workouts and progress, so a lost or new phone never means starting over. Your Premium access stays on this phone.</p>
     ${photoCount > 0 && html`<label class="row" style="min-height:48px;gap:10px">
       <input type="checkbox" checked=${withPhotos} onChange=${(e) => setWithPhotos(e.target.checked)} style="width:22px;height:22px;accent-color:var(--sage,#4F7F6E)" />
       <span class="grow">Include my ${photoCount} progress ${photoCount === 1 ? 'photo' : 'photos'}${mb >= 1 ? html` <span class="small">(about ${mb} MB, a bigger file)</span>` : ''}</span></label>`}
@@ -304,11 +304,11 @@ function CalendarSheet({ onClose }) {
       ? html`<p>Your phone’s Calendar can remind you on your workout days. This adds a repeating event for each one, with a nudge 10 minutes before.</p>
         <div class="chips">${days.map((d) => html`<span class="tag">${DOW[d.dow]}</span>`)}</div>
         <div class="mt12"><b>What time suits you?</b></div>
-        <div class="chips mt8" role="group" aria-label="Reminder time">${PICKS.map(([n, i]) => html`<button style="min-height:48px" class=${'chip' + (t === i ? ' on' : '')} aria-pressed=${t === i} onClick=${() => pick(i)}>${n} · ${timeLabel(TIMES[i])}</button>`)}</div>
+        <div class="chips mt8" role="group" aria-label="Reminder time">${PICKS.map(([n, i]) => html`<button class="u-mh48" class=${'chip' + (t === i ? ' on' : '')} aria-pressed=${t === i} onClick=${() => pick(i)}>${n} · ${timeLabel(TIMES[i])}</button>`)}</div>
         <label class="field mt12"><span>Or pick another time</span>
           <select class="input" value=${t} onChange=${(e) => pick(Number(e.target.value))}>${TIMES.map((x, i) => html`<option value=${i}>${timeLabel(x)}</option>`)}</select></label>
         <button class="btn block" onClick=${add}><${Icon} name="calendar" size=${18} /> Add to my calendar</button>
-        <h3 class="mt16" style="margin-bottom:8px">Getting reminders on iPhone</h3>
+        <h3 class="u-mb8 mt16">Getting reminders on iPhone</h3>
         <ol class="small" style="padding-left:22px;margin:0;line-height:1.6">
           <li>Keep FORMA handy: in Safari tap Share, then <b>Add to Home Screen</b>.</li>
           <li>Tap <b>Add to my calendar</b> above, then <b>Add All</b> in the window that opens.</li>

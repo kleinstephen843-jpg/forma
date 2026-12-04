@@ -37,21 +37,21 @@ export function ActivitySheet({ onClose, editId = null }) {
   }
   return html`<${Sheet} title=${cur ? 'Edit activity' : 'Log a walk or other activity'} onClose=${onClose}>
     <div class="eyebrow">What did you do?</div>
-    <div class="chips mt8">${ACTIVITY_TYPES.map((t) => html`<button class=${'chip' + (type === t.id ? ' on' : '')} style="min-height:48px" onClick=${() => setType(t.id)}>${t.emoji} ${t.label}</button>`)}</div>
+    <div class="chips mt8">${ACTIVITY_TYPES.map((t) => html`<button class="u-mh48" class=${'chip' + (type === t.id ? ' on' : '')} onClick=${() => setType(t.id)}>${t.emoji} ${t.label}</button>`)}</div>
     <label class="field mt16"><span>How many minutes?</span>
       <input class="input" id="act-min" type="number" inputmode="numeric" min="1" max="600" value=${minutes} onInput=${(e) => setMinutes(e.target.value)} /></label>
-    <div class="chips">${[10, 20, 30, 45, 60].map((m) => html`<button class=${'chip sm' + (String(minutes) === String(m) ? ' on' : '')} style="min-height:48px" onClick=${() => setMinutes(String(m))}>${m}</button>`)}</div>
+    <div class="chips">${[10, 20, 30, 45, 60].map((m) => html`<button class="u-mh48" class=${'chip sm' + (String(minutes) === String(m) ? ' on' : '')} onClick=${() => setMinutes(String(m))}>${m}</button>`)}</div>
     <div class="eyebrow mt16">When?</div>
-    <div class="chips mt8">${[[today, 'Today'], [yest, 'Yesterday']].map(([d, l]) => html`<button class=${'chip' + (date === d ? ' on' : '')} style="min-height:48px" onClick=${() => setDate(d)}>${l}</button>`)}
-      ${date !== today && date !== yest && html`<button class="chip on" style="min-height:48px">${fmtDate(date)}</button>`}</div>
+    <div class="chips mt8">${[[today, 'Today'], [yest, 'Yesterday']].map(([d, l]) => html`<button class="u-mh48" class=${'chip' + (date === d ? ' on' : '')} onClick=${() => setDate(d)}>${l}</button>`)}
+      ${date !== today && date !== yest && html`<button class="u-mh48 chip on">${fmtDate(date)}</button>`}</div>
     <div class="eyebrow mt16">How did it feel? (optional)</div>
-    <div class="chips mt8">${FELT.map((f) => html`<button class=${'chip' + (felt === f.id ? ' on' : '')} style="min-height:48px" onClick=${() => setFelt(felt === f.id ? '' : f.id)}>${f.label}</button>`)}</div>
+    <div class="chips mt8">${FELT.map((f) => html`<button class="u-mh48" class=${'chip' + (felt === f.id ? ' on' : '')} onClick=${() => setFelt(felt === f.id ? '' : f.id)}>${f.label}</button>`)}</div>
     <button class="btn block mt16" id="act-save" onClick=${save}>${cur ? 'Save changes' : 'Save activity'}</button>
-    ${cur && !confirmDel && html`<button class="btn ghost block mt8" id="act-del" style="min-height:48px" onClick=${() => setConfirmDel(true)}>Delete this activity</button>`}
-    ${cur && confirmDel && html`<div class="card mt8"><div class="small">Delete this activity?</div><div class="grid2 mt8"><button class="btn secondary" style="min-height:48px" onClick=${() => setConfirmDel(false)}>Keep it</button><button class="btn" id="act-del-yes" style="min-height:48px" onClick=${remove}>Delete</button></div></div>`}
+    ${cur && !confirmDel && html`<button class="u-mh48 btn ghost block mt8" id="act-del" onClick=${() => setConfirmDel(true)}>Delete this activity</button>`}
+    ${cur && confirmDel && html`<div class="card mt8"><div class="small">Delete this activity?</div><div class="grid2 mt8"><button class="u-mh48 btn secondary" onClick=${() => setConfirmDel(false)}>Keep it</button><button class="u-mh48 btn" id="act-del-yes" onClick=${remove}>Delete</button></div></div>`}
     ${!editId && recent.length > 0 && html`<div class="eyebrow mt24">Recent</div>
-      ${recent.map((a) => html`<button class="list-item" style="width:100%;text-align:left" onClick=${() => load(a)}>
-        <span class="thumb" style="font-size:1.25rem">${typeOf(a.type).emoji}</span>
+      ${recent.map((a) => html`<button class="u-wl list-item" onClick=${() => load(a)}>
+        <span class="u-fs125 thumb">${typeOf(a.type).emoji}</span>
         <div class="grow"><b>${typeOf(a.type).label}</b><div class="tiny">${fmtDate(a.date)} · ${a.minutes} min</div></div></button>`)}`}
   </${Sheet}>`;
 }

@@ -54,49 +54,49 @@ export function Home() {
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
 
-    ${showStarter && html`<div class="card tint mt16" style="padding:16px" role="status">
-      <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🌿</span>
+    ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
+      <div class="u-aifs row"><span class="u-fs175">🌿</span>
         <div class="grow"><h3>Using starter settings</h3>
-          <div class="small" style="margin-top:4px">Make them yours in Profile whenever you like.</div></div></div>
+          <div class="u-mt4 small">Make them yours in Profile whenever you like.</div></div></div>
       <div class="grid2 mt12">
         <button class="btn" onClick=${() => nav.go('profile')}>Personalise</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.starterHintHidden = true; })}>Not now</button>
       </div>
     </div>`}
-    ${showFirstMeal && html`<div class="card tint mt16" style="padding:16px" role="status">
-      <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🍽️</span>
+    ${showFirstMeal && html`<div class="u-p16 card tint mt16" role="status">
+      <div class="u-aifs row"><span class="u-fs175">🍽️</span>
         <div class="grow"><h3>Log your first meal</h3>
-          <div class="small" style="margin-top:4px">Tap the button and pick something you ate today. It takes about a minute.</div></div></div>
+          <div class="u-mt4 small">Tap the button and pick something you ate today. It takes about a minute.</div></div></div>
       <div class="grid2 mt12">
         <button class="btn" onClick=${() => nav.go('nutrition')}>Log a meal</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.firstMealHintHidden = true; })}>Not now</button>
       </div>
     </div>`}
     ${(() => {
-      return fw && html`<div class="card tint mt16" style="padding:16px" role="status" id="first-week">
-        <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem" aria-hidden="true">🌱</span>
+      return fw && html`<div class="u-p16 card tint mt16" role="status" id="first-week">
+        <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🌱</span>
           <div class="grow"><h3>${fw.allDone ? 'A lovely first week' : 'Your first week'}</h3>
-            <div class="small" style="margin-top:4px">${fw.allDone ? 'You have tried all three. Keep going at your own pace.' : 'Three small things to try. No rush.'}</div></div></div>
-        <div class="col mt12" style="gap:8px">${fw.items.map((i) => html`<div class="row" style="min-height:48px;gap:12px"><span role="img" aria-label=${i.done ? 'Done' : 'Not yet'} style="font-size:1.375rem">${i.done ? '✅' : '⚪'}</span><span style="font-size:1.0625rem;${i.done ? 'text-decoration:line-through;opacity:.7' : ''}">${i.label}</span></div>`)}</div>
-        <button class="btn ghost block mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.firstWeekHidden = true; })}>${fw.allDone ? 'Close' : 'Hide this'}</button>
+            <div class="u-mt4 small">${fw.allDone ? 'You have tried all three. Keep going at your own pace.' : 'Three small things to try. No rush.'}</div></div></div>
+        <div class="u-g8 col mt12">${fw.items.map((i) => html`<div class="row" style="min-height:48px;gap:12px"><span role="img" aria-label=${i.done ? 'Done' : 'Not yet'} style="font-size:1.375rem">${i.done ? '✅' : '⚪'}</span><span style="font-size:1.0625rem;${i.done ? 'text-decoration:line-through;opacity:.7' : ''}">${i.label}</span></div>`)}</div>
+        <button class="u-mh48 btn ghost block mt8" onClick=${() => store.update((d) => { d.settings.firstWeekHidden = true; })}>${fw.allDone ? 'Close' : 'Hide this'}</button>
       </div>`;
     })()}
     ${(() => {
-      return sp && html`<div class="card tint mt16" style="padding:16px" role="status" id="sunday-plan">
-        <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem" aria-hidden="true">🗓️</span>
+      return sp && html`<div class="u-p16 card tint mt16" role="status" id="sunday-plan">
+        <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🗓️</span>
           <div class="grow"><h3>Plan your week</h3>
-            <div class="small" style="margin-top:4px">Sunday is a nice time to look ahead. ${sp.openDays.length === 1 ? '1 day' : sp.openDays.length + ' days'} next week ${sp.openDays.length === 1 ? 'is' : 'are'} still open. Plan as little or as much as you like.</div></div></div>
+            <div class="u-mt4 small">Sunday is a nice time to look ahead. ${sp.openDays.length === 1 ? '1 day' : sp.openDays.length + ' days'} next week ${sp.openDays.length === 1 ? 'is' : 'are'} still open. Plan as little or as much as you like.</div></div></div>
         <div class="grid2 mt12">
-          <button class="btn" style="min-height:48px" onClick=${() => nav.go('workouts', { tab: 'plan', date: sp.openDays[0], highlight: sp.openDays })}>Open planner</button>
-          <button class="btn ghost" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.sundayPlanDismissed = ymd(); })}>Not today</button>
+          <button class="u-mh48 btn" onClick=${() => nav.go('workouts', { tab: 'plan', date: sp.openDays[0], highlight: sp.openDays })}>Open planner</button>
+          <button class="u-mh48 btn ghost" onClick=${() => store.update((d) => { d.settings.sundayPlanDismissed = ymd(); })}>Not today</button>
         </div>
-        ${sp.repeat.length > 0 && html`<button class="btn secondary block mt8" id="repeat-week" style="min-height:48px" onClick=${() => { store.update((d) => { for (const r of sp.repeat) d.schedule.dates[r.date] = r.routineId; d.settings.sundayPlanDismissed = ymd(); }); toast('Last week’s plan is set for next week'); }}>Repeat last week’s plan (${sp.repeat.length} ${sp.repeat.length === 1 ? 'workout' : 'workouts'})</button>`}
+        ${sp.repeat.length > 0 && html`<button class="u-mh48 btn secondary block mt8" id="repeat-week" onClick=${() => { store.update((d) => { for (const r of sp.repeat) d.schedule.dates[r.date] = r.routineId; d.settings.sundayPlanDismissed = ymd(); }); toast('Last week’s plan is set for next week'); }}>Repeat last week’s plan (${sp.repeat.length} ${sp.repeat.length === 1 ? 'workout' : 'workouts'})</button>`}
       </div>`;
     })()}
-    ${showGetPlan && html`<div class="card tint mt16" style="padding:16px">
-      <div class="row" style="align-items:flex-start"><span style="font-size:1.75rem">🗓️</span>
+    ${showGetPlan && html`<div class="u-p16 card tint mt16">
+      <div class="u-aifs row"><span class="u-fs175">🗓️</span>
         <div class="grow"><h3>Get your 4-week plan</h3>
-          <div class="small" style="margin-top:4px">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
+          <div class="u-mt4 small">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
       <div class="grid2 mt12">
         <button class="btn" onClick=${() => setPlanOpen(true)}>Make my plan</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.planCardHidden = true; })}>Not now</button>
@@ -119,20 +119,20 @@ export function Home() {
     ${(() => {
       if (welcomeBack(s, { doneToday: doneToday.length > 0 })) return null;
       const nudge = todayNudge(s, { today, hour: new Date().getHours(), routineToday: !!rawRoutine, doneToday: doneToday.length > 0 });
-      return nudge && html`<div class="card peach mt16" style="padding:14px" role="status">
-        <div class="row" style="align-items:flex-start"><span style="font-size:1.5rem" aria-hidden="true">🌤️</span>
+      return nudge && html`<div class="u-p14 card peach mt16" role="status">
+        <div class="u-aifs row"><span class="u-fs15" aria-hidden="true">🌤️</span>
           <div class="grow"><b>${nudge.title}</b><div class="small">${nudge.text}</div></div></div>
-        <button class="btn ghost sm mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.nudgeSeen = today; })}>Not today</button>
+        <button class="u-mh48 btn ghost sm mt8" onClick=${() => store.update((d) => { d.settings.nudgeSeen = today; })}>Not today</button>
       </div>`;
     })()}
 
     ${(() => {
       if (welcomeBack(s, { doneToday: doneToday.length > 0 })) return null;
       const ev = eveningCheckin(s, { today, hour: new Date().getHours(), doneToday: doneToday.length > 0, tomorrow: workoutForDate(s, ymd(addDays(new Date(), 1)))?.name || null });
-      return ev && html`<div class="card tint mt16" style="padding:14px" role="status">
-        <div class="row" style="align-items:flex-start"><span style="font-size:1.5rem" aria-hidden="true">🌙</span>
+      return ev && html`<div class="u-p14 card tint mt16" role="status">
+        <div class="u-aifs row"><span class="u-fs15" aria-hidden="true">🌙</span>
           <div class="grow"><b>${ev.title}</b><div class="small">${ev.text}</div></div></div>
-        <button class="btn ghost sm mt8" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.eveningSeen = today; })}>Not tonight</button>
+        <button class="u-mh48 btn ghost sm mt8" onClick=${() => store.update((d) => { d.settings.eveningSeen = today; })}>Not tonight</button>
       </div>`;
     })()}
 
@@ -144,7 +144,7 @@ export function Home() {
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
       <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
     </div>`}
-    ${step?.finished && html`<div class="card tint mt16"><div class="row"><span style="font-size:1.875rem">🌟</span>
+    ${step?.finished && html`<div class="card tint mt16"><div class="row"><span class="u-fs1875">🌟</span>
       <div class="grow"><h3>You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Keep going with your own workouts in the Planner.</div></div></div></div>`}
 
     <!-- Calories -->
@@ -152,7 +152,7 @@ export function Home() {
       <div class="row between"><h3>Today’s nutrition</h3><span class="link">Diary ›</span></div>
       <div class="row mt12" style="gap:18px">
         <${Ring} value=${tot.calories} max=${t.calories} size=${138} stroke=${13} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
-          <div><div class="big-num" style="font-size:1.875rem">${Math.abs(r0(left)).toLocaleString()}</div>
+          <div><div class="u-fs1875 big-num">${Math.abs(r0(left)).toLocaleString()}</div>
           <div class="tiny">${left < 0 ? 'calories past goal' : 'calories left'}</div></div>
         </${Ring}>
         <div class="col grow" style="gap:10px">
@@ -171,20 +171,20 @@ export function Home() {
 
     <!-- Quick actions -->
     <div class="grid2 quick2 mt12">
-      <button class="card peach row" style="padding:16px" onClick=${() => nav.go('nutrition', { open: 'scan' })}>
+      <button class="u-p16 card peach row" onClick=${() => nav.go('nutrition', { open: 'scan' })}>
         <span class="thumb peach" style="background:var(--thumb-bg)"><${Icon} name="camera" /></span>
-        <span class="col" style="text-align:left"><b>Scan a meal</b><span class="tiny">Photo → calories</span></span>
+        <span class="u-tl col"><b>Scan a meal</b><span class="tiny">Photo → calories</span></span>
       </button>
-      <button class="card tint row" style="padding:16px" onClick=${() => nav.go('progress', { open: 'weight' })}>
+      <button class="u-p16 card tint row" onClick=${() => nav.go('progress', { open: 'weight' })}>
         <span class="thumb" style="background:var(--thumb-bg)"><${Icon} name="scale" /></span>
-        <span class="col" style="text-align:left"><b>Log weight</b><span class="tiny">${lastW ? `${weightOut(lastW.kg, units)} ${wUnit(units)}` : 'Add today'}</span></span>
+        <span class="u-tl col"><b>Log weight</b><span class="tiny">${lastW ? `${weightOut(lastW.kg, units)} ${wUnit(units)}` : 'Add today'}</span></span>
       </button>
     </div>
 
     <!-- Today's workout -->
     <div class="section-title"><h2>Today’s workout</h2><a href="#" onClick=${(e) => { e.preventDefault(); nav.go('workouts', { tab: 'plan' }); }}>Plan ›</a></div>
     ${!doneToday.length && step && !step.finished && rawRoutine && !routine ? html`<div class="small" style="margin-bottom:4px">Your plan’s next workout is at the top of this page.</div>` : doneToday.length
-      ? html`<div class="card tint"><div class="row"><span style="font-size:1.875rem">🎉</span>
+      ? html`<div class="card tint"><div class="row"><span class="u-fs1875">🎉</span>
           <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
       : routine
         ? html`<div class="hero-card">
@@ -195,14 +195,14 @@ export function Home() {
               ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">+${routine.exercises.length - 4}</span>`}</div>
             <button class="btn white block mt16" onClick=${() => startWorkout(routine)}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
           </div>`
-        : html`<div class="card"><div class="row"><span style="font-size:1.875rem">🌿</span>
+        : html`<div class="card"><div class="row"><span class="u-fs1875">🌿</span>
             <div class="grow"><h3>Rest day</h3><div class="small">Nothing scheduled. A walk or stretch is always a good idea.</div></div></div>
             <button class="btn block mt16" id="rest-stretch" onClick=${() => startWorkout(restDayStretchRoutine(uid), { noWarmup: true })}><${Icon} name="play" size=${18} fill="currentColor" /> Try a 5-minute stretch</button>
             <div class="grid2 mt16">
               <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>
               <button class="btn secondary sm" onClick=${() => nav.go('workouts', { tab: 'mine' })}>My workouts</button>
             </div>
-            <button class="btn secondary block mt8" id="log-activity-home" style="min-height:48px" onClick=${() => setActOpen(true)}>🚶 Log a walk or other activity</button></div>`}
+            <button class="u-mh48 btn secondary block mt8" id="log-activity-home" onClick=${() => setActOpen(true)}>🚶 Log a walk or other activity</button></div>`}
 
     <!-- This week -->
     <div class="section-title"><h2>This week</h2><span class="small">${weekDone} of ${weekPlanned || '—'} done</span></div>
@@ -221,8 +221,8 @@ export function Home() {
     </div>
     <${Recap} s=${s} />
     <${ShowedUp} s=${s} wk=${wk} />
-    ${needsBackup(s) && html`<div class="card peach mt16 row" style="padding:14px">
-      <span style="font-size:1.5rem">💾</span>
+    ${needsBackup(s) && html`<div class="u-p14 card peach mt16 row">
+      <span class="u-fs15">💾</span>
       <div class="grow"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
       <button class="btn sm" onClick=${() => nav.go('profile', { open: 'backup' })}>Back up</button>
     </div>`}
@@ -247,7 +247,7 @@ function ShowedUp({ s, wk }) {
   const up = showedUpDates(s), { days, passesLeft } = showedUpStreak(s);
   const thisWeek = [0, 1, 2, 3, 4, 5, 6].filter((i) => up.has(ymd(addDays(wk, i)))).length;
   return html`<div class="card mt12" style="padding:14px 16px">
-    <div class="row"><span style="font-size:1.5rem" aria-hidden="true">🌿</span>
+    <div class="row"><span class="u-fs15" aria-hidden="true">🌿</span>
       <div class="grow"><b>${thisWeek ? `You showed up ${thisWeek} ${thisWeek === 1 ? 'day' : 'days'} this week` : 'A fresh week, whenever you’re ready'}</b>
         <div class="small">A workout, a meal or a glass of water all count.${days > 1 ? ` ${days} days in a row.` : ''}</div></div></div>
     <div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
@@ -262,7 +262,7 @@ function Recap({ s }) {
   if (!r || s.settings.recapSeen === r.weekStart) return null;
   const units = s.profile.units;
   const line = (icon, text) => html`<div class="row" style="gap:10px;padding:4px 0"><span aria-hidden="true">${icon}</span><span>${text}</span></div>`;
-  return html`<div class="card tint mt12" style="padding:16px">
+  return html`<div class="u-p16 card tint mt12">
     <h3>Last week, nicely done 🌿</h3>
     <div class="mt8">
       ${r.workouts ? line('💪', `${r.workouts} ${r.workouts === 1 ? 'workout' : 'workouts'}${r.minutes ? `, ${r.minutes} minutes moving` : ''}`) : line('💪', 'A rest week for workouts, and that is okay')}
@@ -272,6 +272,6 @@ function Recap({ s }) {
       ${r.wins.slice(0, 2).map((w) => line('⭐', `${w.name} up ${weightOut(w.gainKg, units)} ${wUnit(units)}!`))}
     </div>
     <div class="small mt8">${r.tip}</div>
-    <button class="btn secondary sm mt12" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.recapSeen = r.weekStart; })}>Got it</button>
+    <button class="u-mh48 btn secondary sm mt12" onClick=${() => store.update((d) => { d.settings.recapSeen = r.weekStart; })}>Got it</button>
   </div>`;
 }

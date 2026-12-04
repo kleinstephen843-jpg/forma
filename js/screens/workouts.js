@@ -43,11 +43,11 @@ export function Workouts({ params = {} }) {
       </div><${BodyTab} />`}
       ${tab === 'mine' && html`<${MineTab} onEdit=${() => setBuilder(true)} onBrowse=${() => setTab('body')} />`}
       ${tab === 'plan' && html`<button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setProgs(true)}>
-        <span style="font-size:1.75rem">📚</span><span class="grow"><b>Programs</b><div class="small">Step-by-step plans for strength, balance, joints and busy days</div></span><${Icon} name="right" size=${18} /></button>
+        <span class="u-fs175">📚</span><span class="grow"><b>Programs</b><div class="small">Step-by-step plans for strength, balance, joints and busy days</div></span><${Icon} name="right" size=${18} /></button>
       <button class="card" id="log-activity-plan" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setActSheet(true)}>
-        <span style="font-size:1.75rem">🚶</span><span class="grow"><b>Log a walk or other activity</b><div class="small">Swim, bike, dance, gardening... it all counts</div></span><${Icon} name="right" size=${18} /></button>
+        <span class="u-fs175">🚶</span><span class="grow"><b>Log a walk or other activity</b><div class="small">Swim, bike, dance, gardening... it all counts</div></span><${Icon} name="right" size=${18} /></button>
       <button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setBasics(true)}>
-        <span style="font-size:1.75rem">🌸</span><span class="grow"><b>Posture and pelvic floor</b><div class="small">Short ideas and gentle moves, at your pace</div></span><${Icon} name="right" size=${18} /></button>
+        <span class="u-fs175">🌸</span><span class="grow"><b>Posture and pelvic floor</b><div class="small">Short ideas and gentle moves, at your pace</div></span><${Icon} name="right" size=${18} /></button>
       <${Planner} date=${params.date} highlight=${params.highlight} />`}
     ${actSheet && html`<${ActivitySheet} onClose=${() => setActSheet(false)} />`}
     ${progs && html`<${ProgramsSheet} onClose=${() => setProgs(false)} />`}
@@ -165,14 +165,14 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
     <div class="card" style="padding:12px;display:flex;gap:14px;align-items:center">
       <div style="width:110px;flex:none;background:var(--art-bg);border-radius:16px;padding:6px">
         <${MiniBody} primary=${ex.primary} secondary=${ex.secondary} /></div>
-      <div class="col" style="gap:8px">
+      <div class="u-g8 col">
         <div><div class="tiny">Main muscles</div><b>${ex.primary.map((m) => MUSCLES[m].name).join(', ')}</b></div>
-        ${ex.secondary.length > 0 && html`<div><div class="tiny">Also works</div><span class="small" style="color:var(--ink-2)">${ex.secondary.map((m) => MUSCLES[m].name).join(', ')}</span></div>`}
-        <div><div class="tiny">Equipment</div><span class="small" style="color:var(--ink-2)">${ex.equipment.map((q) => EQUIPMENT[q]).join(', ')}</span></div>
+        ${ex.secondary.length > 0 && html`<div><div class="tiny">Also works</div><span class="u-ink2 small">${ex.secondary.map((m) => MUSCLES[m].name).join(', ')}</span></div>`}
+        <div><div class="tiny">Equipment</div><span class="u-ink2 small">${ex.equipment.map((q) => EQUIPMENT[q]).join(', ')}</span></div>
       </div>
     </div>
-    ${WHY[ex.id] && html`<p class="mt12" id="why-move" style="margin-bottom:0"><b>Why this move:</b> ${WHY[ex.id]}</p>`}
-    <p class="mt12" style="margin-bottom:0">${ex.about}</p>
+    ${WHY[ex.id] && html`<p class="u-mb0 mt12" id="why-move"><b>Why this move:</b> ${WHY[ex.id]}</p>`}
+    <p class="u-mb0 mt12">${ex.about}</p>
     <a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a real-person video</a>
     <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>
 
@@ -187,11 +187,11 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
     ${level === 'beginner' && html`<div class="notice info mt12"><${Icon} name="heart" size=${18} /><div><b>Make it easier:</b> ${ex.easier}</div></div>`}
     ${level === 'advanced' && html`<div class="notice warn mt12"><${Icon} name="flame" size=${18} /><div><b>Make it harder:</b> ${ex.harder}</div></div>`}
 
-    ${!gentleOn && ex.gentle && html`<p class="small"><b>Gentle version:</b> ${ex.gentle.how} <span style="color:var(--ink-2)">${ex.gentle.cue}</span></p>`}
+    ${!gentleOn && ex.gentle && html`<p class="small"><b>Gentle version:</b> ${ex.gentle.how} <span class="u-ink2">${ex.gentle.cue}</span></p>`}
     <h3 class="mt24" style="margin-bottom:12px">How to do it</h3>
     <ol class="steps">${ex.steps.map((st) => html`<li>${st}</li>`)}</ol>
-    <h3 class="mt8" style="margin-bottom:8px">Form tips</h3>
-    ${ex.tips.map((tp) => html`<div class="row top" style="gap:8px;margin-bottom:8px"><span style="color:var(--sage)"><${Icon} name="check" size=${18} stroke=${2.5} /></span><span class="small" style="color:var(--ink-2)">${tp}</span></div>`)}
+    <h3 class="u-mb8 mt8">Form tips</h3>
+    ${ex.tips.map((tp) => html`<div class="row top" style="gap:8px;margin-bottom:8px"><span style="color:var(--sage)"><${Icon} name="check" size=${18} stroke=${2.5} /></span><span class="u-ink2 small">${tp}</span></div>`)}
     ${level !== 'beginner' && html`<p class="small"><b>Easier option:</b> ${ex.easier}</p>`}
     ${level !== 'advanced' && html`<p class="small"><b>Harder option:</b> ${ex.harder}</p>`}
     <p class="tiny">Stop if you feel sharp pain. Mild muscle effort is normal; joint pain is not.</p>
@@ -245,7 +245,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
           <button class="icon-btn plain" aria-label=${'Swap ' + ex.name} onClick=${() => setSwapIdx(i)}><${Icon} name="flip" size=${19} /></button>
           <button class="icon-btn plain" aria-label="Move up" disabled=${i === 0} style=${i === 0 ? 'opacity:.25' : ''} onClick=${() => move(i, -1)}><${Icon} name="up" size=${20} /></button>
           <button class="icon-btn plain" aria-label="Move down" disabled=${i === d.exercises.length - 1} style=${i === d.exercises.length - 1 ? 'opacity:.25' : ''} onClick=${() => move(i, 1)}><${Icon} name="down" size=${20} /></button>
-          <button class="icon-btn plain" aria-label="Remove" style="color:var(--danger-text)" onClick=${() => upd((dr) => { dr.exercises.splice(i, 1); })}><${Icon} name="trash" size=${19} /></button>
+          <button class="u-danger icon-btn plain" aria-label="Remove" onClick=${() => upd((dr) => { dr.exercises.splice(i, 1); })}><${Icon} name="trash" size=${19} /></button>
         </div>
         <div class="b-controls">
           <div><div class="lbl">Sets</div><${Stepper} value=${x.sets} min=${1} max=${10} onChange=${(v) => upd((dr) => { dr.exercises[i].sets = v; })} ariaLabel="sets" /></div>
@@ -321,9 +321,9 @@ function MineTab({ onEdit, onBrowse }) {
     })}
     <div class="section-title"><h2>Gentle 10-minute resets</h2></div>
     ${RESETS.map((r) => html`<div class="card mt12">
-      <div class="row"><span style="font-size:1.75rem" aria-hidden="true">${r.emoji}</span>
+      <div class="row"><span class="u-fs175" aria-hidden="true">${r.emoji}</span>
         <div class="grow"><h3>${r.name}</h3><div class="small">${r.blurb}</div><div class="tiny">${r.exercises.length} gentle moves · about 10 min · every move has an easier version</div></div></div>
-      <button class="btn secondary block mt12" style="min-height:48px" onClick=${() => startWorkout(resetRoutine(r, uid))}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
+      <button class="u-mh48 btn secondary block mt12" onClick=${() => startWorkout(resetRoutine(r, uid))}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
     </div>`)}
     ${s.routines.length > 0 && html`<p class="tiny center mt16">Your workout history is kept even if you delete a workout.</p>`}
     ${confirm && html`<${Confirm} title=${`Delete “${confirm.name}”?`} message="It will be removed from your schedule too. Past workout history stays."

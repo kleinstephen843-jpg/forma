@@ -56,11 +56,11 @@ export function Paywall({ onManual, compact = false }) {
   }
 
   return html`<div class="card mt12" style="background:var(--peach-soft);box-shadow:none">
-    <div class="row"><span style="font-size:1.875rem">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div>
+    <div class="row"><span class="u-fs1875">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div>
       <h2 style="margin-top:2px">${V.title}</h2></div></div>
     ${!compact && html`<div class="mt12">
       ${V.features.map((f) => html`
-        <div class="row" style="gap:10px;margin-bottom:8px;min-height:28px"><span style="color:var(--sage)"><${Icon} name=${f.icon} size=${20} stroke=${2.2} /></span><span class="small" style="color:var(--ink-2)">${f.text}</span></div>`)}
+        <div class="row" style="gap:10px;margin-bottom:8px;min-height:28px"><span style="color:var(--sage)"><${Icon} name=${f.icon} size=${20} stroke=${2.2} /></span><span class="u-ink2 small">${f.text}</span></div>`)}
     </div>`}
     ${pending && html`<div class="mt12"><${Notice} kind="info">Finished paying? Tap below to unlock.</${Notice}>
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
@@ -72,11 +72,11 @@ export function Paywall({ onManual, compact = false }) {
     </div>
     ${PURCHASES_OPEN
       ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start ${TRIAL_DAYS}-day free trial`}</button>
-        <p class="tiny center mt8" style="margin-bottom:0">Free for ${TRIAL_DAYS} days, then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
+        <p class="u-mb0 tiny center mt8">Free for ${TRIAL_DAYS} days, then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
-        <p class="tiny center mt8" style="margin-bottom:0">Subscriptions open soon, with a ${TRIAL_DAYS}-day free trial. Have a code? You can unlock Premium now.</p>`}
+        <p class="u-mb0 tiny center mt8">Subscriptions open soon, with a ${TRIAL_DAYS}-day free trial. Have a code? You can unlock Premium now.</p>`}
     <${BillingFAQ} />
-    <p class="tiny center mt8" style="margin-bottom:0"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
+    <p class="u-mb0 tiny center mt8"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
     <${CodeEntry} />
     ${onManual && html`<button class="btn ghost block mt8" onClick=${onManual}>Search or type food instead</button>`}
@@ -97,7 +97,7 @@ export function CodeEntry() {
   }
   if (!open) return html`<button class=${PURCHASES_OPEN ? 'link mt12' : 'btn secondary block mt12'} style=${PURCHASES_OPEN ? 'display:block;margin-left:auto;margin-right:auto' : ''} onClick=${() => setOpen(true)}>Have a code?</button>`;
   return html`<div class="mt12">
-    <label class="field" style="margin-bottom:8px"><span>Code or access key</span>
+    <label class="u-mb8 field"><span>Code or access key</span>
       <input class="input" autocapitalize="characters" autocomplete="off" spellcheck="false" value=${code} onInput=${(e) => setCode(e.target.value)} placeholder="Enter your code" /></label>
     ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
     <button class="btn secondary block mt8" disabled=${busy || code.trim().length < 6} onClick=${go}>${busy ? 'Checking…' : 'Unlock'}</button>
@@ -121,7 +121,7 @@ export function PremiumPanel() {
   }
   const label = p.status === 'free' ? 'Free access' : p.status === 'trialing' ? 'Free trial' : p.plan === 'year' ? 'Yearly plan' : 'Monthly plan';
   return html`<div class="card">
-    <div class="row between"><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span style="font-size:1.875rem">✨</span></div>
+    <div class="row between"><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span class="u-fs1875">✨</span></div>
     <div class="small mt8">
       ${p.status === 'free' && 'You have full Premium access with a private code.'}
       ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then ${p.plan === 'year' ? `${usd(PRICES.yearIntro)} for the first year, then ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}.`}`}
@@ -133,7 +133,7 @@ export function PremiumPanel() {
     <div class="divider"></div>
     <button class="link" onClick=${() => setShowKey(!showKey)}>${showKey ? 'Hide' : 'Use Premium on another device'}</button>
     ${showKey && html`<div class="mt8">
-      <p class="small" style="margin-top:0">Copy this access key and enter it under “Have a code?” on your other device. Keep it private.</p>
+      <p class="u-mt0 small">Copy this access key and enter it under “Have a code?” on your other device. Keep it private.</p>
       <textarea class="input" readonly style="font-size:1rem;min-height:80px" onFocus=${(e) => e.target.select()}>${p.token}</textarea>
       <button class="btn secondary sm mt8" onClick=${() => navigator.clipboard?.writeText(p.token).then(() => toast('Copied'), () => {})}>Copy key</button>
       <button class="link mt12" style="display:block;color:var(--danger-text)" onClick=${() => { forgetPremium(); toast('Premium removed from this device'); }}>Remove Premium from this device</button>

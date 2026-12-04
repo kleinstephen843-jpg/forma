@@ -27,8 +27,8 @@ export function BasicsSheet({ onClose }) {
   if (ex) return html`<${ExerciseSheet} ex=${ex} readOnly onBack=${() => setEx(null)} onClose=${onClose} />`;
   return html`<${Sheet} title="Posture and pelvic floor" onClose=${onClose}>
     <p class="small" style="margin:0 0 4px">A few short ideas and gentle moves. Go slowly, stop if anything feels sharp, and talk to your doctor if you have any worries or pain. This is general wellness information, not medical advice.</p>
-    ${CARDS.map((c) => html`<div class="card mt12" style="padding:16px">
-      <div style="font-size:1.75rem" aria-hidden="true">${c.emoji}</div>
+    ${CARDS.map((c) => html`<div class="u-p16 card mt12">
+      <div class="u-fs175" aria-hidden="true">${c.emoji}</div>
       <b style="font-size:1.125rem;display:block;margin-top:4px">${c.title}</b>
       <p style="margin:6px 0 0;font-size:1.0625rem;line-height:1.5">${c.body}</p>
       ${c.moves.map((id) => byId[id] && html`<button class="btn ghost mt8" style="width:100%;min-height:48px;justify-content:space-between" onClick=${() => setEx(byId[id])}>
