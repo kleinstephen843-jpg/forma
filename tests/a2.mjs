@@ -48,8 +48,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   const seed = richSeed(); seed.recentFoods = [{ name: 'Banana', serving: '1 medium', calories: 105, protein: 1, carbs: 27, fat: 0 }];
   seed.savedMeals = [{ id: 'sm1', name: 'My usual lunch', createdAt: 1, items: [{ name: 'Soup', serving: '1 bowl', qty: 1, base: { name: 'Soup', serving: '1 bowl', calories: 150, protein: 8, carbs: 20, fat: 4 } }] }];
   const p = await openApp(b, 5412, seed, { errs });
-  await p.route('https://world.openfoodfacts.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 1, product: { product_name: 'Test Granola', brands: 'Acme', serving_size: '40 g', serving_quantity: '40', nutriments: { 'energy-kcal_100g': 450, proteins_100g: 10, carbohydrates_100g: 60, fat_100g: 15 } } }) }));
-  await p.route(/openfoodfacts/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 1, product: { product_name: 'Test Granola', brands: 'Acme', serving_size: '40 g', serving_quantity: '40', nutriments: { 'energy-kcal_100g': 450, proteins_100g: 10, carbohydrates_100g: 60, fat_100g: 15 } } }) }));
+  await p.route('https://world.openfoodfacts.org/**', (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify({ status: 1, product: { product_name: 'Test Granola', brands: 'Acme', serving_size: '40 g', serving_quantity: '40', nutriments: { 'energy-kcal_100g': 450, proteins_100g: 10, carbohydrates_100g: 60, fat_100g: 15 } } }) }));
+  await p.route(/openfoodfacts/, (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify({ status: 1, product: { product_name: 'Test Granola', brands: 'Acme', serving_size: '40 g', serving_quantity: '40', nutriments: { 'energy-kcal_100g': 450, proteins_100g: 10, carbohydrates_100g: 60, fat_100g: 15 } } }) }));
   await tab(p, 'Nutrition');
   const open = async (meal) => { await p.getByRole('button', { name: 'Add food to ' + meal }).tap(); await p.waitForTimeout(450); };
   // search

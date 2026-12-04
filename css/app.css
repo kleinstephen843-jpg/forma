@@ -75,6 +75,7 @@ a { color: var(--sage-d); }
 .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 6px 2px 18px; }
 .eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 h1, .h1 { font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.1; margin: 4px 0 0; letter-spacing: -.01em; }
+.screen, .sheet { overflow-wrap: anywhere; } /* a long unbroken name wraps instead of widening the page (WebKit showed it) */
 h2, .h2 { font-family: var(--serif); font-weight: 600; font-size: 1.375rem; margin: 0; letter-spacing: -.005em; }
 h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .sub { color: var(--muted); font-size: 1rem; }

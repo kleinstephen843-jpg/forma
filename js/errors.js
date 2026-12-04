@@ -15,7 +15,7 @@ export class ErrorBoundary extends Component {
   componentDidCatch(err) { recordError(err, 'screen'); this.setState({ failed: true }); }
   render() {
     if (!this.state.failed) return this.props.children;
-    return html`<main style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px">
+    return html`<main style="display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px">
       <div class="card center" style="max-width:420px">
         <h2>FORMA needs a quick reload</h2>
         <p>Your data is safe. It’s saved on this phone. Reloading usually fixes it.</p>

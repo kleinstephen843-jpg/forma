@@ -25,6 +25,8 @@ export async function openApp(b, port, seed, { now = NOW, errs = [], width = 390
   const ctx = await b.newContext({ viewport: { width, height }, userAgent: IOS_UA, hasTouch: true, isMobile: true, deviceScaleFactor: 2, serviceWorkers: 'block', colorScheme: dark ? 'dark' : 'light' });
   await ctx.clock.setFixedTime(now);
   await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, seed);
+  // WebKit run: the sandbox answers the premium server with a page that has no CORS header, which WebKit logs as an error. Real server has CORS; answer it cleanly here.
+  if (process.env.FORMA_BROWSER === 'webkit') await ctx.route(/workers\.dev/, (r) => r.fulfill({ status: 503, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{}' }));
   const p = await ctx.newPage(); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`http://127.0.0.1:${port}/`); await p.waitForTimeout(800); return p;
 }

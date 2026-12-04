@@ -1,5 +1,12 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — B7: iPhone specifics in WebKit
+- Installed Playwright WebKit and added `tests/run-webkit.sh` + `tests/lib/webkit-preload.mjs` (whole suite runs in WebKit with no per-test edits). Whole suite passes in WebKit (offline.mjs excluded: Playwright WebKit can't do offline with a service worker; listed under Needs a real iPhone).
+- Real bug found and fixed: a 40-letter unbroken name widened the Profile page sideways in WebKit. `overflow-wrap: anywhere` on .screen/.sheet; looked at the screenshot at 390x844 (name wraps on two lines, nothing cut). Two test-only WebKit differences fixed (CORS on mocks, no mouse wheel). `js/errors.js` 100vh -> 100dvh.
+- New `tests/b7.mjs` (both engines): safe-area notch/home bar, keyboard-height screen, sheet overscroll, no sideways scroll on all tabs, no 100vh. QA.md B7 section. sw.js v122.
+- Verified: node --check, tests/run-all.sh (a2/b4 failed only from port clash with the parallel WebKit run; re-run alone green), run-webkit all pass.
+- Next: B8 (speed and smoothness). Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — B6: data safety drill
 - Added an invisible daily "last good copy" (js/store.js, one extra key; data shape unchanged). If the main data is unreadable it is restored and Home shows a calm note with a 48 px "Got it" (shown once). Storage full drops the spare copy first so the real save still works; Erase all data wipes the copy. New tests/b6.mjs (rotation, 4 kinds of unreadable data, notice once, save+reload cycles, storage full, erase, backup imported twice). QA.md B6 section. sw.js v121. The tone test caught my first wording ("Something went wrong"); reworded.
 - Verified: node --check, full tests/run-all.sh (only copy.mjs failed, fixed and re-run green), b6, smoke; looked at the notice screenshot at 390x844.
