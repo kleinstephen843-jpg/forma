@@ -17,6 +17,14 @@ import { MILESTONES, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
+// The saved data is a new object after every change, so work that only depends on it is done once per change.
+const memo = new WeakMap();
+function memoFor(state, key, make) {
+  let m = memo.get(state);
+  if (!m) memo.set(state, (m = {}));
+  return key in m ? m[key] : (m[key] = make());
+}
+
 export function Progress({ params = {} }) {
   const s = useStore();
   const units = s.profile.units;
@@ -49,7 +57,7 @@ export function Progress({ params = {} }) {
   const avgCal = logged.length ? Math.round(logged.reduce((a, b) => a + b.value, 0) / logged.length) : 0;
   const avgProt = logged.length ? Math.round(prot.filter((p, i) => cal[i].value > 0).reduce((a, b) => a + b.value, 0) / logged.length) : 0;
 
-  const earned = earnedMilestones(s);
+  const earned = memoFor(s, 'earned', () => earnedMilestones(s));
   const seen = s.settings.badgesSeen || [];
   const fresh = MILESTONES.filter((m) => earned.has(m.id) && !seen.includes(m.id));
   useEffect(() => {
@@ -59,7 +67,7 @@ export function Progress({ params = {} }) {
     store.update((st) => { st.settings.badgesSeen = [...new Set([...(st.settings.badgesSeen || []), ...fresh.map((m) => m.id)])]; });
   }, [fresh.map((m) => m.id).join()]);
 
-  const prs = Object.values(personalRecords(s.history)).filter((p) => p.weight > 0).sort((a, b) => b.date.localeCompare(a.date));
+  const prs = memoFor(s, 'prs', () => Object.values(personalRecords(s.history)).filter((p) => p.weight > 0).sort((a, b) => b.date.localeCompare(a.date)));
 
   return html`<div class="screen">
     <div class="topbar"><div><div class="eyebrow">Progress</div><h1>Your progress</h1></div>

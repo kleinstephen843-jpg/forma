@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — B10: reliability sign-off
+- Ran the whole suite three times. Run 1 all pass; runs 2 and 3 failed only `tests/b8.mjs` (first Progress visit 200-380 ms at 4x CPU). Cause: seeded data earned five badges, so the first visit also played the one-time badge confetti. Test now seeds badges as already seen (steady state): first Progress visit 106-127 ms in 4 runs. Progress also memoizes milestones and personal bests per data change. sw.js v125.
+- QA.md B10 section written: Reliability 9/10 with reasons. Final full run after the fix: ALL PASS.
+- Next: C1 (DESIGN.md). Owner items: none (real-iPhone list is in QA.md).
+
 ## Run — 2026-12-04 (UTC, improver) — B9: code health
 - `js/store.js`: new `shape()` gives every saved field the kind of value its default has (list, object) on load, restore and every update, so old or damaged data can never make a later push/read throw. Right-kinded values are untouched and nothing is written on load. `store.update` now catches a throwing change, logs it and leaves her data as it was.
 - `js/ui.js` Sheet: the phone's back swipe now closes the top sheet instead of leaving the app; closing by X/backdrop/Done quietly removes its history step (no stray steps).

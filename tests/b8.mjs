@@ -26,7 +26,7 @@ for (let i = 0; i < 365; i++) {
   if (i % 3 === 0) { weights.push({ date: k, kg: 70 - (365 - i) / 100 }); entries++; }
 }
 const data = { version: 1, profile: { name: 'Mom', sex: 'female', age: 61, heightCm: 160, weightKg: 70, units: 'imperial', experience: 'beginner', goal: 'health', activity: 'light', equipment: ['none'], workoutDays: [1, 3], diet: ['No preference'], createdAt: now - 365 * 864e5 },
-  targets: { auto: true, calories: 2000, protein: 100, carbs: 225, fat: 67 }, diary, water, history, weights, recentFoods: [], myFoods: [], savedMeals: [], routines: [], schedule: { weekly: {}, dates: {} }, measurements: [], photos: [], settings: { onboarded: true } };
+  targets: { auto: true, calories: 2000, protein: 100, carbs: 225, fat: 67 }, diary, water, history, weights, recentFoods: [], myFoods: [], savedMeals: [], routines: [], schedule: { weekly: {}, dates: {} }, measurements: [], photos: [], settings: { onboarded: true, badgesSeen: ['first-workout', 'ten-workouts', 'first-pr', 'food-week', 'thirty-days'] } };
 const SLOW = Number(process.env.SLOW || 4);
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ✓', m); };
 try {
