@@ -92,7 +92,8 @@ export function BodyMap({ view = 'front', selected, onSelect, hint = [], mini = 
          role=${mini ? null : 'button'} tabindex=${mini ? null : 0}
          aria-label=${mini ? null : MUSCLES[m].name} aria-pressed=${mini ? null : selected === m}
          onKeyDown=${mini ? null : (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onSelect?.(m))}>
-        <path d=${l} /><path d=${r} />
+        ${!mini && html`<path class="hit" d=${l} /><path class="hit" d=${r} />`}
+        <path class="shape" d=${l} /><path class="shape" d=${r} />
       </g>`)}
     ${details.map((pts) => html`<path class="detail" d=${line(pts)} /><path class="detail" d=${line(mirror(pts))} />`)}
   </svg>`;

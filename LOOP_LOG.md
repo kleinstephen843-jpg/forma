@@ -771,3 +771,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: js/demos.js rig redrawn: soft tapered limbs (one path per limb), hands, shoes, a neck, hair and a small calm face, a ground shadow that follows the figure, and a gentler ease (half linear, half smoothstep) so moves do not stall at each keyframe. Rig, IK and all poses untouched. sw.js v130. New tests/c3.mjs.
 - Verified: node --check; c3 passes (71 demos x 4 moments, no NaN, no console errors); smoke passes. Reviewed a 7-page contact sheet and a zoomed sheet (bench press, incline, seated press, curls): limbs bend correctly, nothing passes through the body, equipment still reads clearly.
 - Next: C4 (body map polish). Owner items: none.
+
+## Run — 2026-12-04 (UTC, improver) — C4: body map polish
+- Did: each muscle gets an invisible wider tap area (so small ones like traps reach 44+ px), a soft 120 ms press-in, a clear selected state (darker outline plus glow, light and dark), and the selected muscle's name shown large under the map (replaces the hint line; wraps, never overlaps). Shapes were already smooth Catmull-Rom curves, left alone. sw.js v131. New tests/c4.mjs.
+- Verified: node --check; c4 (tap-area sizes for 20 muscles front/back, tap opens its sheet, 160% text no sideways scroll), smoke, a11y, a2, a3, b1targets, b2, dynamictype pass. Reviewed light, dark, selected-chest and 160% screenshots.
+- Next: C5 (motion and touch feel). Owner items: none.

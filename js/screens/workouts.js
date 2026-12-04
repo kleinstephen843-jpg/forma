@@ -92,7 +92,7 @@ function BodyTab() {
       <div class="body-stage" key=${view} style="animation:fadeUp .35s">
         <${BodyMap} view=${view} selected=${muscle} onSelect=${pick} hint=${[...inDraft]} />
       </div>
-      <p class="small center" style="margin:4px 0 0">Tap a muscle to see exercises for it</p>
+      ${muscle ? html`<p class="body-label" aria-live="polite">${MUSCLES[muscle].name}</p>` : html`<p class="small center" style="margin:4px 0 0">Tap a muscle to see exercises for it</p>`}
       ${inDraft.size > 0 && html`<div class="legend center mt8" style="justify-content:center"><span><i style="background:#F0C3AE"></i>In your new workout</span></div>`}
     </div>
     ${sheet && html`<${MuscleSheet} group=${sheet.group} muscle=${sheet.muscle} onClose=${() => setSheet(null)} />`}

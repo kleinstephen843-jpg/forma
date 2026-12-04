@@ -292,13 +292,18 @@ textarea.input { min-height: 90px; resize: vertical; }
 .body-stage { position: relative; display: flex; justify-content: center; padding: 4px 0 0; }
 .body-svg { width: 100%; max-width: 300px; max-height: 56vh; height: auto; touch-action: manipulation; }
 .body-svg .skin { fill: #F3E7DC; stroke: #D8C2AE; stroke-width: 1.3; }
-.body-svg .muscle { fill: #E4C3B2; stroke: #FBF6F1; stroke-width: 1.4; cursor: pointer; transition: fill .2s ease, filter .2s ease; }
+.body-svg .muscle { fill: #E4C3B2; stroke: #FBF6F1; stroke-width: 1.4; cursor: pointer; transition: fill .2s ease, filter .2s ease, transform .12s ease; }
 .body-svg .muscle:hover { fill: #EBAE92; }
-.body-svg .muscle.sel { fill: #E3865E; filter: drop-shadow(0 0 6px rgba(227, 134, 94, .6)); }
+.body-svg .muscle { transform-box: fill-box; transform-origin: center; }
+.body-svg .muscle .hit { fill: transparent; stroke: transparent; stroke-width: 16; stroke-linejoin: round; pointer-events: all; }
+.body-svg .muscle .shape { pointer-events: none; }
+.body-svg .muscle:not(.static):active { transform: scale(.96); }
+.body-svg .muscle.sel { fill: #E3865E; stroke: #B5532B; stroke-width: 2; filter: drop-shadow(0 0 6px rgba(227, 134, 94, .6)); }
 .body-svg .muscle.hint { fill: #EFB79C; }
 .body-svg .muscle:focus { outline: none; }
 .body-svg .muscle:focus-visible { fill: #EBAE92; }
 .body-svg .muscle.static { cursor: default; pointer-events: none; }
+.body-label { text-align: center; font-weight: 700; font-size: 1.125rem; min-height: 1.6em; margin: 2px 0 0; overflow-wrap: anywhere; }
 .body-svg .detail { fill: none; stroke: rgba(150, 110, 90, .28); stroke-width: 1; pointer-events: none; }
 .body-svg .face { fill: none; stroke: #C9B7A5; stroke-width: 1.3; stroke-linecap: round; }
 .mini-body .muscle { fill: #E8DCD3; stroke: #fff; stroke-width: 1; }
@@ -499,6 +504,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   .body-svg .muscle { fill: #5A4539; stroke: #27241F; }
   .body-svg .muscle:hover, .body-svg .muscle:focus-visible { fill: #8A5E49; }
   .body-svg .muscle.hint { fill: #8A5E49; }
+  .body-svg .muscle.sel { stroke: #F4B89B; }
   .body-svg .detail { stroke: rgba(240, 210, 190, .22); }
   .body-svg .face { stroke: #6B5E50; }
   .mini-body .muscle { fill: #4A4037; stroke: #27241F; }
