@@ -236,7 +236,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
   Cite sources. Docs only: don't change the app, sign up for anything or spend money.
 
 ## Phase 9: Forever loop (when every task above is checked)
-- [ ] (rescored 2026-12-03 eleven times; repeat when Phase 20 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
+- [ ] (rescored twelve times, last 2026-12-04; repeat when Phase 21 is done) Score the app against the 10/10 rubric in `LOOP_LOG.md`, with a reason for each score. For every item below 10, add 1-3 new concrete tasks to a new phase at the bottom of this file, then keep going. Never mark the loop done. The owner pauses it by changing the first line of `LOOP_LOG.md` to `STATUS: PAUSED`.
 
 ---
 
@@ -438,3 +438,10 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - [x] Item 5 (habit loop): make the Sunday "Repeat last week" button also work from the Plan tab (same action, same open-days rule); test it. (done 2026-12-03)
 - [x] Item 10 (rock solid): test that the app survives a service-worker update mid-workout (version bump while the player is open) without losing the active workout. (done 2026-12-04, tests/swupdate.mjs: real worker, version bumped in a served copy; workout screen and saved sets untouched, update toast shown, tapping it restores the workout, old cache cleaned)
 - [x] Item 8 (nutrition): let the Lower-salt and Fresh snack sheets show a tiny "already logged today" tick for foods in today's diary; test it. (done 2026-12-04, tests/loggedtick.mjs; tick follows the diary day she is adding to)
+
+## Phase 21: From the twelfth rescore (2026-12-04; freeze holds: tests, docs, speed, fixes only)
+- [ ] Item 1: add a test that times a new-user run (onboarding to first logged food) and fails if it grows past 20 taps.
+- [ ] Item 3: re-read every string added in Phases 19-20 against COPY.md and extend the copy test with any new banned words.
+- [ ] Item 5/8: write a short checklist in QA.md for Mom's first week (what to try, what to note) so real feedback is easy to bring back. **[OWNER]** to run it.
+- [ ] Item 9: draft the launch-day wiring checklist (sw.js SHELL, links to welcome.html and guides/, redeploy order) in server/GO_LIVE.md.
+- [ ] Item 10: add a speed test that fails if first load exceeds the size logged in Phase 10.

@@ -1,5 +1,19 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — Phase 9: twelfth rescore
+Full tests/run-all.sh: ALL PASS. No app code changed, sw.js not bumped. Still no real stranger or week of real use, so scores stay honest.
+1. First 2 minutes: 8.5. Onboarding is 15 taps with skips, first-meal hint, tests/firstminutes.mjs at 150% text; never tried by a real 55-year-old.
+2. Readable and tappable: 9. 48px targets, Dynamic Type 130/160%, contrast and a11y tests all pass; real iPhone text sizes unchecked.
+3. Kind and plain: 9. Copy sweeps and banned-word test pass; no fresh whole-app read since the Phase 19 features.
+4. Trust: 9. Honest estimates, stored-counts privacy card, no fake proof; live billing and cloud backup unverified.
+5. Habit loop: 8.5. Forgiving streaks, recap, evening check-in, repeat week; iOS reminders unproven on a real phone.
+6. Progress: 9. Charts with readouts, since-you-started, best week, photos, share card; no real months of data.
+7. Content depth: 9. 7+ programs, gentle option on every move, reset routines; no video or audio coaching.
+8. Nutrition: 8.5. Search, recent, saved meals, tick for logged foods; scan and barcode need the server (REDEPLOY).
+9. Growth-ready: 7.5. welcome.html, guides, creator kit, share card built; analytics and referral need the server; unlinked until launch.
+10. Rock solid: 9. Zero console errors, corrupt/full/offline/SW-update tests; no real old-iPhone or WebKit-offline proof.
+- Next: new Phase 21 tasks added (tests/docs only, feature freeze holds). Owner items: Mom's week of use; QA.md real-iPhone list; server items at launch.
+
 ## Run — 2026-12-04 (UTC, improver) — Phase 20 finished
 - Did: (1) Lower-salt and Fresh snack sheets show "✓ Already logged" under foods already in the diary day she is adding to (js/screens/nutrition.js). (2) tests/swupdate.mjs: real service worker, new version served mid-workout; the workout and saved sets are untouched, the "new version" toast appears, tapping it restores the workout, old cache is deleted. No app change was needed. sw.js v136.
 - Verified: node --check; loggedtick, lowersalt, freshsnacks, swupdate pass; looked at the tick screenshot and the toast-over-rest-timer screenshot at 390x844 (toast sits just below Skip rest, readable, nothing covered). Full tests/run-all.sh: ALL PASS.
