@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — C8: icon, splash and details
+- Did: checked icons (full-bleed, correct at 180/192/512), generated 22 iPhone launch images (11 sizes, light and dark) with tools/make-splash.mjs and added the apple-touch-startup-image tags; launch colour already follows light/dark. sw.js v135. QA.md has the Looks score (8.5/10) with reasons.
+- Verified: new tests/c8.mjs (file sizes match tags, meta, title, launch colour, no console errors); looked at the 3x dark splash and a 12-screenshot gallery (5 tabs x light/dark). Full suite below.
+- Next: D1 re-score, then Phase 20. Owner items: check splash/icon/status bar on a real iPhone.
+
 ## Run — 2026-12-04 (UTC, improver) — C7: charts and numbers
 - Did: js/charts.js line and bar charts got a readout above them (latest value with its unit and plain date or "Week of ..."), tap any point or bar to see it (wide invisible hit areas, selected one highlighted), every other crowded week label hidden. Tabular figures for big numbers, stat numbers, chart text and PR badges. Used on Progress and the Nutrition 7-day chart. sw.js v134.
 - Verified: node --check; tests/c7.mjs (light+dark: readout, tap changes it, tabular, no tiny text, no console errors); full run-all.sh. Reviewed light and dark crops of the consistency chart.
