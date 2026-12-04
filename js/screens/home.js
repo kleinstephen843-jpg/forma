@@ -17,13 +17,14 @@ import { todayNudge, eveningCheckin } from '../reminders.js';
 import { firstWeek } from '../firstweek.js';
 import { sundayPlan } from '../sundayplan.js';
 import { ActivitySheet } from './activity.js';
+import { useToday } from '../today.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 
 export function Home() {
   const s = useStore();
   const [planOpen, setPlanOpen] = useState(false);
   const [actOpen, setActOpen] = useState(false);
-  const today = ymd();
+  const today = useToday();
   const t = currentTargets(s);
   const tot = dayTotals(s.diary[today]);
   const left = t.calories - tot.calories;

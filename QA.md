@@ -93,3 +93,4 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - `tests/b5ui.mjs`: the real app left open across midnight in Auckland and New York with a fake clock; a glass of water after midnight is filed under the new day.
 - Calendar export (.ics) uses floating local times, so it follows her clock across daylight-saving changes (checked).
 - Needs a real iPhone: changing the phone's time zone or clock in Settings with the app open in the background (the app re-reads the day when it is opened again).
+- B5 follow-up: Nutrition and Home left open past midnight (no tab switch) kept yesterday's day and logged water to it. New `js/today.js` `useToday()` (re-checks every 20 s and on return to the app); a day she picked by hand stays put. `tests/b5open.mjs`. sw.js v120.

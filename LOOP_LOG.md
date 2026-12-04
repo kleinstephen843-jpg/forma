@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — B5 follow-up: midnight on an open screen
+- Another run finished B5 first (I dropped my duplicate). I added what it missed: Nutrition/Home kept yesterday's day if left open past midnight without a tab switch, and water went to the wrong day. New js/today.js useToday(); tests/b5open.mjs; sw.js v120. Verified: node --check, b5open, b5ui, smoke pass.
+- Next: B6. Owner items: none.
 ## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task B5: dates and time
 - My own B4 was already done by another run (theirs landed first), so I dropped mine and did B5. New `tests/b5.mjs` (405 checks under 7 time zones with a fake "now"; every 2026 daylight-saving change, week edges at Sunday 23:30 / Monday 00:30, midnight rollover, New Year week, leap day, clock set back, time-zone move mid-streak, calendar export) and `tests/b5ui.mjs` (real app open across midnight in Auckland and New York). Found 5 problems (QA.md): week windows were 7x24 h so DST weeks mis-counted; "30 days" milestone a day late over a clock change; week counts used start time instead of the saved day (Home, Progress bars, best week, week streaks, repeat-last-week, My week card); daysAway negative with the clock set back; dayTotals crashed on a day missing a meal list. Fixed in calc.js (`histDay`, `calDays`), weekcard.js, milestones.js, sundayplan.js, welcomeback.js, home.js, progress.js. sw.js v119.
 - Verified: node --check on all js, b5, b5ui, full tests/run-all.sh: ALL PASS. Screenshots: no visual change in this task, so none taken.

@@ -10,6 +10,7 @@ import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
 import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
 import { isPremium } from '../premium.js';
 import { clampNum, cleanText, cleanMacros } from '../clean.js';
+import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
@@ -45,13 +46,17 @@ function defaultMeal() {
 
 export function Nutrition({ params = {} }) {
   const s = useStore();
+  const today = useToday();
   const [date, setDate] = useState(ymd());
+  const prevToday = useRef(today);
+  // left open past midnight: if she was looking at 'today', follow it to the new day (a day she picked by hand stays put)
+  useEffect(() => { if (prevToday.current !== today) { setDate((d) => (d === prevToday.current ? today : d)); prevToday.current = today; } }, [today]);
   const [sheet, setSheet] = useState(params.open === 'scan' ? { kind: 'scan', meal: defaultMeal() } : null);
   const t = currentTargets(s);
   const day = s.diary[date] || emptyDay();
   const tot = dayTotals(day);
   const left = t.calories - tot.calories;
-  const isToday = date === ymd();
+  const isToday = date === today;
   const logged = MEALS.some((m) => (day[m.id] || []).length > 0);
   const hint = isToday ? proteinHint(tot.protein, t.protein, new Date().getHours(), logged) : null;
 
