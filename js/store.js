@@ -61,6 +61,26 @@ function rotateLastGood() {
   } catch { /* no room or unreadable: skip, the main data is what matters */ }
 }
 
+// Old or damaged data may hold the wrong kind of value in a field (a number where a list belongs).
+// Every field gets the kind of value its default has, so later code can always read and push to it.
+// Values of the right kind are never touched; nothing is written until she next saves something.
+function shape(data) {
+  const d = defaults();
+  const out = { ...d, ...data };
+  for (const k of Object.keys(d)) {
+    const want = d[k];
+    const have = out[k];
+    if (Array.isArray(want) ? !Array.isArray(have) : isObj(want) ? !isObj(have) : false) out[k] = want;
+  }
+  if (out.profile !== null && !isObj(out.profile)) out.profile = null;
+  out.settings = { ...d.settings, ...out.settings };
+  if (!isObj(out.targets)) out.targets = d.targets;
+  if (!isObj(out.schedule)) out.schedule = d.schedule;
+  if (!isObj(out.schedule.weekly)) out.schedule = { ...out.schedule, weekly: {} };
+  if (!isObj(out.schedule.dates)) out.schedule = { ...out.schedule, dates: {} };
+  return out;
+}
+
 let restoredFrom = null;
 function load() {
   let raw = null;
@@ -69,13 +89,13 @@ function load() {
     if (!raw) return defaults();
     const data = JSON.parse(raw);
     if (!isObj(data)) throw new Error('unreadable');
-    return { ...defaults(), ...data, settings: { ...defaults().settings, ...(isObj(data.settings) ? data.settings : {}) } };
+    return shape(data);
   } catch {
     const lg = raw ? readLastGood() : null;
     if (lg) {
       restoredFrom = lg.day || true;
       try { localStorage.setItem(KEY, lg.raw); localStorage.setItem(RESTORED_KEY, String(lg.day || '1')); } catch {}
-      return { ...defaults(), ...lg.data, settings: { ...defaults().settings, ...(isObj(lg.data.settings) ? lg.data.settings : {}) } };
+      return shape(lg.data);
     }
     return defaults();
   }
@@ -109,13 +129,14 @@ export const store = {
   /** Mutate a copy of the state, then save and notify. */
   update(fn) {
     const draft = structuredClone(state);
-    const out = fn(draft);
-    state = out || draft;
+    let out;
+    try { out = fn(draft); } catch (e) { console.error('Update failed', e); return; } // a failed change leaves her data as it was
+    state = shape(out || draft);
     persist();
     listeners.forEach((l) => l(state));
   },
   replace(next) {
-    state = { ...defaults(), ...next };
+    state = shape(isObj(next) ? next : {});
     persist();
     listeners.forEach((l) => l(state));
   },

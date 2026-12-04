@@ -88,7 +88,39 @@ export function confetti() {
 }
 
 // ---------- Sheet (bottom drawer) ----------
+// The phone's back swipe closes the top sheet instead of leaving the app. Each open sheet adds one
+// history step; closing a sheet any other way (X, backdrop, Done) quietly takes its step back.
+const sheetStack = [];
+let skipPops = 0;
+let popHooked = false;
+function hookPop() {
+  if (popHooked) return;
+  popHooked = true;
+  window.addEventListener('popstate', () => {
+    if (skipPops > 0) { skipPops--; return; }
+    const top = sheetStack.pop();
+    if (top) top.close.current?.();
+  });
+}
+function useBackClose(onClose) {
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    hookPop();
+    const entry = { close };
+    sheetStack.push(entry);
+    try { history.pushState({ formaSheet: sheetStack.length }, ''); } catch {}
+    return () => {
+      const i = sheetStack.indexOf(entry);
+      if (i < 0) return; // already closed by the back swipe
+      sheetStack.splice(i, 1);
+      skipPops++;
+      try { history.back(); } catch { skipPops--; }
+    };
+  }, []);
+}
 export function Sheet({ title, onClose, children, full = false, right = null }) {
+  useBackClose(onClose);
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';

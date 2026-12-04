@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — B9: code health
+- `js/store.js`: new `shape()` gives every saved field the kind of value its default has (list, object) on load, restore and every update, so old or damaged data can never make a later push/read throw. Right-kinded values are untouched and nothing is written on load. `store.update` now catches a throwing change, logs it and leaves her data as it was.
+- `js/ui.js` Sheet: the phone's back swipe now closes the top sheet instead of leaving the app; closing by X/backdrop/Done quietly removes its history step (no stray steps).
+- New `tests/b9.mjs`: wrong-typed old-format data + updates, and 4 sheet types x X/backdrop/back (confirmed it fails without the Sheet change). Whole suite ALL PASS (run-all.sh). sw.js v124.
+- Next: B10 (final reliability sign-off). Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — B8: speed and smoothness
 - New `tests/b8.mjs`: year of data, CPU slowed 4x. First load ~600 ms, tab switches 28-96 ms (first Progress visit ~220 ms slowed), layout shift 0.001, no tab above 440 DOM nodes. The only unbounded list was the weight entries sheet: now 40 rows plus a 48 px "Show more" button. Looked at the screenshot at 390x844.
 - QA.md B8 section has before/after. sw.js v123.
