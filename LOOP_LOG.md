@@ -776,3 +776,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: each muscle gets an invisible wider tap area (so small ones like traps reach 44+ px), a soft 120 ms press-in, a clear selected state (darker outline plus glow, light and dark), and the selected muscle's name shown large under the map (replaces the hint line; wraps, never overlaps). Shapes were already smooth Catmull-Rom curves, left alone. sw.js v131. New tests/c4.mjs.
 - Verified: node --check; c4 (tap-area sizes for 20 muscles front/back, tap opens its sheet, 160% text no sideways scroll), smoke, a11y, a2, a3, b1targets, b2, dynamictype pass. Reviewed light, dark, selected-chest and 160% screenshots.
 - Next: C5 (motion and touch feel). Owner items: none.
+
+## Run — 2026-12-04 (UTC, improver) — C5: motion and touch feel
+- Did: durations now use --t-press/--t-sheet/--t-page; one shared pressed-state rule for buttons, chips, options, tabs, steppers; sheets slide and fade in 220 ms; new CountUp (ui.js) counts the Home calorie number up in 0.5 s; finish emoji pops in; reduced-motion hides confetti and skips animation. sw.js v132.
+- Verified: node --check; new tests/c5.mjs passes; tests/run-all.sh run; reviewed Home screenshot at 390x844 (number and ring correct); zero console errors.
+- Next: C6 empty/loading/error states. Owner items: none.

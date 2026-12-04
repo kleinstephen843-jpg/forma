@@ -343,7 +343,7 @@ function Summary({ a, units }) {
 
   return html`<div class="player" style="justify-content:flex-start">
     <div class="center" style="padding-top:6vh">
-      <div style="font-size:4rem">🎉</div>
+      <div class="finish-pop" style="font-size:4rem">🎉</div>
       <h1 style="font-size:2.25rem">Well done!</h1>
       <p class="sub">You finished <b>${a.name}</b></p>
     </div>

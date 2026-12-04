@@ -72,7 +72,7 @@ a { color: var(--sage-d); }
 /* ===== Screen layout ===== */
 .screen {
   padding: calc(18px + var(--safe-t)) 16px calc(var(--tabbar) + var(--safe-b) + 28px);
-  animation: fadeUp .35s cubic-bezier(.2, .8, .2, 1);
+  animation: fadeUp var(--t-page) cubic-bezier(.2, .8, .2, 1);
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -131,7 +131,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
   min-height: 52px; padding: 0 22px; border-radius: 16px;
   font-weight: 600; font-size: 1rem; text-decoration: none;
   background: var(--sage); color: #fff;
-  transition: transform .12s ease, background .2s ease, opacity .2s;
+  transition: transform var(--t-press) ease, background .2s ease, opacity .2s;
 }
 .btn:active { transform: scale(.97); }
 .btn:disabled { opacity: .45; pointer-events: none; }
@@ -159,7 +159,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   min-height: 48px; padding: 10px 14px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line);
-  font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); transition: all .15s;
+  font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); transition: all var(--t-press);
 }
 .chip.on { background: var(--sage); border-color: var(--sage); color: #fff; }
 .chip.sm { min-height: 48px; padding: 12px 14px; font-size: 0.875rem; }
@@ -195,7 +195,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .option {
   display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
   padding: 16px; border-radius: var(--radius-md); background: var(--surface); border: 2px solid transparent;
-  box-shadow: var(--shadow); transition: all .15s; margin-bottom: 10px;
+  box-shadow: var(--shadow); transition: all var(--t-press); margin-bottom: 10px;
 }
 .option.on { border-color: var(--sage); background: #E8F1EC; box-shadow: 0 0 0 2px var(--sage) inset; }
 .option .emoji { font-size: 1.625rem; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--sage-soft); display: grid; place-items: center; flex: none; }
@@ -224,14 +224,14 @@ textarea.input { min-height: 90px; resize: vertical; }
 .overlay { font-family: var(--sans); font-weight: 400; font-size: 1rem; letter-spacing: normal; text-transform: none;
   position: fixed; inset: 0; z-index: 50; background: rgba(20, 28, 25, .38);
   display: flex; align-items: flex-end; justify-content: center;
-  animation: fadeIn .2s ease;
+  animation: fadeIn var(--t-sheet) ease;
 }
 @keyframes fadeIn { from { opacity: 0; } }
 .sheet {
   width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
   background: var(--bg); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   padding: 10px 16px calc(24px + var(--safe-b));
-  animation: slideUp .32s cubic-bezier(.2, .9, .25, 1);
+  animation: slideUp var(--t-sheet) cubic-bezier(.2, .9, .25, 1), fadeIn var(--t-sheet) ease;
 }
 .sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; padding-top: calc(12px + var(--safe-t)); }
 @keyframes slideUp { from { transform: translateY(100%); } }
@@ -417,7 +417,15 @@ textarea.input { min-height: 90px; resize: vertical; }
   body { background: #ECE7DF; }
   #app { background: var(--bg); box-shadow: 0 0 60px rgba(0, 0, 0, .06); }
 }
+/* Pressed feel on everything tappable (one shared rule; 120 ms) */
+button:not(:disabled), [role="button"], a.card, .tab, .chip, .option { transition-property: transform, background-color, opacity, border-color, box-shadow; transition-duration: var(--t-press); }
+button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:active, .option:active, .tab:active { transform: scale(.97); opacity: .9; }
+.tab:active { transform: scale(.94); }
+.stepper button:active, .seg button:active { transform: scale(.94); }
+@keyframes popIn { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
+.finish-pop { display: inline-block; animation: popIn var(--t-page) cubic-bezier(.2, .9, .25, 1) both; }
 @media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 

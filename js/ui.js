@@ -165,6 +165,27 @@ export function InfoTip({ id, label }) {
 }
 
 // ---------- Ring ----------
+// Numbers count up briefly (about 0.5 s). Reduced-motion users see the final value at once.
+export function CountUp({ value, ms = 500 }) {
+  const [n, setN] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const a = from.current, b = value;
+    if (reduce || a === b || !isFinite(a) || !isFinite(b)) { from.current = b; setN(b); return; }
+    let raf, t0;
+    const step = (t) => {
+      if (!t0) t0 = t;
+      const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      setN(Math.round(a + (b - a) * e));
+      if (k < 1) raf = requestAnimationFrame(step); else from.current = b;
+    };
+    raf = requestAnimationFrame(step);
+    return () => { cancelAnimationFrame(raf); from.current = b; };
+  }, [value]);
+  return html`${Number(n).toLocaleString()}`;
+}
+
 export function Ring({ value, max, size = 150, stroke = 14, color = 'var(--sage)', track = 'var(--track)', children }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
