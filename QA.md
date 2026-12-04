@@ -16,6 +16,11 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 | 10 | Home at 320 px wide | Open Home on a 320 px phone | annoying ("Scan a meal" / "Log weight" cards wrapped one word per line and were cut off) | fixed: stacked at <360 px, icon above text at 360-430 px (also fixes #3); screenshots reviewed at 320 and 390 | B1 commit |
 | 9 | Progress photos | Add 2 photos | annoying: the roadmap's "compare photos" has no side-by-side view; photos open one at a time | open, see Ideas for the owner (feature freeze) | |
 | 10 | Nutrition | Water glasses were 30x40 px; the "Today" date button and "Save as a meal" link were under 48 px tall | annoying | fixed, `tests/b1targets.mjs` | B1 follow-up |
+| 11 | Week card / "My week" count | Train Sunday 23:30 in a week that has a daylight-saving change (or after a time-zone move) | annoying: the week window was 7 x 24 hours from Monday, so on the fall-back week Sunday 23:30 was left out and on the spring-forward week Monday 00:30 was counted twice | fixed (weeks use calendar days and each workout's stored date), `tests/b5.mjs` | B5 commit |
+| 12 | Milestones ("30 days with FORMA") | First entry 29 calendar days ago with a clock change in between | cosmetic: badge came a day late (23-hour day rounded down) | fixed (calendar-day count), `tests/b5.mjs` | B5 commit |
+| 13 | Week counts and "best week" after moving time zone | Train in Auckland, fly to Los Angeles | annoying: the first workout of the week landed in the previous week (counted by start time, not by its saved day) | fixed (Home week count, Progress 8-week bars, best week, week streaks and "repeat last week" all use the saved day), `tests/b5.mjs` | B5 commit |
+| 14 | Welcome back / days away | Phone clock set back a day or more | annoying: "-2 days away" internally | fixed (never below 0), `tests/b5.mjs` | B5 commit |
+| 15 | Diary day with a missing meal list | A saved day that lacks one meal key (old or odd import), then open Home, Progress or Recap | blocker (crash "day.lunch is not iterable") | fixed (`dayTotals` tolerates missing lists), `tests/b5.mjs` | B5 commit |
 
 ## Checked and fine (B1, Home and Nutrition)
 - `tests/b1.mjs` taps every visible button (and double-taps it) on Home and Nutrition at 320 px (seeded), 430 px (seeded) and 390 px (brand-new, offline): no console errors, no sideways scroll, no NaN/undefined text after any tap. It skips buttons that start a workout, open the camera, erase data or open the plan builder (those are covered by their own tests). Chromium only; time-limited per combination (about 25 s), so it samples the first ~16 buttons per screen.
@@ -54,6 +59,7 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - 8 Units to kg (Home, Progress, past workout all follow), Gentle mode (gentle box first), warm-ups off (player starts at the first exercise), Sounds off, all four survive a reload; every tab fits at 160% text with no sideways scroll.
 - Not covered here: crossing a month/year boundary (B5) and a long-running plan with a real week rollover (covered by `tests/sundayplan.mjs`, `tests/welcomeback.mjs`).
 
+
 ## Needs a real iPhone
 - Screen stays awake during a workout (Wake Lock) and the chime/buzz after a rest (iOS audio unlock rules).
 - Lock-screen return mid-workout (timers are timestamp-based so should be right).
@@ -81,3 +87,9 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - Annoying but fine: number fields silently drop non-numbers on iPhone (browser behaviour), so "abc" cannot be typed there.
 - Not covered by a test (cleaned in code only): Edit My food (uses the existing cleanFood), the scan "hint" box, photo note, onboarding name. Comma decimals ("12,5") on number inputs depend on the phone's keyboard locale; the in-workout set boxes already convert commas.
 
+
+## B5 (2026-12-04): Dates and time
+- `tests/b5.mjs`: 405 checks of the pure date logic under 7 time zones (New York, Los Angeles, London, Sydney, Auckland, Kolkata, UTC) with a fake "now": a 9-day streak across every 2026 daylight-saving change, Sunday 23:30 / Monday 00:30 week edges, midnight rollover, the New Year week (28 Dec 2026 to 3 Jan 2027), a leap day, the phone clock set back 2 days / 1 month / 6 years, a time-zone move mid-streak, and calendar-export dates. Found and fixed problems 11-15.
+- `tests/b5ui.mjs`: the real app left open across midnight in Auckland and New York with a fake clock; a glass of water after midnight is filed under the new day.
+- Calendar export (.ics) uses floating local times, so it follows her clock across daylight-saving changes (checked).
+- Needs a real iPhone: changing the phone's time zone or clock in Settings with the app open in the background (the app re-reads the day when it is opened again).

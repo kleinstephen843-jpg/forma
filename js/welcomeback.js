@@ -1,6 +1,6 @@
 // Gentle re-engagement: if she has been away 4+ days, offer an easy 10-minute restart.
 // Pure functions. Never guilt: no counts of missed days, no streak talk.
-import { showedUpDates, ymd, parseYmd } from './calc.js';
+import { showedUpDates, ymd, parseYmd, calDays } from './calc.js';
 
 export const AWAY_DAYS = 4;
 
@@ -9,8 +9,7 @@ export function daysAway(state, now = new Date()) {
   const dates = [...showedUpDates(state)].sort();
   if (!dates.length) return null;
   const last = parseYmd(dates[dates.length - 1]);
-  const t = new Date(now); t.setHours(0, 0, 0, 0);
-  return Math.round((t - last) / 86400000);
+  return Math.max(0, calDays(last, new Date(now))); // a phone clock set back never gives a negative count
 }
 
 /** -> {days} when the welcome-back card should show, else null. */

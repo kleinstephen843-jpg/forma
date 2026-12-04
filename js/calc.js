@@ -5,6 +5,10 @@ export const pad = (n) => String(n).padStart(2, '0');
 export const ymd = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 export const parseYmd = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 export const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+/** The local day a workout belongs to: the date stored when she trained (stays right if the phone's time zone later changes), else from its start time. */
+export const histDay = (h) => h.date || ymd(new Date(h.startedAt));
+/** Whole calendar days from day a to day b (both Date objects), immune to 23- and 25-hour daylight-saving days. */
+export const calDays = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
 export const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export const DOW_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -116,7 +120,7 @@ export function sumItems(items = []) {
 }
 export function dayTotals(day) {
   if (!day) return z();
-  return sumItems([...day.breakfast, ...day.lunch, ...day.dinner, ...day.snacks]);
+  return sumItems([...(day.breakfast || []), ...(day.lunch || []), ...(day.dinner || []), ...(day.snacks || [])]);
 }
 export const r0 = (n) => Math.round(n || 0);
 
@@ -130,11 +134,11 @@ export function workoutForDate(state, dateStr) {
 export function completedOn(state, dateStr) {
   return state.history.filter((h) => h.date === dateStr);
 }
-export function workoutStreakWeeks(state) {
+export function workoutStreakWeeks(state, now = new Date()) {
   // consecutive weeks (ending this week or last) with at least one workout
-  const weeks = new Set(state.history.map((h) => ymd(startOfWeek(new Date(h.startedAt)))));
+  const weeks = new Set(state.history.map((h) => ymd(startOfWeek(parseYmd(histDay(h))))));
   for (const a of state.activities || []) if (a.date) weeks.add(ymd(startOfWeek(parseYmd(a.date))));
-  let wk = startOfWeek(new Date());
+  let wk = startOfWeek(now);
   if (!weeks.has(ymd(wk))) wk = addDays(wk, -7);
   let n = 0;
   while (weeks.has(ymd(wk))) { n++; wk = addDays(wk, -7); }
@@ -198,7 +202,7 @@ export function activeWeeksStreak(state, now = new Date()) {
   const set = showedUpDates(state);
   const cnt = {};
   for (const ds of set) { const k = ymd(startOfWeek(parseYmd(ds))); cnt[k] = (cnt[k] || 0) + 1; }
-  const wkW = new Set(state.history.map((h) => ymd(startOfWeek(new Date(h.startedAt)))));
+  const wkW = new Set(state.history.map((h) => ymd(startOfWeek(parseYmd(histDay(h))))));
   for (const a of state.activities || []) if (a.date) wkW.add(ymd(startOfWeek(parseYmd(a.date))));
   const ok = (k) => (cnt[k] || 0) >= 3 || wkW.has(k);
   let wk = startOfWeek(now);
@@ -274,7 +278,7 @@ export function sinceStarted(state, now = new Date()) {
   const hist = (state.history || []).filter((h) => h.startedAt);
   if (!hist.length) return null;
   const first = hist.reduce((a, b) => (b.startedAt < a.startedAt ? b : a));
-  const days = Math.floor((now.getTime() - first.startedAt) / 86400000);
+  const days = calDays(new Date(first.startedAt), now);
   if (days < 30) return null;
   const best = strengthHighlights(state.history, 1)[0] || null;
   const d = new Date(first.startedAt);
@@ -295,9 +299,9 @@ export function bestWeek(state, now = new Date()) {
   const hist = (state.history || []).filter((h) => h.startedAt);
   if (!hist.length) return null;
   const first = Math.min(...hist.map((h) => h.startedAt));
-  if (now.getTime() - first < 21 * 86400000) return null;
+  if (calDays(new Date(first), now) < 21) return null;
   const cnt = {};
-  for (const h of hist) { const k = ymd(startOfWeek(new Date(h.startedAt))); cnt[k] = (cnt[k] || 0) + 1; }
+  for (const h of hist) { const k = ymd(startOfWeek(parseYmd(histDay(h)))); cnt[k] = (cnt[k] || 0) + 1; }
   const [weekStart, workouts] = Object.entries(cnt).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0];
   return workouts >= 2 ? { workouts, weekStart } : null;
 }

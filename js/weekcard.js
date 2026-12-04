@@ -2,12 +2,13 @@
 // Private by default: no weight, no food, no photos. Only counts, streak and the FORMA name.
 import { byId } from './data/exercises.js';
 import { VIEW_MUSCLES, bodyShapes } from './anatomy.js';
-import { startOfWeek, activeWeeksStreak, ymd as ymdOf } from './calc.js';
+import { startOfWeek, activeWeeksStreak, addDays, histDay, ymd as ymdOf } from './calc.js';
 
 /** Muscles trained since Monday (primary = strong glow, secondary = soft), plus counts. Pure. */
 export function weekSummary(state, now = new Date()) {
-  const start = startOfWeek(now).getTime(), end = start + 7 * 86400000;
-  const hist = (state.history || []).filter((h) => h.startedAt >= start && h.startedAt < end);
+  const start = startOfWeek(now), end = addDays(start, 7);
+  const w0 = ymdOf(start), w1 = ymdOf(addDays(start, 6));
+  const hist = (state.history || []).filter((h) => { const d = histDay(h); return d >= w0 && d <= w1; });
   const primary = new Set(), secondary = new Set();
   let minutes = 0;
   for (const h of hist) {
@@ -20,7 +21,7 @@ export function weekSummary(state, now = new Date()) {
     }
   }
   secondary.forEach((m) => primary.has(m) && secondary.delete(m));
-  const a0 = ymdOf(new Date(start)), a1 = ymdOf(new Date(end - 1));
+  const a0 = w0, a1 = w1;
   const acts = (state.activities || []).filter((x) => x.date >= a0 && x.date <= a1);
   minutes += acts.reduce((n, x) => n + x.minutes, 0);
   return { workouts: hist.length, activities: acts.length, minutes, primary: [...primary], secondary: [...secondary], streak: activeWeeksStreak(state, now) };

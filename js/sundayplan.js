@@ -1,5 +1,5 @@
 // Gentle Sunday "Plan your week" card. Pure: which days of the coming week (Mon-Sun) have nothing planned yet.
-import { workoutForDate } from './calc.js';
+import { workoutForDate, calDays, histDay, parseYmd } from './calc.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const ymdOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -22,8 +22,7 @@ export function repeatLastWeek(state, now, openDays) {
   for (const h of state.history || []) {
     const r = (state.routines || []).find((x) => x.id === h.routineId);
     if (!r) continue;
-    const hd = new Date(h.startedAt);
-    const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(hd.getFullYear(), hd.getMonth(), hd.getDate())) / 86400000);
+    const days = calDays(parseYmd(histDay(h)), now);
     if (days < 0 || days > 6) continue;
     const to = ymdOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7 - days));
     if (open.has(to) && !out.has(to)) out.set(to, { date: to, routineId: r.id, name: r.name });

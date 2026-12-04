@@ -1,5 +1,5 @@
 // Milestones and badges: pure functions of the saved state. Nothing is stored except which badges she has already celebrated.
-import { showedUpDates, dayTotals, parseYmd } from './calc.js';
+import { showedUpDates, dayTotals, parseYmd, calDays } from './calc.js';
 
 export const MILESTONES = [
   { id: 'first-workout', title: 'First workout', hint: 'Finish any workout.', color: '#4F7F6E' },
@@ -38,7 +38,7 @@ export function earnedMilestones(state, now = new Date()) {
   if (foodDays >= 7) out.add('food-week');
   const first = [...showedUpDates(state)].sort()[0];
   if (first) {
-    const days = Math.floor((new Date(now).setHours(0, 0, 0, 0) - parseYmd(first).getTime()) / 86400000);
+    const days = calDays(parseYmd(first), new Date(now));
     if (days >= 29) out.add('thirty-days');
   }
   return out;

@@ -4,7 +4,7 @@ import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
 import { Icon, Ring, MacroBar, InfoTip, toast } from '../ui.js';
 import {
-  ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays,
+  ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays, histDay,
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
@@ -41,7 +41,7 @@ export function Home() {
   const units = s.profile.units;
   const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
   const wk = startOfWeek(new Date());
-  const weekDone = s.history.filter((h) => new Date(h.startedAt) >= wk).length + (s.activities || []).filter((x) => x.date >= ymd(wk)).length;
+  const weekDone = s.history.filter((h) => histDay(h) >= ymd(wk)).length + (s.activities || []).filter((x) => x.date >= ymd(wk)).length;
   const weekPlanned = [0, 1, 2, 3, 4, 5, 6].filter((i) => workoutForDate(s, ymd(addDays(wk, i)))).length;
 
   return html`<div class="screen">
