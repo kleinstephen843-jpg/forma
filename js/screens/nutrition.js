@@ -68,7 +68,7 @@ export function Nutrition({ params = {} }) {
 
     <div class="row between card" style="padding:8px">
       <button class="icon-btn plain" aria-label="Previous day" onClick=${() => setDate(ymd(addDays(parseYmd(date), -1)))}><${Icon} name="left" /></button>
-      <button class="col center" onClick=${() => setDate(ymd())}><b>${isToday ? 'Today' : fmtDate(date)}</b>${!isToday && html`<span class="tiny">Tap for today</span>`}</button>
+      <button class="col center date-btn" onClick=${() => setDate(ymd())}><b>${isToday ? 'Today' : fmtDate(date)}</b>${!isToday && html`<span class="tiny">Tap for today</span>`}</button>
       <button class="icon-btn plain" aria-label="Next day" disabled=${isToday} style=${isToday ? 'opacity:.3' : ''}
         onClick=${() => setDate(ymd(addDays(parseYmd(date), 1)))}><${Icon} name="right" /></button>
     </div>

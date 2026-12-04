@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — B1 follow-up: touch targets
+- Another run finished B1 first (its tests/b1.mjs sweep). I added what it missed: Nutrition water glasses now 40x48, "Today" date button and "Save as a meal" link at least 48px tall; new tests/b1targets.mjs (320/390/430). sw.js bumped. Verified: node --check, b1targets, dynamictype, a11y pass; reviewed a 320px Nutrition screenshot (centred the date label).
+- Next: B2. Owner items: none.
+
 ## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task B1: Home and Nutrition audit
 - Did: tests/b1.mjs taps and double-taps visible buttons on Home and Nutrition at 320, 430 and 390 (new profile, offline). Found one real bug: at 320 px the Home "Scan a meal" and "Log weight" cards wrapped one word per line. Fixed (CSS only): cards stack under 360 px, and icon sits above the text at 360-430 px. sw.js forma-v116.
 - Verified: node --check; b1, dynamictype, a11y, homestack, smoke pass; full run-all started afterwards. Reviewed 320 and 390 Home screenshots before and after, and the 320 Nutrition diary (fine).

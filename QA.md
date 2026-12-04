@@ -15,6 +15,7 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 | 8 | Toast after Erase all data | Back up, then Erase: "Backup saved" toast sits on the main button of the Welcome screen | cosmetic (same toast issue as #2) | open (C5) | |
 | 10 | Home at 320 px wide | Open Home on a 320 px phone | annoying ("Scan a meal" / "Log weight" cards wrapped one word per line and were cut off) | fixed: stacked at <360 px, icon above text at 360-430 px (also fixes #3); screenshots reviewed at 320 and 390 | B1 commit |
 | 9 | Progress photos | Add 2 photos | annoying: the roadmap's "compare photos" has no side-by-side view; photos open one at a time | open, see Ideas for the owner (feature freeze) | |
+| 10 | Nutrition | Water glasses were 30x40 px; the "Today" date button and "Save as a meal" link were under 48 px tall | annoying | fixed, `tests/b1targets.mjs` | B1 follow-up |
 
 ## Checked and fine (B1, Home and Nutrition)
 - `tests/b1.mjs` taps every visible button (and double-taps it) on Home and Nutrition at 320 px (seeded), 430 px (seeded) and 390 px (brand-new, offline): no console errors, no sideways scroll, no NaN/undefined text after any tap. It skips buttons that start a workout, open the camera, erase data or open the plan builder (those are covered by their own tests). Chromium only; time-limited per combination (about 25 s), so it samples the first ~16 buttons per screen.

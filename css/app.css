@@ -81,6 +81,8 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .small { font-size: 0.9375rem; color: var(--muted); }
 .tiny { font-size: 0.875rem; color: var(--muted); }
 .section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 4px 12px; }
+.link { min-height: 48px; display: inline-flex; align-items: center; }
+.date-btn { min-height: 48px; min-width: 48px; justify-content: center; }
 .section-title a, .link { color: var(--sage-d); font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
 
 /* ===== Cards ===== */
@@ -375,7 +377,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 @keyframes scan { 0% { top: -80px; } 100% { top: 100%; } }
 .drop { border: 2px dashed #D6CDBF; border-radius: 22px; padding: 26px 18px; text-align: center; background: var(--surface-2); }
 .water-row { display: flex; flex-wrap: wrap; gap: 5px; }
-.glass { width: 30px; height: 40px; border-radius: 6px 6px 12px 12px; border: 2px solid #CFE0EA; background: #F4F9FC; position: relative; overflow: hidden; }
+.glass { width: 40px; height: 48px; border-radius: 6px 6px 12px 12px; border: 2px solid #CFE0EA; background: #F4F9FC; position: relative; overflow: hidden; }
 .glass span { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #7FB6D6; transition: height .25s ease; }
 .glass.on { border-color: #7FB6D6; }
 .glass.on span { height: 78%; }
