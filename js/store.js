@@ -32,26 +32,69 @@ function defaults() {
   };
 }
 
-function load() {
+// "Last good copy": once a day, the main data is copied to one extra key just before the first
+// save of that day. It is only read if the main key cannot be read at all.
+const LG_KEY = 'unfold:v1:lastgood';
+const RESTORED_KEY = 'unfold:v1:restored';
+let lgDay = null; // the day we last checked, so the check costs nothing on later saves
+const localDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+
+function readLastGood() {
   try {
-    const raw = localStorage.getItem(KEY);
+    const lg = JSON.parse(localStorage.getItem(LG_KEY));
+    const data = lg && typeof lg.raw === 'string' ? JSON.parse(lg.raw) : null;
+    return isObj(data) ? { day: lg.day, data, raw: lg.raw } : null;
+  } catch { return null; }
+}
+
+function rotateLastGood() {
+  const day = localDay();
+  if (lgDay === day) return;
+  lgDay = day;
+  try {
+    const lg = JSON.parse(localStorage.getItem(LG_KEY) || 'null');
+    if (lg && lg.day === day) return;
+    const prev = localStorage.getItem(KEY);
+    if (!prev || !isObj(JSON.parse(prev))) return;
+    localStorage.setItem(LG_KEY, JSON.stringify({ day, raw: prev }));
+  } catch { /* no room or unreadable: skip, the main data is what matters */ }
+}
+
+let restoredFrom = null;
+function load() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(KEY);
     if (!raw) return defaults();
     const data = JSON.parse(raw);
-    return { ...defaults(), ...data, settings: { ...defaults().settings, ...(data.settings || {}) } };
+    if (!isObj(data)) throw new Error('unreadable');
+    return { ...defaults(), ...data, settings: { ...defaults().settings, ...(isObj(data.settings) ? data.settings : {}) } };
   } catch {
+    const lg = raw ? readLastGood() : null;
+    if (lg) {
+      restoredFrom = lg.day || true;
+      try { localStorage.setItem(KEY, lg.raw); localStorage.setItem(RESTORED_KEY, String(lg.day || '1')); } catch {}
+      return { ...defaults(), ...lg.data, settings: { ...defaults().settings, ...(isObj(lg.data.settings) ? lg.data.settings : {}) } };
+    }
     return defaults();
   }
 }
 
 let state = load();
+try { if (!restoredFrom && localStorage.getItem(RESTORED_KEY)) restoredFrom = true; } catch {}
 const listeners = new Set();
 let saveError = null;
 
 function persist() {
+  rotateLastGood();
+  const json = JSON.stringify(state);
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(KEY, json);
     saveError = null;
   } catch (e) {
+    // Storage is full: the spare copy is the first thing to give up its room.
+    try { localStorage.removeItem(LG_KEY); lgDay = null; localStorage.setItem(KEY, json); saveError = null; return; } catch {}
     saveError = e;
     console.error('Save failed', e);
   }
@@ -60,6 +103,9 @@ function persist() {
 export const store = {
   get: () => state,
   saveError: () => saveError,
+  /** True after the main data was unreadable and yesterday's copy was put back. */
+  restored: () => !!restoredFrom,
+  dismissRestored() { restoredFrom = null; try { localStorage.removeItem(RESTORED_KEY); } catch {} listeners.forEach((l) => l(state)); },
   /** Mutate a copy of the state, then save and notify. */
   update(fn) {
     const draft = structuredClone(state);
@@ -74,6 +120,9 @@ export const store = {
     listeners.forEach((l) => l(state));
   },
   reset() {
+    // Erasing means erasing: the spare copy goes too, and today's rotation is skipped.
+    try { localStorage.removeItem(LG_KEY); localStorage.removeItem(RESTORED_KEY); } catch {}
+    lgDay = localDay(); restoredFrom = null;
     state = defaults();
     persist();
     listeners.forEach((l) => l(state));

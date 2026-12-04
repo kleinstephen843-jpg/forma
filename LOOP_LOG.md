@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — B6: data safety drill
+- Added an invisible daily "last good copy" (js/store.js, one extra key; data shape unchanged). If the main data is unreadable it is restored and Home shows a calm note with a 48 px "Got it" (shown once). Storage full drops the spare copy first so the real save still works; Erase all data wipes the copy. New tests/b6.mjs (rotation, 4 kinds of unreadable data, notice once, save+reload cycles, storage full, erase, backup imported twice). QA.md B6 section. sw.js v121. The tone test caught my first wording ("Something went wrong"); reworded.
+- Verified: node --check, full tests/run-all.sh (only copy.mjs failed, fixed and re-run green), b6, smoke; looked at the notice screenshot at 390x844.
+- Next: B7 (WebKit run, keyboard, safe areas). Owner items: none.
+
+
 ## Run — 2026-12-04 (UTC, improver) — B5 follow-up: midnight on an open screen
 - Another run finished B5 first (I dropped my duplicate). I added what it missed: Nutrition/Home kept yesterday's day if left open past midnight without a tab switch, and water went to the wrong day. New js/today.js useToday(); tests/b5open.mjs; sw.js v120. Verified: node --check, b5open, b5ui, smoke pass.
 - Next: B6. Owner items: none.

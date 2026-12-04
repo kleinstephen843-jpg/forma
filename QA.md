@@ -94,3 +94,10 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - Calendar export (.ics) uses floating local times, so it follows her clock across daylight-saving changes (checked).
 - Needs a real iPhone: changing the phone's time zone or clock in Settings with the app open in the background (the app re-reads the day when it is opened again).
 - B5 follow-up: Nutrition and Home left open past midnight (no tab switch) kept yesterday's day and logged water to it. New `js/today.js` `useToday()` (re-checks every 20 s and on return to the app); a day she picked by hand stays put. `tests/b5open.mjs`. sw.js v120.
+
+## B6 (2026-12-04): Data safety drill
+- New invisible safety net in `js/store.js`: the first save of each day copies the earlier data to one spare key (`unfold:v1:lastgood`). It is read only if the main data cannot be read (bad JSON, or not an object). Then it is put back and Home shows a calm "we restored yesterday's copy" note with a 48 px "Got it" (shown once). Storage full: the spare copy is dropped first so the main data still saves. Erase all data removes the spare copy too. The data shape is unchanged (only an extra key).
+- `tests/b6.mjs` checks: daily rotation (once a day only), restore from 4 kinds of unreadable main data, the note closes and stays closed after reload, unreadable spare copy plus unreadable main loads empty without rewriting anything, storage-full keeps the main save and drops the copy, truly full shows the existing warning, Erase wipes the copy, 5 save+reload cycles lose nothing (localStorage writes are all-or-nothing), importing the same backup twice does not double anything.
+- Old data shapes: `version: 1` has never changed (git history shows no shape change); old-format profiles are covered by smoke/corrupt tests.
+- Needs a real iPhone: iOS can clear site data after weeks of not opening the app; the copy lives in the same storage, so it does not help then (backups do).
+- Limit: the spare copy is yesterday's, so today's earliest entries may need adding again (the note says so). Photos live in IndexedDB and are not copied.
