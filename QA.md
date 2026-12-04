@@ -56,9 +56,16 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 
 ## Needs a real iPhone
 - Screen stays awake during a workout (Wake Lock) and the chime/buzz after a rest (iOS audio unlock rules).
+- Lock-screen return mid-workout (timers are timestamp-based so should be right).
 - Barcode camera scanning and the live AI meal scan.
 
 ## Ideas for the owner
 - A "Restore from a backup" link on the first Welcome screen (new phone / after erase). Needs your OK: it is a new control, and the freeze says bug fixes only.
 - A side-by-side "compare two photos" view in Progress.
 - After the first workout, the "Your first week" card sits above the next plan step; the plan card is still on Home, just lower.
+
+## B2 (2026-12-04): Workouts and Player audit
+- `tests/b2.mjs`: taps and double-taps buttons on every Workouts tab at 320/430 (rich) and 390 (empty, offline); then drives a real workout through the UI.
+- Player checks that pass: rest overlay appears after a set; +15s adds exactly 15 s (double tap adds 30); reload mid-rest keeps the workout and the rest; clock jumped 130 s (phone asleep) clears the rest and elapsed reads 2:10 (timers use real timestamps, not counters); double-tap on "Complete set" completes sensibly; Previous/Next exercise; End sheet "Keep going" keeps the workout; "Save & finish" reaches the summary with no NaN. Screens reviewed: rest ring, End sheet, summary: clean.
+- Found: no bugs in these flows. (A first test failure was my own wrong assumption: "Skip rest" after the last set of a move correctly moves to the next move.)
+- Not covered yet: Planner and Programs library deep walks (sampled by the sweep only); lock-screen return needs a real iPhone.

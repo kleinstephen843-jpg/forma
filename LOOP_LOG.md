@@ -696,3 +696,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: reviewed Home hint and diary screenshots at 390x844; zero console errors; all tests pass.
 - Found: at 150% text the meal header macro line wraps awkwardly; queued for the Dynamic Type sweep.
 - Next: Dynamic Type sweep, jargon sweep. Owner items: none.
+
+## Run — 2026-12-04 (UTC, improver) — Phase 19¾ task B2: Workouts, Planner, Programs, Player audit
+- Did: new tests/b2.mjs. Drives a real workout through the UI (rest overlay, +15s and double +15s, reload mid-rest, clock jump of 130 s to simulate a sleeping phone, double-tap Complete set, swap sheet, next/previous move, End sheet Keep going, Save & finish) and sweeps Workouts tabs by tapping/double-tapping buttons at 320, 430 and 390 offline. Found no app bugs; timers are timestamp-based so they survive sleep (elapsed read 2:10).
+- Verified: node --check, b2 passes (15 sweep taps), smoke passes, zero console errors. Reviewed rest-ring, swap, End sheet and summary screenshots: clean. No app code changed, so sw.js not bumped.
+- Honest limits: sweep is shallow (3 s tap timeouts, first 12 buttons per tab); Planner/Programs deep walks left for B4/B9; lock-screen return listed under "Needs a real iPhone".
+- Next: B3. Owner items: none.
