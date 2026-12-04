@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — Phase 21 tasks 1 and 3
+Tests/docs only, freeze holds, sw.js not bumped. (1) firstminutes tap cap 25 to 20 (run is 19 taps), passes. (3) copy test extended with jargon, shame and medical-claim words; passes on all 63 files, no copy needed fixing. No screenshots needed (no UI change). Next: Phase 21 items 5, 9, 10.
+
 ## Run — 2026-12-04 (UTC, improver) — Phase 9: twelfth rescore
 Full tests/run-all.sh: ALL PASS. No app code changed, sw.js not bumped. Still no real stranger or week of real use, so scores stay honest.
 1. First 2 minutes: 8.5. Onboarding is 15 taps with skips, first-meal hint, tests/firstminutes.mjs at 150% text; never tried by a real 55-year-old.

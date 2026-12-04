@@ -35,7 +35,7 @@ const logged = await p.evaluate(() => Object.values(JSON.parse(localStorage.getI
 console.log('taps total', taps, '| taps from Home hint to logged food:', taps - before);
 const bad = [];
 if (!logged) bad.push('no food logged'); if (taps - before > 6) bad.push('too many taps after Home hint');
-if (taps > 25) bad.push('too many taps overall');
+if (taps > 20) bad.push('too many taps overall (limit 20)');
 const small = await p.evaluate(() => [...document.querySelectorAll('button')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 40).length);
 errs.forEach((e) => bad.push('console ' + e)); bad.forEach((x) => console.log('FAIL', x));
 await b.close(); srv.kill(); console.log(bad.length ? 'FAILED' : 'first minutes ok'); process.exit(bad.length ? 1 : 0);
