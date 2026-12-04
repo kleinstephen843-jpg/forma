@@ -54,7 +54,8 @@ function lerp(a, b, u) {
   if (Array.isArray(a) && Array.isArray(b)) return a.map((v, i) => lerp(v, b[i], u));
   return u < 0.5 ? a : b;
 }
-const ease = (u) => u * u * (3 - 2 * u);
+// gentle ease: half smoothstep, half linear, so moves slow at the ends but never stall
+const ease = (u) => 0.5 * u + 0.5 * u * u * (3 - 2 * u);
 
 /** frames: [{at, ...pose}] sorted, first at 0 and last at 1 (identical for a seamless loop). */
 export function poseAt(frames, t) {
@@ -75,21 +76,39 @@ function el(tag, attrs, parent) {
 }
 const pts = (a) => a.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
 
+/** Soft tapered limb: one path made of quads between joints plus round joint caps. */
+function taperD(P, W) {
+  let d = '';
+  for (let i = 0; i < P.length - 1; i++) {
+    const a = P[i], b = P[i + 1], wa = W[i] / 2, wb = W[i + 1] / 2;
+    const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
+    const nx = -dy / n, ny = dx / n;
+    const q = (p, w, s) => (p[0] + nx * w * s).toFixed(1) + ' ' + (p[1] + ny * w * s).toFixed(1);
+    d += 'M' + q(a, wa, 1) + 'L' + q(b, wb, 1) + 'L' + q(b, wb, -1) + 'L' + q(a, wa, -1) + 'Z';
+  }
+  P.forEach((p, i) => { const r = W[i] / 2; d += 'M' + (p[0] - r).toFixed(1) + ' ' + p[1].toFixed(1) + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z'; });
+  return d;
+}
+
 /** Builds the SVG layers once; draw(pose) moves them. */
 export function buildRig(svg, demo) {
   svg.innerHTML = '';
   const g = el('g', {}, svg);
+  const shadow = el('ellipse', { cx: 100, cy: 113, rx: 22, ry: 3.2, fill: '#3B3128', opacity: 0.12 }, g);
   el('line', { x1: 8, x2: 192, y1: 112, y2: 112, stroke: '#D9D0C4', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
   const scene = el('g', {}, g);
   scene.innerHTML = demo.scene || '';
   const link = demo.link ? el('line', { stroke: COL.gear, 'stroke-width': 4, 'stroke-linecap': 'round' }, g) : null;
-  const limb = (color, w) => el('polyline', { fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-  const farArm = limb(COL.far, 6), farLeg = limb(COL.far, 6.5);
+  const shape = (fill) => el('path', { fill, 'fill-rule': 'nonzero' }, g);
+  const farLegP = shape(COL.far), farShoe = shape('#8C9A94');
+  const farArmP = shape(COL.far), farHand = el('circle', { r: 3, fill: '#D9B9A4' }, g);
   const farDb = el('g', {}, g);
-  const torso = limb(COL.shirt, 11);
-  const nearLeg = limb(COL.limb, 7);
-  const head = el('circle', { r: L.head, fill: COL.head, stroke: COL.ink, 'stroke-width': 1.6 }, g);
-  const nearArm = limb(COL.limb, 6);
+  const torso = shape(COL.shirt);
+  const nearLegP = shape(COL.limb), nearShoe = shape(COL.ink);
+  const neck = el('line', { stroke: '#E8BFA6', 'stroke-width': 4.4, 'stroke-linecap': 'round' }, g);
+  const hair = el('circle', { r: L.head + 0.9, fill: '#6B4F3F' }, g);
+  const head = el('circle', { r: L.head, fill: COL.head }, g);
+  const nearArmP = shape(COL.limb), nearHand = el('circle', { r: 3.2, fill: COL.head, stroke: '#E8BFA6', 'stroke-width': 0.8 }, g);
   const nearDb = el('g', {}, g);
   const dbEls = (grp) => {
     grp.innerHTML = '';
@@ -97,7 +116,8 @@ export function buildRig(svg, demo) {
   };
   const dbN = demo.db ? dbEls(nearDb) : null, dbF = demo.db && !demo.dbNear ? dbEls(farDb) : null;
   const band = demo.band ? el('polyline', { fill: 'none', stroke: COL.shirt, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g) : null;
-  const eye = el('circle', { r: 1.4, fill: COL.ink }, g);
+  const eye = el('circle', { r: 1.3, fill: COL.ink }, g);
+  const mouth = el('path', { fill: 'none', stroke: COL.ink, 'stroke-width': 1, 'stroke-linecap': 'round' }, g);
 
   function drawDb(d, hand, fa, mode) {
     if (!d) return;
@@ -106,25 +126,31 @@ export function buildRig(svg, demo) {
     const a = add(hand, dir(fa + 90), 7), b = add(hand, dir(fa + 90), -7);
     d.bar.setAttribute('x1', a[0]); d.bar.setAttribute('y1', a[1]); d.bar.setAttribute('x2', b[0]); d.bar.setAttribute('y2', b[1]);
   }
+  const setC = (c, p) => { c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); };
+  const legParts = (leg) => [leg.slice(0, 3), [leg[2], leg[3]]];
   return function draw(p) {
     const j = solve(p);
     const flip = demo.flip ? -1 : 1;
     g.setAttribute('transform', flip < 0 ? 'translate(200 0) scale(-1 1)' : '');
-    farArm.setAttribute('points', pts(j.far.arm));
-    farLeg.setAttribute('points', pts(j.far.leg));
-    nearLeg.setAttribute('points', pts(j.near.leg));
-    nearArm.setAttribute('points', pts(j.near.arm));
-    torso.setAttribute('points', pts([j.hip, j.mid, j.sh]));
-    head.setAttribute('cx', j.head[0]); head.setAttribute('cy', j.head[1]);
-    const hd = dir(ang(j.mid, j.sh) + (p.hn || 0));
-    const face = [j.head[0] + hd[1] * 3.5 + 0, j.head[1] - hd[0] * 3.5];
-    eye.setAttribute('cx', (j.head[0] + 3.2).toFixed(1)); eye.setAttribute('cy', (j.head[1] - 1.2).toFixed(1));
-    void face;
+    const leg = (path, shoe, l) => { const [up, ft] = legParts(l); path.setAttribute('d', taperD(up, [8.6, 6.8, 5])); shoe.setAttribute('d', taperD(ft, [5.6, 4.6])); };
+    const arm = (path, hand, a) => { path.setAttribute('d', taperD(a, [6.4, 5.2, 4])); setC(hand, a[2]); };
+    leg(farLegP, farShoe, j.far.leg); arm(farArmP, farHand, j.far.arm);
+    leg(nearLegP, nearShoe, j.near.leg); arm(nearArmP, nearHand, j.near.arm);
+    torso.setAttribute('d', taperD([j.hip, j.mid, j.sh], [11, 11.5, 12.5]));
+    neck.setAttribute('x1', j.sh[0].toFixed(1)); neck.setAttribute('y1', j.sh[1].toFixed(1));
+    neck.setAttribute('x2', j.head[0].toFixed(1)); neck.setAttribute('y2', j.head[1].toFixed(1));
+    setC(head, j.head);
+    hair.setAttribute('cx', (j.head[0] - 1.9).toFixed(1)); hair.setAttribute('cy', (j.head[1] - 1.6).toFixed(1));
+    setC(eye, [j.head[0] + 3.2, j.head[1] - 0.6]);
+    const mx = j.head[0] + 2.6, my = j.head[1] + 3;
+    mouth.setAttribute('d', 'M' + (mx - 1.6).toFixed(1) + ' ' + my.toFixed(1) + 'q1.6 1.6 3.2 0');
     const f = (arm) => [arm[1], arm[2]];
     drawDb(dbN, j.near.arm[2], ang(...f(j.near.arm)), demo.db);
     drawDb(dbF, j.far.arm[2], ang(...f(j.far.arm)), demo.db);
     if (link) { const h = j.near.arm[2]; link.setAttribute('x1', demo.link[0]); link.setAttribute('y1', demo.link[1]); link.setAttribute('x2', h[0]); link.setAttribute('y2', h[1]); }
     if (band) band.setAttribute('points', pts(demo.band(j)));
+    const cx = (j.hip[0] + j.head[0]) / 2, half = Math.abs(j.head[0] - j.hip[0]) / 2;
+    shadow.setAttribute('cx', cx.toFixed(1)); shadow.setAttribute('rx', Math.min(60, 18 + half).toFixed(1));
   };
 }
 

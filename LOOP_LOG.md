@@ -766,3 +766,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: node --check all screens; compared computed rects, colours, font and spacing of every element on Home, Workouts, Nutrition, Progress, Profile (seeded profile, 390x844) between old and new builds: 0 differences, 0 console errors. Full tests/run-all.sh was still running at commit time; result to be checked next run.
 - Next: C3 (cartoon figure upgrade). Owner items: none new.
 - Follow-up: full suite showed one failure (remindertime: chip 44.5 px, left over from C2). Fixed with `.chip{min-height:48px}`; remindertime, smoke, b1targets, a11y pass. sw.js v129. Everything else in the full suite passed.
+
+## Run — 2026-12-04 (UTC, improver) — C3: cartoon figure upgrade
+- Did: js/demos.js rig redrawn: soft tapered limbs (one path per limb), hands, shoes, a neck, hair and a small calm face, a ground shadow that follows the figure, and a gentler ease (half linear, half smoothstep) so moves do not stall at each keyframe. Rig, IK and all poses untouched. sw.js v130. New tests/c3.mjs.
+- Verified: node --check; c3 passes (71 demos x 4 moments, no NaN, no console errors); smoke passes. Reviewed a 7-page contact sheet and a zoomed sheet (bench press, incline, seated press, curls): limbs bend correctly, nothing passes through the body, equipment still reads clearly.
+- Next: C4 (body map polish). Owner items: none.
