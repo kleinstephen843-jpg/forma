@@ -41,6 +41,16 @@ Until then the app says "Coming soon" and nobody can be charged. Tick each box i
 ## F. Rolling back in a hurry
 If anything looks wrong, set `PURCHASES_ENABLED` to `false` in Cloudflare (instant, no deploy needed). No new checkouts can start. Existing members keep Premium. You can also set `PURCHASES_OPEN = false` in `js/config.js` to hide the buttons again.
 
+## G. Launch-day wiring (the growth pages; do after section E passes)
+Order matters. Do these in this order and test between steps.
+1. **Worker first.** Redeploy the Cloudflare Worker with any pending [REDEPLOY] items (free-scan allowance, `/event`, `/remind`), then check `/status` answers. The app tolerates an older worker, so the worker always goes before the app.
+2. **Cache the pages.** In `sw.js` add `./welcome.html` and `./guides/index.html` plus each file in `guides/` to `SHELL`, and bump `VERSION`. Keep `tests/size.mjs` passing (raise its limits only on purpose).
+3. **Link them.** Link `welcome.html` from the place you send new visitors (your ads, bio links, creator kit). Inside the app, add at most one quiet "Learn more" link in Profile pointing to `guides/index.html`. No sales prompts inside the app.
+4. **Open purchases** (section D), then run `tests/run-all.sh`. Everything must say ALL PASS.
+5. **Look on a phone.** Open the live site on your iPhone: welcome page, one guide, install to home screen, offline once.
+6. **Tell people.** Only now post links or start the creator test (`marketing/CREATOR_KIT.md`).
+Rolling back: section F. To unlink, remove step 3's links and bump `VERSION`.
+
 ## Never
 - Never put keys, codes or tokens in GitHub. They live only in Cloudflare and `forma-private\premium-secrets.txt`.
 - Never change prices after launch without telling members first.

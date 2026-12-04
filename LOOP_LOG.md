@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — Phase 21 items 5/8, 9, 10
+Docs/tests only; sw.js not bumped. New tests/size.mjs (shell 73 files, 651 KB; limits 90/800/700 JS). QA.md 'Mom's first week' checklist. server/GO_LIVE.md section G launch-day wiring order. Phase 21 now only has owner items. Owner: run Mom's week checklist. Next: Phase 21 is done; only OWNER/REDEPLOY tasks remain.
+
 ## Run — 2026-12-04 (UTC, improver) — Phase 21 tasks 1 and 3
 Tests/docs only, freeze holds, sw.js not bumped. (1) firstminutes tap cap 25 to 20 (run is 19 taps), passes. (3) copy test extended with jargon, shame and medical-claim words; passes on all 63 files, no copy needed fixing. No screenshots needed (no UI change). Next: Phase 21 items 5, 9, 10.
 

@@ -131,3 +131,13 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - Test checks: every splash tag has a file of exactly width x ratio by height x ratio, icons exist, meta tags present, title, launch colour in light and dark, zero console errors.
 - Looks gallery (6 screens x light/dark reviewed at 390x844): consistent cards, tab bar fits at 14 px, readable numbers, no clipping. The Progress/Profile confetti in the shots is the one-time badge celebration from seeded data.
 - Honest Looks score: 8.5 of 10. Reasons: consistent tokens, illustrated empty states, readable charts, calm motion, dark mode matches. Held back by: no real-device check (Needs a real iPhone: splash shows on the right model, icon on the home screen, status bar colour), emoji still used for some small icons (walk, book, sparkle), no custom photography.
+
+## Mom's first week: what to try and what to note
+For the owner to hand to Mom. She uses FORMA like normal for one week on her own iPhone; no need to finish everything. Write notes on paper or in Notes, and bring them back. Nothing here is a test she can fail.
+**Day 1.** Install it to the home screen (Share, then Add to Home Screen). Go through the first screens. Log one meal. Note: any word she did not understand; any button she hesitated on; was the text big enough?
+**Days 2-3.** Do one short workout. Try the Rest timer and the "Swap this move" button. Log a weigh-in. Note: was anything too hard, too easy, or confusing? Did the pictures of the moves help?
+**Days 4-5.** Log food on a day with no signal (airplane mode). Take a walk and log it under "Log a walk". Note: did anything feel slow, jumpy or cut off? Did the keyboard hide a button?
+**Day 6.** Open Progress and "Share my week". Note: did the numbers make sense? Did anything make her feel bad?
+**Day 7.** Look at Home again. Note: would she open it tomorrow without being asked? What is the one thing she would change?
+**Also note any time:** a screen that went blank, a crash message, anything that lost her data, text that was hard to read in sunlight or in the dark.
+**Bring back:** the notes plus the answer to "Would you pay a few dollars a month for this? What would make it worth it?" Add what she says as new rows in the Problems table above.

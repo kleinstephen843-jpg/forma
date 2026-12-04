@@ -442,6 +442,6 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 ## Phase 21: From the twelfth rescore (2026-12-04; freeze holds: tests, docs, speed, fixes only)
 - [x] Item 1: add a test that times a new-user run (onboarding to first logged food) and fails if it grows past 20 taps. (done 2026-12-04: tests/firstminutes.mjs cap lowered 25 to 20; run is 19 taps)
 - [x] Item 3: re-read every string added in Phases 19-20 against COPY.md and extend the copy test with any new banned words. (done 2026-12-04: copy test now also bans deficit, regression, recovery period, guilt/lazy/binge/punish, cure/diagnose/clinically proven and upper-case TDEE/BMR; all 63 files pass, no strings needed changing)
-- [ ] Item 5/8: write a short checklist in QA.md for Mom's first week (what to try, what to note) so real feedback is easy to bring back. **[OWNER]** to run it.
-- [ ] Item 9: draft the launch-day wiring checklist (sw.js SHELL, links to welcome.html and guides/, redeploy order) in server/GO_LIVE.md.
-- [ ] Item 10: add a speed test that fails if first load exceeds the size logged in Phase 10.
+- [x] (done 2026-12-04, section 'Mom's first week' in QA.md) Item 5/8: write a short checklist in QA.md for Mom's first week (what to try, what to note) so real feedback is easy to bring back. **[OWNER]** to run it.
+- [x] (done 2026-12-04, section G in server/GO_LIVE.md) Item 9: draft the launch-day wiring checklist (sw.js SHELL, links to welcome.html and guides/, redeploy order) in server/GO_LIVE.md.
+- [x] Item 10: add a speed test that fails if first load exceeds the size logged in Phase 10. (done 2026-12-04: tests/size.mjs budgets the service-worker shell, 73 files / 651 KB now vs limits 90 files / 800 KB / 700 KB JS; time is already tested by tests/b8.mjs)
