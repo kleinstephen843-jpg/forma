@@ -1,5 +1,12 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-04 (UTC, improver) — D1: honest re-score after Phase 19¾
+- Features 9.5/10: all 7 Phase 19½ features and 8 core journeys proven through the real UI (a1, a2, a3); finding any feature takes 3 taps or fewer. Held back only because nothing has had a week of real use by Mom yet.
+- Reliability 9/10: zero console errors in Chromium and WebKit, nasty inputs, dates/time zones, corrupted and huge data, storage full, offline, sheets closing by back swipe, three clean full-suite runs (QA.md B10). Not verified: real keyboard, real-device scrolling, offline in real WebKit.
+- Looks 8.5/10: DESIGN.md tokens, consistent 48 px targets and 14 px minimum text, illustrated empty states, readable charts with readouts, calm motion, launch screens (QA.md C1-C8). Held back by emoji-style small icons and no real-device check.
+- Only the owner can do: (1) a week of real use by Mom on her iPhone, collecting feedback; (2) the QA.md "Needs a real iPhone" list: keyboard over fields and Save buttons, notch spacing, splash/icon/status bar, scrolling smoothness, camera and live scan; (3) the [OWNER]/[REDEPLOY] items in ROADMAP.md at launch.
+- Next: Phase 20 (service-worker update mid-workout test; 'already logged' ticks). No new feature work.
+
 ## Run — 2026-12-04 (UTC, improver) — C8: icon, splash and details
 - Did: checked icons (full-bleed, correct at 180/192/512), generated 22 iPhone launch images (11 sizes, light and dark) with tools/make-splash.mjs and added the apple-touch-startup-image tags; launch colour already follows light/dark. sw.js v135. QA.md has the Looks score (8.5/10) with reasons.
 - Verified: new tests/c8.mjs (file sizes match tags, meta, title, launch colour, no console errors); looked at the 3x dark splash and a 12-screenshot gallery (5 tabs x light/dark). Full suite below.
