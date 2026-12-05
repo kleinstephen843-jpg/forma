@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, seventh firing) — no-op
+No change: only [OWNER]/[REDEPLOY], launch-prep wiring and repeat rescore remain. No code changed, sw.js not bumped.
+
 ## Run — 2026-12-05 (UTC, improver, sixth firing) — no-op
 No change: only [OWNER]/[REDEPLOY], launch-prep wiring and repeat rescore remain. No code changed, sw.js not bumped.
 
