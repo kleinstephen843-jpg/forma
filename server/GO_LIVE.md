@@ -5,7 +5,7 @@ Until then the app says "Coming soon" and nobody can be charged. Tick each box i
 
 ## A. Before you touch anything
 - [ ] Stripe account verified, bank account linked, business details filled in (Stripe dashboard → Settings → Business).
-- [ ] Prices confirmed: **$19.99/month, $109.99/year ($64.99 first year), 7-day trial** (set in `server/worker.js` `PLANS`; the app shows them from `js/config.js` `PRICES`). They must match.
+- [ ] Prices confirmed: **$8/month, $109.99/year ($64.99 first year), first month free (30-day trial)** (set in `server/worker.js` `PLANS`; the app shows them from `js/config.js` `PRICES`). They must match.
 - [ ] Anthropic monthly spend limit set (suggested $50) at console.anthropic.com → Limits.
 - [ ] `privacy.html` and `terms.html` reviewed by you. Refund and cancellation wording matches what you'll really do.
 - [ ] The test-mode run in `server/SETUP.md` step 5 passed end to end (trial, scan, cancel, Mom's code).
@@ -31,7 +31,7 @@ Until then the app says "Coming soon" and nobody can be charged. Tick each box i
 - [ ] Commit and push to `main`.
 
 ## E. Prove it with a real card (do this yourself, before anyone else)
-- [ ] On your own iPhone, start the 7-day trial on the **yearly** plan with a real card. Check it shows the $64.99 first-year price and a trial.
+- [ ] On your own iPhone, start the free month (30-day trial) on the **yearly** plan with a real card. Check it shows the $64.99 first-year price and a trial.
 - [ ] Come back to the app: Premium should unlock by itself (or tap "I've finished checkout").
 - [ ] Scan one meal. It works.
 - [ ] Profile → Premium → **Manage subscription**: it opens the portal.

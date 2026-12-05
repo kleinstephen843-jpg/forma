@@ -7,10 +7,11 @@ const devApi = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (() => { t
 export const PREMIUM_API = devApi || LIVE_API;
 
 // month and year are the regular prices; yearIntro is what the first year costs (renews at `year`).
-export const PRICES = { month: 19.99, year: 109.99, yearIntro: 64.99 };
+export const PRICES = { month: 8, year: 109.99, yearIntro: 64.99 };
 // Flip to true once Stripe is in live mode (and set PURCHASES_ENABLED=true on the server).
 export const PURCHASES_OPEN = false;
-export const TRIAL_DAYS = 7;
+// The first month is free on both plans.
+export const TRIAL_DAYS = 30;
 
 // Paywall copy and layout live here so a future A/B test only swaps the variant name.
 // Each feature uses an icon name from ui.js. Prices always come from PRICES (never typed twice).

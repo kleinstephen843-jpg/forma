@@ -1,6 +1,6 @@
 # Turning on FORMA Premium
 
-Premium lets anyone scan meals with AI for **$19.99/month, or $109.99/year ($64.99 for the first year), with a 7-day free trial**. You need two free accounts. The steps take about 20 minutes.
+Premium lets anyone scan meals with AI for **$8/month, or $109.99/year ($64.99 for the first year), with the first month free**. You need two free accounts. The steps take about 20 minutes.
 
 Your private values (Mom's free code and the token secret) are in `Downloads\forma-private\premium-secrets.txt`. That file is **not** in GitHub. Keep it private.
 
@@ -47,7 +47,7 @@ Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just
 ## Notes
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.
-- **Costs:** each scan costs about 1–3¢ of Anthropic credit. At $19.99/month, a member scanning 3 meals a day costs you about $1–3 a month.
+- **Costs:** each scan costs about 1–3¢ of Anthropic credit. At $8/month, a member scanning 3 meals a day costs you about $1–3 a month, so heavy scanners leave a thin margin.
 
 ## 6. Turn on accounts (email-code sign-in + backup/sync)
 The app already has sign-in built in. It stays hidden ("Accounts are coming soon") until the server can send email.

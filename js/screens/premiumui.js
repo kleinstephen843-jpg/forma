@@ -15,7 +15,7 @@ const fmtDay = (ms) => (ms ? fmtDate(ymd(new Date(ms))) : '');
 export function BillingFAQ() {
   const [open, setOpen] = useState(false);
   const qa = [
-    ['How does the free trial work?', `You get ${TRIAL_DAYS} days of Premium free. We’ll email you before your trial ends, so there are no surprises.`],
+    ['How does the free trial work?', `Your first month of Premium is free (${TRIAL_DAYS} days). We’ll email you before it ends, so there are no surprises.`],
     ['How do I cancel?', 'Cancel anytime in two taps: Profile → Manage subscription. You keep Premium until the end of the period you paid for.'],
     ['What happens to my data?', 'Your workouts, food diary and photos stay on your phone. Cancelling never deletes them, and everything that is free today stays free.'],
   ];
@@ -66,15 +66,15 @@ export function Paywall({ onManual, compact = false }) {
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
     <div class="grid2 mt16">
       <button class=${'option' + (plan === 'year' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('year')}>
-        <span class="tag">Best value</span><b class="mt8">${usd(PRICES.yearIntro)} first year</b><span class="tiny">about ${usd(PRICES.yearIntro / 12)}/month, then ${usd(PRICES.year)}/year</span></button>
+        <span class="tag">First-year deal</span><b class="mt8">${usd(PRICES.yearIntro)} first year</b><span class="tiny">about ${usd(PRICES.yearIntro / 12)}/month, then ${usd(PRICES.year)}/year</span></button>
       <button class=${'option' + (plan === 'month' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('month')}>
         <span class="tag gray">Flexible</span><b class="mt8">${usd(PRICES.month)} / month</b><span class="tiny">Billed monthly</span></button>
     </div>
     ${PURCHASES_OPEN
-      ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start ${TRIAL_DAYS}-day free trial`}</button>
-        <p class="u-mb0 tiny center mt8">Free for ${TRIAL_DAYS} days, then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
+      ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start my free month`}</button>
+        <p class="u-mb0 tiny center mt8">Your first month is free (${TRIAL_DAYS} days), then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
-        <p class="u-mb0 tiny center mt8">Subscriptions open soon, with a ${TRIAL_DAYS}-day free trial. Have a code? You can unlock Premium now.</p>`}
+        <p class="u-mb0 tiny center mt8">Subscriptions open soon, with your first month free. Have a code? You can unlock Premium now.</p>`}
     <${BillingFAQ} />
     <p class="u-mb0 tiny center mt8"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
