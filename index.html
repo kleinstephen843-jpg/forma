@@ -97,7 +97,7 @@
   <script type="module" src="js/app.js"></script>
   <script>
     // Offline support in production; skipped on localhost so development edits show up immediately.
-    if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    if ('serviceWorker' in navigator && !window.Capacitor && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
       // Tell her when a newer version has taken over (only if the app was already under service-worker control).
       const hadController = !!navigator.serviceWorker.controller;

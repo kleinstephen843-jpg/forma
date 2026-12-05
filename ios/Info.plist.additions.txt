@@ -1,0 +1,12 @@
+Add these keys to ios/App/App/Info.plist after `npx cap add ios` (Xcode: App target > Info).
+The words are what Apple shows the user; keep them plain and true.
+
+NSCameraUsageDescription
+  FORMA uses the camera to scan a barcode or a photo of your meal. Nothing is taken unless you tap the button.
+
+NSPhotoLibraryUsageDescription
+  FORMA lets you pick a food or progress photo. Photos stay on your phone unless you choose otherwise.
+
+Notifications need no Info.plist key. The app asks when she turns reminders on (Local Notifications plugin).
+
+Do NOT add: location, contacts, microphone, tracking (NSUserTrackingUsageDescription). FORMA uses none of them.

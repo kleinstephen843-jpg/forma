@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, tenth firing, part 2) — Phase 22 A4
+- Added ios/ (capacitor.config.json with placeholder bundle ID, package.json, build-www.sh bundling only app files, Info.plist.additions.txt for camera/photo strings, .gitignore blocking signing files, README with exact commands and remaining code changes). index.html skips the service worker when window.Capacitor exists; sw v140.
+- Verified: tests/ioswrap.mjs passes (config sane, no secrets/signing files, bundle boots from another origin without sw.js, zero console errors). Full tests/run-all.sh was started but is very slow here (b4 alone up to 15 min); it had not finished when this run ended, so the full suite is NOT confirmed for this commit. Next run: run it first.
+- Phase 23 R1 NOT started this run (time spent on A3/A4 and the slow suite). Next: R1.
+
 ## Run — 2026-12-05 (UTC, improver, tenth firing) — Phase 22 A3
 - Wrote Part 3 of launch/IOS_PUBLISHING.md: 13-step checklist with time estimates, listing text draft, rejection reasons and replies, year-one cost, Claude-vs-you table, plus a summary at the top. Replaced launch/APP_STORE.md with a pointer.
 - Researched (read 2026-12-05): Apple screenshot specs (Dynamic Island medium 1179x2556 / 1206x2622 required; up to 10 per size) and TestFlight limits (100 internal, 10,000 external, 90-day builds). Not confirmed: app icon size, review time, cloud Mac prices from providers.

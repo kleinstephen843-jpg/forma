@@ -1,0 +1,9 @@
+{
+  "appId": "com.example.forma",
+  "appName": "FORMA",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#FAF6F0"
+  }
+}

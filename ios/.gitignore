@@ -1,0 +1,14 @@
+node_modules/
+www/
+App/Pods/
+App/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+# Signing: never commit these
+*.p12
+*.mobileprovision
+*.cer
+*.certSigningRequest
+*.p8
+.env
