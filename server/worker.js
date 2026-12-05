@@ -408,6 +408,8 @@ async function sessionAccount(env, session) {
   if (!t?.a || Date.now() - (t.iat || 0) > SESSION_DAYS * 864e5) throw new HttpError(401, 'signed_out', 'Please sign in again.');
   const acct = await env.FORMA_KV.get('acct:' + t.a, 'json');
   if (!acct) throw new HttpError(401, 'signed_out', 'Please sign in again.');
+  // A session made before the account was deleted must stay dead even if the same email signs up again.
+  if (acct.created && (t.iat || 0) < acct.created) throw new HttpError(401, 'signed_out', 'Please sign in again.');
   return { id: t.a, acct };
 }
 

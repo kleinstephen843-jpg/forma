@@ -141,3 +141,8 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 **Day 7.** Look at Home again. Note: would she open it tomorrow without being asked? What is the one thing she would change?
 **Also note any time:** a screen that went blank, a crash message, anything that lost her data, text that was hard to read in sunlight or in the dark.
 **Bring back:** the notes plus the answer to "Would you pay a few dollars a month for this? What would make it worth it?" Add what she says as new rows in the Problems table above.
+
+## B1 (2026-12-05): account server audit against the real worker (tests/account-server.mjs)
+- FIXED (worker, needs redeploy): a login session made before an account was deleted became valid again if the same email signed up again (same account id). Sessions older than the account's creation time are now refused.
+- Checked and fine: codes stored only as keyed hashes; single use; 5 wrong tries locks; 10-minute expiry; 5 sends/email/hour and 20/IP/hour; forged, tampered, empty and wrong-type sessions refused; FA1 and UF1 tokens cannot be swapped either way; stale push conflicts and keeps old data; 3 MB cap; delete wipes account, data and code.
+- Note (not a flaw): `/account/premium` accepts any valid UF1 key. A leaked key could be linked to another account; keys are private by design.

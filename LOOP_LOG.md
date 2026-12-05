@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, eleventh firing) — Phase 22 B1
+- Added tests/lib/worker-harness.mjs + tests/account-server.mjs: real server/worker.js in Node with in-memory KV and a fake mailer. Proves sign-in, wrong-code lockout, expiry, rate limits, forged/tampered sessions, UF1/FA1 never swappable, push/pull/conflict/size, delete wipes everything.
+- Flaw found and fixed: old sessions revived if the same email re-signed up after deleting. Logged in QA.md. **NEEDS MANUAL WORKER REDEPLOY** (old worker still works; sign-in stays hidden).
+- Verified: account-server.mjs passes; run-fast. sw v141.
+- Next: Phase 22 B2 (everything syncs), then Phase 23 R1. Owner items: none new.
+
 ## Run — 2026-12-05 (UTC, improver, tenth firing, part 2) — Phase 22 A4
 - Added ios/ (capacitor.config.json with placeholder bundle ID, package.json, build-www.sh bundling only app files, Info.plist.additions.txt for camera/photo strings, .gitignore blocking signing files, README with exact commands and remaining code changes). index.html skips the service worker when window.Capacitor exists; sw v140.
 - Verified: tests/ioswrap.mjs passes (config sane, no secrets/signing files, bundle boots from another origin without sw.js, zero console errors). Full tests/run-all.sh was started but is very slow here (b4 alone up to 15 min); it had not finished when this run ended, so the full suite is NOT confirmed for this commit. Next run: run it first.
