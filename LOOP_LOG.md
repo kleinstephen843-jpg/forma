@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, twelfth firing) — Phase 22 B2
+- Added tests/syncall.mjs: two real browser "phones" talk to the real server/worker.js (via the harness). Phone A holds every stored field (diary, My foods, saved meals, routines, schedule, history, activities, weights, measurements, photo notes, plan, programs, goal weight, workout notes, streak, targets, settings flags, plus an unknown future field). Phone B starts empty, signs in, and every top-level field is byte-identical.
+- Finding: the whole data document syncs (only `settings.premium` and `settings.pendingClaim` are stripped), so no field is missed and unknown future fields ride along. Device-only (documented): this phone's Premium token copy, a pending checkout, progress photo images (IndexedDB; B4 covers them). Dismissed hints DO sync (kind: she isn't re-nagged on a new phone).
+- No app code changed; sw.js bumped to v142. WebKit run not possible here (WebKit browser not installed in the container); Chromium passes, zero console errors.
+- Next: B3 (real merge), R1 (richer recipes). Owner items unchanged.
+
 ## Run — 2026-12-05 (UTC, improver, eleventh firing) — Phase 22 B1
 - Added tests/lib/worker-harness.mjs + tests/account-server.mjs: real server/worker.js in Node with in-memory KV and a fake mailer. Proves sign-in, wrong-code lockout, expiry, rate limits, forged/tampered sessions, UF1/FA1 never swappable, push/pull/conflict/size, delete wipes everything.
 - Flaw found and fixed: old sessions revived if the same email re-signed up after deleting. Logged in QA.md. **NEEDS MANUAL WORKER REDEPLOY** (old worker still works; sign-in stays hidden).
