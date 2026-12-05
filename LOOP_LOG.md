@@ -1,5 +1,12 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, ninth firing) — Phase 22 A1 + A2
+- Wrote launch/IOS_PUBLISHING.md parts 1 and 2 from Apple's guidelines, enrollment, memberships, small-business, app-privacy and Capacitor pages (each cited with date read; unconfirmed items marked 'not confirmed': PWABuilder iOS, cloud-Mac and Codemagic prices from third parties, US link-out fee status after May 2026, age-rating questionnaire, majority age by state).
+- Key finding: worker allows only the APP_URL origin, so a wrapped app would be blocked. NEEDS MANUAL WORKER REDEPLOY later (no worker change made this run).
+- Verified: docs only, no code or sw.js change, so tests not re-run. Both tasks share one file so they went in one commit.
+- Next: A3 (step-by-step, screenshot sizes: Apple lists 1179x2556 / 1206x2622 required medium size; replace APP_STORE.md pointer), then A4.
+- Owner items: none new.
+
 ## Run — 2026-12-05 (UTC, improver, eighth firing) — no-op
 No change: only [OWNER]/[REDEPLOY], launch-prep wiring and repeat rescore remain. No code changed, sw.js not bumped.
 
