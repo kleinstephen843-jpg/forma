@@ -14,6 +14,7 @@ import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
+import { RECIPES, recipeVideoUrl } from '../data/recipes.js';
 import { scanRange } from '../scantrust.js';
 import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
 import { proteinIdeas, proteinWhy, proteinHint, waterRichIdeas, lowerSaltIdeas } from '../protein.js';
@@ -332,6 +333,7 @@ const MEAL_IDEAS = buildMealIdeas(FOODS);
 function MealIdeasSheet({ date, meal, onClose }) {
   const s = useStore();
   const [slot, setSlot] = useState(meal);
+  const [open, setOpen] = useState(null);
   const list = ideasFor(MEAL_IDEAS, slot);
   const label = MEALS.find((x) => x.id === slot).label;
   const saved = (m) => (s.savedMeals || []).some((x) => x.name === m.name);
@@ -343,8 +345,29 @@ function MealIdeasSheet({ date, meal, onClose }) {
     store.update((st) => { st.savedMeals ||= []; st.savedMeals.unshift({ id: uid(), name: m.name, createdAt: Date.now(), items: m.items.map((it) => ({ ...it, source: 'meal-idea' })) }); });
     toast('Saved. Find it under Add food, then Meals');
   }
+  // "How to make it": the same sheet turns into a step-by-step recipe with a Back button.
+  const r = open && RECIPES[open.id];
+  if (open && r) {
+    return html`<${Sheet} title=${open.name} onClose=${onClose}
+        right=${html`<button class="icon-btn plain" aria-label="Back to meal ideas" onClick=${() => setOpen(null)}><${Icon} name="left" /></button>`}>
+      <div class="row" style="gap:8px;flex-wrap:wrap" id="recipe-view">
+        <span class="chip sm">⏱ ${r.time}</span><span class="chip sm">${open.protein} g protein</span><span class="chip sm">${open.calories} calories</span>
+      </div>
+      <h3 class="mt16" style="margin-bottom:8px">What you need</h3>
+      <ul style="margin:0;padding-left:22px">${r.need.map((n) => html`<li style="margin:6px 0">${n}</li>`)}</ul>
+      <h3 class="mt16" style="margin-bottom:8px">Step by step</h3>
+      <ol style="margin:0;padding-left:0;list-style:none">${r.steps.map((st, i) => html`<li class="row" style="align-items:flex-start;gap:12px;margin:0 0 14px">
+        <span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:700">${i + 1}</span>
+        <span style="font-size:1.0625rem;line-height:1.5;padding-top:3px">${st}</span></li>`)}</ol>
+      ${r.tip && html`<${Notice} kind="info">${r.tip}</${Notice}>`}
+      <a class="btn secondary block mt16" id="recipe-video" href=${recipeVideoUrl(open)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch someone make it</a>
+      <p class="tiny center" style="margin-top:6px">Opens a YouTube search in a new tab</p>
+      <button class="btn block mt12" onClick=${() => add(open)}>Add to ${label}</button>
+      <button class="btn ghost block mt8" onClick=${() => setOpen(null)}>Back to meal ideas</button>
+    </${Sheet}>`;
+  }
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
-    <p class="small">Simple meals with plenty of protein, made from foods in your list. Tap Add to put the whole meal in your diary. You can change any item afterwards.</p>
+    <p class="small">Simple meals with plenty of protein, made from foods in your list. Tap <b>How to make it</b> for easy steps, or Add to put the whole meal in your diary. You can change any item afterwards.</p>
     <div class="u-mb8 muscle-pills mt12">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} onClick=${() => setSlot(id)}>${l}</button>`)}</div>
     ${list.map((m) => html`<div class="card mt12">
       <div class="row between" style="align-items:flex-start;gap:10px">
@@ -353,6 +376,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
       </div>
       <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>
       <div class="tiny mt8">${m.hint}</div>
+      ${RECIPES[m.id] && html`<button class="btn secondary block mt12" style="min-height:48px" aria-label=${'How to make ' + m.name} onClick=${() => setOpen(m)}>👩‍🍳 How to make it · ${RECIPES[m.id].time}</button>`}
       <div class="row mt12" style="gap:10px">
         <button class="btn sm grow" onClick=${() => add(m)}>Add to ${label}</button>
         <button class="btn secondary sm" disabled=${saved(m)} aria-label=${'Save ' + m.name + ' to saved meals'} onClick=${() => save(m)}>${saved(m) ? '★ Saved' : '☆ Save'}</button>

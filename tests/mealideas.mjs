@@ -13,4 +13,13 @@ for (const m of all) {
   ok(m.hint && m.hint.length < 120, m.name + ' hint');
 }
 ok(mealTotals([{ base: { calories: 100, protein: 10, carbs: 5, fat: 2 }, qty: 1.5 }]).calories === 150, 'totals');
+// Every meal idea has a beginner-friendly recipe.
+const { RECIPES, recipeVideoUrl } = await import('../js/data/recipes.js');
+for (const m of all) {
+  const r = RECIPES[m.id];
+  ok(r && r.time && r.need.length >= 1 && r.steps.length >= 2, m.name + ' has a recipe');
+  ok(r && r.steps.every((s) => s.length > 8 && s.length < 260), m.name + ' steps are short');
+  ok(recipeVideoUrl(m).startsWith('https://www.youtube.com/results?search_query='), m.name + ' video link');
+}
+ok(Object.keys(RECIPES).every((id) => all.some((m) => m.id === id)), 'no orphan recipes');
 console.log(bad ? 'FAILED' : 'mealideas ok (' + all.length + ')'); process.exit(bad ? 1 : 0);
