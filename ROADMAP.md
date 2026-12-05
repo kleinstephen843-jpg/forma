@@ -13,6 +13,15 @@ FORMA is **not public yet**. Its only real user is the owner's mom, on her iPhon
 
 ---
 
+## 🗓️ Launch timeline (owner, 2026-12-05): MacBook arrives in January, so about one month to perfect the app
+The owner gets a MacBook by January 2027, which unlocks the iPhone App Store build. **Everything the cloud job can finish must be finished and proven by 31 December 2026**, so January is only wrapping, TestFlight and submitting.
+- **Week 1 (to Dec 12):** Phase 22 accounts core (B1 real-server tests, B2 everything syncs, B3 merge, B5 sign-in screens) and the daily streak (C1, C2). One recipe batch per run.
+- **Week 2 (to Dec 19):** rest of Phase 22 (photos in the account, verification and devices, Premium follows the account, switch-on guide, streak on the account, the full "delete the app and sign back in" test). Wrapper prep (A4) done.
+- **Week 3 (to Dec 26):** Phase 24 Premium value (W1-W6). Recipes keep growing.
+- **Week 4 (to Dec 31):** Phase 24 W7-W10, then a launch-readiness sweep: re-run every QA journey in Chromium and WebKit, fix all open `QA.md` rows, re-check `launch/IOS_PUBLISHING.md` against Apple's pages for changes, and write `launch/JANUARY.md`: the exact day-by-day steps for the owner once the Mac arrives.
+- If time is short, cut in this order: more recipe batches first, then Phase 24 W7, then W4. **Never cut accounts, sync, the streak, tests or the QA fixes.**
+- Quality over speed still applies: at most 2 Phase 22 or Phase 24 tasks per run.
+
 ## 🎯 The vision
 FORMA is **the calm, plain-spoken "get stronger at your own pace" app for women around 45-60**. It started as an app for the owner's mom, and she is still user #1. It covers the whole day in one place: a tap-the-body workout builder, guided workouts with friendly cartoon demos, a food diary with an honest AI photo scanner, and kind progress tracking.
 
@@ -534,3 +543,4 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - 2026-12-05: Recipes on autopilot (Phase 23). YouTube is the main route (a specific verified video per recipe, search link as fallback). Own AI-presenter videos are the backup only: the cloud job writes scripts to media/NEEDS_VIDEO.md and never uses paid generators; the owner's local Claude session makes them with Higgsfield within a credit cap (a 30-second clip cost 75 credits on 2026-12-05; balance was 1,200).
 - 2026-12-05: Owner asked to keep perfecting the app and make it worth paying for. Phase 24 adds Premium value (coach chat, describe-to-log, label scan, AI weekly note, adaptive plan, what-can-I-make, a Your Premium page, cost caps), all behind paused purchases and the worker, with no free feature removed. Local Claude's honest rating that day: about 8/10 as Mom's free app, about 6.5/10 as a paid product.
 - 2026-12-05: Testing speed rule (a run hung for 5 hours waiting on the full suite). Per task, run `bash tests/run-fast.sh tests/<the tests for what you changed>.mjs` (1-2 minutes) plus those same files in WebKit via `tests/run-webkit.sh <files>`. Run the slow full suite (`tests/run-all.sh`, 10+ minutes, prints progress) at most once per run, in the background with output to a file, and never wait on it for more than 15 minutes: if it has not finished, commit the task you verified with run-fast, note "full suite not finished" in the log, and stop. Never use `timeout ... | tail` on run-all, and never loop waiting for an output file with no time limit.
+- 2026-12-05: Owner gets a MacBook by January 2027. Target: all cloud-doable work done and proven by 2026-12-31; January is for the iOS wrapper build, TestFlight with Mom and App Store submission. See the Launch timeline section.
