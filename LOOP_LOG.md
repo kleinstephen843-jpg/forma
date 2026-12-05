@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, fifth firing) — no-op
+No change: only [OWNER]/[REDEPLOY], launch-prep wiring and repeat rescore remain. No code changed, sw.js not bumped.
+
 ## Run — 2026-12-05 (UTC, improver, fourth firing) — no-op
 Same state: only [OWNER]/[REDEPLOY], launch-prep wiring and repeat rescore remain. Full test run exceeded my 550s cap here (not a failure signal; earlier firings today passed). No code changed, sw.js not bumped.
 
