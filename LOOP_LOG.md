@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, tenth firing) — Phase 22 A3
+- Wrote Part 3 of launch/IOS_PUBLISHING.md: 13-step checklist with time estimates, listing text draft, rejection reasons and replies, year-one cost, Claude-vs-you table, plus a summary at the top. Replaced launch/APP_STORE.md with a pointer.
+- Researched (read 2026-12-05): Apple screenshot specs (Dynamic Island medium 1179x2556 / 1206x2622 required; up to 10 per size) and TestFlight limits (100 internal, 10,000 external, 90-day builds). Not confirmed: app icon size, review time, cloud Mac prices from providers.
+- Verified: docs only, no app code changed (no sw bump needed). Next: A4.
+
 ## Run — 2026-12-05 (UTC, improver, ninth firing) — Phase 22 A1 + A2
 - Wrote launch/IOS_PUBLISHING.md parts 1 and 2 from Apple's guidelines, enrollment, memberships, small-business, app-privacy and Capacitor pages (each cited with date read; unconfirmed items marked 'not confirmed': PWABuilder iOS, cloud-Mac and Codemagic prices from third parties, US link-out fee status after May 2026, age-rating questionnaire, majority age by state).
 - Key finding: worker allows only the APP_URL origin, so a wrapped app would be blocked. NEEDS MANUAL WORKER REDEPLOY later (no worker change made this run).

@@ -2,7 +2,14 @@
 
 *Research only. Nothing here was submitted, signed up for or paid for. All pages were read on **2026-12-05**. Every claim has a link; anything I could not confirm from a primary source says **not confirmed**. Apple's rules and the US court case move often, so re-check before you act.*
 
-> Parts 1 and 2 are below. Part 3 (step-by-step checklist, costs, and the summary at the top) is task A3 and is not written yet.
+## Summary and recommendation (read this first)
+
+- **Yes, FORMA can be approved**, if it is more than a website in a box (Guideline 4.2). Plan: wrap it with **Capacitor** and add native touches (real reminders, haptics, fully offline, camera, share sheet).
+- **Biggest risks:** (1) Mom's data does not move into the wrapper by itself and iOS can clear web-view storage, so **accounts and sync (Phase 22 B) come first**; (2) the Cloudflare worker only accepts the website's origin, so it needs a redeploy before the app can sign in; (3) money: sell Premium with Apple's In-App Purchase inside the app (Option A in 2.1) and keep Stripe on the web.
+- **Cost, year one:** $99 Apple Developer Program plus a Mac (own one, or about $25 to $150 a month to rent for the 1-2 months you need it). Roughly **$125 to $400**.
+- **Order of work:** accounts on and trusted, then wrapper, then TestFlight with Mom, then submit. About 6 to 10 weeks of calendar time, most of it waiting on you and Apple.
+
+---
 
 ---
 
@@ -112,4 +119,67 @@ Answer "No" to "Do you or your partners use data for tracking": FORMA has no adv
 
 ---
 
-*Part 3 (step-by-step checklist, timings, year-one cost, "what Claude can do / what only you can do", screenshot sizes) is task A3.*
+---
+
+## Part 3: The step-by-step
+
+Times are my estimates, not Apple's. "Wait" means waiting on a person or Apple, not work.
+
+| # | Step | Who | Time |
+|---|---|---|---|
+| 1 | **Switch accounts on** (domain, email service, worker redeploy: `server/SETUP.md`, task B8). Do this first so Mom's data has a safe home. | You | 1-2 evenings |
+| 2 | **Enroll in the Apple Developer Program** as an individual at developer.apple.com/programs (Apple Account with two-factor sign-in, legal name, card). $99 per year. | You | 30 min, then 1-2 days wait ([enrollment](https://developer.apple.com/support/enrollment/), read 2026-12-05) |
+| 3 | **Get a Mac** (borrow, buy, or rent a cloud Mac by the month; prices in 1.4, not confirmed against providers). Install Xcode from the Mac App Store. | You | 1-3 hours |
+| 4 | **Create the bundle ID** in the Developer portal (for example `com.yourname.forma`; the name is permanent, pick it once) and the app record in App Store Connect. | You (Claude writes the exact fields) | 30 min |
+| 5 | **Build the wrapper project** (task A4 prepares `ios/` and the commands). Add the camera and notification permission texts. | Claude prepares, you run it on the Mac | 1-3 hours on the Mac |
+| 6 | **Add the native touches** from 1.2 (reminders, haptics, offline bundle, camera, share) and the worker origin change; re-test every screen in the simulator and on your own phone. | Claude writes, you test | 1-2 weeks of runs |
+| 7 | **In-App Purchase** for Premium (Option A in 2.1): create the subscription in App Store Connect, build the StoreKit purchase and the worker's receipt check, "Restore purchases". | Claude writes, you set up the product | 1-2 weeks |
+| 8 | **Icon and launch screen.** Icon: Apple's rule is a square image with no transparency; the exact required size is **not confirmed** (the icon page was not read), so read [Add an app icon](https://developer.apple.com/help/app-store-connect/manage-app-information/add-an-app-icon) when you reach this step. The 512 and 180 pixel icons in `icons/` are the starting art. | Claude | 1-2 hours |
+| 9 | **Screenshots.** Required: at least one set for the **Dynamic Island (medium)** class: **1179 × 2556 or 1206 × 2622** pixels (portrait); optional larger and smaller classes exist; up to 10 per size; JPEG or PNG; no transparency. Large-class sizes (1260 × 2736, 1290 × 2796, 1320 × 2868) are optional. An iPhone Duo set becomes required from April 2027 for apps built with iOS 27.1 SDK or later (not confirmed to apply to FORMA). Source: [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications), read 2026-12-05. Plan 6 to 8 screens: Home, today's workout, meal ideas, scan, progress, streak. | Claude makes them from the app | 2-3 hours |
+| 10 | **Listing text** (draft below), privacy policy link, App Privacy answers (2.3), age rating questionnaire, support link, review notes, reviewer demo path (2.2). | You paste, Claude drafts | 1-2 hours |
+| 11 | **TestFlight with Mom.** Upload the build from Xcode, add her as a tester. Up to 100 internal testers (people on your App Store Connect team) and up to 10,000 external; builds last 90 days; the first build for external testers goes to a short Beta App Review ([TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview), read 2026-12-05). Mom can be invited as an external tester by email. | You | 1-3 days wait, 1-2 weeks of her using it |
+| 12 | **Submit for review.** Apple publishes no fixed time; **not confirmed**, plan for a few days and for one round of fixes. | You | 1-7 days wait |
+| 13 | **Release** (manual release is safest) and tell Mom's friends. | You | 10 min |
+
+**Total calendar time: about 6 to 10 weeks** if you do one step a week; about 3 weeks if you push.
+
+### Listing text draft (FORMA's voice, wellness wording only)
+
+- **Name:** FORMA
+- **Subtitle (30 characters):** Walk, lift and eat well
+- **Description:** FORMA is a gentle fitness and food companion made for women 45 and up. Pick a simple plan, follow short workouts with video help, log what you eat in a few taps, and see your progress at your own pace. No shame, no hype, no counting every crumb. Everything works without a signal. Make a free account if you want your information safe on any phone. Premium adds the meal photo scan. FORMA gives general wellness guidance and is not medical advice; check with your doctor before starting an exercise or eating plan.
+- **Keywords (100 characters):** walking,strength,workout,meal ideas,protein,over 50,menopause-friendly,habit,streak,gentle fitness
+- **Privacy answers:** see the table in 2.3.
+
+### Common rejection reasons and what to reply
+
+| Reason | Reply or fix |
+|---|---|
+| 4.2 Minimum functionality ("just a website") | Point to the native features: offline use, reminders, haptics, camera and barcode scan, share sheet. Add one more native touch if still refused. |
+| 3.1.1 Digital purchase outside IAP | Premium is sold with In-App Purchase in the app; no outside links. |
+| 5.1.1(v) Account deletion | Show where it is (Profile, Account, Delete) in the review notes. |
+| 2.1 Needs a working login | Say the app works with no account; give the demo path (2.2). |
+| 5.1.2(i) AI data | The one-time notice before the first scan. |
+| 1.4.1 Health accuracy | Estimates are labelled as estimates; no diagnosis. |
+| Crash or blank screen | Test on a real phone with airplane mode on before submitting. |
+
+### Year-one cost
+
+| Item | Cost |
+|---|---|
+| Apple Developer Program | $99 |
+| Mac | $0 if borrowed; a cloud Mac is about $25 to $150 a month for 1 to 3 months (third-party prices, **not confirmed**) |
+| Domain and email for accounts | See `server/SETUP.md` (task B8 will price it) |
+| Apple's commission | 15% of app sales (Small Business Program), 10% on subscriptions after their first year ([2.1](#21-subscriptions-for-digital-features)) |
+| **Year one, excluding the domain** | **about $125 to $550** |
+
+### What Claude can do for you, and what only you can do
+
+| Claude can | Only you can |
+|---|---|
+| Write and test all the code, the `ios/` folder and its commands | Enroll, pay and accept Apple's agreements (your legal name, your card) |
+| Draft listing text, screenshots, review notes, privacy and terms pages | Sign in to App Store Connect and Xcode on a Mac |
+| Check the app at phone size in light, dark and large text | Install on a real phone and TestFlight it with Mom |
+| Prepare the worker changes and tests | Deploy the worker and set its secrets; buy the domain |
+| Re-read Apple's pages and flag changes | Answer Apple's questionnaires truthfully and press Submit |
+
