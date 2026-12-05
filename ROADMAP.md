@@ -28,10 +28,9 @@ FORMA wins on **trust, simplicity and warmth.**
 ## 💵 The money math (be honest about it)
 - **Prices are the owner's decision. Never change them:**
   - $8/month (changed by the owner 2026-12-05; was $19.99)
-  - $109.99/year
-  - $64.99 for the first year
+  - $64.99/year, the same every year (changed by the owner 2026-12-05; was $109.99 with a $64.99 first year)
   - first month free (30-day trial) on both plans
-- After Stripe fees, **$100K/month ≈ 11,300 yearly subscribers or ≈ 13,400 monthly subscribers at $8** (in practice a mix). At $8 a member who scans 3 meals a day costs $1–3 a month in AI fees, so watch the margin.
+- After Stripe fees, **$100K/month ≈ 19,100 yearly subscribers at $64.99 or ≈ 13,400 monthly subscribers at $8** (in practice a mix). A member who scans 3 meals a day costs $1–3 a month in AI fees, so watch the margin.
 - **Reality check:** only about 5% of Health & Fitness apps make even $10K in total in their first 2 years.
 - **Milestones:** first 100 paying → 1,000 paying (about $9K/mo) → 5,000 → 11,000+.
 - What the "$100K/month app" founders actually did:
@@ -483,3 +482,4 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - [x] Item 10: add a speed test that fails if first load exceeds the size logged in Phase 10. (done 2026-12-04: tests/size.mjs budgets the service-worker shell, 73 files / 651 KB now vs limits 90 files / 800 KB / 700 KB JS; time is already tested by tests/b8.mjs)
 - 2026-12-05: Owner request: accounts people can trust (email sign-in, verification, data and Premium follow the account), a strict daily streak (open the app each day; a missed day restarts it) and deep research on iOS publishing. All in Phase 22. Email code is the verification; phone/SMS is researched and built behind a flag only. The strict streak is the owner's choice and sits beside the gentle 'showed up' card.
 - 2026-12-05: Owner changed pricing: $8/month (was $19.99), yearly unchanged ($109.99, $64.99 first year), first month free on both plans (TRIAL_DAYS 30 in js/config.js and server/worker.js). After year one the yearly plan costs more per year than monthly ($109.99 vs $96), so the yearly card is tagged 'First-year deal', not 'Best value'. Worker needs a redeploy before purchases open.
+- 2026-12-05: Owner simplified yearly to a flat $64.99 every year (no first-year discount; PRICES.yearIntro and the worker's intro coupon are gone). Yearly is 'Best value' again (about $5.42/month vs $8).

@@ -6,8 +6,8 @@ const LIVE_API = 'https://forma-premium.kleinstephen843.workers.dev';
 const devApi = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (() => { try { return localStorage.getItem('unfold:devApi'); } catch { return null; } })() : null;
 export const PREMIUM_API = devApi || LIVE_API;
 
-// month and year are the regular prices; yearIntro is what the first year costs (renews at `year`).
-export const PRICES = { month: 8, year: 109.99, yearIntro: 64.99 };
+// month and year are the prices. Yearly is the same every year (no first-year discount any more).
+export const PRICES = { month: 8, year: 64.99 };
 // Flip to true once Stripe is in live mode (and set PURCHASES_ENABLED=true on the server).
 export const PURCHASES_OPEN = false;
 // The first month is free on both plans.

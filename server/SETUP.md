@@ -1,6 +1,6 @@
 # Turning on FORMA Premium
 
-Premium lets anyone scan meals with AI for **$8/month, or $109.99/year ($64.99 for the first year), with the first month free**. You need two free accounts. The steps take about 20 minutes.
+Premium lets anyone scan meals with AI for **$8/month, or $64.99/year, with the first month free**. You need two free accounts. The steps take about 20 minutes.
 
 Your private values (Mom's free code and the token secret) are in `Downloads\forma-private\premium-secrets.txt`. That file is **not** in GitHub. Keep it private.
 

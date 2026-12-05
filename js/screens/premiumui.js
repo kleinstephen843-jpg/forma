@@ -66,13 +66,13 @@ export function Paywall({ onManual, compact = false }) {
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
     <div class="grid2 mt16">
       <button class=${'option' + (plan === 'year' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('year')}>
-        <span class="tag">First-year deal</span><b class="mt8">${usd(PRICES.yearIntro)} first year</b><span class="tiny">about ${usd(PRICES.yearIntro / 12)}/month, then ${usd(PRICES.year)}/year</span></button>
+        <span class="tag">Best value</span><b class="mt8">${usd(PRICES.year)} / year</b><span class="tiny">about ${usd(PRICES.year / 12)}/month, billed yearly</span></button>
       <button class=${'option' + (plan === 'month' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('month')}>
         <span class="tag gray">Flexible</span><b class="mt8">${usd(PRICES.month)} / month</b><span class="tiny">Billed monthly</span></button>
     </div>
     ${PURCHASES_OPEN
       ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start my free month`}</button>
-        <p class="u-mb0 tiny center mt8">Your first month is free (${TRIAL_DAYS} days), then ${plan === 'year' ? `${usd(PRICES.yearIntro)} for your first year, renewing at ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
+        <p class="u-mb0 tiny center mt8">Your first month is free (${TRIAL_DAYS} days), then ${plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
         <p class="u-mb0 tiny center mt8">Subscriptions open soon, with your first month free. Have a code? You can unlock Premium now.</p>`}
     <${BillingFAQ} />
@@ -124,7 +124,7 @@ export function PremiumPanel() {
     <div class="row between"><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span class="u-fs1875">✨</span></div>
     <div class="small mt8">
       ${p.status === 'free' && 'You have full Premium access with a private code.'}
-      ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then ${p.plan === 'year' ? `${usd(PRICES.yearIntro)} for the first year, then ${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}.`}`}
+      ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then ${p.plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}.`}`}
       ${p.status === 'active' && (p.cancelAtPeriodEnd ? `Canceled. Access until ${fmtDay(p.renews)}.` : `Renews ${fmtDay(p.renews)}.`)}
     </div>
     ${p.status !== 'free' && html`<button class="btn secondary block mt12" disabled=${busy} onClick=${async () => { setBusy(true); try { await openPortal(); } catch (e) { toast(e.message, 'error'); setBusy(false); } }}>
