@@ -14,7 +14,8 @@ import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
-import { RECIPES, recipeVideoUrl } from '../data/recipes.js';
+import { RECIPES } from '../data/recipes.js';
+import { RecipeView } from './recipeview.js';
 import { scanRange } from '../scantrust.js';
 import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
 import { proteinIdeas, proteinWhy, proteinHint, waterRichIdeas, lowerSaltIdeas } from '../protein.js';
@@ -346,24 +347,10 @@ function MealIdeasSheet({ date, meal, onClose }) {
     toast('Saved. Find it under Add food, then Meals');
   }
   // "How to make it": the same sheet turns into a step-by-step recipe with a Back button.
-  const r = open && RECIPES[open.id];
-  if (open && r) {
+  if (open && RECIPES[open.id]) {
     return html`<${Sheet} title=${open.name} onClose=${onClose}
         right=${html`<button class="icon-btn plain" aria-label="Back to meal ideas" onClick=${() => setOpen(null)}><${Icon} name="left" /></button>`}>
-      <div class="row" style="gap:8px;flex-wrap:wrap" id="recipe-view">
-        <span class="chip sm">⏱ ${r.time}</span><span class="chip sm">${open.protein} g protein</span><span class="chip sm">${open.calories} calories</span>
-      </div>
-      <h3 class="mt16" style="margin-bottom:8px">What you need</h3>
-      <ul style="margin:0;padding-left:22px">${r.need.map((n) => html`<li style="margin:6px 0">${n}</li>`)}</ul>
-      <h3 class="mt16" style="margin-bottom:8px">Step by step</h3>
-      <ol style="margin:0;padding-left:0;list-style:none">${r.steps.map((st, i) => html`<li class="row" style="align-items:flex-start;gap:12px;margin:0 0 14px">
-        <span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:700">${i + 1}</span>
-        <span style="font-size:1.0625rem;line-height:1.5;padding-top:3px">${st}</span></li>`)}</ol>
-      ${r.tip && html`<${Notice} kind="info">${r.tip}</${Notice}>`}
-      <a class="btn secondary block mt16" id="recipe-video" href=${recipeVideoUrl(open)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch someone make it</a>
-      <p class="tiny center" style="margin-top:6px">Opens a YouTube search in a new tab</p>
-      <button class="btn block mt12" onClick=${() => add(open)}>Add to ${label}</button>
-      <button class="btn ghost block mt8" onClick=${() => setOpen(null)}>Back to meal ideas</button>
+      <${RecipeView} meal=${open} label=${label} onAdd=${() => add(open)} onBack=${() => setOpen(null)} />
     </${Sheet}>`;
   }
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>

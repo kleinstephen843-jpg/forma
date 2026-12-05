@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver, twelfth firing, second task) — Phase 23 R1 (parts 1-3)
+- New js/screens/recipeview.js (moved out of nutrition.js): recipe view with `video: {id,title,channel,minutes}` ("Watch: title · channel · n min", ids validated, never throws), `video: {file}` (inline, playsinline, preload none, path must be media/recipes/*), old search words still work; optional serves, amounts, before, swaps, mistakes, keep sections; **Cook mode** (one big step at a time, Back/Next, screen kept awake, a countdown timer button on any step that names minutes/seconds, chime if Sounds on).
+- tests/recipeview.mjs (pure + UI, light and dark) passes; looked at 390x844 light/dark and 160% text (no sideways scroll; fixed a shrinking video icon). sw.js: recipeview.js in SHELL, /media/recipes/ left to the browser, VERSION v143.
+- Not done: R1 part 4 (How to make it on saved meals/diary items) and offline caching of video files: added as R1b. No recipe data changed yet, so no video ids stored this run (R2 does that).
+- WebKit not installed in this container; full suite not run this run.
+
 ## Run — 2026-12-05 (UTC, improver, twelfth firing) — Phase 22 B2
 - Added tests/syncall.mjs: two real browser "phones" talk to the real server/worker.js (via the harness). Phone A holds every stored field (diary, My foods, saved meals, routines, schedule, history, activities, weights, measurements, photo notes, plan, programs, goal weight, workout notes, streak, targets, settings flags, plus an unknown future field). Phone B starts empty, signs in, and every top-level field is byte-identical.
 - Finding: the whole data document syncs (only `settings.premium` and `settings.pendingClaim` are stripped), so no field is missed and unknown future fields ride along. Device-only (documented): this phone's Premium token copy, a pending checkout, progress photo images (IndexedDB; B4 covers them). Dismissed hints DO sync (kind: she isn't re-nagged on a new phone).

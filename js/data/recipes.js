@@ -86,8 +86,37 @@ export const RECIPES = {
     steps: ['Shake the bottle well and open it.', 'Peel the banana and enjoy both.'] },
 };
 
-/** YouTube search for a real person making it (same idea as the workout videos). */
-export function recipeVideoUrl(meal) {
-  const words = (RECIPES[meal.id] && RECIPES[meal.id].video) || `how to make ${meal.name} easy for beginners`;
-  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(words);
+// Optional richer fields a recipe may carry (all optional; old recipes keep working):
+//   serves: '1 person', amounts: ['3 eggs', ...] (exact amounts, same order as need), before: [2-3 "before you start" lines],
+//   swaps: ['No X? Use Y.'], mistakes: [{ wrong, fix }], keep: 'How to store and reheat it safely.',
+//   video: 'search words' (old) | { id, title, channel, minutes } (one exact YouTube video) | { file: 'media/recipes/b1.mp4', poster? } (plays inline)
+
+const YT_ID = /^[A-Za-z0-9_-]{11}$/;
+const cleanStr = (x, n) => String(x ?? '').replace(/[<>]/g, '').trim().slice(0, n);
+
+/** What the Watch button should do for this meal: { kind: 'video'|'file'|'search', url, label, note }. Never throws. */
+export function recipeVideo(meal) {
+  const r = RECIPES[meal.id]; const v = r && r.video;
+  if (v && typeof v === 'object' && typeof v.file === 'string' && /^media\/recipes\/[\w.-]+\.(mp4|m4v|mov)$/.test(v.file)) {
+    return { kind: 'file', url: v.file, poster: typeof v.poster === 'string' && /^media\/recipes\/[\w.-]+\.(jpg|jpeg|png|webp)$/.test(v.poster) ? v.poster : '', label: 'Watch how it is made', note: '' };
+  }
+  if (v && typeof v === 'object' && YT_ID.test(String(v.id || ''))) {
+    const min = Math.round(Number(v.minutes));
+    const label = 'Watch: ' + cleanStr(v.title, 80) + (v.channel ? ' · ' + cleanStr(v.channel, 40) : '') + (min > 0 ? ` · ${min} min` : '');
+    return { kind: 'video', url: 'https://www.youtube.com/watch?v=' + v.id, label, note: 'Opens this video on YouTube in a new tab' };
+  }
+  const words = (typeof v === 'string' && v) || `how to make ${meal.name} easy for beginners`;
+  return { kind: 'search', url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(words), label: 'Watch someone make it', note: 'Opens a YouTube search in a new tab' };
+}
+
+/** Old name kept for callers and tests: the link the Watch button opens. */
+export function recipeVideoUrl(meal) { return recipeVideo(meal).url; }
+
+/** If a step names a time ("for 10 minutes", "2 to 3 minutes", "30 seconds"), the seconds to count down (the larger number); else 0. */
+export function stepSeconds(step) {
+  const m = /(\d+)(?:\s*(?:to|-|–)\s*(\d+))?\s*(minutes?|mins?|seconds?|secs?)\b/i.exec(String(step));
+  if (!m) return 0;
+  const n = Math.max(Number(m[1]), Number(m[2] || 0));
+  const sec = /^s/i.test(m[3]) ? n : n * 60;
+  return sec >= 10 && sec <= 3 * 3600 ? sec : 0;
 }
