@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-05 (UTC, improver) — health check
+Only [OWNER]/[REDEPLOY] tasks, launch-prep wiring and the repeat rescore remain (feature freeze, no new real-user evidence). Full tests/run-all.sh: ALL PASS. No code changed, sw.js not bumped. Owner items unchanged.
+
 ## Run — 2026-12-04 (UTC, improver) — health check
 No unchecked tasks except [OWNER]/[REDEPLOY] and the repeat rescore (scores unchanged: no new real-user evidence since the twelfth). Full tests/run-all.sh: ALL PASS. No code changed, sw.js not bumped. Owner items unchanged (Mom's week, real-iPhone list, server redeploy, go-live).
 
