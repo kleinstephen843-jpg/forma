@@ -2,7 +2,7 @@ import { buildMealIdeas, ideasFor, mealTotals, SLOTS, FILTERS, filterIdeas } fro
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const all = buildMealIdeas(FOODS);
-ok(all.length === 62, 'all 62 ideas resolve, got ' + all.length);
+ok(all.length === 70, 'all 70 ideas resolve, got ' + all.length);
 ok(new Set(all.map((m) => m.id)).size === all.length, 'unique ids');
 for (const [slot] of SLOTS) ok(ideasFor(all, slot).length >= 4, 'enough ' + slot);
 for (const m of all) {
@@ -33,9 +33,13 @@ for (const m of all) {
   if (m.tags.includes('nocook')) ok(!m.tags.includes('onepan'), m.id + ' no-cook is not one-pan');
 }
 ok(filterIdeas(all, { slot: 'breakfast' }).length === 16, '16 breakfasts');
-ok(filterIdeas(all, { slot: 'lunch' }).length === 16, '16 lunches (R5)');
-ok(filterIdeas(all, { slot: 'dinner' }).length === 16, '16 dinners (R6)');
+ok(filterIdeas(all, { slot: 'lunch' }).length === 20, '20 lunches (R5, R8)');
+ok(filterIdeas(all, { slot: 'dinner' }).length === 20, '20 dinners (R6, R8)');
 ok(filterIdeas(all, { slot: 'snacks' }).length === 14, '14 snacks (R7)');
+// R8: the Budget filter shows the 8 pantry meals, all with real protein.
+{ const bud = all.filter((m) => m.tags.includes('budget')); ok(bud.length === 8 && bud.every((m) => m.protein >= 20 && /^(l1[7-9]|l20|d1[7-9]|d20)$/.test(m.id)), 'R8: 8 budget meals: ' + bud.map((m) => m.id + ' ' + m.protein + 'g').join(', '));
+  ok(filterIdeas(all, { slot: 'dinner', tags: ['budget', 'veg'] }).map((m) => m.id).join() === 'd17,d19,d20', 'Budget plus Vegetarian dinners');
+  ok(FILTERS.some(([id, l]) => id === 'budget' && l === 'Budget'), 'Budget chip exists'); }
 ok(filterIdeas(all, { slot: 'snacks', query: 'yogurt' }).filter((m) => ['s11', 's13', 's14'].includes(m.id)).length === 3, 'R7 yogurt snacks are found by search');
 for (const id of ['s7', 's8', 's9', 's10', 's11', 's12', 's13', 's14']) { const m = all.find((x) => x.id === id); ok(m && m.protein >= 9 && m.calories <= 330, id + ' is a real snack with protein: ' + (m && m.calories + ' cal, ' + m.protein + ' g')); }
 ok(filterIdeas(all, { slot: 'dinner', query: 'stir-fry' }).filter((m) => ['d11', 'd16'].includes(m.id)).length === 2, 'R6 stir-fries are found by search');

@@ -1,11 +1,11 @@
-// Simple meal ideas: about 54 easy, high-protein meals built from foods already in the database.
+// Simple meal ideas: about 70 easy, high-protein meals built from foods already in the database.
 // Pure helpers (no UI). Tested in tests/mealideas.mjs.
 import { IDEAS, TAGS } from './data/recipes-ideas.js';
 
 // Browse filters for the Meal ideas sheet. quick: ready in 10 minutes or less of work (the first number in the recipe's time);
 // nocook: no stove, oven or microwave; veg: no meat or fish; onepan: all the cooking happens in one pan, pot, tray or bowl
-// (a toaster or a microwave rice pouch does not count as a second pan). tests/mealideas.mjs checks quick and nocook against the recipe times.
-export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan']];
+// (a toaster or a microwave rice pouch does not count as a second pan); budget: pantry and frozen staples. tests/mealideas.mjs checks quick and nocook against the recipe times.
+export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan'], ['budget', 'Budget']];
 
 export const SLOTS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snacks', 'Snacks']];
 

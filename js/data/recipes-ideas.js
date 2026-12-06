@@ -34,6 +34,10 @@ export const IDEAS = [
   ['l14', 'lunch', 'Open tuna melt', 'Tuna and melted cheese on toast, hot from the oven.', [['Bread, multigrain / Dave\'s Killer', 2], ['Tuna, canned in water', 1], ['Mayonnaise, light', 1], ['Cheddar cheese', 1], ['Celery', 0.5], ['Tomato, raw', 0.5]]],
   ['l15', 'lunch', 'Chicken Caesar wrap', 'Chicken, crisp lettuce and parmesan rolled up. No cooking.', [['Wrap, whole wheat (10")', 1], ['Chicken breast, rotisserie, no skin', 1], ['Lettuce, romaine', 1], ['Parmesan, grated', 1], ['Salad dressing, Caesar', 0.5]]],
   ['l16', 'lunch', 'Cobb salad', 'A big salad in tidy stripes: chicken, egg, avocado and turkey bacon.', [['Lettuce, romaine', 1], ['Chicken breast, rotisserie, no skin', 1], ['Egg, hard-boiled', 0.5], ['Avocado', 1], ['Cherry tomatoes', 0.5], ['Turkey bacon', 1], ['Salad dressing, vinaigrette', 1]]],
+  ['l17', 'lunch', 'Egg fried rice with vegetables', 'Leftover rice, two eggs and a handful of frozen vegetables. One pan, very little money.', [['White rice, cooked', 1], ['Egg, large (boiled or poached)', 2], ['Frozen mixed vegetables', 0.5], ['Soy sauce', 1], ['Vegetable / canola oil', 0.5]]],
+  ['l18', 'lunch', 'Tuna pasta salad with peas', 'A can of tuna, pasta and frozen peas in a light creamy dressing.', [['Pasta, cooked', 1], ['Tuna, canned in water', 1], ['Peas, green, cooked', 1], ['Mayonnaise', 1], ['Greek yogurt, plain nonfat', 0.33], ['Lemon juice', 0.5]]],
+  ['l19', 'lunch', 'Black bean and rice bowl', 'Canned beans, corn and rice, warmed in the microwave with salsa and cheese.', [['Canned black beans, drained', 1.5], ['White rice, cooked', 0.75], ['Corn, canned', 1], ['Salsa', 1], ['Cheddar cheese', 0.5]]],
+  ['l20', 'lunch', 'Chickpea and tomato stew', 'Two cans and some frozen spinach make a warm, filling bowl. Toast for dipping.', [['Canned chickpeas, drained', 2], ['Canned diced tomatoes', 2], ['Spinach, cooked', 1], ['Onion, raw', 0.5], ['Olive oil', 0.5], ['Toast, whole wheat', 1]]],
   ['d1', 'dinner', 'Baked salmon, sweet potato and broccoli', 'One tray in the oven, about 20 minutes.', [['Salmon, baked', 1], ['Sweet potato, baked', 1], ['Broccoli, cooked', 1]]],
   ['d2', 'dinner', 'Chicken, brown rice and green beans', 'Simple and balanced.', [['Chicken breast, baked', 0.75], ['Brown rice, cooked', 1], ['Green beans', 1]]],
   ['d3', 'dinner', 'Turkey burger with a side salad', 'No bun needed, or use a whole wheat one.', [['Turkey burger', 1], ['Mixed salad greens', 2], ['Salad dressing, vinaigrette', 1], ['Sweet potato, baked', 1]]],
@@ -50,6 +54,10 @@ export const IDEAS = [
   ['d14', 'dinner', 'Sheet-pan shrimp fajitas', 'Shrimp, peppers and onion roasted on a tray, then wrapped in warm tortillas.', [['Shrimp, cooked', 1], ['Bell pepper, raw', 1], ['Onion, raw', 1], ['Olive oil', 0.67], ['Tortilla, flour (8")', 2], ['Salsa', 1], ['Avocado', 0.5]]],
   ['d15', 'dinner', 'One-pot turkey spaghetti', 'The pasta cooks right in the sauce, so there is one pot and no draining.', [['Ground turkey, cooked', 0.75], ['Pasta, whole wheat, cooked', 1], ['Jarred marinara sauce', 1.5], ['Spinach, raw', 0.5], ['Parmesan, grated', 1], ['Olive oil', 0.33]]],
   ['d16', 'dinner', 'Beef and vegetable stir-fry', 'Lean ground beef and a bag of frozen vegetables, over rice in 20 minutes.', [['Ground beef 90% lean, cooked', 0.75], ['Frozen stir-fry vegetables', 1.5], ['White rice, cooked', 0.75], ['Soy sauce', 1], ['Vegetable / canola oil', 0.33]]],
+  ['d17', 'dinner', 'Pasta with white beans and spinach', 'Pasta, a can of beans and frozen spinach, with Parmesan on top.', [['Pasta, whole wheat, cooked', 1.5], ['Canned white beans, drained', 1], ['Spinach, cooked', 1], ['Olive oil', 0.5], ['Parmesan, grated', 1]]],
+  ['d18', 'dinner', 'Salmon patties with vegetables', 'A can of salmon, an egg and oats make two golden patties.', [['Canned salmon, drained', 1.5], ['Egg, large (boiled or poached)', 1], ['Oats, rolled, dry', 0.5], ['Olive oil', 0.5], ['Frozen mixed vegetables', 1]]],
+  ['d19', 'dinner', 'Two-bean chili with rice', 'Canned beans and tomatoes simmer into a thick chili. Freezes well.', [['Kidney beans', 1.5], ['Canned black beans, drained', 1], ['Canned diced tomatoes', 2], ['Onion, raw', 0.5], ['Olive oil', 0.33], ['White rice, cooked', 0.5]]],
+  ['d20', 'dinner', 'Eggs in tomato sauce with toast', 'Three eggs cooked gently in a jar of pasta sauce. One pan, 15 minutes.', [['Egg, large (boiled or poached)', 3], ['Jarred marinara sauce', 2], ['Olive oil', 0.33], ['Toast, whole wheat', 2]]],
   ['s1', 'snacks', 'Apple and peanut butter', 'The classic.', [['Apple slices with peanut butter', 1]]],
   ['s2', 'snacks', 'Cheese and whole grain crackers', 'A little cheese, a little crunch.', [['String cheese', 2], ['Whole grain crackers', 1]]],
   ['s3', 'snacks', 'Greek yogurt and a handful of almonds', 'Cool, creamy and crunchy.', [['Greek yogurt, plain nonfat', 1], ['Almonds', 0.5]]],
@@ -66,14 +74,17 @@ export const IDEAS = [
   ['s14', 'snacks', 'Warm cinnamon apple with yogurt', 'A warm dessert from the microwave, a little like apple pie.', [['Apple', 1], ['Greek yogurt, plain nonfat', 1], ['Walnuts', 0.25], ['Honey', 0.33]]],
 ];
 
-// quick: 10 minutes or less of work; nocook: no stove, oven or microwave; veg: no meat or fish; onepan: one pan, pot, tray or bowl.
+// quick: 10 minutes or less of work; nocook: no stove, oven or microwave; veg: no meat or fish; onepan: one pan, pot, tray or bowl;
+// budget: built from pantry and frozen staples (beans, eggs, canned fish, frozen vegetables, rice, pasta).
 export const TAGS = {
   b1: 'quick nocook veg', b2: 'quick veg onepan', b3: 'quick veg onepan', b4: 'quick nocook veg', b5: 'veg onepan', b6: 'quick veg', b7: 'quick veg onepan', b8: 'quick nocook veg',
   b9: 'quick nocook veg', b10: 'veg onepan', b11: 'veg onepan', b12: 'veg onepan', b13: 'quick veg onepan', b14: 'veg onepan', b15: 'quick veg', b16: 'onepan',
   l1: 'onepan', l2: 'quick nocook', l3: 'quick nocook', l4: 'quick veg onepan', l5: 'veg onepan', l6: 'veg onepan', l7: 'quick nocook', l8: 'quick nocook veg',
   l9: 'onepan', l10: 'quick nocook', l11: 'quick nocook', l12: 'onepan', l13: 'quick veg onepan', l14: 'onepan', l15: 'quick nocook', l16: '',
+  l17: 'veg onepan budget', l18: 'budget', l19: 'quick veg onepan budget', l20: 'veg onepan budget',
   d1: 'onepan', d2: '', d3: 'onepan', d4: 'onepan', d5: 'onepan', d6: 'onepan', d7: 'veg onepan', d8: '',
   d9: 'onepan', d10: 'onepan', d11: 'onepan', d12: 'onepan', d13: 'onepan', d14: 'onepan', d15: 'onepan', d16: 'onepan',
+  d17: 'veg onepan budget', d18: 'budget', d19: 'veg onepan budget', d20: 'veg onepan budget',
   s1: 'quick nocook veg', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan', s5: 'quick veg onepan', s6: 'quick nocook veg',
   s7: 'quick nocook veg', s8: 'quick nocook', s9: 'quick nocook', s10: 'veg onepan', s11: 'quick nocook veg', s12: 'quick nocook veg', s13: 'quick nocook veg', s14: 'quick veg onepan',
 };

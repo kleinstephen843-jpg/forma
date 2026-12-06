@@ -2,6 +2,22 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 19:58 UTC - Phase 23 R8: 8 budget meals
+**Task:** 8 budget meals built from pantry and frozen staples, tagged "Budget", each with a full beginner recipe and a checked video.
+
+**What changed**
+- Four new lunches: Egg fried rice with vegetables, Tuna pasta salad with peas, Black bean and rice bowl, Chickpea and tomato stew.
+- Four new dinners: Pasta with white beans and spinach, Salmon patties with vegetables, Two-bean chili with rice, Eggs in tomato sauce with toast.
+- The app now has 70 meal ideas. Every one of the new meals is built from foods already in the food list, so the calories and protein are real (20 to 44 g protein each). No new foods were needed.
+- A new "Budget" button sits beside "10 minutes", "No cooking", "Vegetarian" and "One pan" on the Meal ideas sheet. For now it shows only these 8 meals; older meals that are also cheap can be tagged in the R11 quality pass.
+- Every step was written from scratch for a beginner, with the safety points that matter here: cooked rice goes in the fridge within an hour and is not reheated twice, eggs are cooked until the whites are solid, canned food is never stored in the open can.
+- Videos: all 8 ids were found with a web search limited to youtube.com and confirmed live with YouTube's oEmbed address (title and channel came back for each). Lengths could not be confirmed, so none are shown. Nobody has watched them yet; they were chosen by title and channel (Nick's Kitchen, Spain on a Fork, The Duchez Kitchen, Cooking With Noor, SNAP4CT, Inspired Taste, Life as RuDi, Simple Cozy Cooking).
+- Files: `js/data/recipes-more.js`, `js/data/recipes-ideas.js`, `js/mealideas.js`, new `tests/budget.mjs`, counts updated in five older tests, `sw.js` VERSION forma-v189 (Lane A took v188 at the same time).
+
+**Checked:** looked at the Meal ideas sheet with the new button and the salmon patties recipe at 390x844 in light, dark and 160% text (the five buttons wrap cleanly onto a third row at 160%). `bash tests/run-fast.sh` with budget, lunches, dinners, snacks, mealart, mealplan, mealsearch, fridge, size, offline and a11y printed FAST PASS.
+
+**Next:** R9 (8 vegetarian and 4 dairy-free meals, and her eating style puts matching ideas first).
+
 ## 2026-12-06 19:10 UTC - Run summary (scheduled run, started 18:32 UTC)
 - **Finished and pushed:** R7 (8 new snacks and simple desserts, now 62 meal ideas) and LB4 part 1 (first-time walk-through of the five main tabs: 11 findings in `QA.md`, 4 fixed). Details in the two entries below. The app is at forma-v187.
 - **LB5 IS BLOCKED IN THE CLOUD (not a failure of the app):** LB5 needs the iPhone Safari engine (WebKit). It is not installed in Lane B's cloud box, and the download was refused: the box's network rules do not allow `cdn.playwright.dev` or `playwright.download.prss.microsoft.com`. I did not try to get around that. Lane A's cloud box does have WebKit (its note in `QA.md`, 2026-12-06), so the simplest fix is one of: (a) Nick adds those two sites to the allowed sites of this project's cloud environment, or (b) the owner lets Lane A run `bash tests/run-webkit.sh` and log the result. Until then every Lane B run will skip LB5.
