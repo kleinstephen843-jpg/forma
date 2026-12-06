@@ -133,9 +133,12 @@ for (const [cat, rows] of Object.entries(MORE)) {
   }
 }
 
+// LB7: the same food listed twice with the same serving. The second copy stays in the list (ids must never shift) but search skips it.
+const TWINS = new Set(['pita bread, whole wheat|1 pita', 'tortilla chips|1 oz', 'applesauce pouch|1 pouch', 'green tea|8 oz', 'hard seltzer|12 oz', 'chicken caesar salad|1 entree salad', 'cobb salad|1 entree salad']);
+
 // Existing items keep their ids (f0..f127) so saved data stays valid; new foods continue the sequence.
 export const FOODS = ALL.map(([name, serving, calories, protein, carbs, fat, alias, category], i) => ({
-  id: 'f' + i, name, serving, calories, protein, carbs, fat, category,
+  id: 'f' + i, name, serving, calories, protein, carbs, fat, category, ...(TWINS.has(name.toLowerCase() + '|' + serving) ? { _twin: true } : {}),
   _n: norm(name), _nw: words(name), _w: words(name + ' ' + alias + ' ' + category), _a: norm(alias),
 }));
 
@@ -188,6 +191,7 @@ export function searchFoods(q, limit = 30) {
   const qw = qn.split(' ').map(stem);
   const out = [];
   for (const f of FOODS) {
+    if (f._twin) continue;
     let total = 0, ok = true;
     for (const w of qw) {
       const sc = wordScore(w, f._w);

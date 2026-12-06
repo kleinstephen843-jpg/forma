@@ -2,6 +2,48 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 23:12 UTC - Run summary (scheduled run, started 22:32 UTC)
+- **Finished and pushed:** R10 is now complete and checked off (the last 3 "Cook once, eat twice" pairs), and LB7 is complete and checked off (every food checked for wrong numbers). Details in the two entries below. The app has 94 meal ideas and is at forma-v199.
+- **Checked:** screenshots of the new batch list, the salmon dinner and the salmon rice bowl in light, dark and 160% text; `bash tests/run-fast.sh` with thirteen named tests (68 tests in all). One test (`dietstyle`) failed in that run because of a count I had not yet updated (10 vegetarian dinners now, not 9); fixed and it passes on its own. Size check passes.
+- **Not done:** LB4 part 2 (W6, W9, the setup quiz, the sheets, the workout player) and LB6. LB5 is still blocked (see the 19:10 entry).
+- **Next run:** R11 (recipe quality pass: read every recipe as a beginner), then LB4 part 2, then LB6 or LB8.
+- **Needs a human:**
+  1. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+  2. Nobody has watched the recipe videos (now 48 chosen by title and channel).
+  3. Recipe text is now 221 KB of its 250 KB allowance. R11 asks for 4 more batches of 8 afterwards; those will not fit, so recipes will need loading on demand first (a Lane B job).
+
+## 2026-12-06 23:10 UTC - LB7: every food checked for wrong numbers
+**Task:** read all the foods for wrong numbers, duplicate names and servings that make no sense; fix them and add a test that keeps the check.
+
+**What I found (all 1,032 foods, full table in `QA.md` under "LB7")**
+- **No wrong calorie numbers.** 35 foods have calories more than 20% away from 4×protein + 4×carbs + 9×fat. 32 are alcoholic drinks, which is expected. The other 3 (Fiber One cereal, Quest bar, Built Bar) match their printed labels: fibre and sugar alcohols count for fewer calories. Nothing was changed.
+- No negative, missing or absurd numbers, and no empty servings.
+- **12 names appear twice.** 5 are two real sizes (for example Butter by the teaspoon and by the tablespoon) and stay as they are. 7 were the same food at the same size listed twice: whole wheat pita, tortilla chips, applesauce pouch, green tea, hard seltzer, chicken Caesar salad, Cobb salad.
+
+**What changed**
+- Food search now shows each of those 7 once. The second copy is still in the list, unseen, because every food's id is its position in the list and deleting one would shift the ids of the foods after it. Nothing a person has saved is touched.
+- New `tests/foodcheck.mjs` keeps all of these rules. It needs no browser, so it runs in every `bash tests/run-fast.sh` from now on. If anyone adds a food with numbers that do not add up, the fast check fails and names the food.
+- Files: `js/data/foods.js` (two small lines), new `tests/foodcheck.mjs`, `QA.md`, `ROADMAP.md`.
+
+**Checked:** `node tests/foodcheck.mjs` passes; searching each of the 7 names shows one result, and "butter" still shows both sizes.
+
+## 2026-12-06 23:05 UTC - Phase 23 R10 part 2: three more "Cook once, eat twice" pairs (R10 done)
+**Task:** the remaining 3 of the 6 batch recipes, each with a second-day meal.
+
+**What changed**
+- Three more batch dinners, each with a next-day lunch:
+  1. Pulled chicken with sweet potato and green beans (two chicken breasts simmered in salsa and pulled apart with forks) -> Pulled chicken tacos.
+  2. Baked salmon with potatoes and green beans (one tray, two pieces of salmon) -> Salmon rice bowl.
+  3. Big-pot lentil and vegetable soup (four bowls: tonight, tomorrow, two to freeze) -> Lentil soup pasta with parmesan (the soup simmered until thick, then stirred into pasta).
+- The "Cook once, eat twice" button in Meal ideas now shows 6 dinners. Each has the green box, the "Save tonight" line and the button to tomorrow's recipe, and each lunch has the "Made from leftovers" box and a "No leftovers?" line.
+- All six are built from foods already in the food list: 26 to 45 g protein, 378 to 624 calories. No new foods.
+- Safe-cooking points are in the steps: chicken to 165°F (74°C), salmon to 145°F (63°C), wash hands after raw chicken and fish, cool leftovers within 1 hour, salmon within 3 days, reheat until steaming hot and only once.
+- Videos: all 6 ids found with a web search limited to youtube.com and confirmed live with YouTube's oEmbed address. Lengths could not be confirmed, so none are shown. Nobody has watched them. Channels: The Recipe Rebel, Cooking With Claudia, Clean & Delicious, Maxine Sharf, Entertaining With Beth, The Vegan Studio. Two show the key skill and not the exact dish: the taco video makes crunchy tacos, and the pasta video makes a lentil pasta sauce from scratch.
+- No stored data changed.
+- Files: `js/data/recipes-more.js`, `js/data/recipes-ideas.js`, `tests/cooktwice.mjs` (now checks all 12), counts updated in six older tests, `sw.js` VERSION forma-v199, `ROADMAP.md`.
+
+**Small thing seen, not fixed:** the Salmon rice bowl card shows the sandwich picture used for lunches, not a bowl. Harmless; a job for R11.
+
 ## 2026-12-06 22:18 UTC - Run summary (scheduled run, started 21:32 UTC)
 - **Finished and pushed:** the first half of R10. Three "Cook once, eat twice" pairs (6 new meals) and a shopping list button on every recipe. Details in the entry below. The app has 88 meal ideas and is at forma-v197.
 - **R10 is NOT checked off yet.** It asks for 6 pairs; 3 are done. The other 3 pairs are the first job of the next run.

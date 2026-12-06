@@ -201,6 +201,16 @@ Method: a brand-new profile with every first-time hint still showing, 390x844, i
 | W11 | Workouts at 160% text | The "Front view" label wraps to two lines inside its pill and looks squashed. | Lane B | open (LB9) |
 - 2026-12-06 20:12 UTC (Lane B): `tests/smoke.mjs` fails inside `bash tests/run-fast.sh` (twice in a row, after H1a/H1b were merged) but passes every time when run alone with `node tests/smoke.mjs`. Looks like an ordering or timing problem in the runner (a pure test before it leaving something running, or the 240 s cap on a slow box), not an app bug. Who fixes: whichever lane sees it next; start by printing smoke's output in run-fast instead of hiding it.
 
+## LB7 (2026-12-06, Lane B): every food checked for wrong numbers (`tests/foodcheck.mjs`)
+All 1,032 foods in `js/data/foods*.js` were checked by rule, and the check now runs in every `bash tests/run-fast.sh`.
+
+| # | What was checked | Result | Owner |
+|---|---|---|---|
+| F1 | Calories against 4×protein + 4×carbs + 9×fat, more than 20% apart | 35 foods differ. 32 are alcohol (expected: the calories come from the alcohol). The other 3 are Cereal, Fiber One; Protein bar, Quest; Protein bar, Built Bar. Their printed labels are honestly lower because fibre and sugar alcohols count for fewer calories. **No wrong numbers found; nothing changed.** | Lane B |
+| F2 | Negative, missing or absurd numbers; empty servings; more protein than the calories allow | None. | Lane B |
+| F3 | Servings that make no sense | None wrong. 12 restaurant items use the restaurant's own size word ("medium", "bowl", "regular"), which is how the restaurant sells them. | Lane B |
+| F4 | The same name twice | 12 names appear twice. 5 are two real sizes (Butter 1 tsp / 1 tbsp, Hummus, Feta cheese, Kombucha, McDonald's Chicken McNuggets 4 / 10 piece) and stay. 7 were the same food at the same size listed twice (Pita bread whole wheat, Tortilla chips, Applesauce pouch, Green tea, Hard seltzer, Chicken Caesar salad, Cobb salad). **Fixed**: search now shows each once. The second copy stays in the list unseen, because food ids are positions and must never shift. | Lane B |
+
 ## Full test suite in parts (P1, 2026-12-06, Lane A)
 - `bash tests/run-parts.sh 5` (five parts at once, each on its own private network): **142 files, 120 passed first time in 8.3 minutes; the 22 that failed were load timeouts** (several Chromium runs at the same time on one small box). Re-run one by one, all 22 pass; the only one that needed a change was `tests/premiumui.mjs` (it checked for the welcome tour before the tour had drawn; now waits). Who fixes: Lane A (done). No Lane B failures. Tip: use `bash tests/run-parts.sh 3` on a slow box to avoid timeouts.
 
