@@ -37,10 +37,21 @@ let t = await home(0);
 ok(/Joan/.test(t), 'day 1: greets her by name'); ok(!/recap|last week/i.test(t), 'day 1: no recap of a week that never happened');
 ok((await st()).streak?.current === 1, 'day 1: streak 1');
 ok((t.match(/Start workout/g) || []).length === 1, 'day 1: ONE Start workout button, not two different workouts');
-// first workout (from her plan's first routine), first meal by search, water
+// first workout: the real player from the Start workout button (QA S6)
+await p.getByRole('button', { name: /Start workout/ }).first().click(); await p.waitForSelector('.player');
+const skipWarm = p.getByRole('button', { name: 'Skip warm-up' }).last(); if (await skipWarm.count()) await skipWarm.click();
+await p.evaluate(() => window.unfold.store.update((s) => { s.active.exercises = s.active.exercises.slice(0, 1); s.active.exercises[0].sets = s.active.exercises[0].sets.slice(0, 1); s.active.idx = 0; }));
+await p.waitForTimeout(300);
+await p.locator('.set-check').first().click();
+await p.getByRole('button', { name: /^Finish$/ }).first().click(); await p.waitForTimeout(800);
+await p.getByRole('button', { name: /Save & close/ }).click(); await p.waitForTimeout(600);
+ok((await st()).history.length === 1, 'day 1: the real player saved one workout');
+ok(!/NaN|undefined/.test(await p.locator('body').innerText()), 'day 1: after the workout there are no broken numbers');
+await p.evaluate(() => window.unfold.nav.go('home'));
+// first meal by search, water
 await p.evaluate(async () => { const { store } = await import('/js/store.js'); store.update((s) => {
   const r = s.routines[0]; const t0 = Date.now();
-  s.history.push({ id: 'w1', routineId: r?.id, name: r?.name || 'Starter', date: '2026-12-07', startedAt: t0, endedAt: t0 + 1500000, durationSec: 1500, totalSets: 4, volume: 0, exercises: (r?.exercises || []).slice(0, 2).map((e) => ({ exId: e.exId, sets: [{ weight: 0, reps: 10, done: true }, { weight: 0, reps: 10, done: true }] })), prs: [] });
+  /* the first workout is done through the real player above */
   s.diary['2026-12-07'] = { breakfast: [{ id: 'f1', name: 'Greek yogurt', serving: '1 cup', qty: 1, calories: 150, protein: 17, carbs: 9, fat: 4 }], lunch: [], dinner: [], snacks: [] }; s.water['2026-12-07'] = 4; }); });
 // ---- Day 2: a saved meal and water
 t = await home(1); ok((await st()).streak?.current === 2, 'day 2: streak 2');
@@ -52,7 +63,12 @@ ok(!/lost|broke|failed|missed/i.test(t), 'day 4: the comeback never scolds');
 await p.evaluate(async () => { const { store } = await import('/js/store.js'); store.update((s) => { const t0 = Date.now(); const h = s.history[0]; s.history.push({ ...h, id: 'w2', date: '2026-12-10', startedAt: t0, endedAt: t0 + 1200000, durationSec: 1200 }); }); });
 // ---- Day 5: a recipe cooked (logged from the recipes list)
 t = await home(4);
-await p.evaluate(async () => { const { store } = await import('/js/store.js'); store.update((s) => { s.diary['2026-12-11'] = { breakfast: [], lunch: [], dinner: [{ id: 'f3', name: 'Chicken and rice bowl', serving: '1 bowl', qty: 1, calories: 520, protein: 38, carbs: 55, fat: 12 }], snacks: [] }; }); });
+await p.getByRole('button', { name: /^Nutrition/ }).last().click(); await p.waitForTimeout(500);
+await p.getByText('Meal ideas').first().click(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: /^Add to/ }).first().click(); await p.waitForTimeout(600);
+{ const d = await st(); const items = Object.values(d.diary['2026-12-11'] || {}).flat(); ok(items.length > 0 && items.every((x) => x.calories > 0 && x.name), 'day 5: a meal idea added from the screen is in the diary with a name and calories'); }
+const how = p.getByRole('button', { name: /^How to make/ }).first();
+if (await how.count()) { await how.click(); await p.waitForTimeout(500); ok(/Step by step/.test(await p.locator('body').innerText()), 'day 5: the recipe opens with its steps'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
 t = await home(5); t = await home(6);
 // ---- Day 8: Monday recap of the week she just had
 t = await home(7);

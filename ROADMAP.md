@@ -664,7 +664,7 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 ## Phase 29: Honest first impressions (Lane A; written 2026-12-06 by the second P7 re-score)
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
 - [x] Q1. (done 2026-12-06; `tests/profileorder.mjs`, Chromium, light, dark, 160%) QA W10: while purchases are paused the Premium card was the third thing on Profile. It now sits below Settings, above "Erase all data"; the `?open=premium` link still scrolls to it.
-- [ ] Q2. Finish what P5 left uncovered (QA S3 note S6): drive the real workout player to the end and cook a recipe through the recipe screen in `tests/strangerweek.mjs`; read Home afterwards for empty, repeated or untrue lines. Fix Lane A problems; log Lane B ones in QA.md.
+- [x] Q2. (done 2026-12-06; `tests/strangerweek.mjs` now uses the real player and the real Meal ideas screen; no new problems; Chromium only) Finish what P5 left uncovered (QA S3 note S6): drive the real workout player to the end and cook a recipe through the recipe screen in `tests/strangerweek.mjs`; read Home afterwards for empty, repeated or untrue lines. Fix Lane A problems; log Lane B ones in QA.md.
 - [ ] Q3. Dark mode and 160% text on the Home cards that changed this month (recap on top, Health card, plan card): screenshot and look at each; fix anything clipped or cramped.
 - [ ] Q4. Read `welcome.html` and `guides/` as an influencer's follower (never linked from the app): wrong prices, health claims, broken links, missing `?code=` handling. Fix and extend `tests/priceguard.mjs` if a new rule is needed.
 

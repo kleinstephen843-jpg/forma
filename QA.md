@@ -212,4 +212,4 @@ Method: a brand-new profile with every first-time hint still showing, 390x844, i
 | S3 | Two different "days in a row" numbers on Home: the chip says "5 days" (days she opened the app) while the "You showed up" card says "2 days in a row" (days she logged something). Both are true, and look like a mistake side by side. | **Fixed**: the card no longer says "in a row". | Lane A |
 | S4 | The skipped day (day 3) comes back kindly: "New streak, day 1. Your best is 2 days." No scolding words (test checks). | OK | |
 | S5 | Monday recap says nothing empty or untrue for a week with 2 workouts (no "0 workouts", no steps line on the web). | OK | |
-| S6 | Not checked: cooking a recipe through the recipe screen (logged as a diary item in the test), and the real workout player (history entries were written directly). The player and recipes have their own tests. | Not covered | Lane B for recipes |
+| S6 | Cooking a recipe and the workout player. | **Covered (Q2)**: `tests/strangerweek.mjs` now finishes a workout in the real player on day 1 and adds a meal idea and opens its recipe on day 5. Nothing new found; Home on day 5 read by hand. | |

@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, twenty-eighth firing, second task) — Q2 done
+- **Q2 done.** The first-week test now finishes day 1's workout through the real player (Start workout, one set, Finish, Save & close) and on day 5 adds a meal idea from the Meal ideas screen and opens its recipe, instead of writing data directly. Passes; Home read for day 5, nothing empty or untrue (the repeated "Protein 0g" is Lane B's QA W6). The first try failed because the rest timer covers buttons after a tick; the test does one set like `smoke.mjs`. No app code changed, so no sw.js bump.
+- **Next:** Q3 (dark and 160% look at changed Home cards). Owner items: none.
+
 ## Run — 2026-12-06 (UTC, improver, twenty-eighth firing) — P7 again, Q1 done
 - Phases 26-28 were all checked, so I did P7 again: re-score unchanged from the last entry (8 / 7.5 / 8 / 8 / 9; still no real stranger). Wrote Phase 29 (Q1-Q4).
 - **Q1 done.** QA W10: Premium card (with "Coming soon") was the third thing on Profile. Moved Premium and Ask FORMA below Settings. New `tests/profileorder.mjs` (Settings above Premium; light, dark, 160%; zero console errors) passes; `premiumui`, `premiummentions`, `size` pass. sw.js VERSION forma-v198. Looked at the 160% screenshot: fine. WebKit not installed here.
