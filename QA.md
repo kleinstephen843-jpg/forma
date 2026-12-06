@@ -213,3 +213,5 @@ Method: a brand-new profile with every first-time hint still showing, 390x844, i
 | S4 | The skipped day (day 3) comes back kindly: "New streak, day 1. Your best is 2 days." No scolding words (test checks). | OK | |
 | S5 | Monday recap says nothing empty or untrue for a week with 2 workouts (no "0 workouts", no steps line on the web). | OK | |
 | S6 | Cooking a recipe and the workout player. | **Covered (Q2)**: `tests/strangerweek.mjs` now finishes a workout in the real player on day 1 and adds a meal idea and opens its recipe on day 5. Nothing new found; Home on day 5 read by hand. | |
+
+- 2026-12-06 (Q3, Lane A): Monday Home with the rich demo data shows the recap, the "Get your 4-week plan" card and the "Back up your progress" card together (three helper-style cards before Today's nutrition). Nothing is clipped in dark or at 160% text. Not changed: a real member with a plan does not see the plan card, and the backup card only appears when no backup was made. Worth a look if real users report Home feels busy on Mondays.

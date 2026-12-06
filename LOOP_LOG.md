@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, twenty-eighth firing, third task) — Q3 done (look only)
+- **Q3 done.** Home on a Monday in light, dark, and dark at 160% text at 390 px: no clipping, no sideways scroll, text readable. Only note (in QA.md): recap, plan and backup cards can stack on a Monday. No app code changed. Not run: full suite (no app change this run beyond Profile order; the touched tests pass), WebKit not installed.
+- **Next:** Q4 (read welcome.html and guides/ as a follower). Owner items: none.
+
 ## Run — 2026-12-06 (UTC, improver, twenty-eighth firing, second task) — Q2 done
 - **Q2 done.** The first-week test now finishes day 1's workout through the real player (Start workout, one set, Finish, Save & close) and on day 5 adds a meal idea from the Meal ideas screen and opens its recipe, instead of writing data directly. Passes; Home read for day 5, nothing empty or untrue (the repeated "Protein 0g" is Lane B's QA W6). The first try failed because the rest timer covers buttons after a tick; the test does one set like `smoke.mjs`. No app code changed, so no sw.js bump.
 - **Next:** Q3 (dark and 160% look at changed Home cards). Owner items: none.
