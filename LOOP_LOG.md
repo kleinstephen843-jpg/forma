@@ -940,3 +940,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Wrote `PREMIUM.md`: honest free vs Premium table (Premium today = AI meal photo scan only), competitor prices from official pages read 2026-12-06 (MyFitnessPal $19.99/mo or $79.99/yr; Cronometer Gold $10.99/mo or $59.99/yr; Apple Fitness+ $9.99/mo or $79.99/yr; Noom $29 then $39/mo; Lose It and Fitbod **not confirmed**, pages unreadable), the 8-item Premium list with exists/build status mapped to W2-W8, and the per-member cost budget (real numbers come with W9). Our own prices are not restated.
 - Paywall wording already promises only built things, so no change; `tests/premiumdoc.mjs` guards that. sw.js v152.
 - Next: Phase 22 B8 and C1 (next run), R3, W2. Owner: nothing.
+
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, fifth task) — Phase 24 W2 part 1 (Ask FORMA, worker side)
+- `/ask` in `server/worker.js`: Premium-only, Haiku 5.5, 500-token and 120-word caps, 15 a day per member and 300 a day in total (refunded on failure), inputs trimmed and tag-stripped, links to app items kept only if the id was in the list the app sent, fixed disclaimer. **Safety runs before any AI call**: emergencies, medicines/doses/supplements, very-low-calorie, multi-day fasts and fast weight loss, purging all get a fixed kind answer at no cost; a model answer that slips into dose advice is replaced.
+- `server/AI_COSTS.md` written from Anthropic's pricing page (read 2026-12-06): Ask is about $0.00045 per question, about $0.20 a month at the cap. Honest flag: the existing photo scan uses Opus 5.5 and could cost a heavy member about $12 a month, above the $2.50 goal: W9 must fix.
+- Verified: `tests/ask-server.mjs` (new, fake AI) incl. 8 refusal cases and normal-question non-refusals; account/premium tests still pass. **NEEDS MANUAL WORKER REDEPLOY.** No app screen yet (W2b added). sw.js v153.
+- Owner: nothing yet. Full suite status below if it finished.

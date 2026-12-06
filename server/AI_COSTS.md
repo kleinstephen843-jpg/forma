@@ -1,0 +1,23 @@
+# AI costs per member (Phase 24; grows with each AI feature)
+
+Rule: a paying member should not cost more than about **$2.50 a month** in AI. Numbers below are **estimates from list prices and token caps**, not measured bills; check the Anthropic console after the first real week and correct them.
+
+## Prices used (Anthropic pricing page, read 2026-12-06: https://platform.claude.com/docs/en/about-claude/pricing)
+| Model | Input / MTok | Output / MTok |
+|---|---|---|
+| Claude Haiku 5.5 (prompts up to 100k tokens) | $0.10 | $0.50 |
+| Claude Sonnet 5.5 | $2 | $10 |
+| Claude Opus 5.5 (used today by the photo scan) | $4 | $20 |
+Newer tokenizers make about 30% more tokens for the same text; the estimates below add that margin.
+
+## Per feature
+| Feature | Model | Caps in the worker | Cost per use (est.) | Worst month per member |
+|---|---|---|---|---|
+| **Ask FORMA** (`/ask`) | claude-haiku-5-5 | answer max 500 output tokens, question 400 chars, context and lists trimmed (about 2,000 input tokens at most); **15 a day per member** (`DAILY_ASKS_PER_USER`), **300 a day in total** (`DAILY_ASKS_TOTAL`); refused questions never reach the AI; failed asks are refunded | at most 2,000 x $0.10/1M + 500 x $0.50/1M = **about $0.00045** | 15 x 30 x $0.00045 = **about $0.20** |
+| AI meal photo scan (`/scan`) | claude-opus-5-5 (set in the worker as `MODEL`) | 20 a day per member, 400 a day in total, 16,000 output token ceiling | about $0.01 to $0.03 (one photo is roughly 1,500 input tokens; the answer a few hundred output tokens). **Not measured.** | 20 x 30 x $0.02 = up to **about $12** if someone scans 20 a day every day |
+
+## Honest flag
+The photo scan is the one place the $2.50 goal can be missed by a very heavy user. Phase 24 W9 must either lower the monthly scan cap, move the scan to a cheaper model after a quality test, or both. Until then the total daily cap (400 scans) limits the owner's worst day to roughly $8 across everyone. Ask FORMA is cheap enough that it does not change the picture.
+
+## Switching a feature's model
+Edit `ASK_MODEL` (Ask FORMA) or `MODEL` (scan) at the top of the matching section of `server/worker.js`, redeploy, and update this table.
