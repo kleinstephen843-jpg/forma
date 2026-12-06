@@ -68,11 +68,17 @@ export default {
     // Browsers always send Origin on these requests; reject calls from other websites.
     if (req.headers.get('Origin') !== origin) return json({ error: 'forbidden' }, 403);
 
-    let body;
-    try { body = await req.json(); } catch { return json({ error: 'bad_request' }, 400); }
     const path = new URL(req.url).pathname;
+    // Request size limit (W9): photo routes may be a few MB; everything else is small text.
+    const sizeCap = PHOTO_ROUTES.has(path) ? 6_000_000 : path.startsWith('/sync/') || path.startsWith('/photos/') ? 6_000_000 : 60_000;
+    if (Number(req.headers.get('Content-Length') || 0) > sizeCap) return json({ error: 'too_big', message: 'That request is too large.' }, 413);
+    let body;
+    try { const raw = await req.text(); if (raw.length > sizeCap) return json({ error: 'too_big', message: 'That request is too large.' }, 413); body = JSON.parse(raw); } catch { return json({ error: 'bad_request' }, 400); }
+    if (body === null || typeof body !== 'object') return json({ error: 'bad_request' }, 400);
 
+    let unspend = null;
     try {
+      if (AI_COST[path]) unspend = await spendGuard(env, path, body);
       switch (path) {
         case '/checkout': return json(await checkout(env, body));
         case '/claim': return json(await claim(env, body));
@@ -112,12 +118,38 @@ export default {
         default: return json({ error: 'not_found' }, 404);
       }
     } catch (e) {
+      if (unspend) await unspend();   // the AI route did not deliver: give the budget back
       if (e instanceof HttpError) return json({ error: e.code, message: e.message }, e.status);
       console.error(e);
       return json({ error: 'server', message: 'Something went wrong. Please try again.' }, 500);
     }
   },
 };
+
+// ---------------------------------------------------------------- Cost and abuse guard (Phase 24 W9; see server/AI_COSTS.md)
+// Every AI route is charged an ESTIMATED cost (millionths of a dollar) before it runs, and refunded if it fails.
+// Three ceilings, on top of each route's own daily caps: a member's month, the whole app's day, and request size.
+const AI_COST = { '/scan': 20000, '/ask': 450, '/describe': 600, '/label': 500, '/week': 300, '/fridge': 400, '/fridgephoto': 300 };
+const PHOTO_ROUTES = new Set(['/scan', '/label', '/fridgephoto']);
+async function spendGuard(env, path, body) {
+  // Not a member (no valid token, or not active): no AI route is reachable, and nothing is counted.
+  const t = await verify(env, body.token);
+  if (!t) throw new HttpError(402, 'premium_required', 'This is part of FORMA Premium.');
+  const a = await access(env, t);
+  if (!a.active) throw new HttpError(402, 'premium_required', 'Your FORMA Premium isn’t active. Renew it in Profile to keep using this.');
+  const cost = AI_COST[path], who = t.cid || 'free:' + t.free;
+  const now = new Date(), day = now.toISOString().slice(0, 10), month = day.slice(0, 7);
+  const mCap = Number(env.MEMBER_MONTHLY_MICRO || 2_500_000), gCap = Number(env.GLOBAL_DAILY_MICRO || 8_000_000);
+  const mKey = `spend:${month}:${who}`, gKey = `spend:${day}:all`;
+  const [m, g] = await Promise.all([env.FORMA_KV.get(mKey), env.FORMA_KV.get(gKey)]);
+  if (Number(m || 0) + cost > mCap) throw new HttpError(429, 'monthly_limit', 'You’ve used a lot of Premium helpers this month. They start fresh on the 1st, and everything free still works.');
+  if (Number(g || 0) + cost > gCap) throw new HttpError(429, 'busy', 'This is very busy today. Please try again tomorrow. Everything free still works.');
+  await Promise.all([env.FORMA_KV.put(mKey, String(Number(m || 0) + cost), { expirationTtl: 3_000_000 }), env.FORMA_KV.put(gKey, String(Number(g || 0) + cost), { expirationTtl: 172800 })]);
+  return async () => {
+    const [m2, g2] = await Promise.all([env.FORMA_KV.get(mKey), env.FORMA_KV.get(gKey)]);
+    await Promise.all([env.FORMA_KV.put(mKey, String(Math.max(0, Number(m2 || 0) - cost)), { expirationTtl: 3_000_000 }), env.FORMA_KV.put(gKey, String(Math.max(0, Number(g2 || 0) - cost)), { expirationTtl: 172800 })]).catch(() => {});
+  };
+}
 
 class HttpError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }

@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~08:15, improver, nineteenth firing, second task) — Phase 24 W9 (cost and abuse guard)
+- `spendGuard` in server/worker.js, in front of all 7 AI routes: non-members (no/bad/revoked token, account-session token) reach nothing; each call is charged an estimated cost and refunded on failure; a member is capped at $2.50 a month (125 scans worst case; fixes the "honest flag" in AI_COSTS.md), the whole app at $8 a day; request size limits (60 KB text, 6 MB photo/sync) checked before reading the body; null/garbage bodies refused. Env overrides: MEMBER_MONTHLY_MICRO, GLOBAL_DAILY_MICRO.
+- Verified: tests/spend-guard.mjs (new: 7 routes x 3 bad tokens, monthly cap and month rollover, exactly 125 scans, global ceiling and next-day reset, refunds, size limits) and every *-server test plus account/premium tests pass. AI_COSTS.md rewritten with the table.
+- **NEEDS MANUAL WORKER REDEPLOY.** Not done: moving /scan to a cheaper model (needs real photos + key). Next: W10 (honest re-rating).
+
 ## Run — 2026-12-06 (UTC ~07:55, improver, nineteenth firing, first task) — Phase 24 W7b (fridge photo)
 - Phase 22 is fully done; moved on to Phase 24. New worker route `/fridgephoto` (Premium only): photo in, the model may only answer with ids from the app's own 28 tick-box list (schema enum + server filter), 6/day/member, 200/day total, refunds on failure. App: "Fridge photo" and "From Photos" buttons in What can I make?; it ticks what it saw, tells her to check, she can untick; calm "coming soon" on the old worker.
 - Verified: tests/fridgephoto-server.mjs (new), tests/fridgeui.mjs (extended), fast suite PASS (Chromium; WebKit not installed here). Looked at the 390x844 screenshot. sw.js VERSION forma-v165. AI_COSTS.md row added.

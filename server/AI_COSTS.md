@@ -21,8 +21,25 @@ Newer tokenizers make about 30% more tokens for the same text; the estimates bel
 | **Fridge photo** (`/fridgephoto`) | claude-haiku-5-5 | photo shrunk on the phone (4 MB hard limit), answer max 300 output tokens, the model can only answer with ids from the app's own 28-item list (schema enum); 6 a day per member (`DAILY_FPHOTO_PER_USER`), 200 a day in total (`DAILY_FPHOTO_TOTAL`); failed calls are refunded | about 1,800 x $0.10/1M + 150 x $0.50/1M = **about $0.00026** (image tokens not measured) | 6 x 30 x $0.00026 = **about $0.05** |
 | AI meal photo scan (`/scan`) | claude-opus-5-5 (set in the worker as `MODEL`) | 20 a day per member, 400 a day in total, 16,000 output token ceiling | about $0.01 to $0.03 (one photo is roughly 1,500 input tokens; the answer a few hundred output tokens). **Not measured.** | 20 x 30 x $0.02 = up to **about $12** if someone scans 20 a day every day |
 
-## Honest flag
-The photo scan is the one place the $2.50 goal can be missed by a very heavy user. Phase 24 W9 must either lower the monthly scan cap, move the scan to a cheaper model after a quality test, or both. Until then the total daily cap (400 scans) limits the owner's worst day to roughly $8 across everyone. Ask FORMA is cheap enough that it does not change the picture.
+## The guard (W9, in `server/worker.js` `spendGuard`; proven by `tests/spend-guard.mjs`)
+Every AI route (`/scan /ask /describe /label /week /fridge /fridgephoto`) is charged an **estimated** cost before it runs and refunded if it fails:
+| Route | Charged (millionths of a dollar) |
+|---|---|
+| `/scan` | 20,000 ($0.02) |
+| `/ask` | 450 |
+| `/describe` | 600 |
+| `/label` | 500 |
+| `/week` | 300 (a cached week is still charged this tiny amount) |
+| `/fridge` | 400 |
+| `/fridgephoto` | 300 |
+- **Per member, per month: $2.50** (`MEMBER_MONTHLY_MICRO`, default 2,500,000). That is the "about $2.50" goal as a hard stop: at most 125 scans, or about 5,500 Ask FORMA questions, or any mix. Friendly message "They start fresh on the 1st, and everything free still works." Applies to free-code holders too (Mom will not get near it).
+- **Whole app, per day: $8** (`GLOBAL_DAILY_MICRO`, default 8,000,000). A runaway day cannot cost the owner more than that in AI. Message: "This is very busy today."
+- **Request size:** photo and sync routes 6 MB, everything else 60 KB, checked before the body is read.
+- **Non-members:** no token, a bad token, a revoked free code or an account session token reach no AI route and nothing is counted or sent to the AI.
+- The routes' own daily caps (above) still apply first-hand; this guard is the second wall. The charges are estimates from list prices: after the first real week compare with the Anthropic console and change the table in `AI_COST` and these numbers.
+
+## Honest flag (resolved by W9)
+The photo scan is the only feature that could have exceeded $2.50 for one heavy member (about $12 at 20 a day). The monthly budget now caps a member at 125 scans a month in the worst case ($2.50). Whether to also move the scan to a cheaper model after a quality test is still open (not done: it needs real photos and the owner's key).
 
 ## Switching a feature's model
 Edit `ASK_MODEL` (Ask FORMA) or `MODEL` (scan) at the top of the matching section of `server/worker.js`, redeploy, and update this table.
