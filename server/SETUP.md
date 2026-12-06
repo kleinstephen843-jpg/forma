@@ -96,6 +96,14 @@ Plain words: 3 days before a trial charges, Stripe tells the worker, and the wor
 4. Test in Stripe test mode: Webhooks, your endpoint, "Send test webhook". A test event has no real customer email, so the worker answers `noEmail` and sends nothing; to see a real email, start a test-mode trial with your own address and use Stripe's test clock to move 5 days ahead.
 Safety: the worker checks Stripe's signature on the exact body and refuses anything older than 5 minutes, so nobody else can make it send email. With the switch off (or the secret missing) the address answers "not found". A repeated event sends one email, and the address is never stored. `tests/trialmail.mjs` checks all of this.
 
+## 5k. The private influencer page: `stats.html` (NEEDS MANUAL WORKER REDEPLOY once, for the month totals)
+Plain words: one page only you use. It shows, for each trial code, how many people started a trial, how many paid, and the percent, by month and by day. Type "dollars per paying member" and it works out what each creator is owed for a month, and a button saves that month as a spreadsheet file (CSV). No names, emails or ids anywhere.
+1. Needs `STATS_TOKEN` (a long secret text you choose, at least 16 characters) set as a **secret** on the worker (section 5f). That is the password.
+2. Paste the new `server/worker.js` and deploy once. It adds month totals per code (`/stats` now also returns `trialMonths`, and `codesOnly` skips the sign-up counts). Counts start the day you deploy; days before that exist only in the daily numbers.
+3. Open `https://kleinstephen843-jpg.github.io/forma/stats.html` on your computer or phone. Nothing in the app links to it, and search engines are told to skip it. Type the password; it is kept only while that browser tab is open (never in the web address), and "Lock this page" forgets it.
+4. Pay what is owed after each month ends: pick the month, type the dollars, check the total, download the file, pay your creators yourself. The page never pays anyone. An old worker without the new route still works: the page adds up the last 30 days itself.
+5. Use `marketing/INFLUENCER_AGREEMENT.md` as the one-page agreement.
+
 ## 5i. How to see the real first-visit speed on the live site (baseline from 2026-12-06)
 Baseline (Chromium, 390x844, slow 4G of 1.6 Mbit/s and 150 ms, `node tools/speed.mjs`, before gzip): first visit **3.9 s** to first content (was 5.3 s before the speed pass), about 824 KB; repeat visit 0.2 to 0.4 s; offline works. The live site gzips, so your numbers should be lower.
 - **On a computer (easiest):** open the live site in Chrome, right-click, Inspect, tab **Network**, tick **Disable cache**, set the speed menu to **Slow 4G** (Chrome calls the menu "No throttling"; "Slow 4G" is in the list), reload, and read **Finish** and **DOMContentLoaded** at the bottom. Then untick Disable cache and reload for the repeat visit.

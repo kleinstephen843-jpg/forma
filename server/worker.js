@@ -63,6 +63,9 @@ const dayKey = () => new Date().toISOString().slice(0, 10);
 async function bumpTrialCount(env, code, kind) {
   const k = `tc:${dayKey()}:${code}:${kind}`;
   await env.FORMA_KV.put(k, String(Number((await env.FORMA_KV.get(k)) || 0) + 1), { expirationTtl: 60 * 60 * 24 * 120 });
+  // a month total too (P3), so the owner's payout page needs only a few reads, not one per day; kept 400 days
+  const mk = `tm:${dayKey().slice(0, 7)}:${code}:${kind}`;
+  await env.FORMA_KV.put(mk, String(Number((await env.FORMA_KV.get(mk)) || 0) + 1), { expirationTtl: 60 * 60 * 24 * 400 });
   const seen = (await env.FORMA_KV.get('tcseen', 'json')) || [];
   if (!seen.includes(code)) { seen.push(code); await env.FORMA_KV.put('tcseen', JSON.stringify(seen.slice(-200))); }
 }
@@ -665,7 +668,7 @@ async function eventStats(env, body) {
   if (tok.length < 16 || !body || body.token !== tok) throw new HttpError(403, 'forbidden', 'Not allowed.');
   const days = Math.min(30, Math.max(1, Number(body.days) || 7));
   const out = {};
-  for (let i = 0; i < days; i++) {
+  for (let i = 0; i < (body.codesOnly ? 0 : days); i++) {   // codesOnly: the influencer page needs no sign-up counts, so skip those reads
     const day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
     out[day] = {};
     for (const step of EVENT_STEPS) out[day][step] = Number((await env.FORMA_KV.get('ev:' + day + ':' + step)) || 0);
@@ -681,7 +684,17 @@ async function eventStats(env, body) {
       if (trials || paid) codes[c][day] = { trials, paid };
     }
   }
-  return { days: out, trialCodes: codes };
+  // Month totals per code for the last 13 months (P3): { LAUNCH: { '2026-12': { trials, paid } } }. Starts from the day this was deployed.
+  const months = {}, now = new Date();
+  for (const c of seen) {
+    months[c] = {};
+    for (let i = 0; i < 13; i++) {
+      const m = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)).toISOString().slice(0, 7);
+      const trials = Number((await env.FORMA_KV.get(`tm:${m}:${c}:trials`)) || 0), paid = Number((await env.FORMA_KV.get(`tm:${m}:${c}:paid`)) || 0);
+      if (trials || paid) months[c][m] = { trials, paid };
+    }
+  }
+  return { days: out, trialCodes: codes, trialMonths: months };
 }
 
 // ---------------------------------------------------------------- friend codes (off unless REFERRALS_ENABLED=true)

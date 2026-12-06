@@ -52,6 +52,10 @@ const CID = 'a'.repeat(20);
   subStatus = 'active'; h.kv.expireAll('sub:');
   await h.call('/status', { token: tok }); h.kv.expireAll('sub:'); await h.call('/status', { token: tok });
   ok((await h.call('/stats', { token: 's'.repeat(20) })).body.trialCodes.LAUNCH[day].paid === 1, 'first payment counted once');
+  { const mo = new Date().toISOString().slice(0, 7), b = (await h.call('/stats', { token: 's'.repeat(20), codesOnly: true })).body;
+    ok(b.trialMonths?.LAUNCH?.[mo]?.trials === 1 && b.trialMonths.LAUNCH[mo].paid === 1, 'month totals per code (P3)');
+    ok(Object.keys(b.days).length === 0 && b.trialCodes.LAUNCH, 'codesOnly skips the sign-up counts');
+    ok(h.kv.keys().filter((k) => k.startsWith('tm:')).every((k) => /^tm:\d{4}-\d\d:[A-Z0-9]{3,20}:(trials|paid)$/.test(k)), 'month keys hold only month, code and kind'); }
   ok(h.kv.keys().filter((k) => k.startsWith('tc:') || k === 'tcseen').every((k) => /^tc:\d{4}-\d\d-\d\d:[A-Z0-9]{3,20}:(trials|paid)$|^tcseen$/.test(k)), 'count keys hold only day, code and kind: no personal data');
   subStatus = 'trialing';
   // removed code: checkout refuses with a plain message and the app can still subscribe without
