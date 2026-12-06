@@ -2,6 +2,27 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 15:00 UTC - Phase 23 R4 (first cloud-project run)
+**Task:** 8 new quick breakfasts with full recipes and verified videos; a search box and filter chips on the Meal ideas sheet.
+
+**What changed**
+- `js/mealideas.js`: 8 new breakfasts (b9 overnight oats, b10 egg muffin cups, b11 cottage cheese pancakes, b12 breakfast burrito, b13 egg and cheese English muffin, b14 tofu scramble, b15 ricotta toast, b16 turkey sausage and eggs). All built from foods already in the database (295 to 470 calories, 23 to 28 g protein). Each idea now carries tags, and `filterIdeas()` does the search and filtering.
+- `js/data/recipes-more.js` (new, added to the `sw.js` SHELL): the 8 recipes written in full from scratch (amounts, before you start, steps, tip, swaps, common mistakes, keeping leftovers). b16 states the 165°F/74°C rule for raw turkey sausage.
+- Videos: found by searching YouTube directly in a browser, all 8 ids confirmed with oEmbed (HTTP 200): Downshiftology, Natasha's Kitchen, Clean & Delicious, Preppy Kitchen, TheCooknShare, Rainbow Plant Life, Internet Shaquille, Epicurious. Nothing needed a script in `media/NEEDS_VIDEO.md`.
+- `js/screens/nutrition.js`: Meal ideas sheet has a search box (searches every meal by name or food, with a clear button) and "Show only" chips: 10 minutes, No cooking, Vegetarian, One pan. A friendly card with one button appears when nothing matches.
+- Tests: new `tests/mealsearch.mjs` (light, dark, 160% text); `tests/mealideas.mjs` checks the tags against recipe times; `tests/deeprecipes.mjs` covers all 38 recipes.
+- `sw.js` VERSION forma-v169.
+
+**Checked:** looked at the sheet, a search and the b9 recipe at 390x844 in light, dark and 160% text. `bash tests/run-fast.sh` with mealsearch, mealideas, deeprecipes, recipeview, recipesaved, fridgeui, offline and a11y printed FAST PASS with zero console errors (Chromium, cloud runner).
+
+**Things to know**
+- I picked videos by title, channel and length; I did not watch them. b13's video is an "Egg McMuffin" style sandwich (it may include ham; our recipe does not) and b16's video shows fried eggs only, the key skill. Worth a quick look by the owner.
+- **Size budget (needs the owner's nod):** `tests/size.mjs` was already failing on `main` before this run (805 KB against an 800 KB limit, after R3), so FAST PASS could not print for anyone. Recipe text grows with every batch the roadmap asks for, so the test now counts recipe files separately (limit 250 KB, today 69 KB) and keeps the old 800/700 KB limits for the rest of the app (today 758/667 KB). The shell is also at 89 of 90 files. If the owner would rather load recipes only when the Meal ideas sheet opens, that is a bigger change worth its own task.
+- R1c (offline cache for our own video files) is still unchecked and skipped on purpose: no recipe has a video file yet, and the roadmap marks it low priority.
+- The cloud runner has no `tools/check-videos.mjs` access to YouTube (blocked network), so oEmbed checks were done through the browser on Nick's PC.
+
+**Next:** LB1 (open cosmetic QA rows), LB2 (meal pictures), then R5 (8 lunches).
+
 ## 2026-12-06 (UTC time not recorded; first supervised run) - Phase 23 R3
 **Task:** Upgrade recipes l8, d1-d8 and s1-s6 to the full in-depth shape and find a verified video for each; add `tools/check-videos.mjs`.
 

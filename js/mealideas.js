@@ -1,4 +1,4 @@
-// Simple meal ideas: ~30 easy, high-protein meals built from foods already in the database.
+// Simple meal ideas: about 40 easy, high-protein meals built from foods already in the database.
 // Pure helpers (no UI). Tested in tests/mealideas.mjs.
 // Each idea: [id, slot, name, hint, [[food name, servings], ...]]  (slot: breakfast|lunch|dinner|snacks)
 const IDEAS = [
@@ -10,6 +10,14 @@ const IDEAS = [
   ['b6', 'breakfast', 'Peanut butter banana toast', 'With a glass of milk. A quick one when you are on the go.', [['Toast, whole wheat', 2], ['Peanut butter', 1], ['Banana', 1], ['Milk, skim', 1]]],
   ['b7', 'breakfast', 'Veggie omelet with fruit', 'Three eggs with whatever vegetables you have.', [['Omelet, cheese & veggie', 1], ['Blueberries', 0.5]]],
   ['b8', 'breakfast', 'Protein smoothie', 'Blend the shake with the banana and berries and a little ice.', [['Premier Protein shake', 1], ['Banana', 1], ['Strawberries', 0.5]]],
+  ['b9', 'breakfast', 'Overnight oats with berries', 'Stir it together at night; breakfast is waiting in the fridge.', [['Oats, rolled, dry', 1], ['Milk, skim', 0.5], ['Greek yogurt, plain nonfat', 0.67], ['Chia seeds', 1], ['Raspberries', 0.5]]],
+  ['b10', 'breakfast', 'Spinach and pepper egg muffin cups', 'Bake six at once and warm them up all week.', [['Egg, large (boiled or poached)', 3], ['Spinach, raw', 0.5], ['Bell pepper, raw', 0.5], ['Cheddar cheese', 0.5]]],
+  ['b11', 'breakfast', 'Cottage cheese pancakes with blueberries', 'Blend, pour, flip. Soft little pancakes with plenty of protein.', [['Cottage cheese, low-fat', 1], ['Egg, large (boiled or poached)', 2], ['Oats, rolled, dry', 0.5], ['Olive oil', 0.33], ['Blueberries', 0.5]]],
+  ['b12', 'breakfast', 'Egg and black bean breakfast burrito', 'Scrambled eggs, beans, cheese and salsa rolled up warm.', [['Tortilla, flour (8")', 1], ['Egg, scrambled with butter', 1], ['Canned black beans, drained', 0.5], ['Cheddar cheese', 0.5], ['Salsa', 1]]],
+  ['b13', 'breakfast', 'Egg and cheese English muffin', 'A homemade breakfast sandwich, with strawberries on the side.', [['English muffin, whole wheat', 1], ['Egg, fried in oil', 2], ['Cheddar cheese', 0.5], ['Strawberries', 1]]],
+  ['b14', 'breakfast', 'Tofu scramble with toast', 'No eggs and no dairy: tofu, mushrooms and spinach in one pan.', [['Tofu, firm', 1], ['Spinach, raw', 0.5], ['Mushrooms, raw', 0.5], ['Olive oil', 0.33], ['Toast, whole wheat', 1]]],
+  ['b15', 'breakfast', 'Ricotta toast with strawberries', 'Creamy ricotta on warm toast, topped with fruit.', [['Toast, whole wheat', 2], ['Ricotta, part-skim', 1], ['Strawberries, sliced', 0.5]]],
+  ['b16', 'breakfast', 'Turkey sausage, eggs and berries', 'A cooked breakfast in one pan, ready in about 12 minutes.', [['Turkey sausage', 1], ['Egg, fried in oil', 2], ['Blueberries', 0.5]]],
   ['l1', 'lunch', 'Chicken salad plate', 'Chicken on mixed greens with tomatoes and a light dressing.', [['Chicken breast, grilled', 1], ['Mixed salad greens', 2], ['Cherry tomatoes', 0.5], ['Salad dressing, vinaigrette', 1]]],
   ['l2', 'lunch', 'Tuna salad on greens', 'Scoop the tuna salad over greens, with crackers on the side.', [['Tuna salad', 1], ['Mixed salad greens', 2], ['Crackers, Triscuit', 1]]],
   ['l3', 'lunch', 'Turkey and cheese wrap', 'Roll turkey, cheese and greens in a whole wheat wrap.', [['Wrap, whole wheat (10")', 1], ['Deli turkey', 1.5], ['Swiss cheese', 1], ['Spinach, raw', 1]]],
@@ -34,6 +42,18 @@ const IDEAS = [
   ['s6', 'snacks', 'Protein shake and a banana', 'Handy after a workout.', [['Fairlife protein shake', 1], ['Banana', 1]]],
 ];
 
+// Browse filters for the Meal ideas sheet. quick: ready in 10 minutes or less of work (the first number in the recipe's time);
+// nocook: no stove, oven or microwave; veg: no meat or fish; onepan: all the cooking happens in one pan, pot, tray or bowl
+// (a toaster or a microwave rice pouch does not count as a second pan). tests/mealideas.mjs checks quick and nocook against the recipe times.
+export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan']];
+const TAGS = {
+  b1: 'quick nocook veg', b2: 'quick veg onepan', b3: 'quick veg onepan', b4: 'quick nocook veg', b5: 'veg onepan', b6: 'quick veg', b7: 'quick veg onepan', b8: 'quick nocook veg',
+  b9: 'quick nocook veg', b10: 'veg onepan', b11: 'veg onepan', b12: 'veg onepan', b13: 'quick veg onepan', b14: 'veg onepan', b15: 'quick veg', b16: 'onepan',
+  l1: 'onepan', l2: 'quick nocook', l3: 'quick nocook', l4: 'quick veg onepan', l5: 'veg onepan', l6: 'veg onepan', l7: 'quick nocook', l8: 'quick nocook veg',
+  d1: 'onepan', d2: '', d3: 'onepan', d4: 'onepan', d5: 'onepan', d6: 'onepan', d7: 'veg onepan', d8: '',
+  s1: 'quick nocook veg', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan', s5: 'quick veg onepan', s6: 'quick nocook veg',
+};
+
 export const SLOTS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snacks', 'Snacks']];
 
 // Turn the ideas into meals with real numbers from the food list. Ideas whose foods are missing are dropped.
@@ -50,7 +70,7 @@ export function buildMealIdeas(foods) {
     }
     if (items.length !== parts.length) continue;
     const tot = mealTotals(items);
-    out.push({ id, slot, name, hint, items, ...tot });
+    out.push({ id, slot, name, hint, items, tags: (TAGS[id] || '').split(' ').filter(Boolean), ...tot });
   }
   return out;
 }
@@ -63,3 +83,15 @@ export function mealTotals(items) {
 }
 
 export const ideasFor = (ideas, slot) => ideas.filter((m) => m.slot === slot);
+
+const fold = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+/** What the Meal ideas sheet shows. Typed words search every meal (name, foods and hint, each word must match);
+ *  with no words it shows the chosen slot. Every picked filter must apply. Never throws. */
+export function filterIdeas(ideas, { slot, query = '', tags = [] } = {}) {
+  const words = fold(query).split(' ').filter(Boolean);
+  return (ideas || []).filter((m) => {
+    if (!words.length && slot && m.slot !== slot) return false;
+    if (words.length) { const hay = fold([m.name, m.hint, ...m.items.map((i) => i.name)].join(' ')); if (!words.every((w) => hay.includes(w))) return false; }
+    return (tags || []).every((t) => (m.tags || []).includes(t));
+  });
+}

@@ -15,7 +15,7 @@ import { clampNum, cleanText, cleanMacros } from '../clean.js';
 import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
-import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
+import { buildMealIdeas, filterIdeas, FILTERS, SLOTS } from '../mealideas.js';
 import { RECIPES } from '../data/recipes.js';
 import { RecipeView } from './recipeview.js';
 import { FridgeSheet } from './fridgeui.js';
@@ -371,8 +371,12 @@ function MealIdeasSheet({ date, meal, onClose }) {
   const [slot, setSlot] = useState(meal);
   const [open, setOpen] = useState(null);
   const [fridge, setFridge] = useState(false);
-  const list = ideasFor(MEAL_IDEAS, slot);
+  const [q, setQ] = useState('');
+  const [tags, setTags] = useState([]);
+  const list = filterIdeas(MEAL_IDEAS, { slot, query: q, tags });
   const label = MEALS.find((x) => x.id === slot).label;
+  const toggleTag = (t) => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);
+  const slotName = (id) => (SLOTS.find(([x]) => x === id) || [id, id])[1];
   const saved = (m) => (s.savedMeals || []).some((x) => x.name === m.name);
   function add(m) {
     addItems(date, slot, m.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'meal-idea', ideaId: m.id })));
@@ -393,12 +397,21 @@ function MealIdeasSheet({ date, meal, onClose }) {
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
     ${isPremium(s) && html`<button id="fridge-open" class="card tint row u-mh48" style="width:100%;text-align:left;gap:12px;padding:14px 16px;align-items:center" onClick=${() => setFridge(true)}><span aria-hidden="true">✨</span><span class="grow"><b>What can I make?</b><div class="small">Tick what you have at home</div></span><${Icon} name="right" size=${18} /></button>`}
     <p class="small">Simple meals with plenty of protein, made from foods in your list. Tap <b>How to make it</b> for easy steps, or Add to put the whole meal in your diary. You can change any item afterwards.</p>
-    <div class="u-mb8 muscle-pills mt12">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} onClick=${() => setSlot(id)}>${l}</button>`)}</div>
-    ${list.map((m) => html`<div class="card mt12">
+    <div class="input-unit mt12"><input class="input" id="idea-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meal ideas by name or food" placeholder="Search meal ideas" value=${q} onInput=${(e) => setQ(e.target.value)} />
+      ${q ? html`<button class="icon-btn plain" id="idea-search-clear" aria-label="Clear search" style="position:absolute;right:2px;top:50%;transform:translateY(-50%)" onClick=${() => setQ('')}><${Icon} name="x" size=${18} /></button>` : html`<em><${Icon} name="search" size=${18} /></em>`}</div>
+    ${q.trim() ? html`<p class="tiny mt8" id="idea-search-note">Searching all meals. Tap Add to put one in ${label}.</p>`
+      : html`<div class="u-mb8 muscle-pills mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
+    <div class="tiny mt8" aria-hidden="true">Show only</div>
+    <div class="chips mt8" id="idea-filters" role="group" aria-label="Show only">${FILTERS.map(([id, l]) => html`<button class=${'chip sm' + (tags.includes(id) ? ' on' : '')} data-tag=${id} aria-pressed=${tags.includes(id)} onClick=${() => toggleTag(id)}>${tags.includes(id) ? '✓ ' : ''}${l}</button>`)}</div>
+    <div id="idea-list">
+    ${list.length === 0 && html`<div class="card flat mt12 center" id="idea-empty"><p style="margin:0 0 8px">No meal ideas match that yet.</p>
+      <button class="btn secondary block" onClick=${() => { setQ(''); setTags([]); }}>Show all ${label.toLowerCase()} ideas</button></div>`}
+    ${list.map((m) => html`<div class="card mt12" key=${m.id} data-idea=${m.id}>
       <div class="row between" style="align-items:flex-start;gap:10px">
         <b style="font-size:1.0625rem">${m.name}</b>
         <span style="text-align:right;white-space:nowrap"><b style="color:var(--protein-text)">${m.protein} g</b><div class="tiny">${m.calories} kcal</div></span>
       </div>
+      ${q.trim() && m.slot !== slot ? html`<div class="tiny mt8">A ${slotName(m.slot).toLowerCase()} idea</div>` : null}
       <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>
       <div class="tiny mt8">${m.hint}</div>
       ${RECIPES[m.id] && html`<button class="btn secondary block mt12" style="min-height:48px" aria-label=${'How to make ' + m.name} onClick=${() => setOpen(m)}>👩‍🍳 How to make it · ${RECIPES[m.id].time}</button>`}
@@ -407,6 +420,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
         <button class="btn secondary sm" disabled=${saved(m)} aria-label=${'Save ' + m.name + ' to saved meals'} onClick=${() => save(m)}>${saved(m) ? '★ Saved' : '☆ Save'}</button>
       </div>
     </div>`)}
+    </div>
     <p class="tiny mt12">Amounts are typical; adjust to what you actually eat.</p>
   </${Sheet}>`;
 }

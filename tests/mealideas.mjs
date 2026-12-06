@@ -1,8 +1,8 @@
-import { buildMealIdeas, ideasFor, mealTotals, SLOTS } from '../js/mealideas.js';
+import { buildMealIdeas, ideasFor, mealTotals, SLOTS, FILTERS, filterIdeas } from '../js/mealideas.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const all = buildMealIdeas(FOODS);
-ok(all.length === 30, 'all 30 ideas resolve, got ' + all.length);
+ok(all.length === 38, 'all 38 ideas resolve, got ' + all.length);
 ok(new Set(all.map((m) => m.id)).size === all.length, 'unique ids');
 for (const [slot] of SLOTS) ok(ideasFor(all, slot).length >= 4, 'enough ' + slot);
 for (const m of all) {
@@ -22,4 +22,23 @@ for (const m of all) {
   ok(/^https:\/\/www\.youtube\.com\/(results\?search_query=|watch\?v=[\w-]{11}$)/.test(recipeVideoUrl(m)), m.name + ' video link (a search, or one verified video)');
 }
 ok(Object.keys(RECIPES).every((id) => all.some((m) => m.id === id)), 'no orphan recipes');
+// R4: tags and the browse filters.
+const tagIds = FILTERS.map(([id]) => id);
+for (const m of all) {
+  ok(Array.isArray(m.tags) && m.tags.every((t) => tagIds.includes(t)), m.id + ' tags are known filters');
+  const r = RECIPES[m.id]; const first = Number((/\d+/.exec(r.time) || [99])[0]);
+  ok(m.tags.includes('quick') === (first <= 10), m.id + ' "10 minutes" matches the recipe time (' + r.time + ')');
+  ok(m.tags.includes('nocook') === /no cooking/i.test(r.time), m.id + ' "No cooking" matches the recipe time');
+  if (m.tags.includes('veg')) ok(!/chicken|turkey|beef|pork|tuna|salmon|cod|shrimp|sausage|deli/i.test(m.items.map((i) => i.name).join(' ')), m.id + ' vegetarian has no meat or fish');
+  if (m.tags.includes('nocook')) ok(!m.tags.includes('onepan'), m.id + ' no-cook is not one-pan');
+}
+ok(filterIdeas(all, { slot: 'breakfast' }).length === 16, '16 breakfasts');
+ok(filterIdeas(all, { slot: 'breakfast', tags: ['nocook'] }).every((m) => m.slot === 'breakfast' && m.tags.includes('nocook')), 'slot plus filter');
+ok(filterIdeas(all, { slot: 'breakfast', tags: ['veg', 'quick'] }).every((m) => m.tags.includes('veg') && m.tags.includes('quick')), 'two filters both apply');
+const salmon = filterIdeas(all, { slot: 'breakfast', query: '  SALMON ' });
+ok(salmon.length >= 2 && salmon.some((m) => m.slot === 'dinner') && salmon.some((m) => m.slot === 'lunch'), 'search looks across every meal');
+ok(filterIdeas(all, { slot: 'lunch', query: 'overnight oats' }).map((m) => m.id).join() === 'b9', 'every word must match');
+ok(filterIdeas(all, { slot: 'lunch', query: 'zzzz' }).length === 0, 'no match is an empty list');
+ok(filterIdeas(all, { slot: 'breakfast', query: 'sauté' }).length === filterIdeas(all, { slot: 'breakfast', query: 'saute' }).length, 'accents ignored');
+ok(filterIdeas(null, {}).length === 0 && filterIdeas(all).length === all.length, 'never throws');
 console.log(bad ? 'FAILED' : 'mealideas ok (' + all.length + ')'); process.exit(bad ? 1 : 0);
