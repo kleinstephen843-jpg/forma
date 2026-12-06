@@ -3,6 +3,13 @@
 Written 2026-12-06 from `launch/IOS_PUBLISHING.md`, `ios/README.md` and `server/SETUP.md`. Apple's own pages change: re-read the linked ones in IOS_PUBLISHING.md at each step (sizes, fees and review rules marked "not confirmed" there are still not confirmed).
 Times are estimates. "You" = the owner. "Claude" = a cloud session you start by saying what day you are on.
 
+## The day the Mac arrives: the short checklist (written 2026-12-06)
+Everything below is already built in the web app and tested with pretend plugins. On the Mac you only switch things on and test them on a real iPhone. In this order:
+1. `launch/IOS_PUBLISHING.md` part 3 and `ios/README.md`: install the tools, `npx cap add ios`, add the plugins in `ios/package.json` (purchases, Apple Health), the Info.plist text in `ios/Info.plist.additions.txt`, and the HealthKit capability in Xcode.
+2. **Three decisions for you:** (a) the bundle id (permanent), (b) when to set `IAP_OPEN = true` in `js/config.js` (after the real product ids replace the `REPLACE.` ones, and after a sandbox purchase works), (c) when to set `HEALTH_OPEN = true` (after the Apple Health step below passes on your own iPhone). Purchases on the website (`PURCHASES_OPEN`) stay paused until you decide.
+3. Run the tests that use pretend plugins in Safari's engine too: `bash tests/run-webkit.sh tests/health.mjs tests/planoffer.mjs tests/statspage.mjs tests/iap.mjs` (WebKit was not installed in the cloud box, so none of these have run in WebKit yet).
+4. Then follow days 3 to 26 below. Tell Claude which day you are on.
+
 ## Before the Mac arrives (do now, any evening)
 1. **Redeploy the worker** (`server/SETUP.md`), then `node server/smoke.mjs <worker URL>` and `FORMA_FREE_CODE=... node server/check-ai.mjs <worker URL>`; read the answers. (You)
 2. **Enroll in the Apple Developer Program** as an individual ($99/year; 1-2 days wait). Enroll early: the wait is Apple's. (You)
