@@ -1,0 +1,39 @@
+// "What can I make?" (Premium): tick what you have, see your own matching recipes, and ask for one new idea.
+import { html, useState } from '../lib.js';
+import { Icon, Sheet, Notice } from '../ui.js';
+import { fridgeCall } from '../premium.js';
+import { GROUPS, matchIdeas, wordFor } from '../fridge.js';
+import { RECIPES } from '../data/recipes.js';
+
+export function FridgeSheet({ ideas, onOpen, onClose, onBack }) {
+  const [ticked, setTicked] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const [idea, setIdea] = useState(null);
+  const matches = matchIdeas(ideas.filter((m) => RECIPES[m.id]), ticked);
+  const toggle = (id) => { setIdea(null); setErr(null); setTicked((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id])); };
+  async function more() {
+    if (busy || ticked.length < 2) return;
+    setBusy(true); setErr(null);
+    try { const r = await fridgeCall(ticked.map(wordFor).filter(Boolean)); setIdea(r.idea); }
+    catch (e) { setErr(e.message || 'I couldn’t think of an idea just now. Please try again.'); }
+    setBusy(false);
+  }
+  return html`<${Sheet} title="What can I make?" onClose=${onClose}
+      right=${html`<button class="icon-btn plain" aria-label="Back to meal ideas" onClick=${onBack}><${Icon} name="left" /></button>`}>
+    <p class="small" style="margin-top:0">Tick what you have at home. I will show your recipes that fit.</p>
+    <div class="chips mt12" role="group" aria-label="What you have" style="gap:8px;flex-wrap:wrap">${GROUPS.map((g) => html`<button key=${g.id} class=${'chip' + (ticked.includes(g.id) ? ' on' : '')} style="min-height:48px" aria-pressed=${ticked.includes(g.id)} onClick=${() => toggle(g.id)}>${g.label}</button>`)}</div>
+    ${ticked.length > 0 && matches.length === 0 && html`<${Notice} kind="info">Nothing in your recipes fits just yet. Tick a few more things, or ask for a new idea below.</${Notice}>`}
+    ${matches.length > 0 && html`<h3 class="mt16" style="margin-bottom:8px">Your recipes that fit</h3>
+      ${matches.map((x) => html`<div class="card mt8 fridge-match"><b style="font-size:1.0625rem">${x.meal.name}</b>
+        <div class="small mt8">${x.all ? 'You have everything.' : 'You would still need: ' + x.missing.join(', ') + '.'}</div>
+        <button class="btn secondary block mt12" style="min-height:48px" onClick=${() => onOpen(x.meal)}>👩‍🍳 How to make it · ${RECIPES[x.meal.id].time}</button></div>`)}`}
+    ${ticked.length >= 2 && html`<button class="btn block mt16" id="fridge-more" style="min-height:48px" disabled=${busy} onClick=${more}>${busy ? 'Thinking of something…' : '✨ Give me a new idea'}</button>`}
+    ${err && html`<${Notice} kind="info"><span role="alert">${err}</span></${Notice}>`}
+    ${idea && html`<div class="card mt16" id="fridge-idea"><b style="font-size:1.0625rem">${idea.name}</b><div class="tiny mt8">⏱ about ${idea.minutes} minutes · a new idea written by FORMA</div>
+      <h3 class="mt12" style="margin-bottom:6px">What you need</h3><ul style="margin:0;padding-left:22px">${idea.need.map((n) => html`<li style="margin:4px 0">${n}</li>`)}</ul>
+      <h3 class="mt12" style="margin-bottom:6px">Step by step</h3><ol style="margin:0;padding-left:22px">${idea.steps.map((st) => html`<li style="margin:6px 0">${st}</li>`)}</ol>
+      ${idea.tip && html`<p class="small mt12" style="margin-bottom:0">${idea.tip}</p>`}
+      <p class="tiny mt12" style="margin-bottom:0">This one is new, so I have not worked out its calories. Cook meat, poultry and fish all the way through.</p></div>`}
+  </${Sheet}>`;
+}

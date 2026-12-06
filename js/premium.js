@@ -171,6 +171,18 @@ export async function weekNoteCall(week, tweaks) {
   return call('/week', { token: p.token, week, tweaks }, { timeout: 40000 });
 }
 
+/** What can I make? One new simple idea from what she ticked (words only, from the app's own list). "Coming soon" on an old server. */
+export async function fridgeCall(have) {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaFridgeMock) return structuredClone(await window.__formaFridgeMock(have));
+  const p = premium();
+  if (!p?.token) throw new PremiumError('premium_required', 'What can I make? is part of FORMA Premium.');
+  try { return await call('/fridge', { token: p.token, have }, { timeout: 40000 }); } catch (e) {
+    if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'New ideas are coming soon. Your matching recipes are shown above.');
+    if (e.kind === 'premium_required') refreshStatus({ force: true });
+    throw e;
+  }
+}
+
 // When the app opens or comes back into view, finish any checkout and refresh status.
 function onWake() {
   checkPendingClaim().then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('unfold:premium-unlocked')); });

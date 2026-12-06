@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, eighteenth firing, second task) — Phase 24 W7 part 1 (What can I make?)
+- Premium 'What can I make?' card at the top of Meal ideas: she ticks what she has (27 big buttons), sees up to 3 of her own recipes that fit (local matching in `js/fridge.js`, nothing sent anywhere) with what she would still need, and can ask for one new idea. New worker route `/fridge` (haiku, 700-token cap, 6 a day per member, 300 a day total, refunds on failure; medicine, dieting, calorie and raw-meat answers thrown away; the model sees only plain words from the app's tick list). New idea shows no calories (honest) plus a cook-through note. Old worker: calm 'coming soon' line, matches still shown. AI_COSTS row added. sw.js v163.
+- Verified: new `tests/fridge.mjs` (matcher), `tests/fridge-server.mjs` (access, junk input, caps, refunds, unsafe answers), `tests/fridgeui.mjs` (free vs member, 48px buttons, no server call on ticking, idea, old server, recipe and back, dark 160%, zero console errors). Looked at light, dark 160% and idea screenshots. Chromium only. **NEEDS MANUAL WORKER REDEPLOY** for /fridge.
+- Next: W8 (Your Premium page). Fridge photo left as W7b. Owner: nothing.
+
 ## Run — 2026-12-06 (UTC, improver, eighteenth firing, first task) — Phase 24 W6 (a plan that adapts)
 - Phase 22 is fully checked, so went straight to Phase 24. New `js/adapt.js` (pure rules): tough twice on a routine swaps the move she finished least for an easier one that trains the same muscle; easy three times adds one set (max 4); a missed week takes one set off up to 2 moves (min 2). Max 2 changes a week; applied once per week for members when she opens Home; Home shows a '✨ Your plan, adjusted' card with the one-line reason, 'Sounds good' and 'Undo' (undo leaves anything she edited herself). Reason lines are rule-written (no AI call, no cost). Free users, and anyone mid-workout, get nothing. sw.js v162.
 - Found and fixed a bug on the way: a first-run store update done inside a child's effect was missed by Home's own subscription, so the card gave its own useStore subscription.

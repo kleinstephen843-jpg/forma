@@ -18,6 +18,7 @@ import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, ideasFor, SLOTS } from '../mealideas.js';
 import { RECIPES } from '../data/recipes.js';
 import { RecipeView } from './recipeview.js';
+import { FridgeSheet } from './fridgeui.js';
 import { scanRange } from '../scantrust.js';
 import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
 import { proteinIdeas, proteinWhy, proteinHint, waterRichIdeas, lowerSaltIdeas } from '../protein.js';
@@ -369,6 +370,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   const s = useStore();
   const [slot, setSlot] = useState(meal);
   const [open, setOpen] = useState(null);
+  const [fridge, setFridge] = useState(false);
   const list = ideasFor(MEAL_IDEAS, slot);
   const label = MEALS.find((x) => x.id === slot).label;
   const saved = (m) => (s.savedMeals || []).some((x) => x.name === m.name);
@@ -380,6 +382,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
     store.update((st) => { st.savedMeals ||= []; st.savedMeals.unshift({ id: uid(), name: m.name, ideaId: m.id, createdAt: Date.now(), items: m.items.map((it) => ({ ...it, source: 'meal-idea' })) }); });
     toast('Saved. Find it under Add food, then Meals');
   }
+  if (fridge && !open) return html`<${FridgeSheet} ideas=${MEAL_IDEAS} onOpen=${(m) => setOpen(m)} onClose=${onClose} onBack=${() => setFridge(false)} />`;
   // "How to make it": the same sheet turns into a step-by-step recipe with a Back button.
   if (open && RECIPES[open.id]) {
     return html`<${Sheet} title=${open.name} onClose=${onClose}
@@ -388,6 +391,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
     </${Sheet}>`;
   }
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
+    ${isPremium(s) && html`<button id="fridge-open" class="card tint row u-mh48" style="width:100%;text-align:left;gap:12px;padding:14px 16px;align-items:center" onClick=${() => setFridge(true)}><span aria-hidden="true">✨</span><span class="grow"><b>What can I make?</b><div class="small">Tick what you have at home</div></span><${Icon} name="right" size=${18} /></button>`}
     <p class="small">Simple meals with plenty of protein, made from foods in your list. Tap <b>How to make it</b> for easy steps, or Add to put the whole meal in your diary. You can change any item afterwards.</p>
     <div class="u-mb8 muscle-pills mt12">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} onClick=${() => setSlot(id)}>${l}</button>`)}</div>
     ${list.map((m) => html`<div class="card mt12">
