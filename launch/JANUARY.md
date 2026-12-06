@@ -31,7 +31,8 @@ Claude writes, you test on the phone, in this order:
   1. Set the worker switches (`APPSTORE_ENABLED`, `APPSTORE_BUNDLE_ID`, `APPSTORE_PRODUCT_IDS`) and paste the Apple notice URLs (APP_STORE.md).
   2. Check the pinned Apple root fingerprint once (APP_STORE.md).
   3. Put the real product ids in `js/config.js`, `npm run sync`, run on the phone.
-  4. Test with a Sandbox tester account: buy, cancel, restore, airplane mode. Tell Claude what broke; the plugin name and the field names are the likeliest things to need a small fix.
+  4. Make the free-trial offer code (8 days free, for example `LAUNCH`) in App Store Connect: steps in `launch/APP_STORE.md`, section "The 8-day free trial on the iPhone". Check whether Apple lets it be exactly 8 days.
+  5. Test with a Sandbox tester account: buy, redeem the code, cancel, restore, airplane mode. Tell Claude what broke; the plugin name and the field names are the likeliest things to need a small fix.
 
 ## Days 15-17: store listing
 - Claude makes 6-8 screenshots at 1179 x 2556 (and 1290 x 2796 if wanted), the icon export, listing text (draft in IOS_PUBLISHING.md), review notes with the no-account demo path, and the privacy answers. You paste them into App Store Connect.

@@ -1,7 +1,7 @@
 // FORMA Premium server: a Cloudflare Worker.
 //
 // It does three things:
-//   1. Sells "FORMA Premium" through Stripe Checkout: $8/month or $64.99/year, with the first month free (30-day trial).
+//   1. Sells "FORMA Premium" through Stripe Checkout: $8/month or $64.99/year, with an 8-day free trial only for people who have a trial code.
 //   2. Gives each subscriber (or holder of a private free code) a signed access token.
 //   3. Runs the AI meal scan with Claude using YOUR Anthropic key, so app users never need their own.
 //
@@ -18,6 +18,7 @@
 //   DAILY_SCANS_PER_USER  (text, default 20)
 //   DAILY_SCANS_TOTAL     (text, default 400)   hard cap on your total AI spend per day
 //   FREE_SCANS_ENABLED   (text, "true" to give a stranger 3 free AI meal scans per device; off by default; also FREE_SCANS_PER_DEVICE / FREE_SCANS_PER_IP)
+//   TRIAL_CODES          (text, e.g. "LAUNCH,ANNA": public promo words that give 8 days free; unset = nobody gets a trial)
 //   EVENTS_ENABLED       (text, "true" to count anonymous funnel steps at /event; off by default)
 //   REFERRALS_ENABLED    (text, "true" to let paying members issue one-time friend codes; off by default)
 //   APPSTORE_ENABLED     (text, "true" to accept iPhone App Store purchases; off by default) + APPSTORE_BUNDLE_ID (text); see launch/APP_STORE.md
@@ -49,7 +50,27 @@ async function ensureFirstYearCoupon(env) {
   });
   return FIRST_YEAR_COUPON;
 }
-const TRIAL_DAYS = 30; // first month free
+const TRIAL_DAYS = 8; // free days, only with a valid trial code (TRIAL_CODES); no code = no trial
+// ---- trial codes (Y5b). The owner keeps the list in the text variable TRIAL_CODES (comma separated, letters and digits, 3 to 20).
+// They are public promo words (LAUNCH, a creator's name), not secrets. Unset = no codes = nobody gets a trial.
+const TRIAL_CODE_RE = /^[A-Z0-9]{3,20}$/;
+const trialCodes = (env) => String(env.TRIAL_CODES || '').split(',').map((c) => c.trim().toUpperCase()).filter((c) => TRIAL_CODE_RE.test(c));
+/** The clean code when it is on the owner's list right now, else null. */
+const validTrialCode = (env, raw) => { const c = String(raw || '').trim().toUpperCase(); return TRIAL_CODE_RE.test(c) && trialCodes(env).includes(c) ? c : null; };
+const dayKey = () => new Date().toISOString().slice(0, 10);
+/** Anonymous count per code per day: kind is 'trials' or 'paid'. No ids, no people. */
+async function bumpTrialCount(env, code, kind) {
+  const k = `tc:${dayKey()}:${code}:${kind}`;
+  await env.FORMA_KV.put(k, String(Number((await env.FORMA_KV.get(k)) || 0) + 1), { expirationTtl: 60 * 60 * 24 * 120 });
+  const seen = (await env.FORMA_KV.get('tcseen', 'json')) || [];
+  if (!seen.includes(code)) { seen.push(code); await env.FORMA_KV.put('tcseen', JSON.stringify(seen.slice(-200))); }
+}
+/** Is this trial code good? Rate limited per connection; never says which codes exist. */
+async function trialCheck(env, req, { code }) {
+  await limit(env, 'trialchk:' + (req.headers.get('CF-Connecting-IP') || 'x'), 30, 600);
+  const c = validTrialCode(env, code);
+  return c ? { valid: true, code: c, days: TRIAL_DAYS } : { valid: false };
+}
 const MAX_IMAGE_BYTES = 4_000_000;
 
 export default {
@@ -93,6 +114,7 @@ export default {
         case '/status': return json(await status(env, body));
         case '/portal': return json(await portal(env, body));
         case '/scan': { const r = await scan(env, body, free); if (free) r.freeScansLeft = free.left; return json(r); }
+        case '/trial/check': return json(await trialCheck(env, req, body));
         case '/free-scans': return json(await freeScansInfo(env, body));
         case '/ask': return json(await ask(env, body));
         case '/describe': return json(await describe(env, body));
@@ -223,7 +245,7 @@ function form(obj, prefix = '', out = new URLSearchParams()) {
 }
 
 /** Start checkout. The app passes a random claimId so it can pick up the result later. */
-async function checkout(env, { plan, claimId, session }) {
+async function checkout(env, { plan, claimId, session, code }) {
   // Purchases stay off until Stripe live mode is ready. Turn on with a text variable PURCHASES_ENABLED = true.
   if (String(env.PURCHASES_ENABLED || '').toLowerCase() !== 'true') {
     throw new HttpError(403, 'purchases_disabled', 'Subscriptions aren’t open yet. Check back soon!');
@@ -234,6 +256,13 @@ async function checkout(env, { plan, claimId, session }) {
   // Signed in: the subscription is tied to the account when checkout finishes. A bad or old session just means "not attached".
   let accountId_ = null;
   if (session) { try { accountId_ = (await sessionAccount(env, session)).id; } catch { accountId_ = null; } }
+  // Trial (Y5b): only with a code that is on the owner's list right now (checked again here). No code = charged at checkout.
+  let trialCode = null;
+  if (code) {
+    trialCode = validTrialCode(env, code);
+    if (!trialCode) throw new HttpError(400, 'bad_trial_code', 'That trial code isn’t valid any more. You can still subscribe without it.');
+    if (accountId_ && await env.FORMA_KV.get('trialused:' + accountId_)) throw new HttpError(409, 'trial_used', 'This account has already had its free trial. You can still subscribe.');
+  }
   // Stripe doesn't allow a preset discount and customer promo codes together, so pick one.
   const offer = p.introOff
     ? { discounts: { 0: { coupon: await ensureFirstYearCoupon(env) } } }
@@ -241,7 +270,7 @@ async function checkout(env, { plan, claimId, session }) {
   const checkoutSession = await stripe(env, 'POST', '/checkout/sessions', {
     mode: 'subscription',
     line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: p.amount, recurring: { interval: p.interval }, product_data: { name: p.label } } } },
-    subscription_data: { trial_period_days: TRIAL_DAYS, metadata: { app: 'forma' } },
+    subscription_data: { ...(trialCode ? { trial_period_days: TRIAL_DAYS } : {}), metadata: { app: 'forma', ...(trialCode ? { trialcode: trialCode } : {}) } },
     payment_method_collection: 'always',
     ...offer,
     client_reference_id: claimId,
@@ -250,6 +279,7 @@ async function checkout(env, { plan, claimId, session }) {
   });
   await env.FORMA_KV.put('claim:' + claimId, checkoutSession.id, { expirationTtl: 60 * 60 * 24 * 7 });
   if (accountId_) await env.FORMA_KV.put('claimacct:' + claimId, accountId_, { expirationTtl: 60 * 60 * 24 * 7 });
+  if (trialCode) await env.FORMA_KV.put('claimcode:' + claimId, trialCode, { expirationTtl: 60 * 60 * 24 * 7 });
   return { url: checkoutSession.url, attached: !!accountId_ };
 }
 
@@ -262,6 +292,12 @@ async function claim(env, { claimId }) {
   await env.FORMA_KV.delete('sub:' + s.customer);
   const token = await sign(env, { cid: s.customer });
   const aid = await env.FORMA_KV.get('claimacct:' + claimId);
+  // A trial started through a code: count it once, and remember the account has had its one trial.
+  const tcode = await env.FORMA_KV.get('claimcode:' + claimId);
+  if (tcode) {
+    if (!(await env.FORMA_KV.get('tcdone:' + claimId))) { await env.FORMA_KV.put('tcdone:' + claimId, '1', { expirationTtl: 60 * 60 * 24 * 7 }); await bumpTrialCount(env, tcode, 'trials'); }
+    if (aid) await env.FORMA_KV.put('trialused:' + aid, '1');
+  }
   let attached = false;
   if (aid) {
     const acct = await env.FORMA_KV.get('acct:' + aid, 'json');
@@ -310,6 +346,11 @@ async function entitlement(env, cid) {
   const sub = list.data.find((x) => ['trialing', 'active'].includes(x.status)) || list.data[0];
   const item = sub?.items?.data?.[0];
   const periodEnd = sub?.current_period_end || item?.current_period_end || null;
+  // First real payment on a trial that came from a code: count the conversion once per subscription.
+  if (sub?.status === 'active' && sub.metadata?.trialcode && TRIAL_CODE_RE.test(sub.metadata.trialcode) && sub.id && !(await env.FORMA_KV.get('tcpaid:' + sub.id))) {
+    await env.FORMA_KV.put('tcpaid:' + sub.id, '1', { expirationTtl: 60 * 60 * 24 * 400 });
+    await bumpTrialCount(env, sub.metadata.trialcode, 'paid');
+  }
   const v = sub ? {
     active: ['trialing', 'active'].includes(sub.status),
     status: sub.status,
@@ -575,7 +616,18 @@ async function eventStats(env, body) {
     out[day] = {};
     for (const step of EVENT_STEPS) out[day][step] = Number((await env.FORMA_KV.get('ev:' + day + ':' + step)) || 0);
   }
-  return { days: out };
+  // Trial codes (Y5b): per day, per code, how many trials started and how many paid. Only codes ever used.
+  const seen = (await env.FORMA_KV.get('tcseen', 'json')) || [];
+  const codes = {};
+  for (const c of seen) {
+    codes[c] = {};
+    for (let i = 0; i < days; i++) {
+      const day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+      const trials = Number((await env.FORMA_KV.get(`tc:${day}:${c}:trials`)) || 0), paid = Number((await env.FORMA_KV.get(`tc:${day}:${c}:paid`)) || 0);
+      if (trials || paid) codes[c][day] = { trials, paid };
+    }
+  }
+  return { days: out, trialCodes: codes };
 }
 
 // ---------------------------------------------------------------- friend codes (off unless REFERRALS_ENABLED=true)

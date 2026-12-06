@@ -1,6 +1,6 @@
 # Turning on FORMA Premium
 
-Premium lets anyone scan meals with AI for **$8/month, or $64.99/year, with the first month free**. You need two free accounts. The steps take about 20 minutes.
+Premium lets anyone scan meals with AI for **$8/month, or $64.99/year**. A trial of 8 days free is given only to people who enter a trial code (section 5f). You need two free accounts. The steps take about 20 minutes.
 
 Your private values (Mom's free code and the token secret) are in `Downloads\forma-private\premium-secrets.txt`. That file is **not** in GitHub. Keep it private.
 
@@ -58,22 +58,31 @@ Lets a stranger with no Premium try the AI meal scanner 3 times before deciding.
 How it works, in plain words: the app makes a random id on the phone (nothing about the person). The worker counts scans against that id forever, and against the connection (IP) each month. Every free scan also counts toward the day's spend ceiling (`GLOBAL_DAILY_MICRO`), and a scan that fails is given back. The app only shows "3 free scans" when the worker says the switch is on. An old worker or any error means the app behaves exactly as before. Cost: about 2 cents a scan, so 3 free scans for a stranger is about 6 cents.
 After you paste the worker and set the variable, run `node server/smoke.mjs` and open Add food, then Scan a photo on a phone that has no Premium.
 
+## 5f. Trial codes (8 days free, only with a code)
+Plain words: nobody gets a free trial unless they type (or tap a link with) a trial code. A code is a public promo word, like `LAUNCH`, or a creator's name. It is not a secret.
+1. In Cloudflare, your worker, Settings, Variables, add a **text** variable `TRIAL_CODES` = `LAUNCH,ANNA` (comma separated, not case sensitive, letters and digits only, 3 to 20 each). To add or remove a code, edit this one line; no code change and no redeploy of the code is needed. If it is unset, nobody gets a trial.
+2. Paste the new `server/worker.js` and deploy once (this task added the `/trial/check` route).
+3. Give a creator a link like `https://kleinstephen843-jpg.github.io/forma/?code=ANNA`: it fills the code box on the paywall (she still taps "Use this code").
+4. The checkout checks the code again on the server and starts the Stripe subscription with an 8-day trial. The code is saved on the Stripe subscription (metadata `trialcode`), so in Stripe you can see which creator brought each member. One trial per FORMA account (a signed-in account that already had its trial is told so and can still subscribe). Stripe itself does not stop a person with a second email from a second trial.
+5. Counts: with `STATS_TOKEN` set, `/stats` now also returns `trialCodes`: per code, per day, `trials` (started) and `paid` (first real payment seen; the worker notices it the next time that member's status is checked, so it can be a little late). No names, emails or ids.
+Iphone app: Apple's offer codes do the same job; see `launch/APP_STORE.md`.
+
 ## 5e. Trial-ending and renewal reminder emails (Stripe sends them; nothing to build)
 The worker already passes Stripe's trial end date to the app (`trialEnd`, from `/status`). Stripe itself can email people before the trial ends and before each renewal. Turn it on once, in Stripe (test mode first, then again in live mode):
 1. Stripe Dashboard, Settings, Billing, Subscriptions and emails (https://dashboard.stripe.com/settings/billing/automatic), section "Email notifications and customer management".
-2. Turn on **Send a reminder email 7 days before a free trial ends**.
+2. Trial reminder: Stripe's own trial-ending email goes **7 days before** the trial ends (Stripe, same page). With an **8-day** trial that is day 1, which reads oddly, so leave **Send a reminder email 7 days before a free trial ends** OFF. I did not find a Stripe setting that changes the 7 days (not confirmed). The reminder people get instead is the app's Home note in the last 3 days, plus the date in Profile. Stripe also sends a `customer.subscription.trial_will_end` event 3 days before (it defaults to 3 days; Dashboard setting "Trial ending events", read 2026-12-06 at https://docs.stripe.com/billing/subscriptions/trials) but the worker does not listen to it yet, so no email goes out for it (task Y5c).
 3. Turn on **Send emails about upcoming renewals**. The days are set under "Prevent failed payments", "Upcoming renewal events".
 4. Turn on **Send emails when card payments fail** (https://dashboard.stripe.com/revenue_recovery/emails) and **Send emails about expiring cards**.
 5. Under the same page, make the email link go to the Stripe customer portal (the "Manage subscription" link), so a person can cancel in two taps.
 6. Add your logo and colors under Settings, Branding so the emails look like FORMA.
 These emails only go to subscriptions that charge a card automatically, which is what FORMA uses.
 Source: Stripe, "Automate customer emails", https://docs.stripe.com/billing/revenue-recovery/customer-emails (read 2026-12-06).
-**One date everywhere:** Stripe's email goes 7 days before the trial ends. The app's own Home note appears in the last 3 days and the Profile line always shows the date. Both come from the same Stripe `trial_end`, so they always say the same day. `tests/trialdate.mjs` checks this.
+**One date everywhere:** The app's own Home note appears in the last 3 days and the Profile line always shows the date. Both come from the same Stripe `trial_end`, so they always say the same day. `tests/trialdate.mjs` checks this.
 
 ## 5f. Optional switches: sign-up counts and friend codes (both off by default)
 **Anonymous step counts** (`EVENTS_ENABLED` = `true`). The app tells the server only "someone reached step X". Steps: first screen of setup, setup finished, plan seen, paywall seen, trial started, first workout done, came back after 7 days. There is no name, id, email, cookie or token in it, and each phone reports each step once. Turn it on by adding the text variable `EVENTS_ENABLED` = `true`. If it is off (or the worker is old) the app tries once, hears "no", and stays quiet for a day.
 To read the numbers, add a secret `STATS_TOKEN` (at least 16 random characters, keep it private). Then the owner can ask `/stats` for the last 1 to 30 days; nobody else can.
-**Friend codes** (`REFERRALS_ENABLED` = `true`). A paying member can make up to 3 one-time codes (`FRIEND-XXXXXX`) in Profile, under "Share FORMA with a friend". The row only appears once `PURCHASES_OPEN` is true in `js/config.js`. A code is checked once and used up. The free month itself is NOT applied by the app: when a friend uses a code, you give them a free month in Stripe by hand (or add a coupon). Leave this switch off until you are ready to do that.
+**Friend codes** (`REFERRALS_ENABLED` = `true`). A paying member can make up to 3 one-time codes (`FRIEND-XXXXXX`) in Profile, under "Share FORMA with a friend". The row only appears once `PURCHASES_OPEN` is true in `js/config.js`. A code is checked once and used up. A friend code does NOT give a trial yet: the free month wording is gone, and the app does not apply anything. Decision pending (asked in LOOP_LOG.md): should a friend code now give the 8-day trial? Leave this switch off.
 Everything above does nothing until you add the variable, so redeploying the worker changes nothing by itself.
 
 ## 5g. Optional switch: App Store purchases in the iPhone app (off by default)

@@ -60,7 +60,13 @@ const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b
 export async function startCheckout(plan) {
   const claimId = randomId();
   store.update((s) => { s.settings.pendingClaim = { id: claimId, at: Date.now() }; });
-  const { url } = await call('/checkout', { plan, claimId, session: sessionFn() || undefined });
+  const code = store.get().settings.trialCode || undefined;   // a code the server already said is good; it checks again at checkout
+  let url;
+  try { ({ url } = await call('/checkout', { plan, claimId, session: sessionFn() || undefined, code })); }
+  catch (e) {
+    if (e.kind === 'bad_trial_code' || e.kind === 'trial_used') store.update((s) => { delete s.settings.trialCode; });   // she can still subscribe, without the trial
+    throw e;
+  }
   location.href = url;
 }
 
@@ -91,6 +97,27 @@ export async function linkAppStore(jws) {
   const r = await call('/appstore/verify', { transaction: jws, session: sessionFn() || undefined });
   save(r.token, r);
   return r;
+}
+
+/** Is this a trial code (8 days free)? Returns { valid, days } or null when the server is old or cannot be reached (then nothing about trials is shown). */
+export async function checkTrialCode(code) {
+  try { const r = await call('/trial/check', { code }); return r && typeof r.valid === 'boolean' ? r : null; }
+  catch (e) { if (e.kind === 'slow_down') throw e; return null; }
+}
+/** Keep (or forget) a trial code that the server said is good. Plain words, no personal data. */
+export function setTrialCode(code) {
+  store.update((s) => { if (code) s.settings.trialCode = String(code).toUpperCase(); else delete s.settings.trialCode; });
+}
+/** A link like ?code=LAUNCH fills the code box (never applies it by itself) and is then removed from the address bar. */
+export function takeCodeFromLink() {
+  try {
+    const u = new URL(location.href); const c = (u.searchParams.get('code') || '').trim().toUpperCase();
+    if (!c) return null;
+    u.searchParams.delete('code'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    if (!/^[A-Z0-9]{3,20}$/.test(c)) return null;
+    store.update((s) => { s.settings.trialCodeDraft = c; });
+    return c;
+  } catch { return null; }
 }
 
 export async function redeemCode(code) {
@@ -253,3 +280,4 @@ function onWake() {
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && onWake());
 window.addEventListener('focus', onWake);
 setTimeout(onWake, 0);
+takeCodeFromLink();

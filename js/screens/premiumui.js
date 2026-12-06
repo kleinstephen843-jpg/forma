@@ -2,10 +2,10 @@
 import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
-import { iapOn, buyInApp, restoreInApp, isNativeApp } from '../iap.js';
+import { iapOn, buyInApp, restoreInApp, isNativeApp, offerCodeOn, redeemOfferCode } from '../iap.js';
 import { PRICES, TRIAL_DAYS, PURCHASES_OPEN, PAYWALL_VARIANT, PAYWALL_VARIANTS } from '../config.js';
 import {
-  premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium, freeScansNow, refreshFreeScans, onFreeScans, createFriendCode,
+  premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium, freeScansNow, refreshFreeScans, onFreeScans, createFriendCode, checkTrialCode, setTrialCode,
 } from '../premium.js';
 import { fmtDate, ymd } from '../calc.js';
 import { SignInSheet, useAccount, useAccountsEnabled } from './accountui.js';
@@ -26,7 +26,7 @@ const fmtDay = (ms) => (ms ? fmtDate(ymd(new Date(ms))) : '');
 export function BillingFAQ() {
   const [open, setOpen] = useState(false);
   const qa = [
-    ['How does the free trial work?', `Your first month of Premium is free (${TRIAL_DAYS} days). We’ll email you before it ends, so there are no surprises.`],
+    ['How does the free trial work?', `With a trial code (for example from a friend or a creator you follow) you get ${TRIAL_DAYS} days of Premium free. We remind you before you are charged, and you can cancel in two taps. Without a code there is no free trial: you pay when you subscribe, and you can still cancel any time.`],
     ['How do I cancel?', 'Cancel anytime in two taps: Profile → Manage subscription. You keep Premium until the end of the period you paid for.'],
     ['What happens to my data?', 'Your workouts, food diary and photos stay on your phone. Cancelling never deletes them, and everything that is free today stays free.'],
   ];
@@ -48,6 +48,7 @@ export function Paywall({ onManual, compact = false }) {
   const acct = useAccount();
   const accountsOn = useAccountsEnabled();
   const [signIn, setSignIn] = useState(false);
+  const trialCode = s.settings.trialCode || null;   // a code the server said is good
   const [fs, setFs] = useState(freeScansNow());   // only when the worker says free scans are on
   useEffect(() => { const off = onFreeScans(() => setFs(freeScansNow())); refreshFreeScans(); track('paywall_seen'); return off; }, []);
 
@@ -93,11 +94,18 @@ export function Paywall({ onManual, compact = false }) {
         <span class="tag gray">Flexible</span><b class="mt8">${usd(PRICES.month)} / month</b><span class="tiny">Billed monthly</span></button>
     </div>
     ${(inApp ? iap : PURCHASES_OPEN)
-      ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start my free month`}</button>
-        <p class="u-mb0 tiny center mt8">Your first month is free (${TRIAL_DAYS} days), then ${plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. ${iap ? 'Paid through your Apple account · Cancel anytime in your iPhone Settings, under your name, Subscriptions.' : 'We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.'}</p>
+      ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : (!iap && trialCode ? `Start my ${TRIAL_DAYS} days free` : 'Subscribe')}</button>
+        <p class="u-mb0 tiny center mt8" id="paywall-terms">${iap
+          ? `You are charged ${plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`} through your Apple account today. Cancel anytime in your iPhone Settings, under your name, Subscriptions.`
+          : trialCode
+            ? `${TRIAL_DAYS} days free, then ${plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We remind you before you are charged. Cancel in two taps (Profile → Manage subscription). Secure checkout by Stripe.`
+            : `You are charged ${plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`} today when you subscribe. Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.`}</p>
+        ${!iap && trialCode && html`<p class="u-mb0 tiny center mt8" id="trial-code-on">Trial code <b>${trialCode}</b> is on. <button class="link" style="min-height:48px" onClick=${() => setTrialCode(null)}>Remove it</button></p>`}
+        ${iap && offerCodeOn() && html`<button class="btn secondary block mt12 u-mh48" id="offer-code" disabled=${busy} onClick=${async () => { setErr(null); try { await redeemOfferCode(); } catch (e) { setErr(e.message); } }}>Have an offer code? Redeem it</button>
+          <p class="u-mb0 tiny center mt8">A code from a friend or creator gives ${TRIAL_DAYS} days free, then the plan price.</p>`}
         ${iap && html`<button class="btn secondary block mt12 u-mh48" disabled=${busy} onClick=${async () => { setBusy(true); setErr(null); try { const r = await restoreInApp(); if (r.restored) { confetti(); toast('FORMA Premium is back'); } else if (!r.cancelled) toast('No active subscription was found for this Apple account.', 'error'); } catch (e) { setErr(e.message); } setBusy(false); }}>Restore purchases</button>`}`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
-        <p class="u-mb0 tiny center mt8">Subscriptions open soon, with your first month free. Have a code? You can unlock Premium now.</p>`}
+        <p class="u-mb0 tiny center mt8">Subscriptions open soon. Have a code? You can unlock Premium now.</p>`}
     <${BillingFAQ} />
     <p class="u-mb0 tiny center mt8"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
@@ -109,24 +117,39 @@ export function Paywall({ onManual, compact = false }) {
   </div>`;
 }
 
-/** "Have a code?" — private free codes, or an access key copied from another device. */
+/** "Have a code?": one box for a trial code (8 days free), a private free code, or an access key copied from another device. */
 export function CodeEntry() {
-  const [open, setOpen] = useState(false);
-  const [code, setCode] = useState('');
+  const st = useStore();
+  const draft = st.settings.trialCodeDraft || '';   // filled in by a link like ?code=LAUNCH
+  const [open, setOpen] = useState(!!draft);
+  const [code, setCode] = useState(draft);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
+  const [ok, setOk] = useState(null);
   async function go() {
-    setBusy(true); setErr(null);
-    try { await redeemCode(code); confetti(); toast('FORMA Premium unlocked'); setOpen(false); }
-    catch (e) { setErr(e.message); }
+    setBusy(true); setErr(null); setOk(null);
+    const c = code.trim();
+    try {
+      // Trial codes are short words. Ask the server first; an old server (or "not a trial code") falls through to the other kinds.
+      if (/^[A-Za-z0-9]{3,20}$/.test(c)) {
+        const r = await checkTrialCode(c);
+        if (r?.valid) {
+          setTrialCode(r.code); store.update((d) => { delete d.settings.trialCodeDraft; });
+          setOk(`Trial code accepted: ${r.days} days free when you subscribe.`); setBusy(false); return;
+        }
+      }
+      if (c.length < 6) throw new Error('That code isn’t valid.');
+      await redeemCode(c); store.update((d) => { delete d.settings.trialCodeDraft; }); confetti(); toast('FORMA Premium unlocked'); setOpen(false);
+    } catch (e) { setErr(e.message); }
     setBusy(false);
   }
-  if (!open) return html`<button class=${PURCHASES_OPEN ? 'link mt12' : 'btn secondary block mt12'} style=${PURCHASES_OPEN ? 'display:block;margin-left:auto;margin-right:auto' : ''} onClick=${() => setOpen(true)}>Have a code?</button>`;
-  return html`<div class="mt12">
-    <label class="u-mb8 field"><span>Code or access key</span>
-      <input class="input" autocapitalize="characters" autocomplete="off" spellcheck="false" value=${code} onInput=${(e) => setCode(e.target.value)} placeholder="Enter your code" /></label>
+  if (!open) return html`<button class=${PURCHASES_OPEN ? 'link mt12' : 'btn secondary block mt12'} style=${PURCHASES_OPEN ? 'display:block;margin-left:auto;margin-right:auto;min-height:48px' : ''} onClick=${() => setOpen(true)}>Have a code?</button>`;
+  return html`<div class="mt12" id="code-box">
+    <label class="u-mb8 field"><span>Trial code, free code or access key</span>
+      <input class="input" id="code-input" autocapitalize="characters" autocomplete="off" spellcheck="false" value=${code} onInput=${(e) => setCode(e.target.value)} placeholder="Enter your code" /></label>
+    ${ok && html`<${Notice} kind="ok">${ok}</${Notice}>`}
     ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
-    <button class="btn secondary block mt8" disabled=${busy || code.trim().length < 6} onClick=${go}>${busy ? 'Checking…' : 'Unlock'}</button>
+    <button class="btn secondary block mt8" id="code-go" disabled=${busy || code.trim().length < 3} onClick=${go}>${busy ? 'Checking…' : 'Use this code'}</button>
   </div>`;
 }
 

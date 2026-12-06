@@ -48,16 +48,16 @@ for (const mode of ['web', 'closed']) {   // web, and the app with the switch of
 }
 { // buy
   const { ctx, p } = await phone('buy'); let t = await sheet(p).innerText();
-  ok(/Apple account/.test(t) && /Restore purchases/.test(t) && !/Stripe/.test(t) && /Start my free month/.test(t), 'native: App Store wording, Restore purchases, no Stripe: ' + t.slice(-300));
+  ok(/Apple account/.test(t) && /Restore purchases/.test(t) && !/Stripe/.test(t) && /Subscribe/.test(t), 'native: App Store wording, Restore purchases, no Stripe: ' + t.slice(-300));
   const rb = await p.locator('button:has-text("Restore purchases")').boundingBox(); ok(rb && rb.height >= 48, 'restore tap target >= 48: ' + rb?.height);
   if (OUT) { await p.screenshot({ path: OUT + '/iap-paywall.png' }); }
-  await p.click('button:has-text("Start my free month")'); await p.waitForTimeout(1500);
+  await p.click('button:has-text("Subscribe")'); await p.waitForTimeout(1500);
   ok(JSON.stringify(await p.evaluate(() => window.__calls)) === '[["buy","test.year"]]', 'bought the yearly product id');
   const prem = await p.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).settings.premium); ok(prem && prem.active && prem.token, 'Premium saved: ' + JSON.stringify(prem));
   await ctx.close();
 }
 for (const [mode, re] of [['cancel', null], ['fail', /App Store couldn’t finish/], ['nojws', /Restore purchases/]]) {
-  const { ctx, p } = await phone(mode); await p.click('button:has-text("Start my free month")'); await p.waitForTimeout(1000);
+  const { ctx, p } = await phone(mode); await p.click('button:has-text("Subscribe")'); await p.waitForTimeout(1000);
   const t = await sheet(p).innerText(); const prem = await p.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).settings.premium);
   ok(!prem?.active, mode + ': no Premium');
   if (re) ok(re.test(t), mode + ': calm message: ' + t.slice(-250)); else ok(!/couldn’t|error|wrong/i.test(t), 'cancel: no scary message');

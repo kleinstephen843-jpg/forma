@@ -16,8 +16,8 @@ export const PURCHASES_OPEN = false;
 // Product ids below are PLACEHOLDERS: replace them with the real ones (launch/APP_STORE.md); until then nothing shows.
 export const IAP_OPEN = false;
 export const IAP_PRODUCTS = { month: 'REPLACE.forma.premium.month', year: 'REPLACE.forma.premium.year' };
-// The first month is free on both plans.
-export const TRIAL_DAYS = 30;
+// A free trial exists only with a trial code (for example LAUNCH): 8 days free, then the plan price. Without a code she is charged at checkout.
+export const TRIAL_DAYS = 8;
 
 // Paywall copy and layout live here so a future A/B test only swaps the variant name.
 // Each feature uses an icon name from ui.js. Prices always come from PRICES (never typed twice).

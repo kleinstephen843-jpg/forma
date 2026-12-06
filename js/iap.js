@@ -49,3 +49,14 @@ export async function restoreInApp() {
   }
   return { restored: false };
 }
+
+/** Apple offer codes (for example LAUNCH: 8 days free). Redeemed through Apple's own sheet, so the code never passes through FORMA.
+ *  Needs a plugin method that opens the sheet (StoreKit's presentOfferCodeRedeemSheet). Which plugin method does this is NOT confirmed; see launch/APP_STORE.md. */
+export const offerCodeOn = () => iapOn() && typeof plugin()?.presentCodeRedemptionSheet === 'function';
+export async function redeemOfferCode() {
+  if (!offerCodeOn()) throw new PremiumError('setup', 'Redeeming a code in the app isn’t open yet.');
+  try { await plugin().presentCodeRedemptionSheet(); }
+  catch (e) { if (cancelled(e)) return { cancelled: true }; throw new PremiumError('store', 'The App Store couldn’t open the code sheet. Please try again.'); }
+  // After Apple's sheet the new subscription arrives like a restore; look for it.
+  try { const r = await restoreInApp(); return { cancelled: false, restored: !!r.restored }; } catch { return { cancelled: false, restored: false }; }
+}
