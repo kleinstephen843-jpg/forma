@@ -2,6 +2,8 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
 ## Run — 2026-12-06 (UTC, improver, thirteenth firing, third task) — Phase 23 R1b
 - 'How to make it' now works from a meal in the diary and from a saved meal that came from a meal idea (items and saved meals store `ideaId`). Looked at the Meals list at 390x844: first version had a cryptic chef icon squeezed beside the name, replaced by a labelled 48px link under the row.
+- Full suite: started in the background this run, still running (about 12/84, no failures so far) when the run ended: full suite not finished. WebKit not installed here.
+- Next: B5 (sign-in screens), B6, then C1, R2. Owner items: R2 bucket + worker redeploy when ready.
 - tests/recipesaved.mjs (light and dark, real UI) passes; run-fast pass; sw v146. Offline video cache split off as R1c (no video files exist yet).
 
 ## Run — 2026-12-06 (UTC, improver, thirteenth firing, second task) — Phase 22 B4
