@@ -221,7 +221,7 @@ export function Home() {
             <button class="u-mh48 btn secondary block mt8" id="log-activity-home" onClick=${() => setActOpen(true)}>🚶 Log a walk or other activity</button></div>`}
 
     <!-- This week -->
-    <div class="section-title"><h2>This week</h2><span class="small">${weekDone} of ${weekPlanned || '—'} done</span></div>
+    <div class="section-title"><h2>This week</h2><span class="small" id="week-count">${weekPlanned ? `${weekDone} of ${weekPlanned} done` : `${weekDone} ${weekDone === 1 ? 'workout' : 'workouts'} done`}</span></div>
     <div class="week-strip">
       ${[0, 1, 2, 3, 4, 5, 6].map((i) => {
         const d = addDays(wk, i), ds = ymd(d);

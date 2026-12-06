@@ -89,10 +89,11 @@ function BodyTab() {
         <span class="tag gray">${view === 'front' ? 'Front' : 'Back'} view</span>
         <button class="btn secondary sm" onClick=${() => setView(view === 'front' ? 'back' : 'front')}><${Icon} name="flip" size=${18} /> ${view === 'front' ? 'Show back' : 'Show front'}</button>
       </div>
+      ${!muscle && html`<p class="small center" id="map-hint" style="margin:8px 0 0">Tap a muscle to see exercises for it</p>`}
       <div class="body-stage" key=${view} style="animation:fadeUp .35s">
         <${BodyMap} view=${view} selected=${muscle} onSelect=${pick} hint=${[...inDraft]} />
       </div>
-      ${muscle ? html`<p class="body-label" aria-live="polite">${MUSCLES[muscle].name}</p>` : html`<p class="small center" style="margin:4px 0 0">Tap a muscle to see exercises for it</p>`}
+      ${muscle && html`<p class="body-label" aria-live="polite">${MUSCLES[muscle].name}</p>`}
       ${inDraft.size > 0 && html`<div class="legend center mt8" style="justify-content:center"><span><i style="background:#F0C3AE"></i>In your new workout</span></div>`}
     </div>
     ${sheet && html`<${MuscleSheet} group=${sheet.group} muscle=${sheet.muscle} onClose=${() => setSheet(null)} />`}

@@ -59,7 +59,7 @@ export function Nutrition({ params = {} }) {
   const [sheet, setSheet] = useState(params.open === 'scan' ? { kind: 'scan', meal: defaultMeal() } : null);
   const t = currentTargets(s);
   const planned = Object.values(s.mealPlan?.days || {}).reduce((n, a) => n + (Array.isArray(a) ? a.length : 0), 0);
-  useEffect(() => { const id = setTimeout(() => loadPlan().catch(() => {}), 3000); return () => clearTimeout(id); }, []);
+  useEffect(() => { const id = setTimeout(() => { if (typeof navigator !== 'undefined' && navigator.onLine === false) return; loadPlan().catch(() => {}); }, 3000); return () => clearTimeout(id); }, []);
   const day = s.diary[date] || emptyDay();
   const tot = dayTotals(day);
   const left = t.calories - tot.calories;

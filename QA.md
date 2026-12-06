@@ -179,3 +179,23 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 - 2026-12-06 (Lane B, for **Lane A**): LB3 added an optional `mealPlan` field to the saved data: `{ days: { mon: [meal idea ids], ... } }` ("This week's meals" on the Nutrition screen). It is saved on the phone like everything else, but nothing in `js/merge.js` or the worker knows about it, so please check that it is backed up to the account and merges sensibly (newest change wins is fine; it is a single small value). `js/mealplan.js` `readPlan()` already copes with a missing or damaged value.
 - 2026-12-06 (Lane A, P1): FIXED `tests/a3.mjs` (empty profile: "Past workouts" is the last thing on the page, so the test now checks the heading is on screen, not near the top). FIXED `tests/trialcodeui.mjs` (still expected the old yearly price $64.99; now $65.98 from the owner's price change). FIXED `tests/b1.mjs` (an offline tap check counted browser "Failed to load resource" lines as app errors; the end check already ignored them). Parts in private networks: see LOOP_LOG.md for which tests still fail there; all are Lane A (none are Lane B files).
 - 2026-12-06 (Lane A): FIXED Progress badges: the 3, 7, 14, 30 ... day streak badges drew an empty circle (no icon or number). Now draw the day count. Found while making store screenshots (P2).
+
+
+## Lane B walk-through (LB4): every screen read as a first-time 55-year-old
+Method: a brand-new profile with every first-time hint still showing, 390x844, iPhone user agent, light, dark and 160% text. Each screen is read top to bottom asking "would she know what this means and what to tap?".
+
+**Part 1 (2026-12-06): the five main tabs as first opened (Home, Workouts, Nutrition, Progress, Profile).** Still to walk: the setup quiz, the add-food sheet, Meal ideas and the week planner, My workouts and Plan, the workout player, the Progress and Profile sheets, and the same tabs for someone six weeks in.
+
+| # | Screen | What is confusing | Who | Status |
+|---|--------|-------------------|-----|--------|
+| W1 | Home, "This week" | With no workout days chosen it said "0 of — done". The dash means nothing to her. | Lane B | fixed 2026-12-06: "0 workouts done" (with a plan it still says "1 of 3 done"); `tests/lb4.mjs` |
+| W2 | Workouts, body map | The only instruction ("Tap a muscle to see exercises for it") was under the figure, below the bottom bar, so the first screen was a body with no hint of what to do. | Lane B | fixed 2026-12-06: the line sits above the figure; `tests/lb4.mjs` |
+| W3 | Nutrition and Progress charts | The side numbers read "1.0k" and "2.0k". | Lane B | fixed 2026-12-06: "1,000" and "2,000" at normal and 130% text; at larger text the short form stays so it fits; `tests/lb4.mjs` |
+| W4 | Workouts at 160% text | The "My workouts" switch broke as "workout" / "s". | Lane B | fixed 2026-12-06: words stay whole; `tests/lb4.mjs` |
+| W5 | Home | Two different streaks on one screen: the flame chip "1 day" at the top and a "Week streak" tile lower down, then "Rest days never break your streak" without saying which one. | Lane A (streak) | open: suggest naming the tile "Weeks in a row" and saying "your weekly streak" in the rest-day line |
+| W6 | Home, Today's nutrition | Protein is shown twice in one card ("Protein 0g" beside the ring, then "Protein 0 / 86g" under it). | Lane B | open (next LB4 part) |
+| W7 | Home, Scan a meal card | The second line is "Photo → calories", an arrow instead of words. | Lane B | open (next LB4 part): suggest "Take a photo, get an estimate" |
+| W8 | Nutrition, Last 7 days | The note "kcal · dashed = target" is shorthand. | Lane B | open (next LB4 part): suggest "The dashed line is your daily target" |
+| W9 | Progress, Body weight | The range buttons read "1M 3M 1Y All". | Lane B | open (next LB4 part): suggest "1 month", "3 months", "1 year", "All" if they fit at 160% |
+| W10 | Profile | A full Premium card with two prices is the third thing on Profile, above Settings, while it also says "Coming soon". The owner's rule is no sales copy while the app is private. | Lane A (Premium) | open: Lane A or the owner to decide whether it should sit lower or stay hidden until purchases open |
+| W11 | Workouts at 160% text | The "Front view" label wraps to two lines inside its pill and looks squashed. | Lane B | open (LB9) |

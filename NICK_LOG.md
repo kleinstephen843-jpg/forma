@@ -2,6 +2,27 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 18:56 UTC - LB4 part 1: first-time walk-through of the five main tabs
+**Task:** LB4. Read every screen as a first-time 55-year-old, list what is confusing in `QA.md`, fix what is in Lane B's files. This is a big task, so this is part 1.
+
+**What I walked:** Home, Workouts, Nutrition, Progress and Profile as a brand-new person sees them (every first-time hint showing), at 390x844 in light, dark and 160% text. Eleven findings are in `QA.md` under "Lane B walk-through" (rows W1 to W11).
+
+**Fixed (4)**
+- W1 Home: "This week" said "0 of — done" when no workout days were chosen. It now says "0 workouts done" (with a plan it still says "1 of 3 done"). `js/screens/home.js`.
+- W2 Workouts: the only instruction on the body map ("Tap a muscle to see exercises for it") was under the figure, hidden below the bottom bar. It now sits above the figure. `js/screens/workouts.js`.
+- W3 Charts: the side numbers said "1.0k" and "2.0k". They now say "1,000" and "2,000". At very large text the short form stays, because the longer one ran off the card. `js/charts.js`.
+- W4 Workouts at 160% text: the "My workouts" switch broke the word as "workout" / "s". Words now stay whole. `css/app.css`.
+- Also fixed, found by the tests: the week planner from the last run tried to load itself quietly while the phone was offline, which logged an error (`tests/b1.mjs` caught it). It now waits until there is a connection. `js/screens/nutrition.js`.
+- New `tests/lb4.mjs` keeps all four fixed in light, dark and 160% text. `sw.js` VERSION forma-v187.
+
+**Left open on purpose**
+- W5 (two different streaks on Home with no explanation) and W10 (a full Premium card with prices high up on Profile while the app is private) are Lane A's; they are rows for Lane A.
+- W6 to W9 and W11 are small wording and layout items in Lane B's files, for the next part.
+
+**Checked:** looked at Home, the body map and the Nutrition chart in light, dark and 160% text. `bash tests/run-fast.sh` with lb4, lb1, firstweek, interrupted, swap, a11y, dynamictype, b1, size, offline, homestack and mealplan passed. `tests/a3.mjs` fails with "empty scrolled near the top, y=444", exactly as it does without my changes; that one is already Lane A's task P1.
+
+**Where LB4 stopped / next:** still to walk: the setup quiz, the add-food sheet, Meal ideas and the week planner, My workouts and Plan, the workout player, the Progress and Profile sheets, and the same tabs for someone six weeks in. Then fix W6 to W9.
+
 ## 2026-12-06 18:41 UTC - Phase 23 R7: 8 new snacks and simple desserts
 **Task:** 8 new high-protein snacks and simple desserts, each with a full beginner recipe and a checked video.
 
