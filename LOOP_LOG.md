@@ -946,3 +946,5 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - `server/AI_COSTS.md` written from Anthropic's pricing page (read 2026-12-06): Ask is about $0.00045 per question, about $0.20 a month at the cap. Honest flag: the existing photo scan uses Opus 5.5 and could cost a heavy member about $12 a month, above the $2.50 goal: W9 must fix.
 - Verified: `tests/ask-server.mjs` (new, fake AI) incl. 8 refusal cases and normal-question non-refusals; account/premium tests still pass. **NEEDS MANUAL WORKER REDEPLOY.** No app screen yet (W2b added). sw.js v153.
 - Owner: nothing yet. Full suite status below if it finished.
+- Full suite not finished: `tests/run-all.sh` reached 14/94 with no failures in about 8 minutes (browser tests are slow here), then was stopped at the end of the run. Fast suite plus every test touched this run passed (phone-server, premium-account, premiumui, ask-server, deeprecipes, mealideas, recipeview, recipesaved, premiumdoc, account-server, account-safety, accountsafetyui, b5ui).
+- Left for next run: Phase 22 B8, C1-C3, D1; R3; W2b, W3.
