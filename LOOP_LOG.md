@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, eighteenth firing, first task) — Phase 24 W6 (a plan that adapts)
+- Phase 22 is fully checked, so went straight to Phase 24. New `js/adapt.js` (pure rules): tough twice on a routine swaps the move she finished least for an easier one that trains the same muscle; easy three times adds one set (max 4); a missed week takes one set off up to 2 moves (min 2). Max 2 changes a week; applied once per week for members when she opens Home; Home shows a '✨ Your plan, adjusted' card with the one-line reason, 'Sounds good' and 'Undo' (undo leaves anything she edited herself). Reason lines are rule-written (no AI call, no cost). Free users, and anyone mid-workout, get nothing. sw.js v162.
+- Found and fixed a bug on the way: a first-run store update done inside a child's effect was missed by Home's own subscription, so the card gave its own useStore subscription.
+- Verified: new `tests/adapt.mjs` (rules, bounds, undo) and `tests/adaptui.mjs` (free vs member, reload does not add a second set, undo, mid-workout, dark, 160% text, zero console errors); looked at light and dark 160% screenshots. copy.mjs wording rule respected. Chromium only. No worker change.
+- Next: W7 (What can I make?). Owner: nothing.
+
 ## Run — 2026-12-06 (UTC, improver, seventeenth firing) — Phase 24 W5 (your week, written for you)
 - Added Premium **Your week, in words** to the Monday recap: worker route `/week` (haiku, 400 token cap, cached one call per member per week, made-up weeks refused, unsafe or shaming notes thrown away), `js/weeknote.js` (tweak options built from her own free days; apply only if the day is still empty), `WeekNote` in Home's recap with a one-tap 'Yes, do it' / 'Not now'. Free recap is unchanged; a failing or old server shows nothing extra. sw.js v161; AI_COSTS row (about $0.002 a member a month).
 - Verified: new `tests/week-server.mjs` and `tests/weeknoteui.mjs` (Monday fake clock; free vs member, counts-only payload, tweak applied, never overwrites her own plan, reload keeps the note with no new call, 500 and old-worker quiet, dark, 160% text, zero console errors). Looked at light, dark, 160% screenshots; moved the tweak label above the buttons. Chromium only. **NEEDS MANUAL WORKER REDEPLOY** for /week to go live.

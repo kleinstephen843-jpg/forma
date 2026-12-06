@@ -16,6 +16,7 @@ import { PlanSheet } from './getplan.js';
 import { useState, useEffect } from '../lib.js';
 import { isPremium, weekNoteCall } from '../premium.js';
 import { tweakOptions, weekPayload, applyTweak } from '../weeknote.js';
+import { planAdaptations, applyAdaptations, undoAdaptations } from '../adapt.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
@@ -61,6 +62,7 @@ export function Home() {
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
     <${StreakChip} s=${s} today=${today} />
+    <${AdaptCard} />
 
     ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
       <div class="u-aifs row"><span class="u-fs175">🌿</span>
@@ -287,6 +289,23 @@ function WeekNote({ s, r }) {
       toast(res ? 'Done. You can change it any time in your plan.' : 'That day is already planned, so I left it alone.'); }}>Yes, do it</button>
       <button class="btn secondary sm" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.weekNote = { ...d.settings.weekNote, done: true }; })}>Not now</button></div>
 `}
+  </div>`;
+}
+
+/** Premium: once a week the plan makes small, safe changes from how workouts felt, says what and why in one line, and can be undone. Silent when nothing is needed. */
+function AdaptCard() {
+  const s = useStore();   // its own subscription: the first-run update happens in an effect, before Home's own subscription is live
+  const member = isPremium(s), wk = ymd(startOfWeek(new Date())), rec = s.settings.adapt;
+  useEffect(() => {
+    if (!member || s.active || s.settings.adaptChecked === wk) return;
+    store.update((d) => { d.settings.adaptChecked = wk; const plan = planAdaptations(d); const r = plan.changes.length ? applyAdaptations(d, plan) : null; if (r) d.settings.adapt = r; });
+  }, [member, wk]);
+  if (!member || !rec || rec.weekStart !== wk || rec.seen) return null;
+  return html`<div class="card tint mt12 u-p16" id="adapt-note" role="group" aria-label="Your plan, adjusted">
+    <b><span aria-hidden="true">✨</span> Your plan, adjusted</b>
+    ${rec.lines.map((l) => html`<p class="mt8" style="margin:8px 0 0">${l}</p>`)}
+    <div class="grid2 mt12"><button class="btn sm" id="adapt-ok" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.adapt = { ...d.settings.adapt, seen: true }; })}>Sounds good</button>
+      <button class="btn secondary sm" id="adapt-undo" style="min-height:48px" onClick=${() => { let n = 0; store.update((d) => { n = undoAdaptations(d, d.settings.adapt); d.settings.adapt = { ...d.settings.adapt, seen: true }; }); toast(n ? 'Put back the way it was.' : 'You already changed that yourself, so I left it.'); }}>Undo</button></div>
   </div>`;
 }
 
