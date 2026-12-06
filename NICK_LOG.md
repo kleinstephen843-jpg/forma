@@ -2,6 +2,17 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 15:15 UTC - LB1, part 1 of 5 (QA row 4)
+**Task:** LB1, the open cosmetic rows in `QA.md`. This run did row 4 only, because the 45 minutes were nearly up.
+
+**What changed:** on Home, "0g" protein on a day with nothing eaten is now drawn in the normal text colour instead of rust red (`js/screens/home.js`). Once she has eaten some protein the number keeps its usual colour. `QA.md` row 4 marked fixed. New `tests/lb1.mjs` (light and dark, new and seeded profile). `sw.js` VERSION forma-v170.
+
+**Checked:** looked at Home for a brand-new profile at 390x844; `bash tests/run-fast.sh tests/lb1.mjs tests/homestack.mjs` printed FAST PASS.
+
+**Where I stopped:** LB1 still open for rows 2 and 8 (the pop-up message covering cards and buttons), row 3 (Home "Scan a meal" / "Log weight" text; row 10 says its fix also covers this, so it needs a look and a test, then marking), row 7 (the number touching the Nutrition ring at 160% text) and row 16 (tall recipe header at 160%). Add each check to `tests/lb1.mjs`.
+
+**Next:** rest of LB1, then LB2, then R5.
+
 ## 2026-12-06 15:00 UTC - Phase 23 R4 (first cloud-project run)
 **Task:** 8 new quick breakfasts with full recipes and verified videos; a search box and filter chips on the Meal ideas sheet.
 
