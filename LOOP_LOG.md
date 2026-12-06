@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~07:55, improver, nineteenth firing, first task) — Phase 24 W7b (fridge photo)
+- Phase 22 is fully done; moved on to Phase 24. New worker route `/fridgephoto` (Premium only): photo in, the model may only answer with ids from the app's own 28 tick-box list (schema enum + server filter), 6/day/member, 200/day total, refunds on failure. App: "Fridge photo" and "From Photos" buttons in What can I make?; it ticks what it saw, tells her to check, she can untick; calm "coming soon" on the old worker.
+- Verified: tests/fridgephoto-server.mjs (new), tests/fridgeui.mjs (extended), fast suite PASS (Chromium; WebKit not installed here). Looked at the 390x844 screenshot. sw.js VERSION forma-v165. AI_COSTS.md row added.
+- **NEEDS MANUAL WORKER REDEPLOY.** Next: W9 (cost and abuse guard), then W10.
+
 ## Run — 2026-12-06 (UTC, improver, eighteenth firing, third task) — Phase 24 W8 (Premium that feels worth it)
 - Profile's Premium card is now 'Your Premium': what she used this month (meals scanned, described, labels read, questions, weekly notes, plan adjustments, new meal ideas; on this phone only, resets monthly, kind empty state), what is included (✨ list) and the existing billing date and Manage subscription (cancel is two taps through the portal). A calm 2-screen welcome tour after a NEW unlock only (never for existing members). A Home note in the last 3 days of a renewing trial with the exact date and amount (from `PRICES`, never retyped) and how to cancel; 'Got it' hides it. sw.js v164.
 - Found on the way: tests that unlock Premium now meet the tour; `tests/premiumui.mjs` closes it first.

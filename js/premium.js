@@ -41,7 +41,7 @@ async function call(path, body, { timeout = 30000 } = {}) {
   return data;
 }
 
-const USES = { '/scan': 'scan', '/describe': 'describe', '/label': 'label', '/ask': 'ask', '/week': 'week', '/fridge': 'fridge' };
+const USES = { '/scan': 'scan', '/describe': 'describe', '/label': 'label', '/ask': 'ask', '/week': 'week', '/fridge': 'fridge', '/fridgephoto': 'fridgephoto' };
 function save(token, info) {
   store.update((s) => {
     if (info.active && !s.settings.premium?.active && !s.settings.premiumTourSeen) s.settings.premiumTourPending = true;   // a calm tour, once, only on a new unlock
@@ -162,6 +162,18 @@ export async function readLabel(dataUrl) {
   if (!p?.token) throw new PremiumError('premium_required', 'Reading a label is part of FORMA Premium.');
   try { return await call('/label', { token: p.token, image: dataUrl }, { timeout: 50000 }); } catch (e) {
     if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Reading a label is coming soon. For now, type the numbers in by hand.');
+    if (e.kind === 'premium_required') refreshStatus({ force: true });
+    throw e;
+  }
+}
+
+/** Fridge photo: which of the app's own tick-box ids can be seen in a photo. Only ids the app sent can come back. "Coming soon" on an old server. */
+export async function fridgePhotoCall(dataUrl, ids) {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaFridgePhotoMock) return structuredClone(await window.__formaFridgePhotoMock(dataUrl, ids));
+  const p = premium();
+  if (!p?.token) throw new PremiumError('premium_required', 'Looking in your fridge is part of FORMA Premium.');
+  try { return await call('/fridgephoto', { token: p.token, image: dataUrl, ids }, { timeout: 50000 }); } catch (e) {
+    if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Looking at a photo is coming soon. For now, tick what you have.');
     if (e.kind === 'premium_required') refreshStatus({ force: true });
     throw e;
   }
