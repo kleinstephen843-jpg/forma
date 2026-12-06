@@ -7,6 +7,11 @@ NSCameraUsageDescription
 NSPhotoLibraryUsageDescription
   FORMA lets you pick a food or progress photo. Photos stay on your phone unless you choose otherwise.
 
+NSHealthShareUsageDescription   (only when Apple Health is switched on, H1; also turn on the HealthKit capability in Xcode)
+  FORMA reads your steps, the calories you burn and your workouts from Apple Health, so you do not have to type them. It only reads, and it never shares or sells this information.
+
+Do NOT add NSHealthUpdateUsageDescription: FORMA does not write to Apple Health.
+
 Notifications need no Info.plist key. The app asks when she turns reminders on (Local Notifications plugin).
 
 Do NOT add: location, contacts, microphone, tracking (NSUserTrackingUsageDescription). FORMA uses none of them.

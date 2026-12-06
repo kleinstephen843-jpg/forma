@@ -113,7 +113,7 @@ FORMA gives general fitness and nutrition information, not medical advice. Talk 
 ```
 (About 1,700 characters. Premium price and renewal wording is added from `PRICES` and Apple's required subscription text on the day; **not confirmed** which exact subscription disclosure lines Apple requires in the description: check Guideline 3.1.2 on the day.)
 
-## Privacy: the answers for Apple's "App Privacy" questions (must match `privacy.html`, dated December 1, 2026)
+## Privacy: the answers for Apple's "App Privacy" questions (must match `privacy.html`, dated December 6, 2026)
 Apple's privacy page asks what data is collected, whether it is linked to the person, and whether it is used to track. Source: https://developer.apple.com/app-store/app-privacy-details/ (**not read this run: confirm the category names on the day**). Draft answers, from `privacy.html` only:
 | Data | Collected? | Why | Linked to the person? | Tracking? |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ Apple's privacy page asks what data is collected, whether it is linked to the pe
 | Purchases (subscription status) | Yes, if she subscribes | Unlock Premium | Yes | No |
 | Device list name ("iPhone") and last-used date | Only with an account | Let her sign devices out | Yes | No |
 | Diagnostics (basic server logs kept briefly by Cloudflare) | Yes | Keep the service running | Not used to identify her | No |
-| Health data (Apple Health steps and workouts, once built, H1) | Read on the phone; only daily totals sync with an account | Show steps and activity | Yes if synced | No |
+| Health and fitness: steps, calories burned, workouts (Apple Health, read-only, built in H1, off until the January test) | Read on the phone; only daily totals and the imported workouts are kept, and sync only with an account | Show steps and activity in the app | Yes if synced | No, never used for ads or shared |
 Not collected: ads data, tracking identifiers, location, contacts, browsing history. **No tracking** and no third-party advertising. The AI provider (Anthropic) processes meal photos and typed questions under its own policy: say this in the review notes. Update this table whenever `privacy.html` changes.
 
 ## Age rating (the questionnaire answers to give; not confirmed against Apple's current form)
@@ -144,3 +144,10 @@ Contact: [OWNER: add email].
 
 ## Do not say (checked list)
 "Best", "#1", "lose X pounds", "cure", "treat", "doctor-approved", "clinically proven", any health or weight-loss result, any star rating or user count we cannot prove, any comparison with a named app, and any price typed by hand.
+
+
+## Apple Health (HealthKit) notes for review (H1, written 2026-12-06)
+- **What the app reads (read-only):** step count, active energy burned, workouts. Nothing else; nothing is written to Health. Matches `privacy.html` ("Apple Health (iPhone app only)").
+- **Apple's rules, to check on the day:** App Review Guidelines section on health data (clear purpose in the app and in the usage text, no use for advertising or data mining, privacy policy says what is read). Source: https://developer.apple.com/app-store/review/guidelines/ (**not re-read this run: confirm the exact section number and wording on the day**).
+- **Reviewer note to paste:** "FORMA reads steps, active calories and workouts from Apple Health only if the user taps Connect on Home or in Profile. It never writes to Health, never uses the data for advertising and never shares it. Disconnect in Profile erases what FORMA kept."
+- **Xcode:** turn on the HealthKit capability for the app target (Signing & Capabilities). The plugin is `@capgo/capacitor-health` (docs read 2026-12-06); add it with the other plugins on the Mac, then set `HEALTH_OPEN = true` in `js/config.js` only after the iPhone test in `launch/JANUARY.md`.
