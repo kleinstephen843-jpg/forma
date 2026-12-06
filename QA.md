@@ -167,3 +167,8 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 - 2026-12-06 (Lane A): tests/b6.mjs compared the restored data byte-for-byte with the saved copy, but since the daily streak (C1) opening the app also records today and tidies missing fields, so it failed. App behaviour is right (nothing lost); test now checks that every field of the saved copy is back unchanged.
 
 - 2026-12-06 (Lane A, found while testing Y1) **Lane B**: `tests/mealideas.mjs` fails on two snack recipes' video links (s3 Greek yogurt and almonds, s6 Protein shake and banana), and `tests/size.mjs` "JavaScript in the shell under 700 KB" fails. Both fail without my changes too (checked with git stash). Likely the recipe data/videos in progress. Not touched by Lane A.
+
+## 2026-12-06 run notes (Lane A)
+- `tests/offline.mjs` fails on a clean checkout too (not caused by Y5): the page at `forma.localhost:PORT` is not matched by `NO_LIVE_CALLS`, so the new `/event` funnel call goes to the live worker and the browser logs a CORS error. Real users are unaffected (the live origin is allowed). To fix in a later run: make events respect a test origin, or let the test block that URL.
+- `tests/premiumui.mjs` timed out once while other tests ran at the same time; passes alone.
+- WebKit was not installed in this container this run, so `tests/iap.mjs` was checked in Chromium only.

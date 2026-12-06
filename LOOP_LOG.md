@@ -1096,3 +1096,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: `tests/appstore-server.mjs` (fake Apple chain made in the test; ~50 checks) passes; `bash tests/run-fast.sh` FAST PASS. No browser code changed, so no sw.js bump, no WebKit run.
 - **NEEDS MANUAL WORKER REDEPLOY** (only matters once the owner turns the switch on).
 - Next: Y5 (StoreKit side, app), then Y6 speed pass. Owner items: none now.
+
+## Run — 2026-12-06 (UTC, improver, twenty-first firing) — Y5 App Store purchases, app side
+- Added `js/iap.js` (buy, restore, cancel is silent, calm errors), `linkAppStore` in premium.js, `IAP_OPEN=false` + placeholder product ids in config.js, paywall: inside the app only the Apple path (never Stripe), "Restore purchases" (48px+), Apple wording. Web and app-with-switch-off paywall unchanged (tested). sw.js v178, `js/iap.js` in SHELL.
+- Research (read 2026-12-06): Capgo plugin GitHub page (StoreKit 2, major follows Capacitor, 7.x "on demand", MPL-2.0, `jwsRepresentation`), Capawesome page (paid plan, Capacitor 8 only). 7.x return fields: not confirmed.
+- Verified (Chromium only: WebKit not installed this run): `tests/iap.mjs` (real worker + fake Apple + mocked plugin: web, switch off, buy, cancel, failure, no signed data, restore, restore with nothing; zero console errors; screenshots light and dark looked at). 
+- Next: Y6 speed pass. Owner items: none.

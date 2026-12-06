@@ -86,6 +86,13 @@ export async function checkPendingClaim() {
   }
 }
 
+/** iPhone app: give the server what Apple signed for a purchase and keep the Premium it answers with. */
+export async function linkAppStore(jws) {
+  const r = await call('/appstore/verify', { transaction: jws, session: sessionFn() || undefined });
+  save(r.token, r);
+  return r;
+}
+
 export async function redeemCode(code) {
   const r = await call('/redeem', { code });
   save(r.token, r);

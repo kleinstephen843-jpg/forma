@@ -27,8 +27,11 @@ Claude writes, you test on the phone, in this order:
 
 ## Days 10-14: In-App Purchase (Premium)
 - You: create the subscription product in App Store Connect (name, price, $8/month matches the web price; do not change prices without deciding it).
-- Claude: StoreKit purchase, the worker's receipt check, "Restore purchases". Premium stays paused until you flip it.
-- Test with a Sandbox tester account.
+- Already built early (Y4, Y5, tests pass with fake Apple and a fake plugin): the worker's purchase check and notices (`launch/APP_STORE.md`), the app's buy and "Restore purchases" code (`js/iap.js`, `ios/README.md`). Premium stays paused until you flip it. Do these on the Mac:
+  1. Set the worker switches (`APPSTORE_ENABLED`, `APPSTORE_BUNDLE_ID`, `APPSTORE_PRODUCT_IDS`) and paste the Apple notice URLs (APP_STORE.md).
+  2. Check the pinned Apple root fingerprint once (APP_STORE.md).
+  3. Put the real product ids in `js/config.js`, `npm run sync`, run on the phone.
+  4. Test with a Sandbox tester account: buy, cancel, restore, airplane mode. Tell Claude what broke; the plugin name and the field names are the likeliest things to need a small fix.
 
 ## Days 15-17: store listing
 - Claude makes 6-8 screenshots at 1179 x 2556 (and 1290 x 2796 if wanted), the icon export, listing text (draft in IOS_PUBLISHING.md), review notes with the no-account demo path, and the privacy answers. You paste them into App Store Connect.

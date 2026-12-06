@@ -2,6 +2,7 @@
 import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
+import { iapOn, buyInApp, restoreInApp, isNativeApp } from '../iap.js';
 import { PRICES, TRIAL_DAYS, PURCHASES_OPEN, PAYWALL_VARIANT, PAYWALL_VARIANTS } from '../config.js';
 import {
   premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium, freeScansNow, refreshFreeScans, onFreeScans, createFriendCode,
@@ -59,8 +60,13 @@ export function Paywall({ onManual, compact = false }) {
     </div>`;
   }
 
+  const iap = iapOn(), inApp = isNativeApp();   // inside the iPhone app only the App Store may be used to pay
   async function buy() {
     setBusy(true); setErr(null);
+    if (iap) {
+      try { const r = await buyInApp(plan); if (r.active) { confetti(); toast('FORMA Premium unlocked'); } } catch (e) { setErr(e.message); }
+      setBusy(false); return;
+    }
     try { await startCheckout(plan); } catch (e) { setErr(e.message); setBusy(false); }
   }
   async function check() {
@@ -86,9 +92,10 @@ export function Paywall({ onManual, compact = false }) {
       <button class=${'option' + (plan === 'month' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('month')}>
         <span class="tag gray">Flexible</span><b class="mt8">${usd(PRICES.month)} / month</b><span class="tiny">Billed monthly</span></button>
     </div>
-    ${PURCHASES_OPEN
+    ${(inApp ? iap : PURCHASES_OPEN)
       ? html`<button class="btn peach block mt16" disabled=${busy} onClick=${buy}>${busy && !pending ? html`<div class="spinner"></div>` : `Start my free month`}</button>
-        <p class="u-mb0 tiny center mt8">Your first month is free (${TRIAL_DAYS} days), then ${plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.</p>`
+        <p class="u-mb0 tiny center mt8">Your first month is free (${TRIAL_DAYS} days), then ${plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}. ${iap ? 'Paid through your Apple account · Cancel anytime in your iPhone Settings, under your name, Subscriptions.' : 'We’ll email you before your trial ends · Cancel anytime in two taps (Profile → Manage subscription). Secure checkout by Stripe.'}</p>
+        ${iap && html`<button class="btn secondary block mt12 u-mh48" disabled=${busy} onClick=${async () => { setBusy(true); setErr(null); try { const r = await restoreInApp(); if (r.restored) { confetti(); toast('FORMA Premium is back'); } else if (!r.cancelled) toast('No active subscription was found for this Apple account.', 'error'); } catch (e) { setErr(e.message); } setBusy(false); }}>Restore purchases</button>`}`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
         <p class="u-mb0 tiny center mt8">Subscriptions open soon, with your first month free. Have a code? You can unlock Premium now.</p>`}
     <${BillingFAQ} />

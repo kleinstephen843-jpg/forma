@@ -1,6 +1,6 @@
 # App Store purchases: the owner's setup (server side built early, 2026-12-06)
 
-The App Store plan and the listing live in [IOS_PUBLISHING.md](IOS_PUBLISHING.md); the day-by-day plan is [JANUARY.md](JANUARY.md). This page is only about **paying inside the iPhone app** and how the server (`server/worker.js`) handles it. The app side (the StoreKit code) is built in the next task (Y5); nothing here changes the web app or its Stripe checkout.
+The App Store plan and the listing live in [IOS_PUBLISHING.md](IOS_PUBLISHING.md); the day-by-day plan is [JANUARY.md](JANUARY.md). This page is only about **paying inside the iPhone app** and how the server (`server/worker.js`) handles it. The app side (the StoreKit code, `js/iap.js`) is built too (Y5; plugin and what is not confirmed: `ios/README.md`); nothing here changes the web app or its Stripe checkout.
 
 ## How it works (plain words)
 1. In the iPhone app she taps Subscribe. Apple's own purchase sheet appears and charges her Apple account. FORMA never sees a card.

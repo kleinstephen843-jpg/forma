@@ -12,6 +12,10 @@ export const NO_LIVE_CALLS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname
 export const PRICES = { month: 8, year: 64.99 };
 // Flip to true once Stripe is in live mode (and set PURCHASES_ENABLED=true on the server).
 export const PURCHASES_OPEN = false;
+// In-app purchase (iPhone app only, Y5). Stays false until the owner has made the subscriptions in App Store Connect.
+// Product ids below are PLACEHOLDERS: replace them with the real ones (launch/APP_STORE.md); until then nothing shows.
+export const IAP_OPEN = false;
+export const IAP_PRODUCTS = { month: 'REPLACE.forma.premium.month', year: 'REPLACE.forma.premium.year' };
 // The first month is free on both plans.
 export const TRIAL_DAYS = 30;
 
