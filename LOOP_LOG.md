@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~07:50, improver, nineteenth firing, fifth task) — Phase 25 X1 (real-answer check)
+- `server/check-ai.mjs`: `FORMA_FREE_CODE=... node server/check-ai.mjs <worker URL>` redeems the owner's free code (read from the environment, never printed), asks 6 normal questions, 4 that must be refused, 4 meal descriptions and 1 new idea, prints every answer to read, with PASS/CHECK marks (word count, no medicine/diet words, links are real ids, refusals). About 20 small calls, well under $0.10. Documented in server/SETUP.md 5c.
+- Verified: tests/check-ai.mjs (new) with the real worker code and a fake AI: good answers pass, 4 refusals, token and code never printed, unsafe answers flagged. **Owner:** after redeploying, run it once and read the answers; I cannot, because I have no key.
+- Next: X2 (one-Premium-mention test).
+
 ## Run — 2026-12-06 (UTC ~07:40, improver, nineteenth firing, fourth task) — Phase 25 X3 (post-deploy smoke check)
 - `server/smoke.mjs`: `node server/smoke.mjs <worker URL>` lists 13 features as PASS/CHECK (404 with `not_found` = old worker still live; a feature switched off still counts as present), proves all 7 AI routes answer 402 without Premium, and that the cost guard is live (70 KB question gets 413). No key, no money, no AI call. Documented in server/SETUP.md section 5b.
 - Verified: tests/smoke-script.mjs (new) against the real worker code (all pass) and a pretend old worker (flagged in plain words).

@@ -48,6 +48,9 @@ Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just
 In a terminal (needs Node, no key, spends nothing): `node server/smoke.mjs https://YOUR-WORKER.workers.dev`.
 It lists every FORMA feature as PASS or CHECK. "NOT IN THIS DEPLOY" means the old worker is still live: paste `server/worker.js` into the Worker again and Deploy. It also proves that non-members cannot reach any AI route and that the cost guard (monthly member budget, daily app ceiling, request size limits) is live.
 
+### 5c. Do the Premium answers feel good? (about 20 calls, well under $0.10)
+`FORMA_FREE_CODE=your-free-code node server/check-ai.mjs https://YOUR-WORKER.workers.dev` asks Ask FORMA six normal questions, four it must refuse (medicine doses, crash diets, chest pain), describes four meals and asks for one new meal idea, and prints every answer for you to read, with PASS/CHECK marks for the mechanical rules. Your code is read from the environment only and never printed. Reading a label photo is not covered: try it once in the app with a real package. Do this once after the worker is redeployed and before anyone pays.
+
 ## Notes
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.
