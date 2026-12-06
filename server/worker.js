@@ -19,6 +19,7 @@
 //   DAILY_SCANS_TOTAL     (text, default 400)   hard cap on your total AI spend per day
 //   EVENTS_ENABLED       (text, "true" to count anonymous funnel steps at /event; off by default)
 //   REFERRALS_ENABLED    (text, "true" to let paying members issue one-time friend codes; off by default)
+//   PHONE_VERIFY_ENABLED (text, "true") + TWILIO_ACCOUNT_SID/TWILIO_AUTH_TOKEN (secrets) + SMS_FROM: optional phone proof; see server/PHONE_VERIFY.md
 //   STATS_TOKEN          (secret) lets you read the counts at /stats; keep it to yourself
 //   RESEND_API_KEY + MAIL_FROM   turn on accounts (email-code sign-in and data sync); see "accounts" below
 // Binding: a KV namespace bound as  FORMA_KV
@@ -82,7 +83,7 @@ export default {
         case '/referral/create': return json(await referralCreate(env, body));
         case '/referral/use': return json(await referralUse(env, body));
         case '/stats': return json(await eventStats(env, body));
-        case '/auth/config': return json({ enabled: mailReady(env), photos: mailReady(env) && photosReady(env) });
+        case '/auth/config': return json({ enabled: mailReady(env), photos: mailReady(env) && photosReady(env), phone: mailReady(env) && phoneReady(env) });
         case '/auth/start': return json(await authStart(env, req, body));
         case '/auth/verify': return json(await authVerify(env, body));
         case '/sync/pull': return json(await syncPull(env, body));
@@ -94,6 +95,9 @@ export default {
         case '/account/signout-all': return json(await signOutAll(env, body));
         case '/account/email/start': return json(await emailChangeStart(env, req, body));
         case '/account/email/verify': return json(await emailChangeVerify(env, body));
+        case '/account/phone/start': return json(await phoneStart(env, req, body));
+        case '/account/phone/verify': return json(await phoneVerify(env, body));
+        case '/account/phone/remove': return json(await phoneRemove(env, body));
         case '/photos/list': return json(await photosList(env, body));
         case '/photos/put': return json(await photosPut(env, body));
         case '/photos/get': return json(await photosGet(env, body));
@@ -514,6 +518,7 @@ async function deleteAccount(env, { session, code }) {
   const { id, acct } = await sessionAccount(env, session);
   await checkCode(env, 'rea', id, code);       // she must prove she still owns the email right now
   if (env.PHOTOS) await wipePhotos(env, id);
+  if (acct.phone?.h) await env.FORMA_KV.delete('phone:' + acct.phone.h);
   const keys = ['acct:' + id, 'data:' + id, 'dev:' + id, 'rea:' + id, 'chg:' + id, ...(acct.aliases || []).map((a) => 'alias:' + a)];
   await Promise.all(keys.map((k) => env.FORMA_KV.delete(k)));
   return { deleted: true };
@@ -564,6 +569,69 @@ async function emailChangeVerify(env, { session, code }) {
   acct.aliases = [...new Set([...(acct.aliases || []), newBase, oldBase])].slice(-12);
   await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
   return { email: rec.to };
+}
+
+// ---------------------------------------------------------------- phone number as a second proof (see server/PHONE_VERIFY.md)
+// OFF unless PHONE_VERIFY_ENABLED=true AND a provider is set. Email always works on its own; a phone is only ever an extra
+// the person adds to a signed-in account. Never used to sign in or to recover the account.
+const PHONE_DAILY_CAP = 200;
+const phoneReady = (env) => String(env.PHONE_VERIFY_ENABLED || '').toLowerCase() === 'true' && !!(env.SMS || (env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.SMS_FROM));
+/** US numbers only (+1 and ten digits, area code 2-9). Anything else is turned away before a single text is paid for. */
+function cleanPhone(raw) {
+  const d = String(raw || '').replace(/\D/g, '');
+  const ten = d.length === 11 && d[0] === '1' ? d.slice(1) : d;
+  if (ten.length !== 10 || !/^[2-9]\d{2}[2-9]\d{6}$/.test(ten) || /^(\d)\1{9}$/.test(ten) || ten.slice(3, 6) === '555') throw new HttpError(400, 'bad_phone', 'Please check the phone number (a US number with area code).');
+  return '+1' + ten;
+}
+const phoneHash = (env, p) => hmacHex(env, 'phone:' + p).then((h) => h.slice(0, 32));
+/** Provider adapter: a test or other provider can pass env.SMS = { send({to, body}) }; Twilio is the default. */
+async function sendSms(env, to, body) {
+  if (env.SMS) {
+    try { await env.SMS.send({ to, body }); } catch (e) { console.error('SMS binding error'); throw new HttpError(502, 'sms', 'We couldn’t send the text. Please try again, or keep using your email.'); }
+    return;
+  }
+  const r = await fetch('https://api.twilio.com/2010-04-01/Accounts/' + encodeURIComponent(env.TWILIO_ACCOUNT_SID) + '/Messages.json', {
+    method: 'POST',
+    headers: { Authorization: 'Basic ' + btoa(env.TWILIO_ACCOUNT_SID + ':' + env.TWILIO_AUTH_TOKEN), 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ To: to, From: env.SMS_FROM, Body: body }),
+  });
+  if (!r.ok) { console.error('SMS error', r.status); throw new HttpError(502, 'sms', 'We couldn’t send the text. Please try again, or keep using your email.'); }
+}
+async function phoneStart(env, req, { session, phone }) {
+  if (!phoneReady(env)) throw new HttpError(503, 'phone_off', 'Phone verification isn’t switched on.');
+  const { id } = await sessionAccount(env, session);
+  const p = cleanPhone(phone);
+  const ph = await phoneHash(env, p);
+  const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+  // Abuse brakes (SMS pumping): per phone, per account, per address, and a hard daily cap on texts paid for.
+  await limit(env, 'smsph:' + ph, 3, 86400);
+  await limit(env, 'smsac:' + id, 5, 3600);
+  await limit(env, 'smsip:' + ip, 10, 3600);
+  await limit(env, 'smsall', Math.max(1, Number(env.SMS_DAILY_CAP) || PHONE_DAILY_CAP), 86400);
+  const owner = await env.FORMA_KV.get('phone:' + ph);
+  if (owner && owner !== id) throw new HttpError(409, 'phone_taken', 'That number is already used on another FORMA account.');
+  const code = await issueCode(env, 'sms', id, { ph, last2: p.slice(-2) });
+  await sendSms(env, p, `${code} is your FORMA code. It works for 10 minutes. Didn't ask for it? Ignore this text.`);
+  return { sent: true };
+}
+async function phoneVerify(env, { session, code }) {
+  if (!phoneReady(env)) throw new HttpError(503, 'phone_off', 'Phone verification isn’t switched on.');
+  const { id, acct } = await sessionAccount(env, session);
+  const rec = await checkCode(env, 'sms', id, code);
+  const owner = await env.FORMA_KV.get('phone:' + rec.ph);
+  if (owner && owner !== id) throw new HttpError(409, 'phone_taken', 'That number is already used on another FORMA account.');
+  if (acct.phone?.h && acct.phone.h !== rec.ph) await env.FORMA_KV.delete('phone:' + acct.phone.h);
+  await env.FORMA_KV.put('phone:' + rec.ph, id);
+  acct.phone = { h: rec.ph, last2: rec.last2, at: Date.now() };
+  await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
+  return { verified: true, last2: rec.last2 };
+}
+async function phoneRemove(env, { session }) {
+  const { id, acct } = await sessionAccount(env, session);
+  if (acct.phone?.h) await env.FORMA_KV.delete('phone:' + acct.phone.h);
+  delete acct.phone;
+  await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
+  return { removed: true };
 }
 
 // ---------------------------------------------------------------- progress photos in the account (see server/PHOTOS_SYNC.md)

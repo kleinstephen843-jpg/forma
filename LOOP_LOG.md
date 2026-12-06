@@ -917,3 +917,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Did: durations now use --t-press/--t-sheet/--t-page; one shared pressed-state rule for buttons, chips, options, tabs, steppers; sheets slide and fade in 220 ms; new CountUp (ui.js) counts the Home calorie number up in 0.5 s; finish emoji pops in; reduced-motion hides confetti and skips animation. sw.js v132.
 - Verified: node --check; new tests/c5.mjs passes; tests/run-all.sh run; reviewed Home screenshot at 390x844 (number and ring correct); zero console errors.
 - Next: C6 empty/loading/error states. Owner items: none.
+
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, first task) — Phase 22 B6b (phone verification)
+- Researched Twilio's official pages (read 2026-12-06): US SMS $0.0083 + carrier $0.0035-0.005; Verify $0.05 + $0.0083; A2P 10DLC registration required (fees/approval time **not confirmed**). Wrote `server/PHONE_VERIFY.md` (cost per sign-up, SMS-pumping protections, recommendation: do not switch on for launch).
+- Built in `server/worker.js` behind `PHONE_VERIFY_ENABLED` + a provider: `/account/phone/start|verify|remove`, US-only numbers, per-number/account/IP limits and a hard daily cap, hashed storage, one number per account, freed on delete; Twilio adapter or `env.SMS` binding. `/auth/config` adds `phone`. No app screen on purpose. **NEEDS MANUAL WORKER REDEPLOY.**
+- Verified: `tests/phone-server.mjs` (new) plus account-server and account-safety still pass. sw.js v149.
+- Next: B7 (Premium follows the account). Owner: nothing now.
