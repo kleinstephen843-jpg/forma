@@ -83,6 +83,7 @@ export function Profile({ params = {} }) {
       </button>
       <${Row} icon="calendar" label="Calendar reminders" value="Add your workout days to your phone’s calendar" onClick=${() => setSheet('calendar')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
+      <${Row} icon="heart" label="Tell us what to improve" value="Write a note and send it in a message" onClick=${() => setSheet('feedback')} />
       <${Row} icon="info" label="About FORMA" value="Who made it, and how it works" onClick=${() => setSheet('about')} />
       <${Row} icon="lock" label="Privacy" value=${signedIn() ? 'On this phone + your account backup' : 'Your data stays on this phone'} onClick=${() => setSheet('privacy')} />
     </div>
@@ -105,6 +106,7 @@ export function Profile({ params = {} }) {
       <p class="tiny mt12">Your data is stored precisely, so switching back and forth loses nothing.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'calendar' && html`<${CalendarSheet} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'feedback' && html`<${FeedbackSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'about' && html`<${Sheet} title="About FORMA" onClose=${() => setSheet(null)}>
       <p><b>Why FORMA exists.</b> FORMA was made for my mom, who wanted one simple, kind place for her workouts and meals. If it works for her, it should work for you.</p>
@@ -319,5 +321,24 @@ function CalendarSheet({ onClose }) {
         <p class="tiny mt12">You choose what to keep. Delete the events in Calendar any time. Nothing leaves your phone.</p>`
       : html`<p>You haven’t picked workout days yet. Choose them in the Planner, then come back here.</p>
         <button class="btn block" onClick=${() => { onClose(); nav.go('workouts', { tab: 'plan' }); }}>Open the Planner</button>`}
+  </${Sheet}>`;
+}
+
+/** A note to the person who made FORMA. Nothing is sent by the app: she picks Messages (or any app) herself, so there is no address, account or tracking. */
+function FeedbackSheet({ onClose }) {
+  const [text, setText] = useState('');
+  const [note, setNote] = useState('');
+  async function send() {
+    const body = ('FORMA feedback:\n' + text.trim()).slice(0, 2000);
+    try { if (navigator.share) { await navigator.share({ text: body }); onClose(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(body); setNote('Copied. Paste it into a message to the person who gave you FORMA.'); }
+    catch { setNote('Please select the words above, copy them and paste them into a message.'); }
+  }
+  return html`<${Sheet} title="Tell us what to improve" onClose=${onClose}>
+    <p class="small" style="margin-top:0">Anything at all: something confusing, something you wish it did, something you love. Write it here, then send it in a message to the person who gave you FORMA.</p>
+    <label class="field"><span>Your note</span><textarea id="fb-text" class="input" rows="6" maxlength="1500" placeholder="Type here" value=${text} onInput=${(e) => setText(e.target.value)}></textarea></label>
+    <button class="btn block mt12" id="fb-send" style="min-height:48px" disabled=${text.trim().length < 3} onClick=${send}>Send in a message</button>
+    ${note && html`<${Notice} kind="info"><span role="status">${note}</span></${Notice}>`}
+    <p class="tiny mt12" style="margin-bottom:0">FORMA does not send this anywhere by itself. You choose where it goes.</p>
   </${Sheet}>`;
 }

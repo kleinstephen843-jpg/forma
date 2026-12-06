@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~08:10, improver, nineteenth firing, seventh task) — Phase 25 X4 (feedback row for Mom)
+- Profile > "Tell us what to improve": a big text box and "Send in a message", which opens the iPhone share sheet (Messages) with her note; falls back to copying with a kind line. The app sends nothing itself (tested: no outside network calls). Chose the share sheet over `mailto:` on purpose: no contact address exists in the repo and the owner's private email must not be published in it. Looked at the 160% dark screenshot; fine. sw.js v167.
+- Verified: tests/feedbackui.mjs (new), premiummentions, fast suite PASS (Chromium).
+- Next: X5 (WebKit for the Phase 22-24 UI tests; WebKit is not installed here, may be blocked).
+
 ## Run — 2026-12-06 (UTC ~08:00, improver, nineteenth firing, sixth task) — Phase 25 X2 (one gentle Premium mention)
 - tests/premiummentions.mjs (new): a free user tours Home, Workouts, Nutrition, Progress, Meal ideas, a workout and the AI scan screen with the server mocked; Premium/upgrade wording appears ONLY on the scan screen (once, where she asked for an AI feature), nowhere else. A member or free-code holder sees ✨ marks on their features (Home, Meal ideas) and never a buy/upgrade/trial line. No app change was needed. Profile's Premium section is a place she goes to on purpose and is not counted.
 - Next: X4 (feedback card for Mom) and X5 (WebKit) remain in Phase 25. Full suite: see below.
