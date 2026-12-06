@@ -1,4 +1,4 @@
-// Simple meal ideas: about 46 easy, high-protein meals built from foods already in the database.
+// Simple meal ideas: about 54 easy, high-protein meals built from foods already in the database.
 // Pure helpers (no UI). Tested in tests/mealideas.mjs.
 // Each idea: [id, slot, name, hint, [[food name, servings], ...]]  (slot: breakfast|lunch|dinner|snacks)
 const IDEAS = [
@@ -42,6 +42,14 @@ const IDEAS = [
   ['d6', 'dinner', 'Lean beef and black bean bowl', 'Beef, beans, rice and salsa.', [['Ground beef 90% lean, cooked', 1], ['Black beans', 1], ['Brown rice, cooked', 0.75], ['Salsa', 1]]],
   ['d7', 'dinner', 'Tofu and vegetable bowl', 'Crisp the tofu in a pan, then add rice and vegetables.', [['Tofu, firm', 1], ['Brown rice, cooked', 1], ['Broccoli, cooked', 1], ['Olive oil', 1]]],
   ['d8', 'dinner', 'Pork tenderloin with sweet potato and greens', 'Slice it thin and it stretches further.', [['Pork tenderloin', 1], ['Sweet potato, baked', 1], ['Spinach, cooked', 1]]],
+  ['d9', 'dinner', 'Sheet-pan chicken thighs, potato and green beans', 'Everything roasts on one tray while you put your feet up.', [['Chicken thigh, roasted', 1.25], ['Potato, baked', 1], ['Green beans', 1], ['Olive oil', 0.67]]],
+  ['d10', 'dinner', 'One-pot turkey chili', 'A warm pot of chili with beans. Tomorrow\'s bowl is already made.', [['Ground turkey, cooked', 0.75], ['Kidney beans', 1.5], ['Canned diced tomatoes', 1.75], ['Onion, raw', 0.5], ['Bell pepper, raw', 0.5], ['Olive oil', 0.33]]],
+  ['d11', 'dinner', 'Chicken and broccoli stir-fry', 'Tender chicken and bright broccoli in a simple soy and honey sauce, over rice.', [['Chicken breast, grilled', 1], ['Broccoli, cooked', 1], ['Brown rice, cooked', 0.75], ['Soy sauce', 1], ['Honey', 0.33], ['Vegetable / canola oil', 0.67]]],
+  ['d12', 'dinner', 'Slow cooker salsa chicken bowl', 'Four things in the slow cooker, then walk away. Makes four dinners.', [['Chicken breast, grilled', 1], ['Salsa', 2], ['Black beans, canned', 0.75], ['Corn, canned', 0.5], ['Brown rice, cooked', 0.75]]],
+  ['d13', 'dinner', 'Baked lemon tilapia with rice and green beans', 'Mild white fish with lemon, baked on one tray in about 15 minutes.', [['Tilapia / white fish', 1.5], ['Basmati rice, cooked', 0.75], ['Green beans', 1], ['Olive oil', 0.67], ['Lemon juice', 1]]],
+  ['d14', 'dinner', 'Sheet-pan shrimp fajitas', 'Shrimp, peppers and onion roasted on a tray, then wrapped in warm tortillas.', [['Shrimp, cooked', 1], ['Bell pepper, raw', 1], ['Onion, raw', 1], ['Olive oil', 0.67], ['Tortilla, flour (8")', 2], ['Salsa', 1], ['Avocado', 0.5]]],
+  ['d15', 'dinner', 'One-pot turkey spaghetti', 'The pasta cooks right in the sauce, so there is one pot and no draining.', [['Ground turkey, cooked', 0.75], ['Pasta, whole wheat, cooked', 1], ['Jarred marinara sauce', 1.5], ['Spinach, raw', 0.5], ['Parmesan, grated', 1], ['Olive oil', 0.33]]],
+  ['d16', 'dinner', 'Beef and vegetable stir-fry', 'Lean ground beef and a bag of frozen vegetables, over rice in 20 minutes.', [['Ground beef 90% lean, cooked', 0.75], ['Frozen stir-fry vegetables', 1.5], ['White rice, cooked', 0.75], ['Soy sauce', 1], ['Vegetable / canola oil', 0.33]]],
   ['s1', 'snacks', 'Apple and peanut butter', 'The classic.', [['Apple slices with peanut butter', 1]]],
   ['s2', 'snacks', 'Cheese and whole grain crackers', 'A little cheese, a little crunch.', [['String cheese', 2], ['Whole grain crackers', 1]]],
   ['s3', 'snacks', 'Greek yogurt and a handful of almonds', 'Cool, creamy and crunchy.', [['Greek yogurt, plain nonfat', 1], ['Almonds', 0.5]]],
@@ -60,6 +68,7 @@ const TAGS = {
   l1: 'onepan', l2: 'quick nocook', l3: 'quick nocook', l4: 'quick veg onepan', l5: 'veg onepan', l6: 'veg onepan', l7: 'quick nocook', l8: 'quick nocook veg',
   l9: 'onepan', l10: 'quick nocook', l11: 'quick nocook', l12: 'onepan', l13: 'quick veg onepan', l14: 'onepan', l15: 'quick nocook', l16: '',
   d1: 'onepan', d2: '', d3: 'onepan', d4: 'onepan', d5: 'onepan', d6: 'onepan', d7: 'veg onepan', d8: '',
+  d9: 'onepan', d10: 'onepan', d11: 'onepan', d12: 'onepan', d13: 'onepan', d14: 'onepan', d15: 'onepan', d16: 'onepan',
   s1: 'quick nocook veg', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan', s5: 'quick veg onepan', s6: 'quick nocook veg',
 };
 

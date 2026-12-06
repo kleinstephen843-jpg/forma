@@ -87,7 +87,7 @@ export function RecipeView({ meal, label, onAdd, onBack }) {
 export const MEAL_KINDS = ['breakfast', 'lunch', 'dinner', 'snack', 'soup', 'bowl', 'sheetpan', 'nocook'];
 const NAMES = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', soup: 'Soup', bowl: 'Bowl', sheetpan: 'Oven tray meal', nocook: 'Salad or cold plate' };
 // Meals whose kind is not simply their time of day.
-const KIND = { l1: 'nocook', l16: 'nocook', l3: 'lunch', l11: 'lunch', l15: 'lunch', l4: 'soup', l9: 'soup', l13: 'soup', b1: 'bowl', b4: 'bowl', l6: 'bowl', l12: 'bowl', d6: 'bowl', d7: 'bowl', d1: 'sheetpan', d5: 'sheetpan', d8: 'sheetpan' };
+const KIND = { l1: 'nocook', l16: 'nocook', l3: 'lunch', l11: 'lunch', l15: 'lunch', l4: 'soup', l9: 'soup', l13: 'soup', b1: 'bowl', b4: 'bowl', l6: 'bowl', l12: 'bowl', d6: 'bowl', d7: 'bowl', d1: 'sheetpan', d5: 'sheetpan', d8: 'sheetpan', d9: 'sheetpan', d13: 'sheetpan', d14: 'sheetpan', d10: 'bowl', d12: 'bowl' };
 
 /** Which picture a meal idea gets. Never throws; unknown meals get the lunch picture. */
 export function mealKind(m) {

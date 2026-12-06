@@ -2,7 +2,7 @@ import { buildMealIdeas, ideasFor, mealTotals, SLOTS, FILTERS, filterIdeas } fro
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const all = buildMealIdeas(FOODS);
-ok(all.length === 46, 'all 46 ideas resolve, got ' + all.length);
+ok(all.length === 54, 'all 54 ideas resolve, got ' + all.length);
 ok(new Set(all.map((m) => m.id)).size === all.length, 'unique ids');
 for (const [slot] of SLOTS) ok(ideasFor(all, slot).length >= 4, 'enough ' + slot);
 for (const m of all) {
@@ -34,6 +34,8 @@ for (const m of all) {
 }
 ok(filterIdeas(all, { slot: 'breakfast' }).length === 16, '16 breakfasts');
 ok(filterIdeas(all, { slot: 'lunch' }).length === 16, '16 lunches (R5)');
+ok(filterIdeas(all, { slot: 'dinner' }).length === 16, '16 dinners (R6)');
+ok(filterIdeas(all, { slot: 'dinner', query: 'stir-fry' }).filter((m) => ['d11', 'd16'].includes(m.id)).length === 2, 'R6 stir-fries are found by search');
 ok(filterIdeas(all, { slot: 'lunch', query: 'soup' }).filter((m) => ['l9', 'l13'].includes(m.id)).length === 2, 'R5 soups are found by search');
 ok(filterIdeas(all, { slot: 'breakfast', tags: ['nocook'] }).every((m) => m.slot === 'breakfast' && m.tags.includes('nocook')), 'slot plus filter');
 ok(filterIdeas(all, { slot: 'breakfast', tags: ['veg', 'quick'] }).every((m) => m.tags.includes('veg') && m.tags.includes('quick')), 'two filters both apply');

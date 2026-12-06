@@ -6,7 +6,7 @@ const ideas = buildMealIdeas(FOODS);
 ok(matchIdeas(ideas, []).length === 0, 'nothing ticked, nothing shown');
 let m = matchIdeas(ideas, ['eggs', 'bread']); ok(m.length === 3 && m[0].all && /eggs/i.test(m[0].meal.name), 'eggs + bread: a full match first: ' + m.map((x) => x.meal.name));
 ok(m.every((x) => x.missing.length <= 2 && x.have.length >= 1), 'at most 2 missing, at least 1 had');
-m = matchIdeas(ideas, ['chicken', 'rice']); ok(m[0].meal.name.startsWith('Chicken, brown rice'), 'chicken + rice finds the chicken and rice dinner: ' + m[0].meal.name);
+m = matchIdeas(ideas, ['chicken', 'rice']); ok(m[0].have.length === 2 && m[0].missing.length <= 1 && m.some((x) => x.meal.name.startsWith('Chicken, brown rice')), 'chicken + rice finds a chicken and rice dinner first (R6 added more of them): ' + m.map((x) => x.meal.name));
 ok(groupsOf('Green beans').join() === 'veg' && groupsOf('Black beans').join() === 'beans' && groupsOf('Olive oil').length === 0, 'green beans are a vegetable, oil is pantry');
 ok(matchIdeas(ideas, ['avocado']).every((x) => x.have.includes('Avocado')), 'every result really uses what she ticked');
 ok(GROUPS.every((g) => /^[a-z ,]{2,29}$/.test(wordFor(g.id))), 'every group has a clean word for the server: ' + GROUPS.map((g) => wordFor(g.id)).filter((w) => !/^[a-z ,]{2,29}$/.test(w)));

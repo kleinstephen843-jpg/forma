@@ -2,6 +2,33 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 18:05 UTC - Run summary (scheduled run, started 17:33 UTC)
+- **Finished and pushed:** R6 (8 new dinners). Details in the entry below.
+- **Not started:** LB3 (the "This week's meals" planner). It is a whole new screen with saved data and a shopping list, too big to build and check properly in the 12 minutes that were left, so I did not rush it. The next run should give it most of its time.
+- **Checked:** the Dinner list and a recipe at 390x844 in light, dark and 160% text; the quick tests plus every recipe test printed FAST PASS.
+- **Next run:** R7 (8 snacks and simple desserts), then LB3, then LB4.
+- **Needs a human:**
+  1. Still open from the last run: run `node tools/check-videos.mjs` on a computer that can reach YouTube. It now covers 52 videos. One of today's eight (d11, Natashas Kitchen) was confirmed from a copy stored in October, not live.
+  2. Nobody has watched the 8 dinner videos. They were chosen by title and channel. Two are from small channels (d14 Daisybeet, d16 Joanne Pimentel); swap them if they do not look right.
+
+## 2026-12-06 18:04 UTC - Phase 23 R6: 8 new dinners
+**Task:** 8 new dinners (oven tray meals, slow cooker and one-pot meals, stir-fries, baked fish and chicken) with full recipes and a checked video each.
+
+**What changed**
+- `js/mealideas.js`: d9 sheet-pan chicken thighs with potato and green beans, d10 one-pot turkey chili, d11 chicken and broccoli stir-fry, d12 slow cooker salsa chicken bowl, d13 baked lemon tilapia with rice and green beans, d14 sheet-pan shrimp fajitas, d15 one-pot turkey spaghetti, d16 beef and vegetable stir-fry. All built from foods already in the database (446 to 613 calories, 28 to 51 g protein). All eight are tagged "One pan". Dinner now has 16 ideas; the app has 54.
+- `js/data/recipes-more.js`: the 8 recipes written from scratch in the full shape. Each one that cooks raw meat or fish says to wash hands and gives the safe temperature in a step: chicken and ground turkey 165°F (74°C), ground beef 160°F (71°C), fish and shrimp 145°F (63°C). Four cook for more than one person (chili, spaghetti and the beef stir-fry for 2, the slow cooker chicken for 4); the recipe says so and the calories shown are for one serving.
+- `js/screens/recipeview.js`: the right picture for each (oven tray for d9, d13, d14; bowl for d10, d12).
+- Tests: new `tests/dinners.mjs` (light, dark, 160% text: 16 dinners show, the One pan filter and search find the new ones, d10 opens with its video); `tests/mealideas.mjs` and `tests/deeprecipes.mjs` now cover all 54 recipes and check the safe temperature of each new dinner.
+- `tests/fridge.mjs` (a Lane A test for "what's in my fridge"): it expected the old chicken and rice dinner to be the first match for chicken + rice. The new chicken stir-fry is an equally good match and comes first by alphabet, so the check now accepts any dinner that uses both, and still requires the old one to be in the list. The app's behaviour did not change.
+- `sw.js` VERSION forma-v184.
+
+**Checked:** looked at the Dinner list and the d10 recipe at 390x844 in light, dark and 160% text. `bash tests/run-fast.sh` with dinners, lunches, mealideas, deeprecipes, mealart, mealsearch, recipeview, recipesaved, fridgeui, size and offline printed FAST PASS.
+
+**Things to know (videos)**
+- Same method as R5: web search limited to YouTube, then YouTube's oEmbed address for each id (returns the title and channel). Seven were checked live today. d11 was answered from a copy stored in October 2026.
+- Video lengths could not be read, so none is stored and the button shows the title and channel only.
+- The first tilapia video I tried no longer exists, so I used another one that does.
+
 ## 2026-12-06 16:20 UTC - Run summary (hourly run, started 15:52 UTC)
 - **Finished and pushed:** R5 (8 new lunches), LB1 (the last cosmetic QA rows) and LB2 (meal pictures). Details in the three entries below.
 - **Checked:** screenshots at 390x844 in light, dark and 160% text for each; the quick tests plus the tests for everything touched. One test, `tests/swupdate.mjs`, fails on the cloud runner with or without these changes (blocked network address).
