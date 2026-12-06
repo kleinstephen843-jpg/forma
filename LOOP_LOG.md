@@ -1,5 +1,12 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, twenty-third firing) — Week 4 sweep: Apple re-check
+- Phase 26 is fully checked; no Lane A task left except [OWNER] ones, so I started the Week 4 launch-readiness sweep.
+- **Apple re-check (read 2026-12-06):** screenshot specifications (developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) and enrollment (developer.apple.com/support/enrollment/) still match `launch/IOS_PUBLISHING.md`: $99/yr, legal name as seller, 1179x2556 or 1206x2622 required set, Duo set required from April 2027 for iOS 27.1 SDK. No change needed. Guidelines page not re-read this run.
+- **QA.md:** row 9 (photo compare) was stale; compare exists in Progress since 2026-12-02. Marked fixed. No other open Lane A rows.
+- Full suite started in background; not finished when this run ended ('full suite not finished'). No code changed, so sw.js untouched.
+- Next: re-run QA journeys in Chromium/WebKit, re-read the guidelines page. Owner items unchanged.
+
 ## Run — 2026-12-06 (UTC, improver, twenty-second firing, part 2) — Z3 second speed step, Z4
 - **Z3:** `tools/speed.mjs` before: first visit 3.94 s, 830 KB, 83 requests. Home does not need Workouts, Progress, Profile or the workout player (and with it `demos.js`, `demo_poses.js`, planner, library and others), so they now load on first use and quietly when idle (`js/app.js`; Home's Start taps import the player on demand). `index.html` preload list trimmed to the 43 modules the first screen really needs. **After:** 2.70 s (about 31% faster), 685 KB, 63 requests; repeat visit about 0.1 s; offline reload still OK. New `tests/lazytabs.mjs` (every tab opens, Start on Home opens the player, a held-back Profile shows the calm waiting line); `tests/preload.mjs` extended. sw.js v182. WebKit not run (not installed here).
 - **Z4:** `server/SETUP.md` 5i: how to see real first-visit speed (Chrome Slow 4G steps, Safari Web Inspector on iPhone, menu names not confirmed) with the 3.9 s baseline (now 2.7 s).
