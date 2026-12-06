@@ -76,6 +76,9 @@ To read the numbers, add a secret `STATS_TOKEN` (at least 16 random characters, 
 **Friend codes** (`REFERRALS_ENABLED` = `true`). A paying member can make up to 3 one-time codes (`FRIEND-XXXXXX`) in Profile, under "Share FORMA with a friend". The row only appears once `PURCHASES_OPEN` is true in `js/config.js`. A code is checked once and used up. The free month itself is NOT applied by the app: when a friend uses a code, you give them a free month in Stripe by hand (or add a coupon). Leave this switch off until you are ready to do that.
 Everything above does nothing until you add the variable, so redeploying the worker changes nothing by itself.
 
+## 5g. Optional switch: App Store purchases in the iPhone app (off by default)
+Built early for the January iPhone plan. Full steps, the Apple notice URL and what is not confirmed: `launch/APP_STORE.md`. In short: `APPSTORE_ENABLED` = `true` and `APPSTORE_BUNDLE_ID` = your bundle id (plus optional `APPSTORE_PRODUCT_IDS`). No Apple key or secret is needed. Off = those two routes answer "not found" and nothing else changes.
+
 ## Notes
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.

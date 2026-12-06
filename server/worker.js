@@ -20,6 +20,7 @@
 //   FREE_SCANS_ENABLED   (text, "true" to give a stranger 3 free AI meal scans per device; off by default; also FREE_SCANS_PER_DEVICE / FREE_SCANS_PER_IP)
 //   EVENTS_ENABLED       (text, "true" to count anonymous funnel steps at /event; off by default)
 //   REFERRALS_ENABLED    (text, "true" to let paying members issue one-time friend codes; off by default)
+//   APPSTORE_ENABLED     (text, "true" to accept iPhone App Store purchases; off by default) + APPSTORE_BUNDLE_ID (text); see launch/APP_STORE.md
 //   PHONE_VERIFY_ENABLED (text, "true") + TWILIO_ACCOUNT_SID/TWILIO_AUTH_TOKEN (secrets) + SMS_FROM: optional phone proof; see server/PHONE_VERIFY.md
 //   DAILY_ASKS_PER_USER / DAILY_ASKS_TOTAL (text, default 15 / 300): caps for Ask FORMA
 //   STATS_TOKEN          (secret) lets you read the counts at /stats; keep it to yourself
@@ -66,6 +67,8 @@ export default {
       new Response(JSON.stringify(data), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
     if (req.method !== 'POST') return json({ error: 'not_found' }, 404);
+    // Apple's servers call this one themselves (no browser, so no Origin): its proof is Apple's signature on the body.
+    if (new URL(req.url).pathname === '/appstore/notify') return appstoreNotify(env, req, json);
     // Browsers always send Origin on these requests; reject calls from other websites.
     if (req.headers.get('Origin') !== origin) return json({ error: 'forbidden' }, 403);
 
@@ -97,6 +100,8 @@ export default {
         case '/week': return json(await weekNote(env, body));
         case '/fridge': return json(await fridgeIdea(env, body));
         case '/fridgephoto': return json(await fridgePhoto(env, body));
+        case '/appstore/config': return json(appstoreConfig(env));
+        case '/appstore/verify': return json(await appstoreVerify(env, req, body));
         case '/event': return json(await recordEvent(env, req, body));
         case '/referral/create': return json(await referralCreate(env, body));
         case '/referral/use': return json(await referralUse(env, body));
@@ -142,7 +147,7 @@ async function spendGuard(env, path, body) {
   if (!t) throw new HttpError(402, 'premium_required', 'This is part of FORMA Premium.');
   const a = await access(env, t);
   if (!a.active) throw new HttpError(402, 'premium_required', 'Your FORMA Premium isn’t active. Renew it in Profile to keep using this.');
-  const cost = AI_COST[path], who = t.cid || 'free:' + t.free;
+  const cost = AI_COST[path], who = whoIs(t);
   const now = new Date(), day = now.toISOString().slice(0, 10), month = day.slice(0, 7);
   const mCap = Number(env.MEMBER_MONTHLY_MICRO || 2_500_000), gCap = Number(env.GLOBAL_DAILY_MICRO || 8_000_000);
   const mKey = `spend:${month}:${who}`, gKey = `spend:${day}:all`;
@@ -292,6 +297,7 @@ async function status(env, { token }) {
 
 async function access(env, t) {
   if (t.free) return freeCodes(env).includes(t.free) ? { active: true, status: 'free', plan: null } : { active: false, status: 'revoked' };
+  if (t.asid) return appleEntitlement(env, t.asid);
   if (!t.cid) return { active: false, status: 'none' };
   return entitlement(env, t.cid);
 }
@@ -319,11 +325,173 @@ async function entitlement(env, cid) {
 /** Stripe-hosted page to cancel, change plan or update the card. */
 async function portal(env, { token }) {
   const t = await verify(env, token);
+  if (t?.asid) throw new HttpError(400, 'apple_subscription', 'This subscription is managed on your iPhone: Settings, your name, Subscriptions.');
   if (!t?.cid) throw new HttpError(400, 'no_subscription', 'There’s no subscription to manage on this device.');
   await env.FORMA_KV.delete('sub:' + t.cid);
   const p = await stripe(env, 'POST', '/billing_portal/sessions', { customer: t.cid, return_url: env.APP_URL + '#profile' });
   return { url: p.url };
 }
+
+// ---------------------------------------------------------------- App Store purchases (Y4; switch APPSTORE_ENABLED, off by default)
+// The iPhone app sends the signed transaction StoreKit 2 gives it. We check Apple's signature chain (ES256 JWS whose
+// "x5c" header holds leaf, intermediate and root certificates; the root must be Apple Root CA - G3, pinned by
+// SHA-256), read the subscription out of it and keep it in KV under the ORIGINAL transaction id. A member token
+// {asid} then works exactly like a Stripe one ({cid}): Premium follows the account. Apple's own server notices
+// (renewed, expired, refunded...) arrive at /appstore/notify and update the same record. No secret key is needed
+// for any of this: Apple's signatures are public. Setup: launch/APP_STORE.md.
+// Apple Root CA - G3 SHA-256 fingerprint as I know it; NOT confirmed against Apple's page (the owner checks it, see launch/APP_STORE.md).
+const APPLE_ROOT_G3_SHA256 = '63343abfb89a6a03ebb57e9b3f5fa7be7c4f5c756f3017b3a8c488c3653e9179';
+const appstoreOn = (env) => String(env.APPSTORE_ENABLED || '').toLowerCase() === 'true' && !!String(env.APPSTORE_BUNDLE_ID || '').trim();
+const appstoreConfig = (env) => ({ enabled: appstoreOn(env), productIds: appstoreOn(env) ? String(env.APPSTORE_PRODUCT_IDS || '').split(',').map((x) => x.trim()).filter(Boolean) : [] });
+
+// --- a tiny DER reader: just enough to read an X.509 certificate ---
+function der(buf, off = 0) {
+  const tag = buf[off]; let len = buf[off + 1], h = 2;
+  if (len & 0x80) { const n = len & 0x7f; if (!n || n > 4) throw new Error('der'); len = 0; for (let i = 0; i < n; i++) len = len * 256 + buf[off + 2 + i]; h = 2 + n; }
+  if (off + h + len > buf.length) throw new Error('der');
+  return { tag, start: off + h, end: off + h + len, whole: buf.subarray(off, off + h + len) };
+}
+function derKids(buf, node) { const out = []; let o = node.start; while (o < node.end) { const k = der(buf, o); out.push(k); o = k.end; } return out; }
+const hexOf = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+function derTime(buf, n) {
+  const t = new TextDecoder().decode(buf.subarray(n.start, n.end));
+  const m = n.tag === 0x17 ? /^(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)?Z$/.exec(t) : /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)?Z$/.exec(t);
+  if (!m) throw new Error('time');
+  const y = n.tag === 0x17 ? (Number(m[1]) >= 50 ? 1900 : 2000) + Number(m[1]) : Number(m[1]);
+  return Date.UTC(y, Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6] || 0));
+}
+const OID_SHA = { '2a8648ce3d040302': 'SHA-256', '2a8648ce3d040303': 'SHA-384', '2a8648ce3d040304': 'SHA-512' };
+const OID_CURVE = { '2a8648ce3d030107': ['P-256', 32], '2b81040022': ['P-384', 48] };
+const hasBytes = (hay, needleHex) => hexOf(hay).includes(needleHex);
+function parseCert(u8) {
+  const cert = der(u8, 0), [tbs, algo, sig] = derKids(u8, cert);
+  let k = derKids(u8, tbs); if (k[0].tag === 0xa0) k = k.slice(1);   // skip the version
+  const [, , issuer, validity, subject, spki] = k;
+  const [nb, na] = derKids(u8, validity);
+  const hash = OID_SHA[hexOf(u8.subarray(derKids(u8, algo)[0].start, derKids(u8, algo)[0].end))];
+  const curve = OID_CURVE[hexOf(u8.subarray(derKids(u8, derKids(u8, spki)[0])[1].start, derKids(u8, derKids(u8, spki)[0])[1].end))];
+  if (!hash || !curve) throw new Error('cert type');
+  return { tbs: tbs.whole, hash, curve, spki: spki.whole, sig: u8.subarray(sig.start + 1, sig.end), notBefore: derTime(u8, nb), notAfter: derTime(u8, na), issuer: hexOf(issuer.whole), subject: hexOf(subject.whole), der: u8, hash256: null };
+}
+function rawSig(der2, size) {   // DER {r, s} to the fixed-size r||s that WebCrypto wants
+  const seq = der(der2, 0), [r, s] = derKids(der2, seq), fit = (n) => { let v = der2.subarray(n.start, n.end); while (v.length > size && v[0] === 0) v = v.subarray(1); if (v.length > size) throw new Error('sig'); const o = new Uint8Array(size); o.set(v, size - v.length); return o; };
+  return Uint8Array.from([...fit(r), ...fit(s)]);
+}
+async function certSigned(child, parent) {
+  const key = await crypto.subtle.importKey('spki', parent.spki, { name: 'ECDSA', namedCurve: parent.curve[0] }, false, ['verify']);
+  return crypto.subtle.verify({ name: 'ECDSA', hash: child.hash }, key, rawSig(child.sig, parent.curve[1]), child.tbs);
+}
+const sha256Hex = async (u8) => hexOf(new Uint8Array(await crypto.subtle.digest('SHA-256', u8)));
+const b64std = (s) => Uint8Array.from(atob(String(s)), (c) => c.charCodeAt(0));
+const OID_APPLE_LEAF = '2a864886f76364060b01', OID_APPLE_MID = '2a864886f76364060201';
+
+/** Checks an Apple-signed JWS (header, chain, signature) and returns its payload, or throws. */
+async function appleJws(env, jws) {
+  const parts = String(jws || '').split('.');
+  if (parts.length !== 3) throw new Error('jws shape');
+  const head = JSON.parse(new TextDecoder().decode(unb64u(parts[0])));
+  if (head.alg !== 'ES256' || !Array.isArray(head.x5c) || head.x5c.length < 2 || head.x5c.length > 4) throw new Error('jws header');
+  const chain = head.x5c.map((c) => parseCert(b64std(c)));
+  const now = Date.now();
+  for (const c of chain) if (now < c.notBefore || now > c.notAfter) throw new Error('cert dates');
+  for (let i = 0; i < chain.length - 1; i++) if (!(await certSigned(chain[i], chain[i + 1]))) throw new Error('chain signature');
+  const root = chain[chain.length - 1];
+  if (!(await certSigned(root, root))) throw new Error('root not self-signed');
+  const want = String(env.APPLE_ROOT_SHA256 || APPLE_ROOT_G3_SHA256).toLowerCase().replace(/[^0-9a-f]/g, '');
+  if ((await sha256Hex(root.der)) !== want) throw new Error('root is not Apple Root CA - G3');
+  // Apple marks its receipt-signing leaf and intermediate with these private extension ids (from Apple's own open-source library; not confirmed on a developer page).
+  if (!hasBytes(chain[0].der, OID_APPLE_LEAF) || !hasBytes(chain[1].der, OID_APPLE_MID)) throw new Error('not an App Store certificate');
+  const key = await crypto.subtle.importKey('spki', chain[0].spki, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  const okSig = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, unb64u(parts[2]), enc.encode(parts[0] + '.' + parts[1]));
+  if (!okSig) throw new Error('jws signature');
+  return JSON.parse(new TextDecoder().decode(unb64u(parts[1])));
+}
+
+/** What a transaction means for Premium. Only the app named in APPSTORE_BUNDLE_ID, and its subscription products, count. */
+function appleTxn(env, tx) {
+  if (!tx || tx.bundleId !== String(env.APPSTORE_BUNDLE_ID).trim()) throw new Error('other app');
+  if (!['Production', 'Sandbox'].includes(tx.environment)) throw new Error('environment');
+  if (tx.type && tx.type !== 'Auto-Renewable Subscription') throw new Error('not a subscription');
+  const ids = String(env.APPSTORE_PRODUCT_IDS || '').split(',').map((x) => x.trim()).filter(Boolean);
+  if (ids.length && !ids.includes(tx.productId)) throw new Error('other product');
+  const otid = String(tx.originalTransactionId || '');
+  if (!/^\d{1,24}$/.test(otid)) throw new Error('transaction id');
+  const exp = Number(tx.expiresDate);
+  if (!Number.isFinite(exp)) throw new Error('no end date');
+  return { otid, exp, product: String(tx.productId || ''), env: tx.environment, revoked: tx.revocationDate ? Number(tx.revocationDate) : 0, signed: Number(tx.signedDate) || 0 };
+}
+const env_kv = (id) => 'as:' + id;
+function applePlan(product) { return /year|annual/i.test(product) ? 'year' : 'month'; }
+/** Premium state for an App Store subscription: active only while Apple says it is paid up AND the end date has not passed. */
+async function appleEntitlement(env, otid) {
+  const r = await env.FORMA_KV.get(env_kv(otid), 'json');
+  if (!r) return { active: false, status: 'none' };
+  const live = !r.revoked && (r.exp > Date.now() || (r.grace && r.exp + 16 * 864e5 > Date.now()));
+  return { active: !!live, status: r.revoked ? 'revoked' : live ? 'active' : 'expired', plan: applePlan(r.product), trialEnd: null, renews: r.exp, cancelAtPeriodEnd: !!r.off, store: 'apple' };
+}
+async function appleSave(env, t, patch = {}, unrevoke = false) {
+  const old = await env.FORMA_KV.get(env_kv(t.otid), 'json');
+  // An older transaction never shortens a newer one (the app may resend an old receipt).
+  const rec = { product: t.product, exp: t.exp, env: t.env, revoked: t.revoked || 0, off: false, grace: false, ...(old && old.exp > t.exp ? { exp: old.exp, product: old.product, off: old.off } : {}), ...patch };
+  if (old?.revoked && !t.revoked && !unrevoke && patch.revoked === undefined) rec.revoked = old.revoked;
+  await env.FORMA_KV.put(env_kv(t.otid), JSON.stringify(rec));
+  return rec;
+}
+
+/** App to server: "here is what Apple signed for this purchase." Gives back a Premium token. */
+async function appstoreVerify(env, req, { transaction, session }) {
+  if (!appstoreOn(env)) throw new HttpError(404, 'not_found', 'Not found.');
+  await limit(env, 'asv:' + (req.headers.get('CF-Connecting-IP') || 'x'), 20, 600);
+  let t;
+  try { t = appleTxn(env, await appleJws(env, transaction)); } catch (e) { throw new HttpError(400, 'bad_purchase', 'We could not confirm that purchase with the App Store.'); }
+  await appleSave(env, t);   // an ended subscription is kept too; the answer below says "expired"
+  const token = await sign(env, { asid: t.otid });
+  const v = await appleEntitlement(env, t.otid);
+  let attached = false;
+  if (session) {
+    const { id, acct } = await sessionAccount(env, session);
+    const cur = acct.premium && (await verify(env, acct.premium));
+    const curActive = cur && (await access(env, cur)).active;
+    if (!curActive && v.active) { acct.premium = token; await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct)); attached = true; }
+  }
+  return { token, attached, ...v };
+}
+
+/** Apple to server (App Store Server Notifications V2). Always 200 once the signature is good, so Apple stops retrying. */
+async function appstoreNotify(env, req, json) {
+  if (!appstoreOn(env)) return json({ error: 'not_found' }, 404);
+  try {
+    if (Number(req.headers.get('Content-Length') || 0) > 200_000) return json({ error: 'too_big' }, 413);
+    const raw = await req.text(); if (raw.length > 200_000) return json({ error: 'too_big' }, 413);
+    const p = await appleJws(env, JSON.parse(raw).signedPayload);
+    const d = p.data || {};
+    if (d.bundleId !== String(env.APPSTORE_BUNDLE_ID).trim()) return json({ error: 'other_app' }, 400);
+    if (p.notificationUUID) {
+      const k = 'asn:' + String(p.notificationUUID).slice(0, 64);
+      if (await env.FORMA_KV.get(k)) return json({ ok: true, repeat: true });
+      await env.FORMA_KV.put(k, '1', { expirationTtl: 60 * 60 * 24 * 30 });
+    }
+    if (p.notificationType === 'TEST' || !d.signedTransactionInfo) return json({ ok: true });
+    const t = appleTxn(env, await appleJws(env, d.signedTransactionInfo));
+    const renewal = d.signedRenewalInfo ? await appleJws(env, d.signedRenewalInfo).catch(() => null) : null;
+    const old = await env.FORMA_KV.get(env_kv(t.otid), 'json');
+    if (old && old.nd && p.signedDate && Number(p.signedDate) < old.nd) return json({ ok: true, stale: true });   // a late, older notice
+    const patch = { nd: Number(p.signedDate) || 0 };
+    const type = p.notificationType, sub = p.subtype || '';
+    if (renewal) patch.off = renewal.autoRenewStatus === 0;
+    if (type === 'REFUND' || type === 'REVOKE') patch.revoked = t.revoked || Date.now();
+    else if (type === 'REFUND_REVERSED') { patch.revoked = 0; patch.unrevoke = true; }
+    else if (type === 'EXPIRED' || type === 'GRACE_PERIOD_EXPIRED') { patch.exp = Math.min(t.exp, Date.now()); patch.grace = false; }
+    else if (type === 'DID_FAIL_TO_RENEW') patch.grace = sub === 'GRACE_PERIOD';
+    else if (['SUBSCRIBED', 'DID_RENEW', 'OFFER_REDEEMED', 'RENEWAL_EXTENDED', 'DID_CHANGE_RENEWAL_STATUS', 'DID_CHANGE_RENEWAL_PREF', 'PRICE_INCREASE'].includes(type)) patch.grace = false;
+    else return json({ ok: true, ignored: type });
+    const unrevoke = !!patch.unrevoke; delete patch.unrevoke;
+    if (type === 'EXPIRED' || type === 'GRACE_PERIOD_EXPIRED') await env.FORMA_KV.put(env_kv(t.otid), JSON.stringify({ ...(old || { product: t.product, env: t.env, revoked: 0, off: false }), ...patch }));
+    else await appleSave(env, t, patch, unrevoke);
+    return json({ ok: true });
+  } catch (e) { return json({ error: 'bad_notice' }, 400); }
+}
+const whoIs = (t) => t.cid || (t.asid ? 'as:' + t.asid : 'free:' + t.free);
 
 // ---------------------------------------------------------------- tokens
 const enc = new TextEncoder();
@@ -641,7 +809,7 @@ async function linkPremium(env, { session, token }) {
   const t = await verify(env, token);
   if (!t) throw new HttpError(400, 'bad_code', 'That Premium key isn’t valid.');
   // A revoked free code (or a token with nothing behind it) never gets tied to an account.
-  if (t.free ? !freeCodes(env).includes(t.free) : !t.cid) throw new HttpError(400, 'bad_code', 'That Premium key isn’t valid.');
+  if (t.free ? !freeCodes(env).includes(t.free) : !(t.cid || t.asid)) throw new HttpError(400, 'bad_code', 'That Premium key isn’t valid.');
   acct.premium = String(token);
   await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
   return { linked: true };
@@ -659,9 +827,9 @@ async function reauthStart(env, req, { session }) {
 async function paidSubscription(env, acct) {
   try {
     const t = acct.premium && (await verify(env, acct.premium));
-    if (!t?.cid) return null;
-    const v = await entitlement(env, t.cid);
-    return v.active ? { active: true, status: v.status, renews: v.renews || null, cancelAtPeriodEnd: !!v.cancelAtPeriodEnd } : null;
+    if (!t?.cid && !t?.asid) return null;
+    const v = t.asid ? await appleEntitlement(env, t.asid) : await entitlement(env, t.cid);
+    return v.active ? { active: true, status: v.status, renews: v.renews || null, cancelAtPeriodEnd: !!v.cancelAtPeriodEnd, store: t.asid ? 'apple' : 'stripe' } : null;
   } catch { return null; }
 }
 
@@ -670,7 +838,9 @@ async function deleteAccount(env, { session, code, ackSubscription }) {
   // Deleting the account does NOT cancel billing: say so first (the emailed code is not used up by this refusal).
   const sub = await paidSubscription(env, acct);
   if (sub && !sub.cancelAtPeriodEnd && !ackSubscription) {
-    throw new HttpError(409, 'subscription_active', 'You have an active FORMA Premium subscription. Deleting your account does not cancel it. Cancel it first with “Manage subscription”, then delete.');
+    throw new HttpError(409, 'subscription_active', sub.store === 'apple'
+      ? 'You have an active FORMA Premium subscription from the App Store. Deleting your account does not cancel it. Cancel it first on your iPhone (Settings, your name, Subscriptions), then delete.'
+      : 'You have an active FORMA Premium subscription. Deleting your account does not cancel it. Cancel it first with “Manage subscription”, then delete.');
   }
   await checkCode(env, 'rea', id, code);       // she must prove she still owns the email right now
   if (env.PHOTOS) await wipePhotos(env, id);
@@ -912,7 +1082,7 @@ async function scan(env, { token, image, hint }, free = null) {
 
   // Daily limits: per person, and a total cap so costs can't run away.
   const day = new Date().toISOString().slice(0, 10);
-  const who = t.cid || 'free:' + t.free;
+  const who = whoIs(t);
   const perUser = Number(env.DAILY_SCANS_PER_USER || 20), total = Number(env.DAILY_SCANS_TOTAL || 400);
   const uKey = `n:${day}:${who}`, tKey = `n:${day}:total`;
   const [u, tot] = await Promise.all([env.FORMA_KV.get(uKey), env.FORMA_KV.get(tKey)]);
@@ -1016,7 +1186,7 @@ async function ask(env, { token, question, context, catalog }) {
   if (refusal) return { answer: refusal, links: [], refused: true, disclaimer: ASK_DISCLAIMER };
 
   const day = new Date().toISOString().slice(0, 10);
-  const who = t.cid || 'free:' + t.free;
+  const who = whoIs(t);
   const perUser = Number(env.DAILY_ASKS_PER_USER || 15), total = Number(env.DAILY_ASKS_TOTAL || 300);
   const uKey = `ask:${day}:${who}`, tKey = `ask:${day}:total`;
   const [u, tot] = await Promise.all([env.FORMA_KV.get(uKey), env.FORMA_KV.get(tKey)]);
@@ -1078,7 +1248,7 @@ async function describe(env, { token, text, candidates }) {
   if (q.length < 3) throw new HttpError(400, 'bad_text', 'Tell me what you ate first.');
 
   const day = new Date().toISOString().slice(0, 10);
-  const who = t.cid || 'free:' + t.free;
+  const who = whoIs(t);
   const perUser = Number(env.DAILY_DESCRIBES_PER_USER || 20), total = Number(env.DAILY_DESCRIBES_TOTAL || 400);
   const uKey = `desc:${day}:${who}`, tKey = `desc:${day}:total`;
   const [u, tot] = await Promise.all([env.FORMA_KV.get(uKey), env.FORMA_KV.get(tKey)]);
@@ -1136,7 +1306,7 @@ async function label(env, { token, image }) {
   if (data.length * 0.75 > MAX_IMAGE_BYTES) throw new HttpError(413, 'too_big', 'That photo is too large.');
 
   const day = new Date().toISOString().slice(0, 10);
-  const who = t.cid || 'free:' + t.free;
+  const who = whoIs(t);
   const perUser = Number(env.DAILY_LABELS_PER_USER || 15), total = Number(env.DAILY_LABELS_TOTAL || 300);
   const uKey = `lab:${day}:${who}`, tKey = `lab:${day}:total`;
   const [u, tot] = await Promise.all([env.FORMA_KV.get(uKey), env.FORMA_KV.get(tKey)]);
@@ -1186,7 +1356,7 @@ async function fridgeIdea(env, { token, have }) {
   const items = (Array.isArray(have) ? have : []).slice(0, 12).map((x) => cleanTxt(x, 30).toLowerCase()).filter((x) => /^[a-z][a-z ,'&-]{1,29}$/.test(x) && x.split(/\s+/).length <= 3 && x.split(/\s+/).every((w) => w.length <= 14));
   if (items.length < 2) throw new HttpError(400, 'few_items', 'Tick at least two things you have.');
   const day = new Date().toISOString().slice(0, 10);
-  const who = t.cid || 'free:' + t.free;
+  const who = whoIs(t);
   const perUser = Number(env.DAILY_FRIDGE_PER_USER || 6), total = Number(env.DAILY_FRIDGE_TOTAL || 300);
   const uKey = `frg:${day}:${who}`, tKey = `frg:${day}:total`;
   const [u, tot] = await Promise.all([env.FORMA_KV.get(uKey), env.FORMA_KV.get(tKey)]);
@@ -1231,7 +1401,7 @@ async function fridgePhoto(env, { token, image, ids }) {
   const allowed = [...new Set((Array.isArray(ids) ? ids : []).slice(0, 40).map((x) => String(x)).filter((x) => /^[a-z]{2,12}$/.test(x)))];
   if (allowed.length < 5) throw new HttpError(400, 'bad_list', 'That list couldn’t be used.');
   const day = new Date().toISOString().slice(0, 10);
-  const who = t.cid || 'free:' + t.free;
+  const who = whoIs(t);
   const perUser = Number(env.DAILY_FPHOTO_PER_USER || 6), total = Number(env.DAILY_FPHOTO_TOTAL || 200);
   const uKey = `fph:${day}:${who}`, tKey = `fph:${day}:total`;
   const [u, tot] = await Promise.all([env.FORMA_KV.get(uKey), env.FORMA_KV.get(tKey)]);
@@ -1279,7 +1449,7 @@ async function weekNote(env, { token, week, tweaks }) {
   const ws = String(w.weekStart || '');
   const startMs = Date.parse(ws + 'T12:00:00Z');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(ws) || !Number.isFinite(startMs) || Math.abs(Date.now() - startMs) > 21 * 86400000) throw new HttpError(400, 'bad_week', 'That week couldn’t be read.');
-  const who = t.cid || 'free:' + t.free;
+  const who = whoIs(t);
   const cacheKey = `wk:${who}:${ws}`;
   const cached = await env.FORMA_KV.get(cacheKey, 'json');
   if (cached) return { ...cached, cached: true };

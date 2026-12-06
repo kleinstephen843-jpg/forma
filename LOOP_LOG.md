@@ -1089,3 +1089,10 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: `tests/eventsapp.mjs` (on, off, old server, new phone, paywall step, friend row), events/referral worker tests, smoke.
 - Pre-existing failures not mine (QA.md, Lane B): mealideas video links, size.mjs 700 KB.
 - Next: Y4 (App Store server side, needs Apple research). Owner: redeploy worker; set EVENTS_ENABLED / STATS_TOKEN / FREE_SCANS_ENABLED when ready.
+
+## Run — 2026-12-06 (UTC, improver, twenty-first firing) — Y4 App Store purchases, server side
+- Worker: `/appstore/config`, `/appstore/verify`, `/appstore/notify` behind `APPSTORE_ENABLED` + `APPSTORE_BUNDLE_ID` (off = 404, app unchanged). Hand-written X.509 chain check with WebCrypto, root pinned by SHA-256, Apple marker extensions, dates, ES256 JWS; member token `{asid}` works in /status, spend guard (own bucket), account link (never replaces working Premium), portal and delete-account warnings. Notices: renew, expire, refund, reversal, grace, renewal-off; each used once; older ones ignored.
+- Research: Apple's developer pages returned only a title to WebFetch (2026-12-06), so field names, root fingerprint and marker OIDs are from memory: marked **not confirmed** in `launch/APP_STORE.md` (owner step to check the fingerprint; Sandbox purchase on the Mac is the proof). Not re-read: Apple Certificate Authority page.
+- Verified: `tests/appstore-server.mjs` (fake Apple chain made in the test; ~50 checks) passes; `bash tests/run-fast.sh` FAST PASS. No browser code changed, so no sw.js bump, no WebKit run.
+- **NEEDS MANUAL WORKER REDEPLOY** (only matters once the owner turns the switch on).
+- Next: Y5 (StoreKit side, app), then Y6 speed pass. Owner items: none now.
