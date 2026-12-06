@@ -2,6 +2,18 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 19:10 UTC - Run summary (scheduled run, started 18:32 UTC)
+- **Finished and pushed:** R7 (8 new snacks and simple desserts, now 62 meal ideas) and LB4 part 1 (first-time walk-through of the five main tabs: 11 findings in `QA.md`, 4 fixed). Details in the two entries below. The app is at forma-v187.
+- **LB5 IS BLOCKED IN THE CLOUD (not a failure of the app):** LB5 needs the iPhone Safari engine (WebKit). It is not installed in Lane B's cloud box, and the download was refused: the box's network rules do not allow `cdn.playwright.dev` or `playwright.download.prss.microsoft.com`. I did not try to get around that. Lane A's cloud box does have WebKit (its note in `QA.md`, 2026-12-06), so the simplest fix is one of: (a) Nick adds those two sites to the allowed sites of this project's cloud environment, or (b) the owner lets Lane A run `bash tests/run-webkit.sh` and log the result. Until then every Lane B run will skip LB5.
+- **Rebase note (no work lost):** the second push met a clash in `QA.md` because Lane A had added two lines at the end of the same file in the meantime. Both sets of lines were kept, the tests were run again, and the push went through.
+- **A first look at LB7 (foods), to save the next run time:** a scan of all 1,032 foods found only 5 where calories differ from 4/4/9 by more than 20%, and all 5 are high-fibre foods where the label is right (Brussels sprouts, collard greens, Fiber One, Quest bar, Built Bar). There are 12 names used twice (for example Hummus as "2 tbsp" and as "¼ cup", Butter, Feta cheese, Tortilla chips, Cobb salad). Nothing was changed yet.
+- **Checked:** screenshots in light, dark and 160% text for both tasks; `bash tests/run-fast.sh` with the recipe, walk-through, planner, accessibility, size and offline tests printed FAST PASS after Lane A's latest work was merged in. `tests/a3.mjs`, which failed before, passes now that Lane A fixed it.
+- **Next run:** R8 (8 budget meals), then LB4 part 2 (the setup quiz, the sheets and the workout player, plus rows W6 to W9), then LB6 using Lane A's new run-in-parts script, or LB7.
+- **Needs a human:**
+  1. LB5: choose (a) or (b) above.
+  2. Still open: nobody has watched the recipe videos picked today (8 snacks, 8 dinners). They were chosen by title and channel.
+  3. Owner or Lane A: rows W5 (two streaks on Home) and W10 (Premium card high on Profile) in `QA.md`.
+
 ## 2026-12-06 18:56 UTC - LB4 part 1: first-time walk-through of the five main tabs
 **Task:** LB4. Read every screen as a first-time 55-year-old, list what is confusing in `QA.md`, fix what is in Lane B's files. This is a big task, so this is part 1.
 
