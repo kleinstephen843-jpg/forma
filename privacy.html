@@ -31,9 +31,10 @@
   <ul>
     <li><strong>Your email address</strong>, used only to send sign-in codes. We don't send marketing email.</li>
     <li><strong>A backup copy of your FORMA data</strong> (profile, diary, water, workouts, history, measurements and settings), so it can be restored on another device. <strong>Progress photos are never uploaded</strong>; they stay on your phone.</li>
-    <li>A link to your FORMA Premium, if you have it, so it comes with you to a new device.</li>
+    <li>A link to your FORMA Premium, if you have it (a private access key, not your card details), so it comes with you to a new device and is still there if you delete the app. Payments are handled by Stripe; we never see or store your card number.</li>
+    <li>A list of the devices you are signed in on (a name such as "iPhone · Safari" and the last-used date), so you can sign them out. If you add a phone number later, we keep only a scrambled version of it and its last two digits.</li>
   </ul>
-  <p>This is stored on FORMA's server at Cloudflare. Sign-in emails are sent through an email delivery service. You can delete your account and its backup at any time in Profile → Account → Delete account. That erases the backup but leaves the data on your phone.</p>
+  <p>This is stored on FORMA's server at Cloudflare. Sign-in emails are sent through an email delivery service. You can delete your account and its backup at any time in Profile → Account → Delete account. We email a code to confirm it is you, then erase the backup, the device list and the Premium link from our server. It leaves the data on your phone. <strong>Deleting your account does not cancel a paid subscription</strong>: cancel it first with Manage subscription in Profile (the app reminds you).</p>
 
   <h2>Meal photos (FORMA Premium)</h2>
   <p>When you scan a meal, that photo and any note you add are sent through FORMA's server to Anthropic's Claude AI to estimate the foods and nutrition. Your profile, diary and other data are not sent. FORMA's server does not store the photo. Anthropic processes it under its own <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>

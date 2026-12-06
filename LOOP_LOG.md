@@ -923,3 +923,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Built in `server/worker.js` behind `PHONE_VERIFY_ENABLED` + a provider: `/account/phone/start|verify|remove`, US-only numbers, per-number/account/IP limits and a hard daily cap, hashed storage, one number per account, freed on delete; Twilio adapter or `env.SMS` binding. `/auth/config` adds `phone`. No app screen on purpose. **NEEDS MANUAL WORKER REDEPLOY.**
 - Verified: `tests/phone-server.mjs` (new) plus account-server and account-safety still pass. sw.js v149.
 - Next: B7 (Premium follows the account). Owner: nothing now.
+
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, second task) — Phase 22 B7 (Premium follows the account)
+- Worker: checkout started while signed in is tied to the account (`claimacct`), `/claim` links the token; only a real, un-revoked token can be linked (session tokens, revoked free codes, junk refused); `/account/reauth` reports an active paid subscription; `/account/delete` refuses with a plain message until she acknowledges that deleting does NOT cancel billing (code not used up by the refusal; free-code and already-cancelled plans never blocked). **NEEDS MANUAL WORKER REDEPLOY** (old worker: checkout works as before, delete just has no warning).
+- App: checkout sends the session (via `setSessionProvider`, no import cycle); paywall "Restore my Premium" signs in and Premium returns; delete sheet shows the warning, Manage subscription button and an "I understand" box. privacy.html and terms.html updated in plain words. Purchases still paused (PURCHASES_OPEN false).
+- Verified: `tests/premium-account.mjs` (new, Stripe faked), `tests/premiumui.mjs` (new, real worker), account-server/safety/phone, accountsafetyui, b5ui; screenshots looked at (paywall, delete warning). WebKit not installed here; Chromium only. sw.js v150.
+- Next: Phase 22 B8, then Phase 23 task. Owner: nothing new.

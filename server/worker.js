@@ -146,7 +146,7 @@ function form(obj, prefix = '', out = new URLSearchParams()) {
 }
 
 /** Start checkout. The app passes a random claimId so it can pick up the result later. */
-async function checkout(env, { plan, claimId }) {
+async function checkout(env, { plan, claimId, session }) {
   // Purchases stay off until Stripe live mode is ready. Turn on with a text variable PURCHASES_ENABLED = true.
   if (String(env.PURCHASES_ENABLED || '').toLowerCase() !== 'true') {
     throw new HttpError(403, 'purchases_disabled', 'Subscriptions aren’t open yet. Check back soon!');
@@ -154,11 +154,14 @@ async function checkout(env, { plan, claimId }) {
   const p = PLANS[plan];
   if (!p || !/^[a-z0-9]{16,64}$/.test(claimId || '')) throw new HttpError(400, 'bad_request', 'Invalid request.');
   const app = env.APP_URL;
+  // Signed in: the subscription is tied to the account when checkout finishes. A bad or old session just means "not attached".
+  let accountId_ = null;
+  if (session) { try { accountId_ = (await sessionAccount(env, session)).id; } catch { accountId_ = null; } }
   // Stripe doesn't allow a preset discount and customer promo codes together, so pick one.
   const offer = p.introOff
     ? { discounts: { 0: { coupon: await ensureFirstYearCoupon(env) } } }
     : { allow_promotion_codes: 'true' };
-  const session = await stripe(env, 'POST', '/checkout/sessions', {
+  const checkoutSession = await stripe(env, 'POST', '/checkout/sessions', {
     mode: 'subscription',
     line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: p.amount, recurring: { interval: p.interval }, product_data: { name: p.label } } } },
     subscription_data: { trial_period_days: TRIAL_DAYS, metadata: { app: 'forma' } },
@@ -168,8 +171,9 @@ async function checkout(env, { plan, claimId }) {
     success_url: `${app}?premium=success#profile`,
     cancel_url: `${app}?premium=cancel#profile`,
   });
-  await env.FORMA_KV.put('claim:' + claimId, session.id, { expirationTtl: 60 * 60 * 24 * 7 });
-  return { url: session.url };
+  await env.FORMA_KV.put('claim:' + claimId, checkoutSession.id, { expirationTtl: 60 * 60 * 24 * 7 });
+  if (accountId_) await env.FORMA_KV.put('claimacct:' + claimId, accountId_, { expirationTtl: 60 * 60 * 24 * 7 });
+  return { url: checkoutSession.url, attached: !!accountId_ };
 }
 
 /** After checkout, trade the claimId for an access token (works even if checkout finished in another browser tab). */
@@ -180,7 +184,14 @@ async function claim(env, { claimId }) {
   if (s.status !== 'complete' || !s.customer) return { ready: false };
   await env.FORMA_KV.delete('sub:' + s.customer);
   const token = await sign(env, { cid: s.customer });
-  return { ready: true, token, ...(await entitlement(env, s.customer)) };
+  const aid = await env.FORMA_KV.get('claimacct:' + claimId);
+  let attached = false;
+  if (aid) {
+    const acct = await env.FORMA_KV.get('acct:' + aid, 'json');
+    if (acct) { acct.premium = token; await env.FORMA_KV.put('acct:' + aid, JSON.stringify(acct)); attached = true; }
+    await env.FORMA_KV.delete('claimacct:' + claimId);
+  }
+  return { ready: true, token, attached, ...(await entitlement(env, s.customer)) };
 }
 
 /** Private free codes (e.g. for Mom). */
@@ -501,6 +512,8 @@ async function linkPremium(env, { session, token }) {
   const { id, acct } = await sessionAccount(env, session);
   const t = await verify(env, token);
   if (!t) throw new HttpError(400, 'bad_code', 'That Premium key isn’t valid.');
+  // A revoked free code (or a token with nothing behind it) never gets tied to an account.
+  if (t.free ? !freeCodes(env).includes(t.free) : !t.cid) throw new HttpError(400, 'bad_code', 'That Premium key isn’t valid.');
   acct.premium = String(token);
   await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
   return { linked: true };
@@ -511,11 +524,26 @@ async function reauthStart(env, req, { session }) {
   const { id, acct } = await sessionAccount(env, session);
   await limit(env, 'rea:' + id, 5, 3600);
   await sendCodeEmail(env, acct.email, await issueCode(env, 'rea', id), 'confirmation');
-  return { sent: true };
+  return { sent: true, subscription: await paidSubscription(env, acct) };
 }
 
-async function deleteAccount(env, { session, code }) {
+/** Is there a paid Stripe subscription behind this account? (Free codes are not "paid".) Never throws. */
+async function paidSubscription(env, acct) {
+  try {
+    const t = acct.premium && (await verify(env, acct.premium));
+    if (!t?.cid) return null;
+    const v = await entitlement(env, t.cid);
+    return v.active ? { active: true, status: v.status, renews: v.renews || null, cancelAtPeriodEnd: !!v.cancelAtPeriodEnd } : null;
+  } catch { return null; }
+}
+
+async function deleteAccount(env, { session, code, ackSubscription }) {
   const { id, acct } = await sessionAccount(env, session);
+  // Deleting the account does NOT cancel billing: say so first (the emailed code is not used up by this refusal).
+  const sub = await paidSubscription(env, acct);
+  if (sub && !sub.cancelAtPeriodEnd && !ackSubscription) {
+    throw new HttpError(409, 'subscription_active', 'You have an active FORMA Premium subscription. Deleting your account does not cancel it. Cancel it first with “Manage subscription”, then delete.');
+  }
   await checkCode(env, 'rea', id, code);       // she must prove she still owns the email right now
   if (env.PHOTOS) await wipePhotos(env, id);
   if (acct.phone?.h) await env.FORMA_KV.delete('phone:' + acct.phone.h);

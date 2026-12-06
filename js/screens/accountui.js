@@ -2,6 +2,7 @@
 // and the "which copy should we keep?" choice.
 import { html, useState, useEffect } from '../lib.js';
 import { Icon, Sheet, Notice, toast, Confirm } from '../ui.js';
+import { openPortal } from '../premium.js';
 import {
   account, signedIn, onAccount, accountsEnabled, sendCode, verifyCode, resolveConflict, syncNow, signOut, deleteAccount,
   startReauth, listDevices, signOutEverywhere, startEmailChange, finishEmailChange, expiredSignIn,
@@ -144,17 +145,19 @@ function DeleteSheet({ onClose }) {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
+  const [sub, setSub] = useState(null);          // a paid plan is still running: deleting the account does not stop the billing
+  const [ack, setAck] = useState(false);
   const a = account();
   async function go() {
     setBusy(true); setErr(null);
-    try { const sent = await startReauth(); if (sent) setStep('code'); else { await deleteAccount(''); toast('Account deleted'); onClose(); return; } }
+    try { const sent = await startReauth(); if (sent) { setSub(sent.subscription || null); setStep('code'); } else { await deleteAccount(''); toast('Account deleted'); onClose(); return; } }
     catch (e) { setErr(friendlyAuthError(e)); }
     setBusy(false);
   }
   async function del() {
     setBusy(true); setErr(null);
-    try { await deleteAccount(code); toast('Account deleted'); onClose(); return; }
-    catch (e) { setErr(friendlyAuthError(e)); }
+    try { await deleteAccount(code, { ackSubscription: ack }); toast('Account deleted'); onClose(); return; }
+    catch (e) { if ((e?.kind || e?.code) === 'subscription_active') { setSub({ active: true }); } setErr(friendlyAuthError(e)); }
     setBusy(false);
   }
   return html`<${Sheet} title="Delete your account?" onClose=${onClose}>
@@ -167,9 +170,12 @@ function DeleteSheet({ onClose }) {
       <button class="btn ghost block mt8 u-mh48" onClick=${onClose}>Keep my account</button>`
     : html`
       <p class="u-mt0 sub">Enter the 6-digit code we emailed to <b>${a?.email}</b>.</p>
-      <${CodeField} value=${code} onChange=${(v) => { setCode(v); setErr(null); }} onEnter=${() => code.length === 6 && !busy && del()} />
+      ${sub?.active && !sub.cancelAtPeriodEnd && html`<${Notice} kind="warn">Your FORMA Premium subscription is still active. <b>Deleting your account does not cancel it.</b> Cancel it first, then come back here.
+        <button class="btn secondary block mt8 u-mh48" onClick=${async () => { try { await openPortal(); } catch (e) { toast(e.message, 'error'); } }}>Manage subscription</button></${Notice}>`}
+      <${CodeField} value=${code} onChange=${(v) => { setCode(v); setErr(null); }} onEnter=${() => code.length === 6 && !busy && !(sub?.active && !ack) && del()} />
       ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
-      <button class="btn danger block mt8 u-mh48" disabled=${busy || code.length !== 6} onClick=${del}>${busy ? 'Deleting…' : 'Delete my account'}</button>
+      ${sub?.active && !sub.cancelAtPeriodEnd && html`<label class="row u-mh48" style="gap:10px;margin-top:8px"><input type="checkbox" checked=${ack} onChange=${(e) => setAck(e.target.checked)} style="width:24px;height:24px" /><span class="sub">I understand my subscription keeps billing until I cancel it.</span></label>`}
+      <button class="btn danger block mt8 u-mh48" disabled=${busy || code.length !== 6 || (sub?.active && !sub.cancelAtPeriodEnd && !ack)} onClick=${del}>${busy ? 'Deleting…' : 'Delete my account'}</button>
       <button class="btn ghost block mt8 u-mh48" onClick=${onClose}>Keep my account</button>`}
   </${Sheet}>`;
 }

@@ -6,6 +6,9 @@ export class PremiumError extends Error {
   constructor(kind, message) { super(message); this.kind = kind; }
 }
 
+/** account.js registers this so a checkout started while signed in is tied to the account (no import cycle). */
+let sessionFn = () => null;
+export const setSessionProvider = (f) => { sessionFn = f; };
 export const premiumConfigured = () => !!PREMIUM_API;
 export const premium = (s = store.get()) => s.settings.premium || null;
 export const isPremium = (s = store.get()) => !!premium(s)?.active;
@@ -53,7 +56,7 @@ const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b
 export async function startCheckout(plan) {
   const claimId = randomId();
   store.update((s) => { s.settings.pendingClaim = { id: claimId, at: Date.now() }; });
-  const { url } = await call('/checkout', { plan, claimId });
+  const { url } = await call('/checkout', { plan, claimId, session: sessionFn() || undefined });
   location.href = url;
 }
 

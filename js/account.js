@@ -5,7 +5,7 @@
 // keeps its exact shape. Progress photos stay on the phone (they're too big to sync).
 import { store } from './store.js';
 import { PREMIUM_API } from './config.js';
-import { premium, redeemCode, PremiumError } from './premium.js';
+import { premium, redeemCode, PremiumError, setSessionProvider } from './premium.js';
 import { mergeData } from './merge.js';
 import { syncPhotos, clearPhotoQueue } from './photosync.js';
 
@@ -45,6 +45,7 @@ function deviceName() {
   return `${d} · ${b}`;
 }
 export const signedIn = () => !!acct?.session;
+setSessionProvider(() => acct?.session || null);
 export function onAccount(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
 async function call(path, body, { timeout = 30000 } = {}) {
@@ -265,12 +266,13 @@ export function signOut() {
 }
 
 /** Sends a fresh code to her own email: asked before deleting the account. Returns false on an older server that doesn't ask. */
+/** Sends the confirm code. Returns { sent, subscription } (subscription is set when a paid plan is still active), or false on an old server. */
 export async function startReauth() {
-  try { await call('/account/reauth', { session: acct.session }); return true; }
+  try { const r = await call('/account/reauth', { session: acct.session }); return { sent: true, subscription: r.subscription || null }; }
   catch (e) { if (e.kind === 'not_found') return false; throw e; }
 }
-export async function deleteAccount(code) {
-  await call('/account/delete', { session: acct.session, code });
+export async function deleteAccount(code, { ackSubscription = false } = {}) {
+  await call('/account/delete', { session: acct.session, code, ...(ackSubscription ? { ackSubscription: true } : {}) });
   signOut();
 }
 /** Signed-in devices, and signing them all out (this phone stays signed in). */

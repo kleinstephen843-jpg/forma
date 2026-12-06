@@ -7,6 +7,7 @@ import {
   premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium,
 } from '../premium.js';
 import { fmtDate, ymd } from '../calc.js';
+import { SignInSheet, useAccount, useAccountsEnabled } from './accountui.js';
 
 const usd = (n) => '$' + n.toFixed(2);
 const fmtDay = (ms) => (ms ? fmtDate(ymd(new Date(ms))) : '');
@@ -34,6 +35,9 @@ export function Paywall({ onManual, compact = false }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const pending = s.settings.pendingClaim;
+  const acct = useAccount();
+  const accountsOn = useAccountsEnabled();
+  const [signIn, setSignIn] = useState(false);
 
   if (!premiumConfigured()) {
     return html`<div class="drop mt12">
@@ -78,8 +82,11 @@ export function Paywall({ onManual, compact = false }) {
     <${BillingFAQ} />
     <p class="u-mb0 tiny center mt8"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
+    ${accountsOn && !acct && html`<button class="btn secondary block mt12 u-mh48" onClick=${() => setSignIn(true)}>Restore my Premium</button>
+      <p class="u-mb0 tiny center mt8">Already subscribed? Sign in with your email and Premium comes back, even on a new phone.</p>`}
     <${CodeEntry} />
     ${onManual && html`<button class="btn ghost block mt8" onClick=${onManual}>Search or type food instead</button>`}
+    ${signIn && html`<${SignInSheet} onClose=${() => setSignIn(false)} />`}
   </div>`;
 }
 
