@@ -4,11 +4,12 @@ const PORT = 5493, ORIGIN = `http://127.0.0.1:${PORT}`; const NOW = new Date(202
 const srv = await serve(PORT); const b = await chromium.launch(); const errs = []; let bad = 0; const OUT = process.env.SHOTS || '';
 const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 async function phone({ share = true, dark = false, scale = 0 } = {}) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: IOS_UA, serviceWorkers: 'block', colorScheme: dark ? 'dark' : 'light', permissions: ['clipboard-read', 'clipboard-write'] });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: IOS_UA, serviceWorkers: 'block', colorScheme: dark ? 'dark' : 'light' });
   const seed = richSeed(NOW); seed.settings.onboarded = true;
   await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o.seed)); sessionStorage.setItem('s', '1'); }
     window.__net = []; const f = window.fetch; window.fetch = (...a) => { window.__net.push(String(a[0])); return f(...a); };
     if (o.scale) document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = (16 * o.scale) + 'px'; });
+    window.__clip = ''; try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__clip = t; }, readText: async () => window.__clip }, configurable: true }); } catch (e) {}
     window.__shared = []; if (o.share) navigator.share = async (d) => { window.__shared.push(d); }; else Object.defineProperty(navigator, 'share', { value: undefined }); }, { seed, share, scale });
   const p = await ctx.newPage(); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(ORIGIN + '/'); await p.waitForTimeout(800); await p.evaluate(() => window.unfold.nav.go('profile')); await p.waitForTimeout(300);

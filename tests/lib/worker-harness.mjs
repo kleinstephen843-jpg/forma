@@ -35,10 +35,12 @@ export function makeWorker(extra = {}) {
   let inflight = 0;   // several calls can overlap; the clock is patched while any of them runs
   async function withClock(fn) {
     if (fakeAt == null) return fn();
-    if (!inflight++) { const off = fakeAt - RealDate.now(); globalThis.Date = class extends RealDate { constructor(...a) { a.length ? super(...a) : super(RealDate.now() + off); } static now() { return RealDate.now() + off; } }; }
+    if (!inflight++) { const off = fakeOff; globalThis.Date = class extends RealDate { constructor(...a) { a.length ? super(...a) : super(RealDate.now() + off); } static now() { return RealDate.now() + off; } }; }
     try { return await fn(); } finally { if (!--inflight) globalThis.Date = RealDate; }
   }
-  const setDay = (d) => { fakeAt = d ? RealDate.parse(d + 'T12:00:00Z') : null; };
+  // The offset is fixed when the day is set, so the fake clock keeps running forward between calls (it used to restart at noon for every batch of calls, which let a token look older than its account in slow browsers).
+  let fakeOff = 0;
+  const setDay = (d) => { fakeAt = d ? RealDate.parse(d + 'T12:00:00Z') : null; fakeOff = fakeAt == null ? 0 : fakeAt - RealDate.now(); };
   async function call(path, body, { ip = '1.1.1.1', origin = APP, raw } = {}) {
     const req = new Request('https://worker.example.test' + path, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: raw ?? JSON.stringify(body || {}) });
     const res = await withClock(() => worker.fetch(req, env));

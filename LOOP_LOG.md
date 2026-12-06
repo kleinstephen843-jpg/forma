@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~08:30, improver, nineteenth firing, eighth task) — Phase 25 X5 (WebKit)
+- WebKit now works in this container (`npx playwright install-deps webkit` then `npx playwright install webkit`). Ran 18 Phase 22-24 UI files in WebKit: all pass after two TEST-side flake fixes (worker-harness fake clock was restarting at noon per call batch; journey.mjs checked the "backed up" flag once while a sync could be mid-flight; feedbackui used Chromium-only clipboard permissions). No app bug found. Noted in QA.md for Lane B (LB5).
+- Verified: journey.mjs 5/5 green in WebKit and Chromium; all *-server, account, premium, spend-guard, smoke, check-ai tests pass with the changed harness.
+- All of Phase 24 and Phase 25 (X1-X5) are now done. Owner items unchanged: redeploy the worker (then `node server/smoke.mjs`, `server/check-ai.mjs`), switch-on guide in server/SETUP.md, Mom's week of use, real-iPhone list.
+
 ## Run — 2026-12-06 (UTC ~08:10, improver, nineteenth firing, seventh task) — Phase 25 X4 (feedback row for Mom)
 - Profile > "Tell us what to improve": a big text box and "Send in a message", which opens the iPhone share sheet (Messages) with her note; falls back to copying with a kind line. The app sends nothing itself (tested: no outside network calls). Chose the share sheet over `mailto:` on purpose: no contact address exists in the repo and the owner's private email must not be published in it. Looked at the 160% dark screenshot; fine. sw.js v167.
 - Verified: tests/feedbackui.mjs (new), premiummentions, fast suite PASS (Chromium).

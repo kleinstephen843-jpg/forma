@@ -48,8 +48,8 @@ await A.p.evaluate(async (code) => {
   });
   await redeemCode(code);
 }, FREE);
-await sync(A.p);
-const acctState = await A.p.evaluate(async () => (await import('/js/account.js')).account());
+let acctState;
+for (let i = 0; i < 4; i++) { await sync(A.p); acctState = await A.p.evaluate(async () => (await import('/js/account.js')).account()); if (acctState && !acctState.dirty) break; await A.p.waitForTimeout(500); }   // a background sync can be mid-flight in a slower browser: ask again
 ok(acctState && !acctState.dirty, 'everything is backed up before the app is deleted');
 const rec1 = JSON.parse(await h.kv.get(h.kv.keys().find((k) => k.startsWith('acct:'))));
 ok(rec1.premium && rec1.streak?.current === 1, 'the account holds Premium and the streak');
