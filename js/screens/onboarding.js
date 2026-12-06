@@ -8,7 +8,9 @@ import { EXERCISES, hasEquipment } from '../data/exercises.js';
 import { buildProgram } from '../programs.js';
 import { SignInSheet, useAccountsEnabled } from './accountui.js';
 import { signedIn } from '../account.js';
-import { PlanOffer } from './premiumui.js';
+import { onDemandScreen } from '../ondemand.js';
+import { PURCHASES_OPEN } from '../config.js';
+const PlanOffer = onDemandScreen(() => import('./premiumui.js'), (m) => m.PlanOffer, '');
 import { nav } from '../nav.js';
 
 export const EQUIP_OPTIONS = [
@@ -245,7 +247,7 @@ export function Onboarding() {
             <div class="small u-mt4">${signedIn() ? 'Your free account is ready. ✓' : 'Create your free account so your information is always there, even on a new phone.'}</div>
             ${!signedIn() && html`<button class="btn secondary block mt8 u-mh48" onClick=${() => setSignIn(true)}>Create my free account</button>
             <div class="tiny center mt8">Not now is fine: tap “Start using FORMA” below. You can do it later in Profile.</div>`}</div>`}
-          <${PlanOffer} onFree=${() => finish()} onPremium=${() => { finish(); nav.go('profile', { open: 'premium' }); }} />
+          ${PURCHASES_OPEN && html`<${PlanOffer} onFree=${() => finish()} onPremium=${() => { finish(); nav.go('profile', { open: 'premium' }); }} />`}
           <div class="card mt12"><div class="small"><b>${t.calories.toLocaleString()} calories</b> a day is your starting point, based on your body and goal.</div>
             <div class="small" style="margin-top:8px"><b>${t.protein} g protein</b> a day helps you keep and build strength.</div></div>`;
       },

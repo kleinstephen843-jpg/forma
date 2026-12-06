@@ -12,6 +12,7 @@ const pre = new Set([...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].ma
 for (const f of seen) ok(pre.has(f), 'first screen needs ' + f + ' but index.html does not preload it');
 for (const f of pre) ok(seen.has(f), 'index.html preloads ' + f + ' which the first screen does not need (it would slow the first visit)');
 for (const f of ['js/data/foods.js', 'js/data/recipes.js', 'js/coach.js', 'js/screens/nutrition.js', 'js/screens/askui.js', 'js/describe.js']) ok(!seen.has(f), f + ' must load on demand, not at first paint');
+for (const f of ['js/screens/premiumui.js', 'js/screens/healthui.js', 'js/screens/getplan.js', 'js/screens/activity.js', 'js/activities.js']) ok(!seen.has(f), f + ' must load on demand (N2)');
 for (const f of ['js/screens/workouts.js', 'js/screens/progress.js', 'js/screens/profile.js', 'js/screens/player.js', 'js/demo_poses.js']) { ok(!seen.has(f), f + ' must load on demand, not at first visit (Z3)'); }
 ok(['workouts', 'progress', 'profile', 'player'].every((n) => dyn.has('js/screens/' + n + '.js')), 'Workouts, Progress, Profile and the player are fetched on demand (Z3)');
 ok(dyn.has('js/screens/nutrition.js') && dyn.has('js/screens/askui.js'), 'Nutrition and the Ask FORMA chat are fetched on demand');

@@ -11,12 +11,12 @@ import {
 import { byId } from '../data/exercises.js';
 import { AskCard } from './askcard.js';
 import { StreakChip } from './streakui.js';
-import { PremiumTour, TrialNote } from './premiumui.js';
+import { onDemandScreen } from '../ondemand.js';
+import { trialNote } from '../premiumuse.js';
 // The workout player is fetched when she taps Start (and quietly when idle), so the first screen does not download it.
 const startWorkout = (...a) => import('./player.js').then((m) => m.startWorkout(...a));
-import { PlanSheet } from './getplan.js';
 import { useState, useEffect } from '../lib.js';
-import { isPremium, weekNoteCall } from '../premium.js';
+import { isPremium, premium, weekNoteCall } from '../premium.js';
 import { tweakOptions, weekPayload, applyTweak } from '../weeknote.js';
 import { bump } from '../premiumuse.js';
 import { planAdaptations, applyAdaptations, undoAdaptations } from '../adapt.js';
@@ -25,10 +25,18 @@ import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
 import { firstWeek } from '../firstweek.js';
 import { sundayPlan } from '../sundayplan.js';
-import { ActivitySheet } from './activity.js';
 import { useToday } from '../today.js';
-import { HealthCard, StepsToday, BurnedRow } from './healthui.js';
+import { healthConnected, showHealthCard } from '../health.js';
+import { PRICES } from '../config.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
+// Rarely used pieces are fetched only when they are needed (N2): the Premium notes, Apple Health and the two sheets.
+const PremiumTour = onDemandScreen(() => import('./premiumui.js'), (m) => m.PremiumTour, '');
+const TrialNote = onDemandScreen(() => import('./premiumui.js'), (m) => m.TrialNote, '');
+const PlanSheet = onDemandScreen(() => import('./getplan.js'), (m) => m.PlanSheet, '');
+const ActivitySheet = onDemandScreen(() => import('./activity.js'), (m) => m.ActivitySheet, '');
+const HealthCard = onDemandScreen(() => import('./healthui.js'), (m) => m.HealthCard, '');
+const StepsToday = onDemandScreen(() => import('./healthui.js'), (m) => m.StepsToday, '');
+const BurnedRow = onDemandScreen(() => import('./healthui.js'), (m) => m.BurnedRow, '');
 
 export function Home() {
   const s = useStore();
@@ -68,8 +76,8 @@ export function Home() {
     </div>
     <${StreakChip} s=${s} today=${today} />
     <${AdaptCard} />
-    <${TrialNote} />
-    <${PremiumTour} />
+    ${trialNote(premium(s), PRICES) && html`<${TrialNote} />`}
+    ${s.settings.premiumTourPending && !s.settings.premiumTourSeen && isPremium(s) && html`<${PremiumTour} />`}
     <${Recap} s=${s} />
 
     ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
@@ -179,7 +187,7 @@ export function Home() {
           <div class="row between"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
           <div class="divider" style="margin:2px 0"></div>
           <div class="row between"><span class="small">Protein</span><b id="home-protein" style=${r0(tot.protein) > 0 ? 'color:var(--protein-text)' : null}>${r0(tot.protein)}g</b></div>
-          <${BurnedRow} />
+          ${healthConnected(s) && html`<${BurnedRow} />`}
         </div>
       </div>
       <div class="row mt16" style="gap:14px">
@@ -189,8 +197,8 @@ export function Home() {
       </div>
     </button>
 
-    <${StepsToday} />
-    ${!showFirstMeal && !showStarter && html`<${HealthCard} />`}
+    ${healthConnected(s) && html`<${StepsToday} />`}
+    ${!showFirstMeal && !showStarter && showHealthCard(s) && html`<${HealthCard} />`}
 
     <!-- Quick actions -->
     <div class="grid2 quick2 mt12">
