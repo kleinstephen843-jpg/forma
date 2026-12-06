@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, second task) — Phase 22 C1
+- New js/streak.js (pure touch/view/dots/cleanStreak; installer counts on start, on coming back to the front, and when setup finishes). Optional field state.streak = {current, best, lastDay, startedOn}; nothing else in the data changed. sw.js v155 with streak.js in the shell.
+- Verified: tests/streak.mjs (same day once, +1, gap restarts, best kept, clock back and travel west never grow or crash, DST and leap days, garbage input, a 365-day year, forward-then-back clock trick) and tests/streakopen.mjs (browser: day 1, grows, same day, restart; zero console errors). WebKit not installed here.
+- Next: C2 (show it on Home), C3.
+
 ## Run — 2026-12-06 (UTC, improver, fifteenth firing, first task) — Phase 22 B8
 - Rewrote server/SETUP.md section 6 as the owner's exact switch-on checklist: domain, Resend (recommended; free 3,000/month, 100/day, Pro $20 from resend.com/pricing read 2026-12-06), Cloudflare Email Service compared (free plan only sends to your own verified addresses; Workers Paid needed for customers; prices not confirmed), Brevo not confirmed, DNS, secret names only, deploy, a 5-minute test, how to turn accounts off, and "What happens to Mom's data".
 - Verified: docs only; /auth/config behaviour checked against worker.js. No app code changed.

@@ -5,6 +5,7 @@ import { Icon, toast, confetti } from './ui.js';
 import { checkPendingClaim } from './premium.js';
 import { nav } from './nav.js';
 import { captureSource } from './source.js';
+import { installStreak } from './streak.js';
 import { Onboarding } from './screens/onboarding.js';
 import { Home } from './screens/home.js';
 import { Nutrition } from './screens/nutrition.js';
@@ -64,6 +65,7 @@ if (ret) {
 window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('FORMA Premium unlocked — happy scanning!'); });
 
 try { captureSource(store); } catch {}
+try { installStreak(store); } catch {}
 render(html`<${ErrorBoundary}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
 
 // expose for debugging in dev tools
