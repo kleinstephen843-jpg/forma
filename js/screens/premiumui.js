@@ -252,3 +252,22 @@ export function TrialNote() {
     <p class="mt8" style="margin:8px 0 0">After that it is ${n.amount}. If you would rather not continue, you can cancel in two taps: Profile, then Manage subscription.</p>
     <button class="btn secondary sm mt12" id="trial-ok" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.trialNoteSeen = n.key; })}>Got it</button></div>`;
 }
+
+/** After "your plan" in sign-up (P4): one calm Premium card. Shows only when purchases are open and she is not already a member.
+ *  "Continue free" is exactly as big as the Premium button; nothing is pre-ticked, hidden or counted down. */
+export function PlanOffer({ onFree, onPremium }) {
+  const st = useStore();
+  if (!PURCHASES_OPEN || isPremium()) return null;
+  const trialCode = st.settings.trialCode || null;
+  const lines = [INCLUDED[0], INCLUDED[1], INCLUDED[2]];
+  return html`<div class="card mt12" id="plan-offer"><h3>FORMA Premium, if you want it</h3>
+    <p class="small u-mt4">Everything you just saw stays free. Premium adds:</p>
+    <ul class="small" style="margin:6px 0 0;padding-left:20px">${lines.map(([t]) => html`<li>${t}</li>`)}</ul>
+    <p class="mt8"><b>${usd(PRICES.month)}</b> a month, or <b>${usd(PRICES.year)}</b> a year. Cancel any time.</p>
+    ${trialCode && html`<p class="small" id="offer-trial">Trial code <b>${trialCode}</b> is on: ${TRIAL_DAYS} days free, then the plan price.</p>`}
+    <${CodeEntry} />
+    <div class="grid2 mt12" style="gap:10px">
+      <button class="btn secondary block" id="offer-free" style="min-height:56px" onClick=${onFree}>Continue free</button>
+      <button class="btn secondary block" id="offer-premium" style="min-height:56px" onClick=${onPremium}>See Premium</button>
+    </div></div>`;
+}

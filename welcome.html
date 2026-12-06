@@ -81,5 +81,10 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--peach);outline-offset
 // Keep ?src= and ?utm_* tags on the way into the app so we can tell where people came from (stored on the phone only).
 (function(){var q=location.search;if(!q)return;document.querySelectorAll('#start,#start2').forEach(function(a){a.href='./'+q;});})();
 </script>
+<script>
+// A creator's link like welcome.html?code=LAUNCH carries the code into the app (the app fills the code box; it never applies it by itself).
+(function(){try{var c=(new URLSearchParams(location.search).get('code')||'').trim().toUpperCase();if(!/^[A-Z0-9]{3,20}$/.test(c))return;
+document.querySelectorAll('a[href="./"]').forEach(function(a){a.setAttribute('href','./?code='+c);});}catch(e){}})();
+</script>
 </body>
 </html>
