@@ -18,5 +18,5 @@ for (const id of ids) {
   if (/chicken/i.test(r.need.join(' ')) && /raw|cook/i.test(text)) ok(/165/.test(text), id + ' states the 165°F chicken rule');
   ok(!/lose weight|burn fat|cure|detox/i.test(JSON.stringify(r)), id + ' no health claims');
 }
-ok(withVideo === 7, 'seven recipes have a verified video, got ' + withVideo);
+ok(withVideo === 15, 'all fifteen recipes have a verified video, got ' + withVideo);
 console.log(bad ? bad + ' FAILED' : 'deeprecipes OK'); process.exit(bad ? 1 : 0);
