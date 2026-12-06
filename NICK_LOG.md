@@ -2,6 +2,24 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 18:41 UTC - Phase 23 R7: 8 new snacks and simple desserts
+**Task:** 8 new high-protein snacks and simple desserts, each with a full beginner recipe and a checked video.
+
+**What changed**
+- `js/data/recipes-ideas.js`: s7 cottage cheese and pineapple bowl, s8 turkey and cheese pinwheels, s9 tuna cucumber bites, s10 crunchy roasted chickpeas, s11 peanut butter yogurt dip with apple, s12 peanut butter banana ice cream, s13 frozen yogurt bark with berries, s14 warm cinnamon apple with yogurt. All built from foods already in the database (166 to 324 calories, 9 to 26 g protein). Snacks now has 14 ideas; the app has 62.
+- `js/data/recipes-more.js`: the 8 recipes written from scratch in the full shape (before you start, exact amounts, steps, tip, swaps, common mistakes, how to keep it). Safety is spelled out where it matters: oven mitts and the oven heat for the chickpeas, hot steam for the microwave apple, unplug the blender before a spoon goes in, how long deli turkey and an opened can of tuna keep, and a peanut allergy note.
+- Tests: new `tests/snacks.mjs` (light, dark, 160% text: 14 snacks show, the Vegetarian filter leaves out turkey and tuna, search finds the chickpeas, s10 opens with its video); `tests/mealideas.mjs` and `tests/deeprecipes.mjs` now cover all 62 recipes.
+- `sw.js` VERSION forma-v186. No new file in the app's first-load list.
+
+**Videos (all 8 confirmed live with YouTube's oEmbed today; lengths not confirmed, so none is shown):** s7 Melanie Cooks, s8 Food Lovin' Family, s9 Tastes Lovely, s10 Feelgoodfoodie, s11 Ovenspiration by Sula and Spice, s12 Becky Hunt, s13 RLP Consultant Dietitian, s14 Melanie Cooks. Nothing went into `media/NEEDS_VIDEO.md`.
+
+**Checked:** looked at the Snacks list and the chickpea recipe at 390x844 in light, dark and 160% text. `bash tests/run-fast.sh` with snacks, dinners, mealsearch, mealart, recipeview, fridgeui, mealplan, size, offline and a11y printed FAST PASS.
+
+**Things to know**
+- Nobody has watched these 8 videos; they were chosen by title and channel. Three are from small channels (s11, s12, s13). The s12 video makes the ice cream without milk and the s8 video may use a spread other than mustard; the written recipe is the one to follow.
+- Two of the desserts need planning ahead (s12: freeze the banana the night before; s13: 3 hours in the freezer). The card says "5 min" and "10 min" of work; the wait is the first line of "Before you start".
+- The whole first-load list is now 782 KB of the 800 KB limit in `tests/size.mjs` (recipe text not counted: 135 of 250 KB).
+
 ## 2026-12-06 18:02 UTC - Run summary (scheduled run, started 17:33 UTC)
 - **Finished and pushed:** R6 (8 new dinners) and LB3 (the "This week's meals" planner with a shopping list). Details in the two entries below.
 - **Checked:** screenshots at 390x844 in light, dark and 160% text for both; the quick tests plus the recipe, planner, accessibility, size and offline tests printed FAST PASS.

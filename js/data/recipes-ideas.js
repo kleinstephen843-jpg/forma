@@ -56,6 +56,14 @@ export const IDEAS = [
   ['s4', 'snacks', 'Hard-boiled eggs and fruit', 'Make a few on Sunday so they are ready.', [['Egg, hard-boiled', 1], ['Apple', 1]]],
   ['s5', 'snacks', 'Edamame with sea salt', 'Warm from the microwave in two minutes.', [['Edamame, shelled', 2]]],
   ['s6', 'snacks', 'Protein shake and a banana', 'Handy after a workout.', [['Fairlife protein shake', 1], ['Banana', 1]]],
+  ['s7', 'snacks', 'Cottage cheese and pineapple bowl', 'Creamy, sweet and ready in three minutes.', [['Cottage cheese, low-fat', 2], ['Pineapple', 0.5]]],
+  ['s8', 'snacks', 'Turkey and cheese pinwheels', 'Roll it up, slice it, done. Good for a lunchbox too.', [['Deli turkey', 1], ['Provolone cheese slice', 1], ['Tortilla, flour (8")', 1], ['Spinach, raw', 0.25]]],
+  ['s9', 'snacks', 'Tuna cucumber bites', 'Cool cucumber slices with a little tuna on top, and crackers on the side.', [['Tuna, canned in water', 0.5], ['Greek yogurt, plain nonfat', 0.25], ['Cucumber', 1], ['Whole grain crackers', 0.5]]],
+  ['s10', 'snacks', 'Crunchy roasted chickpeas', 'A can of chickpeas turns into a crunchy snack in the oven.', [['Canned chickpeas, drained', 1.5], ['Olive oil', 0.33]]],
+  ['s11', 'snacks', 'Peanut butter yogurt dip with apple', 'A sweet, creamy dip that takes one minute to stir.', [['Greek yogurt, plain nonfat', 0.5], ['Peanut butter', 0.5], ['Apple', 1], ['Honey', 0.33]]],
+  ['s12', 'snacks', 'Peanut butter banana ice cream', 'A frozen banana blends into soft-serve. A simple dessert.', [['Banana', 1], ['Peanut butter', 1], ['Milk, skim', 0.25]]],
+  ['s13', 'snacks', 'Frozen yogurt bark with berries', 'A dessert you make ahead and keep in the freezer.', [['Greek yogurt, plain 2%', 1], ['Strawberries', 0.25], ['Blueberries', 0.25], ['Honey', 0.5], ['Chocolate chips', 1]]],
+  ['s14', 'snacks', 'Warm cinnamon apple with yogurt', 'A warm dessert from the microwave, a little like apple pie.', [['Apple', 1], ['Greek yogurt, plain nonfat', 1], ['Walnuts', 0.25], ['Honey', 0.33]]],
 ];
 
 // quick: 10 minutes or less of work; nocook: no stove, oven or microwave; veg: no meat or fish; onepan: one pan, pot, tray or bowl.
@@ -67,4 +75,5 @@ export const TAGS = {
   d1: 'onepan', d2: '', d3: 'onepan', d4: 'onepan', d5: 'onepan', d6: 'onepan', d7: 'veg onepan', d8: '',
   d9: 'onepan', d10: 'onepan', d11: 'onepan', d12: 'onepan', d13: 'onepan', d14: 'onepan', d15: 'onepan', d16: 'onepan',
   s1: 'quick nocook veg', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan', s5: 'quick veg onepan', s6: 'quick nocook veg',
+  s7: 'quick nocook veg', s8: 'quick nocook', s9: 'quick nocook', s10: 'veg onepan', s11: 'quick nocook veg', s12: 'quick nocook veg', s13: 'quick nocook veg', s14: 'quick veg onepan',
 };
