@@ -4,6 +4,7 @@ import { html, useState, useEffect } from '../lib.js';
 import { Icon, Sheet, Notice, toast, Confirm } from '../ui.js';
 import {
   account, signedIn, onAccount, accountsEnabled, sendCode, verifyCode, resolveConflict, syncNow, signOut, deleteAccount,
+  startReauth, listDevices, signOutEverywhere, startEmailChange, finishEmailChange, expiredSignIn,
 } from '../account.js';
 
 export function useAccount() {
@@ -39,7 +40,7 @@ export function friendlyAuthError(e) {
 /** Two steps: email → 6-digit code. */
 export function SignInSheet({ onClose, onDone }) {
   const [step, setStep] = useState('email');
-  const [email, setEmail] = useState(account()?.email || '');
+  const [email, setEmail] = useState(account()?.email || expiredSignIn()?.email || '');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
@@ -128,6 +129,100 @@ export function ConflictWatcher() {
   return html`<${KeepWhichSheet} onClose=${() => setHidden(true)} />`;
 }
 
+/** Plain code box used by the confirm-delete and change-email sheets. */
+function CodeField({ value, onChange, onEnter }) {
+  return html`<label class="field"><span>Code</span>
+    <input class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" name="code" aria-label="6-digit code"
+      style="font-size:1.75rem;letter-spacing:8px;text-align:center" value=${value}
+      onInput=${(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
+      onKeyDown=${(e) => e.key === 'Enter' && onEnter?.()} /></label>`;
+}
+
+/** Deleting needs a fresh code sent to her email, so nobody else on her phone can erase her backup. */
+function DeleteSheet({ onClose }) {
+  const [step, setStep] = useState('ask');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const a = account();
+  async function go() {
+    setBusy(true); setErr(null);
+    try { const sent = await startReauth(); if (sent) setStep('code'); else { await deleteAccount(''); toast('Account deleted'); onClose(); return; } }
+    catch (e) { setErr(friendlyAuthError(e)); }
+    setBusy(false);
+  }
+  async function del() {
+    setBusy(true); setErr(null);
+    try { await deleteAccount(code); toast('Account deleted'); onClose(); return; }
+    catch (e) { setErr(friendlyAuthError(e)); }
+    setBusy(false);
+  }
+  return html`<${Sheet} title="Delete your account?" onClose=${onClose}>
+    ${step === 'ask' ? html`
+      <p class="u-mt0 sub">This erases the backup stored in your FORMA account. The data on this phone stays.</p>
+      <p class="sub">If you pay for Premium, cancel it first under <b>Manage subscription</b> in Profile.</p>
+      <p class="sub">To be sure it’s you, we’ll email a code to <b>${a?.email}</b>.</p>
+      ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
+      <button class="btn block u-mh48" disabled=${busy} onClick=${go}>${busy ? 'Sending…' : 'Email me a code'}</button>
+      <button class="btn ghost block mt8 u-mh48" onClick=${onClose}>Keep my account</button>`
+    : html`
+      <p class="u-mt0 sub">Enter the 6-digit code we emailed to <b>${a?.email}</b>.</p>
+      <${CodeField} value=${code} onChange=${(v) => { setCode(v); setErr(null); }} onEnter=${() => code.length === 6 && !busy && del()} />
+      ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
+      <button class="btn danger block mt8 u-mh48" disabled=${busy || code.length !== 6} onClick=${del}>${busy ? 'Deleting…' : 'Delete my account'}</button>
+      <button class="btn ghost block mt8 u-mh48" onClick=${onClose}>Keep my account</button>`}
+  </${Sheet}>`;
+}
+
+/** Change email: new address → code sent there → done. Her other phones stay signed in. */
+function ChangeEmailSheet({ onClose }) {
+  const [step, setStep] = useState('email');
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  async function send() { setBusy(true); setErr(null); try { await startEmailChange(email); setStep('code'); } catch (e) { setErr(friendlyAuthError(e)); } setBusy(false); }
+  async function done() { setBusy(true); setErr(null); try { const n = await finishEmailChange(code); toast('Your email is now ' + n); onClose(); return; } catch (e) { setErr(friendlyAuthError(e)); } setBusy(false); }
+  return html`<${Sheet} title="Change my email" onClose=${onClose}>
+    ${step === 'email' ? html`
+      <p class="u-mt0 sub">Now: <b>${account()?.email}</b>. Type the new email and we’ll send a code to it. Nothing changes until you enter the code.</p>
+      <label class="field"><span>New email</span>
+        <input class="input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="new@example.com"
+          value=${email} onInput=${(e) => setEmail(e.target.value)} /></label>
+      ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
+      <button class="btn block mt8 u-mh48" disabled=${busy || !valid} onClick=${send}>${busy ? 'Sending…' : 'Email me a code'}</button>`
+    : html`
+      <p class="u-mt0 sub">We sent a 6-digit code to <b>${email.trim()}</b>.</p>
+      <${CodeField} value=${code} onChange=${(v) => { setCode(v); setErr(null); }} onEnter=${() => code.length === 6 && !busy && done()} />
+      ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
+      <button class="btn block mt8 u-mh48" disabled=${busy || code.length !== 6} onClick=${done}>${busy ? 'Checking…' : 'Use this email'}</button>
+      <button class="link u-mh48 mt8" onClick=${() => { setStep('email'); setErr(null); }}>Wrong email? Change it</button>`}
+  </${Sheet}>`;
+}
+
+/** Which phones are signed in, and "Sign out everywhere". */
+function DevicesSheet({ onClose }) {
+  const [list, setList] = useState(null);
+  const [err, setErr] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { listDevices().then(setList).catch((e) => { setErr(friendlyAuthError(e)); setList([]); }); }, []);
+  async function out() {
+    setBusy(true);
+    try { await signOutEverywhere(); toast('Signed out everywhere else'); setList(await listDevices()); } catch (e) { setErr(friendlyAuthError(e)); }
+    setBusy(false);
+  }
+  return html`<${Sheet} title="Signed-in devices" onClose=${onClose}>
+    <p class="u-mt0 sub">These phones can open your FORMA account. Don’t see one you know? Sign out everywhere, then sign in again on this phone.</p>
+    ${list === null && html`<div class="center"><div class="spinner" style="margin:auto"></div></div>`}
+    ${(list || []).map((d) => html`<div class="card row between" style="margin:8px 0;padding:12px" key=${d.name + d.first}>
+      <div><b>${d.name}${d.current ? ' (this phone)' : ''}</b><div class="tiny">Last used ${ago(d.last)}</div></div></div>`)}
+    ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
+    <button class="btn secondary block mt12 u-mh48" disabled=${busy || (list || []).length < 2} onClick=${out}>${busy ? 'Signing out…' : 'Sign out everywhere else'}</button>
+    ${(list || []).length < 2 && list !== null && html`<p class="tiny center mt8">This is the only phone signed in.</p>`}
+  </${Sheet}>`;
+}
+
 /** One honest line about the backup, always true. */
 export function accountStatus(a) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return a.dirty ? 'Offline: will back up when you’re online' : `Offline · last backed up ${ago(a.lastSync)}`;
@@ -170,6 +265,7 @@ export function AccountPanel() {
         <span class="thumb" style="width:44px;height:44px;border-radius:14px"><${Icon} name="cloud" size=${22} /></span>
         <div class="grow"><b>Keep your progress safe</b><div class="tiny">Create a free account to back up your data and use FORMA on any device.</div></div>
       </div>
+      ${expiredSignIn() && html`<${Notice} kind="err">Your sign-in ended. Sign in again with <b>${expiredSignIn().email}</b> to keep backing up. Nothing on this phone was lost.</${Notice}>`}
       <button class="btn block mt12" disabled=${on === null} onClick=${() => setSheet('signin')}><${Icon} name="mail" size=${18} /> Sign in or create account</button>
       ${sheet === 'signin' && html`<${SignInSheet} onClose=${() => setSheet(null)} />`}
     </div>`;
@@ -189,15 +285,19 @@ export function AccountPanel() {
     <button class="btn secondary block mt12" disabled=${busy} onClick=${sync}>${busy ? 'Syncing…' : 'Sync now'}</button>
     <p class="tiny" style="margin:8px 0 0">${a.photos ? 'Your workouts, meals, progress and photos are backed up.' : 'Your workouts, meals and progress are backed up. Photos stay on this phone for now.'}</p>
     <div class="row between mt12">
-      <button class="link" onClick=${() => setSheet('signout')}>Sign out</button>
-      <button class="u-danger link" onClick=${() => setSheet('delete')}>Delete account</button>
+      <button class="link u-mh48" onClick=${() => setSheet('devices')}>Signed-in devices</button>
+      <button class="link u-mh48" onClick=${() => setSheet('email')}>Change email</button>
     </div>
+    <div class="row between">
+      <button class="link u-mh48" onClick=${() => setSheet('signout')}>Sign out</button>
+      <button class="u-danger link u-mh48" onClick=${() => setSheet('delete')}>Delete account</button>
+    </div>
+    ${sheet === 'devices' && html`<${DevicesSheet} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'email' && html`<${ChangeEmailSheet} onClose=${() => setSheet(null)} />`}
+    ${sheet === 'delete' && html`<${DeleteSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'signout' && html`<${Confirm} title="Sign out?" danger=${false} confirmLabel="Sign out"
       message="Your data stays on this phone, but it will stop backing up and won’t reach your other phones. If you delete FORMA while signed out, anything not backed up is lost. Sign in again any time."
       onConfirm=${() => { signOut(); toast('Signed out'); }} onClose=${() => setSheet(null)} />`}
-    ${sheet === 'delete' && html`<${Confirm} title="Delete your account?" confirmLabel="Delete account"
-      message="This erases the backup stored in your FORMA account. The data on this phone stays. If you pay for Premium, cancel it first under Manage subscription."
-      onConfirm=${async () => { try { await deleteAccount(); toast('Account deleted'); } catch (e) { toast(e.message, 'error'); } }}
-      onClose=${() => setSheet(null)} />`}
+
   </div>`;
 }

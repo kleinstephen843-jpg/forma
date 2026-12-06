@@ -1,5 +1,5 @@
 // Account server tests against the real worker code (server/worker.js) with an in-memory KV.
-import { makeWorker, signIn } from './lib/worker-harness.mjs';
+import { makeWorker, signIn, rcode } from './lib/worker-harness.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const E = 'mom@example.com';
 
@@ -99,7 +99,7 @@ const E = 'mom@example.com';
 { // delete wipes everything; old sessions stay dead even if the same email signs up again
   const h = makeWorker(); const a = await signIn(h, E);
   await h.call('/sync/push', { session: a.session, data: { v: 1 }, base: 0 });
-  ok((await h.call('/account/delete', { session: a.session })).body.deleted === true, 'delete ok');
+  ok((await h.call('/account/delete', { session: a.session, code: await rcode(h, a.session, E) })).body.deleted === true, 'delete ok');
   ok(!h.kv.keys().some((k) => /^(acct|data|otp):/.test(k)), 'no account, data or code left in storage: ' + h.kv.keys().join(','));
   ok((await h.call('/sync/pull', { session: a.session })).status === 401, 'old session dead after delete');
   await new Promise((r) => setTimeout(r, 3));

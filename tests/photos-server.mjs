@@ -1,5 +1,5 @@
 // Phase 22 B4: progress photos in the account, against the REAL worker with a fake R2 bucket.
-import { makeWorker, makeR2, signIn } from './lib/worker-harness.mjs';
+import { makeWorker, makeR2, signIn, rcode } from './lib/worker-harness.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const jpeg = (n, fill = 65) => 'data:image/jpeg;base64,' + Buffer.alloc(n, fill).toString('base64');
 
@@ -51,6 +51,6 @@ ok((await put(B, 'ph00000', jpeg(200))).status === 200, 'replacing an existing p
 // delete account wipes the photos
 const before = R2._m.size;
 await put(A, 'gone12345', jpeg(50));
-ok((await h.call('/account/delete', { session: A.session })).status === 200, 'account deleted');
+ok((await h.call('/account/delete', { session: A.session, code: await rcode(h, A.session, 'a@example.com') })).status === 200, 'account deleted');
 ok(![...R2._m.keys()].some((k) => k.includes('/gone12345')) && R2._m.size === before, 'deleting the account removed its photos and nobody else\'s');
 console.log(bad ? bad + ' FAILED' : 'photos-server OK'); process.exit(bad ? 1 : 0);

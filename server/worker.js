@@ -89,6 +89,11 @@ export default {
         case '/sync/push': return json(await syncPush(env, body));
         case '/account/premium': return json(await linkPremium(env, body));
         case '/account/delete': return json(await deleteAccount(env, body));
+        case '/account/reauth': return json(await reauthStart(env, req, body));
+        case '/account/devices': return json(await devicesList(env, body));
+        case '/account/signout-all': return json(await signOutAll(env, body));
+        case '/account/email/start': return json(await emailChangeStart(env, req, body));
+        case '/account/email/verify': return json(await emailChangeVerify(env, body));
         case '/photos/list': return json(await photosList(env, body));
         case '/photos/put': return json(await photosPut(env, body));
         case '/photos/get': return json(await photosGet(env, body));
@@ -252,7 +257,7 @@ async function sign(env, payload, prefix = 'UF1') {
 async function verify(env, token, prefix = 'UF1') {
   const parts = String(token || '').split('.');
   if (parts.length !== 3 || parts[0] !== prefix) return null;
-  const ok = await crypto.subtle.verify('HMAC', await hmacKey(env), unb64u(parts[2]), signedBytes(prefix, parts[1])).catch(() => false);
+  const ok = await (async () => crypto.subtle.verify('HMAC', await hmacKey(env), unb64u(parts[2]), signedBytes(prefix, parts[1])))().catch(() => false);
   if (!ok) return null;
   try { return JSON.parse(new TextDecoder().decode(unb64u(parts[1]))); } catch { return null; }
 }
@@ -344,14 +349,7 @@ async function referralUse(env, { code }) {
   return { ok: true };
 }
 
-async function sendCodeEmail(env, to, code) {
-  const subject = `${code} is your FORMA sign-in code`;
-  const text = `Your FORMA sign-in code is ${code}\n\nIt works for 10 minutes. If you didn't ask for this, you can ignore this email.`;
-  const html = `<div style="font-family:-apple-system,Segoe UI,sans-serif;max-width:420px;margin:auto;padding:24px;background:#F6F3EE;border-radius:16px;color:#2B2A28">
-    <div style="font-size:22px;font-weight:700;color:#4F7F6E">FORMA</div>
-    <p style="font-size:17px">Your sign-in code is</p>
-    <div style="font-size:38px;font-weight:700;letter-spacing:8px;margin:8px 0 16px">${code}</div>
-    <p style="font-size:15px;color:#6B6862">It works for 10 minutes. If you didn't ask for this, you can ignore this email.</p></div>`;
+async function sendMail(env, to, subject, text, html) {
   if (env.RESEND_API_KEY) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -368,42 +366,88 @@ async function sendCodeEmail(env, to, code) {
     throw new HttpError(502, 'email', 'We couldn’t send the email. Please try again.');
   }
 }
+const mailShell = (inner) => `<div style="font-family:-apple-system,Segoe UI,sans-serif;max-width:420px;margin:auto;padding:24px;background:#F6F3EE;border-radius:16px;color:#2B2A28"><div style="font-size:22px;font-weight:700;color:#4F7F6E">FORMA</div>${inner}</div>`;
+async function sendCodeEmail(env, to, code, what = 'sign-in') {
+  const subject = `${code} is your FORMA ${what} code`;
+  const text = `Your FORMA ${what} code is ${code}\n\nIt works for 10 minutes. If you didn't ask for this, you can ignore this email.`;
+  const html = mailShell(`<p style="font-size:17px">Your ${what} code is</p><div style="font-size:38px;font-weight:700;letter-spacing:8px;margin:8px 0 16px">${code}</div>
+    <p style="font-size:15px;color:#6B6862">It works for 10 minutes. If you didn't ask for this, you can ignore this email.</p>`);
+  await sendMail(env, to, subject, text, html);
+}
+/** "Was this you?" note when a new device signs in. Best effort: never blocks sign-in. */
+async function sendNewDeviceEmail(env, to, device) {
+  const text = `Someone signed in to your FORMA account on a new device: ${device}.\n\nWas this you? If yes, nothing to do. If not, open FORMA > Profile > Account > Signed-in devices and tap "Sign out everywhere".`;
+  const html = mailShell(`<p style="font-size:17px">Signed in on a new device</p><p style="font-size:15px">${device.replace(/[<>&]/g, '')}</p>
+    <p style="font-size:15px;color:#6B6862">Was this you? If yes, nothing to do. If not, open FORMA, then Profile, then Account, then <b>Signed-in devices</b> and tap <b>Sign out everywhere</b>.</p>`);
+  try { await sendMail(env, to, 'New sign-in to your FORMA account', text, html); } catch (e) { console.error('new device mail failed'); }
+}
+
+/** One-time codes for several jobs (sign in, confirm delete, change email). Stored only as a keyed hash. */
+async function issueCode(env, kind, id, extra = {}) {
+  const n = crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000;
+  const code = String(n).padStart(6, '0');
+  await env.FORMA_KV.put(kind + ':' + id, JSON.stringify({ h: await hmacHex(env, kind + ':' + id + ':' + code), tries: 0, ...extra }), { expirationTtl: CODE_TTL });
+  return code;
+}
+/** Returns the stored record when the code is right (and uses it up); throws plain errors otherwise. */
+async function checkCode(env, kind, id, code) {
+  const c = String(code || '').replace(/\D/g, '');
+  const rec = await env.FORMA_KV.get(kind + ':' + id, 'json');
+  if (!rec) throw new HttpError(400, 'code_expired', 'That code has expired. Tap “Send a new code”.');
+  if (c.length !== 6 || (await hmacHex(env, kind + ':' + id + ':' + c)) !== rec.h) {
+    rec.tries += 1;
+    if (rec.tries >= MAX_TRIES) await env.FORMA_KV.delete(kind + ':' + id);
+    else await env.FORMA_KV.put(kind + ':' + id, JSON.stringify(rec), { expirationTtl: CODE_TTL });
+    throw new HttpError(400, 'bad_code', rec.tries >= MAX_TRIES ? 'Too many wrong tries. Tap “Send a new code”.' : 'That code isn’t right. Please check the email and try again.');
+  }
+  await env.FORMA_KV.delete(kind + ':' + id);
+  return rec;
+}
+
+/** The internal account id for an email. A changed email points at the original id; an old (unlinked) email gets a fresh one. */
+async function resolveId(env, e) {
+  const base = await accountId(env, e);
+  return (await env.FORMA_KV.get('alias:' + base)) || base;
+}
 
 async function authStart(env, req, { email }) {
   if (!mailReady(env)) throw new HttpError(503, 'accounts_off', 'Accounts aren’t switched on yet.');
   const e = cleanEmail(email);
-  const id = await accountId(env, e);
+  const id = await resolveId(env, e);
   const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
   await limit(env, 'ip:' + ip, 20, 3600);
   await limit(env, 'em:' + id, 5, 3600);
-  const n = crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000;
-  const code = String(n).padStart(6, '0');
-  await env.FORMA_KV.put('otp:' + id, JSON.stringify({ h: await hmacHex(env, 'otp:' + id + ':' + code), tries: 0 }), { expirationTtl: CODE_TTL });
-  await sendCodeEmail(env, e, code);
+  await sendCodeEmail(env, e, await issueCode(env, 'otp', id));
   return { sent: true };
 }
 
-async function authVerify(env, { email, code }) {
+const MAX_DEVICES = 20;
+const cleanDevice = (d) => String(d || 'A phone').replace(/[^\w .,'()/+\u00b7-]/g, '').trim().slice(0, 40) || 'A phone';
+const newSid = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
+/** Signed-in devices live in their own key so a quiet "last used" update can never overwrite a sync. */
+const getDevices = async (env, id) => (await env.FORMA_KV.get('dev:' + id, 'json')) || { v: 0, list: [] };
+const putDevices = (env, id, d) => env.FORMA_KV.put('dev:' + id, JSON.stringify(d));
+
+async function authVerify(env, { email, code, device }) {
   const e = cleanEmail(email);
-  const id = await accountId(env, e);
-  const c = String(code || '').replace(/\D/g, '');
-  const rec = await env.FORMA_KV.get('otp:' + id, 'json');
-  if (!rec) throw new HttpError(400, 'code_expired', 'That code has expired. Tap “Send a new code”.');
-  if (c.length !== 6 || (await hmacHex(env, 'otp:' + id + ':' + c)) !== rec.h) {
-    rec.tries += 1;
-    if (rec.tries >= MAX_TRIES) await env.FORMA_KV.delete('otp:' + id);
-    else await env.FORMA_KV.put('otp:' + id, JSON.stringify(rec), { expirationTtl: CODE_TTL });
-    throw new HttpError(400, 'bad_code', rec.tries >= MAX_TRIES ? 'Too many wrong tries. Tap “Send a new code”.' : 'That code isn’t right. Please check the email and try again.');
-  }
-  await env.FORMA_KV.delete('otp:' + id);
+  const id = await resolveId(env, e);
+  await checkCode(env, 'otp', id, code);
   let acct = await env.FORMA_KV.get('acct:' + id, 'json');
   const isNew = !acct;
   if (!acct) {
     acct = { email: e, created: Date.now(), premium: null, updatedAt: 0 };
     await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
   }
-  const session = await sign(env, { a: id }, 'FA1');
-  return { session, email: e, isNew, premiumToken: acct.premium || null, updatedAt: acct.updatedAt || 0 };
+  const dev = await getDevices(env, id);
+  const name = cleanDevice(device);
+  const sid = newSid();
+  const known = dev.list.some((x) => x.name === name);
+  dev.list.push({ sid, name, first: Date.now(), last: Date.now() });
+  if (dev.list.length > MAX_DEVICES) dev.list = dev.list.sort((a, b) => b.last - a.last).slice(0, MAX_DEVICES);
+  await putDevices(env, id, dev);
+  if (!isNew && !known && dev.list.length > 1) await sendNewDeviceEmail(env, acct.email, name);
+  const session = await sign(env, { a: id, s: sid, v: dev.v }, 'FA1');
+  return { session, email: acct.email || e, isNew, premiumToken: acct.premium || null, updatedAt: acct.updatedAt || 0 };
 }
 
 /** Check a session token and load its account (deleted accounts can't sign back in with old sessions). */
@@ -414,15 +458,25 @@ async function sessionAccount(env, session) {
   if (!acct) throw new HttpError(401, 'signed_out', 'Please sign in again.');
   // A session made before the account was deleted must stay dead even if the same email signs up again.
   if (acct.created && (t.iat || 0) < acct.created) throw new HttpError(401, 'signed_out', 'Please sign in again.');
-  return { id: t.a, acct };
+  // "Sign out everywhere" raises the version; a device removed from the list is signed out too.
+  const dev = await getDevices(env, t.a);
+  if ((t.v || 0) !== dev.v) throw new HttpError(401, 'signed_out', 'Please sign in again.');
+  if (t.s) {
+    const me = dev.list.find((x) => x.sid === t.s);
+    if (!me) throw new HttpError(401, 'signed_out', 'Please sign in again.');
+    if (Date.now() - me.last > 6 * 3600e3) { me.last = Date.now(); await putDevices(env, t.a, dev); }
+  }
+  return { id: t.a, acct, tok: t };
 }
 
 async function syncPull(env, { session, since }) {
-  const { id, acct } = await sessionAccount(env, session);
+  const { id, acct, tok } = await sessionAccount(env, session);
   const updatedAt = acct.updatedAt || 0;
-  if (since && since === updatedAt) return { same: true, updatedAt, now: Date.now(), premiumToken: acct.premium || null };
+  // Quietly hand out a fresh session once a month so nobody is signed out while using the app.
+  const fresh = Date.now() - (tok.iat || 0) > 30 * 864e5 ? { session: await sign(env, { a: tok.a, s: tok.s, v: tok.v }, 'FA1') } : {};
+  if (since && since === updatedAt) return { same: true, updatedAt, now: Date.now(), premiumToken: acct.premium || null, ...fresh };
   const data = updatedAt ? await env.FORMA_KV.get('data:' + id) : null;
-  return { data: data ? JSON.parse(data) : null, updatedAt, now: Date.now(), premiumToken: acct.premium || null };
+  return { data: data ? JSON.parse(data) : null, updatedAt, now: Date.now(), premiumToken: acct.premium || null, ...fresh };
 }
 
 async function syncPush(env, { session, data, base, force }) {
@@ -448,11 +502,68 @@ async function linkPremium(env, { session, token }) {
   return { linked: true };
 }
 
-async function deleteAccount(env, { session }) {
-  const { id } = await sessionAccount(env, session);
+/** Asks for a fresh code (sent to the account's own email) before something that can't be undone. */
+async function reauthStart(env, req, { session }) {
+  const { id, acct } = await sessionAccount(env, session);
+  await limit(env, 'rea:' + id, 5, 3600);
+  await sendCodeEmail(env, acct.email, await issueCode(env, 'rea', id), 'confirmation');
+  return { sent: true };
+}
+
+async function deleteAccount(env, { session, code }) {
+  const { id, acct } = await sessionAccount(env, session);
+  await checkCode(env, 'rea', id, code);       // she must prove she still owns the email right now
   if (env.PHOTOS) await wipePhotos(env, id);
-  await Promise.all([env.FORMA_KV.delete('acct:' + id), env.FORMA_KV.delete('data:' + id)]);
+  const keys = ['acct:' + id, 'data:' + id, 'dev:' + id, 'rea:' + id, 'chg:' + id, ...(acct.aliases || []).map((a) => 'alias:' + a)];
+  await Promise.all(keys.map((k) => env.FORMA_KV.delete(k)));
   return { deleted: true };
+}
+
+async function devicesList(env, { session }) {
+  const { id, tok } = await sessionAccount(env, session);
+  const dev = await getDevices(env, id);
+  return { devices: dev.list.map((x) => ({ name: x.name, first: x.first, last: x.last, current: x.sid === tok.s })).sort((a, b) => b.last - a.last) };
+}
+
+/** Every other phone is signed out at once; this one gets a new session so it keeps working. */
+async function signOutAll(env, { session }) {
+  const { id, tok } = await sessionAccount(env, session);
+  const dev = await getDevices(env, id);
+  const mine = dev.list.find((x) => x.sid === tok.s);
+  const next = { v: dev.v + 1, list: mine ? [mine] : [] };
+  await putDevices(env, id, next);
+  return { session: await sign(env, { a: id, s: tok.s, v: next.v }, 'FA1'), devices: next.list.length };
+}
+
+/** Change email: a code goes to the NEW address; once it's entered the account switches. Other devices stay signed in. */
+async function emailChangeStart(env, req, { session, email }) {
+  const { id } = await sessionAccount(env, session);
+  const to = cleanEmail(email);
+  const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+  await limit(env, 'ip:' + ip, 20, 3600);
+  await limit(env, 'chg:' + id, 5, 3600);
+  const target = await resolveId(env, to);
+  if (target !== id && (await env.FORMA_KV.get('acct:' + target))) throw new HttpError(409, 'email_taken', 'That email already has a FORMA account. Use a different email, or sign in with it on its own.');
+  await sendCodeEmail(env, to, await issueCode(env, 'chg', id, { to }), 'new email');
+  return { sent: true };
+}
+
+async function emailChangeVerify(env, { session, code }) {
+  const { id, acct } = await sessionAccount(env, session);
+  const rec = await checkCode(env, 'chg', id, code);
+  const oldBase = await accountId(env, acct.email);
+  const newBase = await accountId(env, rec.to);
+  const other = await resolveId(env, rec.to);
+  if (other !== id && (await env.FORMA_KV.get('acct:' + other))) throw new HttpError(409, 'email_taken', 'That email already has a FORMA account.');
+  await env.FORMA_KV.put('alias:' + newBase, id);
+  // Every earlier address stops opening this account: signing in with one would start a fresh, empty account.
+  for (const old of new Set([...(acct.aliases || []), oldBase])) {
+    if (old !== newBase) await env.FORMA_KV.put('alias:' + old, 'x' + (await hmacHex(env, 'fresh:' + old + ':' + Date.now())).slice(0, 31));
+  }
+  acct.email = rec.to;
+  acct.aliases = [...new Set([...(acct.aliases || []), newBase, oldBase])].slice(-12);
+  await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
+  return { email: rec.to };
 }
 
 // ---------------------------------------------------------------- progress photos in the account (see server/PHOTOS_SYNC.md)

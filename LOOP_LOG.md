@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, fourteenth firing, second task) — Phase 22 B6 (parts 1-4)
+- Worker: per-account device list + session version (Sign out everywhere), quiet session refresh, change email (code to the new address, other phones stay signed in, old address stops opening the account), fresh emailed code required before deleting, "Was this you?" email on a new device. App: Profile account card gets Signed-in devices, Change email, code-confirmed delete, and a clear "Your sign-in ended" notice that keeps her data. **NEEDS MANUAL WORKER REDEPLOY** (old worker still works; app falls back to plain delete).
+- Fixed a worker flaw: a malformed session token threw instead of returning 401.
+- Tests: tests/account-safety.mjs (real worker), tests/accountsafetyui.mjs (real UI); account-server and photos-server updated for the delete code. Looked at delete and expired screens 390x844 light. sw v148. WebKit not installed.
+- B6 part 5 (phone verification research and flagged adapter) split off as B6b. Next: B6b or C1, R2. Owner items: none new.
+
 ## Run — 2026-12-06 (UTC, improver, fourteenth firing, first task) — Phase 22 B5
 - Sign-in polish: plain-words errors (wrong, expired, too many tries, offline), "Wrong email? Change it", iPhone auto-fill hint, pasted codes with spaces cleaned. New entry points: end-of-setup "Keep your progress safe" card, Home "Back up your progress" card (hideable), plus existing first-screen link and Profile card. Profile status: "Verified ✓ · Everything is backed up" / Saving… / Offline. New phone sign-in shows "Welcome back, your information is all here." Sign-out warning is explicit. QA row 6 fixed.
 - Verified: tests/signinui.mjs (real worker, two phones) passes; run-fast pass; looked at Home card, wrong-code and Profile screens at 390x844 light. sw v147. WebKit not installed here.

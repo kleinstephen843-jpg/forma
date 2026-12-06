@@ -45,3 +45,9 @@ export async function signIn(h, email, ip) {
   if (v.status !== 200) throw new Error('verify failed ' + v.status);
   return v.body;
 }
+// Ask for the confirmation code that guards deleting an account, and return it.
+export async function rcode(h, session, email) {
+  const r = await h.call('/account/reauth', { session });
+  if (r.status !== 200) throw new Error('reauth failed ' + r.status);
+  return h.lastCode(email);
+}

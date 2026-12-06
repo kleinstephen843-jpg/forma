@@ -12,6 +12,7 @@ import { syncPhotos, clearPhotoQueue } from './photosync.js';
 const KEY = 'forma:account';
 const BACKUP_KEY = 'forma:backup-before-sync';
 const BASE_KEY = 'forma:syncbase';       // the copy this phone and the account last agreed on (for merging)
+const EXPIRED_KEY = 'forma:expired';
 const PUSH_DELAY = 15000;
 
 let acct = readAcct();         // { email, session, base, dirty, lastSync } | null
@@ -33,6 +34,16 @@ function writeAcct(next) {
 const patch = (p) => writeAcct({ ...acct, ...p });
 
 export const account = () => acct;
+/** If a sign-in ended by itself (not by her choice), who it was. Cleared when she signs in again or out on purpose. */
+export function expiredSignIn() { try { return JSON.parse(localStorage.getItem(EXPIRED_KEY) || 'null'); } catch { return null; } }
+const clearExpired = () => { try { localStorage.removeItem(EXPIRED_KEY); } catch {} };
+/** A short device name for the "Signed-in devices" list. */
+function deviceName() {
+  const ua = navigator.userAgent || '';
+  const d = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android phone' : /Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows PC' : 'A phone';
+  const b = /CriOS|Chrome/.test(ua) ? 'Chrome' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : 'app';
+  return `${d} · ${b}`;
+}
 export const signedIn = () => !!acct?.session;
 export function onAccount(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
@@ -51,7 +62,10 @@ async function call(path, body, { timeout = 30000 } = {}) {
   } finally { clearTimeout(timer); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401 && acct) { writeAcct(null); }
+    if (res.status === 401 && acct) {            // her sign-in really ended: keep her data and base copy, remember who she was
+      try { localStorage.setItem(EXPIRED_KEY, JSON.stringify({ email: acct.email, at: Date.now() })); } catch {}
+      writeAcct(null);
+    }
     throw new PremiumError(data.error || 'server', data.message || (res.status === 404 ? 'Accounts aren’t switched on yet.' : 'That didn’t work this time. Please try again.'));
   }
   return data;
@@ -124,7 +138,8 @@ function applyRemote(data) {
  * and the person needs to pick which one to keep (call resolveConflict).
  */
 export async function verifyCode(email, code) {
-  const r = await call('/auth/verify', { email: String(email).trim(), code });
+  const r = await call('/auth/verify', { email: String(email).trim(), code, device: deviceName() });
+  clearExpired();
   writeAcct({ email: r.email, session: r.session, base: 0, dirty: false, lastSync: 0 });
   await bringPremium(r.premiumToken);
   const pulled = await call('/sync/pull', { session: r.session });
@@ -221,6 +236,7 @@ export async function syncNow({ quiet = true } = {}) {
   busy = true;
   try {
     const r = await call('/sync/pull', { session: acct.session, since: acct.base || 0 });
+    if (r.session) patch({ session: r.session });      // quiet refresh: she is never signed out while using the app
     if (r.premiumToken) await bringPremium(r.premiumToken);
     if (!r.same && r.updatedAt !== (acct.base || 0)) {
       learnSkew(r);
@@ -241,15 +257,35 @@ export async function syncNow({ quiet = true } = {}) {
 }
 
 export function signOut() {
+  clearExpired();
   clearTimeout(pushTimer);
   writeAcct(null);
   writeBase(null);
   clearPhotoQueue();
 }
 
-export async function deleteAccount() {
-  await call('/account/delete', { session: acct.session });
+/** Sends a fresh code to her own email: asked before deleting the account. Returns false on an older server that doesn't ask. */
+export async function startReauth() {
+  try { await call('/account/reauth', { session: acct.session }); return true; }
+  catch (e) { if (e.kind === 'not_found') return false; throw e; }
+}
+export async function deleteAccount(code) {
+  await call('/account/delete', { session: acct.session, code });
   signOut();
+}
+/** Signed-in devices, and signing them all out (this phone stays signed in). */
+export async function listDevices() { return (await call('/account/devices', { session: acct.session })).devices; }
+export async function signOutEverywhere() {
+  const r = await call('/account/signout-all', { session: acct.session });
+  patch({ session: r.session });
+  return r.devices;
+}
+/** Change the email: a code goes to the new address, then she types it. */
+export const startEmailChange = (email) => call('/account/email/start', { session: acct.session, email: String(email).trim() });
+export async function finishEmailChange(code) {
+  const r = await call('/account/email/verify', { session: acct.session, code });
+  patch({ email: r.email });
+  return r.email;
 }
 
 // Any change on this phone marks the account copy out of date, then pushes after a short pause.
