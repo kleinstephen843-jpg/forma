@@ -19,7 +19,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(400);
   await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
   const cards = await p.locator('[data-idea]').evaluateAll((els) => els.map((e) => { const a = e.querySelector('.meal-art'); const r = a && a.getBoundingClientRect(); const n = e.querySelector('b').getBoundingClientRect(); return { id: e.dataset.idea, kind: a && a.dataset.kind, drawn: a ? a.querySelectorAll('svg > *').length : 0, hidden: a && a.getAttribute('aria-hidden'), w: r ? r.width : 0, h: r ? r.height : 0, clear: r ? r.right <= n.left + 1 : false, img: e.querySelectorAll('img').length }; }));
-  ok(cards.length === 27 && cards.every((c) => c.kind === kinds.by[c.id] && c.drawn >= 3), 'every lunch card has its picture');
+  ok(cards.length === 30 && cards.every((c) => c.kind === kinds.by[c.id] && c.drawn >= 3), 'every lunch card has its picture');
   ok(cards.every((c) => c.w === 48 && c.h === 48 && c.clear && c.hidden === 'true' && c.img === 0), 'pictures are round 48px tiles beside the name, hidden from screen readers, no image files');
   await p.locator('[data-idea="l12"]').scrollIntoViewIfNeeded();
   if (shots) await p.screenshot({ path: `${shots}/art-list-${dark ? 'dark' : 'light'}-${zoom}.png` });

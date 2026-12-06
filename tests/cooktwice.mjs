@@ -1,4 +1,4 @@
-// Phase 23 R10 part 1: "Cook once, eat twice" (3 batch dinners, each with a next-day meal from the leftovers) and a shopping list button on every recipe.
+// Phase 23 R10: "Cook once, eat twice" (6 batch dinners, each with a next-day meal from the leftovers) and a shopping list button on every recipe.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { FOODS } from '../js/data/foods.js';
 import { buildMealIdeas, FILTERS } from '../js/mealideas.js';
@@ -8,7 +8,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } }
 const ideas = buildMealIdeas(FOODS); const byId = new Map(ideas.map((m) => [m.id, m]));
 const twice = ideas.filter((m) => m.tags.includes('twice'));
 ok(FILTERS.some(([id, l]) => id === 'twice' && l === 'Cook once, eat twice'), 'there is a Cook once, eat twice filter');
-ok(twice.length >= 6 && twice.length % 2 === 0, 'batch meals come in pairs: ' + twice.length);
+ok(twice.length === 12, 'batch meals come in pairs: ' + twice.length);
 for (const m of twice) {
   const r = RECIPES[m.id]; const t = r && r.twice;
   ok(t && (t.next || t.from) && !(t.next && t.from), m.id + ' links to its pair');
@@ -23,6 +23,9 @@ for (const m of twice) {
 }
 ok(/165°F/.test(RECIPES.d27.steps.join(' ')) && /165°F/.test(RECIPES.d28.steps.join(' ')), 'poultry is cooked to 165°F');
 ok(/steaming hot/.test(RECIPES.l26.steps.join(' ')), 'leftover chili is reheated until steaming hot');
+ok(/165°F \(74°C\)/.test(RECIPES.d30.steps.join(' ')) && /145°F \(63°C\)/.test(RECIPES.d31.steps.join(' ')), 'part 2: chicken to 165°F, salmon to 145°F');
+ok(/steaming hot/.test(RECIPES.l28.steps.join(' ')) && /steaming hot/.test(RECIPES.l30.steps.join(' ')), 'part 2: reheated leftovers are steaming hot');
+ok(twice.filter((m) => m.slot === 'dinner').length === 6 && twice.filter((m) => m.slot === 'lunch').length === 6, '6 batch dinners and 6 next-day lunches');
 // The shopping list: every recipe gives one, foods only (no pans or bowls).
 for (const m of ideas) {
   if (!RECIPES[m.id]) continue; const items = shoppingItems(m);
@@ -49,7 +52,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(box && box.height >= 40 && box.x >= 0 && box.x + box.width <= vw, 'the chip is fully on screen: ' + JSON.stringify(box));
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await chip.tap(); await p.waitForTimeout(200);
   let ids = await p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
-  ok(ids.join() === 'd27,d28,d29', 'the chip shows the batch dinners: ' + ids.join());
+  ok(ids.join() === 'd27,d28,d29,d30,d31,d32', 'the chip shows the batch dinners: ' + ids.join());
   if (shots) await p.screenshot({ path: `${shots}/twice-chip-${tag}.png` });
   await p.getByRole('button', { name: 'How to make Big-pot turkey and bean chili' }).tap(); await p.waitForTimeout(300);
   const note = await p.locator('#recipe-twice').innerText();
