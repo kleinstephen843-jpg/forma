@@ -22,6 +22,28 @@ The owner gets a MacBook by January 2027, which unlocks the iPhone App Store bui
 - If time is short, cut in this order: more recipe batches first, then Phase 24 W7, then W4. **Never cut accounts, sync, the streak, tests or the QA fixes.**
 - Quality over speed still applies: at most 2 Phase 22 or Phase 24 tasks per run.
 
+## 👥 Two lanes (owner decision 2026-12-05): who works on what
+Two Claude loops now push to this project every hour. To stop them fighting over the same work, each has its own lane. **Stay in your lane.**
+
+| | **Lane A: the owner's cloud job** | **Lane B: Nick's Claude** (partner, GitHub `Nick-code28`) |
+|---|---|---|
+| Works on | Phase 22 (accounts, streak, iOS), Phase 24 (worth paying for), anything touching `server/`, `js/account.js`, `js/merge.js`, `js/photosync.js`, `js/premium.js`, `js/config.js`, `js/store.js` | Phase 23 (recipes on autopilot), the open cosmetic rows in `QA.md`, and "Lane B extras" below |
+| Never touches | Lane B's recipe files while a Lane B task is unchecked | `server/`, accounts, sync, Premium, prices, purchase flags, the data shape in `js/store.js`, `ios/`, `launch/` |
+| Run log | `LOOP_LOG.md` | `NICK_LOG.md` (so the two logs never collide) |
+
+**Rules both lanes follow:**
+- `git pull --rebase origin main` before every task and again right before every push. One task = one commit, pushed at once.
+- **`sw.js` VERSION clashes:** both lanes bump it. If a rebase conflicts there, keep every file in the `SHELL` list from both sides and set VERSION to one higher than the higher of the two numbers.
+- If a rebase conflicts anywhere else and you are not sure, stop, do not force-push, and write what happened in your run log. **Never `git push --force`.**
+- Only check off tasks in your own lane. If you find a bug in the other lane, add a row to `QA.md` (who should fix it: "Lane A" or "Lane B") instead of fixing it yourself.
+- All hard rules apply to both lanes (Mom's data, paused purchases, prices, no secrets, no paid generators, no medical claims, nothing free taken away).
+
+**Lane B extras** (after the current Phase 23 task each run, if time allows; one per run):
+- [ ] LB1. Fix the open cosmetic rows in `QA.md`: the pop-up message covering cards and buttons (rows 2 and 8), squeezed text on the Home "Scan a meal" and "Log weight" cards (row 3), "0g protein" shown in a scolding red on a new profile (row 4), the number touching the Nutrition ring at 160% text (row 7). A test for each; mark each row fixed with the commit.
+- [ ] LB2. Recipe pictures: draw a simple, friendly SVG illustration for each meal category (breakfast, lunch, dinner, snack, soup, bowl, sheet-pan, no-cook) in the house style from `DESIGN.md`, and show the right one on each meal idea card and recipe header. No photos, no external images.
+- [ ] LB3. A "This week's meals" planner: she picks a few meal ideas for the week, sees them by day, and gets one combined shopping list she can share or copy. Stored in an optional `mealPlan` field. Tests required.
+- [ ] LB4. Read every screen as a first-time 55-year-old would and list what is confusing in `QA.md` under "Lane B walk-through", then fix the ones in Lane B's files and leave the rest as rows for Lane A.
+
 ## 🎯 The vision
 FORMA is **the calm, plain-spoken "get stronger at your own pace" app for women around 45-60**. It started as an app for the owner's mom, and she is still user #1. It covers the whole day in one place: a tap-the-body workout builder, guided workouts with friendly cartoon demos, a food diary with an honest AI photo scanner, and kind progress tracking.
 
@@ -555,3 +577,4 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 
 - 2026-12-06: B5 sign-in screens: code input stays ONE field (best for iPhone auto-fill and paste; spaces stripped). Entry points: first screen, end of setup plan step, Home card (data but no account, hideable with settings.accountCardHidden), Profile card. Profile status line always says Verified ✓ + Saving… / Everything is backed up / Offline.
 - 2026-12-06: B6: sessions carry a device id + version (`dev:<id>` key, separate from the account so quiet last-used writes never clobber a sync). Sign out everywhere bumps the version. Old tokens without them still work until she uses it. Change email keeps the internal account id and adds `alias:` keys; old addresses start a fresh empty account. Deleting needs a fresh emailed code (`/account/reauth`); new app + old worker falls back to a plain delete (reauth 404). Sessions refresh on pull once 30 days old.
+- 2026-12-05: Two lanes. Lane A (owner's cloud job): Phase 22, Phase 24, server, accounts, Premium. Lane B (Nick's Claude, collaborator Nick-code28): Phase 23 recipes, open cosmetic QA rows, Lane B extras; logs to NICK_LOG.md. See the Two lanes section.
