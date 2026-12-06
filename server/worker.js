@@ -82,13 +82,17 @@ export default {
         case '/referral/create': return json(await referralCreate(env, body));
         case '/referral/use': return json(await referralUse(env, body));
         case '/stats': return json(await eventStats(env, body));
-        case '/auth/config': return json({ enabled: mailReady(env) });
+        case '/auth/config': return json({ enabled: mailReady(env), photos: mailReady(env) && photosReady(env) });
         case '/auth/start': return json(await authStart(env, req, body));
         case '/auth/verify': return json(await authVerify(env, body));
         case '/sync/pull': return json(await syncPull(env, body));
         case '/sync/push': return json(await syncPush(env, body));
         case '/account/premium': return json(await linkPremium(env, body));
         case '/account/delete': return json(await deleteAccount(env, body));
+        case '/photos/list': return json(await photosList(env, body));
+        case '/photos/put': return json(await photosPut(env, body));
+        case '/photos/get': return json(await photosGet(env, body));
+        case '/photos/delete': return json(await photosDelete(env, body));
         default: return json({ error: 'not_found' }, 404);
       }
     } catch (e) {
@@ -446,8 +450,72 @@ async function linkPremium(env, { session, token }) {
 
 async function deleteAccount(env, { session }) {
   const { id } = await sessionAccount(env, session);
+  if (env.PHOTOS) await wipePhotos(env, id);
   await Promise.all([env.FORMA_KV.delete('acct:' + id), env.FORMA_KV.delete('data:' + id)]);
   return { deleted: true };
+}
+
+// ---------------------------------------------------------------- progress photos in the account (see server/PHOTOS_SYNC.md)
+// Off until an R2 bucket is bound as PHOTOS and PHOTOS_ENABLED=true.
+const MAX_PHOTO_BYTES = 450_000;       // one photo (the phone already shrinks to about 120-300 KB)
+const MAX_PHOTOS = 120;                // per account
+const MAX_PHOTOS_TOTAL = 40_000_000;   // per account
+const photosReady = (env) => String(env.PHOTOS_ENABLED || '').toLowerCase() === 'true' && !!env.PHOTOS;
+const photoPrefix = (id) => 'p/' + id + '/';
+function photoId(raw) {
+  const v = String(raw || '');
+  if (!/^[a-z0-9]{6,40}$/i.test(v)) throw new HttpError(400, 'bad_request', 'Invalid request.');
+  return v;
+}
+async function photoAccount(env, session) {
+  if (!photosReady(env)) throw new HttpError(404, 'photos_off', 'Photo backup isn’t switched on yet.');
+  return sessionAccount(env, session);
+}
+async function listPhotoObjects(env, id) {
+  const out = []; let cursor;
+  do {
+    const r = await env.PHOTOS.list({ prefix: photoPrefix(id), cursor });
+    for (const o of r.objects) out.push(o);
+    cursor = r.truncated ? r.cursor : undefined;
+  } while (cursor);
+  return out;
+}
+async function wipePhotos(env, id) {
+  for (const o of await listPhotoObjects(env, id)) await env.PHOTOS.delete(o.key);
+}
+async function photosList(env, { session }) {
+  const { id } = await photoAccount(env, session);
+  const objs = await listPhotoObjects(env, id);
+  return { photos: objs.map((o) => ({ id: o.key.slice(photoPrefix(id).length), size: o.size })), max: MAX_PHOTOS };
+}
+async function photosPut(env, { session, id: pid, data }) {
+  const { id } = await photoAccount(env, session);
+  pid = photoId(pid);
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(data || ''));
+  if (!m) throw new HttpError(400, 'bad_photo', 'That doesn’t look like a photo.');
+  const bin = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+  if (bin.length > MAX_PHOTO_BYTES) throw new HttpError(413, 'too_big', 'That photo is too large to back up.');
+  await limit(env, 'photo:' + id, 300, 3600);
+  const objs = await listPhotoObjects(env, id);
+  const existing = objs.find((o) => o.key === photoPrefix(id) + pid);
+  const total = objs.reduce((n, o) => n + o.size, 0) - (existing ? existing.size : 0);
+  if (!existing && objs.length >= MAX_PHOTOS) throw new HttpError(413, 'photo_limit', 'Your account has the most photos it can back up.');
+  if (total + bin.length > MAX_PHOTOS_TOTAL) throw new HttpError(413, 'photo_limit', 'Your account has the most photos it can back up.');
+  await env.PHOTOS.put(photoPrefix(id) + pid, bin, { httpMetadata: { contentType: m[1] } });
+  return { ok: true };
+}
+async function photosGet(env, { session, id: pid }) {
+  const { id } = await photoAccount(env, session);
+  const obj = await env.PHOTOS.get(photoPrefix(id) + photoId(pid));
+  if (!obj) throw new HttpError(404, 'not_found', 'Photo not found.');
+  const bytes = new Uint8Array(await obj.arrayBuffer());
+  let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return { data: 'data:' + (obj.httpMetadata?.contentType || 'image/jpeg') + ';base64,' + btoa(bin) };
+}
+async function photosDelete(env, { session, id: pid }) {
+  const { id } = await photoAccount(env, session);
+  await env.PHOTOS.delete(photoPrefix(id) + photoId(pid));
+  return { ok: true };
 }
 
 // ---------------------------------------------------------------- AI scan

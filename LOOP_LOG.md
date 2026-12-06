@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, thirteenth firing, second task) — Phase 22 B4
+- server/PHOTOS_SYNC.md (R2 choice, price read from Cloudflare's page 2026-12-06, limits, privacy, 5-minute switch-on steps). server/worker.js: /photos/list|put|get|delete, per-account paths, JPEG/PNG/WebP only, 450 KB / 120 photos / 40 MB limits, wipe on account delete, `photos` in /auth/config. js/photosync.js + account.js: quiet upload/download after each sync, deletion queue. Off unless PHOTOS bucket + PHOTOS_ENABLED=true. **NEEDS MANUAL WORKER REDEPLOY** (and the R2 steps) to switch on.
+- Tests: tests/photos-server.mjs (real worker, fake R2: off by default, cross-account, path tricks, limits, wipe) and tests/syncphotos.mjs (two phones, upload, download on a new phone, delete, switch off) pass; run-fast pass. sw v145. Full suite started in background; see below if it finished.
+- Next: B5 (sign-in screens), B6, then C1. Owner items: R2 bucket + PHOTOS binding when ready.
+
 ## Run — 2026-12-06 (UTC, improver, thirteenth firing) — Phase 22 B3
 - New js/merge.js (three-way merge) wired into js/account.js: syncing, a push conflict, and a first sign-in with the same profile now combine both sides instead of asking. Keeps a safety copy first; remembers deletions through the last-synced copy; the sheet only appears when two different profiles meet, with a new 'Combine both' button. Worker pull also returns the server time (`now`) so a wrong phone clock cannot make an old edit win. **NEEDS MANUAL WORKER REDEPLOY** (optional; old worker works).
 - Tests: tests/merge.mjs (same day on two phones, delete vs edit, a week offline, clock/ties, a year of data in <500ms, garbage input) and tests/syncmerge.mjs (real worker + two browser phones) pass; syncall, account-server and smoke pass (smoke was failing on Sundays only: fixed the test). sw v144.

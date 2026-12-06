@@ -14,6 +14,17 @@ export function makeKV() {
     expireAll(prefix) { for (const [k, r] of m) if (k.startsWith(prefix)) r.exp = Date.now() - 1; },
   };
 }
+/** In-memory stand-in for an R2 bucket (put/get/list/delete). */
+export function makeR2() {
+  const m = new Map();
+  return {
+    _m: m,
+    async put(k, v, o = {}) { m.set(k, { bytes: new Uint8Array(v), httpMetadata: o.httpMetadata || {} }); },
+    async get(k) { const r = m.get(k); return r ? { httpMetadata: r.httpMetadata, async arrayBuffer() { return r.bytes.buffer.slice(r.bytes.byteOffset, r.bytes.byteOffset + r.bytes.byteLength); } } : null; },
+    async delete(k) { m.delete(k); },
+    async list({ prefix = '' } = {}) { return { objects: [...m].filter(([k]) => k.startsWith(prefix)).map(([key, r]) => ({ key, size: r.bytes.length })), truncated: false }; },
+  };
+}
 export function makeWorker(extra = {}) {
   const sent = [];
   const env = { APP_URL: APP + '/forma/', TOKEN_SECRET: 'test-secret-test-secret-test-secret-1234', MAIL_FROM: 'FORMA <hi@example.test>',

@@ -152,3 +152,7 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 - tests/smoke.mjs failed on any real Sunday: the Sunday-plan card replaces 'Get your 4-week plan' on Home, and the test used the real date. Fixed the test (dismisses the Sunday card first). App was fine.
 - Design note: records have no per-edit timestamps, so the merge compares with the last-synced copy; if localStorage is too full to keep that copy, merging still works (it treats both sides as changed and the newer edit wins; nothing is dropped).
 
+## B4 (2026-12-06): photos in the account
+- Text fix: 'Photos stay on this phone only, never uploaded' would have become untrue once backup is on; it now follows the server switch.
+- Seen while checking (not from this change): with the whole page font forced to 160% the 'Private' pill on Progress wraps to 'Priva/te'. Real iPhone text-size is not the same as forcing the root size, but worth a look when the Dynamic Type pass is next done.
+

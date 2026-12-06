@@ -151,7 +151,7 @@ export function AccountPanel() {
         <div class="tiny">${a.dirty ? 'Saving changes…' : `Backed up ${ago(a.lastSync)}`}</div></div>
     </div>
     <button class="btn secondary block mt12" disabled=${busy} onClick=${sync}>${busy ? 'Syncing…' : 'Sync now'}</button>
-    <p class="tiny" style="margin:8px 0 0">Your workouts, meals and progress are backed up. Progress photos stay on this phone.</p>
+    <p class="tiny" style="margin:8px 0 0">${a.photos ? 'Your workouts, meals, progress and photos are backed up.' : 'Your workouts, meals and progress are backed up. Photos stay on this phone for now.'}</p>
     <div class="row between mt12">
       <button class="link" onClick=${() => setSheet('signout')}>Sign out</button>
       <button class="u-danger link" onClick=${() => setSheet('delete')}>Delete account</button>

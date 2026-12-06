@@ -12,6 +12,8 @@ import {
 } from '../calc.js';
 import { goalSentence, validGoalKg } from '../goalweight.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
+import { queuePhotoDelete } from '../photosync.js';
+import { account } from '../account.js';
 import { shrinkImage } from '../ai.js';
 import { MILESTONES, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
@@ -288,7 +290,7 @@ function HowFar({ units }) {
 function Photos({ onAdd }) {
   const s = useStore();
   const [view, setView] = useState(null);
-  if (!s.photos.length) return html`<div class="card"><${Empty} art="photo" action="Add first photo" onAction=${onAdd}>Photos stay on this phone only — never uploaded.<//></div>`;
+  if (!s.photos.length) return html`<div class="card"><${Empty} art="photo" action="Add first photo" onAction=${onAdd}>${account()?.photos ? 'Photos are backed up to your account, and private to you.' : 'Photos stay on this phone for now.'}<//></div>`;
   return html`<div class="photo-grid">
     ${[...s.photos].reverse().map((p) => html`<button class="ph" onClick=${() => setView(p)}><${PhotoImg} id=${p.id} /><span>${fmtShort(p.date)}</span></button>`)}
     ${view && html`<${PhotoView} p=${view} onClose=${() => setView(null)} />`}
@@ -307,8 +309,8 @@ function PhotoView({ p, onClose }) {
     <div style="border-radius:18px;overflow:hidden"><${PhotoImg} id=${p.id} /></div>
     ${p.note && html`<p>${p.note}</p>`}
     <button class="btn danger block mt12" onClick=${() => setAsk(true)}><${Icon} name="trash" size=${18} /> Delete photo</button>
-    ${ask && html`<${Confirm} title="Delete this photo?" message="It will be permanently removed from this phone." onClose=${() => setAsk(false)}
-      onConfirm=${async () => { await delPhoto(p.id).catch(() => {}); store.update((st) => { st.photos = st.photos.filter((x) => x.id !== p.id); }); onClose(); toast('Photo deleted'); }} />`}
+    ${ask && html`<${Confirm} title="Delete this photo?" message=${account()?.photos ? 'It will be permanently removed from this phone and your account.' : 'It will be permanently removed from this phone.'} onClose=${() => setAsk(false)}
+      onConfirm=${async () => { await delPhoto(p.id).catch(() => {}); queuePhotoDelete(p.id); store.update((st) => { st.photos = st.photos.filter((x) => x.id !== p.id); }); onClose(); toast('Photo deleted'); }} />`}
   </${Sheet}>`;
 }
 function PhotoSheet({ onClose }) {

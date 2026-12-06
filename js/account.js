@@ -7,6 +7,7 @@ import { store } from './store.js';
 import { PREMIUM_API } from './config.js';
 import { premium, redeemCode, PremiumError } from './premium.js';
 import { mergeData } from './merge.js';
+import { syncPhotos, clearPhotoQueue } from './photosync.js';
 
 const KEY = 'forma:account';
 const BACKUP_KEY = 'forma:backup-before-sync';
@@ -15,6 +16,7 @@ const PUSH_DELAY = 15000;
 
 let acct = readAcct();         // { email, session, base, dirty, lastSync } | null
 let enabled = null;            // server says accounts are on?
+let photosOn = null;           // ...and photo backup too?
 const listeners = new Set();
 let applying = false;          // true while we replace local data with the account's copy
 let pushTimer = null;
@@ -60,8 +62,24 @@ export async function accountsEnabled() {
   if (enabled !== null) return enabled;
   // On localhost the live server blocks our origin (CORS); skip unless a dev server is set.
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && PREMIUM_API.includes('workers.dev')) return (enabled = false);
-  try { enabled = !!(await call('/auth/config', {}, { timeout: 8000 })).enabled; } catch { enabled = false; }
+  try { const c = await call('/auth/config', {}, { timeout: 8000 }); enabled = !!c.enabled; photosOn = !!(c.enabled && c.photos); } catch { enabled = false; photosOn = false; }
   return enabled;
+}
+
+/** Is photo backup switched on at the server? (asks once per session) */
+export async function photosEnabled() { await accountsEnabled(); return !!photosOn; }
+
+let photoBusy = false;
+/** Move progress photos to/from the account when it's switched on. Quiet; safe to call often. */
+export async function syncPhotosNow() {
+  if (!signedIn() || photoBusy || !(await photosEnabled())) return;
+  photoBusy = true;
+  try {
+    const r = await syncPhotos((path, body) => call(path, body, { timeout: 60000 }), acct.session);
+    if (r.down) store.update(() => {});            // let the Photos grid show what arrived
+    patch({ photos: true, photosLeft: r.left });
+  } catch { /* try again at the next sync */ }
+  finally { photoBusy = false; }
 }
 
 export function sendCode(email) {
@@ -115,18 +133,21 @@ export async function verifyCode(email, code) {
   if (!pulled.data) {                       // empty account: back up this phone
     if (hasData(local)) await push({ force: true });
     else patch({ base: pulled.updatedAt });
+    syncPhotosNow();
     return { choice: false, isNew: r.isNew };
   }
   if (!hasData(local)) {                    // fresh phone: load the account
     applyRemote(pulled.data);
     writeBase(pulled.data);
     patch({ base: pulled.updatedAt, dirty: false, lastSync: Date.now() });
+    syncPhotosNow();
     return { choice: false, restored: true };
   }
   if (!pulled.data.profile || same(syncable(local).profile, pulled.data.profile)) {
     // Same person on both sides (or the account has no profile yet): nothing to ask, combine them.
     combine(pulled.data, pulled.updatedAt);
     await pushMerged(pulled.updatedAt);
+    syncPhotosNow();
     return { choice: false, merged: true };
   }
   pendingRemote = pulled;                   // two different profiles: ask
@@ -203,14 +224,17 @@ export async function syncNow({ quiet = true } = {}) {
     if (r.premiumToken) await bringPremium(r.premiumToken);
     if (!r.same && r.updatedAt !== (acct.base || 0)) {
       learnSkew(r);
-      if (acct.dirty) { if (r.data) { combine(r.data, r.updatedAt); await pushMerged(r.updatedAt); } return; }
-      if (r.data) { applyRemote(r.data); writeBase(r.data); }
-      patch({ base: r.updatedAt, lastSync: Date.now() });
+      if (acct.dirty) { if (r.data) { combine(r.data, r.updatedAt); await pushMerged(r.updatedAt); } }
+      else {
+        if (r.data) { applyRemote(r.data); writeBase(r.data); }
+        patch({ base: r.updatedAt, lastSync: Date.now() });
+      }
     } else if (acct.dirty) {
       await push();
     } else {
       patch({ lastSync: Date.now() });
     }
+    syncPhotosNow();
   } catch (e) {
     if (!quiet) throw e;
   } finally { busy = false; }
@@ -220,6 +244,7 @@ export function signOut() {
   clearTimeout(pushTimer);
   writeAcct(null);
   writeBase(null);
+  clearPhotoQueue();
 }
 
 export async function deleteAccount() {
