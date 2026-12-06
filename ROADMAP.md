@@ -668,3 +668,8 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - [x] Q3. (done 2026-12-06; looked only, no code change; screenshots light, dark, 160% of a Monday Home; nothing clipped or sideways) Dark mode and 160% text on the Home cards that changed this month (recap on top, Health card, plan card): screenshot and look at each; fix anything clipped or cramped.
 - [x] Q4. (done 2026-12-06; `tests/guidecode.mjs`, Chromium; prices, links and health wording read: no problems; fixed: guides dropped a creator's ?code=, welcome.html now confirms the code) Read `welcome.html` and `guides/` as an influencer's follower (never linked from the app): wrong prices, health claims, broken links, missing `?code=` handling. Fix and extend `tests/priceguard.mjs` if a new rule is needed.
 
+## Phase 30: Followers who arrive from a link (Lane A; written 2026-12-06 by the third P7 re-score)
+> Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
+- [x] R1. (done 2026-12-06; `tests/guidecode.mjs`, Chromium) Share previews: every guide (and the guides index) has og:title, og:description, og:image, og:url and a large twitter card, so a link in a text or post shows a proper card.
+- [ ] R2. Walk the follower's whole path as a stranger with `?code=LAUNCH` on a fake worker: guide, welcome, app, sign-up quiz, plan offer with the code filled in. Screenshot each step at 390x844 (light, dark, 160%), look at all of them, fix anything unclear or cramped; log Lane B problems in QA.md.
+- [ ] R3. Offline and slow first open for a link arrival: open `welcome.html` and a guide on throttled slow 4G, measure, and make sure neither pulls in app code it does not need.

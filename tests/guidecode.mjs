@@ -21,5 +21,10 @@ for (const f of fs.readdirSync('guides').filter((x) => x.endsWith('.html'))) {
   if (f !== 'index.html') ok(h.some((x) => /^\.\.\/\?src=guide-.*&code=LAUNCH/.test(x)), `${f}: make-my-plan link keeps src and code`);
   await p.goto(`${O}/guides/${f}`); h = await hrefs(); ok(!h.some((x) => /code=/.test(x)), `${f}: no code = unchanged`);
 }
+for (const f of fs.readdirSync('guides').filter((x) => x.endsWith('.html'))) { // R1: share previews
+  const t = fs.readFileSync('guides/' + f, 'utf8');
+  for (const k of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card']) ok(t.includes(k), `${f}: has ${k}`);
+  ok(/og:url" content="https:\/\/[^"]*guides\//.test(t), `${f}: og:url is a full guides address`);
+}
 ok(!errs.length, 'console errors: ' + errs.join('|'));
 await b.close(); srv.close?.(); console.log(bad ? bad + ' FAILED' : 'guidecode ok'); process.exit(bad ? 1 : 0);
