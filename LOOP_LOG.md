@@ -1,4 +1,7 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
+## Run — 2026-12-06 (UTC ~09:00, improver, twentieth firing) — launch/JANUARY.md
+- Phases 22, 24 and 25 are fully checked; every remaining unchecked task is Lane B, [OWNER] or [REDEPLOY]. Did the one open Week-4 item: wrote `launch/JANUARY.md`, a day-by-day plan for when the Mac arrives (built only from IOS_PUBLISHING.md and ios/README.md; Apple pages not re-read, so sizes/fees stay "not confirmed" there). Docs only, no app change, no sw.js bump.
+- Next: re-check Apple pages against IOS_PUBLISHING.md late December; full-QA sweep after Lane B finishes its rows. Owner items unchanged: redeploy worker, smoke and check-ai, enroll with Apple, Mom's week.
 
 ## Run — 2026-12-06 (UTC ~08:40, improver, nineteenth firing, wrap-up)
 - Full suite (run in the background all run) found one real failure: tests/b6.mjs (restore of damaged data) broke when the daily streak started saving on open. App is correct; test fixed to compare field by field. QA.md updated. The suite was still running when I stopped checking: **full suite not finished** (35+ of 116 passed, 0 failed apart from b6, now fixed and re-run green).

@@ -18,7 +18,7 @@ The owner gets a MacBook by January 2027, which unlocks the iPhone App Store bui
 - **Week 1 (to Dec 12):** Phase 22 accounts core (B1 real-server tests, B2 everything syncs, B3 merge, B5 sign-in screens) and the daily streak (C1, C2). One recipe batch per run.
 - **Week 2 (to Dec 19):** rest of Phase 22 (photos in the account, verification and devices, Premium follows the account, switch-on guide, streak on the account, the full "delete the app and sign back in" test). Wrapper prep (A4) done.
 - **Week 3 (to Dec 26):** Phase 24 Premium value (W1-W6). Recipes keep growing.
-- **Week 4 (to Dec 31):** Phase 24 W7-W10, then a launch-readiness sweep: re-run every QA journey in Chromium and WebKit, fix all open `QA.md` rows, re-check `launch/IOS_PUBLISHING.md` against Apple's pages for changes, and write `launch/JANUARY.md`: the exact day-by-day steps for the owner once the Mac arrives.
+- **Week 4 (to Dec 31):** Phase 24 W7-W10, then a launch-readiness sweep: re-run every QA journey in Chromium and WebKit, fix all open `QA.md` rows, re-check `launch/IOS_PUBLISHING.md` against Apple's pages for changes, and write `launch/JANUARY.md` (first version done 2026-12-06): the exact day-by-day steps for the owner once the Mac arrives.
 - If time is short, cut in this order: more recipe batches first, then Phase 24 W7, then W4. **Never cut accounts, sync, the streak, tests or the QA fixes.**
 - Quality over speed still applies: at most 2 Phase 22 or Phase 24 tasks per run.
 

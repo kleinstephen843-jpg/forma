@@ -1,0 +1,48 @@
+# January plan: from "Mac arrives" to "FORMA on the App Store"
+
+Written 2026-12-06 from `launch/IOS_PUBLISHING.md`, `ios/README.md` and `server/SETUP.md`. Apple's own pages change: re-read the linked ones in IOS_PUBLISHING.md at each step (sizes, fees and review rules marked "not confirmed" there are still not confirmed).
+Times are estimates. "You" = the owner. "Claude" = a cloud session you start by saying what day you are on.
+
+## Before the Mac arrives (do now, any evening)
+1. **Redeploy the worker** (`server/SETUP.md`), then `node server/smoke.mjs <worker URL>` and `FORMA_FREE_CODE=... node server/check-ai.mjs <worker URL>`; read the answers. (You)
+2. **Enroll in the Apple Developer Program** as an individual ($99/year; 1-2 days wait). Enroll early: the wait is Apple's. (You)
+3. **Pick the bundle ID** once, for example `com.yourname.forma`. It is permanent. Tell Claude so the config and listing use it. (You)
+4. **Give Mom the current web app for a full week** and write down what confuses her. (You, with the Profile "Tell us what to improve" box)
+
+## Day 1: set up the Mac (1-2 hours)
+- Install Xcode from the Mac App Store, open it once, accept the licence. Install Node 20+.
+- Sign in to Xcode with your Apple Account (Settings, Accounts). (You)
+
+## Day 2: build the wrapper (1-3 hours)
+- In the repo, inside `ios/`: `npm install`, `npm run prepare-www`, `npx cap add ios`, `npm run sync`, `npx cap open ios`.
+- In Xcode: set Team under Signing, set the bundle ID, add the keys from `ios/Info.plist.additions.txt`. Run in a simulator, then on your own iPhone. (You)
+- Tell Claude what broke; it fixes the web side and you run `npm run sync` again.
+
+## Days 3-9: the native touches and sign-in (about one week of runs)
+Claude writes, you test on the phone, in this order:
+1. Worker origin allow-list for the app's origin (needs a manual worker redeploy; then re-run `server/smoke.mjs`).
+2. Reminders (Local Notifications), haptics, share sheet for backup, links open in the system browser.
+3. Copy of her data into her account or the backup file (never change `unfold:v1` / `unfold-photos`).
+4. Airplane-mode test on the real phone: no crash, no blank screen.
+
+## Days 10-14: In-App Purchase (Premium)
+- You: create the subscription product in App Store Connect (name, price, $8/month matches the web price; do not change prices without deciding it).
+- Claude: StoreKit purchase, the worker's receipt check, "Restore purchases". Premium stays paused until you flip it.
+- Test with a Sandbox tester account.
+
+## Days 15-17: store listing
+- Claude makes 6-8 screenshots at 1179 x 2556 (and 1290 x 2796 if wanted), the icon export, listing text (draft in IOS_PUBLISHING.md), review notes with the no-account demo path, and the privacy answers. You paste them into App Store Connect.
+- Check each Apple page linked in IOS_PUBLISHING.md for changes first.
+
+## Days 18-25: TestFlight with Mom
+- Upload the build from Xcode (Product, Archive, Distribute). Add Mom as an external tester by email; first external build goes through a short Beta review (1-3 days).
+- She uses it a week. Collect feedback; fix; upload a new build if needed.
+
+## Day 26+: submit
+- Submit with manual release. Expect a few days of review and maybe one round of fixes (see "Common rejection reasons" in IOS_PUBLISHING.md).
+- After approval, release by hand, then decide when to turn purchases on (`server/GO_LIVE.md`).
+
+## What can go wrong
+- Worker not redeployed: sign-in, sync and AI will fail inside the app. Always run the smoke script after any redeploy.
+- Rejection for "just a website" (4.2): add one more native touch, point to offline use, reminders, haptics, camera.
+- Her data lives in the web version: tell Mom to make a backup or sign in before moving to the app. The web app stays live as a safety net.
