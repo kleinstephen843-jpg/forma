@@ -9,7 +9,7 @@ import {
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
-import { AskCard } from './askui.js';
+import { AskCard } from './askcard.js';
 import { StreakChip } from './streakui.js';
 import { PremiumTour, TrialNote } from './premiumui.js';
 import { startWorkout } from './player.js';

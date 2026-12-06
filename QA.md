@@ -172,3 +172,5 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 - `tests/offline.mjs` fails on a clean checkout too (not caused by Y5): the page at `forma.localhost:PORT` is not matched by `NO_LIVE_CALLS`, so the new `/event` funnel call goes to the live worker and the browser logs a CORS error. Real users are unaffected (the live origin is allowed). To fix in a later run: make events respect a test origin, or let the test block that URL.
 - `tests/premiumui.mjs` timed out once while other tests ran at the same time; passes alone.
 - WebKit was not installed in this container this run, so `tests/iap.mjs` was checked in Chromium only.
+
+- 2026-12-06 (Lane A): `tests/offline.mjs` and `tests/swupdate.mjs` fail in the cloud job (also before Y6): the app now reaches the live worker's `/event` and its CORS answer allows only the GitHub Pages origin, so the test origin logs a console error. Fix: route `workers.dev` to a clean 503 in those tests like `tests/lib/seed.mjs` does for WebKit.

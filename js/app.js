@@ -9,7 +9,7 @@ import { installStreak } from './streak.js';
 import { installEvents } from './events.js';
 import { Onboarding } from './screens/onboarding.js';
 import { Home } from './screens/home.js';
-import { Nutrition } from './screens/nutrition.js';
+import { lazyScreen, whenIdle } from './lazy.js';
 import { Workouts } from './screens/workouts.js';
 import { Progress } from './screens/progress.js';
 import { Profile } from './screens/profile.js';
@@ -18,6 +18,8 @@ import { ErrorBoundary } from './errors.js';
 import './account.js';
 import { ConflictWatcher } from './screens/accountui.js';
 
+// Nutrition (the food and recipe lists) is fetched the first time it is opened, and quietly when the phone is idle.
+const Nutrition = lazyScreen(() => import('./screens/nutrition.js'), (m) => m.Nutrition);
 const TABS = [
   { id: 'home', label: 'Home', icon: 'home' },
   { id: 'nutrition', label: 'Nutrition', icon: 'bowl' },
@@ -68,6 +70,7 @@ window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('FO
 try { captureSource(store); } catch {}
 try { installStreak(store); } catch {}
 try { installEvents(store); } catch {}
+whenIdle(Nutrition.preload);
 render(html`<${ErrorBoundary}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
 
 // expose for debugging in dev tools

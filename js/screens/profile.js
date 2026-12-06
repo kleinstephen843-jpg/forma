@@ -1,7 +1,7 @@
 // PROFILE: personal info, goals & targets, AI scanner setup, units, backup, reset.
 import { html, useState, useRef, useEffect } from '../lib.js';
 import { PremiumPanel } from './premiumui.js';
-import { AskCard } from './askui.js';
+import { AskCard } from './askcard.js';
 import { AccountPanel } from './accountui.js';
 import { lastError } from '../errors.js';
 import { signedIn } from '../account.js';

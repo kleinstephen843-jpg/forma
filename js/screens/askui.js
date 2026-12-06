@@ -84,13 +84,3 @@ export function AskSheet({ onClose }) {
     ${chat.length > 0 && html`<button class="btn ghost block" style="min-height:48px" onClick=${() => { clearChat(); setChat([]); setErr(null); }}>Clear this chat</button>`}
   </${Sheet}>`;
 }
-
-/** The small card on Home and in Profile. Only members (including free-code holders) see it, and never with an upgrade prompt. */
-export function AskCard() {
-  const s = useStore();
-  const [open, setOpen] = useState(false);
-  if (!isPremium(s)) return null;
-  return html`<button id="ask-card" class="card tint row u-mh48 mt16" style="width:100%;text-align:left;gap:12px;padding:14px 16px;align-items:center" onClick=${() => setOpen(true)}>
-      <span class="u-fs175" aria-hidden="true">✨</span><span class="grow"><b>Ask FORMA</b><div class="small">A kind answer about workouts, food, or restarting</div></span><${Icon} name="right" size=${18} /></button>
-    ${open && html`<${AskSheet} onClose=${() => setOpen(false)} />`}`;
-}

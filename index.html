@@ -41,56 +41,73 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/app.css" />
-  <!-- Fetch every app module in parallel instead of discovering them one import at a time. -->
-  <link rel="modulepreload" href="js/vendor/preact-htm.js" />
+  <!-- Fetch every module the first screen needs in parallel instead of one import at a time. Nutrition, Ask FORMA and the food and recipe lists load afterwards (js/lazy.js); tests/preload.mjs keeps this list exact. -->
   <link rel="modulepreload" href="js/app.js" />
-  <link rel="modulepreload" href="js/errors.js" />
   <link rel="modulepreload" href="js/lib.js" />
-  <link rel="modulepreload" href="js/nav.js" />
+  <link rel="modulepreload" href="js/vendor/preact-htm.js" />
   <link rel="modulepreload" href="js/store.js" />
-  <link rel="modulepreload" href="js/calc.js" />
   <link rel="modulepreload" href="js/ui.js" />
-  <link rel="modulepreload" href="js/charts.js" />
+  <link rel="modulepreload" href="js/premium.js" />
+  <link rel="modulepreload" href="js/premiumuse.js" />
+  <link rel="modulepreload" href="js/calc.js" />
+  <link rel="modulepreload" href="js/config.js" />
+  <link rel="modulepreload" href="js/nav.js" />
+  <link rel="modulepreload" href="js/source.js" />
+  <link rel="modulepreload" href="js/streak.js" />
+  <link rel="modulepreload" href="js/events.js" />
+  <link rel="modulepreload" href="js/screens/onboarding.js" />
+  <link rel="modulepreload" href="js/clean.js" />
+  <link rel="modulepreload" href="js/data/exercises.js" />
+  <link rel="modulepreload" href="js/data/gentle.js" />
+  <link rel="modulepreload" href="js/programs.js" />
+  <link rel="modulepreload" href="js/screens/accountui.js" />
+  <link rel="modulepreload" href="js/account.js" />
+  <link rel="modulepreload" href="js/merge.js" />
+  <link rel="modulepreload" href="js/photosync.js" />
+  <link rel="modulepreload" href="js/photos.js" />
+  <link rel="modulepreload" href="js/screens/home.js" />
+  <link rel="modulepreload" href="js/screens/askcard.js" />
+  <link rel="modulepreload" href="js/lazy.js" />
+  <link rel="modulepreload" href="js/screens/streakui.js" />
+  <link rel="modulepreload" href="js/awake.js" />
+  <link rel="modulepreload" href="js/screens/premiumui.js" />
+  <link rel="modulepreload" href="js/iap.js" />
+  <link rel="modulepreload" href="js/screens/player.js" />
   <link rel="modulepreload" href="js/anatomy.js" />
   <link rel="modulepreload" href="js/demos.js" />
   <link rel="modulepreload" href="js/demo_poses.js" />
-  <link rel="modulepreload" href="js/data/gentle.js" />
-  <link rel="modulepreload" href="js/programs.js" />
-  <link rel="modulepreload" href="js/library.js" />
-  <link rel="modulepreload" href="js/progression.js" />
-  <link rel="modulepreload" href="js/planprogress.js" />
-  <link rel="modulepreload" href="js/milestones.js" />
-  <link rel="modulepreload" href="js/reminders.js" />
-  <link rel="modulepreload" href="js/welcomeback.js" />
-  <link rel="modulepreload" href="js/firstweek.js" />
-  <link rel="modulepreload" href="js/ai.js" />
-  <link rel="modulepreload" href="js/barcode.js" />
-  <link rel="modulepreload" href="js/protein.js" />
-  <link rel="modulepreload" href="js/mealideas.js" />
-  <link rel="modulepreload" href="js/scantrust.js" />
-  <link rel="modulepreload" href="js/photos.js" />
-  <link rel="modulepreload" href="js/config.js" />
-  <link rel="modulepreload" href="js/premium.js" />
-  <link rel="modulepreload" href="js/screens/premiumui.js" />
-  <link rel="modulepreload" href="js/coach.js" />
-  <link rel="modulepreload" href="js/screens/askui.js" />
-  <link rel="modulepreload" href="js/account.js" />
-  <link rel="modulepreload" href="js/screens/accountui.js" />
-  <link rel="modulepreload" href="js/data/exercises.js" />
-  <link rel="modulepreload" href="js/data/foods.js" />
-  <link rel="modulepreload" href="js/data/foods_more.js" />
-  <link rel="modulepreload" href="js/data/foods_extra.js" />
-  <link rel="modulepreload" href="js/screens/onboarding.js" />
-  <link rel="modulepreload" href="js/screens/getplan.js" />
-  <link rel="modulepreload" href="js/screens/programs.js" />
-  <link rel="modulepreload" href="js/screens/basics.js" />
-  <link rel="modulepreload" href="js/screens/home.js" />
-  <link rel="modulepreload" href="js/screens/nutrition.js" />
   <link rel="modulepreload" href="js/screens/workouts.js" />
+  <link rel="modulepreload" href="js/data/why.js" />
+  <link rel="modulepreload" href="js/data/resets.js" />
+  <link rel="modulepreload" href="js/screens/swap.js" />
+  <link rel="modulepreload" href="js/swap.js" />
   <link rel="modulepreload" href="js/screens/planner.js" />
-  <link rel="modulepreload" href="js/screens/player.js" />
+  <link rel="modulepreload" href="js/historyedit.js" />
+  <link rel="modulepreload" href="js/sundayplan.js" />
+  <link rel="modulepreload" href="js/notes.js" />
+  <link rel="modulepreload" href="js/screens/activity.js" />
+  <link rel="modulepreload" href="js/activities.js" />
+  <link rel="modulepreload" href="js/screens/programs.js" />
+  <link rel="modulepreload" href="js/library.js" />
+  <link rel="modulepreload" href="js/screens/basics.js" />
+  <link rel="modulepreload" href="js/progression.js" />
+  <link rel="modulepreload" href="js/screens/getplan.js" />
+  <link rel="modulepreload" href="js/weeknote.js" />
+  <link rel="modulepreload" href="js/adapt.js" />
+  <link rel="modulepreload" href="js/planprogress.js" />
+  <link rel="modulepreload" href="js/reminders.js" />
+  <link rel="modulepreload" href="js/firstweek.js" />
+  <link rel="modulepreload" href="js/today.js" />
+  <link rel="modulepreload" href="js/welcomeback.js" />
   <link rel="modulepreload" href="js/screens/progress.js" />
+  <link rel="modulepreload" href="js/charts.js" />
+  <link rel="modulepreload" href="js/goalweight.js" />
+  <link rel="modulepreload" href="js/ai.js" />
+  <link rel="modulepreload" href="js/milestones.js" />
+  <link rel="modulepreload" href="js/weekcard.js" />
   <link rel="modulepreload" href="js/screens/profile.js" />
+  <link rel="modulepreload" href="js/errors.js" />
+  <link rel="modulepreload" href="js/backup.js" />
 </head>
 <body>
   <main id="app">
