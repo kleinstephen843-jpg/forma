@@ -35,7 +35,9 @@ It then opens full-screen like a normal app and works offline (except the AI sca
 - Profile: units, Gentle mode, sounds, text size, reminders, back up and restore.
 
 ## Where data lives
-- Everything is stored on the phone: `localStorage` for the data and IndexedDB for photos. There's no account and no server.
+- Everything is stored on the phone: `localStorage` for the data and IndexedDB for photos. Without an account there is no server.
+- **Optional account** (hidden until the server has email sending switched on, see `server/SETUP.md` section 6): sign in with a 6-digit emailed code; data is backed up and merged record by record across phones, Premium and the daily streak follow the account, photos stay on the phone until the owner turns photo backup on (`server/PHOTOS_SYNC.md`). `tests/journey.mjs` proves "delete the app, sign back in, everything is there" against the real worker code.
+- **Daily streak** (`js/streak.js`): every calendar day FORMA is opened adds 1; a missed day restarts it at 1 (best is kept). The worker keeps its own record so it survives deleting the app and cannot be grown by moving the phone clock forward.
 - **Profile → Back up & restore** downloads a JSON backup. Photos can be included (optional); Premium access and the API key never are.
 
 ## Tests

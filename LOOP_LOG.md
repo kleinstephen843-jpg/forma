@@ -1,5 +1,20 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, fifth task) — Phase 22 D1 (Phase 22 is now finished)
+- tests/journey.mjs: the whole journey against the real worker code with a fake clock on the phone AND the server (new `h.setDay()` in tests/lib/worker-harness.mjs): finished profile -> account -> meal + workout + walk + free-code Premium -> streak 1 -> "delete the app" (a brand-new browser context) -> sign in with the emailed code -> meal, workout, walk, streak and Premium are all back -> next day streak 2 -> skip a day -> streak 1, best 2 -> account record and a third phone agree. Zero console errors. Chromium only (WebKit is not installed in this container). "Set up" uses a finished profile; the setup screens themselves are covered by smoke and b5 tests.
+- README now describes accounts and the daily streak.
+
+### Honest state (2026-12-06)
+- **Accounts:** built and tested against the real worker code: email-code sign-in, resend/expiry/lockout, merge across phones, safety copy, verified mark, change email, devices and sign out everywhere, new-device email, Premium follows the account, delete account with subscription warning. Invisible in the app until the server reports email sending is on. Phone/SMS exists only as flagged worker code (not recommended at launch, see server/PHONE_VERIFY.md). Photo backup exists but is off.
+- **Streak:** done on the phone, in the account and in the worker. Days earned on the phone before the first sync are trusted.
+- **iOS:** research done (launch/IOS_PUBLISHING.md), Capacitor wrapper prepared in ios/, not built (needs a Mac or cloud Mac, Apple Developer fee). Purchases stay paused.
+- **Not proven:** WebKit/real iPhone runs, real email delivery, real Stripe.
+
+### What the owner must do
+1. Switch accounts on: follow `server/SETUP.md` section 6 (buy a domain, add it to the email service, DNS records, add the secret names listed there, paste `server/worker.js` into the Cloudflare editor and deploy). Redeploying is also needed for the streak, change-email, devices, phone-flag and Ask FORMA worker changes (**NEEDS MANUAL WORKER REDEPLOY**). Then run the 5-minute test in that section.
+2. Start the App Store process: follow `launch/IOS_PUBLISHING.md` part 3 (Apple Developer Program, a Mac or cloud Mac build service, run the commands in `ios/README.md`, TestFlight with Mom, submit). Decide the subscription route (part 2) before submitting.
+3. Run `bash tests/run-webkit.sh` on a Mac or a computer with WebKit installed.
+
 ## Run — 2026-12-06 (UTC, improver, fifteenth firing, fourth task) — Phase 22 C3
 - The streak now belongs to the account. `mergeStreak` in js/streak.js joins two phones' streaks (same day counts once; Wed on one phone + Thu on another = a 2-day run; best = max) and js/merge.js uses it for the whole document. server/worker.js records each sync's day in the phone's stated time zone inside the account, ignores a claimed day that has not happened yet (clock trick), stores the checked streak in the saved copy, and returns the authoritative streak on every pull and push (also the "nothing changed" answer). js/account.js sends its streak and time zone and folds the account's streak in, so deleting the app or a second phone never loses a day. **NEEDS MANUAL WORKER REDEPLOY** (the old worker returns no streak; the phone just keeps its own).
 - Verified: tests/streaksync.mjs (pure rules incl. 2000 random pairs symmetric, real worker harness: clock-forward ignored, new phone gets it back, next-day +1, missed days restart, bad time zones and garbage never crash) and tests/streaksyncui.mjs (two phones, Chromium, zero console errors); fast suite, syncmerge, syncall, streakui pass. WebKit not installed. sw.js v157.

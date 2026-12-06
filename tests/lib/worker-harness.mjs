@@ -29,13 +29,23 @@ export function makeWorker(extra = {}) {
   const sent = [];
   const env = { APP_URL: APP + '/forma/', TOKEN_SECRET: 'test-secret-test-secret-test-secret-1234', MAIL_FROM: 'FORMA <hi@example.test>',
     FORMA_KV: makeKV(), EMAIL: { async send(m) { sent.push(m); } }, ...extra };
+  // h.setDay('2026-12-04') makes the SERVER believe it is that day (noon UTC) while a call runs; h.setDay(null) goes back to real time.
+  let fakeAt = null;
+  const RealDate = Date;
+  let inflight = 0;   // several calls can overlap; the clock is patched while any of them runs
+  async function withClock(fn) {
+    if (fakeAt == null) return fn();
+    if (!inflight++) { const off = fakeAt - RealDate.now(); globalThis.Date = class extends RealDate { constructor(...a) { a.length ? super(...a) : super(RealDate.now() + off); } static now() { return RealDate.now() + off; } }; }
+    try { return await fn(); } finally { if (!--inflight) globalThis.Date = RealDate; }
+  }
+  const setDay = (d) => { fakeAt = d ? RealDate.parse(d + 'T12:00:00Z') : null; };
   async function call(path, body, { ip = '1.1.1.1', origin = APP, raw } = {}) {
     const req = new Request('https://worker.example.test' + path, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: raw ?? JSON.stringify(body || {}) });
-    const res = await worker.fetch(req, env);
+    const res = await withClock(() => worker.fetch(req, env));
     return { status: res.status, body: await res.json().catch(() => null) };
   }
   const lastCode = (email) => { const m = [...sent].reverse().find((x) => x.to === String(email).toLowerCase()); return m ? /(\d{6}) is your/.exec(m.subject)[1] : null; };
-  return { env, call, sent, lastCode, kv: env.FORMA_KV };
+  return { env, call, sent, lastCode, kv: env.FORMA_KV, setDay };
 }
 // Sign in helper: returns { session, ...verify body }
 export async function signIn(h, email, ip) {
