@@ -14,6 +14,7 @@ Newer tokenizers make about 30% more tokens for the same text; the estimates bel
 | Feature | Model | Caps in the worker | Cost per use (est.) | Worst month per member |
 |---|---|---|---|---|
 | **Ask FORMA** (`/ask`) | claude-haiku-5-5 | answer max 500 output tokens, question 400 chars, context and lists trimmed (about 2,000 input tokens at most); **15 a day per member** (`DAILY_ASKS_PER_USER`), **300 a day in total** (`DAILY_ASKS_TOTAL`); refused questions never reach the AI; failed asks are refunded | at most 2,000 x $0.10/1M + 500 x $0.50/1M = **about $0.00045** | 15 x 30 x $0.00045 = **about $0.20** |
+| **Describe a meal** (`/describe`) | claude-haiku-5-5 | answer max 900 output tokens, text 400 chars, at most 40 candidate foods (about 1,500 input tokens); **20 a day per member** (`DAILY_DESCRIBES_PER_USER`), **400 a day in total** (`DAILY_DESCRIBES_TOTAL`); failed calls are refunded | at most 1,500 x $0.10/1M + 900 x $0.50/1M = **about $0.0006** | 20 x 30 x $0.0006 = **about $0.36** |
 | AI meal photo scan (`/scan`) | claude-opus-5-5 (set in the worker as `MODEL`) | 20 a day per member, 400 a day in total, 16,000 output token ceiling | about $0.01 to $0.03 (one photo is roughly 1,500 input tokens; the answer a few hundred output tokens). **Not measured.** | 20 x 30 x $0.02 = up to **about $12** if someone scans 20 a day every day |
 
 ## Honest flag

@@ -138,6 +138,19 @@ export async function askForma(question, context, catalog) {
   }
 }
 
+/** Describe a meal in words. A server that doesn't know /describe yet (404/405) means "coming soon", never an error. */
+export async function describeMeal(text, candidates) {
+  const slim = (candidates || []).map(({ id, name, serving }) => ({ id, name, serving }));
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaDescribeMock) return structuredClone(await window.__formaDescribeMock(text, slim));
+  const p = premium();
+  if (!p?.token) throw new PremiumError('premium_required', 'Describing a meal is part of FORMA Premium.');
+  try { return await call('/describe', { token: p.token, text, candidates: slim }, { timeout: 40000 }); } catch (e) {
+    if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Describing a meal is coming soon. For now, search for the food or scan a photo.');
+    if (e.kind === 'premium_required') refreshStatus({ force: true });
+    throw e;
+  }
+}
+
 // When the app opens or comes back into view, finish any checkout and refresh status.
 function onWake() {
   checkPendingClaim().then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('unfold:premium-unlocked')); });

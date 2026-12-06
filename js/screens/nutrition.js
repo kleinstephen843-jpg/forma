@@ -8,7 +8,8 @@ import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals,
 import { searchFoods, FOODS } from '../data/foods.js';
 import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
 import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
-import { isPremium } from '../premium.js';
+import { isPremium, describeMeal } from '../premium.js';
+import { candidatesFor, itemsFromAnswer, MAX_TEXT } from '../describe.js';
 import { clampNum, cleanText, cleanMacros } from '../clean.js';
 import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
@@ -36,7 +37,7 @@ function addItems(date, meal, items) {
     s.diary[date] ||= emptyDay();
     s.diary[date][meal].push(...items);
     for (const it of items) {
-      if (it.source === 'ai-photo') continue;
+      if (it.source === 'ai-photo' || it.source === 'ai-text') continue;
       s.recentFoods = [{ name: it.name, serving: it.serving, ...it.base }, ...s.recentFoods.filter((r) => r.name !== it.name)].slice(0, 15);
     }
   });
@@ -151,8 +152,8 @@ export function Nutrition({ params = {} }) {
     <div class="card"><${BarChart} unit=" kcal" bars=${week} target=${t.calories} /></div>
 
     ${sheet?.kind === 'add' && html`<${AddFoodSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
-      onScan=${() => setSheet({ kind: 'scan', meal: sheet.meal })} />`}
-    ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
+      onScan=${(mode) => setSheet({ kind: 'scan', meal: sheet.meal, mode: mode === 'text' ? 'text' : 'photo' })} />`}
+    ${sheet?.kind === 'scan' && html`<${ScanSheet} date=${date} meal=${sheet.meal} mode=${sheet.mode} onClose=${() => setSheet(null)}
       onManual=${() => setTimeout(() => setSheet({ kind: 'add', meal: sheet.meal }), 0)} />`}
     ${sheet?.kind === 'fresh' && html`<${FreshSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'lowsalt' && html`<${FreshSheet} lowSalt=${true} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
@@ -195,7 +196,7 @@ function SaveMealSheet({ items, meal, onClose }) {
       st.savedMeals ||= [];
       st.savedMeals.unshift({ id: uid(), name: cleanText(name, 40, `My ${label.toLowerCase()}`), createdAt: Date.now(),
         ...(items.length && items.every((i) => i.ideaId && i.ideaId === items[0].ideaId) ? { ideaId: items[0].ideaId } : {}),
-        items: items.map(({ name, serving, qty, base, source, estimated, portion }) => ({ name, serving, qty, base, source: source === 'ai-photo' ? 'saved-meal' : source, estimated, portion })) });
+        items: items.map(({ name, serving, qty, base, source, estimated, portion }) => ({ name, serving, qty, base, source: source === 'ai-photo' || source === 'ai-text' ? 'saved-meal' : source, estimated, portion })) });
     });
     toast('Meal saved — find it under Add food → Meals'); onClose();
   }
@@ -224,7 +225,7 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
       <button class="u-wl list-item" onClick=${() => onEdit(it)}>
         ${it.photoId ? html`<${PhotoThumb} id=${it.photoId} />` : null}
         <div class="grow"><div class="u-fw5 ellipsis">${it.name}</div>
-          <div class="tiny">${it.qty !== 1 ? `${it.qty} × ` : ''}${it.serving}${it.source === 'ai-photo' ? ' · ' : ''}${it.source === 'ai-photo' && html`<span class="tag peach" style="font-size:10.5px;padding:1px 6px">AI estimate</span>`}</div></div>
+          <div class="tiny">${it.qty !== 1 ? `${it.qty} × ` : ''}${it.serving}${it.source === 'ai-photo' || it.source === 'ai-text' ? ' · ' : ''}${(it.source === 'ai-photo' || it.source === 'ai-text') && html`<span class="tag peach" style="font-size:10.5px;padding:1px 6px">AI estimate</span>`}</div></div>
         <span style="font-weight:600">${r0(it.calories)}</span>
       </button>`)}</div>`}
     ${ideas.map((id) => html`<button class="btn secondary block mt8" style="min-height:48px" aria-label=${'How to make ' + MEAL_IDEAS.find((m) => m.id === id).name} onClick=${() => setRecipe(id)}>👩‍🍳 How to make it</button>`)}
@@ -274,6 +275,11 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">The AI makes an estimate. You check it before it’s saved.</span></span>
       <${Icon} name="right" size=${18} />
     </button>
+    ${isPremium(s) && html`<button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => onScan('text')}>
+      <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="sparkle" /></span>
+      <span class="grow col"><b>Describe your meal</b><span class="tiny">Type or say what you ate. You check it before it’s saved.</span></span>
+      <${Icon} name="right" size=${18} />
+    </button>`}
     <button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => setBarcode(true)}>
       <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="search" /></span>
       <span class="grow col"><b>Scan a barcode</b><span class="tiny">For packaged foods. You can check the numbers before saving.</span></span>
@@ -567,7 +573,7 @@ function EditItemSheet({ date, meal, item, onClose }) {
     const cb = cleanMacros(base), cq = clampNum(qty, 0.1, 50, 2, 1);
     store.update((s) => {
       const d = s.diary[date];
-      const next = { ...item, name: cleanText(name, 80, item.name), qty: cq, base: cb, ...scaleItem(cb, cq), estimated: item.source === 'ai-photo', edited: true };
+      const next = { ...item, name: cleanText(name, 80, item.name), qty: cq, base: cb, ...scaleItem(cb, cq), estimated: item.source === 'ai-photo' || item.source === 'ai-text', edited: true };
       const at = d[meal].findIndex((i) => i.id === item.id);
       if (toMeal === meal && at >= 0) { d[meal][at] = next; return; } // same meal: keep its place in the list
       d[meal] = d[meal].filter((i) => i.id !== item.id);
@@ -580,7 +586,7 @@ function EditItemSheet({ date, meal, item, onClose }) {
     toast('Removed'); onClose();
   }
   return html`<${Sheet} title="Edit food" onClose=${onClose}>
-    ${item.source === 'ai-photo' && html`<${Notice} kind="warn">This was estimated from a photo${item.portion ? ` (${item.portion})` : ''}. Adjust the numbers if you know better.</${Notice}>`}
+    ${(item.source === 'ai-photo' || item.source === 'ai-text') && html`<${Notice} kind="warn">This was estimated from ${item.source === 'ai-text' ? 'your words' : 'a photo'}${item.portion ? ` (${item.portion})` : ''}. Adjust the numbers if you know better.</${Notice}>`}
     <label class="field mt12"><span>Name</span><input class="input" value=${name} onInput=${(e) => setName(e.target.value)} /></label>
     <div class="row between card flat" style="padding:12px 14px;margin-bottom:14px">
       <div><div class="small">Servings of</div><b>${item.serving}</b></div>
@@ -603,7 +609,8 @@ function EditItemSheet({ date, meal, item, onClose }) {
 }
 
 // ---------- AI photo scanner ----------
-function ScanSheet({ date, meal: meal0, onClose, onManual }) {
+function ScanSheet({ date, meal: meal0, onClose, onManual, mode = 'photo' }) {
+  const isText = mode === 'text';
   const s = useStore();
   const [meal, setMeal] = useState(meal0);
   const [photo, setPhoto] = useState(null);       // data URL
@@ -612,6 +619,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
   const [items, setItems] = useState([]);
   const [error, setError] = useState(null);
   const [hint, setHint] = useState('');
+  const [said, setSaid] = useState('');
   const camRef = useRef(), fileRef = useRef();
   const keyOk = isPremium(s);
   const manual = () => { onClose(); onManual?.(); };
@@ -623,6 +631,19 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     try {
       const url = await prepareScanPhoto(file);
       setPhoto(url); setPhase('ready'); setError(null);
+    } catch (err) { setError(err.message); setPhase('error'); }
+  }
+  async function describeIt() {
+    const text = cleanText(said, MAX_TEXT);
+    if (text.length < 3) return;
+    setPhase('analyzing'); setError(null);
+    try {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new Error('You’re offline right now. Describing needs the internet. Your words are still here, or you can add the food by search.');
+      const cands = candidatesFor(text);
+      const r = await describeMeal(text, cands);
+      const its = itemsFromAnswer(r, cands, uid);
+      if (!r.is_food || !its.length) { setError('I couldn’t pick out any foods from that. Try something like “two eggs, toast with butter and a coffee with milk”, or add the food by search.'); setPhase('error'); return; }
+      setResult({ meal_title: 'Here’s what I heard', notes: '', scansLeftToday: r.describesLeftToday }); setItems(its); setPhase('review');
     } catch (err) { setError(err.message); setPhase('error'); }
   }
   async function analyze() {
@@ -651,24 +672,32 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
   }), { calories: 0, protein: 0, carbs: 0, fat: 0 });
 
   async function save() {
-    const photoId = 'meal-' + uid();
-    try { await putPhoto(photoId, await shrinkDataUrl(photo, 240)); } catch {}
+    const photoId = isText ? null : 'meal-' + uid();
+    if (photoId) try { await putPhoto(photoId, await shrinkDataUrl(photo, 240)); } catch {}
     const out = items.map((x) => makeItem(
       { name: x.name, serving: x.portion || '1 portion', calories: x.calories, protein: x.protein, carbs: x.carbs, fat: x.fat },
-      x.scale, { source: 'ai-photo', estimated: true, confidence: x.confidence, portion: x.portion, photoId },
+      x.scale, isText ? (x.matched ? { source: 'database' } : { source: 'ai-text', estimated: true, confidence: x.confidence, portion: x.portion })
+        : { source: 'ai-photo', estimated: true, confidence: x.confidence, portion: x.portion, photoId },
     ));
     addItems(date, meal, out);
     toast(`${out.length} item${out.length > 1 ? 's' : ''} added to ${MEALS.find((m) => m.id === meal).label}`);
     onClose();
   }
 
-  return html`<${Sheet} title="Scan a meal" onClose=${onClose} full>
+  return html`<${Sheet} title=${isText ? 'Describe your meal' : 'Scan a meal'} onClose=${onClose} full>
     <input ref=${camRef} type="file" accept="image/*" capture="environment" hidden onChange=${onFile} />
     <input ref=${fileRef} type="file" accept="image/*" hidden onChange=${onFile} />
 
     ${!keyOk && html`<${Paywall} onManual=${manual} />`}
 
-    ${keyOk && !photo && html`<div class="drop mt12">
+    ${keyOk && isText && (phase === 'pick' || phase === 'error') && html`<div class="mt12">
+      <label class="field"><span>What did you eat?</span>
+        <textarea class="input" rows="4" maxlength=${MAX_TEXT} aria-label="What did you eat?" placeholder="e.g. two eggs, toast with butter and a coffee with milk" value=${said} onInput=${(e) => setSaid(e.target.value)}></textarea></label>
+      <p class="tiny">Tip: tap the microphone on your keyboard to say it instead of typing.</p>
+      <button class="btn block peach mt8" disabled=${cleanText(said, MAX_TEXT).length < 3} onClick=${describeIt}><${Icon} name="sparkle" size=${20} /> Add it up</button>
+    </div>`}
+
+    ${keyOk && !isText && !photo && html`<div class="drop mt12">
       <div style="font-size:2.75rem">📸</div>
       <h3 class="mt8">Snap your plate</h3>
       <p class="small" style="margin:6px 0 18px">Take the photo from above, in good light, with the whole plate in view.</p>
@@ -680,7 +709,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
 
     ${photo && html`<div class="scan-photo mt12"><img src=${photo} alt="Your meal" />${phase === 'analyzing' && html`<div class="scanline"></div>`}</div>`}
 
-    ${phase === 'ready' && html`<div class="mt16">
+    ${!isText && phase === 'ready' && html`<div class="mt16">
       <label class="field"><span>Anything the camera can’t see? (optional)</span>
         <input class="input" placeholder="e.g. cooked in olive oil, 2% milk" value=${hint} onInput=${(e) => setHint(e.target.value)} /></label>
       <button class="btn block peach" disabled=${!keyOk} onClick=${analyze}><${Icon} name="sparkle" size=${20} /> Analyze with AI</button>
@@ -688,13 +717,13 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     </div>`}
 
     ${phase === 'analyzing' && html`<div class="card mt16 row"><div class="spinner dark"></div>
-      <div><b>Identifying foods…</b><div class="small">Estimating portions and nutrition. This usually takes 10–30 seconds — please keep this screen open.</div></div></div>`}
+      <div><b>${isText ? 'Adding it up…' : 'Identifying foods…'}</b><div class="small">${isText ? 'This usually takes a few seconds.' : 'Estimating portions and nutrition. This usually takes 10–30 seconds — please keep this screen open.'}</div></div></div>`}
 
     ${phase === 'error' && html`<div class="mt16">
       <${Notice} kind="err">${error}</${Notice}>
       <div class="grid2 mt12">
-        <button class="btn secondary" onClick=${() => { setPhoto(null); setPhase('pick'); }}>New photo</button>
-        ${photo && keyOk ? html`<button class="btn" onClick=${analyze}>Try again</button>` : html`<button class="btn" onClick=${onClose}>Close</button>`}
+        ${isText ? html`<button class="btn secondary" onClick=${() => setPhase('pick')}>Change my words</button>` : html`<button class="btn secondary" onClick=${() => { setPhoto(null); setPhase('pick'); }}>New photo</button>`}
+        ${isText ? html`<button class="btn" onClick=${describeIt}>Try again</button>` : photo && keyOk ? html`<button class="btn" onClick=${analyze}>Try again</button>` : html`<button class="btn" onClick=${onClose}>Close</button>`}
       </div>
       <button class="btn ghost block mt8" onClick=${manual}>Search or type food instead</button>
     </div>`}
@@ -702,9 +731,9 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
     ${phase === 'review' && html`<div class="mt16">
       <h2>${result.meal_title}</h2>
       ${!s.settings.scanTipSeen && html`<div class="card tint mt8" role="note"><b>First time? A quick tip</b>
-        <p class="small mt8">The AI can be off, so check the portion. Tap a size under each food if it looks like more or less than the photo shows.</p>
+        <p class="small mt8">${isText ? 'I went by your words, so check the portion.' : 'The AI can be off, so check the portion.'} Tap a size under each food if it looks like more or less than the ${isText ? 'amount you had' : 'photo shows'}.</p>
         <button class="u-mh48 btn secondary sm mt8" onClick=${() => store.update((d) => { d.settings.scanTipSeen = true; })}>Got it</button></div>`}
-      <${Notice} kind="warn"><b>These are AI estimates, not exact values.</b> Photos can’t show hidden oils, sauces or exact amounts. Check each item and adjust the portion or numbers before saving.</${Notice}>
+      <${Notice} kind="warn"><b>These are estimates, not exact values.</b> ${isText ? 'I went by your words, so check each amount.' : 'Photos can’t show hidden oils, sauces or exact amounts.'} Adjust the portion or numbers before saving.</${Notice}>
       ${result.notes && html`<p class="small mt8">${result.notes}</p>`}
       ${items.map((x) => html`<${ScanItem} x=${x} onChange=${(p) => upd(x.key, p)} onRemove=${() => setItems((xs) => xs.filter((y) => y.key !== x.key))} />`)}
       <button class="btn secondary block mt12" onClick=${() => setItems((xs) => [...xs, { key: uid(), name: 'Other item', portion: '1 portion', grams: 0, calories: 0, protein: 0, carbs: 0, fat: 0, confidence: 'low', scale: 1, editing: true }])}>
@@ -717,7 +746,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual }) {
       <div class="small mt16" style="font-weight:600;margin-bottom:6px">Add to</div>
       <div class="chips">${MEALS.map((m) => html`<button class=${'chip sm' + (meal === m.id ? ' on' : '')} onClick=${() => setMeal(m.id)}>${m.label}</button>`)}</div>
       <button class="btn block mt16" disabled=${!items.length} onClick=${save}><${Icon} name="check" size=${18} /> Add to diary</button>
-      <p class="tiny center mt8">Estimated by Claude AI${result.scansLeftToday != null ? ` · ${result.scansLeftToday} scans left today` : ''}</p>
+      <p class="tiny center mt8">Estimated by Claude AI${result.scansLeftToday != null ? ` · ${result.scansLeftToday} ${isText ? 'meals' : 'scans'} left today` : ''}</p>
     </div>`}
   </${Sheet}>`;
 }
