@@ -1,9 +1,9 @@
-// Phase 23 R2 + R3: all 30 recipes carry the full in-depth shape and verified videos; recipes without a video are in NEEDS_VIDEO.md.
-import { readFileSync } from 'node:fs';
+// Phase 23 R2 + R3: all 30 recipes carry the full in-depth shape; 28 have a verified YouTube video and s3, s6 have our own short video file.
+import { readFileSync, existsSync } from 'node:fs';
 import { RECIPES, recipeVideo } from '../js/data/recipes.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const ids = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 's1', 's2', 's3', 's4', 's5', 's6'];
-const noVideo = ['s3', 's6']; // no suitable YouTube video found: scripts are in media/NEEDS_VIDEO.md
+const fileVideo = ['s3', 's6']; // no suitable YouTube video: our own short AI-presenter clips in media/recipes/
 const needs = readFileSync(new URL('../media/NEEDS_VIDEO.md', import.meta.url), 'utf8');
 let withVideo = 0;
 for (const id of ids) {
@@ -13,7 +13,8 @@ for (const id of ids) {
   ok(r.mistakes.every((m) => m.wrong && m.fix), id + ' mistakes have a fix');
   ok(r.keep.length > 30, id + ' says how to keep it');
   const v = r.video;
-  if (v && typeof v === 'object') { withVideo++; ok(/^[A-Za-z0-9_-]{11}$/.test(v.id) && v.title && v.channel, id + ' video fields'); ok(recipeVideo({ id, name: 'x' }).kind === 'video', id + ' plays as a video link'); ok(!needs.includes('## ' + id + ':'), id + ' has a video so it is not in NEEDS_VIDEO'); }
+  if (fileVideo.includes(id)) { ok(v && v.file === 'media/recipes/' + id + '.mp4' && existsSync(new URL('../' + v.file, import.meta.url)), id + ' has its own video file'); ok(recipeVideo({ id, name: 'x' }).kind === 'file', id + ' plays as a file'); ok(!needs.includes('## ' + id + ':'), id + ' is no longer waiting in NEEDS_VIDEO'); }
+  else if (v && typeof v === 'object') {withVideo++; ok(/^[A-Za-z0-9_-]{11}$/.test(v.id) && v.title && v.channel, id + ' video fields'); ok(recipeVideo({ id, name: 'x' }).kind === 'video', id + ' plays as a video link'); ok(!needs.includes('## ' + id + ':'), id + ' has a video so it is not in NEEDS_VIDEO'); }
   else ok(needs.includes('## ' + id + ':'), id + ' has no video so it is in NEEDS_VIDEO with a script');
   const text = [...r.steps, r.keep, ...r.before, ...r.mistakes.map((m) => m.fix)].join(' ');
   const needText = r.need.join(' ');
@@ -24,7 +25,6 @@ for (const id of ids) {
   if (/salmon|cod/i.test(needText) && /raw/i.test(r.amounts.join(' '))) ok(/145/.test(text), id + ' states the 145°F fish rule');
   ok(!/lose weight|burn fat|cure|detox/i.test(JSON.stringify(r)), id + ' no health claims');
 }
-ok(withVideo === ids.length - noVideo.length, 'every recipe except the scripted ones has a verified video, got ' + withVideo);
-for (const id of noVideo) ok(!(RECIPES[id].video && typeof RECIPES[id].video === 'object'), id + ' has no video object');
+ok(withVideo === ids.length - fileVideo.length, 'every other recipe has a verified YouTube video, got ' + withVideo);
 const seen = new Set(); for (const id of ids) { const v = RECIPES[id].video; if (v && v.id && id !== 's4') { ok(!seen.has(v.id), id + ' video id is not reused'); seen.add(v.id); } }
 console.log(bad ? bad + ' FAILED' : 'deeprecipes OK'); process.exit(bad ? 1 : 0);

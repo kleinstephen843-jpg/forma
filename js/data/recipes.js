@@ -78,13 +78,13 @@ export const RECIPES = {
     steps: ['Unwrap the cheese.', 'Put it on a plate with the crackers.'] },
   s3: { time: '1 min, no cooking', need: ['1 small tub plain Greek yogurt', 'A small handful of almonds'],
     steps: ['Open the yogurt or spoon it into a bowl.', 'Sprinkle the almonds on top.'],
-    tip: 'A few berries or a teaspoon of honey make it sweeter.' },
+    tip: 'A few berries or a teaspoon of honey make it sweeter.', video: { file: 'media/recipes/s3.mp4' } },
   s4: { time: '15 min (make extra for the week)', need: ['2 eggs', '1 apple', 'A small pot'],
     steps: ['Put the eggs in a small pot and cover with cold water.', 'Bring to a boil on high heat. Turn the heat off, put a lid on and wait 10 minutes.', 'Run cold water over the eggs for a minute, then peel.', 'Eat with the apple. Extra boiled eggs keep in the fridge for up to a week in their shells.'] },
   s5: { time: '3 min', need: ['1 cup frozen shelled edamame', 'A pinch of sea salt', 'A microwave-safe bowl'],
     steps: ['Put the edamame in a bowl with 1 tablespoon of water.', 'Cover with a plate and microwave for 2 minutes.', 'Carefully pour off the water (it is hot), sprinkle with salt and stir.'] },
   s6: { time: '1 min, no cooking', need: ['1 ready-made protein shake', '1 banana'],
-    steps: ['Shake the bottle well and open it.', 'Peel the banana and enjoy both.'] },
+    steps: ['Shake the bottle well and open it.', 'Peel the banana and enjoy both.'], video: { file: 'media/recipes/s6.mp4' } },
 };
 // The in-depth layer (amounts, before, swaps, mistakes, keep, verified videos) for recipes that have one.
 for (const id of Object.keys(DEEP)) Object.assign(RECIPES[id], DEEP[id]);
