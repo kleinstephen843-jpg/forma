@@ -55,6 +55,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--peach);outline-offset
 </section>
 <a class="btn" id="start" href="./">Start your free plan</a>
 <p class="note">Takes about two minutes. Your answers stay on your phone.</p>
+<p class="note" id="codenote" hidden></p>
 
 <h2>Made to feel kind</h2>
 <div class="card"><h3>Workouts that fit you</h3><p>Tell us what you want and what to go easy on. You get a gentle 4-week start with demos for every move and easier versions when you need them.</p></div>
@@ -84,7 +85,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--peach);outline-offset
 <script>
 // A creator's link like welcome.html?code=LAUNCH carries the code into the app (the app fills the code box; it never applies it by itself).
 (function(){try{var c=(new URLSearchParams(location.search).get('code')||'').trim().toUpperCase();if(!/^[A-Z0-9]{3,20}$/.test(c))return;
-document.querySelectorAll('a[href="./"]').forEach(function(a){a.setAttribute('href','./?code='+c);});}catch(e){}})();
+document.querySelectorAll('a[href="./"]').forEach(function(a){a.setAttribute('href','./?code='+c);});
+var n=document.getElementById('codenote');if(n){n.textContent='Your code '+c+' will be waiting for you inside. You choose whether to use it.';n.hidden=false;}}catch(e){}})();
 </script>
 </body>
 </html>
