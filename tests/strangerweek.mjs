@@ -57,6 +57,8 @@ t = await home(5); t = await home(6);
 // ---- Day 8: Monday recap of the week she just had
 t = await home(7);
 ok(/Last week/i.test(t), 'day 8: Monday recap is shown');
+ok(t.indexOf('Last week') < t.indexOf('Today’s nutrition'), 'day 8: the recap is near the top, above Today’s nutrition (QA S2)');
+ok(!/Your first week|A lovely first week/.test(t), 'day 8: one helper card only (recap, not the first-week card too)');
 ok(/2 workouts/.test(t), 'day 8: recap says 2 workouts (she did 2)');
 ok(!/\b0 (workouts|walks)\b/.test(t), 'day 8: recap never says "0 workouts"');
 ok(!/steps/i.test(t), 'day 8: no steps line on the web');

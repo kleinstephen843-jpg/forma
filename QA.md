@@ -208,8 +208,8 @@ Method: a brand-new profile with every first-time hint still showing, 390x844, i
 | # | What a new person sees | Status | Who |
 |---|---|---|---|
 | S1 | **Day 1 Home offered two different "Start workout" buttons** ("Week 1 · Full Body A" from the plan, and "Full Body Starter" from sign-up). | **Fixed**: while the plan card is showing, the sign-up starter is not listed again; the test checks there is one Start button. | Lane A |
-| S2 | Monday recap ("Last week, nicely done") is the last card on Home, below "This week". She must scroll a long way on the one morning it matters. | Open: consider showing it under the streak chip on Monday to Wednesday. Not changed, it needs a design call. | Lane A |
-| S3 | Two different "days in a row" numbers on Home: the chip says "5 days" (days she opened the app) while the "You showed up" card says "2 days in a row" (days she logged something). Both are true, and look like a mistake side by side. | Open: reword the card to "You showed up N days this week" without "in a row". | Lane A |
+| S2 | Monday recap ("Last week, nicely done") is the last card on Home, below "This week". She must scroll a long way on the one morning it matters. | **Fixed (N1)**: on recap mornings the recap sits right under the streak chip and the first-week card steps aside. | Lane A |
+| S3 | Two different "days in a row" numbers on Home: the chip says "5 days" (days she opened the app) while the "You showed up" card says "2 days in a row" (days she logged something). Both are true, and look like a mistake side by side. | **Fixed**: the card no longer says "in a row". | Lane A |
 | S4 | The skipped day (day 3) comes back kindly: "New streak, day 1. Your best is 2 days." No scolding words (test checks). | OK | |
 | S5 | Monday recap says nothing empty or untrue for a week with 2 workouts (no "0 workouts", no steps line on the web). | OK | |
 | S6 | Not checked: cooking a recipe through the recipe screen (logged as a diary item in the test), and the real workout player (history entries were written directly). The player and recipes have their own tests. | Not covered | Lane B for recipes |

@@ -46,7 +46,8 @@ export function Home() {
   // Only ONE helper card at a time, so the main actions are never pushed below the fold.
   const showStarter = s.settings.starterDefaults && !s.settings.starterHintHidden;
   const showFirstMeal = !showStarter && loggedDays(s) === 0 && s.history.length === 0 && !s.settings.firstMealHintHidden;
-  const fw = !showFirstMeal && !showStarter && (loggedDays(s) > 0 || s.history.length > 0 || s.settings.firstMealHintHidden) ? firstWeek(s) : null;
+  const recapShown = !!recapNow(s);   // on recap mornings the recap is the one helper card
+  const fw = !recapShown && !showFirstMeal && !showStarter && (loggedDays(s) > 0 || s.history.length > 0 || s.settings.firstMealHintHidden) ? firstWeek(s) : null;
   const sp = !showFirstMeal && !showStarter && !fw ? sundayPlan(s) : null;
   const showGetPlan = !showFirstMeal && !showStarter && !fw && !sp && s.profile && !s.plan && !s.settings.planCardHidden;
   const acct = useAccount();
@@ -69,6 +70,7 @@ export function Home() {
     <${AdaptCard} />
     <${TrialNote} />
     <${PremiumTour} />
+    <${Recap} s=${s} />
 
     ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
       <div class="u-aifs row"><span class="u-fs175">🌿</span>
@@ -240,7 +242,6 @@ export function Home() {
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days logged</div></div></div>
     </div>
-    <${Recap} s=${s} />
     <${ShowedUp} s=${s} wk=${wk} />
     <${AskCard} />
     ${needsBackup(s) && html`<div class="u-p14 card peach mt16 row">
@@ -322,10 +323,14 @@ function AdaptCard() {
 }
 
 /** Monday recap of last week. Shows Mon-Wed until she taps "Got it". Always kind, never a scorecard. */
-function Recap({ s }) {
+function recapNow(s) {
   const now = new Date(), dow = (now.getDay() + 6) % 7; // Mon=0
   const r = dow <= 2 ? weeklyRecap(s, now) : null;
-  if (!r || s.settings.recapSeen === r.weekStart) return null;
+  return r && s.settings.recapSeen !== r.weekStart ? r : null;
+}
+function Recap({ s }) {
+  const r = recapNow(s);
+  if (!r) return null;
   const units = s.profile.units;
   const line = (icon, text) => html`<div class="row" style="gap:10px;padding:4px 0"><span aria-hidden="true">${icon}</span><span>${text}</span></div>`;
   return html`<div class="u-p16 card tint mt12">
