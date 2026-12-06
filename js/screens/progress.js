@@ -11,6 +11,9 @@ import {
   strengthHighlights, photoPair, sinceStarted, bestWeek,
 } from '../calc.js';
 import { goalSentence, validGoalKg } from '../goalweight.js';
+// LB4 W9: the range buttons say "1 month", not "1M". The short form is kept only where the words cannot fit (very large text, or a narrow phone with large text).
+const rangeOptions = () => { let short = false; try { short = parseFloat(getComputedStyle(document.documentElement).fontSize) * 20 > innerWidth; } catch {}
+  return [{ id: '30', label: short ? '1M' : '1 month' }, { id: '90', label: short ? '3M' : '3 months' }, { id: '365', label: short ? '1Y' : '1 year' }, { id: 'all', label: 'All' }]; };
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { queuePhotoDelete } from '../photosync.js';
 import { account } from '../account.js';
@@ -102,7 +105,7 @@ export function Progress({ params = {} }) {
           <div class="tiny mt8">${last ? `Last logged ${fmtDate(last.date)}` : 'No entries yet'}</div></div>
         ${weights.length > 1 && html`<span class=${'tag ' + (change <= 0 ? '' : 'peach')}>${change > 0 ? '+' : ''}${round1(change)} ${wUnit(units)} since ${fmtShort(first.date)}</span>`}
       </div>
-      <div class="mt12"><${Seg} value=${range} onChange=${setRange} options=${[{ id: '30', label: '1M' }, { id: '90', label: '3M' }, { id: '365', label: '1Y' }, { id: 'all', label: 'All' }]} /></div>
+      <div class="mt12"><${Seg} value=${range} onChange=${setRange} options=${rangeOptions()} /></div>
       <div class="mt12">${wShown.length >= 2
         ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} target=${goalOn ? weightOut(s.profile.goalKg, units) : null} />`
         : html`<${Empty} action="Log my weight" onAction=${() => setSheet('weight')}>Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.<//>`}</div>

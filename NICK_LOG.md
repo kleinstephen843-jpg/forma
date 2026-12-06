@@ -2,6 +2,24 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 00:14 UTC - Run summary (scheduled run, started 23:32 UTC)
+- **Finished and pushed:** R11 part 1 (every recipe's time, amounts and steps read as a beginner, about 25 fixes, a new test that keeps them) and one more LB4 walk-through fix (W9). Details in the two entries below. The app is at forma-v203.
+- **R11 and LB4 are NOT checked off yet.** What is left for each is written in `ROADMAP.md` and below.
+- **Checked:** screenshots in light, dark and 160% text; `bash tests/run-fast.sh` printed FAST PASS twice (with the meal tests, then with the walk-through test); the lunch, dinner, meal ideas and cook-twice tests pass. One expected clash on the version number in `sw.js` with Lane A's push, settled by the usual rule (one higher than both).
+- **Not done:** LB6 (the slow full suite) was not started. LB5 is still blocked (see the 19:10 entry on 6 December).
+- **Next run:** R11 part 2 (read the "before you start", swaps, mistakes and keeping lines of all 94), then LB4: W6 (protein shown twice on Home), the setup quiz, the sheets and the workout player, then LB6.
+- **Needs a human:**
+  1. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+  2. Videos: someone on a normal computer runs `node tools/check-videos.mjs` (the cloud runner cannot reach YouTube), and nobody has watched the 94 chosen videos yet.
+  3. Recipe text is 225 KB of its 250 KB allowance, so new recipe batches wait until recipes load on demand. I plan to do that as part of R11 unless told otherwise.
+
+## 2026-12-07 00:12 UTC - LB4 part 2 (continued): W9, the weight range buttons use words
+- On Progress, the buttons above the weight chart read "1M 3M 1Y All". They now read "1 month", "3 months", "1 year", "All".
+- Where the words cannot fit on one line (text size 130% and above, or a 320 px wide phone) the short form stays, the same way the chart numbers work.
+- Files: `js/screens/progress.js`, `tests/lb4.mjs` (new W9 check in light, dark and 160% text), `QA.md` row W9, `ROADMAP.md`, `sw.js` VERSION forma-v203. No stored data changed.
+- **Checked:** measured at 320, 390 and 430 px wide and at 100%, 130% and 160% text: one line everywhere, no sideways scroll, buttons 48 px tall; looked at the screenshots; `node tests/lb4.mjs` passes; `bash tests/run-fast.sh` printed FAST PASS.
+- **Still to walk for LB4:** W6, the setup quiz, the sheets and the workout player.
+
 ## 2026-12-06 23:55 UTC - Phase 23 R11 part 1: every recipe's steps read as a beginner
 **Task:** recipe quality pass. This run read the cooking time, the exact amounts and every step of all 94 recipes, and compared "what you need" with the exact amounts for the first 30. R11 is NOT checked off yet (see "Still to do").
 

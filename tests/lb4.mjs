@@ -38,6 +38,10 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByRole('button', { name: /^Home/ }).last().tap(); await p.waitForTimeout(400);
   ok(await p.getByText('Take a photo, get an estimate').count() === 1 && await p.getByText('→').count() === 0, 'W7 Scan a meal line uses words, no arrow');
   if (shots) { await p.getByText('Take a photo, get an estimate').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/w7-${dark ? 'dark' : 'light'}-${zoom}.png` }); }
+  // W9: the weight range buttons use words ("1 month"); the short form stays only where words cannot fit on one line.
+  await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(400);
+  const w9 = await p.evaluate(() => { const el = [...document.querySelectorAll('.seg')].find((x) => /All/.test(x.innerText)); return el ? { labels: [...el.children].map((c) => c.innerText.trim()).join(), tall: [...el.children].some((c) => c.getBoundingClientRect().height > 56) } : null; });
+  ok(w9 && w9.labels === (zoom === 1 ? '1 month,3 months,1 year,All' : '1M,3M,1Y,All') && !w9.tall, 'W9 range buttons: ' + JSON.stringify(w9));
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
   await p.context().close();
 }
