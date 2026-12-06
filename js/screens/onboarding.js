@@ -7,6 +7,7 @@ import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '..
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
 import { buildProgram } from '../programs.js';
 import { SignInSheet, useAccountsEnabled } from './accountui.js';
+import { signedIn } from '../account.js';
 
 export const EQUIP_OPTIONS = [
   { id: 'none', label: 'Just my body', emoji: '🧘' },
@@ -238,6 +239,10 @@ export function Onboarding() {
           ${w1.workouts.map((wk, i) => html`<div class="card mt8"><b>${wk.name}</b>
             <div class="u-mt4 small">${wk.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
             <div class="tiny" style="margin-top:6px">${wk.exercises.length} moves · about ${prog.minutes} min${f.workoutDays[i] != null ? ' · ' + DOW[[...f.workoutDays].sort()[i]] : ''}</div></div>`)}
+          ${accountsOn && html`<div class="card tint mt12" id="setup-account"><b>Keep your progress safe</b>
+            <div class="small u-mt4">${signedIn() ? 'Your free account is ready. ✓' : 'Create your free account so your information is always there, even on a new phone.'}</div>
+            ${!signedIn() && html`<button class="btn secondary block mt8 u-mh48" onClick=${() => setSignIn(true)}>Create my free account</button>
+            <div class="tiny center mt8">Not now is fine: tap “Start using FORMA” below. You can do it later in Profile.</div>`}</div>`}
           <div class="card mt12"><div class="small"><b>${t.calories.toLocaleString()} calories</b> a day is your starting point, based on your body and goal.</div>
             <div class="small" style="margin-top:8px"><b>${t.protein} g protein</b> a day helps you keep and build strength.</div></div>`;
       },

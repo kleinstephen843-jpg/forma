@@ -1,5 +1,6 @@
 // HOME: today at a glance — calories, macros, today's workout, this week.
 import { html } from '../lib.js';
+import { BackupHomeCard, useAccount } from './accountui.js';
 import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
 import { Icon, Ring, CountUp, MacroBar, InfoTip, toast } from '../ui.js';
@@ -39,6 +40,8 @@ export function Home() {
   const fw = !showFirstMeal && !showStarter && (loggedDays(s) > 0 || s.history.length > 0 || s.settings.firstMealHintHidden) ? firstWeek(s) : null;
   const sp = !showFirstMeal && !showStarter && !fw ? sundayPlan(s) : null;
   const showGetPlan = !showFirstMeal && !showStarter && !fw && !sp && s.profile && !s.plan && !s.settings.planCardHidden;
+  const acct = useAccount();
+  const showBackup = !acct?.session && !showFirstMeal && !showStarter && !fw && !sp && !showGetPlan && s.profile && !s.settings.accountCardHidden && (loggedDays(s) > 0 || s.history.length > 0);
   const units = s.profile.units;
   const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
   const wk = startOfWeek(new Date());
@@ -102,6 +105,7 @@ export function Home() {
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.planCardHidden = true; })}>Not now</button>
       </div>
     </div>`}
+    ${showBackup && html`<${BackupHomeCard} onHide=${() => store.update((d) => { d.settings.accountCardHidden = true; })} />`}
     ${planOpen && html`<${PlanSheet} onClose=${() => setPlanOpen(false)} />`}
     ${actOpen && html`<${ActivitySheet} onClose=${() => setActOpen(false)} />`}
 
