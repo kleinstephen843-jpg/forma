@@ -1102,3 +1102,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Research (read 2026-12-06): Capgo plugin GitHub page (StoreKit 2, major follows Capacitor, 7.x "on demand", MPL-2.0, `jwsRepresentation`), Capawesome page (paid plan, Capacitor 8 only). 7.x return fields: not confirmed.
 - Verified (Chromium only: WebKit not installed this run): `tests/iap.mjs` (real worker + fake Apple + mocked plugin: web, switch off, buy, cancel, failure, no signed data, restore, restore with nothing; zero console errors; screenshots light and dark looked at). 
 - Next: Y6 speed pass. Owner items: none.
+- End of run: ~45 minutes used, stopped before Y6 (next run). Full suite not run this run (fast suite only; premiumui and offline flakes noted in QA.md).
