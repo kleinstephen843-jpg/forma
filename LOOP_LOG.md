@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, sixteenth firing) — Phase 24 W2b (Ask FORMA screen)
+- Added `js/coach.js`, `js/screens/askui.js`: Ask FORMA sheet (3 starter questions, type or keyboard dictation, answer bubbles with 48px links to the exact exercise / recipe / program, questions-left line, disclaimer, 'This chat stays on your phone', Clear chat). Card at the bottom of Home (nutrition stays above the fold) and under Premium in Profile; only members and free-code holders see it, no upgrade wording; free users see nothing. Old worker (404) shows 'coming soon' and keeps her typed question. `askForma()` in premium.js. sw.js v158.
+- Verified: new `tests/askui.mjs` (free vs member, links only for real ids, chat not in saved data, refusal bubble, 404 path, dark and 160% text no sideways scroll, zero console errors) plus homestack, premiumui, premiumdoc, offline, smoke. Looked at light, dark, 160% screenshots. **NEEDS MANUAL WORKER REDEPLOY** for /ask to go live.
+- Next: W3 (describe it and it is logged). Owner: redeploy the worker.
+
 - (end of run, 2026-12-06 ~03:36 UTC) Full suite `tests/run-all.sh` not finished (7 of 101 passed, none failed when last checked). Phase 22 is finished. Next run starts Phase 24 at W2b (the Ask FORMA screen).
 
 ## Run — 2026-12-06 (UTC, improver, fifteenth firing, fifth task) — Phase 22 D1 (Phase 22 is now finished)

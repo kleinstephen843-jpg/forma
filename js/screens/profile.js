@@ -1,6 +1,7 @@
 // PROFILE: personal info, goals & targets, AI scanner setup, units, backup, reset.
 import { html, useState, useRef, useEffect } from '../lib.js';
 import { PremiumPanel } from './premiumui.js';
+import { AskCard } from './askui.js';
 import { AccountPanel } from './accountui.js';
 import { lastError } from '../errors.js';
 import { signedIn } from '../account.js';
@@ -60,6 +61,7 @@ export function Profile({ params = {} }) {
 
     <div class="section-title" id="premium"><h2>Premium</h2></div>
     <${PremiumPanel} />
+    <${AskCard} />
 
     <div class="section-title"><h2>Settings</h2></div>
     <div class="card" style="padding:4px 16px">

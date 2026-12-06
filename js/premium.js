@@ -34,7 +34,7 @@ async function call(path, body, { timeout = 30000 } = {}) {
     const fallback = res.status === 413 ? 'That photo is too large. Try a different one.'
       : res.status >= 500 ? 'FORMA’s server had a hiccup. Please try again in a minute.'
       : 'That didn’t work this time. Please try again.';
-    throw new PremiumError(data.error || 'server', data.message || fallback);
+    const err = new PremiumError(data.error || 'server', data.message || fallback); err.status = res.status; throw err;
   }
   return data;
 }
@@ -121,6 +121,18 @@ export async function scanMeal(dataUrl, hint) {
       throw e;
     }
   } catch (e) {
+    if (e.kind === 'premium_required') refreshStatus({ force: true });
+    throw e;
+  }
+}
+
+/** Ask FORMA: one question to the coach. A server that doesn't know /ask yet (404/405) means "coming soon", never an error. */
+export async function askForma(question, context, catalog) {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaAskMock) return structuredClone(await window.__formaAskMock(question));
+  const p = premium();
+  if (!p?.token) throw new PremiumError('premium_required', 'Ask FORMA is part of FORMA Premium.');
+  try { return await call('/ask', { token: p.token, question, context, catalog }, { timeout: 40000 }); } catch (e) {
+    if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Ask FORMA is coming soon. We’ll let you know here when it’s ready.');
     if (e.kind === 'premium_required') refreshStatus({ force: true });
     throw e;
   }

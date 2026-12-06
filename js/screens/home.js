@@ -9,6 +9,7 @@ import {
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
+import { AskCard } from './askui.js';
 import { StreakChip } from './streakui.js';
 import { startWorkout } from './player.js';
 import { PlanSheet } from './getplan.js';
@@ -227,6 +228,7 @@ export function Home() {
     </div>
     <${Recap} s=${s} />
     <${ShowedUp} s=${s} wk=${wk} />
+    <${AskCard} />
     ${needsBackup(s) && html`<div class="u-p14 card peach mt16 row">
       <span class="u-fs15">💾</span>
       <div class="grow"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
