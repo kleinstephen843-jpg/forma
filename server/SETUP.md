@@ -49,17 +49,42 @@ Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.
 - **Costs:** each scan costs about 1–3¢ of Anthropic credit. At $8/month, a member scanning 3 meals a day costs you about $1–3 a month, so heavy scanners leave a thin margin.
 
-## 6. Turn on accounts (email-code sign-in + backup/sync)
-The app already has sign-in built in. It stays hidden ("Accounts are coming soon") until the server can send email.
-Every email service needs a **domain you own**; plain Gmail addresses can't be used as the sender.
-1. **Buy a domain** (about $10–15/year), e.g. at Cloudflare → Domain Registration. Keep the app itself on its current address; the domain is only for sending email. (Moving the app to a new address would leave each phone's data behind.)
-2. Sign up at **resend.com** (free: 3,000 emails/month, 100/day). Add your domain and copy the DNS records it gives you into Cloudflare DNS, then wait for "Verified".
-3. In Resend, create an API key with "Sending access".
-4. Cloudflare → Workers → **forma-premium** → Settings → Variables and Secrets:
-   - `RESEND_API_KEY` (Secret): the key from step 3
-   - `MAIL_FROM` (Text): `FORMA <hello@yourdomain.com>`
-5. Paste the latest `server/worker.js` into the Worker editor and Deploy.
-6. Test: on the app, Profile → Account → Sign in or create account.
+## 6. Turn on accounts (email-code sign-in + backup/sync): the owner's checklist
+The app already has sign-in built in. It stays hidden until the server can send email, so nothing changes for anyone until you finish this list. Allow about 45 minutes, mostly waiting for DNS. Prices below were read from the official pages on 2026-12-06 and can change; recheck before paying.
+
+**Why a domain:** every email service needs a domain you own to send from; a plain Gmail address cannot be the sender. The domain is only for email. Keep the app on its current address (moving it would leave each phone's data behind).
+
+**Which email service (recommended: Resend)**
+| Service | Free plan | Next step up | Notes |
+|---|---|---|---|
+| **Resend** (recommended) | 3,000 emails/month, 100/day, 3 domains (resend.com/pricing, read 2026-12-06) | Pro $20/month, 50,000 emails | Simplest. FORMA's worker already speaks to it. Needs only two settings. |
+| Cloudflare Email Service | Beta. On the Workers Free plan it only sends to addresses you verified in your own account, so it cannot email customers; sending to anyone needs Workers Paid ($5/month) (developers.cloudflare.com/email-service, read 2026-12-06; its prices were not shown, so not confirmed) | not confirmed | Everything stays inside Cloudflare. The worker supports it through a binding named `EMAIL`. Pick this only if you move to Workers Paid anyway. |
+| Brevo | not confirmed (pricing page would not load) | not confirmed | Not wired into the worker; would need new code. Skip for now. |
+
+100 emails a day is about 100 sign-ins a day (one code each). Past that, move to Resend Pro.
+
+**Steps**
+1. **Buy a domain** (about $10-15/year), e.g. Cloudflare dashboard → Domain Registration. Any name works, e.g. `formafit.app`.
+2. **Sign up at resend.com** (free). Domains → Add Domain → enter your domain.
+3. **Add the DNS records** Resend shows you (usually 1 TXT for SPF, 1 TXT for DKIM, 1 MX) in Cloudflare → your domain → DNS → Records. Set Proxy to "DNS only" (grey cloud). Wait until Resend says **Verified** (minutes to a few hours).
+4. In Resend → API Keys → create a key with **Sending access** only. Copy it once.
+5. Cloudflare → Workers & Pages → **forma-premium** → Settings → Variables and Secrets. Add:
+   | Name | Type | Value |
+   |---|---|---|
+   | `RESEND_API_KEY` | Secret | the key from step 4 |
+   | `MAIL_FROM` | Text | `FORMA <hello@yourdomain.com>` (the domain from step 1) |
+6. **Deploy the latest worker:** Edit code → replace everything with the current `server/worker.js` → Deploy. (Accounts, devices, change email, Premium on the account and the daily streak all need this newest file; the old worker keeps working but hides sign-in.)
+7. **The 5-minute test** (use your own email):
+   1. Open `https://<your-worker>.workers.dev/auth/config` in a browser. It should say `"enabled":true`. If it says false, a secret name is misspelled or the deploy did not save.
+   2. Open FORMA in a fresh private window → Profile → Account → Create account. A 6-digit code should arrive within a minute (check spam the first time).
+   3. Enter it. Profile should say "Signed in as … · Everything is backed up".
+   4. Log a meal, then open FORMA in a second browser or on a second phone, sign in with the same email, and see the meal.
+   5. Profile → Signed-in devices should list both. Try "Sign out everywhere" on one.
+8. Optional later: `PHOTOS_ENABLED` and `PHONE_VERIFY_ENABLED` are separate switches with their own notes (`server/PHOTOS_SYNC.md`, `server/PHONE_VERIFY.md`). Leave them off for launch.
+
+**To turn accounts off again:** delete `MAIL_FROM` (or `RESEND_API_KEY`) in Variables and Secrets. Within a minute `/auth/config` says `enabled:false` and sign-in disappears from the app. Nothing is deleted: saved accounts stay in KV and come back when you add the setting again. Everyone's data also stays on their own phone.
+
+**What happens to Mom's data:** she opens FORMA as usual and everything is still there. When she chooses "Back up your progress to your account" she types her email, then the 6-digit code. Her phone's data is copied up to her account. Nothing is moved off her phone and nothing is lost or reset. If she later gets a new phone or deletes the app, she signs in with the same email and it all comes back. If she never signs in, nothing changes.
 
 Notes:
 - Synced data lives in the same `FORMA_KV` namespace (`acct:`, `data:`, `otp:` and `rl:` keys). Progress photos are never uploaded.

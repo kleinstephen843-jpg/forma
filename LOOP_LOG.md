@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, first task) — Phase 22 B8
+- Rewrote server/SETUP.md section 6 as the owner's exact switch-on checklist: domain, Resend (recommended; free 3,000/month, 100/day, Pro $20 from resend.com/pricing read 2026-12-06), Cloudflare Email Service compared (free plan only sends to your own verified addresses; Workers Paid needed for customers; prices not confirmed), Brevo not confirmed, DNS, secret names only, deploy, a 5-minute test, how to turn accounts off, and "What happens to Mom's data".
+- Verified: docs only; /auth/config behaviour checked against worker.js. No app code changed.
+- Next: C1 daily streak, C2. Owner items: the switch-on list itself.
+
 ## Run — 2026-12-06 (UTC, improver, fourteenth firing, second task) — Phase 22 B6 (parts 1-4)
 - Worker: per-account device list + session version (Sign out everywhere), quiet session refresh, change email (code to the new address, other phones stay signed in, old address stops opening the account), fresh emailed code required before deleting, "Was this you?" email on a new device. App: Profile account card gets Signed-in devices, Change email, code-confirmed delete, and a clear "Your sign-in ended" notice that keeps her data. **NEEDS MANUAL WORKER REDEPLOY** (old worker still works; app falls back to plain delete).
 - Fixed a worker flaw: a malformed session token threw instead of returning 401.
