@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, thirteenth firing) — Phase 22 B3
+- New js/merge.js (three-way merge) wired into js/account.js: syncing, a push conflict, and a first sign-in with the same profile now combine both sides instead of asking. Keeps a safety copy first; remembers deletions through the last-synced copy; the sheet only appears when two different profiles meet, with a new 'Combine both' button. Worker pull also returns the server time (`now`) so a wrong phone clock cannot make an old edit win. **NEEDS MANUAL WORKER REDEPLOY** (optional; old worker works).
+- Tests: tests/merge.mjs (same day on two phones, delete vs edit, a week offline, clock/ties, a year of data in <500ms, garbage input) and tests/syncmerge.mjs (real worker + two browser phones) pass; syncall, account-server and smoke pass (smoke was failing on Sundays only: fixed the test). sw v144.
+
 ## Run — 2026-12-05 (UTC, improver, twelfth firing, second task) — Phase 23 R1 (parts 1-3)
 - New js/screens/recipeview.js (moved out of nutrition.js): recipe view with `video: {id,title,channel,minutes}` ("Watch: title · channel · n min", ids validated, never throws), `video: {file}` (inline, playsinline, preload none, path must be media/recipes/*), old search words still work; optional serves, amounts, before, swaps, mistakes, keep sections; **Cook mode** (one big step at a time, Back/Next, screen kept awake, a countdown timer button on any step that names minutes/seconds, chime if Sounds on).
 - tests/recipeview.mjs (pure + UI, light and dark) passes; looked at 390x844 light/dark and 160% text (no sideways scroll; fixed a shrinking video icon). sw.js: recipeview.js in SHELL, /media/recipes/ left to the browser, VERSION v143.

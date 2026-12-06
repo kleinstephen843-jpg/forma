@@ -6,9 +6,11 @@
 import { store } from './store.js';
 import { PREMIUM_API } from './config.js';
 import { premium, redeemCode, PremiumError } from './premium.js';
+import { mergeData } from './merge.js';
 
 const KEY = 'forma:account';
 const BACKUP_KEY = 'forma:backup-before-sync';
+const BASE_KEY = 'forma:syncbase';       // the copy this phone and the account last agreed on (for merging)
 const PUSH_DELAY = 15000;
 
 let acct = readAcct();         // { email, session, base, dirty, lastSync } | null
@@ -72,6 +74,22 @@ function syncable(s) {
   return { ...s, settings };
 }
 const hasData = (s) => !!s?.profile;
+function readBase() { try { return JSON.parse(localStorage.getItem(BASE_KEY) || 'null'); } catch { return null; } }
+function writeBase(doc) { try { doc ? localStorage.setItem(BASE_KEY, JSON.stringify(doc)) : localStorage.removeItem(BASE_KEY); } catch { try { localStorage.removeItem(BASE_KEY); } catch {} } }
+/** Server clock minus this phone's clock, learned at each pull; keeps "which edit is newer" honest if a phone's clock is off. */
+const learnSkew = (r) => { if (r && typeof r.now === 'number' && Math.abs(r.now - Date.now()) < 400 * 864e5) patch({ skew: r.now - Date.now() }); };
+const localEditedAt = () => (acct?.changedAt || Date.now()) + (acct?.skew || 0);
+
+/**
+ * Combine this phone's data with the account's, record by record, without losing either side.
+ * A safety copy of this phone's data is kept first. Returns the merged document (already saved on the phone).
+ */
+export function combine(remote, remoteAt) {
+  const localDoc = syncable(store.get());
+  const merged = mergeData(readBase(), localDoc, remote, localEditedAt() >= (remoteAt || 0));
+  applyRemote(merged);
+  return merged;
+}
 
 function applyRemote(data) {
   try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: Date.now(), data: store.get() })); } catch {}
@@ -92,6 +110,7 @@ export async function verifyCode(email, code) {
   writeAcct({ email: r.email, session: r.session, base: 0, dirty: false, lastSync: 0 });
   await bringPremium(r.premiumToken);
   const pulled = await call('/sync/pull', { session: r.session });
+  learnSkew(pulled);
   const local = store.get();
   if (!pulled.data) {                       // empty account: back up this phone
     if (hasData(local)) await push({ force: true });
@@ -100,19 +119,32 @@ export async function verifyCode(email, code) {
   }
   if (!hasData(local)) {                    // fresh phone: load the account
     applyRemote(pulled.data);
+    writeBase(pulled.data);
     patch({ base: pulled.updatedAt, dirty: false, lastSync: Date.now() });
     return { choice: false, restored: true };
   }
-  pendingRemote = pulled;                   // both have data: ask
+  if (!pulled.data.profile || same(syncable(local).profile, pulled.data.profile)) {
+    // Same person on both sides (or the account has no profile yet): nothing to ask, combine them.
+    combine(pulled.data, pulled.updatedAt);
+    await pushMerged(pulled.updatedAt);
+    return { choice: false, merged: true };
+  }
+  pendingRemote = pulled;                   // two different profiles: ask
   return { choice: true };
 }
 
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let pendingRemote = null;
 /** keep: 'account' (use the account's copy) or 'phone' (replace the account with this phone's data). */
 export async function resolveConflict(keep) {
   if (!pendingRemote) pendingRemote = await call('/sync/pull', { session: acct.session });
-  if (keep === 'account' && pendingRemote.data) {
+  if (keep === 'merge' && pendingRemote.data) {
+    combine(pendingRemote.data, pendingRemote.updatedAt);
+    await pushMerged(pendingRemote.updatedAt);
+    patch({ conflict: false });
+  } else if (keep === 'account' && pendingRemote.data) {
     applyRemote(pendingRemote.data);
+    writeBase(pendingRemote.data);
     patch({ base: pendingRemote.updatedAt, dirty: false, lastSync: Date.now(), conflict: false });
   } else {
     await push({ force: true });
@@ -132,9 +164,34 @@ async function bringPremium(token) {
 
 async function push({ force = false } = {}) {
   if (!signedIn()) return;
-  const r = await call('/sync/push', { session: acct.session, data: syncable(store.get()), base: acct.base || 0, force });
-  if (r.conflict) { patch({ conflict: true }); return; }
+  const data = syncable(store.get());
+  const r = await call('/sync/push', { session: acct.session, data, base: acct.base || 0, force });
+  if (r.conflict) { await mergeAndPush(); return; }
+  writeBase(data);
   patch({ base: r.updatedAt, dirty: false, lastSync: Date.now() });
+}
+
+/** After combining, save the merged copy to the account on top of what we just pulled. */
+async function pushMerged(remoteAt) {
+  patch({ base: remoteAt });
+  const data = syncable(store.get());
+  const r = await call('/sync/push', { session: acct.session, data, base: remoteAt, force: false });
+  if (r.conflict) { patch({ conflict: false }); return mergeAndPush(); }   // someone saved in between: combine once more
+  writeBase(data);
+  patch({ base: r.updatedAt, dirty: false, lastSync: Date.now(), conflict: false });
+}
+
+/** Both sides changed since they last agreed: combine them instead of asking. */
+let merging = 0;
+async function mergeAndPush() {
+  if (merging >= 3) { patch({ dirty: true }); return; }     // give up quietly; the next sync tries again
+  merging++;
+  try {
+    const r = await call('/sync/pull', { session: acct.session });
+    learnSkew(r);
+    if (r.data) combine(r.data, r.updatedAt); else patch({ base: r.updatedAt });
+    await pushMerged(r.updatedAt);
+  } finally { merging--; }
 }
 
 /** Pull newer data from the account, or push this phone's changes. Safe to call often. */
@@ -145,8 +202,9 @@ export async function syncNow({ quiet = true } = {}) {
     const r = await call('/sync/pull', { session: acct.session, since: acct.base || 0 });
     if (r.premiumToken) await bringPremium(r.premiumToken);
     if (!r.same && r.updatedAt !== (acct.base || 0)) {
-      if (acct.dirty) { pendingRemote = r; patch({ conflict: true }); return; }
-      if (r.data) applyRemote(r.data);
+      learnSkew(r);
+      if (acct.dirty) { if (r.data) { combine(r.data, r.updatedAt); await pushMerged(r.updatedAt); } return; }
+      if (r.data) { applyRemote(r.data); writeBase(r.data); }
       patch({ base: r.updatedAt, lastSync: Date.now() });
     } else if (acct.dirty) {
       await push();
@@ -161,6 +219,7 @@ export async function syncNow({ quiet = true } = {}) {
 export function signOut() {
   clearTimeout(pushTimer);
   writeAcct(null);
+  writeBase(null);
 }
 
 export async function deleteAccount() {
@@ -174,7 +233,7 @@ store.subscribe((s) => {
   if (!signedIn() || applying) return;
   const tok = s.settings?.premium?.token || null;
   if (tok && tok !== lastPremiumToken) { lastPremiumToken = tok; call('/account/premium', { session: acct.session, token: tok }).catch(() => {}); }
-  if (!acct.dirty) patch({ dirty: true });
+  patch({ dirty: true, changedAt: Date.now() });
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => { syncNow().catch(() => {}); }, PUSH_DELAY);
 });

@@ -94,12 +94,14 @@ export function KeepWhichSheet({ onClose }) {
   const [busy, setBusy] = useState(false);
   async function pick(which) {
     setBusy(true);
-    try { await resolveConflict(which); toast(which === 'account' ? 'Loaded your account’s data' : 'Your account now matches this phone'); onClose(); }
+    try { await resolveConflict(which); toast(which === 'merge' ? 'Combined. Nothing was lost.' : which === 'account' ? 'Loaded your account’s data' : 'Your account now matches this phone'); onClose(); }
     catch (e) { toast(e.message, 'error'); setBusy(false); }
   }
   return html`<${Sheet} title="Which data should we keep?" onClose=${() => !busy && onClose()}>
-    <p class="u-mt0 sub">This phone and your account both have FORMA data, and they’re different. Pick the one with your latest workouts and meals.</p>
-    <button class="option" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('phone')}>
+    <p class="u-mt0 sub">This phone and your account both have FORMA data, and they’re different. Combining keeps everything from both. Or pick just one.</p>
+    <button class="option" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('merge')}>
+      <b>✨ Combine both (best)</b><span class="tiny">Keeps the meals, workouts and weigh-ins from this phone and your account.</span></button>
+    <button class="option mt8" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('phone')}>
       <b>📱 Keep this phone’s data</b><span class="tiny">Your account will be updated to match this phone.</span></button>
     <button class="option mt8" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('account')}>
       <b>☁️ Use my account’s data</b><span class="tiny">This phone will load your account’s copy. A safety copy of this phone’s data is kept.</span></button>

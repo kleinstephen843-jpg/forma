@@ -416,9 +416,9 @@ async function sessionAccount(env, session) {
 async function syncPull(env, { session, since }) {
   const { id, acct } = await sessionAccount(env, session);
   const updatedAt = acct.updatedAt || 0;
-  if (since && since === updatedAt) return { same: true, updatedAt, premiumToken: acct.premium || null };
+  if (since && since === updatedAt) return { same: true, updatedAt, now: Date.now(), premiumToken: acct.premium || null };
   const data = updatedAt ? await env.FORMA_KV.get('data:' + id) : null;
-  return { data: data ? JSON.parse(data) : null, updatedAt, premiumToken: acct.premium || null };
+  return { data: data ? JSON.parse(data) : null, updatedAt, now: Date.now(), premiumToken: acct.premium || null };
 }
 
 async function syncPush(env, { session, data, base, force }) {

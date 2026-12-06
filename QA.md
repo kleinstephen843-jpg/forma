@@ -147,3 +147,8 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 - Checked and fine: codes stored only as keyed hashes; single use; 5 wrong tries locks; 10-minute expiry; 5 sends/email/hour and 20/IP/hour; forged, tampered, empty and wrong-type sessions refused; FA1 and UF1 tokens cannot be swapped either way; stale push conflicts and keeps old data; 3 MB cap; delete wipes account, data and code.
 - Note (not a flaw): `/account/premium` accepts any valid UF1 key. A leaked key could be linked to another account; keys are private by design.
 - 2026-12-05 R1: screenshot check found the Watch button's video icon shrank to a dot when the label wrapped at 160% text. Fixed (icon no longer shrinks).
+
+## B3 (2026-12-06): merge instead of 'pick one copy'
+- tests/smoke.mjs failed on any real Sunday: the Sunday-plan card replaces 'Get your 4-week plan' on Home, and the test used the real date. Fixed the test (dismisses the Sunday card first). App was fine.
+- Design note: records have no per-edit timestamps, so the merge compares with the last-synced copy; if localStorage is too full to keep that copy, merging still works (it treats both sides as changed and the newer edit wins; nothing is dropped).
+

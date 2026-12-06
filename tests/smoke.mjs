@@ -267,6 +267,8 @@ async function main() {
   check(after.futureField?.keep === 'me', 'unknown extra fields are not dropped');
   check(Array.isArray(after.savedMeals) && typeof after.settings === 'object', 'new fields get safe defaults');
   // Existing user gets the 4-week plan from a Home card; existing routines untouched.
+  // On a real Sunday the Sunday-plan card takes this spot; dismiss it so the test does not depend on the weekday.
+  await page2.evaluate(async () => { const { store } = await import('/js/store.js'); const d = new Date(); store.update((x) => { x.settings.sundayPlanDismissed = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }); });
   await page2.evaluate(() => window.unfold.nav.go('home'));
   await page2.waitForSelector('text=Get your 4-week plan');
   await page2.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/home-plancard.png' : '/tmp/home-plancard.png' });
