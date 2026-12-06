@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~07:40, improver, nineteenth firing, fourth task) — Phase 25 X3 (post-deploy smoke check)
+- `server/smoke.mjs`: `node server/smoke.mjs <worker URL>` lists 13 features as PASS/CHECK (404 with `not_found` = old worker still live; a feature switched off still counts as present), proves all 7 AI routes answer 402 without Premium, and that the cost guard is live (70 KB question gets 413). No key, no money, no AI call. Documented in server/SETUP.md section 5b.
+- Verified: tests/smoke-script.mjs (new) against the real worker code (all pass) and a pretend old worker (flagged in plain words).
+- Next: X1 (real-answer check script), X2 (one-Premium-mention test).
+
 ## Run — 2026-12-06 (UTC ~08:25, improver, nineteenth firing, third task) — Phase 24 W10: honest re-rating (scores out of 10)
 Evidence is the repo and its tests; no real stranger and no live AI answers yet, so every score is capped by that.
 1. Would Mom miss it if it vanished: **8.** Streak, workouts with video links, meal ideas, backup and sync, a calm daily rhythm, all tested; she loved links and meal ideas. Not yet 9: no full week of her use with this build.

@@ -44,6 +44,10 @@ Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just
 - Scan a meal. Then open **Profile → Premium → Manage subscription** and cancel.
 - Enter Mom's code on her phone under **Profile → Premium → Have a code?**
 
+## 5b. After every redeploy: the one-command smoke check
+In a terminal (needs Node, no key, spends nothing): `node server/smoke.mjs https://YOUR-WORKER.workers.dev`.
+It lists every FORMA feature as PASS or CHECK. "NOT IN THIS DEPLOY" means the old worker is still live: paste `server/worker.js` into the Worker again and Deploy. It also proves that non-members cannot reach any AI route and that the cost guard (monthly member budget, daily app ceiling, request size limits) is live.
+
 ## Notes
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.
