@@ -158,7 +158,7 @@ export function Nutrition({ params = {} }) {
         onSave=${() => setSheet({ kind: 'savemeal', meal: m.id })} />`;
     })}
 
-    <div class="section-title"><h2>Last 7 days</h2><span class="small">kcal · dashed = target</span></div>
+    <div class="section-title"><h2>Last 7 days</h2><span class="small">The dashed line is your daily target</span></div>
     <div class="card"><${BarChart} unit=" kcal" bars=${week} target=${t.calories} /></div>
 
     ${sheet?.kind === 'add' && html`<${AddFoodSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}

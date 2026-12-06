@@ -2,6 +2,24 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 20:12 UTC - Run summary (scheduled run, started 19:32 UTC)
+- **Finished and pushed:** R8 (8 budget meals and a new "Budget" button on Meal ideas; the app now has 70 meal ideas) and a small piece of LB4 part 2 (two confusing labels reworded). Details in the two entries below. The app is at forma-v190.
+- **Only one extra task this run, and only part of it.** R8 took most of the 45 minutes (8 full recipes, 8 videos to find and confirm, two rebases). LB5 is still blocked (see the 19:10 entry). LB6 and LB7 were not started.
+- **Version numbers clashed twice with Lane A (no harm done, no work lost):** Lane A pushed forma-v188 and then forma-v189 in the same minutes as this run, each time landing on the number I had picked. Git saw no conflict because the lines were identical. I moved to v189, then to v190 with the second commit, so every phone will pick up the new meals. Worth knowing for both lanes: after a rebase, compare your VERSION with the one just pulled, even when git reports no conflict.
+- **Checked:** screenshots in light, dark and 160% text for both tasks; `bash tests/run-fast.sh` printed FAST PASS for R8. For the second commit `tests/lb4.mjs` and `tests/lb1.mjs` passed, but `tests/smoke.mjs` FAILED twice inside `run-fast.sh` after Lane A's Apple Health work was merged in, and PASSED four times when run on its own (zero console errors each time). It does not touch the two lines of text I changed, so I pushed; it is logged at the end of `QA.md` for whoever gets to it first.
+- **Next run:** R9 (8 vegetarian and 4 dairy-free meals), then LB4 part 2 proper (W6, W9, the setup quiz, the sheets and the workout player), then LB6 or LB7.
+- **Needs a human:**
+  1. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+  2. Nobody has watched the recipe videos chosen today (8 budget meals, 8 snacks, 8 dinners). They were picked by title and channel.
+
+## 2026-12-06 20:10 UTC - LB4 part 2 (started): two labels in plain words
+**Task:** LB4, continuing the first-time walk-through. Only the two quickest open rows were done this run.
+- W7 Home, "Scan a meal" card: the second line was "Photo → calories" (an arrow instead of words). It now says "Take a photo, get an estimate".
+- W8 Nutrition, "Last 7 days": the note was "kcal · dashed = target". It now says "The dashed line is your daily target".
+- `tests/lb4.mjs` keeps both; rows W7 and W8 are marked fixed in `QA.md`. `js/screens/home.js` (one line of text only; Lane A also edits this file), `js/screens/nutrition.js`, `sw.js` VERSION forma-v190.
+- **Checked:** looked at both at 390x844 in light, dark and 160% text. At 160% both lines wrap onto two or three lines but nothing is cut off.
+- **Where LB4 stopped / next:** W6 (protein shown twice on Home), W9 (the "1M 3M 1Y All" buttons), then walk the setup quiz, the add-food sheet, Meal ideas and the week planner, My workouts and Plan, the workout player, the Progress and Profile sheets.
+
 ## 2026-12-06 19:58 UTC - Phase 23 R8: 8 budget meals
 **Task:** 8 budget meals built from pantry and frozen staples, tagged "Budget", each with a full beginner recipe and a checked video.
 

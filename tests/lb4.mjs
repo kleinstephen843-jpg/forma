@@ -29,7 +29,15 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   else ok(axis.some((t) => /^\d\.\dk$/.test(t.trim())), 'at very large text the axis keeps the short form so it fits: ' + axis.join(' '));
   const fit = await p.evaluate(() => [...document.querySelectorAll('svg text')].filter((t) => /^\d[,.]\d+k?$/.test(t.textContent.trim())).every((t) => t.getBoundingClientRect().left >= t.closest('.card').getBoundingClientRect().left + 2));
   ok(fit, 'axis numbers stay inside their card');
+  // W8: the chart note is a plain sentence that stays inside the screen.
+  const note = await p.evaluate(() => { const h = [...document.querySelectorAll('.section-title')].find((x) => /Last 7 days/.test(x.textContent)); const sp = h && h.querySelector('span'); const r = sp && sp.getBoundingClientRect(); return sp ? { t: sp.textContent, right: r.right, left: r.left, vw: innerWidth } : null; });
+  ok(note && note.t === 'The dashed line is your daily target' && note.left >= 0 && note.right <= note.vw + 1, 'W8 chart note in plain words, on screen: ' + JSON.stringify(note));
+  if (shots) { await p.getByText('Last 7 days').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/w8-${dark ? 'dark' : 'light'}-${zoom}.png` }); }
   if (shots) { await p.locator('svg text').last().scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/chart-${dark ? 'dark' : 'light'}-${zoom}.png` }); await p.getByRole('button', { name: /^Home/ }).last().tap(); await p.waitForTimeout(300); await p.locator('#week-count').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/week-${dark ? 'dark' : 'light'}-${zoom}.png` }); }
+  // W7: the Scan a meal card says what it does in words, with no arrow.
+  await p.getByRole('button', { name: /^Home/ }).last().tap(); await p.waitForTimeout(400);
+  ok(await p.getByText('Take a photo, get an estimate').count() === 1 && await p.getByText('→').count() === 0, 'W7 Scan a meal line uses words, no arrow');
+  if (shots) { await p.getByText('Take a photo, get an estimate').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/w7-${dark ? 'dark' : 'light'}-${zoom}.png` }); }
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
   await p.context().close();
 }

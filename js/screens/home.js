@@ -194,7 +194,7 @@ export function Home() {
     <div class="grid2 quick2 mt12">
       <button class="u-p16 card peach row" onClick=${() => nav.go('nutrition', { open: 'scan' })}>
         <span class="thumb peach" style="background:var(--thumb-bg)"><${Icon} name="camera" /></span>
-        <span class="u-tl col"><b>Scan a meal</b><span class="tiny">Photo → calories</span></span>
+        <span class="u-tl col"><b>Scan a meal</b><span class="tiny">Take a photo, get an estimate</span></span>
       </button>
       <button class="u-p16 card tint row" onClick=${() => nav.go('progress', { open: 'weight' })}>
         <span class="thumb" style="background:var(--thumb-bg)"><${Icon} name="scale" /></span>
