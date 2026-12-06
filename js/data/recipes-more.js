@@ -53,7 +53,7 @@ export const MORE_RECIPES = {
     swaps: ['No English muffin? A slice of whole wheat toast, folded.', 'Like a runny yolk? Skip the poke and flip, and cook covered until the white is set. Firm yolks are the safer choice.', 'No strawberries? Any fruit you have.'],
     mistakes: [{ wrong: 'The egg is rubbery.', fix: 'The heat was too high. Medium-low and a lid give a tender egg.' }, { wrong: 'The cheese will not melt.', fix: 'Put the lid on, or a plate over the pan, for the last minute.' }],
     keep: 'Best eaten warm. A cooked sandwich keeps in the fridge, wrapped, for up to 2 days. Reheat for about 45 seconds in the microwave until hot.',
-    video: { id: '8BAm_7qVEsA', title: 'Perfect Egg McMuffin in 15 Minutes', channel: 'TheCooknShare', minutes: 3 } },
+    video: { id: 'Tkmf-WcuRFE', title: 'Egg and Cheese McMuffin, No Egg Ring: Easy Copycat Recipe', channel: 'NO OVEN', minutes: 2 } },
   b14: { time: '15 min', serves: '1 person',
     need: ['Firm tofu', 'Baby spinach', 'Mushrooms', 'Olive oil', 'A slice of whole wheat bread', 'Salt, pepper, and a pinch of turmeric if you have it', 'A non-stick pan, a spatula, paper towels, a toaster'],
     amounts: ['½ cup (about 4 oz) firm tofu', '1 handful (1 cup) baby spinach', '½ cup sliced mushrooms', '1 teaspoon olive oil', '1 slice whole wheat bread', 'A pinch each of salt, pepper and turmeric', 'A non-stick pan, a spatula, paper towels, a toaster'],
@@ -83,5 +83,5 @@ export const MORE_RECIPES = {
     swaps: ['No turkey sausage? Chicken sausage cooks the same way.', 'Prefer scrambled? Beat the eggs and stir them in the pan for 2 to 3 minutes.', 'No blueberries? Any fruit you have, or a slice of toast.'],
     mistakes: [{ wrong: 'Brown outside, pink inside.', fix: 'The heat was too high. Use the lid and water first, then brown them. Cut one open to check.' }, { wrong: 'Crispy, burnt egg edges.', fix: 'Turn the heat down to medium-low before the eggs go in.' }],
     keep: 'Keep cooked sausages covered in the fridge for up to 3 days and reheat until steaming hot. Cooked eggs are best eaten right away.',
-    video: { id: '-W1dpRkthrI', title: 'The Best Fried Eggs You’ll Ever Make', channel: 'Epicurious', minutes: 3 } },
+    video: { id: 'oSXraSEv6BA', title: 'How to Cook Breakfast Sausage Links: Fast and Easy', channel: 'DIY Gourmet', minutes: 1 } },
 };

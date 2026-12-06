@@ -2,6 +2,12 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 16:00 UTC - Closer videos for b13 and b16 (Nick said yes)
+- b13 egg and cheese English muffin: now "Egg and Cheese McMuffin, No Egg Ring" by NO OVEN (egg and cheese only, no meat; was a sandwich video that may include ham).
+- b16 turkey sausage and eggs: now "How to Cook Breakfast Sausage Links" by DIY Gourmet (the part of the recipe a beginner most needs to see; was a fried-egg video).
+- Both found by searching YouTube directly and confirmed with oEmbed (HTTP 200). Titles and lengths only; I did not watch them. NO OVEN and DIY Gourmet are small channels, so a quick look by the owner is still worth it.
+- Nick also approved keeping the separate 250 KB recipe-text budget in `tests/size.mjs`.
+
 ## 2026-12-06 15:50 UTC - Push of R4 and LB1 row 4, plus one test fix
 GitHub access arrived, so the two waiting commits were rebased onto the newest main (Lane A's free-scans work and the owner's two snack videos) and pushed. Rebase conflicts were only in `sw.js` (VERSION now forma-v172, every SHELL file kept) and in the header of `tests/deeprecipes.mjs` (kept the owner's "our own video file" check for s3 and s6, added b9-b16).
 `tests/mealideas.mjs` was failing on main since s3 and s6 got their own video files (it only allowed YouTube links); it now also allows a file under `media/recipes/`. FAST PASS after the rebase.
