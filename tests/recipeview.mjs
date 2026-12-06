@@ -4,7 +4,7 @@ import { recipeVideo, stepSeconds, RECIPES } from '../js/data/recipes.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const meal = (id) => ({ id, name: 'Test meal' });
 // pure: video shapes
-const old = recipeVideo(meal('s1')); ok(old.kind === 'search' && /results\?search_query=/.test(old.url) && old.label === 'Watch someone make it', 'old/no video falls back to a search');
+const old = recipeVideo(meal('s6')); ok(old.kind === 'search' && /results\?search_query=/.test(old.url) && old.label === 'Watch someone make it', 'old/no video falls back to a search');
 RECIPES.zz = { time: '1 min', need: ['x'], steps: ['a b c d e f'], video: { id: 'dQw4w9WgXcQ', title: 'How to <b>bake</b> salmon', channel: 'Some Kitchen', minutes: 6.4 } };
 let v = recipeVideo(meal('zz')); ok(v.kind === 'video' && v.url === 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' && /^Watch: How to bbake\/b salmon · Some Kitchen · 6 min$/.test(v.label), 'youtube id label: ' + v.label);
 ok(!/[<>]/.test(v.label), 'label has no angle brackets');
