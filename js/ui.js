@@ -192,7 +192,7 @@ export function Ring({ value, max, size = 150, stroke = 14, color = 'var(--sage)
   const pct = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
   const [shown, setShown] = useState(0);
   useEffect(() => { const t = requestAnimationFrame(() => setShown(pct)); return () => cancelAnimationFrame(t); }, [pct]);
-  return html`<div class="ring-wrap" style=${`width:${size}px;height:${size}px`}>
+  return html`<div class="ring-wrap" style=${`width:${size}px;height:${size}px;--ring:${size}px`}>
     <svg width=${size} height=${size} style="transform:rotate(-90deg)">
       <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" style=${`stroke:${track}`} stroke-width=${stroke} />
       <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke=${color} stroke-width=${stroke}

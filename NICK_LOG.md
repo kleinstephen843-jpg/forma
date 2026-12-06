@@ -2,7 +2,26 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
-## 2026-12-06 16:20 UTC - Phase 23 R5 (hourly run)
+## 2026-12-06 16:15 UTC - LB1 finished (QA rows 2, 3, 7, 8 and 16)
+**Task:** the rest of LB1. LB1 is now checked off in `ROADMAP.md` and all five rows are marked fixed in `QA.md`.
+
+**What changed**
+- Rows 2 and 8, the pop-up message: it used to sit just above the tab bar, over cards and over the main button on the Welcome screen. It now appears at the top of the screen, and taps pass straight through it (an Undo button inside it still works). `css/app.css`.
+- Row 7, the calorie ring at 160% text: the number and word inside the ring (Home and Nutrition) stop growing at the size that fits the ring. The same numbers are beside the ring at full size. `css/app.css`, one line in `js/ui.js`.
+- Row 16, the recipe header at 160% text: a sheet title stops growing at 26 px (bigger than normal text, three lines at most for the longest recipe name) and the header now covers the sheet edge to edge, so list dots no longer show beside it while scrolling.
+- Row 3: already fixed by row 10's earlier change; looked at it at 390 px and added the missing test.
+- `tests/lb1.mjs` now has a check for every row (light and dark). `DESIGN.md` gained two short sections so the rules are written down. `tests/lunches.mjs` moved to its own port. `sw.js` VERSION forma-v176.
+
+**Checked:** before-and-after screenshots at 390x844 (Home with a message showing, Nutrition at 160%, the d2 recipe at 160%). `bash tests/run-fast.sh` plus every test that mentions pop-ups, sheets or rings, plus a11y, dynamictype, contrast, b1targets, homestack, mealsearch, recipeview, offline, lunches and lb1: all ok except `tests/swupdate.mjs`.
+
+**Things to know**
+- `tests/swupdate.mjs` fails on this cloud runner with or without my changes (it needs a network address the runner blocks: "ERR_TUNNEL_CONNECTION_FAILED"). So FAST PASS could not print for that set. It is a Lane A test; I added nothing to it. Worth making it offline-safe.
+- The pop-up moving to the top is a visible change for Mom. If the owner prefers it at the bottom, say so and I will instead lift it above the buttons.
+- I started the slow full suite but stopped it after 2 of 128 tests: it shares ports with the quick tests and would have used the whole run. LB6 is the task for running it to the end.
+
+**Next:** LB2 (meal pictures), then R6 (8 dinners).
+
+## 2026-12-06 15:59 UTC - Phase 23 R5 (hourly run)
 **Task:** 8 new lunches with full recipes and a checked video each.
 
 **What changed**

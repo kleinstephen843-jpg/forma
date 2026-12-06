@@ -1,10 +1,10 @@
 // Phase 23 R5: the 8 new lunches (l9-l16) show on the Meal ideas sheet and open their recipes with a verified video.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
-const srv = await serve(5472); const b = await chromium.launch(); const errs = [];
+const srv = await serve(5473); const b = await chromium.launch(); const errs = [];
 const shots = process.env.SHOTS; // set SHOTS=/some/dir to save screenshots for a human look
 for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
-  const p = await openApp(b, 5472, emptySeed(), { errs, dark });
+  const p = await openApp(b, 5473, emptySeed(), { errs, dark });
   if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
   await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(400);
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(400);

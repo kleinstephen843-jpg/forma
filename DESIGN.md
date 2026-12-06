@@ -51,6 +51,12 @@ Every tap target is at least 48 x 48. States: rest · pressed (`scale(.97)`, 120
 ## Card anatomy
 Surface, `--radius`, 18 padding, `--shadow`. Top row: title (h3) left, one quiet action right. Body. At most one button at the bottom. Variants: `.tint` (information), `.peach` (gentle nudge), `.flat` (outlined, inside sheets).
 
+## Pop-up messages (toasts)
+A short dark message at the top of the screen, under the safe area, for about 2.6 seconds. It sits at the top so it never covers a card, the tab bar or the main button, and taps pass through it. An Undo button inside it is 48 px tall. The "update ready" button stays above the tab bar.
+
+## Text inside a fixed-size shape
+A calorie ring is a fixed size, so the words inside it stop growing at the size that fits (the same numbers are beside it at full size). A sheet title stops growing at 26 px so a long name stays within three lines.
+
 ## Sheet anatomy
 Slides up from the bottom (220 ms), cream background, `--radius-lg` top corners, a drag handle, a sticky head with the title and an X (48 px), content, then the one main button. Closes with the X, the backdrop, Escape and the phone's back swipe. Full-screen sheets (the workout player) use the safe area at top and bottom.
 

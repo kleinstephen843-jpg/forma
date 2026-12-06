@@ -236,16 +236,21 @@ textarea.input { min-height: 90px; resize: vertical; }
 .sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; padding-top: calc(12px + var(--safe-t)); }
 @keyframes slideUp { from { transform: translateY(100%); } }
 .sheet-handle { width: 40px; height: 5px; border-radius: 3px; background: #D6D0C6; margin: 2px auto 12px; }
-.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; position: sticky; top: -10px; background: var(--bg); padding: 6px 0; z-index: 2; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -16px 14px; position: sticky; top: -10px; background: var(--bg); padding: 6px 16px; z-index: 2; }
+/* QA row 16: at large text sizes a long sheet title must not grow into a 4-line header. It is still the biggest text on the sheet. */
+.sheet-head h2 { font-size: min(1.375rem, 26px); min-width: 0; overflow-wrap: anywhere; }
 
 /* ===== Toast ===== */
 .toast {
+  /* QA rows 2 and 8: the message sits at the top, clear of cards, the tab bar and the main button, and taps pass through it. */
   position: fixed; left: 50%; transform: translateX(-50%); z-index: 80;
-  bottom: calc(var(--tabbar) + var(--safe-b) + 14px);
+  top: calc(var(--safe-t) + 10px);
   background: var(--ink); color: #fff; padding: 12px 18px; border-radius: var(--radius-sm); font-weight: 500; font-size: 0.9375rem;
-  box-shadow: var(--shadow-lg); animation: toastIn .3s cubic-bezier(.2, .9, .25, 1); max-width: calc(100% - 32px);
-  display: flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-lg); animation: toastDown .3s cubic-bezier(.2, .9, .25, 1); max-width: calc(100% - 32px);
+  display: flex; align-items: center; gap: 8px; pointer-events: none; width: max-content;
 }
+.toast .toast-action { pointer-events: auto; }
+@keyframes toastDown { from { opacity: 0; transform: translate(-50%, -12px); } }
 .update-toast {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: 90; border: 0; cursor: pointer;
   bottom: calc(var(--tabbar) + var(--safe-b) + 70px); min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm);
@@ -267,6 +272,10 @@ textarea.input { min-height: 90px; resize: vertical; }
 .macro .l { font-size: 0.875rem; color: var(--muted); margin-bottom: 6px; }
 .ring-wrap { position: relative; display: grid; place-items: center; }
 .ring-wrap .ring-label { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+/* QA row 7: the ring is a fixed size, so the words inside it stop growing once they would touch it. The same numbers are beside the ring at full size. */
+.ring-wrap .ring-label .big-num.u-fs175 { font-size: min(1.75rem, calc(var(--ring, 132px) * .235)) !important; }
+.ring-wrap .ring-label .big-num.u-fs1875 { font-size: min(1.875rem, calc(var(--ring, 138px) * .235)) !important; }
+.ring-wrap .ring-label .tiny { font-size: min(0.875rem, calc(var(--ring, 132px) * .115)); }
 .ring-wrap svg circle { transition: stroke-dashoffset .8s cubic-bezier(.2, .8, .2, 1); }
 .big-num { font-family: var(--serif); font-size: 2.125rem; font-weight: 600; line-height: 1; }
 .stat .n { font-family: var(--serif); font-size: 1.625rem; font-weight: 600; line-height: 1.1; }
