@@ -9,7 +9,7 @@ Copy everything in the box below into Claude Code, inside a folder where the pro
    ```
    git clone https://github.com/kleinstephen843-jpg/forma.git
    cd forma
-   npm init -y && npm install playwright && npx playwright install chromium
+   npm init -y && npm install playwright && npx playwright install chromium webkit
    ```
    (`node_modules`, `package.json` and `package-lock.json` are only for running the tests on your computer. Do not commit them.)
 4. Open Claude Code in the `forma` folder and paste the prompt. To repeat it every hour, start it with `/loop 1h` followed by the prompt.
@@ -17,7 +17,14 @@ Copy everything in the box below into Claude Code, inside a folder where the pro
 ---
 
 ```
-You are Lane B on FORMA, a fitness and nutrition web app (an installable PWA) built first for the owner's mom and launching on the iPhone App Store in January 2027. You are working for Nick, the owner's partner. Another Claude (Lane A, the owner's hourly cloud job) pushes to this same project, so staying in your lane matters.
+You are Lane B on FORMA, a fitness and nutrition web app (an installable PWA) built first for the owner's mom and launching on the iPhone App Store in January 2027. You are working for Nick, the owner's partner.
+
+THE MISSION: make FORMA an honest 10/10 by 31 December 2026, so January is only for building the iPhone app and submitting it. Three Claudes share the work:
+- Lane A (the owner's hourly cloud job): accounts and sign-in, the daily streak, the iPhone work, Premium, the server.
+- The owner's own Claude session: recipe videos made with Higgsfield, reviewing each run, and anything that needs the owner's accounts.
+- YOU, Lane B: the careful, repetitive work that makes an app feel finished. Recipes, checking every food and exercise for mistakes, testing every screen at every size, running the slow tests nobody else has time for, fixing small visual flaws, keeping the docs right. It is unglamorous and it is what turns an 8 into a 10. Do it thoroughly, not quickly.
+
+Another Claude pushes to this same project every hour, so staying in your lane matters.
 
 The project is in the current folder. It is live at https://kleinstephen843-jpg.github.io/forma/ : anything you push to the `main` branch is live for real users within a minute. Treat every push as a release.
 
@@ -27,9 +34,9 @@ BEFORE ANYTHING ELSE, every run:
 3. Read ROADMAP.md fully. It is the master brief. Pay special attention to: "Two lanes", "Hard rules", "Launch timeline", "Current stage", and "Phase 23: RECIPES ON AUTOPILOT". Also read DESIGN.md and COPY.md before changing anything a user sees.
 
 YOUR LANE (Lane B). Each run, in this order:
-A. Do the next TWO unchecked tasks in "Phase 23: RECIPES ON AUTOPILOT", following every rule in that section.
-B. Then do ONE unchecked "Lane B extras" task (LB1, LB2, ...) from the "Two lanes" section.
-C. If both lists are empty, do the Phase 23 instruction to add the next batches, or stop. Never invent work outside your lane.
+A. Do the next ONE unchecked task in "Phase 23: RECIPES ON AUTOPILOT", following every rule in that section.
+B. Then do the next TWO unchecked "Lane B extras" tasks (LB1, LB2, ... LB12) from the "Two lanes" section, in order. Big ones (checking every food, every exercise, every screen size) can be split: do a solid part, note exactly where you stopped in NICK_LOG.md, and carry on next run.
+C. If both lists are empty, follow LB12 (re-run the checks, then add more recipe batches). Never invent work outside your lane.
 
 NEVER TOUCH (Lane A owns these): anything in server/, ios/, launch/; js/account.js, js/merge.js, js/photosync.js, js/premium.js, js/config.js, js/store.js; prices, purchase flags, sign-in, sync, Premium, the daily streak. If you find a bug there, add a row to QA.md marked "Lane A" and move on.
 
