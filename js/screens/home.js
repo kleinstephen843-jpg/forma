@@ -40,8 +40,8 @@ export function Home() {
   const left = t.calories - tot.calories;
   const step = nextPlanStep(s);
   const rawRoutine = workoutForDate(s, today);
-  // A scheduled plan workout is shown by the plan card instead, so it is never listed twice.
-  const routine = step && rawRoutine?.note === 'From your 4-week plan' ? null : rawRoutine;
+  // A scheduled plan workout (or the starter made at sign-up) is shown by the plan card instead, so a new person never sees two different Start buttons.
+  const routine = step && !step.finished && (rawRoutine?.note === 'From your 4-week plan' || rawRoutine?.note === 'Made for you from your answers') ? null : rawRoutine;   // the plan card is the one clear next step on day 1
   const doneToday = completedOn(s, today);
   // Only ONE helper card at a time, so the main actions are never pushed below the fold.
   const showStarter = s.settings.starterDefaults && !s.settings.starterHintHidden;

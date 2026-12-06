@@ -203,3 +203,13 @@ Method: a brand-new profile with every first-time hint still showing, 390x844, i
 
 ## Full test suite in parts (P1, 2026-12-06, Lane A)
 - `bash tests/run-parts.sh 5` (five parts at once, each on its own private network): **142 files, 120 passed first time in 8.3 minutes; the 22 that failed were load timeouts** (several Chromium runs at the same time on one small box). Re-run one by one, all 22 pass; the only one that needed a change was `tests/premiumui.mjs` (it checked for the welcome tour before the tour had drawn; now waits). Who fixes: Lane A (done). No Lane B failures. Tip: use `bash tests/run-parts.sh 3` on a slow box to avoid timeouts.
+
+## A stranger's first week (P5, 2026-12-06, Lane A; `tests/strangerweek.mjs`, eight mornings, Home read and photographed each day)
+| # | What a new person sees | Status | Who |
+|---|---|---|---|
+| S1 | **Day 1 Home offered two different "Start workout" buttons** ("Week 1 · Full Body A" from the plan, and "Full Body Starter" from sign-up). | **Fixed**: while the plan card is showing, the sign-up starter is not listed again; the test checks there is one Start button. | Lane A |
+| S2 | Monday recap ("Last week, nicely done") is the last card on Home, below "This week". She must scroll a long way on the one morning it matters. | Open: consider showing it under the streak chip on Monday to Wednesday. Not changed, it needs a design call. | Lane A |
+| S3 | Two different "days in a row" numbers on Home: the chip says "5 days" (days she opened the app) while the "You showed up" card says "2 days in a row" (days she logged something). Both are true, and look like a mistake side by side. | Open: reword the card to "You showed up N days this week" without "in a row". | Lane A |
+| S4 | The skipped day (day 3) comes back kindly: "New streak, day 1. Your best is 2 days." No scolding words (test checks). | OK | |
+| S5 | Monday recap says nothing empty or untrue for a week with 2 workouts (no "0 workouts", no steps line on the web). | OK | |
+| S6 | Not checked: cooking a recipe through the recipe screen (logged as a diary item in the test), and the real workout player (history entries were written directly). The player and recipes have their own tests. | Not covered | Lane B for recipes |
