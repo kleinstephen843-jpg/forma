@@ -2,6 +2,27 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 23:55 UTC - Phase 23 R11 part 1: every recipe's steps read as a beginner
+**Task:** recipe quality pass. This run read the cooking time, the exact amounts and every step of all 94 recipes, and compared "what you need" with the exact amounts for the first 30. R11 is NOT checked off yet (see "Still to do").
+
+**What I found and fixed (about 25 small fixes)**
+- **Wrong amounts (7).** Five recipes said one amount in "What you need" and another in the exact amounts: peanut butter toast (1 tablespoon, should be 2), chicken salad plate and salmon avocado salad (1 tablespoon of dressing, should be 2), turkey wrap (3 slices of turkey, should be about 6), quinoa chickpea bowl (half a cup of dry quinoa and 1 teaspoon of oil, should be a third of a cup and 1 tablespoon). Two more gave twice the nuts the calories were worked out from: the yogurt bowl (walnuts) and the cottage cheese bowl (almonds) now say 2 tablespoons.
+- **A recipe that would have gone wrong (1).** The quinoa chickpea bowl cooked a third of a cup of quinoa in a full cup of water, which gives mush. It now says two-thirds of a cup.
+- **Safe temperatures missing from the steps (7).** Seven of the oldest recipes only said "no pink" or "flakes with a fork". The step now also gives the number: chicken and turkey burger 165°F (74°C), ground beef 160°F (71°C), salmon, cod and pork 145°F (63°C).
+- **Wrong times (2).** Turkey burger said 15 minutes and takes 20. The shrimp stir-fry now says frozen shrimp need 10 more minutes to thaw.
+- **British spellings (9 places)** changed to American ones (color, gray, flavor, avocado "pit").
+- **Pictures (13 meals).** The Salmon rice bowl showed a sandwich. It and 12 other newer meals now show the right picture (bowl, soup or oven tray).
+- New `tests/recipecheck.mjs` keeps all of this: every recipe has every part, every food is in the food list (so the card numbers are real), any step that says "no pink" also gives the temperature, American spelling, and the fixed amounts stay fixed. It needs no browser, so it runs in every fast check.
+- `README.md` now describes Meal ideas (it did not mention them at all).
+- Files: `js/data/recipes.js`, `js/data/recipes-deep.js`, `js/data/recipes-more.js`, `js/screens/recipeview.js`, new `tests/recipecheck.mjs`, `README.md`, `ROADMAP.md`, `sw.js` VERSION forma-v202. No stored data changed.
+
+**Checked:** screenshots of the lunch list and the quinoa bowl recipe at iPhone size in light, dark and 160% text; `bash tests/run-fast.sh tests/mealart.mjs tests/mealideas.mjs` printed FAST PASS.
+
+**Still to do for R11**
+1. Read the "before you start", swaps, mistakes and "how to keep it" lines of all 94 (this run read times, amounts and steps).
+2. Re-run `node tools/check-videos.mjs`. The cloud runner cannot reach YouTube. I re-checked l23, d26, l10 and l14 another way and only got copies stored in October and November, so they are not confirmed live today.
+3. The 4 new batches cannot be added yet: recipe text is 225 KB of its 250 KB allowance. Recipes need to load on demand first (a Lane B job).
+
 ## 2026-12-06 23:12 UTC - Run summary (scheduled run, started 22:32 UTC)
 - **Finished and pushed:** R10 is now complete and checked off (the last 3 "Cook once, eat twice" pairs), and LB7 is complete and checked off (every food checked for wrong numbers). Details in the two entries below. The app has 94 meal ideas and is at forma-v199.
 - **Checked:** screenshots of the new batch list, the salmon dinner and the salmon rice bowl in light, dark and 160% text; `bash tests/run-fast.sh` with thirteen named tests (68 tests in all). One test (`dietstyle`) failed in that run because of a count I had not yet updated (10 vegetarian dinners now, not 9); fixed and it passes on its own. Size check passes.

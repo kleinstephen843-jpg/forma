@@ -31,6 +31,7 @@ It then opens full-screen like a normal app and works offline (except the AI sca
 - Home: today's nutrition, next workout (or a 5-minute stretch on rest days), the week strip, streaks, a gentle recap.
 - Workouts: body-map builder, a 4-week plan, programs library, swap a move, rest chime and screen-awake, a note after each workout, log a walk or other activity, fix or delete past workouts.
 - Nutrition: photo scan (needs a key), search, barcode, recent, saved meals, My foods (edit, delete), protein help.
+- Meal ideas (inside Nutrition): 94 meals built from foods in the food list, so the calories and protein on each card are real. Each has a beginner recipe (exact amounts, before you start, one action per step, safe cooking temperatures, swaps, common mistakes, how to keep it), a chosen YouTube video, Cook mode (one big step at a time with timers), a shopping list button, and filters (10 minutes, No cooking, Vegetarian, One pan, Budget, Dairy-free, Cook once eat twice). "This week's meals" plans a few of them by day with one combined shopping list.
 - Progress: weight with an optional goal line and kind 4-week note, measurements, photos, personal bests, badges, share My week.
 - Profile: units, Gentle mode, sounds, text size, reminders, back up and restore.
 
@@ -52,6 +53,7 @@ Run `node tests/smoke.mjs` (needs Playwright with Chromium; it serves the repo i
 | `js/anatomy.js` | Interactive front/back SVG body with tappable muscles |
 | `js/data/exercises.js` | 55 exercises: steps, tips, easier/harder, sets × reps per level |
 | `js/data/foods.js` | Common foods database |
+| `js/data/recipes*.js`, `js/mealideas.js` | Meal ideas and their recipes. `tests/recipecheck.mjs` checks every recipe; `tools/check-videos.mjs` re-checks every video id (needs to reach YouTube) |
 | `js/ai.js` | Claude food-photo analysis |
 | `js/screens/*` | Onboarding, Home, Nutrition, Workouts, Planner, Player, Progress, Profile |
 
