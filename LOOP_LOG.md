@@ -1202,3 +1202,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-06 (UTC, improver, twenty-ninth firing, part 2) — P7 re-score, R1 done
 - **P7 re-score (still no real stranger and no new live AI reading by me):** 1 Mom would miss it **8** (unchanged); 2 Premium worth $8 **7.5** (unchanged); 3 Reliability **8** (smoke timed out once under load, passed on rerun); 4 Looks **8** (link pages not yet looked at in dark and 160%: R2); 5 First two minutes **9**. New Phase 30: R1-R3.
 - **R1:** all 9 guides got og:type, og:url and a large twitter card (the index got a full set); `tests/guidecode.mjs` checks them; `priceguard` passes. sw.js VERSION v201. Next: R2.
+
+## Run — 2026-12-06 (UTC, improver, twenty-ninth firing, part 3) — R2 done (look only)
+- Screenshots of `welcome.html?code=LAUNCH` and a guide at 390x844, light, dark and 160% text: no sideways scroll (width 390), nothing clipped, code note reads well, buttons large. The in-app steps after the link (quiz, plan offer with code) are covered by `tests/planoffer.mjs`. No code change. Next: R3 (slow 4G open of welcome and guides). Full suite not run this run. Owner items unchanged.
