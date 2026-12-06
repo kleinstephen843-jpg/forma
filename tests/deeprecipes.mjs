@@ -1,8 +1,8 @@
-// Phase 23 R2 + R3 + R4: all 38 recipes carry the full in-depth shape; 36 have a verified YouTube video and s3, s6 have our own short video file.
+// Phase 23 R2 to R5: all 46 recipes carry the full in-depth shape; 44 have a verified YouTube video and s3, s6 have our own short video file.
 import { readFileSync, existsSync } from 'node:fs';
 import { RECIPES, recipeVideo } from '../js/data/recipes.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
-const ids = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10', 'b11', 'b12', 'b13', 'b14', 'b15', 'b16', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 's1', 's2', 's3', 's4', 's5', 's6'];
+const ids = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10', 'b11', 'b12', 'b13', 'b14', 'b15', 'b16', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14', 'l15', 'l16', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 's1', 's2', 's3', 's4', 's5', 's6'];
 const fileVideo = ['s3', 's6']; // no suitable YouTube video: our own short AI-presenter clips in media/recipes/
 const needs = readFileSync(new URL('../media/NEEDS_VIDEO.md', import.meta.url), 'utf8');
 let withVideo = 0;
@@ -29,4 +29,6 @@ ok(withVideo === ids.length - fileVideo.length, 'every other recipe has a verifi
 const seen = new Set(); for (const id of ids) { const v = RECIPES[id].video; if (v && v.id && id !== 's4') { ok(!seen.has(v.id), id + ' video id is not reused'); seen.add(v.id); } }
 // R4 recipes come whole from recipes-more.js: every one has a verified video with a length.
 for (const id of ['b9', 'b10', 'b11', 'b12', 'b13', 'b14', 'b15', 'b16']) { const v = RECIPES[id].video; ok(v && v.minutes > 0 && v.minutes <= 14, id + ' video has a length'); ok(RECIPES[id].steps.every((st) => st.length < 260), id + ' steps are short'); }
+// R5 lunches (l9-l16): whole recipes in recipes-more.js with a verified video (lengths were not confirmed, so none is stored).
+for (const id of ['l9', 'l10', 'l11', 'l12', 'l13', 'l14', 'l15', 'l16']) { const r = RECIPES[id]; ok(r.video && r.video.id && !('minutes' in r.video), id + ' video without a guessed length'); ok(r.steps.length >= 4 && r.steps.every((st) => st.length < 260), id + ' steps are short'); ok(r.tip && r.swaps.length >= 2 && r.mistakes.length >= 2, id + ' tip, swaps and mistakes'); }
 console.log(bad ? bad + ' FAILED' : 'deeprecipes OK'); process.exit(bad ? 1 : 0);

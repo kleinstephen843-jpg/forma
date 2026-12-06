@@ -2,11 +2,29 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 16:20 UTC - Phase 23 R5 (hourly run)
+**Task:** 8 new lunches with full recipes and a checked video each.
+
+**What changed**
+- `js/mealideas.js`: l9 chicken noodle soup, l10 tuna and white bean salad, l11 chicken and hummus pita, l12 chicken burrito bowl, l13 minestrone with white beans and toast, l14 open tuna melt, l15 chicken Caesar wrap, l16 Cobb salad. All built from foods already in the database (384 to 574 calories, 25 to 49 g protein). Three are tagged "No cooking", four "10 minutes", l13 "Vegetarian".
+- `js/data/recipes-more.js`: the 8 recipes written from scratch in the full shape. Most use chicken that is already cooked (rotisserie), and every one that reheats chicken or cooks turkey bacon states 165°F (74°C).
+- Tests: new `tests/lunches.mjs` (light, dark, 160% text: 16 lunches show, filters and search find the new ones, l9 opens with its video); `tests/mealideas.mjs` and `tests/deeprecipes.mjs` now cover all 46 recipes.
+- `sw.js` VERSION forma-v175 (the b13/b16 video swap from the other thread took v174; the rebase kept both changes).
+
+**Checked:** looked at the Lunch list and the l9 recipe at 390x844 in light, dark and 160% text. `bash tests/run-fast.sh` with lunches, mealsearch, mealideas, deeprecipes, recipeview, recipesaved, fridgeui and offline printed FAST PASS.
+
+**Things to know (videos)**
+- No browser was connected this run and the cloud shell cannot reach YouTube, so videos were found with web search (YouTube results only) and each id was checked with YouTube's oEmbed address through the web fetch tool, which returned the title and channel. For l10 (Belly Full) and l14 (Recipes are Simple) the fetch tool answered from a copy it stored in October 2026, so those two are "existed in October", not "checked live today". Please run `node tools/check-videos.mjs` on a computer that can reach YouTube.
+- Video lengths could not be read, so none is stored and the button shows the title and channel only (same as R2).
+- I did not watch any video. Picks by title and channel: l9 The Stay At Home Chef, l10 Belly Full, l11 "Cooking with Chef Ray" (Touro University California, a small channel), l12 Clean & Delicious, l13 My Fussy Eater, l14 Recipes are Simple, l15 The Cookie Rookie, l16 Allrecipes. l13's video makes minestrone from scratch while our recipe warms a ready-made soup with extra beans; l9's video likely starts from raw chicken while ours uses cooked chicken. Worth a quick look by the owner.
+
+**Next:** rest of LB1, LB2, then R6 (8 dinners).
 ## 2026-12-06 16:00 UTC - Closer videos for b13 and b16 (Nick said yes)
 - b13 egg and cheese English muffin: now "Egg and Cheese McMuffin, No Egg Ring" by NO OVEN (egg and cheese only, no meat; was a sandwich video that may include ham).
 - b16 turkey sausage and eggs: now "How to Cook Breakfast Sausage Links" by DIY Gourmet (the part of the recipe a beginner most needs to see; was a fried-egg video).
 - Both found by searching YouTube directly and confirmed with oEmbed (HTTP 200). Titles and lengths only; I did not watch them. NO OVEN and DIY Gourmet are small channels, so a quick look by the owner is still worth it.
 - Nick also approved keeping the separate 250 KB recipe-text budget in `tests/size.mjs`.
+
 
 ## 2026-12-06 15:50 UTC - Push of R4 and LB1 row 4, plus one test fix
 GitHub access arrived, so the two waiting commits were rebased onto the newest main (Lane A's free-scans work and the owner's two snack videos) and pushed. Rebase conflicts were only in `sw.js` (VERSION now forma-v172, every SHELL file kept) and in the header of `tests/deeprecipes.mjs` (kept the owner's "our own video file" check for s3 and s6, added b9-b16).

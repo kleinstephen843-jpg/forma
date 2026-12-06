@@ -1,4 +1,4 @@
-// Simple meal ideas: about 40 easy, high-protein meals built from foods already in the database.
+// Simple meal ideas: about 46 easy, high-protein meals built from foods already in the database.
 // Pure helpers (no UI). Tested in tests/mealideas.mjs.
 // Each idea: [id, slot, name, hint, [[food name, servings], ...]]  (slot: breakfast|lunch|dinner|snacks)
 const IDEAS = [
@@ -26,6 +26,14 @@ const IDEAS = [
   ['l6', 'lunch', 'Quinoa chickpea bowl', 'Quinoa, chickpeas, cucumber and feta with olive oil.', [['Quinoa, cooked', 1], ['Canned chickpeas, drained', 1], ['Cucumber', 1], ['Feta cheese', 1], ['Olive oil', 1]]],
   ['l7', 'lunch', 'Salmon and avocado salad', 'Canned or leftover salmon over greens with avocado.', [['Salmon, canned', 1.5], ['Mixed salad greens', 2], ['Avocado', 1], ['Salad dressing, vinaigrette', 1]]],
   ['l8', 'lunch', 'Hummus and veggie plate with cheese', 'Dip, crunch and a little cheese, no cooking.', [['Hummus, store-bought', 1], ['Carrots', 1], ['Cucumber', 1], ['String cheese', 2], ['Pita bread, whole wheat', 1]]],
+  ['l9', 'lunch', 'Chicken noodle soup', 'A warm pot of soup made with ready-cooked chicken.', [['Chicken breast, rotisserie, no skin', 1], ['Pasta, cooked', 0.5], ['Carrots', 0.5], ['Celery', 1], ['Onion, raw', 0.5], ['Olive oil', 0.33], ['Vegetable broth', 2]]],
+  ['l10', 'lunch', 'Tuna and white bean salad', 'Two cans, a lemon and a handful of greens. No cooking.', [['Tuna, canned in water', 1], ['White beans / cannellini', 1], ['Cherry tomatoes', 0.5], ['Mixed salad greens', 1], ['Olive oil', 1], ['Lemon juice', 1]]],
+  ['l11', 'lunch', 'Chicken and hummus pita', 'Hummus, chicken and crunchy vegetables tucked into a pita pocket.', [['Pita bread, whole wheat', 1], ['Chicken breast, rotisserie, no skin', 0.75], ['Hummus, store-bought', 1], ['Cucumber', 0.5], ['Tomato, raw', 0.5]]],
+  ['l12', 'lunch', 'Chicken burrito bowl', 'Rice, chicken, beans and corn in one bowl, with salsa on top.', [['Brown rice, cooked', 0.75], ['Chicken breast, grilled', 1], ['Black beans', 1], ['Corn, canned', 0.5], ['Salsa', 1], ['Avocado', 0.5]]],
+  ['l13', 'lunch', 'Minestrone with white beans and toast', 'Extra beans and parmesan turn a simple soup into a filling lunch.', [['Soup, minestrone', 2], ['White beans / cannellini', 1], ['Parmesan, grated', 1], ['Bread, sourdough', 1]]],
+  ['l14', 'lunch', 'Open tuna melt', 'Tuna and melted cheese on toast, hot from the oven.', [['Bread, multigrain / Dave\'s Killer', 2], ['Tuna, canned in water', 1], ['Mayonnaise, light', 1], ['Cheddar cheese', 1], ['Celery', 0.5], ['Tomato, raw', 0.5]]],
+  ['l15', 'lunch', 'Chicken Caesar wrap', 'Chicken, crisp lettuce and parmesan rolled up. No cooking.', [['Wrap, whole wheat (10")', 1], ['Chicken breast, rotisserie, no skin', 1], ['Lettuce, romaine', 1], ['Parmesan, grated', 1], ['Salad dressing, Caesar', 0.5]]],
+  ['l16', 'lunch', 'Cobb salad', 'A big salad in tidy stripes: chicken, egg, avocado and turkey bacon.', [['Lettuce, romaine', 1], ['Chicken breast, rotisserie, no skin', 1], ['Egg, hard-boiled', 0.5], ['Avocado', 1], ['Cherry tomatoes', 0.5], ['Turkey bacon', 1], ['Salad dressing, vinaigrette', 1]]],
   ['d1', 'dinner', 'Baked salmon, sweet potato and broccoli', 'One tray in the oven, about 20 minutes.', [['Salmon, baked', 1], ['Sweet potato, baked', 1], ['Broccoli, cooked', 1]]],
   ['d2', 'dinner', 'Chicken, brown rice and green beans', 'Simple and balanced.', [['Chicken breast, baked', 0.75], ['Brown rice, cooked', 1], ['Green beans', 1]]],
   ['d3', 'dinner', 'Turkey burger with a side salad', 'No bun needed, or use a whole wheat one.', [['Turkey burger', 1], ['Mixed salad greens', 2], ['Salad dressing, vinaigrette', 1], ['Sweet potato, baked', 1]]],
@@ -50,6 +58,7 @@ const TAGS = {
   b1: 'quick nocook veg', b2: 'quick veg onepan', b3: 'quick veg onepan', b4: 'quick nocook veg', b5: 'veg onepan', b6: 'quick veg', b7: 'quick veg onepan', b8: 'quick nocook veg',
   b9: 'quick nocook veg', b10: 'veg onepan', b11: 'veg onepan', b12: 'veg onepan', b13: 'quick veg onepan', b14: 'veg onepan', b15: 'quick veg', b16: 'onepan',
   l1: 'onepan', l2: 'quick nocook', l3: 'quick nocook', l4: 'quick veg onepan', l5: 'veg onepan', l6: 'veg onepan', l7: 'quick nocook', l8: 'quick nocook veg',
+  l9: 'onepan', l10: 'quick nocook', l11: 'quick nocook', l12: 'onepan', l13: 'quick veg onepan', l14: 'onepan', l15: 'quick nocook', l16: '',
   d1: 'onepan', d2: '', d3: 'onepan', d4: 'onepan', d5: 'onepan', d6: 'onepan', d7: 'veg onepan', d8: '',
   s1: 'quick nocook veg', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan', s5: 'quick veg onepan', s6: 'quick nocook veg',
 };
