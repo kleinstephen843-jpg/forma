@@ -1,11 +1,24 @@
-// Simple meal ideas: about 70 easy, high-protein meals built from foods already in the database.
+// Simple meal ideas: about 80 easy, high-protein meals built from foods already in the database.
 // Pure helpers (no UI). Tested in tests/mealideas.mjs.
 import { IDEAS, TAGS } from './data/recipes-ideas.js';
 
 // Browse filters for the Meal ideas sheet. quick: ready in 10 minutes or less of work (the first number in the recipe's time);
 // nocook: no stove, oven or microwave; veg: no meat or fish; onepan: all the cooking happens in one pan, pot, tray or bowl
-// (a toaster or a microwave rice pouch does not count as a second pan); budget: pantry and frozen staples. tests/mealideas.mjs checks quick and nocook against the recipe times.
-export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan'], ['budget', 'Budget']];
+// (a toaster or a microwave rice pouch does not count as a second pan); budget: pantry and frozen staples; df: no dairy in the meal as written. tests/mealideas.mjs checks quick and nocook against the recipe times.
+export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan'], ['budget', 'Budget'], ['df', 'Dairy-free']];
+// Tags that are not chips: they only help put meals that fit her eating style first.
+export const HIDDEN_TAGS = ['vegan', 'fish'];
+
+// R9: the eating style from setup (profile.diet) puts matching meals first. Nothing is hidden. Styles we cannot judge honestly are left alone.
+const DIET_FITS = { Vegetarian: (t) => t.includes('veg'), Vegan: (t) => t.includes('vegan'), Pescatarian: (t) => t.includes('veg') || t.includes('fish'), 'Dairy-free': (t) => t.includes('df') };
+/** { list, styles, count }: the same meals with those that fit every recognised style first (order otherwise unchanged). Never throws. */
+export function sortForDiet(ideas, diet) {
+  const list = ideas || []; const styles = [].concat(diet || []).filter((d) => DIET_FITS[d]);
+  if (!styles.length) return { list, styles, count: 0 };
+  const fits = (m) => styles.every((d) => DIET_FITS[d](m.tags || []));
+  const first = list.filter(fits);
+  return { list: [...first, ...list.filter((m) => !fits(m))], styles, count: first.length };
+}
 
 export const SLOTS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snacks', 'Snacks']];
 

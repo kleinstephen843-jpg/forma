@@ -2,6 +2,35 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 21:12 UTC - Run summary (scheduled run, started 20:32 UTC)
+- **Finished and pushed:** R9 (12 new meals: 9 vegetarian and 7 dairy-free, some are both; a new "Dairy-free" button; and the eating style chosen in setup now puts matching meals first). Details in the entry below. The app has 82 meal ideas and is at forma-v196 (Lane A took v195 in the same minutes).
+- **No Lane B extra this run.** Twelve full recipes and twelve videos took the whole 45 minutes. LB4 part 2, LB6 and LB7 were not touched. LB5 is still blocked (see the 19:10 entry).
+- **Checked:** screenshots in light, dark and 160% text; `bash tests/run-fast.sh` with the new test and eleven others printed FAST PASS (the smoke test passed inside it this time).
+- **Seen while testing, not fixed (for LB9):** at 160% text on the Nutrition tab, the word "Breakfast" on the meal card breaks as "Breakfa" / "st", and the "Last 7 days" title sits squeezed beside its note.
+- **Next run:** R10 ("Cook once, eat twice" and a shopping list button on every recipe), then LB4 part 2 (W6, W9, the setup quiz, the sheets, the workout player), then LB6 or LB7. If R10 again fills the run, the run after should start with the LB tasks so they do not fall behind.
+- **Needs a human:**
+  1. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+  2. Nobody has watched the recipe videos chosen today (now 36 of them). They were picked by title and channel.
+
+## 2026-12-06 21:10 UTC - Phase 23 R9: vegetarian and dairy-free meals, and her eating style comes first
+**Task:** 8 vegetarian and 4 dairy-free meals, and the eating style chosen in setup puts matching ideas first.
+
+**What changed**
+- Twelve new meals, each with a full beginner recipe and a checked video:
+  - Breakfast: Peanut butter oatmeal with soy milk; Banana oat pancakes.
+  - Lunch: Peanut noodles with edamame; Hummus and chickpea veggie wrap; White bean, tomato and mozzarella salad; Chicken, avocado and corn salad.
+  - Dinner: Black bean and pepper quesadilla; Red lentil curry with spinach and rice; Sweet potato stuffed with black beans; Mushroom and spinach frittata; Honey mustard chicken with potato and carrots; Turkey taco lettuce wraps.
+- Nine of the twelve are vegetarian and seven have no dairy (four of those are plants only). All are built from foods already in the food list, 21 to 41 g protein each. No new foods were needed.
+- A new "Dairy-free" button sits with the other "Show only" buttons. I also went through the 70 older meals and marked 33 of them dairy-free (only where neither the foods nor the shopping list has milk, cheese, butter or yogurt). When the button is on, one line says: "Bread, wraps and jarred sauces differ by brand. Check the label if you avoid dairy completely."
+- **Eating style first:** if she picked Vegetarian, Vegan, Pescatarian or Dairy-free in setup (or later in Profile), meals that fit are listed first, with one line above them: "Meals that fit your eating style (Vegetarian) come first." Nothing is hidden; the other meals follow. The other styles (Mediterranean, Gluten-free, Lower carb, High protein) change nothing, because the app cannot judge them honestly yet. This reads the existing setting only; no stored data changed.
+- Safe-cooking points are in the steps: chicken and ground turkey to 165°F (74°C), wash hands and board after raw meat, eggs cooked until set, rice kept 1 day.
+- Videos: all 12 ids were found with a web search limited to youtube.com and confirmed with YouTube's oEmbed address (title and channel came back). Ten were confirmed live; two came back from a recent saved copy (the white bean salad, saved 12 November, and the turkey lettuce wraps, saved 12 October), so those two are the first to re-check with `tools/check-videos.mjs`. Lengths could not be confirmed, so none are shown. Nobody has watched them. Channels: Zuzu's Food Closet, Hope's Kitchen, Sarah's Vegan Kitchen, Panda Builder, The Mediterranean Dish, Akosuah's Tasty Recipe, EatingWell, scorpionshape, Two Spoons, PureRejuv, Fab Everyday, West Tennessee Healthcare.
+- Files: `js/data/recipes-more.js`, `js/data/recipes-ideas.js`, `js/mealideas.js`, `js/screens/nutrition.js` (Meal ideas sheet only), new `tests/dietstyle.mjs`, counts updated in seven older tests, `sw.js` VERSION forma-v196.
+
+**Checked:** looked at the Meal ideas sheet with the new button, the "come first" line and the peanut noodles recipe at 390x844 in light, dark and 160% text (the six buttons wrap onto three rows at 160%, nothing cut off). `bash tests/run-fast.sh` with dietstyle, budget, lunches, dinners, snacks, mealart, mealplan, mealsearch, fridge, size, offline and a11y printed FAST PASS.
+
+**Next:** R10 ("Cook once, eat twice": 6 batch recipes with a second-day meal, and a shopping list button on any recipe).
+
 ## 2026-12-06 20:12 UTC - Run summary (scheduled run, started 19:32 UTC)
 - **Finished and pushed:** R8 (8 budget meals and a new "Budget" button on Meal ideas; the app now has 70 meal ideas) and a small piece of LB4 part 2 (two confusing labels reworded). Details in the two entries below. The app is at forma-v190.
 - **Only one extra task this run, and only part of it.** R8 took most of the 45 minutes (8 full recipes, 8 videos to find and confirm, two rebases). LB5 is still blocked (see the 19:10 entry). LB6 and LB7 were not started.

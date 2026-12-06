@@ -15,7 +15,7 @@ import { clampNum, cleanText, cleanMacros } from '../clean.js';
 import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
-import { buildMealIdeas, filterIdeas, FILTERS, SLOTS } from '../mealideas.js';
+import { buildMealIdeas, filterIdeas, sortForDiet, FILTERS, SLOTS } from '../mealideas.js';
 import { RECIPES } from '../data/recipes.js';
 import { RecipeView, MealArt, mealKind } from './recipeview.js';
 import { FridgeSheet } from './fridgeui.js';
@@ -400,7 +400,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   const [fridge, setFridge] = useState(false);
   const [q, setQ] = useState('');
   const [tags, setTags] = useState([]);
-  const list = filterIdeas(MEAL_IDEAS, { slot, query: q, tags });
+  const fit = sortForDiet(filterIdeas(MEAL_IDEAS, { slot, query: q, tags }), s.profile && s.profile.diet); const list = fit.list;
   const label = MEALS.find((x) => x.id === slot).label;
   const toggleTag = (t) => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);
   const slotName = (id) => (SLOTS.find(([x]) => x === id) || [id, id])[1];
@@ -430,7 +430,9 @@ function MealIdeasSheet({ date, meal, onClose }) {
       : html`<div class="u-mb8 muscle-pills mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
     <div class="tiny mt8" aria-hidden="true">Show only</div>
     <div class="chips mt8" id="idea-filters" role="group" aria-label="Show only">${FILTERS.map(([id, l]) => html`<button class=${'chip sm' + (tags.includes(id) ? ' on' : '')} data-tag=${id} aria-pressed=${tags.includes(id)} onClick=${() => toggleTag(id)}>${tags.includes(id) ? '✓ ' : ''}${l}</button>`)}</div>
+    ${tags.includes('df') && html`<p class="tiny mt8" id="idea-df-note">Bread, wraps and jarred sauces differ by brand. Check the label if you avoid dairy completely.</p>`}
     <div id="idea-list">
+    ${fit.count > 0 && fit.count < list.length && html`<p class="tiny mt12" id="idea-diet-note" style="margin-bottom:0">Meals that fit your eating style (${fit.styles.join(', ')}) come first.</p>`}
     ${list.length === 0 && html`<div class="card flat mt12 center" id="idea-empty"><p style="margin:0 0 8px">No meal ideas match that yet.</p>
       <button class="btn secondary block" onClick=${() => { setQ(''); setTags([]); }}>Show all ${label.toLowerCase()} ideas</button></div>`}
     ${list.map((m) => html`<div class="card mt12" key=${m.id} data-idea=${m.id}>
