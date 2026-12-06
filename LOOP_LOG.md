@@ -14,6 +14,7 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 - Small fixes at the end: the "You showed up" card no longer says "N days in a row" (QA S3), and a connected Apple Health with no steps yet says "Your steps will show here" instead of "0 steps today". sw.js v193.
 - **N1 done:** the Monday recap now sits right under the streak chip (Mon to Wed), and the first-week card steps aside that morning (one helper card). Looked at the day-8 screenshot. sw.js v194. QA S2 and S3 are fixed.
 - **N4 done:** a short "day the Mac arrives" checklist at the top of `launch/JANUARY.md` with the three owner decisions and the WebKit command for the new tests (not run here: WebKit not installed).
+- **Full suite not finished** at the end of this run (3 parts, after 9 minutes about half done). Failures so far (a2, describeui, fridgeui, journey, labelui, accountsafetyui, askui) are the same load timeouts seen earlier; each passes alone. N3 (steadier tests) will fix the cause.
 - **Owner items from this run:** (1) paste `server/worker.js` into Cloudflare when convenient (month totals for `stats.html`; nothing breaks without it); (2) the Mac checklist is in `launch/JANUARY.md` (Apple Health step added); (3) nothing needs a decision now. Full suite: not run as one piece after my last edits; the parts run earlier passed (120/142 under load, the rest alone).
 - **P1 status:** parts exist (`run-all.sh N/M`, `run-parts.sh`). I started `run-parts.sh 5` once at the start of this run; results in the next entry if finished.
 
