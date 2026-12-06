@@ -9,9 +9,10 @@ cd "$(dirname "$0")/.." || exit 1
 part=1; parts=1
 if [ -n "$1" ]; then part=${1%/*}; parts=${1#*/}; fi
 if [ "$parts" -gt 1 ] && [ -z "$FORMA_NETNS" ]; then
-  if unshare -n true 2>/dev/null; then exec env -u HTTPS_PROXY -u https_proxy -u HTTP_PROXY -u http_proxy FORMA_NETNS=1 NODE_OPTIONS="--require $PWD/tests/lib/offline-net.cjs" unshare -n python3 tests/lib/lo-up.py bash tests/run-all.sh "$1"; fi
+  if unshare -n true 2>/dev/null; then exec env -u HTTPS_PROXY -u https_proxy -u HTTP_PROXY -u http_proxy FORMA_NETNS=1 NODE_OPTIONS="--require $PWD/tests/lib/steady.cjs --require $PWD/tests/lib/offline-net.cjs" unshare -n python3 tests/lib/lo-up.py bash tests/run-all.sh "$1"; fi
   echo "note: cannot make a private network here; do not run parts at the same time"
 fi
+case "$NODE_OPTIONS" in *steady.cjs*) ;; *) export NODE_OPTIONS="--require $PWD/tests/lib/steady.cjs $NODE_OPTIONS";; esac   # steadier under load (N3)
 bad=0; bad_t=0; n=0; total=0; start=$(date +%s); mine=()
 # b4 types bad values into ~20 fields and takes minutes alone, so with 3 or more parts the last part is b4 and nothing else
 i=0; for t in tests/*.mjs; do
