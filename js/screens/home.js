@@ -27,6 +27,7 @@ import { firstWeek } from '../firstweek.js';
 import { sundayPlan } from '../sundayplan.js';
 import { ActivitySheet } from './activity.js';
 import { useToday } from '../today.js';
+import { HealthCard, StepsToday, BurnedRow } from './healthui.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 
 export function Home() {
@@ -176,6 +177,7 @@ export function Home() {
           <div class="row between"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
           <div class="divider" style="margin:2px 0"></div>
           <div class="row between"><span class="small">Protein</span><b id="home-protein" style=${r0(tot.protein) > 0 ? 'color:var(--protein-text)' : null}>${r0(tot.protein)}g</b></div>
+          <${BurnedRow} />
         </div>
       </div>
       <div class="row mt16" style="gap:14px">
@@ -184,6 +186,9 @@ export function Home() {
         <${MacroBar} label="Fat" value=${tot.fat} target=${t.fat} color="var(--fat)" />
       </div>
     </button>
+
+    <${StepsToday} />
+    ${!showFirstMeal && !showStarter && html`<${HealthCard} />`}
 
     <!-- Quick actions -->
     <div class="grid2 quick2 mt12">

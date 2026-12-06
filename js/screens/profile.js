@@ -16,6 +16,7 @@ import {
   GOALS, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
 } from '../calc.js';
 import { buildIcs, workoutDays } from '../reminders.js';
+import { HealthProfile } from './healthui.js';
 import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 
 export function Profile({ params = {} }) {
@@ -81,6 +82,7 @@ export function Profile({ params = {} }) {
         <span class="grow"><b>Sounds</b><div class="small">A soft chime when a rest is over</div></span>
         <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noSounds ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (!s.settings.noSounds ? '25px' : '3px')}></span></span>
       </button>
+      <${HealthProfile} Row=${Row} />
       <${Row} icon="calendar" label="Calendar reminders" value="Add your workout days to your phone’s calendar" onClick=${() => setSheet('calendar')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
       <${Row} icon="heart" label="Tell us what to improve" value="Write a note and send it in a message" onClick=${() => setSheet('feedback')} />

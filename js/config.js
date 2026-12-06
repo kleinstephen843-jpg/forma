@@ -16,6 +16,8 @@ export const PURCHASES_OPEN = false;
 // Product ids below are PLACEHOLDERS: replace them with the real ones (launch/APP_STORE.md); until then nothing shows.
 export const IAP_OPEN = false;
 export const IAP_PRODUCTS = { month: 'REPLACE.forma.premium.month', year: 'REPLACE.forma.premium.year' };
+// Apple Health (iPhone app only, H1). Read-only steps, calories burned and workouts. Off until the real check on the Mac in January.
+export const HEALTH_OPEN = false;
 // A free trial exists only with a trial code (for example LAUNCH): 8 days free, then the plan price. Without a code she is charged at checkout.
 export const TRIAL_DAYS = 8;
 
