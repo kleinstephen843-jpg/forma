@@ -41,7 +41,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/app.css" />
-  <!-- Fetch every module the first screen needs in parallel instead of one import at a time. Nutrition, Ask FORMA and the food and recipe lists load afterwards (js/lazy.js); tests/preload.mjs keeps this list exact. -->
+  <!-- Fetch every module the first screen needs in parallel instead of one import at a time. Nutrition, Ask FORMA and the food and recipe lists load afterwards (js/ondemand.js); tests/preload.mjs keeps this list exact. -->
   <link rel="modulepreload" href="js/app.js" />
   <link rel="modulepreload" href="js/lib.js" />
   <link rel="modulepreload" href="js/vendor/preact-htm.js" />
@@ -67,7 +67,7 @@
   <link rel="modulepreload" href="js/photos.js" />
   <link rel="modulepreload" href="js/screens/home.js" />
   <link rel="modulepreload" href="js/screens/askcard.js" />
-  <link rel="modulepreload" href="js/lazy.js" />
+  <link rel="modulepreload" href="js/ondemand.js" />
   <link rel="modulepreload" href="js/screens/streakui.js" />
   <link rel="modulepreload" href="js/awake.js" />
   <link rel="modulepreload" href="js/screens/premiumui.js" />

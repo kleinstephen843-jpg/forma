@@ -3,7 +3,7 @@ import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon } from '../ui.js';
 import { isPremium } from '../premium.js';
-import { whenIdle } from '../lazy.js';
+import { whenIdle } from '../ondemand.js';
 
 let sheetLoad = null;
 const loadSheet = () => (sheetLoad ||= import('./askui.js').then((m) => m.AskSheet, (e) => { sheetLoad = null; throw e; }));

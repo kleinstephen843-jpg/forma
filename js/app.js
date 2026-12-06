@@ -9,7 +9,7 @@ import { installStreak } from './streak.js';
 import { installEvents } from './events.js';
 import { Onboarding } from './screens/onboarding.js';
 import { Home } from './screens/home.js';
-import { lazyScreen, whenIdle } from './lazy.js';
+import { onDemandScreen, whenIdle } from './ondemand.js';
 import { Workouts } from './screens/workouts.js';
 import { Progress } from './screens/progress.js';
 import { Profile } from './screens/profile.js';
@@ -19,7 +19,7 @@ import './account.js';
 import { ConflictWatcher } from './screens/accountui.js';
 
 // Nutrition (the food and recipe lists) is fetched the first time it is opened, and quietly when the phone is idle.
-const Nutrition = lazyScreen(() => import('./screens/nutrition.js'), (m) => m.Nutrition);
+const Nutrition = onDemandScreen(() => import('./screens/nutrition.js'), (m) => m.Nutrition, 'Getting your food diary ready…');
 const TABS = [
   { id: 'home', label: 'Home', icon: 'home' },
   { id: 'nutrition', label: 'Nutrition', icon: 'bowl' },
@@ -71,6 +71,7 @@ try { captureSource(store); } catch {}
 try { installStreak(store); } catch {}
 try { installEvents(store); } catch {}
 whenIdle(Nutrition.preload);
+document.getElementById('app').replaceChildren(); // drop the "FORMA" start-up logo; left in place it added a blank screen at the bottom of every page
 render(html`<${ErrorBoundary}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
 
 // expose for debugging in dev tools

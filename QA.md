@@ -174,3 +174,4 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 - WebKit was not installed in this container this run, so `tests/iap.mjs` was checked in Chromium only.
 
 - 2026-12-06 (Lane A): `tests/offline.mjs` and `tests/swupdate.mjs` fail in the cloud job (also before Y6): the app now reaches the live worker's `/event` and its CORS answer allows only the GitHub Pages origin, so the test origin logs a console error. FIXED by Z1 (2026-12-06). Fix was: route `workers.dev` to a clean 503 in those tests like `tests/lib/seed.mjs` does for WebKit.
+- 2026-12-06 (Lane A): FOUND AND FIXED: the 'FORMA' start-up logo (`.boot`, a full screen tall) stayed in the page after the app drew, so every screen could be scrolled down to a blank screen with a big FORMA logo (seen on Home at 390x844). App now clears it before drawing; `tests/lazywait.mjs` checks it.

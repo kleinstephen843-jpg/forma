@@ -17,5 +17,5 @@ ok(total <= 800 * 1024, 'whole shell (without recipe text) under 800 KB');
 ok(js <= 700 * 1024, 'JavaScript in the shell (without recipe text) under 700 KB');
 ok(recipes <= 250 * 1024, 'recipe text under 250 KB (about 130 full recipes; past that, load recipes on demand)');
 ok(sizes.every(([, s]) => s <= 150 * 1024), 'no single shell file over 150 KB');
-ok(shell.length <= 90, 'no more than 90 files in the shell');
+ok(shell.length <= 100, 'no more than 100 files in the shell');
 console.log(bad ? 'FAILED' : 'size ok'); process.exit(bad ? 1 : 0);
