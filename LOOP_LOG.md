@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~08:40, improver, nineteenth firing, wrap-up)
+- Full suite (run in the background all run) found one real failure: tests/b6.mjs (restore of damaged data) broke when the daily streak started saving on open. App is correct; test fixed to compare field by field. QA.md updated. The suite was still running when I stopped checking: **full suite not finished** (35+ of 116 passed, 0 failed apart from b6, now fixed and re-run green).
+- Summary for the owner: Phase 22 done, Phase 24 done (W7b, W9, W10), Phase 25 X1-X5 done. The worker needs a MANUAL REDEPLOY for: fridge photo, cost guard, and everything from earlier runs. After that: `node server/smoke.mjs <url>` then `FORMA_FREE_CODE=... node server/check-ai.mjs <url>` and read the answers.
+
 ## Run — 2026-12-06 (UTC ~08:30, improver, nineteenth firing, eighth task) — Phase 25 X5 (WebKit)
 - WebKit now works in this container (`npx playwright install-deps webkit` then `npx playwright install webkit`). Ran 18 Phase 22-24 UI files in WebKit: all pass after two TEST-side flake fixes (worker-harness fake clock was restarting at noon per call batch; journey.mjs checked the "backed up" flag once while a sync could be mid-flight; feedbackui used Chromium-only clipboard permissions). No app bug found. Noted in QA.md for Lane B (LB5).
 - Verified: journey.mjs 5/5 green in WebKit and Chromium; all *-server, account, premium, spend-guard, smoke, check-ai tests pass with the changed harness.
