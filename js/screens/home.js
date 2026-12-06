@@ -11,11 +11,13 @@ import {
 import { byId } from '../data/exercises.js';
 import { AskCard } from './askui.js';
 import { StreakChip } from './streakui.js';
+import { PremiumTour, TrialNote } from './premiumui.js';
 import { startWorkout } from './player.js';
 import { PlanSheet } from './getplan.js';
 import { useState, useEffect } from '../lib.js';
 import { isPremium, weekNoteCall } from '../premium.js';
 import { tweakOptions, weekPayload, applyTweak } from '../weeknote.js';
+import { bump } from '../premiumuse.js';
 import { planAdaptations, applyAdaptations, undoAdaptations } from '../adapt.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
@@ -63,6 +65,8 @@ export function Home() {
     </div>
     <${StreakChip} s=${s} today=${today} />
     <${AdaptCard} />
+    <${TrialNote} />
+    <${PremiumTour} />
 
     ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
       <div class="u-aifs row"><span class="u-fs175">🌿</span>
@@ -298,7 +302,9 @@ function AdaptCard() {
   const member = isPremium(s), wk = ymd(startOfWeek(new Date())), rec = s.settings.adapt;
   useEffect(() => {
     if (!member || s.active || s.settings.adaptChecked === wk) return;
-    store.update((d) => { d.settings.adaptChecked = wk; const plan = planAdaptations(d); const r = plan.changes.length ? applyAdaptations(d, plan) : null; if (r) d.settings.adapt = r; });
+    let n = 0;
+    store.update((d) => { d.settings.adaptChecked = wk; const plan = planAdaptations(d); const r = plan.changes.length ? applyAdaptations(d, plan) : null; if (r) { d.settings.adapt = r; n = r.lines.length; } });
+    if (n) bump('plan', n);
   }, [member, wk]);
   if (!member || !rec || rec.weekStart !== wk || rec.seen) return null;
   return html`<div class="card tint mt12 u-p16" id="adapt-note" role="group" aria-label="Your plan, adjusted">

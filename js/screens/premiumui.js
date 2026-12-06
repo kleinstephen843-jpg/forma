@@ -8,7 +8,15 @@ import {
 } from '../premium.js';
 import { fmtDate, ymd } from '../calc.js';
 import { SignInSheet, useAccount, useAccountsEnabled } from './accountui.js';
+import { usageThisMonth, trialNote } from '../premiumuse.js';
+import { store } from '../store.js';
 
+const INCLUDED = [
+  ['Ask FORMA', 'Kind answers about workouts, food and starting again'],
+  ['Scan a meal, describe it, or read a label', 'Calories and protein without typing it all in'],
+  ['Your week, in words', 'A short note each Monday, and a plan that adjusts itself with Undo'],
+  ['What can I make?', 'Tick what you have and get a meal'],
+];
 const usd = (n) => '$' + n.toFixed(2);
 const fmtDay = (ms) => (ms ? fmtDate(ymd(new Date(ms))) : '');
 
@@ -117,6 +125,7 @@ export function PremiumPanel() {
   const p = premium(s);
   const [busy, setBusy] = useState(false);
   const [showKey, setShowKey] = useState(false);
+  const use = usageThisMonth(s);
   useEffect(() => { refreshStatus({ force: true }); }, []);
 
   if (!isPremium(s)) {
@@ -128,7 +137,7 @@ export function PremiumPanel() {
   }
   const label = p.status === 'free' ? 'Free access' : p.status === 'trialing' ? 'Free trial' : p.plan === 'year' ? 'Yearly plan' : 'Monthly plan';
   return html`<div class="card">
-    <div class="row between"><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div><h3 class="mt8">${label} ✓</h3></div><span class="u-fs1875">✨</span></div>
+    <div class="row between"><div><div class="eyebrow" style="color:var(--peach-text)">Your Premium</div><h3 class="mt8">${label} ✓</h3></div><span class="u-fs1875">✨</span></div>
     <div class="small mt8">
       ${p.status === 'free' && 'You have full Premium access with a private code.'}
       ${p.status === 'trialing' && html`Trial ends ${fmtDay(p.trialEnd)}. ${p.cancelAtPeriodEnd ? 'It won’t renew.' : `Then ${p.plan === 'year' ? `${usd(PRICES.year)}/year` : `${usd(PRICES.month)}/month`}.`}`}
@@ -138,6 +147,15 @@ export function PremiumPanel() {
       ${busy ? 'Opening…' : 'Manage subscription'}</button>
       <p class="tiny center" style="margin:6px 0 0">Change plan, update your card or cancel</p>`}
     <div class="divider"></div>
+    <div id="premium-use"><h3 style="margin:0 0 8px">This month</h3>
+      ${use.length ? use.map((u) => html`<div class="row between" style="padding:4px 0"><span>${u.label}</span><b>${u.n}</b></div>`)
+        : html`<p class="small" style="margin:0">Nothing yet this month. Try <b>Ask FORMA</b> or scan a meal when you are ready.</p>`}
+      <p class="tiny" style="margin:8px 0 0">Counted on this phone only.</p></div>
+    <div class="divider"></div>
+    <div id="premium-included"><h3 style="margin:0 0 8px">What is included</h3>
+      ${INCLUDED.map(([a, b]) => html`<div class="row" style="gap:10px;align-items:flex-start;padding:4px 0"><span aria-hidden="true">✨</span><span><b>${a}</b><div class="small">${b}</div></span></div>`)}
+      <p class="tiny" style="margin:8px 0 0">Everything that was free stays free.</p></div>
+    <div class="divider"></div>
     <button class="link" onClick=${() => setShowKey(!showKey)}>${showKey ? 'Hide' : 'Use Premium on another device'}</button>
     ${showKey && html`<div class="mt8">
       <p class="u-mt0 small">Copy this access key and enter it under “Have a code?” on your other device. Keep it private.</p>
@@ -146,4 +164,33 @@ export function PremiumPanel() {
       <button class="link mt12" style="display:block;color:var(--danger-text)" onClick=${() => { forgetPremium(); toast('Premium removed from this device'); }}>Remove Premium from this device</button>
     </div>`}
   </div>`;
+}
+
+/** Shown once after a new unlock: two calm screens about what she now has. Never for someone who already had Premium. */
+export function PremiumTour() {
+  const s = useStore();
+  const [step, setStep] = useState(0);
+  if (!s.settings.premiumTourPending || s.settings.premiumTourSeen || !isPremium(s)) return null;
+  const close = () => store.update((d) => { d.settings.premiumTourSeen = true; delete d.settings.premiumTourPending; });
+  const pages = [
+    { title: 'Welcome to Premium', body: html`<p style="margin-top:0">Thank you. Here is what you now have, and none of it is a chore.</p>${INCLUDED.slice(0, 2).map(([a, b]) => html`<div class="row" style="gap:10px;align-items:flex-start;padding:6px 0"><span aria-hidden="true">✨</span><span><b>${a}</b><div class="small">${b}</div></span></div>`)}` },
+    { title: 'And every week', body: html`${INCLUDED.slice(2).map(([a, b]) => html`<div class="row" style="gap:10px;align-items:flex-start;padding:6px 0"><span aria-hidden="true">✨</span><span><b>${a}</b><div class="small">${b}</div></span></div>`)}<p class="small">You can see what you used any time in Profile, under Premium. Everything that was free is still free.</p>` },
+  ];
+  const pg = pages[step];
+  return html`<${Sheet} title=${pg.title} onClose=${close}>
+    <div id="premium-tour">${pg.body}
+      <div class="row mt16" style="gap:8px;justify-content:space-between"><span class="tiny">${step + 1} of ${pages.length}</span>
+        ${step < pages.length - 1 ? html`<button class="btn" id="tour-next" style="min-height:48px" onClick=${() => setStep(step + 1)}>Next</button>` : html`<button class="btn" id="tour-done" style="min-height:48px" onClick=${close}>Got it</button>`}</div></div>
+  </${Sheet}>`;
+}
+
+/** In the last 3 days of a free trial: the exact date and amount, plainly, with the way to cancel. */
+export function TrialNote() {
+  const s = useStore();
+  const n = trialNote(premium(s), PRICES);
+  if (!n || s.settings.trialNoteSeen === n.key) return null;
+  return html`<div class="card peach mt12 u-p16" id="trial-note" role="group" aria-label="Your free trial">
+    <b>Your free trial ends on ${fmtDay(n.endMs)}</b>
+    <p class="mt8" style="margin:8px 0 0">After that it is ${n.amount}. If you would rather not continue, you can cancel in two taps: Profile, then Manage subscription.</p>
+    <button class="btn secondary sm mt12" id="trial-ok" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.trialNoteSeen = n.key; })}>Got it</button></div>`;
 }

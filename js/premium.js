@@ -1,5 +1,6 @@
 // FORMA Premium on the phone: checkout, unlocking, status and AI scans (all through the FORMA server).
 import { store } from './store.js';
+import { bump } from './premiumuse.js';
 import { PREMIUM_API } from './config.js';
 
 export class PremiumError extends Error {
@@ -36,11 +37,14 @@ async function call(path, body, { timeout = 30000 } = {}) {
       : 'That didn’t work this time. Please try again.';
     const err = new PremiumError(data.error || 'server', data.message || fallback); err.status = res.status; throw err;
   }
+  if (USES[path]) bump(USES[path]);   // private on-phone count for "Your Premium"
   return data;
 }
 
+const USES = { '/scan': 'scan', '/describe': 'describe', '/label': 'label', '/ask': 'ask', '/week': 'week', '/fridge': 'fridge' };
 function save(token, info) {
   store.update((s) => {
+    if (info.active && !s.settings.premium?.active && !s.settings.premiumTourSeen) s.settings.premiumTourPending = true;   // a calm tour, once, only on a new unlock
     s.settings.premium = {
       token: token ?? s.settings.premium?.token,
       active: !!info.active, status: info.status, plan: info.plan || null,

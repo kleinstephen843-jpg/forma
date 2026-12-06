@@ -60,6 +60,7 @@ globalThis.fetch = async (u, o = {}) => { u = String(u); const J = (x) => new Re
   if (u.includes('api.stripe.com') && u.includes('/subscriptions')) return J({ data: [{ status: 'active', current_period_end: 1900000000, items: { data: [{ price: { recurring: { interval: 'month' } } }] } }] });
   return real(u, o); };
 await h.call('/checkout', { plan: 'month', claimId: 'e'.repeat(20), session: s }, { origin: ORIGIN }); await h.call('/claim', { claimId: 'e'.repeat(20) }, { origin: ORIGIN });
+if (await C.p.locator('#premium-tour').count()) { await C.p.click('#tour-next'); await C.p.click('#tour-done'); await C.p.waitForTimeout(300); }   // a new unlock shows the welcome tour once
 await C.p.click('.tabbar >> text=Profile'); await C.p.waitForTimeout(500);
 await C.p.click('button:has-text("Delete account")'); await C.p.click('button:has-text("Email me a code")');
 await C.p.waitForSelector('input[autocomplete=one-time-code]');
