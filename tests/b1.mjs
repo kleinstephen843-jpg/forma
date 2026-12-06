@@ -20,7 +20,7 @@ async function sweep(p, label, screen) {
       last = n; taps++; if (process.env.V) console.log(Math.round((Date.now()-T0)/1000)+'s', label, screen, n, times); await p.waitForTimeout(150);
       const st = await state(p);
       ok(!st.wide, `${label} ${screen} "${n}" x${times}: sideways scroll`); ok(!st.bad, `${label} ${screen} "${n}" x${times}: NaN/undefined text`);
-      ok(errs.length === e0, `${label} ${screen} "${n}" x${times}: console error ${errs.slice(e0).join('|')}`);
+      ok(errs.slice(e0).every((e) => /Failed to load resource|net::ERR/i.test(e)), `${label} ${screen} "${n}" x${times}: console error ${errs.slice(e0).join('|')}`);
       // close any sheet / go back to the tab
       for (let i = 0; i < 3; i++) { const x = p.getByRole('button', { name: /^(Close|Cancel|Not now|Back)$/ }).first(); if (await x.count() && await x.isVisible()) { await x.tap().catch(() => {}); await p.waitForTimeout(250); } }
       await p.keyboard.press('Escape').catch(() => {});

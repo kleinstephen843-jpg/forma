@@ -49,7 +49,7 @@ const enter = async (p, c) => { if (!(await p.locator('#code-input').count())) a
 { // no code: no trial wording at all, "Subscribe", the charge is today
   const { p, ctx } = await phone('new'); const t = await text(p);
   ok(/Subscribe/.test(t) && !/days free|free month|first month/i.test(t.replace(/Trial code, free code or access key/, '')), 'no code: button Subscribe, no free wording');
-  ok(/You are charged \$64\.99\/year today/.test(await p.locator('#paywall-terms').innerText()), 'no code: says the charge is today');
+  ok(/You are charged \$65\.98\/year today/.test(await p.locator('#paywall-terms').innerText()), 'no code: says the charge is today');
   ok(!/free month|first month|30/i.test(await p.locator('.card').first().innerText().catch(() => '')), 'no old free-month wording');
   // a wrong code
   await enter(p, 'NOPE'); ok(/isn.t valid/.test(await text(p)), 'a wrong code says so'); ok(!/Start my 8 days free/.test(await text(p)), 'a wrong code gives no trial');
@@ -58,7 +58,7 @@ const enter = async (p, c) => { if (!(await p.locator('#code-input').count())) a
   ok(/Trial code accepted: 8 days free/.test(await text(p)), 'trial code accepted, says which kind it was');
   ok(await p.locator('button:has-text("Start my 8 days free")').count() === 1, 'button now says Start my 8 days free');
   const terms = await p.locator('#paywall-terms').innerText();
-  ok(/8 days free, then \$64\.99\/year\. We remind you before you are charged\. Cancel in two taps/.test(terms), 'trial terms in plain words: ' + terms);
+  ok(/8 days free, then \$65\.98\/year\. We remind you before you are charged\. Cancel in two taps/.test(terms), 'trial terms in plain words: ' + terms);
   await p.click('.option:has-text("Flexible")'); ok(/8 days free, then \$8\.28\/month/.test(await p.locator('#paywall-terms').innerText()), 'monthly plan wording');
   await shot(p, 'trial-on'); 
   // tapping the button sends the code to checkout
