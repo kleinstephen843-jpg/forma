@@ -58,6 +58,8 @@ export function Nutrition({ params = {} }) {
   useEffect(() => { if (prevToday.current !== today) { setDate((d) => (d === prevToday.current ? today : d)); prevToday.current = today; } }, [today]);
   const [sheet, setSheet] = useState(params.open === 'scan' ? { kind: 'scan', meal: defaultMeal() } : null);
   const t = currentTargets(s);
+  const planned = Object.values(s.mealPlan?.days || {}).reduce((n, a) => n + (Array.isArray(a) ? a.length : 0), 0);
+  useEffect(() => { const id = setTimeout(() => loadPlan().catch(() => {}), 3000); return () => clearTimeout(id); }, []);
   const day = s.diary[date] || emptyDay();
   const tot = dayTotals(day);
   const left = t.calories - tot.calories;
@@ -139,6 +141,12 @@ export function Nutrition({ params = {} }) {
       <${Icon} name="right" size=${18} />
     </button>
 
+    <button class="card row mt12" id="meal-plan-open" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'mealplan' })}>
+      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🗓️</span>
+      <span class="grow col"><b>This week's meals</b><span class="tiny">${planned ? planned + (planned === 1 ? ' meal' : ' meals') + ' planned. See your shopping list.' : 'Plan a few meals and get one shopping list'}</span></span>
+      <${Icon} name="right" size=${18} />
+    </button>
+
     <${WaterCard} date=${date} />
 
     ${MEALS.map((m) => {
@@ -160,6 +168,7 @@ export function Nutrition({ params = {} }) {
     ${sheet?.kind === 'fresh' && html`<${FreshSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'lowsalt' && html`<${FreshSheet} lowSalt=${true} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'ideas' && html`<${IdeasSheet} date=${date} meal=${sheet.meal} target=${t.protein} onClose=${() => setSheet(null)} />`}
+    ${sheet?.kind === 'mealplan' && html`<${MealPlanLazy} ideas=${MEAL_IDEAS} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'mealideas' && html`<${MealIdeasSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'edit' && html`<${EditItemSheet} date=${date} meal=${sheet.meal} item=${sheet.item} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'savemeal' && html`<${SaveMealSheet} items=${day[sheet.meal]} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
@@ -355,6 +364,24 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     ${mode === 'manual' && html`<${ManualForm} onSave=${(food) => { store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); }); addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(`Added to ${label}. Saved in My foods.`); onClose(); }} />
       <p class="tiny center">Foods you add by hand are kept in My foods, so you only type them once.</p>`}
     ${editMine && html`<${MyFoodSheet} food=${editMine} onClose=${() => setEditMine(null)} />`}
+  </${Sheet}>`;
+}
+
+// ---------- This week's meals (LB3) ----------
+// The planner is fetched the first time it is opened, and quietly a moment after this screen appears.
+// It stays out of the service worker's shell list so the first load stays inside its size budget; once fetched it is kept for offline use.
+let planMod = null;
+const loadPlan = () => (planMod ? Promise.resolve(planMod) : import('./mealplanui.js').then((m) => (planMod = m)));
+function MealPlanLazy({ ideas, onClose }) {
+  const [m, setM] = useState(planMod);
+  const [err, setErr] = useState(false);
+  const [tries, setTries] = useState(0);
+  useEffect(() => { if (!m) loadPlan().then((x) => setM(x)).catch(() => setErr(true)); }, [tries]);
+  if (m) return html`<${m.MealPlanSheet} ideas=${ideas} onClose=${onClose} />`;
+  return html`<${Sheet} title="This week's meals" onClose=${onClose}>
+    ${err ? html`<p id="plan-load-err" role="alert" style="margin-top:0">That did not load. Check your connection, then try again.</p>
+        <button class="btn block" style="min-height:48px" onClick=${() => { setErr(false); setTries(tries + 1); }}>Try again</button>`
+      : html`<p class="small" role="status" style="margin-top:0">Getting your week ready…</p>`}
   </${Sheet}>`;
 }
 
