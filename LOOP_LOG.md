@@ -1132,3 +1132,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **NEEDS MANUAL WORKER REDEPLOY** (and Stripe webhook set up) only to switch it on. App unchanged, so no sw.js bump.
 - **Next:** all Phase 26 tasks are now checked. Next run: look for the weakest real Lane A thing (see Phase 25/launch-readiness sweep).
 - **Owner items:** Stripe webhook + two Cloudflare variables when ready (SETUP.md 5j).
+- **Full suite not finished:** started once in the background, only 17 of 137 tests done after about 10 minutes (the machine is slow), so I stopped it. Found `tests/a3.mjs` failing ("empty scrolled near the top", y=444); it fails the same way before this run's commit. Logged in QA.md for next run. All Phase 26 tasks are done; nothing else open for Lane A except owner items and the end-of-December sweep.
