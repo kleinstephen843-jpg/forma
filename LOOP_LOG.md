@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~08:00, improver, nineteenth firing, sixth task) — Phase 25 X2 (one gentle Premium mention)
+- tests/premiummentions.mjs (new): a free user tours Home, Workouts, Nutrition, Progress, Meal ideas, a workout and the AI scan screen with the server mocked; Premium/upgrade wording appears ONLY on the scan screen (once, where she asked for an AI feature), nowhere else. A member or free-code holder sees ✨ marks on their features (Home, Meal ideas) and never a buy/upgrade/trial line. No app change was needed. Profile's Premium section is a place she goes to on purpose and is not counted.
+- Next: X4 (feedback card for Mom) and X5 (WebKit) remain in Phase 25. Full suite: see below.
+
 ## Run — 2026-12-06 (UTC ~07:50, improver, nineteenth firing, fifth task) — Phase 25 X1 (real-answer check)
 - `server/check-ai.mjs`: `FORMA_FREE_CODE=... node server/check-ai.mjs <worker URL>` redeems the owner's free code (read from the environment, never printed), asks 6 normal questions, 4 that must be refused, 4 meal descriptions and 1 new idea, prints every answer to read, with PASS/CHECK marks (word count, no medicine/diet words, links are real ids, refusals). About 20 small calls, well under $0.10. Documented in server/SETUP.md 5c.
 - Verified: tests/check-ai.mjs (new) with the real worker code and a fake AI: good answers pass, 4 refusals, token and code never printed, unsafe answers flagged. **Owner:** after redeploying, run it once and read the answers; I cannot, because I have no key.
