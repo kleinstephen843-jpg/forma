@@ -19,7 +19,7 @@ for (const m of all) {
   const r = RECIPES[m.id];
   ok(r && r.time && r.need.length >= 1 && r.steps.length >= 2, m.name + ' has a recipe');
   ok(r && r.steps.every((s) => s.length > 8 && s.length < 260), m.name + ' steps are short');
-  ok(recipeVideoUrl(m).startsWith('https://www.youtube.com/results?search_query='), m.name + ' video link');
+  ok(/^https:\/\/www\.youtube\.com\/(results\?search_query=|watch\?v=[\w-]{11}$)/.test(recipeVideoUrl(m)), m.name + ' video link (a search, or one verified video)');
 }
 ok(Object.keys(RECIPES).every((id) => all.some((m) => m.id === id)), 'no orphan recipes');
 console.log(bad ? 'FAILED' : 'mealideas ok (' + all.length + ')'); process.exit(bad ? 1 : 0);

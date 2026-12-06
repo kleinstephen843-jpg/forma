@@ -156,3 +156,5 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 - Text fix: 'Photos stay on this phone only, never uploaded' would have become untrue once backup is on; it now follows the server switch.
 - Seen while checking (not from this change): with the whole page font forced to 160% the 'Private' pill on Progress wraps to 'Priva/te'. Real iPhone text-size is not the same as forcing the root size, but worth a look when the Dynamic Type pass is next done.
 
+
+- 2026-12-06 (R2 recipes): oEmbed confirms a video exists and its title/channel but not its length or exact method; the video label therefore omits minutes. Old test assumed every Watch link was a search; relaxed to accept one verified video. Recipe sheet checked at 390px light, dark and 160% text: no sideways scroll, text readable.

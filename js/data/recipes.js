@@ -1,3 +1,4 @@
+import { DEEP } from './recipes-deep.js';
 // Step-by-step "how to make it" for every meal idea (ids match js/mealideas.js).
 // Written for someone who has never cooked: plain words, one action per step, times and heat levels spelled out.
 // Each: { time, need: [what to get out], steps: [...], tip? , video? (YouTube search words) }
@@ -85,6 +86,8 @@ export const RECIPES = {
   s6: { time: '1 min, no cooking', need: ['1 ready-made protein shake', '1 banana'],
     steps: ['Shake the bottle well and open it.', 'Peel the banana and enjoy both.'] },
 };
+// The in-depth layer (amounts, before, swaps, mistakes, keep, verified videos) for recipes that have one.
+for (const id of Object.keys(DEEP)) Object.assign(RECIPES[id], DEEP[id]);
 
 // Optional richer fields a recipe may carry (all optional; old recipes keep working):
 //   serves: '1 person', amounts: ['3 eggs', ...] (exact amounts, same order as need), before: [2-3 "before you start" lines],

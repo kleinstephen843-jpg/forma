@@ -929,3 +929,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - App: checkout sends the session (via `setSessionProvider`, no import cycle); paywall "Restore my Premium" signs in and Premium returns; delete sheet shows the warning, Manage subscription button and an "I understand" box. privacy.html and terms.html updated in plain words. Purchases still paused (PURCHASES_OPEN false).
 - Verified: `tests/premium-account.mjs` (new, Stripe faked), `tests/premiumui.mjs` (new, real worker), account-server/safety/phone, accountsafetyui, b5ui; screenshots looked at (paywall, delete warning). WebKit not installed here; Chromium only. sw.js v150.
 - Next: Phase 22 B8, then Phase 23 task. Owner: nothing new.
+
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, third task) — Phase 23 R2 (first 15 recipes in depth)
+- New `js/data/recipes-deep.js` (merged into RECIPES): serves, exact amounts (matching the calories/protein quantities), before-you-start, swaps, mistakes with fixes and safe storage for b1-b8 and l1-l7. Safety lines checked (chicken 165°F, 3-4 day leftovers, 2-hour rule).
+- Videos (web search 2026-12-06, ids confirmed with YouTube oEmbed; picked from search titles/descriptions, I could not watch them or read their length): b2 Real Simple, b3 Quaker, b5 Online Culinary School, l1 Simple Cookery, l5 Divas Can Cook, l6 Flavor Island, l7 Clean & Delicious. No suitable established-channel video found for b1, b4, b6, b7, b8, l2, l3, l4: filming scripts added to `media/NEEDS_VIDEO.md` (nothing generated).
+- Verified: `tests/deeprecipes.mjs` (new), mealideas, recipeview, recipesaved; screenshots light/dark/160% looked at. sw.js v151.
+- Next: Phase 22 B8 (switch-on guide), C1 streak; R3. Owner: local session can film the 8 scripts in media/NEEDS_VIDEO.md; please eyeball the 7 videos once.
