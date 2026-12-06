@@ -1,7 +1,7 @@
 // FORMA Premium server: a Cloudflare Worker.
 //
 // It does three things:
-//   1. Sells "FORMA Premium" through Stripe Checkout: $8/month or $64.99/year, with an 8-day free trial only for people who have a trial code.
+//   1. Sells "FORMA Premium" through Stripe Checkout: $8.28/month or $65.98/year, with an 8-day free trial only for people who have a trial code.
 //   2. Gives each subscriber (or holder of a private free code) a signed access token.
 //   3. Runs the AI meal scan with Claude using YOUR Anthropic key, so app users never need their own.
 //
@@ -30,9 +30,9 @@
 
 const MODEL = 'claude-opus-5-5';
 const PLANS = {
-  month: { amount: 800, interval: 'month', label: 'FORMA Premium (monthly)' },
-  // Yearly is a flat $64.99 every year (the old first-year coupon is no longer used).
-  year: { amount: 6499, interval: 'year', label: 'FORMA Premium (yearly)' },
+  month: { amount: 828, interval: 'month', label: 'FORMA Premium (monthly)' },
+  // Yearly is a flat $65.98 every year (the old first-year coupon is no longer used).
+  year: { amount: 6598, interval: 'year', label: 'FORMA Premium (yearly)' },
 };
 // The discount lasts 12 months from signup, which covers the free trial and the first paid year,
 // so the renewal one year later is charged the regular price.

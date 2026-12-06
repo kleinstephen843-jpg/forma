@@ -67,10 +67,10 @@ FORMA wins on **trust, simplicity and warmth.**
 
 ## 💵 The money math (be honest about it)
 - **Prices are the owner's decision. Never change them:**
-  - $8/month (changed by the owner 2026-12-05; was $19.99)
-  - $64.99/year, the same every year (changed by the owner 2026-12-05; was $109.99 with a $64.99 first year)
+  - $8.28/month (changed by the owner 2026-12-06; was $8, and $19.99 before that)
+  - $65.98/year, the same every year (changed by the owner 2026-12-06; was $64.99)
   - **8 days free, only with a trial code** (owner decision 2026-12-06; replaces the first month free). Without a code there is no trial. Codes: `LAUNCH` plus one per influencer, set by the owner in Cloudflare (`TRIAL_CODES`).
-- After Stripe fees, **$100K/month ≈ 19,100 yearly subscribers at $64.99 or ≈ 13,400 monthly subscribers at $8** (in practice a mix). A member who scans 3 meals a day costs $1–3 a month in AI fees, so watch the margin.
+- After Stripe fees, **$100K/month ≈ 18,800 yearly subscribers at $65.98 or ≈ 12,900 monthly subscribers at $8.28** (in practice a mix). A member who scans 3 meals a day costs $1–3 a month in AI fees, so watch the margin.
 - **Reality check:** only about 5% of Health & Fitness apps make even $10K in total in their first 2 years.
 - **Milestones:** first 100 paying → 1,000 paying (about $9K/mo) → 5,000 → 11,000+.
 - What the "$100K/month app" founders actually did:
@@ -595,6 +595,7 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - 2026-12-06: Y1 free scans: a free scan is a /scan call with no token and a random 32-hex device id; the worker counts it per device forever (KV `fsd:`), per IP per month (`fsi:`, default 6 so a household can share), and on the daily spend ceiling; failures are refunded. The app learns the switch from a new route `/free-scans` (404 from an old worker = off). Only /scan; Describe, Label, Ask etc. stay Premium. Device id lives in localStorage `forma:freescans`, outside the `unfold:v1` data.
 - 2026-12-06: Y4: the worker never calls Apple (verifies Apple's public signature chain pinned to Apple Root CA - G3), so no App Store secret exists; an already-working Premium is never replaced by a new App Store one (no double billing); /appstore/notify skips the Origin check because Apple is not a browser, the signature is the proof.
 - 2026-12-06: Y5: plugin `@capgo/native-purchases` (free, MPL-2.0, StoreKit 2, passes Apple's signed transaction) over Capawesome's (paid plan, Capacitor 8 only). Inside the iPhone app only the App Store is used to pay (never Stripe); a separate switch `IAP_OPEN` (false) keeps purchases paused.
+- 2026-12-06: Owner changed prices: $8.28 a month (was $8.00) and $65.98 a year (was $64.99). PRICES in js/config.js and PLANS in server/worker.js (828 and 6598 cents). NEEDS MANUAL WORKER REDEPLOY before purchases open.
 - 2026-12-06: Owner changed the trial: 8 days free and only with a trial code (LAUNCH, plus one per influencer for tracking); no code means no trial and a charge at checkout. Prices unchanged ($8.00 a month, $64.99 a year). Task Y5b. Reason: closer to what top apps do (short trials convert best), and codes show which influencer brought each member.
 - 2026-12-06: Phase 26 written for Lane A (owner). Nick's Claude started Lane B the same morning, so Lane A no longer takes LB tasks. [REDEPLOY] tasks are unblocked because the owner now pastes the worker into Cloudflare.
 - 2026-12-05: Two lanes. Lane A (owner's cloud job): Phase 22, Phase 24, server, accounts, Premium. Lane B (Nick's Claude, collaborator Nick-code28): Phase 23 recipes, open cosmetic QA rows, Lane B extras; logs to NICK_LOG.md. See the Two lanes section.

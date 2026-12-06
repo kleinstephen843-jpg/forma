@@ -9,7 +9,7 @@ export const PREMIUM_API = devApi || LIVE_API;
 export const NO_LIVE_CALLS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !devApi;
 
 // month and year are the prices. Yearly is the same every year (no first-year discount any more).
-export const PRICES = { month: 8, year: 64.99 };
+export const PRICES = { month: 8.28, year: 65.98 };
 // Flip to true once Stripe is in live mode (and set PURCHASES_ENABLED=true on the server).
 export const PURCHASES_OPEN = false;
 // In-app purchase (iPhone app only, Y5). Stays false until the owner has made the subscriptions in App Store Connect.

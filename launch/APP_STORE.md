@@ -41,7 +41,7 @@ The worker also checks the two Apple marker extensions on the signing and interm
 - Family Sharing, promotional/offer codes beyond OFFER_REDEEMED, and "price increase consent" are **not handled specially** yet.
 
 ## Testing on the Mac (January days 10-14)
-1. Create the subscription in App Store Connect with the product ids you put in `APPSTORE_PRODUCT_IDS`. Price: $8/month matches the web price; do not change prices without deciding it.
+1. Create the subscription in App Store Connect with the product ids you put in `APPSTORE_PRODUCT_IDS`. Price: $8.28/month and $65.98/year match the web prices (pick the nearest Apple price points); do not change prices without deciding it.
 2. Create a Sandbox tester (App Store Connect, Users and Access, Sandbox).
 3. Buy in the app with the tester; the app calls `/appstore/verify`; Profile shows Premium. Check `/appstore/notify` in the Worker's live logs.
 4. Purchases in the app stay paused until you flip the switch (`js/config.js`; see `server/GO_LIVE.md`).

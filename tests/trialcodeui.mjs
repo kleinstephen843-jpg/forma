@@ -59,7 +59,7 @@ const enter = async (p, c) => { if (!(await p.locator('#code-input').count())) a
   ok(await p.locator('button:has-text("Start my 8 days free")').count() === 1, 'button now says Start my 8 days free');
   const terms = await p.locator('#paywall-terms').innerText();
   ok(/8 days free, then \$64\.99\/year\. We remind you before you are charged\. Cancel in two taps/.test(terms), 'trial terms in plain words: ' + terms);
-  await p.click('.option:has-text("Flexible")'); ok(/8 days free, then \$8(\.00)?\/month/.test(await p.locator('#paywall-terms').innerText()), 'monthly plan wording');
+  await p.click('.option:has-text("Flexible")'); ok(/8 days free, then \$8\.28\/month/.test(await p.locator('#paywall-terms').innerText()), 'monthly plan wording');
   await shot(p, 'trial-on'); 
   // tapping the button sends the code to checkout
   await p.click('button:has-text("Start my 8 days free")'); await p.waitForTimeout(900);
