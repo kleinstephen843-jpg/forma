@@ -13,7 +13,9 @@ import { AskCard } from './askui.js';
 import { StreakChip } from './streakui.js';
 import { startWorkout } from './player.js';
 import { PlanSheet } from './getplan.js';
-import { useState } from '../lib.js';
+import { useState, useEffect } from '../lib.js';
+import { isPremium, weekNoteCall } from '../premium.js';
+import { tweakOptions, weekPayload, applyTweak } from '../weeknote.js';
 import { nextPlanStep, routineFor } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
@@ -263,6 +265,31 @@ function ShowedUp({ s, wk }) {
   </div>`;
 }
 
+/** Premium: a few kind sentences about last week, written from her real numbers, once a week. Silent if anything goes wrong. */
+const asked = new Set();
+function WeekNote({ s, r }) {
+  const member = isPremium(s), note = s.settings.weekNote;
+  const have = note && note.weekStart === r.weekStart;
+  useEffect(() => {
+    if (!member || have || asked.has(r.weekStart) || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+    asked.add(r.weekStart);
+    weekNoteCall(weekPayload(r, s), tweakOptions(s)).then((a) => {
+      if (a?.note) store.update((d) => { d.settings.weekNote = { weekStart: r.weekStart, text: String(a.note).slice(0, 700), tweak: a.tweak || '', label: (tweakOptions(d).find((o) => o.id === a.tweak) || {}).label || '' }; });
+    }).catch(() => { asked.delete(r.weekStart); });
+  }, [member, have, r.weekStart]);
+  if (!member || !have) return null;
+  const canDo = note.tweak && note.label && !note.done;
+  return html`<div class="mt12" id="week-note" style="border-top:1px solid var(--line,#0001);padding-top:12px">
+    <b><span aria-hidden="true">✨</span> Your week, in words</b>
+    <p class="mt8" style="margin:8px 0 0">${note.text}</p>
+    ${canDo && html`<div class="mt12" style="font-weight:600">${note.label}?</div><div class="grid2 mt8"><button class="btn sm" id="week-do" style="min-height:48px" onClick=${() => {
+      let res = null; store.update((d) => { res = applyTweak(d, note.tweak); d.settings.weekNote = { ...d.settings.weekNote, done: true }; });
+      toast(res ? 'Done. You can change it any time in your plan.' : 'That day is already planned, so I left it alone.'); }}>Yes, do it</button>
+      <button class="btn secondary sm" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.weekNote = { ...d.settings.weekNote, done: true }; })}>Not now</button></div>
+`}
+  </div>`;
+}
+
 /** Monday recap of last week. Shows Mon-Wed until she taps "Got it". Always kind, never a scorecard. */
 function Recap({ s }) {
   const now = new Date(), dow = (now.getDay() + 6) % 7; // Mon=0
@@ -281,6 +308,7 @@ function Recap({ s }) {
     </div>
     ${s.streak?.current > 1 && html`<div class="row" style="gap:10px;padding:4px 0"><span aria-hidden="true">🔥</span><span>${s.streak.current}-day streak going</span></div>`}
     <div class="small mt8">${r.tip}</div>
+    <${WeekNote} s=${s} r=${r} />
     <button class="u-mh48 btn secondary sm mt12" onClick=${() => store.update((d) => { d.settings.recapSeen = r.weekStart; })}>Got it</button>
   </div>`;
 }

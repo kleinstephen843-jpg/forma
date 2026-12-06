@@ -163,6 +163,14 @@ export async function readLabel(dataUrl) {
   }
 }
 
+/** Your week, written for you. Quiet failure on purpose: the free recap is complete without it. */
+export async function weekNoteCall(week, tweaks) {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaWeekMock) return structuredClone(await window.__formaWeekMock(week, tweaks));
+  const p = premium();
+  if (!p?.token) throw new PremiumError('premium_required', 'Your week, written for you, is part of FORMA Premium.');
+  return call('/week', { token: p.token, week, tweaks }, { timeout: 40000 });
+}
+
 // When the app opens or comes back into view, finish any checkout and refresh status.
 function onWake() {
   checkPendingClaim().then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('unfold:premium-unlocked')); });
