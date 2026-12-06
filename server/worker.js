@@ -21,6 +21,7 @@
 //   TRIAL_CODES          (text, e.g. "LAUNCH,ANNA": public promo words that give 8 days free; unset = nobody gets a trial)
 //   EVENTS_ENABLED       (text, "true" to count anonymous funnel steps at /event; off by default)
 //   REFERRALS_ENABLED    (text, "true" to let paying members issue one-time friend codes; off by default)
+//   TRIAL_EMAIL_ENABLED  (text, "true" to email a member 3 days before a trial charges) + STRIPE_WEBHOOK_SECRET (secret, whsec_...); off by default; see server/SETUP.md 5j
 //   APPSTORE_ENABLED     (text, "true" to accept iPhone App Store purchases; off by default) + APPSTORE_BUNDLE_ID (text); see launch/APP_STORE.md
 //   PHONE_VERIFY_ENABLED (text, "true") + TWILIO_ACCOUNT_SID/TWILIO_AUTH_TOKEN (secrets) + SMS_FROM: optional phone proof; see server/PHONE_VERIFY.md
 //   DAILY_ASKS_PER_USER / DAILY_ASKS_TOTAL (text, default 15 / 300): caps for Ask FORMA
@@ -90,6 +91,8 @@ export default {
     if (req.method !== 'POST') return json({ error: 'not_found' }, 404);
     // Apple's servers call this one themselves (no browser, so no Origin): its proof is Apple's signature on the body.
     if (new URL(req.url).pathname === '/appstore/notify') return appstoreNotify(env, req, json);
+    // Stripe's servers call this one (no Origin): its proof is Stripe's signature on the body (Y5c).
+    if (new URL(req.url).pathname === '/stripe/webhook') return stripeWebhook(env, req, json);
     // Browsers always send Origin on these requests; reject calls from other websites.
     if (req.headers.get('Origin') !== origin) return json({ error: 'forbidden' }, 403);
 
@@ -499,6 +502,57 @@ async function appstoreVerify(env, req, { transaction, session }) {
 }
 
 /** Apple to server (App Store Server Notifications V2). Always 200 once the signature is good, so Apple stops retrying. */
+// ---- Y5c: "your trial ends soon" email. Stripe sends customer.subscription.trial_will_end 3 days before the trial ends.
+// Off unless TRIAL_EMAIL_ENABLED=true AND STRIPE_WEBHOOK_SECRET is set. Stripe's signature is checked on the exact body.
+const trialEmailOn = (env) => String(env.TRIAL_EMAIL_ENABLED || '').toLowerCase() === 'true' && !!env.STRIPE_WEBHOOK_SECRET;
+async function stripeSigOk(env, raw, header) {
+  const parts = String(header || '').split(',').map((x) => x.trim().split('='));
+  const t = (parts.find((x) => x[0] === 't') || [])[1];
+  const sigs = parts.filter((x) => x[0] === 'v1').map((x) => x[1] || '');
+  if (!t || !/^\d{9,12}$/.test(t) || !sigs.length) return false;
+  if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;   // too old or from the future: could be a replay
+  const key = await crypto.subtle.importKey('raw', enc.encode(String(env.STRIPE_WEBHOOK_SECRET)), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  for (const h of sigs) {
+    if (!/^[a-f0-9]{64}$/.test(h)) continue;
+    const bytes = Uint8Array.from(h.match(/../g), (x) => parseInt(x, 16));
+    if (await crypto.subtle.verify('HMAC', key, bytes, enc.encode(t + '.' + raw)).catch(() => false)) return true;
+  }
+  return false;
+}
+async function stripeWebhook(env, req, json) {
+  if (!trialEmailOn(env)) return json({ error: 'not_found' }, 404);
+  try {
+    if (Number(req.headers.get('Content-Length') || 0) > 200_000) return json({ error: 'too_big' }, 413);
+    const raw = await req.text(); if (raw.length > 200_000) return json({ error: 'too_big' }, 413);
+    if (!(await stripeSigOk(env, raw, req.headers.get('Stripe-Signature')))) return json({ error: 'bad_signature' }, 400);
+    const ev = JSON.parse(raw);
+    if (ev.type !== 'customer.subscription.trial_will_end') return json({ ok: true, ignored: true });
+    const sub = (ev.data && ev.data.object) || {};
+    const subId = String(sub.id || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 64);
+    if (!subId || !sub.customer || !sub.trial_end) return json({ ok: true, ignored: true });
+    const k = 'trialmail:' + subId;
+    if (await env.FORMA_KV.get(k)) return json({ ok: true, repeat: true });   // Stripe may send an event twice
+    const cust = await stripe(env, 'GET', '/customers/' + encodeURIComponent(String(sub.customer)));
+    const to = String((cust && cust.email) || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return json({ ok: true, noEmail: true });
+    const iv = (sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.recurring && sub.items.data[0].price.recurring.interval) || (sub.plan && sub.plan.interval) || 'month';
+    const plan = PLANS[iv === 'year' ? 'year' : 'month'];
+    const price = '$' + (plan.amount / 100).toFixed(2) + (plan.interval === 'year' ? ' a year' : ' a month');
+    const day = new Date(Number(sub.trial_end) * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+    const text = `Hi! Your free days with FORMA Premium end on ${day}. After that you are charged ${price}.\n\nWant to keep going? You don't need to do anything. Want to stop? Open FORMA, then Profile, then Manage subscription, and cancel in two taps before ${day}. You will not be charged.\n\nThank you for trying FORMA.`;
+    const html = mailShell(`<p style="font-size:17px">Your free days end on ${day}</p><p style="font-size:15px">After that you are charged ${price}.</p>
+      <p style="font-size:15px">Want to keep going? You don't need to do anything.</p>
+      <p style="font-size:15px">Want to stop? Open FORMA, then <b>Profile</b>, then <b>Manage subscription</b>, and cancel in two taps before ${day}. You will not be charged.</p>
+      <p style="font-size:15px;color:#6B6862">Thank you for trying FORMA.</p>`);
+    await sendMail(env, to, 'Your FORMA free days end on ' + day, text, html);
+    await env.FORMA_KV.put(k, '1', { expirationTtl: 60 * 60 * 24 * 30 });   // only after it was really sent, so Stripe's retry can try again
+    return json({ ok: true, sent: true });
+  } catch (e) {
+    console.error('stripe webhook failed', e && e.status ? e.status : 'error');
+    return json({ error: 'failed' }, 500);   // Stripe retries on a 5xx
+  }
+}
+
 async function appstoreNotify(env, req, json) {
   if (!appstoreOn(env)) return json({ error: 'not_found' }, 404);
   try {

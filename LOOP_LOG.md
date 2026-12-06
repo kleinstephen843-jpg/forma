@@ -1125,3 +1125,10 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified (Chromium only: WebKit not installed this run): `tests/iap.mjs` (real worker + fake Apple + mocked plugin: web, switch off, buy, cancel, failure, no signed data, restore, restore with nothing; zero console errors; screenshots light and dark looked at). 
 - Next: Y6 speed pass. Owner items: none.
 - End of run: ~45 minutes used, stopped before Y6 (next run). Full suite not run this run (fast suite only; premiumui and offline flakes noted in QA.md).
+
+## Run — 2026-12-06 (UTC, improver, twenty-third firing) — Y5c
+- **Y5c done:** `server/worker.js` now has `POST /stripe/webhook` for Stripe's `customer.subscription.trial_will_end` (3 days before the trial charges). Behind `TRIAL_EMAIL_ENABLED=true` + secret `STRIPE_WEBHOOK_SECRET`; otherwise it answers 404 like today. Checks Stripe's signature on the exact body (HMAC-SHA256, 5-minute window, constant-time), sends one plain FORMA email (end date, price from PLANS, cancel in two taps via Profile, Manage subscription), de-duplicates by subscription id, stores no email, returns 500 on mail failure so Stripe retries. No Claude calls touched. Owner steps in `server/SETUP.md` 5j.
+- **Verified:** `tests/trialmail.mjs` (off/secret missing = 404, signed event = one email, repeat, yearly price, bad/old/changed signatures, other events, no email, retry after failure); fast suite passes (smoke.mjs failed once under load on the About sheet click, passed 3 times alone: flake, not logged as a bug).
+- **NEEDS MANUAL WORKER REDEPLOY** (and Stripe webhook set up) only to switch it on. App unchanged, so no sw.js bump.
+- **Next:** all Phase 26 tasks are now checked. Next run: look for the weakest real Lane A thing (see Phase 25/launch-readiness sweep).
+- **Owner items:** Stripe webhook + two Cloudflare variables when ready (SETUP.md 5j).
