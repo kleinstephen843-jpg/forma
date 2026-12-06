@@ -555,3 +555,12 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 .u-g8{gap:8px!important}
 .u-f1{flex:1!important}
 .u-aifs{align-items:flex-start!important}
+
+/* daily streak */
+.streak-wrap { margin: 4px 0 0; }
+.streak-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--peach-soft); color: var(--peach-text); font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
+.streak-msg { margin: 6px 4px 0; color: var(--ink-2); }
+.streak-dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; }
+.streak-dot-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.streak-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--line); }
+.streak-dot.on { background: var(--peach); }

@@ -2,6 +2,7 @@
 // Private by default: no weight, no food, no photos. Only counts, streak and the FORMA name.
 import { byId } from './data/exercises.js';
 import { VIEW_MUSCLES, bodyShapes } from './anatomy.js';
+import { view as viewStreak, localDay } from './streak.js';
 import { startOfWeek, activeWeeksStreak, addDays, histDay, ymd as ymdOf } from './calc.js';
 
 /** Muscles trained since Monday (primary = strong glow, secondary = soft), plus counts. Pure. */
@@ -24,7 +25,7 @@ export function weekSummary(state, now = new Date()) {
   const a0 = w0, a1 = w1;
   const acts = (state.activities || []).filter((x) => x.date >= a0 && x.date <= a1);
   minutes += acts.reduce((n, x) => n + x.minutes, 0);
-  return { workouts: hist.length, activities: acts.length, minutes, primary: [...primary], secondary: [...secondary], streak: activeWeeksStreak(state, now) };
+  return { workouts: hist.length, activities: acts.length, minutes, primary: [...primary], secondary: [...secondary], streak: activeWeeksStreak(state, now), dayStreak: viewStreak(state.streak, localDay(now)).current };
 }
 
 const W = 1080, H = 1350;
@@ -57,6 +58,7 @@ export function drawWeekCard(canvas, sum) {
   const stats = [[sum.workouts, sum.workouts === 1 ? 'workout' : 'workouts']];
   if (sum.activities) stats.push([sum.activities, sum.activities === 1 ? 'walk or activity' : 'walks and activities']);
   if (sum.minutes) stats.push([sum.minutes, 'minutes']);
+  if (sum.dayStreak > 1) stats.push([sum.dayStreak, 'day streak']);
   if (sum.streak > 1) stats.push([sum.streak, 'week streak']);
   const gap = W / (stats.length + 1);
   stats.forEach(([n, l], i) => {

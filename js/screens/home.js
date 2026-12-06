@@ -9,6 +9,7 @@ import {
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
+import { StreakChip } from './streakui.js';
 import { startWorkout } from './player.js';
 import { PlanSheet } from './getplan.js';
 import { useState } from '../lib.js';
@@ -56,6 +57,7 @@ export function Home() {
       </div>
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
+    <${StreakChip} s=${s} today=${today} />
 
     ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
       <div class="u-aifs row"><span class="u-fs175">🌿</span>
@@ -275,6 +277,7 @@ function Recap({ s }) {
       ${r.waterDays ? line('💧', `Water logged on ${r.waterDays} ${r.waterDays === 1 ? 'day' : 'days'}`) : null}
       ${r.wins.slice(0, 2).map((w) => line('⭐', `${w.name} up ${weightOut(w.gainKg, units)} ${wUnit(units)}!`))}
     </div>
+    ${s.streak?.current > 1 && html`<div class="row" style="gap:10px;padding:4px 0"><span aria-hidden="true">🔥</span><span>${s.streak.current}-day streak going</span></div>`}
     <div class="small mt8">${r.tip}</div>
     <button class="u-mh48 btn secondary sm mt12" onClick=${() => store.update((d) => { d.settings.recapSeen = r.weekStart; })}>Got it</button>
   </div>`;

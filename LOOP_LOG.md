@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, third task) — Phase 22 C2
+- Home now has a flame chip under the greeting ("7 days", peach house colours, 48px tap), opening a sheet with current, best, last-14-days dots and the one-line rule. On the day it changes: count-up, soft chime only if Sounds is on and audio is already awake (no buzz), a kind line ("New streak, day 1. Your best is 23 days."), and at 3/7/14/30/60/100/365 a toast, confetti and a badge (seven new streak badges in Progress; marked seen so they do not celebrate twice). Weekly recap shows the streak line; My week share card adds a "day streak" stat. sw.js v156.
+- Verified: tests/streakui.mjs at 390x844 (light, restart, dark + 160% text, no sideways scroll, zero console errors), looked at screenshots; milestones, b8, weekcard tests pass. Full suite started in background. WebKit not installed.
+- Next: C3 (streak on the account), B6b already done, D1 journey test. Owner items: none new.
+
 ## Run — 2026-12-06 (UTC, improver, fifteenth firing, second task) — Phase 22 C1
 - New js/streak.js (pure touch/view/dots/cleanStreak; installer counts on start, on coming back to the front, and when setup finishes). Optional field state.streak = {current, best, lastDay, startedOn}; nothing else in the data changed. sw.js v155 with streak.js in the shell.
 - Verified: tests/streak.mjs (same day once, +1, gap restarts, best kept, clock back and travel west never grow or crash, DST and leap days, garbage input, a 365-day year, forward-then-back clock trick) and tests/streakopen.mjs (browser: day 1, grows, same day, restart; zero console errors). WebKit not installed here.

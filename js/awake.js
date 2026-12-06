@@ -14,7 +14,7 @@ export function unlockAudio() {
   } catch {}
 }
 
-export function chime() {
+export function chime({ vibrate = true } = {}) {
   if (!soundsOn()) return;
   try {
     if (ctx && ctx.state !== 'closed') {
@@ -29,7 +29,7 @@ export function chime() {
       });
     }
   } catch {}
-  try { navigator.vibrate?.([120, 70, 120]); } catch {}
+  if (vibrate) { try { navigator.vibrate?.([120, 70, 120]); } catch {} }
 }
 
 async function acquire() {

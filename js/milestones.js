@@ -1,4 +1,5 @@
 // Milestones and badges: pure functions of the saved state. Nothing is stored except which badges she has already celebrated.
+import { MILESTONES as STREAK_DAYS } from './streak.js';
 import { showedUpDates, dayTotals, parseYmd, calDays } from './calc.js';
 
 export const MILESTONES = [
@@ -7,6 +8,7 @@ export const MILESTONES = [
   { id: 'first-pr', title: 'First personal best', hint: 'Lift a little more than before.', color: '#E2B357' },
   { id: 'food-week', title: '7 days of food logging', hint: 'Log food on 7 different days.', color: '#8C86C9' },
   { id: 'thirty-days', title: '30 days with FORMA', hint: 'Be here for 30 days.', color: '#5E9C88' },
+  ...STREAK_DAYS.map((n, i) => ({ id: 'streak-' + n, title: n + '-day streak', hint: 'Open FORMA ' + n + ' days in a row.', color: ['#E3865E', '#E39A78', '#E2B357', '#D9884A', '#C9703E', '#B85F36', '#9E4F2E'][i] })),
 ];
 
 /** True once any exercise was lifted heavier than an earlier workout's best for that exercise. */
@@ -41,5 +43,7 @@ export function earnedMilestones(state, now = new Date()) {
     const days = calDays(parseYmd(first), new Date(now));
     if (days >= 29) out.add('thirty-days');
   }
+  const best = Math.max(0, +state.streak?.best || 0);
+  for (const n of STREAK_DAYS) if (best >= n) out.add('streak-' + n);
   return out;
 }

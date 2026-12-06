@@ -66,12 +66,17 @@ export function dots(s, today, n = 14) {
 export const MILESTONES = [3, 7, 14, 30, 60, 100, 365];
 export const milestoneFor = (n) => (MILESTONES.includes(n) ? n : null);
 
+let lastEvent = null;
+/** What happened at this open ('start' | 'grow' | 'restart'), once, for the little moment on Home. */
+export const takeEvent = () => { const e = lastEvent; lastEvent = null; return e; };
+export const peekEvent = () => lastEvent;
+
 /** Open the app: count today. Safe to call as often as you like. */
 export function recordOpen(store, now = new Date()) {
   const st = store.get();
   if (!st.profile) return null; // only after setup is done
   const r = touch(st.streak, localDay(now));
-  if (r.changed) store.update((d) => { d.streak = r.streak; });
+  if (r.changed) { lastEvent = { event: r.event, current: r.streak.current, best: r.streak.best, previous: r.previous || 0 }; store.update((d) => { d.streak = r.streak; }); }
   return r;
 }
 
