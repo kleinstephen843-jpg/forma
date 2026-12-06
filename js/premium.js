@@ -151,6 +151,18 @@ export async function describeMeal(text, candidates) {
   }
 }
 
+/** Read a Nutrition Facts label from a photo. A server that doesn't know /label yet (404/405) means "coming soon". */
+export async function readLabel(dataUrl) {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaLabelMock) return structuredClone(await window.__formaLabelMock(dataUrl));
+  const p = premium();
+  if (!p?.token) throw new PremiumError('premium_required', 'Reading a label is part of FORMA Premium.');
+  try { return await call('/label', { token: p.token, image: dataUrl }, { timeout: 50000 }); } catch (e) {
+    if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Reading a label is coming soon. For now, type the numbers in by hand.');
+    if (e.kind === 'premium_required') refreshStatus({ force: true });
+    throw e;
+  }
+}
+
 // When the app opens or comes back into view, finish any checkout and refresh status.
 function onWake() {
   checkPendingClaim().then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('unfold:premium-unlocked')); });

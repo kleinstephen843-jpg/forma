@@ -31,3 +31,12 @@ export function itemsFromAnswer(answer, cands, uid) {
     return { key, name: String(it.name).slice(0, 80), portion: it.portion || '1 portion', grams: 0, calories: Math.round(it.calories || 0), protein: Math.round((it.protein_g || 0) * 10) / 10, carbs: Math.round((it.carbs_g || 0) * 10) / 10, fat: Math.round((it.fat_g || 0) * 10) / 10, confidence: it.confidence || 'low', scale: 1, matched: false };
   });
 }
+
+/** Server label answer -> a food for the check screen. Numbers that could not be read stay empty (null) so she fills them in; nothing is guessed. */
+export function labelToFood(r) {
+  if (!r || !r.is_label) return null;
+  const n = (v) => (typeof v === 'number' && v >= 0 ? v : null);
+  const food = { name: String(r.name || '').slice(0, 80) || 'Packaged food', serving: String(r.serving || '').slice(0, 60) || '1 serving', calories: n(r.calories), protein: n(r.protein_g), carbs: n(r.carbs_g), fat: n(r.fat_g) };
+  const missing = [['calories', food.calories], ['protein', food.protein], ['carbs', food.carbs], ['fat', food.fat]].filter(([, v]) => v == null).map(([k]) => k);
+  return { food, missing, perContainer: n(r.servings_per_container) > 0 ? r.servings_per_container : null };
+}

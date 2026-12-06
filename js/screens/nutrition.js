@@ -7,8 +7,9 @@ import { BarChart } from '../charts.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
 import { searchFoods, FOODS } from '../data/foods.js';
 import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
+import { labelToFood } from '../describe.js';
 import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
-import { isPremium, describeMeal } from '../premium.js';
+import { isPremium, describeMeal, readLabel } from '../premium.js';
 import { candidatesFor, itemsFromAnswer, MAX_TEXT } from '../describe.js';
 import { clampNum, cleanText, cleanMacros } from '../clean.js';
 import { useToday } from '../today.js';
@@ -250,6 +251,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   const [q, setQ] = useState('');
   const [picked, setPicked] = useState(null);
   const [barcode, setBarcode] = useState(false);
+  const [labelOpen, setLabelOpen] = useState(false);
   const [editMine, setEditMine] = useState(null);
   const [recipeFor, setRecipeFor] = useState(null);
   const [showAllMine, setShowAllMine] = useState(false);
@@ -262,6 +264,13 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       onSave=${(food) => {
         store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); });
         addItems(date, meal, [makeItem(food, 1, { source: 'barcode' })]); toast(`Added to ${label}`); onClose();
+      }} />`;
+  }
+  if (labelOpen) {
+    return html`<${LabelSheet} onBack=${() => setLabelOpen(false)} onClose=${onClose}
+      onSave=${(food) => {
+        store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); });
+        addItems(date, meal, [makeItem(food, 1, { source: 'label' })]); toast(`Added to ${label}. Saved in My foods.`); onClose();
       }} />`;
   }
   if (picked) {
@@ -278,6 +287,11 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     ${isPremium(s) && html`<button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => onScan('text')}>
       <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="sparkle" /></span>
       <span class="grow col"><b>Describe your meal</b><span class="tiny">Type or say what you ate. You check it before it’s saved.</span></span>
+      <${Icon} name="right" size=${18} />
+    </button>`}
+    ${isPremium(s) && html`<button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => setLabelOpen(true)}>
+      <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="camera" /></span>
+      <span class="grow col"><b>Read a nutrition label</b><span class="tiny">Take a photo of the label. The exact numbers are saved in My foods.</span></span>
       <${Icon} name="right" size=${18} />
     </button>`}
     <button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => setBarcode(true)}>
@@ -498,6 +512,60 @@ function BarcodeSheet({ onBack, onClose, onSave }) {
     <label class="field mt16"><span>Or type the number under the barcode</span>
       <input class="input" inputmode="numeric" placeholder="e.g. 012345678905" value=${code} onInput=${(e) => setCode(e.target.value)} /></label>
     <button class="btn block" disabled=${!cleanCode(code) || phase === 'looking'} onClick=${() => go(code)}>${phase === 'looking' ? 'Looking it up…' : 'Look it up'}</button>
+  </${Sheet}>`;
+}
+
+// Premium: a photo of the printed label -> the numbers exactly as printed, checked by her, saved in My foods.
+function LabelSheet({ onBack, onClose, onSave }) {
+  const [photo, setPhoto] = useState(null);
+  const [phase, setPhase] = useState('pick');   // pick | reading | check | problem
+  const [food, setFood] = useState(null);
+  const [info, setInfo] = useState(null);
+  const [why, setWhy] = useState('');
+  const camRef = useRef(), fileRef = useRef();
+  const back = html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`;
+  async function onFile(e) {
+    const file = e.target.files?.[0]; e.target.value = '';
+    if (!file) return;
+    try { setPhoto(await prepareScanPhoto(file)); setPhase('pick'); setWhy(''); } catch (err) { setWhy(err.message); setPhase('problem'); }
+  }
+  async function read() {
+    setPhase('reading'); setWhy('');
+    try {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new Error('You’re offline right now. Reading a label needs the internet. You can still type the numbers in by hand.');
+      const r = await readLabel(photo);
+      const f = labelToFood(r);
+      if (!f) { setWhy('I couldn’t read a nutrition label in that photo. Try again with the whole label flat, in good light, or type the numbers in by hand.'); setPhase('problem'); return; }
+      setFood(f.food); setInfo(f); setPhase('check');
+    } catch (err) { setWhy(err.message); setPhase('problem'); }
+  }
+  if (phase === 'check') {
+    return html`<${Sheet} title="Check the numbers" onClose=${onClose} right=${back}>
+      <p class="small">These come from your photo, for one serving. Compare with the package before you save.</p>
+      ${info.missing.length > 0 && html`<${Notice} kind="warn">I couldn’t read the ${info.missing.join(', ')}. Please fill ${info.missing.length > 1 ? 'those' : 'that'} in from the package.</${Notice}>`}
+      ${info.perContainer && html`<p class="tiny">The package has about ${info.perContainer} servings.</p>`}
+      <${ManualForm} initial=${{ ...info.food, calories: info.food.calories == null ? '' : String(info.food.calories), protein: info.food.protein == null ? '' : String(info.food.protein), carbs: info.food.carbs == null ? '' : String(info.food.carbs), fat: info.food.fat == null ? '' : String(info.food.fat) }} onSave=${onSave} />
+    </${Sheet}>`;
+  }
+  return html`<${Sheet} title="Read a nutrition label" onClose=${onClose} right=${back}>
+    <input ref=${camRef} type="file" accept="image/*" capture="environment" hidden onChange=${onFile} />
+    <input ref=${fileRef} type="file" accept="image/*" hidden onChange=${onFile} />
+    ${!photo && html`<div class="drop mt12">
+      <div style="font-size:2.75rem">🏷️</div>
+      <h3 class="mt8">Snap the label</h3>
+      <p class="small" style="margin:6px 0 18px">Lay the package flat and get the whole Nutrition Facts box in view, in good light.</p>
+      <div class="grid2">
+        <button class="btn" onClick=${() => camRef.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
+        <button class="btn secondary" onClick=${() => fileRef.current.click()}><${Icon} name="image" size=${20} /> Photos</button>
+      </div></div>`}
+    ${photo && html`<div class="scan-photo mt12"><img src=${photo} alt="Your label" />${phase === 'reading' && html`<div class="scanline"></div>`}</div>`}
+    ${photo && phase === 'pick' && html`<button class="btn block peach mt16" onClick=${read}><${Icon} name="sparkle" size=${20} /> Read the label</button>
+      <button class="btn ghost block mt8" onClick=${() => setPhoto(null)}>Choose a different photo</button>`}
+    ${phase === 'reading' && html`<div class="card mt16 row"><div class="spinner dark"></div><div><b>Reading the label…</b><div class="small">This usually takes a few seconds.</div></div></div>`}
+    ${phase === 'problem' && html`<div class="mt16"><${Notice} kind="err">${why}</${Notice}>
+      <div class="grid2 mt12"><button class="btn secondary" onClick=${() => { setPhoto(null); setPhase('pick'); }}>New photo</button>
+        ${photo ? html`<button class="btn" onClick=${read}>Try again</button>` : html`<button class="btn" onClick=${onBack}>Back</button>`}</div>
+      <button class="btn ghost block mt8" onClick=${onBack}>Type the numbers in by hand</button></div>`}
   </${Sheet}>`;
 }
 
