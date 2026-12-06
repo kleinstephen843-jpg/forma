@@ -1,5 +1,14 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC ~08:25, improver, nineteenth firing, third task) — Phase 24 W10: honest re-rating (scores out of 10)
+Evidence is the repo and its tests; no real stranger and no live AI answers yet, so every score is capped by that.
+1. Would Mom miss it if it vanished: **8.** Streak, workouts with video links, meal ideas, backup and sync, a calm daily rhythm, all tested; she loved links and meal ideas. Not yet 9: no full week of her use with this build.
+2. Is Premium worth $8 to a stranger: **7.** Seven Premium things now exist (Ask FORMA, describe a meal, label scan, photo scan, weekly note, adapting plan, What can I make? incl. fridge photo), each capped and tested with fake AI, and cost is guarded ($2.50 member month, $8 app day). Not yet 9: the worker is not redeployed, so no real AI answer has ever been read by a human; purchases paused; nothing proven on a real stranger. Tasks X1, X2.
+3. Reliability: **8.** ~120 test files, worker harness tests for every route, refunds on failures, kind fallbacks on the old worker. Not 9: WebKit not installed in this container, no real iPhone, worker redeploy unproven. Tasks X3, X5.
+4. Looks: **8.** Every new screen checked at 390x844 in light, dark and 160% text; open cosmetic rows in QA.md belong to Lane B (LB1, LB9). Not scored higher without a fresh whole-app look.
+5. First two minutes: **8.5.** Quiz and sign-up steps tested, accounts optional; not tried by a real 55-year-old. Task X4 (a feedback route for Mom).
+- New Phase 25 added to ROADMAP.md with X1 to X5. Owner items unchanged: redeploy the worker, run the switch-on guide, Mom's week of use, real-iPhone list.
+
 ## Run — 2026-12-06 (UTC ~08:15, improver, nineteenth firing, second task) — Phase 24 W9 (cost and abuse guard)
 - `spendGuard` in server/worker.js, in front of all 7 AI routes: non-members (no/bad/revoked token, account-session token) reach nothing; each call is charged an estimated cost and refunded on failure; a member is capped at $2.50 a month (125 scans worst case; fixes the "honest flag" in AI_COSTS.md), the whole app at $8 a day; request size limits (60 KB text, 6 MB photo/sync) checked before reading the body; null/garbage bodies refused. Env overrides: MEMBER_MONTHLY_MICRO, GLOBAL_DAILY_MICRO.
 - Verified: tests/spend-guard.mjs (new: 7 routes x 3 bad tokens, monthly cap and month rollover, exactly 125 scans, global ceiling and next-day reset, refunds, size limits) and every *-server test plus account/premium tests pass. AI_COSTS.md rewritten with the table.
