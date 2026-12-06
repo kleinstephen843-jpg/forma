@@ -1,5 +1,7 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+- (end of run, 2026-12-06 ~03:36 UTC) Full suite `tests/run-all.sh` not finished (7 of 101 passed, none failed when last checked). Phase 22 is finished. Next run starts Phase 24 at W2b (the Ask FORMA screen).
+
 ## Run — 2026-12-06 (UTC, improver, fifteenth firing, fifth task) — Phase 22 D1 (Phase 22 is now finished)
 - tests/journey.mjs: the whole journey against the real worker code with a fake clock on the phone AND the server (new `h.setDay()` in tests/lib/worker-harness.mjs): finished profile -> account -> meal + workout + walk + free-code Premium -> streak 1 -> "delete the app" (a brand-new browser context) -> sign in with the emailed code -> meal, workout, walk, streak and Premium are all back -> next day streak 2 -> skip a day -> streak 1, best 2 -> account record and a third phone agree. Zero console errors. Chromium only (WebKit is not installed in this container). "Set up" uses a finished profile; the setup screens themselves are covered by smoke and b5 tests.
 - README now describes accounts and the daily streak.
