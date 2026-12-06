@@ -2,6 +2,10 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 15:50 UTC - Push of R4 and LB1 row 4, plus one test fix
+GitHub access arrived, so the two waiting commits were rebased onto the newest main (Lane A's free-scans work and the owner's two snack videos) and pushed. Rebase conflicts were only in `sw.js` (VERSION now forma-v172, every SHELL file kept) and in the header of `tests/deeprecipes.mjs` (kept the owner's "our own video file" check for s3 and s6, added b9-b16).
+`tests/mealideas.mjs` was failing on main since s3 and s6 got their own video files (it only allowed YouTube links); it now also allows a file under `media/recipes/`. FAST PASS after the rebase.
+
 ## 2026-12-06 15:15 UTC - LB1, part 1 of 5 (QA row 4)
 **Task:** LB1, the open cosmetic rows in `QA.md`. This run did row 4 only, because the 45 minutes were nearly up.
 
