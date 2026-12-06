@@ -1083,3 +1083,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-06 (UTC, improver, twenty-first firing, second task) — Phase 26 Y2 (trial and renewal reminders)
 - No worker change needed: Stripe sends the emails itself. Added `server/SETUP.md` 5e with the exact Dashboard steps (trial reminder 7 days before, renewal reminders, failed payment, expiring card, portal link), Stripe docs link read 2026-12-06. Home note (last 3 days) and Profile line both use Stripe's same `trial_end`; `tests/trialdate.mjs` checks it. No app change, no sw bump (v170 from Y1).
 - Owner: turn on those Stripe settings (test mode, then live).
+
+## Run — 2026-12-06 (UTC, improver, twenty-first firing, third task) — Phase 26 Y3 (sign-up counts, friend codes)
+- Worker `/event`, `/stats`, `/referral/*` were already complete and tested (tests/events.mjs, tests/referral.mjs). New: `js/events.js` (app sends only `{step}`, once per step per phone, only if the server answers ok:true; a no/404 silences it for a day), `FriendCode` row in Premium panel (hidden until PURCHASES_OPEN), plain-words switch docs in `server/SETUP.md` 5f. sw.js v171 (events.js added to the shell).
+- Verified: `tests/eventsapp.mjs` (on, off, old server, new phone, paywall step, friend row), events/referral worker tests, smoke.
+- Pre-existing failures not mine (QA.md, Lane B): mealideas video links, size.mjs 700 KB.
+- Next: Y4 (App Store server side, needs Apple research). Owner: redeploy worker; set EVENTS_ENABLED / STATS_TOKEN / FREE_SCANS_ENABLED when ready.

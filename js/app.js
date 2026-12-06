@@ -6,6 +6,7 @@ import { checkPendingClaim } from './premium.js';
 import { nav } from './nav.js';
 import { captureSource } from './source.js';
 import { installStreak } from './streak.js';
+import { installEvents } from './events.js';
 import { Onboarding } from './screens/onboarding.js';
 import { Home } from './screens/home.js';
 import { Nutrition } from './screens/nutrition.js';
@@ -66,6 +67,7 @@ window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('FO
 
 try { captureSource(store); } catch {}
 try { installStreak(store); } catch {}
+try { installEvents(store); } catch {}
 render(html`<${ErrorBoundary}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
 
 // expose for debugging in dev tools

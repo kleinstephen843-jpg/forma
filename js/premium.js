@@ -136,6 +136,14 @@ export async function refreshFreeScans() {
   return freeScansNow();
 }
 
+/** Friend codes (Y3): a paying member asks for a one-time code to share. Returns the code, or null when the server has it off. */
+export async function createFriendCode() {
+  const p = premium();
+  if (!p?.token) throw new PremiumError('premium_required', 'Friend codes are for members.');
+  const r = await call('/referral/create', { token: p.token });
+  return r && r.ok === true && r.code ? r.code : null;
+}
+
 /** Send a meal photo to the FORMA server for an AI estimate. */
 export async function scanMeal(dataUrl, hint) {
   // Development-only hook for testing the review screen on localhost; never active on a real phone.

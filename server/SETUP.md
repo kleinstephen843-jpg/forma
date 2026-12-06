@@ -70,6 +70,12 @@ These emails only go to subscriptions that charge a card automatically, which is
 Source: Stripe, "Automate customer emails", https://docs.stripe.com/billing/revenue-recovery/customer-emails (read 2026-12-06).
 **One date everywhere:** Stripe's email goes 7 days before the trial ends. The app's own Home note appears in the last 3 days and the Profile line always shows the date. Both come from the same Stripe `trial_end`, so they always say the same day. `tests/trialdate.mjs` checks this.
 
+## 5f. Optional switches: sign-up counts and friend codes (both off by default)
+**Anonymous step counts** (`EVENTS_ENABLED` = `true`). The app tells the server only "someone reached step X". Steps: first screen of setup, setup finished, plan seen, paywall seen, trial started, first workout done, came back after 7 days. There is no name, id, email, cookie or token in it, and each phone reports each step once. Turn it on by adding the text variable `EVENTS_ENABLED` = `true`. If it is off (or the worker is old) the app tries once, hears "no", and stays quiet for a day.
+To read the numbers, add a secret `STATS_TOKEN` (at least 16 random characters, keep it private). Then the owner can ask `/stats` for the last 1 to 30 days; nobody else can.
+**Friend codes** (`REFERRALS_ENABLED` = `true`). A paying member can make up to 3 one-time codes (`FRIEND-XXXXXX`) in Profile, under "Share FORMA with a friend". The row only appears once `PURCHASES_OPEN` is true in `js/config.js`. A code is checked once and used up. The free month itself is NOT applied by the app: when a friend uses a code, you give them a free month in Stripe by hand (or add a coupon). Leave this switch off until you are ready to do that.
+Everything above does nothing until you add the variable, so redeploying the worker changes nothing by itself.
+
 ## Notes
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.

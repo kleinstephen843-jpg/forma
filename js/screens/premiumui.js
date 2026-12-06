@@ -4,12 +4,13 @@ import { useStore } from '../store.js';
 import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
 import { PRICES, TRIAL_DAYS, PURCHASES_OPEN, PAYWALL_VARIANT, PAYWALL_VARIANTS } from '../config.js';
 import {
-  premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium, freeScansNow, refreshFreeScans, onFreeScans,
+  premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium, freeScansNow, refreshFreeScans, onFreeScans, createFriendCode,
 } from '../premium.js';
 import { fmtDate, ymd } from '../calc.js';
 import { SignInSheet, useAccount, useAccountsEnabled } from './accountui.js';
 import { usageThisMonth, trialNote } from '../premiumuse.js';
 import { store } from '../store.js';
+import { track } from '../events.js';
 
 const INCLUDED = [
   ['Ask FORMA', 'Kind answers about workouts, food and starting again'],
@@ -47,7 +48,7 @@ export function Paywall({ onManual, compact = false }) {
   const accountsOn = useAccountsEnabled();
   const [signIn, setSignIn] = useState(false);
   const [fs, setFs] = useState(freeScansNow());   // only when the worker says free scans are on
-  useEffect(() => { const off = onFreeScans(() => setFs(freeScansNow())); refreshFreeScans(); return off; }, []);
+  useEffect(() => { const off = onFreeScans(() => setFs(freeScansNow())); refreshFreeScans(); track('paywall_seen'); return off; }, []);
 
   if (!premiumConfigured()) {
     return html`<div class="drop mt12">
@@ -122,6 +123,29 @@ export function CodeEntry() {
   </div>`;
 }
 
+/** "Share FORMA with a friend": a one-time code from the server. Only for paying members, only once purchases are open, and only when the server has it on. */
+export function FriendCode({ open = PURCHASES_OPEN }) {
+  const [code, setCode] = useState(null);
+  const [state, setState] = useState('idle');   // idle | busy | off | err
+  if (!open) return null;
+  async function make() {
+    setState('busy');
+    try { const c = await createFriendCode(); if (c) { setCode(c); setState('idle'); } else setState('off'); }
+    catch (e) { setState(e.status === 429 ? 'limit' : 'err'); }
+  }
+  const msg = `Here is a one-time code for FORMA, the gentle fitness and food app: ${code}`;
+  return html`<div id="friend-code"><div class="divider"></div>
+    <h3 style="margin:0 0 8px">Share FORMA with a friend</h3>
+    ${!code && html`<p class="small u-mt0">Make a one-time code to send to a friend. You can share up to 3.</p>
+      <button class="btn secondary block u-mh48" disabled=${state === 'busy'} onClick=${make}>${state === 'busy' ? 'Making your code…' : 'Make a friend code'}</button>`}
+    ${code && html`<p class="small u-mt0">Your code is <b>${code}</b>. It works once.</p>
+      <button class="btn secondary block u-mh48" onClick=${() => (navigator.share ? navigator.share({ text: msg }).catch(() => {}) : navigator.clipboard?.writeText(msg).then(() => toast('Copied'), () => {}))}>Send it to a friend</button>`}
+    ${state === 'off' && html`<p class="small">Friend codes aren’t open just yet. Please check back soon.</p>`}
+    ${state === 'limit' && html`<p class="small">You’ve already shared 3 codes. Thank you!</p>`}
+    ${state === 'err' && html`<p class="small">That didn’t work this time. Please try again.</p>`}
+  </div>`;
+}
+
 /** Subscription details for Profile. */
 export function PremiumPanel() {
   const s = useStore();
@@ -158,6 +182,7 @@ export function PremiumPanel() {
     <div id="premium-included"><h3 style="margin:0 0 8px">What is included</h3>
       ${INCLUDED.map(([a, b]) => html`<div class="row" style="gap:10px;align-items:flex-start;padding:4px 0"><span aria-hidden="true">✨</span><span><b>${a}</b><div class="small">${b}</div></span></div>`)}
       <p class="tiny" style="margin:8px 0 0">Everything that was free stays free.</p></div>
+    ${p.status !== 'free' && html`<${FriendCode} />`}
     <div class="divider"></div>
     <button class="link" onClick=${() => setShowKey(!showKey)}>${showKey ? 'Hide' : 'Use Premium on another device'}</button>
     ${showKey && html`<div class="mt8">
