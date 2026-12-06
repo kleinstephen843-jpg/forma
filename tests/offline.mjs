@@ -15,6 +15,7 @@ try {
   await new Promise((r) => setTimeout(r, 800));
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+  await ctx.route(/workers\.dev/, (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{}' })); // never talk to the live worker from a test
   const page = await ctx.newPage(); page.setDefaultTimeout(10000);
   const errs = [];
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
