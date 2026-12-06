@@ -12,7 +12,8 @@ import { byId } from '../data/exercises.js';
 import { AskCard } from './askcard.js';
 import { StreakChip } from './streakui.js';
 import { PremiumTour, TrialNote } from './premiumui.js';
-import { startWorkout } from './player.js';
+// The workout player is fetched when she taps Start (and quietly when idle), so the first screen does not download it.
+const startWorkout = (...a) => import('./player.js').then((m) => m.startWorkout(...a));
 import { PlanSheet } from './getplan.js';
 import { useState, useEffect } from '../lib.js';
 import { isPremium, weekNoteCall } from '../premium.js';

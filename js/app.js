@@ -10,16 +10,17 @@ import { installEvents } from './events.js';
 import { Onboarding } from './screens/onboarding.js';
 import { Home } from './screens/home.js';
 import { onDemandScreen, whenIdle } from './ondemand.js';
-import { Workouts } from './screens/workouts.js';
-import { Progress } from './screens/progress.js';
-import { Profile } from './screens/profile.js';
-import { Player } from './screens/player.js';
 import { ErrorBoundary } from './errors.js';
 import './account.js';
 import { ConflictWatcher } from './screens/accountui.js';
 
 // Nutrition (the food and recipe lists) is fetched the first time it is opened, and quietly when the phone is idle.
 const Nutrition = onDemandScreen(() => import('./screens/nutrition.js'), (m) => m.Nutrition, 'Getting your food diary ready…');
+// Workouts, Progress, Profile and the workout player are fetched the first time they are opened, and quietly when the phone is idle (Z3).
+const Workouts = onDemandScreen(() => import('./screens/workouts.js'), (m) => m.Workouts, 'Getting your workouts ready…');
+const Progress = onDemandScreen(() => import('./screens/progress.js'), (m) => m.Progress, 'Getting your progress ready…');
+const Profile = onDemandScreen(() => import('./screens/profile.js'), (m) => m.Profile, 'Getting your profile ready…');
+const Player = onDemandScreen(() => import('./screens/player.js'), (m) => m.Player, 'Getting your workout ready…');
 const TABS = [
   { id: 'home', label: 'Home', icon: 'home' },
   { id: 'nutrition', label: 'Nutrition', icon: 'bowl' },
@@ -70,7 +71,7 @@ window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('FO
 try { captureSource(store); } catch {}
 try { installStreak(store); } catch {}
 try { installEvents(store); } catch {}
-whenIdle(Nutrition.preload);
+whenIdle(() => { Nutrition.preload(); whenIdle(() => { Workouts.preload(); Player.preload(); whenIdle(() => { Progress.preload(); Profile.preload(); }); }); });
 document.getElementById('app').replaceChildren(); // drop the "FORMA" start-up logo; left in place it added a blank screen at the bottom of every page
 render(html`<${ErrorBoundary}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
 

@@ -1,6 +1,6 @@
 # Turning on FORMA Premium
 
-Premium lets anyone scan meals with AI for **$8/month, or $64.99/year**. A trial of 8 days free is given only to people who enter a trial code (section 5f). You need two free accounts. The steps take about 20 minutes.
+Premium lets anyone scan meals with AI for **$8/month, or $64.99/year**. A trial of 8 days free is given only to people who enter a trial code (section 5h). You need two free accounts. The steps take about 20 minutes.
 
 Your private values (Mom's free code and the token secret) are in `Downloads\forma-private\premium-secrets.txt`. That file is **not** in GitHub. Keep it private.
 
@@ -58,7 +58,7 @@ Lets a stranger with no Premium try the AI meal scanner 3 times before deciding.
 How it works, in plain words: the app makes a random id on the phone (nothing about the person). The worker counts scans against that id forever, and against the connection (IP) each month. Every free scan also counts toward the day's spend ceiling (`GLOBAL_DAILY_MICRO`), and a scan that fails is given back. The app only shows "3 free scans" when the worker says the switch is on. An old worker or any error means the app behaves exactly as before. Cost: about 2 cents a scan, so 3 free scans for a stranger is about 6 cents.
 After you paste the worker and set the variable, run `node server/smoke.mjs` and open Add food, then Scan a photo on a phone that has no Premium.
 
-## 5f. Trial codes (8 days free, only with a code)
+## 5h. Trial codes (8 days free, only with a code)
 Plain words: nobody gets a free trial unless they type (or tap a link with) a trial code. A code is a public promo word, like `LAUNCH`, or a creator's name. It is not a secret.
 1. In Cloudflare, your worker, Settings, Variables, add a **text** variable `TRIAL_CODES` = `LAUNCH,ANNA` (comma separated, not case sensitive, letters and digits only, 3 to 20 each). To add or remove a code, edit this one line; no code change and no redeploy of the code is needed. If it is unset, nobody gets a trial.
 2. Paste the new `server/worker.js` and deploy once (this task added the `/trial/check` route).
@@ -87,6 +87,12 @@ Everything above does nothing until you add the variable, so redeploying the wor
 
 ## 5g. Optional switch: App Store purchases in the iPhone app (off by default)
 Built early for the January iPhone plan. Full steps, the Apple notice URL and what is not confirmed: `launch/APP_STORE.md`. In short: `APPSTORE_ENABLED` = `true` and `APPSTORE_BUNDLE_ID` = your bundle id (plus optional `APPSTORE_PRODUCT_IDS`). No Apple key or secret is needed. Off = those two routes answer "not found" and nothing else changes.
+
+## 5i. How to see the real first-visit speed on the live site (baseline from 2026-12-06)
+Baseline (Chromium, 390x844, slow 4G of 1.6 Mbit/s and 150 ms, `node tools/speed.mjs`, before gzip): first visit **3.9 s** to first content (was 5.3 s before the speed pass), about 824 KB; repeat visit 0.2 to 0.4 s; offline works. The live site gzips, so your numbers should be lower.
+- **On a computer (easiest):** open the live site in Chrome, right-click, Inspect, tab **Network**, tick **Disable cache**, set the speed menu to **Slow 4G** (Chrome calls the menu "No throttling"; "Slow 4G" is in the list), reload, and read **Finish** and **DOMContentLoaded** at the bottom. Then untick Disable cache and reload for the repeat visit.
+- **On the iPhone:** Settings, Apps, Safari, Advanced, **Web Inspector** on; connect the phone to a Mac and use Safari's Develop menu. Without a Mac: turn on Low Data Mode or use a poor signal and watch how long the first screen takes by eye. Menu names change between iOS versions (not confirmed for your version).
+- Compare against the 3.9 s baseline. If the live number is much worse, tell Claude which page and which network.
 
 ## Notes
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.

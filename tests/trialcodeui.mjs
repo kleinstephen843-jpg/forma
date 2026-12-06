@@ -113,5 +113,5 @@ for (const [name, o] of [['dark', { dark: true }], ['big', { big: true }]]) {
   await shot(p, 'trial-' + name); await ctx.close();
 }
 ok(!errs.length, 'no console errors: ' + errs.join(' | '));
-await b.close(); srv.close?.();
+await b.close(); srv.kill();
 console.log(bad ? bad + ' FAILED' : 'trialcodeui ok'); process.exit(bad ? 1 : 0);
