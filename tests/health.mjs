@@ -87,6 +87,11 @@ for (const mode of ['web', 'off']) {
   const r = await phone('err'); await r.p.locator('#health-card button', { hasText: 'Connect' }).click(); await r.p.waitForTimeout(600);
   ok(await r.p.locator('#health-card').count() === 1, 'plugin error: card stays so she can try again'); await r.ctx.close();
 }
+// 3a. connected but no steps yet today: a calm line, not "0 steps today"
+{
+  const { ctx, p } = await phone('on', { connected: true }); await p.evaluate(async () => { const { store } = await import('/js/store.js'); store.update((s) => { s.health.days = {}; }); }); await p.waitForTimeout(500);
+  const t = await p.locator('#steps-today').innerText(); ok(/Your steps will show here/.test(t) && !/^0 steps/.test(t), 'no steps yet: calm line: ' + t.replace(/\n/g, ' ')); await ctx.close();
+}
 // 3b. Progress: steps for 7 days and the average; web shows none
 {
   const { ctx, p } = await phone('on', { connected: true }); await p.waitForTimeout(600);

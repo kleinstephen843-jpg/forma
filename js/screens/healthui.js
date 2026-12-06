@@ -26,6 +26,7 @@ export function StepsToday() {
   const s = useStore(); const today = useToday();
   if (!healthConnected(s)) return null;
   const { steps } = healthDay(s, today); const goal = stepGoal(s);
+  if (!steps) return html`<div class="card mt12" id="steps-today"><b>Your steps will show here</b><div class="small">As you move today, FORMA reads them from Apple Health. Goal ${goal.toLocaleString()}.</div></div>`;
   return html`<div class="card mt12" id="steps-today"><div class="row between"><b>${steps.toLocaleString()} steps today</b><span class="small">Goal ${goal.toLocaleString()}</span></div>
     <div class="bar mt8" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden"><div style=${`height:100%;width:${Math.min(100, Math.round(steps / goal * 100))}%;background:var(--sage)`}></div></div></div>`;
 }

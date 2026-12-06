@@ -266,12 +266,12 @@ const loggedDays = (s) => Object.values(s.diary).filter((d) => dayTotals(d).calo
 
 /** Kind streak card: counts any workout, food log or water. Missed days are "rest passes", never failures. */
 function ShowedUp({ s, wk }) {
-  const up = showedUpDates(s), { days, passesLeft } = showedUpStreak(s);
+  const up = showedUpDates(s), { passesLeft } = showedUpStreak(s);
   const thisWeek = [0, 1, 2, 3, 4, 5, 6].filter((i) => up.has(ymd(addDays(wk, i)))).length;
   return html`<div class="card mt12" style="padding:14px 16px">
     <div class="row"><span class="u-fs15" aria-hidden="true">🌿</span>
       <div class="grow"><b>${thisWeek ? `You showed up ${thisWeek} ${thisWeek === 1 ? 'day' : 'days'} this week` : 'A fresh week, whenever you’re ready'}</b>
-        <div class="small">A workout, a meal or a glass of water all count.${days > 1 ? ` ${days} days in a row.` : ''}</div></div></div>
+        <div class="small">A workout, a meal or a glass of water all count.</div></div></div>
     <div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
     <div class="small">Rest days never break your streak.</div>
   </div>`;
