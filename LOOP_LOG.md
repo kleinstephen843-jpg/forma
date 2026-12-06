@@ -935,3 +935,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Videos (web search 2026-12-06, ids confirmed with YouTube oEmbed; picked from search titles/descriptions, I could not watch them or read their length): b2 Real Simple, b3 Quaker, b5 Online Culinary School, l1 Simple Cookery, l5 Divas Can Cook, l6 Flavor Island, l7 Clean & Delicious. No suitable established-channel video found for b1, b4, b6, b7, b8, l2, l3, l4: filming scripts added to `media/NEEDS_VIDEO.md` (nothing generated).
 - Verified: `tests/deeprecipes.mjs` (new), mealideas, recipeview, recipesaved; screenshots light/dark/160% looked at. sw.js v151.
 - Next: Phase 22 B8 (switch-on guide), C1 streak; R3. Owner: local session can film the 8 scripts in media/NEEDS_VIDEO.md; please eyeball the 7 videos once.
+
+## Run — 2026-12-06 (UTC, improver, fifteenth firing, fourth task) — Phase 24 W1 (Premium value audit)
+- Wrote `PREMIUM.md`: honest free vs Premium table (Premium today = AI meal photo scan only), competitor prices from official pages read 2026-12-06 (MyFitnessPal $19.99/mo or $79.99/yr; Cronometer Gold $10.99/mo or $59.99/yr; Apple Fitness+ $9.99/mo or $79.99/yr; Noom $29 then $39/mo; Lose It and Fitbod **not confirmed**, pages unreadable), the 8-item Premium list with exists/build status mapped to W2-W8, and the per-member cost budget (real numbers come with W9). Our own prices are not restated.
+- Paywall wording already promises only built things, so no change; `tests/premiumdoc.mjs` guards that. sw.js v152.
+- Next: Phase 22 B8 and C1 (next run), R3, W2. Owner: nothing.
