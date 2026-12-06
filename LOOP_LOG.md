@@ -1085,7 +1085,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Owner: turn on those Stripe settings (test mode, then live).
 
 ## Run — 2026-12-06 (UTC, improver, twenty-first firing, third task) — Phase 26 Y3 (sign-up counts, friend codes)
-- Worker `/event`, `/stats`, `/referral/*` were already complete and tested (tests/events.mjs, tests/referral.mjs). New: `js/events.js` (app sends only `{step}`, once per step per phone, only if the server answers ok:true; a no/404 silences it for a day), `FriendCode` row in Premium panel (hidden until PURCHASES_OPEN), plain-words switch docs in `server/SETUP.md` 5f. sw.js v171 (events.js added to the shell).
+- Worker `/event`, `/stats`, `/referral/*` were already complete and tested (tests/events.mjs, tests/referral.mjs). New: `js/events.js` (app sends only `{step}`, once per step per phone, only if the server answers ok:true; a no/404 silences it for a day), `FriendCode` row in Premium panel (hidden until PURCHASES_OPEN), plain-words switch docs in `server/SETUP.md` 5f. sw.js v173 (events.js added to the shell).
 - Verified: `tests/eventsapp.mjs` (on, off, old server, new phone, paywall step, friend row), events/referral worker tests, smoke.
 - Pre-existing failures not mine (QA.md, Lane B): mealideas video links, size.mjs 700 KB.
 - Next: Y4 (App Store server side, needs Apple research). Owner: redeploy worker; set EVENTS_ENABLED / STATS_TOKEN / FREE_SCANS_ENABLED when ready.
