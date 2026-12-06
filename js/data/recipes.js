@@ -126,3 +126,18 @@ export function stepSeconds(step) {
   const sec = /^s/i.test(m[3]) ? n : n * 60;
   return sec >= 10 && sec <= 3 * 3600 ? sec : 0;
 }
+
+// R10: a shopping list for one recipe, to share or copy. The last "what you need" lines are usually the tools (a pan, a bowl); those are left off.
+const TOOLS = /\b(pan|pot|bowl|tray|knife|spoon|fork|jar|blender|toaster|plate|skillet|mug|grater|board|container|whisk|spatula|strainer|colander|baking paper)\b/i;
+/** The foods to buy for a recipe (no tools). Never throws; an unknown meal gives []. */
+export function shoppingItems(meal) {
+  const r = meal && RECIPES[meal.id]; if (!r) return [];
+  const need = (Array.isArray(r.amounts) && r.amounts.length ? r.amounts : r.need) || [];
+  const list = need.map((x) => cleanStr(x, 200)).filter(Boolean);
+  while (list.length > 1 && TOOLS.test(list[list.length - 1]) && !/^[\d¼½¾⅓⅔]/.test(list[list.length - 1])) list.pop();
+  return list;
+}
+export function shoppingText(meal) {
+  const items = shoppingItems(meal); if (!items.length) return '';
+  return 'Shopping list: ' + cleanStr(meal.name, 80) + '\n' + items.map((x) => '• ' + x).join('\n') + '\n\nFrom FORMA. Check what you already have at home first.';
+}

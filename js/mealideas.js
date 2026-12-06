@@ -5,7 +5,7 @@ import { IDEAS, TAGS } from './data/recipes-ideas.js';
 // Browse filters for the Meal ideas sheet. quick: ready in 10 minutes or less of work (the first number in the recipe's time);
 // nocook: no stove, oven or microwave; veg: no meat or fish; onepan: all the cooking happens in one pan, pot, tray or bowl
 // (a toaster or a microwave rice pouch does not count as a second pan); budget: pantry and frozen staples; df: no dairy in the meal as written. tests/mealideas.mjs checks quick and nocook against the recipe times.
-export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan'], ['budget', 'Budget'], ['df', 'Dairy-free']];
+export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan'], ['budget', 'Budget'], ['df', 'Dairy-free'], ['twice', 'Cook once, eat twice']];
 // Tags that are not chips: they only help put meals that fit her eating style first.
 export const HIDDEN_TAGS = ['vegan', 'fish'];
 

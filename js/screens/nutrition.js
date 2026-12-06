@@ -418,7 +418,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   if (open && RECIPES[open.id]) {
     return html`<${Sheet} title=${open.name} onClose=${onClose}
         right=${html`<button class="icon-btn plain" aria-label="Back to meal ideas" onClick=${() => setOpen(null)}><${Icon} name="left" /></button>`}>
-      <${RecipeView} meal=${open} label=${label} onAdd=${() => add(open)} onBack=${() => setOpen(null)} />
+      <${RecipeView} meal=${open} label=${label} onAdd=${() => add(open)} onBack=${() => setOpen(null)} onOpen=${(id) => { const m = MEAL_IDEAS.find((x) => x.id === id); if (m) setOpen(m); }} />
     </${Sheet}>`;
   }
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>

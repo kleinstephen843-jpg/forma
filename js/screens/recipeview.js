@@ -1,7 +1,7 @@
 // The "How to make it" view: ingredients, steps, tips, a Watch button, and Cook mode (one big step at a time).
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { Icon, Notice } from '../ui.js';
-import { RECIPES, recipeVideo, stepSeconds } from '../data/recipes.js';
+import { RECIPES, recipeVideo, stepSeconds, shoppingText } from '../data/recipes.js';
 import { keepAwake, chime, unlockAudio } from '../awake.js';
 
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -44,8 +44,36 @@ function CookMode({ meal, onExit }) {
 const List = ({ title, items }) => items && items.length ? html`<h3 class="mt16" style="margin-bottom:8px">${title}</h3>
   <ul style="margin:0;padding-left:22px">${items.map((n) => html`<li style="margin:6px 0">${n}</li>`)}</ul>` : null;
 
-/** meal: a meal idea ({ id, name, protein, calories }). */
-export function RecipeView({ meal, label, onAdd, onBack }) {
+// R10: "Cook once, eat twice". A batch recipe points to tomorrow's meal; the leftovers meal points back to the batch.
+function TwiceNote({ t, onOpen }) {
+  if (!t || typeof t !== 'object' || !t.name) return null;
+  const id = t.next || t.from; const where = t.slot ? ` You will find it under ${t.slot} in Meal ideas.` : '';
+  return html`<div class="card tint mt16" id="recipe-twice">
+    <b>${t.next ? 'Cook once, eat twice' : 'Made from leftovers'}</b>
+    <p class="small" style="margin:6px 0 0">${t.next
+      ? html`This recipe makes extra on purpose. Tomorrow the leftovers become <b>${t.name}</b>, with almost no work.${onOpen ? '' : where}`
+      : html`This uses what you saved when you made <b>${t.name}</b>.${onOpen ? '' : where}`}</p>
+    ${t.save && html`<p class="small" style="margin:6px 0 0"><b>Save tonight:</b> ${t.save}</p>`}
+    ${onOpen && id && html`<button class="btn secondary block mt12" id="recipe-twice-open" style="min-height:48px;height:auto;white-space:normal" onClick=${() => onOpen(id)}>${t.next ? "See tomorrow's recipe" : 'See the recipe it comes from'}</button>`}
+  </div>`;
+}
+
+function ShopButton({ meal }) {
+  const [note, setNote] = useState(''); const text = shoppingText(meal);
+  useEffect(() => { setNote(''); }, [meal.id]);
+  if (!text) return null;
+  const canShare = typeof navigator !== 'undefined' && !!navigator.share;
+  async function copy() {
+    try { await navigator.clipboard.writeText(text); setNote('Shopping list copied. Paste it into a message or your notes.'); }
+    catch { setNote('That did not copy. Press and hold the list above to select it instead.'); }
+  }
+  async function share() { try { await navigator.share({ text }); } catch (e) { if (!e || e.name !== 'AbortError') copy(); } }
+  return html`<button class="btn secondary block mt12" id="recipe-shop" style="min-height:48px;height:auto;white-space:normal" onClick=${canShare ? share : copy}>🛒 ${canShare ? 'Share shopping list' : 'Copy shopping list'}</button>
+    ${note && html`<p class="small center" role="status" id="recipe-shop-note" style="margin:8px 0 0">${note}</p>`}`;
+}
+
+/** meal: a meal idea ({ id, name, protein, calories }). onOpen(id) opens another recipe (used by "Cook once, eat twice"). */
+export function RecipeView({ meal, label, onAdd, onBack, onOpen }) {
   const r = RECIPES[meal.id]; const [cook, setCook] = useState(false); const [played, setPlayed] = useState(false);
   // A recipe always opens at its top, even when she tapped a card far down the Meal ideas list (the sheet keeps its scroll position otherwise).
   const topRef = useRef(null);
@@ -60,7 +88,9 @@ export function RecipeView({ meal, label, onAdd, onBack }) {
       <span class="chip sm">⏱ ${r.time}</span>${r.serves && html`<span class="chip sm">Serves ${r.serves}</span>`}<span class="chip sm">${meal.protein} g protein</span><span class="chip sm">${meal.calories} calories</span>
     </div>
     ${r.before && r.before.length ? html`<${Notice} kind="info"><b>Before you start:</b> ${r.before.join(' ')}</${Notice}>` : null}
+    <${TwiceNote} t=${r.twice} onOpen=${onOpen} />
     <${List} title="What you need" items=${need} />
+    <${ShopButton} meal=${meal} />
     <button class="btn secondary block mt16" id="cook-start" style="min-height:56px" onClick=${() => setCook(true)}>👩‍🍳 Cook mode: one step at a time</button>
     <h3 class="mt16" style="margin-bottom:8px">Step by step</h3>
     <ol style="margin:0;padding-left:0;list-style:none">${r.steps.map((st, i) => html`<li class="row" style="align-items:flex-start;gap:12px;margin:0 0 14px">

@@ -2,6 +2,38 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 22:18 UTC - Run summary (scheduled run, started 21:32 UTC)
+- **Finished and pushed:** the first half of R10. Three "Cook once, eat twice" pairs (6 new meals) and a shopping list button on every recipe. Details in the entry below. The app has 88 meal ideas and is at forma-v197.
+- **R10 is NOT checked off yet.** It asks for 6 pairs; 3 are done. The other 3 pairs are the first job of the next run.
+- **No Lane B extra this run.** The six recipes, six videos and the new button took the whole 45 minutes. LB4 part 2, LB6 and LB7 were not touched. LB5 is still blocked (see the 19:10 entry).
+- **Checked:** screenshots in light, dark and 160% text; `bash tests/run-fast.sh` with the new test and twelve others printed FAST PASS.
+- **Next run:** R10 part 2 (3 more pairs; ideas: a slow-cooker pulled chicken that becomes tacos, a big pan of baked salmon that becomes salmon rice bowls, a pot of lentil soup that becomes a pasta sauce). Then LB4 part 2, then LB6 or LB7.
+- **Needs a human:**
+  1. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+  2. Nobody has watched the recipe videos (now 42 chosen by title and channel).
+  3. Recipe text is now 203 KB of its 250 KB allowance. The next 3 pairs fit; the batches after R11 will not, so recipes will need loading on demand (a Lane B job, I will raise it when it is close).
+
+## 2026-12-06 22:16 UTC - Phase 23 R10 part 1: "Cook once, eat twice" and a shopping list button
+**Task:** 6 batch recipes each with a second-day meal from the leftovers, plus a shopping list button on any recipe. This run did 3 of the 6 pairs and the button.
+
+**What changed**
+- Three batch dinners, each with a next-day lunch made from what is left:
+  1. Baked chicken with rice and broccoli (bake two chicken breasts) -> Chicken salad sandwich.
+  2. Big-pot turkey and bean chili (four bowls: tonight, tomorrow, two to freeze) -> Chili-stuffed baked potato.
+  3. Roasted vegetable and chickpea tray with quinoa (a full tray) -> Roasted vegetable and hummus pita.
+- Each dinner has a green box near the top: "Cook once, eat twice. This recipe makes extra on purpose. Tomorrow the leftovers become ...", a "Save tonight" line saying exactly what to put in the fridge, and a "See tomorrow's recipe" button. Each lunch has the matching "Made from leftovers" box with a button back, and a "No leftovers?" line saying what to use instead.
+- A new "Cook once, eat twice" button sits with the other "Show only" buttons in Meal ideas (now seven).
+- **Shopping list button on every recipe** (all 88), under "What you need": "Share shopping list" on phones that can share, otherwise "Copy shopping list". The list has the foods with amounts and leaves out pans, bowls and other tools. A line confirms "Shopping list copied. Paste it into a message or your notes."
+- All six meals are built from foods already in the food list: 22 to 54 g protein, 444 to 637 calories. No new foods were needed.
+- Safe-cooking points are in the steps: chicken and ground turkey to 165 F (74 C), wash hands after raw meat, cool leftovers within 1 hour and cover, fridge 3 to 4 days, freezer 3 months, reheat chili until steaming hot and only once.
+- Videos: all 6 ids found with a web search limited to youtube.com and confirmed live with YouTube's oEmbed address (title and channel came back). Lengths could not be confirmed, so none are shown. Nobody has watched them. Channels: Rocco's Kitchen, Lily Le, The Spanish Radish, CzechFlash, JTM Food Group, The Tastes Of India. The pita video shows filling pita pockets with vegetables (the key skill), not this exact filling.
+- No stored data changed. Nothing was added to what the app saves.
+- Files: `js/data/recipes-more.js`, `js/data/recipes-ideas.js`, `js/data/recipes.js` (the shopping list helper), `js/mealideas.js` (the new button), `js/screens/recipeview.js`, `js/screens/nutrition.js` (one line, so the button can open the other recipe), new `tests/cooktwice.mjs`, counts updated in six older tests, `sw.js` VERSION forma-v197.
+
+**Checked:** looked at the Meal ideas sheet with the new button, the chili recipe and the stuffed potato recipe at 390x844 in light, dark and 160% text. The new test caught two real slips before the push (two snack recipes listed a tray and a bowl on the shopping list; fixed). `bash tests/run-fast.sh` with cooktwice, dietstyle, budget, lunches, dinners, snacks, mealart, mealplan, mealsearch, fridge, recipeview, offline and a11y printed FAST PASS.
+
+**Next:** R10 part 2: three more pairs.
+
 ## 2026-12-06 21:12 UTC - Run summary (scheduled run, started 20:32 UTC)
 - **Finished and pushed:** R9 (12 new meals: 9 vegetarian and 7 dairy-free, some are both; a new "Dairy-free" button; and the eating style chosen in setup now puts matching meals first). Details in the entry below. The app has 82 meal ideas and is at forma-v196 (Lane A took v195 in the same minutes).
 - **No Lane B extra this run.** Twelve full recipes and twelve videos took the whole 45 minutes. LB4 part 2, LB6 and LB7 were not touched. LB5 is still blocked (see the 19:10 entry).
