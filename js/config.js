@@ -5,6 +5,8 @@ const LIVE_API = 'https://forma-premium.kleinstephen843.workers.dev';
 // On localhost only, a test server address can be set for development.
 const devApi = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (() => { try { return localStorage.getItem('unfold:devApi'); } catch { return null; } })() : null;
 export const PREMIUM_API = devApi || LIVE_API;
+/** True when testing on localhost with no test server set: the app must not call the live server then. */
+export const NO_LIVE_CALLS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !devApi;
 
 // month and year are the prices. Yearly is the same every year (no first-year discount any more).
 export const PRICES = { month: 8, year: 64.99 };

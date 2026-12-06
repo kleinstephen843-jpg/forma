@@ -1073,3 +1073,13 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Owner: nothing yet. Full suite status below if it finished.
 - Full suite not finished: `tests/run-all.sh` reached 14/94 with no failures in about 8 minutes (browser tests are slow here), then was stopped at the end of the run. Fast suite plus every test touched this run passed (phone-server, premium-account, premiumui, ask-server, deeprecipes, mealideas, recipeview, recipesaved, premiumdoc, account-server, account-safety, accountsafetyui, b5ui).
 - Left for next run: Phase 22 B8, C1-C3, D1; R3; W2b, W3.
+
+## Run — 2026-12-06 (UTC, improver, twenty-first firing) — Phase 26 Y1 (Try 3 scans free)
+- Worker: `FREE_SCANS_ENABLED` switch (off by default), `/free-scans` info route, per-device (3 ever) + per-IP (6/month) limits, counted on the daily spend ceiling, refunded on failure. **NEEDS MANUAL WORKER REDEPLOY**, then set `FREE_SCANS_ENABLED=true` (steps in `server/SETUP.md` 5d). Scan call still has max_tokens 16000.
+- App: notice "you have N free scans left. No card needed" in the scan sheet, the paywall after 3 (with a kind note; search stays free), a line in the Profile paywall. Off or old worker = today's paywall. Checked screenshots at 390x844.
+- Verified: `tests/freescans-server.mjs`, `tests/freescansui.mjs`, `tests/spend-guard.mjs` pass. sw.js v170.
+- Next: Y2 (trial reminder docs), Y3. Owner: redeploy worker; flip the switch when ready.
+
+## Run — 2026-12-06 (UTC, improver, twenty-first firing, second task) — Phase 26 Y2 (trial and renewal reminders)
+- No worker change needed: Stripe sends the emails itself. Added `server/SETUP.md` 5e with the exact Dashboard steps (trial reminder 7 days before, renewal reminders, failed payment, expiring card, portal link), Stripe docs link read 2026-12-06. Home note (last 3 days) and Profile line both use Stripe's same `trial_end`; `tests/trialdate.mjs` checks it. No app change, no sw bump (v170 from Y1).
+- Owner: turn on those Stripe settings (test mode, then live).

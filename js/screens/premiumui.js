@@ -4,7 +4,7 @@ import { useStore } from '../store.js';
 import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
 import { PRICES, TRIAL_DAYS, PURCHASES_OPEN, PAYWALL_VARIANT, PAYWALL_VARIANTS } from '../config.js';
 import {
-  premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium,
+  premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium, freeScansNow, refreshFreeScans, onFreeScans,
 } from '../premium.js';
 import { fmtDate, ymd } from '../calc.js';
 import { SignInSheet, useAccount, useAccountsEnabled } from './accountui.js';
@@ -46,6 +46,8 @@ export function Paywall({ onManual, compact = false }) {
   const acct = useAccount();
   const accountsOn = useAccountsEnabled();
   const [signIn, setSignIn] = useState(false);
+  const [fs, setFs] = useState(freeScansNow());   // only when the worker says free scans are on
+  useEffect(() => { const off = onFreeScans(() => setFs(freeScansNow())); refreshFreeScans(); return off; }, []);
 
   if (!premiumConfigured()) {
     return html`<div class="drop mt12">
@@ -74,6 +76,7 @@ export function Paywall({ onManual, compact = false }) {
       ${V.features.map((f) => html`
         <div class="row" style="gap:10px;margin-bottom:8px;min-height:28px"><span style="color:var(--sage)"><${Icon} name=${f.icon} size=${20} stroke=${2.2} /></span><span class="u-ink2 small">${f.text}</span></div>`)}
     </div>`}
+    ${fs && fs.left > 0 && html`<p class="small u-ink2 mt12" style="margin:12px 0 0"><b>Try ${fs.total} scans free.</b> Tap “Scan a photo of your meal” under Add food. No card needed.</p>`}
     ${pending && html`<div class="mt12"><${Notice} kind="info">Finished paying? Tap below to unlock.</${Notice}>
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
     <div class="grid2 mt16">

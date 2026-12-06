@@ -1,7 +1,7 @@
 // FORMA Premium on the phone: checkout, unlocking, status and AI scans (all through the FORMA server).
 import { store } from './store.js';
 import { bump } from './premiumuse.js';
-import { PREMIUM_API } from './config.js';
+import { PREMIUM_API, NO_LIVE_CALLS } from './config.js';
 
 export class PremiumError extends Error {
   constructor(kind, message) { super(message); this.kind = kind; }
@@ -110,12 +110,43 @@ export function forgetPremium() {
   store.update((s) => { delete s.settings.premium; delete s.settings.pendingClaim; });
 }
 
+// ---- Try 3 scans free (Y1). Only active when the worker says so; an old worker (404) or any error means "off", exactly as before.
+// The device id is random, lives only in this browser, and holds nothing about the person.
+const FS_KEY = 'forma:freescans';
+let fsInfo = null;   // { enabled, total, left } as last heard from the worker
+const fsRead = () => { try { return JSON.parse(localStorage.getItem(FS_KEY) || '{}') || {}; } catch { return {}; } };
+const fsWrite = (o) => { try { localStorage.setItem(FS_KEY, JSON.stringify(o)); } catch {} };
+function fsDevice() {
+  const o = fsRead();
+  if (/^[a-f0-9]{32}$/.test(o.id || '')) return o.id;
+  const id = randomId(); fsWrite({ ...o, id }); return id;
+}
+const fsListeners = new Set();
+export const onFreeScans = (f) => { fsListeners.add(f); return () => fsListeners.delete(f); };
+const fsSet = (info) => { fsInfo = info; fsListeners.forEach((f) => f(info)); };
+/** What the app knows about free scans right now: null (off or unknown) or { total, left }. */
+export const freeScansNow = () => (fsInfo?.enabled && !isPremium() ? { total: fsInfo.total, left: fsInfo.left ?? fsInfo.total } : null);
+/** Ask the worker whether free scans are on. Never throws; never contacts the server for a member. */
+export async function refreshFreeScans() {
+  if (isPremium() || !PREMIUM_API || NO_LIVE_CALLS) { fsSet(null); return null; }
+  try {
+    const r = await call('/free-scans', { device: fsDevice() }, { timeout: 8000 });
+    fsSet(r && r.enabled === true ? { enabled: true, total: Number(r.total) || 3, left: Math.max(0, Number(r.left ?? r.total) || 0) } : null);
+  } catch { fsSet(null); }
+  return freeScansNow();
+}
+
 /** Send a meal photo to the FORMA server for an AI estimate. */
 export async function scanMeal(dataUrl, hint) {
   // Development-only hook for testing the review screen on localhost; never active on a real phone.
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__unfoldScanMock) return structuredClone(window.__unfoldScanMock);
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'The AI scanner is part of FORMA Premium.');
+  if (!p?.token) {
+    if (!freeScansNow()) throw new PremiumError('premium_required', 'The AI scanner is part of FORMA Premium.');
+    const r = await call('/scan', { freeDevice: fsDevice(), image: dataUrl, hint }, { timeout: 75000 }).catch((e) => { if (e.kind === 'free_scans_used') fsSet({ enabled: true, total: fsInfo.total, left: 0 }); throw e; });
+    if (typeof r.freeScansLeft === 'number') fsSet({ enabled: true, total: fsInfo.total, left: r.freeScansLeft });
+    return r;
+  }
   try {
     // Scans can take a while; allow up to 75 seconds. A failed request that never reached the server
     // is retried once automatically (no charge is possible because nothing was received).

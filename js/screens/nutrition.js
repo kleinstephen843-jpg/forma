@@ -9,7 +9,7 @@ import { searchFoods, FOODS } from '../data/foods.js';
 import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
 import { labelToFood } from '../describe.js';
 import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
-import { isPremium, describeMeal, readLabel } from '../premium.js';
+import { isPremium, describeMeal, readLabel, freeScansNow, refreshFreeScans, onFreeScans } from '../premium.js';
 import { candidatesFor, itemsFromAnswer, MAX_TEXT } from '../describe.js';
 import { clampNum, cleanText, cleanMacros } from '../clean.js';
 import { useToday } from '../today.js';
@@ -693,7 +693,10 @@ function ScanSheet({ date, meal: meal0, onClose, onManual, mode = 'photo' }) {
   const [hint, setHint] = useState('');
   const [said, setSaid] = useState('');
   const camRef = useRef(), fileRef = useRef();
-  const keyOk = isPremium(s);
+  const [fs, setFs] = useState(freeScansNow());   // Try 3 scans free: null unless the worker says it is on
+  useEffect(() => { const off = onFreeScans(() => setFs(freeScansNow())); if (!isText) refreshFreeScans(); return off; }, []);
+  const trial = !isText && !isPremium(s) && fs && fs.left > 0;
+  const keyOk = isPremium(s) || trial;
   const manual = () => { onClose(); onManual?.(); };
 
   async function onFile(e) {
@@ -760,6 +763,8 @@ function ScanSheet({ date, meal: meal0, onClose, onManual, mode = 'photo' }) {
     <input ref=${camRef} type="file" accept="image/*" capture="environment" hidden onChange=${onFile} />
     <input ref=${fileRef} type="file" accept="image/*" hidden onChange=${onFile} />
 
+    ${trial && html`<div class="mt12"><${Notice} kind="info">Try it free: you have ${fs.left} free ${fs.left === 1 ? 'scan' : 'scans'} left. No card needed.</${Notice}></div>`}
+    ${!keyOk && fs && !isText && !isPremium(s) && html`<div class="mt12"><${Notice} kind="info">You’ve used your ${fs.total} free scans. Premium keeps them going, and searching for food is always free.</${Notice}></div>`}
     ${!keyOk && html`<${Paywall} onManual=${manual} />`}
 
     ${keyOk && isText && (phase === 'pick' || phase === 'error') && html`<div class="mt12">

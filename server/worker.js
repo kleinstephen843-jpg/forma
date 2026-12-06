@@ -17,6 +17,7 @@
 // Optional:
 //   DAILY_SCANS_PER_USER  (text, default 20)
 //   DAILY_SCANS_TOTAL     (text, default 400)   hard cap on your total AI spend per day
+//   FREE_SCANS_ENABLED   (text, "true" to give a stranger 3 free AI meal scans per device; off by default; also FREE_SCANS_PER_DEVICE / FREE_SCANS_PER_IP)
 //   EVENTS_ENABLED       (text, "true" to count anonymous funnel steps at /event; off by default)
 //   REFERRALS_ENABLED    (text, "true" to let paying members issue one-time friend codes; off by default)
 //   PHONE_VERIFY_ENABLED (text, "true") + TWILIO_ACCOUNT_SID/TWILIO_AUTH_TOKEN (secrets) + SMS_FROM: optional phone proof; see server/PHONE_VERIFY.md
@@ -76,16 +77,20 @@ export default {
     try { const raw = await req.text(); if (raw.length > sizeCap) return json({ error: 'too_big', message: 'That request is too large.' }, 413); body = JSON.parse(raw); } catch { return json({ error: 'bad_request' }, 400); }
     if (body === null || typeof body !== 'object') return json({ error: 'bad_request' }, 400);
 
-    let unspend = null;
+    let unspend = null, free = null;
     try {
-      if (AI_COST[path]) unspend = await spendGuard(env, path, body);
+      // Try 3 scans free (Y1): only a stranger with no token, only for /scan, only when the owner turned the switch on.
+      if (path === '/scan' && freeScansOn(env) && !body.token && /^[a-f0-9]{32}$/.test(String(body.freeDevice || ''))) {
+        free = await freeScanGate(env, req, String(body.freeDevice)); unspend = free.unspend;
+      } else if (AI_COST[path]) unspend = await spendGuard(env, path, body);
       switch (path) {
         case '/checkout': return json(await checkout(env, body));
         case '/claim': return json(await claim(env, body));
         case '/redeem': return json(await redeem(env, body));
         case '/status': return json(await status(env, body));
         case '/portal': return json(await portal(env, body));
-        case '/scan': return json(await scan(env, body));
+        case '/scan': { const r = await scan(env, body, free); if (free) r.freeScansLeft = free.left; return json(r); }
+        case '/free-scans': return json(await freeScansInfo(env, body));
         case '/ask': return json(await ask(env, body));
         case '/describe': return json(await describe(env, body));
         case '/label': return json(await label(env, body));
@@ -149,6 +154,34 @@ async function spendGuard(env, path, body) {
     const [m2, g2] = await Promise.all([env.FORMA_KV.get(mKey), env.FORMA_KV.get(gKey)]);
     await Promise.all([env.FORMA_KV.put(mKey, String(Math.max(0, Number(m2 || 0) - cost)), { expirationTtl: 3_000_000 }), env.FORMA_KV.put(gKey, String(Math.max(0, Number(g2 || 0) - cost)), { expirationTtl: 172800 })]).catch(() => {});
   };
+}
+
+// ---------------------------------------------------------------- Try 3 scans free (Y1; switch FREE_SCANS_ENABLED, off by default)
+// A device id (random, made by the app, no personal data) gets FREE_SCANS_PER_DEVICE scans ever (default 3). The IP also gets
+// FREE_SCANS_PER_IP per month (default 6, because a household shares one), and every free scan counts toward the app's daily spend ceiling.
+const freeScansOn = (env) => String(env.FREE_SCANS_ENABLED || '').toLowerCase() === 'true';
+const freeTotal = (env) => Math.max(1, Math.min(10, Number(env.FREE_SCANS_PER_DEVICE) || 3));
+async function freeScansInfo(env, { device }) {
+  if (!freeScansOn(env)) return { enabled: false };
+  const total = freeTotal(env), out = { enabled: true, total };
+  if (/^[a-f0-9]{32}$/.test(String(device || ''))) out.left = Math.max(0, total - Number(await env.FORMA_KV.get('fsd:' + device) || 0));
+  return out;
+}
+async function freeScanGate(env, req, dev) {
+  const total = freeTotal(env), ipCap = Math.max(1, Number(env.FREE_SCANS_PER_IP) || 6);
+  const ip = (req.headers.get('CF-Connecting-IP') || 'unknown').slice(0, 64);
+  const now = new Date(), day = now.toISOString().slice(0, 10), month = day.slice(0, 7);
+  const dKey = 'fsd:' + dev, iKey = `fsi:${month}:${ip}`, gKey = `spend:${day}:all`, cost = AI_COST['/scan'];
+  const [d, i, g] = await Promise.all([env.FORMA_KV.get(dKey), env.FORMA_KV.get(iKey), env.FORMA_KV.get(gKey)]);
+  if (Number(d || 0) >= total) throw new HttpError(402, 'free_scans_used', `You’ve used your ${total} free scans. FORMA Premium keeps them going, and you can always add food by search.`);
+  if (Number(i || 0) >= ipCap) throw new HttpError(429, 'free_limit', 'Lots of free scans have been tried from this connection. Please add food by search for now, or try Premium.');
+  if (Number(g || 0) + cost > Number(env.GLOBAL_DAILY_MICRO || 8_000_000)) throw new HttpError(429, 'busy', 'This is very busy today. Please try again tomorrow. Everything free still works.');
+  await Promise.all([env.FORMA_KV.put(dKey, String(Number(d || 0) + 1)), env.FORMA_KV.put(iKey, String(Number(i || 0) + 1), { expirationTtl: 3_000_000 }), env.FORMA_KV.put(gKey, String(Number(g || 0) + cost), { expirationTtl: 172800 })]);
+  const unspend = async () => {
+    const [d2, i2, g2] = await Promise.all([env.FORMA_KV.get(dKey), env.FORMA_KV.get(iKey), env.FORMA_KV.get(gKey)]);
+    await Promise.all([env.FORMA_KV.put(dKey, String(Math.max(0, Number(d2 || 0) - 1))), env.FORMA_KV.put(iKey, String(Math.max(0, Number(i2 || 0) - 1)), { expirationTtl: 3_000_000 }), env.FORMA_KV.put(gKey, String(Math.max(0, Number(g2 || 0) - cost)), { expirationTtl: 172800 })]).catch(() => {});
+  };
+  return { dev, left: total - Number(d || 0) - 1, unspend };
 }
 
 class HttpError extends Error {
@@ -867,10 +900,10 @@ If the photo is not food, set is_food to false and return no items.
 The user will review and correct these estimates, so keep names short and plain (e.g. "Grilled chicken breast").
 "notes" is one or two short sentences on what was uncertain.`;
 
-async function scan(env, { token, image, hint }) {
-  const t = await verify(env, token);
+async function scan(env, { token, image, hint }, free = null) {
+  const t = free ? { free: 'trial-' + free.dev } : await verify(env, token);
   if (!t) throw new HttpError(402, 'premium_required', 'The AI scanner is part of FORMA Premium.');
-  const a = await access(env, t);
+  const a = free ? { active: true } : await access(env, t);
   if (!a.active) throw new HttpError(402, 'premium_required', 'Your FORMA Premium isn’t active. Renew it in Profile to keep scanning.');
 
   if (typeof image !== 'string' || !image.startsWith('data:image/jpeg;base64,')) throw new HttpError(400, 'bad_image', 'That photo couldn’t be read.');

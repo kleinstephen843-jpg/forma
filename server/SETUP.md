@@ -51,6 +51,25 @@ It lists every FORMA feature as PASS or CHECK. "NOT IN THIS DEPLOY" means the ol
 ### 5c. Do the Premium answers feel good? (about 20 calls, well under $0.10)
 `FORMA_FREE_CODE=your-free-code node server/check-ai.mjs https://YOUR-WORKER.workers.dev` asks Ask FORMA six normal questions, four it must refuse (medicine doses, crash diets, chest pain), describes four meals and asks for one new meal idea, and prints every answer for you to read, with PASS/CHECK marks for the mechanical rules. Your code is read from the environment only and never printed. Reading a label photo is not covered: try it once in the app with a real package. Do this once after the worker is redeployed and before anyone pays.
 
+## 5d. Optional switch: "Try 3 scans free" (off by default)
+Lets a stranger with no Premium try the AI meal scanner 3 times before deciding. It is OFF until you add one text variable in Cloudflare (Worker, Settings, Variables):
+- `FREE_SCANS_ENABLED` = `true` turns it on. Remove it (or set it to anything else) and the app goes straight back to today's paywall.
+- Optional: `FREE_SCANS_PER_DEVICE` (default 3, at most 10) and `FREE_SCANS_PER_IP` (default 6 a month, because a family can share one connection).
+How it works, in plain words: the app makes a random id on the phone (nothing about the person). The worker counts scans against that id forever, and against the connection (IP) each month. Every free scan also counts toward the day's spend ceiling (`GLOBAL_DAILY_MICRO`), and a scan that fails is given back. The app only shows "3 free scans" when the worker says the switch is on. An old worker or any error means the app behaves exactly as before. Cost: about 2 cents a scan, so 3 free scans for a stranger is about 6 cents.
+After you paste the worker and set the variable, run `node server/smoke.mjs` and open Add food, then Scan a photo on a phone that has no Premium.
+
+## 5e. Trial-ending and renewal reminder emails (Stripe sends them; nothing to build)
+The worker already passes Stripe's trial end date to the app (`trialEnd`, from `/status`). Stripe itself can email people before the trial ends and before each renewal. Turn it on once, in Stripe (test mode first, then again in live mode):
+1. Stripe Dashboard, Settings, Billing, Subscriptions and emails (https://dashboard.stripe.com/settings/billing/automatic), section "Email notifications and customer management".
+2. Turn on **Send a reminder email 7 days before a free trial ends**.
+3. Turn on **Send emails about upcoming renewals**. The days are set under "Prevent failed payments", "Upcoming renewal events".
+4. Turn on **Send emails when card payments fail** (https://dashboard.stripe.com/revenue_recovery/emails) and **Send emails about expiring cards**.
+5. Under the same page, make the email link go to the Stripe customer portal (the "Manage subscription" link), so a person can cancel in two taps.
+6. Add your logo and colors under Settings, Branding so the emails look like FORMA.
+These emails only go to subscriptions that charge a card automatically, which is what FORMA uses.
+Source: Stripe, "Automate customer emails", https://docs.stripe.com/billing/revenue-recovery/customer-emails (read 2026-12-06).
+**One date everywhere:** Stripe's email goes 7 days before the trial ends. The app's own Home note appears in the last 3 days and the Profile line always shows the date. Both come from the same Stripe `trial_end`, so they always say the same day. `tests/trialdate.mjs` checks this.
+
 ## Notes
 - **Trials:** Stripe doesn't stop the same person from starting a second trial with a new email. Watch for this as you grow.
 - **iPhone home-screen app:** checkout opens in Safari. When she comes back to the app, it unlocks by itself. If not, she taps **"I've finished checkout"**.
