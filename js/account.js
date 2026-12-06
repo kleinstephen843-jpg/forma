@@ -7,6 +7,7 @@ import { store } from './store.js';
 import { PREMIUM_API } from './config.js';
 import { premium, redeemCode, PremiumError, setSessionProvider } from './premium.js';
 import { mergeData } from './merge.js';
+import { mergeStreak } from './streak.js';
 import { syncPhotos, clearPhotoQueue } from './photosync.js';
 
 const KEY = 'forma:account';
@@ -51,6 +52,7 @@ export function onAccount(fn) { listeners.add(fn); return () => listeners.delete
 async function call(path, body, { timeout = 30000 } = {}) {
   if (!PREMIUM_API) throw new PremiumError('setup', 'Accounts aren’t available yet.');
   if (!navigator.onLine) throw new PremiumError('offline', 'You’re offline. Connect to the internet and try again.');
+  if (path === '/sync/pull' || path === '/sync/push') body = { ...body, streak: store.get().streak, tz: timeZone() };
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeout);
   let res;
@@ -69,7 +71,19 @@ async function call(path, body, { timeout = 30000 } = {}) {
     }
     throw new PremiumError(data.error || 'server', data.message || (res.status === 404 ? 'Accounts aren’t switched on yet.' : 'That didn’t work this time. Please try again.'));
   }
+  if ((path === '/sync/pull' || path === '/sync/push') && data.streak) { serverStreak = data.streak; adoptStreak(); }
   return data;
+}
+
+let serverStreak = null;       // the streak the account last told us (checked against the server's own clock)
+const timeZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } };
+/** Fold the account's streak into this phone's, so deleting the app or using two phones never loses a day. */
+function adoptStreak() {
+  const cur = store.get().streak;
+  const m = mergeStreak(cur, serverStreak);
+  if (!m || JSON.stringify(m) === JSON.stringify(cur || null)) return;
+  const was = applying; applying = true;
+  try { store.update((d) => { d.streak = m; }); } finally { applying = was; }
 }
 
 /** Are accounts switched on at the server? (cached for this session) */
@@ -125,6 +139,7 @@ export function combine(remote, remoteAt) {
 }
 
 function applyRemote(data) {
+  const myStreak = store.get().streak;
   try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: Date.now(), data: store.get() })); } catch {}
   const local = store.get().settings || {};
   applying = true;
@@ -132,6 +147,9 @@ function applyRemote(data) {
     // Keep this phone's Premium and any unfinished checkout; take everything else from the account.
     store.replace({ ...data, settings: { ...(data.settings || {}), ...(local.premium ? { premium: local.premium } : {}), ...(local.pendingClaim ? { pendingClaim: local.pendingClaim } : {}) } });
   } finally { applying = false; }
+  const keep = mergeStreak(myStreak, store.get().streak);
+  if (keep) { applying = true; try { store.update((d) => { d.streak = keep; }); } finally { applying = false; } }
+  adoptStreak();
 }
 
 /**

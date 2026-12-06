@@ -486,27 +486,83 @@ async function sessionAccount(env, session) {
   return { id: t.a, acct, tok: t };
 }
 
-async function syncPull(env, { session, since }) {
+// ---- The daily streak, kept by the server too (Phase 22 C3) ----
+// Every sync (the app is open) records today's date, in the phone's stated time zone, in the account. That record
+// is a floor: deleting the app can't lose it and nobody can grow it by moving the phone's clock forward, because a
+// streak that claims a day later than the server's own date is ignored. The same maths lives in js/streak.js (a test keeps them equal).
+const DAYRE = /^\d{4}-\d{2}-\d{2}$/;
+const dnum = (d) => { const [y, m, dd] = d.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, dd) / 864e5); };
+const dstr = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
+const pos = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
+function cleanStreak(s) {
+  if (!s || typeof s !== 'object' || !DAYRE.test(s.lastDay || '')) return null;
+  const current = Math.max(1, pos(s.current));
+  return { current, best: Math.max(current, pos(s.best)), lastDay: s.lastDay, startedOn: DAYRE.test(s.startedOn || '') ? s.startedOn : dstr(dnum(s.lastDay) - (current - 1)) };
+}
+function mergeStreak(a, b) {
+  const x = cleanStreak(a), y = cleanStreak(b);
+  if (!x || !y) return x || y || null;
+  const [L, E] = dnum(x.lastDay) > dnum(y.lastDay) || (x.lastDay === y.lastDay && x.current >= y.current) ? [x, y] : [y, x];
+  const best = Math.max(x.best, y.best);
+  let current = L.current, startedOn = L.startedOn;
+  if (dnum(L.startedOn) <= dnum(E.lastDay) + 1) {
+    startedOn = dnum(E.startedOn) < dnum(L.startedOn) ? E.startedOn : L.startedOn;
+    current = Math.max(L.current, dnum(L.lastDay) - dnum(startedOn) + 1);
+  }
+  return { current, best: Math.max(best, current), lastDay: L.lastDay, startedOn };
+}
+function touchStreak(s, today) {
+  const c = cleanStreak(s);
+  if (!c) return { current: 1, best: 1, lastDay: today, startedOn: today };
+  const gap = dnum(today) - dnum(c.lastDay);
+  if (gap <= 0) return c;
+  if (gap === 1) { const current = c.current + 1; return { current, best: Math.max(c.best, current), lastDay: today, startedOn: c.startedOn }; }
+  return { current: 1, best: c.best, lastDay: today, startedOn: today };
+}
+/** Today's date at the server, in the phone's stated time zone (falls back to UTC, with a day of tolerance, if the zone is missing or odd). */
+function serverDay(tz) {
+  try {
+    if (typeof tz === 'string' && tz.length < 60) {
+      const d = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (DAYRE.test(d)) return { day: d, slack: 0 };
+    }
+  } catch {}
+  return { day: new Date().toISOString().slice(0, 10), slack: 1 };
+}
+/** Fold this sync into the account's streak. Returns the authoritative streak and saves it on the account if it changed. */
+async function recordStreak(env, id, acct, claim, tz) {
+  const { day, slack } = serverDay(tz);
+  let c = cleanStreak(claim);
+  if (c && dnum(c.lastDay) > dnum(day) + slack) c = null;            // a day that has not happened yet here: a clock trick, ignored
+  const next = touchStreak(mergeStreak(acct.streak, c), day);
+  if (JSON.stringify(next) !== JSON.stringify(acct.streak || null)) { acct.streak = next; await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct)); }
+  return next;
+}
+
+async function syncPull(env, { session, since, streak, tz }) {
   const { id, acct, tok } = await sessionAccount(env, session);
+  const st = await recordStreak(env, id, acct, streak, tz);
   const updatedAt = acct.updatedAt || 0;
   // Quietly hand out a fresh session once a month so nobody is signed out while using the app.
   const fresh = Date.now() - (tok.iat || 0) > 30 * 864e5 ? { session: await sign(env, { a: tok.a, s: tok.s, v: tok.v }, 'FA1') } : {};
-  if (since && since === updatedAt) return { same: true, updatedAt, now: Date.now(), premiumToken: acct.premium || null, ...fresh };
+  if (since && since === updatedAt) return { same: true, updatedAt, now: Date.now(), premiumToken: acct.premium || null, streak: st, ...fresh };
   const data = updatedAt ? await env.FORMA_KV.get('data:' + id) : null;
-  return { data: data ? JSON.parse(data) : null, updatedAt, now: Date.now(), premiumToken: acct.premium || null, ...fresh };
+  return { data: data ? JSON.parse(data) : null, updatedAt, now: Date.now(), premiumToken: acct.premium || null, streak: st, ...fresh };
 }
 
-async function syncPush(env, { session, data, base, force }) {
+async function syncPush(env, { session, data, base, force, streak, tz }) {
   const { id, acct } = await sessionAccount(env, session);
+  const st = await recordStreak(env, id, acct, streak || data?.streak, tz);
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new HttpError(400, 'bad_request', 'Invalid request.');
+  data.streak = st;                       // the copy kept in the account always carries the checked streak, never a clock-tricked one
   const raw = JSON.stringify(data);
   if (raw.length > MAX_DATA_BYTES) throw new HttpError(413, 'too_big', 'Your data is too large to back up. Photos stay on this phone.');
-  if (!force && (acct.updatedAt || 0) !== (base || 0)) return { conflict: true, updatedAt: acct.updatedAt || 0 };
+  if (!force && (acct.updatedAt || 0) !== (base || 0)) return { conflict: true, updatedAt: acct.updatedAt || 0, streak: st };
   const updatedAt = Date.now();
   await env.FORMA_KV.put('data:' + id, raw);
   acct.updatedAt = updatedAt;
   await env.FORMA_KV.put('acct:' + id, JSON.stringify(acct));
-  return { updatedAt };
+  return { updatedAt, streak: st };
 }
 
 /** Remember this account's Premium so signing in on a new phone brings it along. */

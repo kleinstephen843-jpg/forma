@@ -5,6 +5,7 @@
 // Rules: if only one side changed something, that change wins (so a delete on one phone and no edit
 // on the other is a delete). Lists of records with ids are merged record by record. If both sides
 // changed the very same thing, the newer edit wins. Nothing here touches the stored shape.
+import { mergeStreak } from './streak.js';
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -61,6 +62,11 @@ export function mergeValue(b, l, r, localNewer) {
 
 /** Merge whole documents. Never throws: on anything odd, the newer side's document is used as is. */
 export function mergeData(base, local, remote, localNewer) {
-  try { return mergeValue(isObj(base) ? base : undefined, local, remote, !!localNewer); }
+  try {
+    const out = mergeValue(isObj(base) ? base : undefined, local, remote, !!localNewer);
+    // The daily streak is one number made of several days, so it is merged as a whole (never field by field).
+    if (isObj(out) && (isObj(local?.streak) || isObj(remote?.streak))) { const m = mergeStreak(local?.streak, remote?.streak); if (m) out.streak = m; }
+    return out;
+  }
   catch { return localNewer ? local : remote; }
 }

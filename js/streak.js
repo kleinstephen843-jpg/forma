@@ -63,6 +63,23 @@ export function dots(s, today, n = 14) {
   return out;
 }
 
+/** Two phones (or the phone and the account) each hold a streak: combine them without losing a day.
+ *  The one that was opened last wins; if the other one's run touches or overlaps it, the two runs join
+ *  into one (phone A opened Monday, phone B opened Tuesday = a two-day streak). `best` is the highest of all.
+ *  Pure and symmetric: mergeStreak(a, b) equals mergeStreak(b, a). Never throws. */
+export function mergeStreak(a, b) {
+  const x = cleanStreak(a), y = cleanStreak(b);
+  if (!x || !y) return x || y || null;
+  const [L, E] = dayNum(x.lastDay) > dayNum(y.lastDay) || (x.lastDay === y.lastDay && x.current >= y.current) ? [x, y] : [y, x];
+  const best = Math.max(x.best, y.best);
+  let current = L.current, startedOn = L.startedOn;
+  if (dayNum(L.startedOn) <= dayNum(E.lastDay) + 1) {          // the runs touch or overlap: one run
+    startedOn = dayNum(E.startedOn) < dayNum(L.startedOn) ? E.startedOn : L.startedOn;
+    current = Math.max(L.current, dayNum(L.lastDay) - dayNum(startedOn) + 1);
+  }
+  return { current, best: Math.max(best, current), lastDay: L.lastDay, startedOn };
+}
+
 export const MILESTONES = [3, 7, 14, 30, 60, 100, 365];
 export const milestoneFor = (n) => (MILESTONES.includes(n) ? n : null);
 
