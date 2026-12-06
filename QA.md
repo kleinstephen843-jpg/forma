@@ -158,3 +158,5 @@ For the owner to hand to Mom. She uses FORMA like normal for one week on her own
 
 
 - 2026-12-06 (R2 recipes): oEmbed confirms a video exists and its title/channel but not its length or exact method; the video label therefore omits minutes. Old test assumed every Watch link was a search; relaxed to accept one verified video. Recipe sheet checked at 390px light, dark and 160% text: no sideways scroll, text readable.
+
+- 2026-12-06 (Lane A): tests/a2.mjs still looked for the old warning wording "These are AI estimates"; the app now says "These are estimates, not exact values." Test updated; app text unchanged (was failing before this run, not caused by W6-W8).

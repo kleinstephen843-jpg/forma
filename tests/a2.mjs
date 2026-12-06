@@ -23,7 +23,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   await p.getByRole('button', { name: 'Scan a meal photo' }).tap(); await p.waitForTimeout(500); await shot(p, 'a2-scan-pick');
   await p.locator('input[type=file]').nth(1).setInputFiles({ name: 'meal.png', mimeType: 'image/png', buffer: PNG }); await p.waitForTimeout(900);
   await p.getByRole('button', { name: /Analyze with AI/ }).tap(); await p.waitForTimeout(900); await shot(p, 'a2-scan-review');
-  ok(await p.getByText('These are AI estimates, not exact values.').count() === 1, 'honest-AI warning shown');
+  ok(await p.getByText('These are estimates, not exact values.').count() === 1, 'honest-AI warning shown');
   ok(await p.getByText('Chicken and rice bowl').count() >= 1, 'meal title shown');
   await p.locator('.portion-grid').first().getByRole('button', { name: '1.5×' }).tap(); await p.waitForTimeout(200);
   ok(/≈\s*300/.test(await p.locator('.card:has(b:has-text("Estimated total"))').innerText()) || /≈\s*(3|4)\d\d/.test(await p.locator('body').innerText()), 'total follows portion');
