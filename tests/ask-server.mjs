@@ -19,7 +19,7 @@ const cat = { exercises: [{ id: 'e1', name: 'Chair squat' }], recipes: [{ id: 'b
   ok(r.status === 200 && /chair squat/i.test(r.body.answer), 'answer returned');
   ok(JSON.stringify(r.body.links) === JSON.stringify([{ type: 'exercise', id: 'e1' }]), 'only real ids of the right type survive: ' + JSON.stringify(r.body.links));
   ok(/not medical advice/.test(r.body.disclaimer) && r.body.asksLeftToday === 14, 'disclaimer and count');
-  const body = aiCalls.at(-1); ok(body.model === 'claude-haiku-5-5' && body.max_tokens <= 500, 'cheap model and capped tokens');
+  const body = aiCalls.at(-1); ok(body.model === 'claude-haiku-5-5' && body.max_tokens <= 2000 && body.thinking?.type === 'disabled', 'cheap model and capped tokens');
   ok(!JSON.stringify(body).includes('sk-') && !JSON.stringify(body).includes(tok), 'token never sent to the AI');
 }
 { // safety: fixed answers, AI never called

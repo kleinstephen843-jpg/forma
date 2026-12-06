@@ -26,7 +26,7 @@ const TXT = 'two eggs, toast with butter and a coffee with milk';
   ok(r.body.items[1].match === '', 'invented id dropped');
   const c = r.body.items[2]; ok(c.calories === 0 && c.fat_g === 300 && c.confidence === 'medium', 'numbers clamped, bad confidence fixed');
   ok(r.body.describesLeftToday === 19, 'count left');
-  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 900, 'cheap model, capped tokens');
+  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 2000 && b.thinking?.type === 'disabled', 'cheap model, capped tokens');
   ok(!JSON.stringify(b).includes(tok), 'token never sent to the AI');
 }
 { // not food

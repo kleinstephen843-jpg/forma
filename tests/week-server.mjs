@@ -21,7 +21,7 @@ const tw = [{ id: 'rest:2026-12-09', label: 'Make Wednesday a rest day' }, { id:
   ok(aiCalls.length === 0, 'AI never called without access or with a bad week');
   const r = await h.call('/week', { token: tok, week: week(), tweaks: tw });
   ok(r.status === 200 && /rhythm/.test(r.body.note) && r.body.tweak === 'rest:2026-12-09' && r.body.cached === false, 'note and a real tweak id: ' + JSON.stringify(r.body));
-  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 400 && !JSON.stringify(b).includes(tok), 'cheap model, capped, token never sent');
+  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 2000 && b.thinking?.type === 'disabled' && !JSON.stringify(b).includes(tok), 'cheap model, capped, token never sent');
   const again = await h.call('/week', { token: tok, week: week(), tweaks: tw });
   ok(again.body.cached === true && again.body.note === r.body.note && aiCalls.length === 1, 'second ask for the same week is free (cached, one AI call)');
 }

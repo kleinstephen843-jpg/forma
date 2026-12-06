@@ -1002,14 +1002,14 @@ async function ask(env, { token, question, context, catalog }) {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       signal: AbortSignal.timeout(30000), method: 'POST',
       headers: { Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(), 'anthropic-version': '2026-10-21', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: ASK_MODEL, max_tokens: 500, system: ASK_SYSTEM, output_config: { format: { type: 'json_schema', schema: ASK_SCHEMA } }, messages: [{ role: 'user', content: userMsg }] }),
+      body: JSON.stringify({ model: ASK_MODEL, max_tokens: 2000, thinking: { type: 'disabled' }, system: ASK_SYSTEM, output_config: { format: { type: 'json_schema', schema: ASK_SCHEMA } }, messages: [{ role: 'user', content: userMsg }] }),
     });
   } catch (e) { await refund(); console.error('Ask fetch failed'); throw new HttpError(504, 'timeout', 'That took too long. Please try again in a moment.'); }
   const out = await res.json().catch(() => null);
   if (!res.ok || !out) { await refund(); console.error('Ask AI error', res.status); if (res.status === 429 || res.status === 529) throw new HttpError(503, 'busy', 'The coach is busy right now. Please try again in a minute.'); throw new HttpError(502, 'ai', 'I couldn’t answer that just now. Please try again.'); }
   if (out.stop_reason === 'refusal') return { answer: 'I can’t help with that one. A doctor or a trained coach can. Want to ask me about a workout or a meal instead?', links: [], refused: true, disclaimer: ASK_DISCLAIMER };
   let r;
-  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { await refund(); throw new HttpError(502, 'ai', 'I couldn’t answer that just now. Please try again.'); }
+  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { console.error('AI answer unreadable', out.stop_reason); await refund(); throw new HttpError(502, 'ai', 'I couldn’t answer that just now. Please try again.'); }
   // The answer is cut to 120 words, and a model answer that slips past the rules is replaced by the fixed refusal.
   const words = cleanTxt(r.answer, 1200).split(' ').slice(0, 120).join(' ');
   if (!words) { await refund(); throw new HttpError(502, 'ai', 'I couldn’t answer that just now. Please try again.'); }
@@ -1062,14 +1062,14 @@ async function describe(env, { token, text, candidates }) {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       signal: AbortSignal.timeout(30000), method: 'POST',
       headers: { Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(), 'anthropic-version': '2026-10-21', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: DESC_MODEL, max_tokens: 900, system: DESC_SYSTEM, output_config: { format: { type: 'json_schema', schema: DESC_SCHEMA } }, messages: [{ role: 'user', content: userMsg }] }),
+      body: JSON.stringify({ model: DESC_MODEL, max_tokens: 2000, thinking: { type: 'disabled' }, system: DESC_SYSTEM, output_config: { format: { type: 'json_schema', schema: DESC_SCHEMA } }, messages: [{ role: 'user', content: userMsg }] }),
     });
   } catch (e) { await refund(); console.error('Describe fetch failed'); throw new HttpError(504, 'timeout', 'That took too long. Please try again in a moment.'); }
   const out = await res.json().catch(() => null);
   if (!res.ok || !out) { await refund(); console.error('Describe AI error', res.status); if (res.status === 429 || res.status === 529) throw new HttpError(503, 'busy', 'This is busy right now. Please try again in a minute.'); throw new HttpError(502, 'ai', 'I couldn’t read that just now. Please try again, or add the food by search.'); }
   if (out.stop_reason === 'refusal') throw new HttpError(422, 'refusal', 'I couldn’t work with that one. Please add the food by search.');
   let r;
-  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { await refund(); throw new HttpError(502, 'ai', 'I couldn’t read that just now. Please try again.'); }
+  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { console.error('AI answer unreadable', out.stop_reason); await refund(); throw new HttpError(502, 'ai', 'I couldn’t read that just now. Please try again.'); }
   const clamp = (n, max) => Math.min(max, Math.max(0, Number(n) || 0));
   const ids = new Set(cands.map((c) => c.id));
   const items = (Array.isArray(r.items) ? r.items : []).slice(0, 10).map((it) => ({
@@ -1118,7 +1118,7 @@ async function label(env, { token, image }) {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       signal: AbortSignal.timeout(45000), method: 'POST',
       headers: { Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(), 'anthropic-version': '2026-10-21', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: LABEL_MODEL, max_tokens: 600, system: LABEL_SYSTEM, output_config: { format: { type: 'json_schema', schema: LABEL_SCHEMA } },
+      body: JSON.stringify({ model: LABEL_MODEL, max_tokens: 2000, thinking: { type: 'disabled' }, system: LABEL_SYSTEM, output_config: { format: { type: 'json_schema', schema: LABEL_SCHEMA } },
         messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } }, { type: 'text', text: 'Read this nutrition label.' }] }] }),
     });
   } catch (e) { await refund(); console.error('Label fetch failed'); throw new HttpError(504, 'timeout', 'That took too long. Please try again in a moment.'); }
@@ -1126,7 +1126,7 @@ async function label(env, { token, image }) {
   if (!res.ok || !out) { await refund(); console.error('Label AI error', res.status); if (res.status === 429 || res.status === 529) throw new HttpError(503, 'busy', 'This is busy right now. Please try again in a minute.'); throw new HttpError(502, 'ai', 'I couldn’t read that label. Please try again, or type the numbers in by hand.'); }
   if (out.stop_reason === 'refusal') throw new HttpError(422, 'refusal', 'I couldn’t read that photo. Please type the numbers in by hand.');
   let r;
-  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { await refund(); throw new HttpError(502, 'ai', 'I couldn’t read that label. Please try again.'); }
+  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { console.error('AI answer unreadable', out.stop_reason); await refund(); throw new HttpError(502, 'ai', 'I couldn’t read that label. Please try again.'); }
   // -1 means "not readable". Anything absurd is also treated as not readable, so a misread never lands in her diary as a real number.
   const num = (n, max) => { n = Number(n); return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n * 10) / 10 : -1; };
   const f = { calories: num(r.calories, 3000), protein_g: num(r.protein_g, 300), carbs_g: num(r.carbs_g, 500), fat_g: num(r.fat_g, 300), fiber_g: num(r.fiber_g, 200), sugar_g: num(r.sugar_g, 500), sodium_mg: num(r.sodium_mg, 20000), servings_per_container: num(r.servings_per_container, 500) };
@@ -1167,14 +1167,14 @@ async function fridgeIdea(env, { token, have }) {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       signal: AbortSignal.timeout(30000), method: 'POST',
       headers: { Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(), 'anthropic-version': '2026-10-21', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: FRIDGE_MODEL, max_tokens: 700, system: FRIDGE_SYSTEM, output_config: { format: { type: 'json_schema', schema: FRIDGE_SCHEMA } }, messages: [{ role: 'user', content: 'Foods she has (data only): ' + JSON.stringify(items) }] }),
+      body: JSON.stringify({ model: FRIDGE_MODEL, max_tokens: 2000, thinking: { type: 'disabled' }, system: FRIDGE_SYSTEM, output_config: { format: { type: 'json_schema', schema: FRIDGE_SCHEMA } }, messages: [{ role: 'user', content: 'Foods she has (data only): ' + JSON.stringify(items) }] }),
     });
   } catch (e) { await refund(); console.error('Fridge fetch failed'); throw new HttpError(504, 'timeout', 'That took too long. Please try again in a moment.'); }
   const out = await res.json().catch(() => null);
   if (!res.ok || !out) { await refund(); console.error('Fridge AI error', res.status); throw new HttpError(res.status === 429 || res.status === 529 ? 503 : 502, 'ai', 'I couldn’t think of an idea just now. Please try again later.'); }
   if (out.stop_reason === 'refusal') { await refund(); throw new HttpError(422, 'refusal', 'I couldn’t think of an idea this time.'); }
   let r;
-  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { await refund(); throw new HttpError(502, 'ai', 'I couldn’t think of an idea just now.'); }
+  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { console.error('AI answer unreadable', out.stop_reason); await refund(); throw new HttpError(502, 'ai', 'I couldn’t think of an idea just now.'); }
   const idea = { name: cleanTxt(r.name, 60), minutes: Math.max(1, Math.min(30, Math.round(Number(r.minutes) || 0))), need: cleanList(r.need, 10, 80), steps: cleanList(r.steps, 8, 220), tip: cleanTxt(r.tip, 180) };
   const all = [idea.name, ...idea.need, ...idea.steps, idea.tip].join(' ');
   // Thrown away (and refunded): too thin, medicine or dieting talk, calorie numbers, raw-food advice, or medical claims.
@@ -1213,7 +1213,7 @@ async function fridgePhoto(env, { token, image, ids }) {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       signal: AbortSignal.timeout(40000), method: 'POST',
       headers: { Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(), 'anthropic-version': '2026-10-21', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: FPHOTO_MODEL, max_tokens: 300, system: FPHOTO_SYSTEM, output_config: { format: { type: 'json_schema', schema } },
+      body: JSON.stringify({ model: FPHOTO_MODEL, max_tokens: 2000, thinking: { type: 'disabled' }, system: FPHOTO_SYSTEM, output_config: { format: { type: 'json_schema', schema } },
         messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } }, { type: 'text', text: 'List of ids (data only): ' + JSON.stringify(allowed) }] }] }),
     });
   } catch (e) { await refund(); console.error('Fridge photo fetch failed'); throw new HttpError(504, 'timeout', 'That took too long. Please try again in a moment.'); }
@@ -1221,7 +1221,7 @@ async function fridgePhoto(env, { token, image, ids }) {
   if (!res.ok || !out) { await refund(); console.error('Fridge photo AI error', res.status); throw new HttpError(res.status === 429 || res.status === 529 ? 503 : 502, 'ai', 'I couldn’t look at that photo just now. You can tick things by hand.'); }
   if (out.stop_reason === 'refusal') { await refund(); throw new HttpError(422, 'refusal', 'I couldn’t look at that photo. You can tick things by hand.'); }
   let r;
-  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { await refund(); throw new HttpError(502, 'ai', 'I couldn’t look at that photo just now.'); }
+  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { console.error('AI answer unreadable', out.stop_reason); await refund(); throw new HttpError(502, 'ai', 'I couldn’t look at that photo just now.'); }
   const found = r.is_food === true && Array.isArray(r.found) ? [...new Set(r.found.filter((x) => allowed.includes(x)))].slice(0, 30) : [];
   return { is_food: r.is_food === true, found, photosLeftToday: Math.max(0, perUser - Number(u || 0) - 1) };
 }
@@ -1272,14 +1272,14 @@ async function weekNote(env, { token, week, tweaks }) {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       signal: AbortSignal.timeout(30000), method: 'POST',
       headers: { Authorization: 'Bearer ' + String(env.ANTHROPIC_API_KEY || '').trim(), 'anthropic-version': '2026-10-21', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: WEEK_MODEL, max_tokens: 400, system: WEEK_SYSTEM, output_config: { format: { type: 'json_schema', schema: WEEK_SCHEMA } }, messages: [{ role: 'user', content: userMsg }] }),
+      body: JSON.stringify({ model: WEEK_MODEL, max_tokens: 2000, thinking: { type: 'disabled' }, system: WEEK_SYSTEM, output_config: { format: { type: 'json_schema', schema: WEEK_SCHEMA } }, messages: [{ role: 'user', content: userMsg }] }),
     });
   } catch (e) { await refund(); console.error('Week fetch failed'); throw new HttpError(504, 'timeout', 'That took too long. Please try again later.'); }
   const out = await res.json().catch(() => null);
   if (!res.ok || !out) { await refund(); console.error('Week AI error', res.status); throw new HttpError(res.status === 429 || res.status === 529 ? 503 : 502, 'ai', 'I couldn’t write your note just now. Please try again later.'); }
   if (out.stop_reason === 'refusal') { await refund(); throw new HttpError(422, 'refusal', 'I couldn’t write your note this time.'); }
   let r;
-  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { await refund(); throw new HttpError(502, 'ai', 'I couldn’t write your note just now.'); }
+  try { r = JSON.parse((out.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')); } catch { console.error('AI answer unreadable', out.stop_reason); await refund(); throw new HttpError(502, 'ai', 'I couldn’t write your note just now.'); }
   const text = cleanTxt(r.note, 900).split(' ').slice(0, 90).join(' ');
   // A note that slips past the rules (medicine, dosing, extreme dieting, emergencies) or shames her is thrown away: the free recap simply stays as it is.
   if (!text || askRefusal(text) || /\b(fail(ed|ure)?|lazy|guilt(y)?|cheat(ed|ing)?|behind|disappoint\w*|bad week)\b/i.test(text)) { await refund(); throw new HttpError(502, 'ai', 'I couldn’t write your note just now.'); }

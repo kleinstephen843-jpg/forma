@@ -20,7 +20,7 @@ const IMG = 'data:image/jpeg;base64,' + Buffer.from('fake-jpeg-bytes-generated-i
   const r = await h.call('/label', { token: tok, image: IMG });
   ok(r.status === 200 && r.body.is_label && r.body.complete && r.body.calories === 160 && r.body.protein_g === 4 && r.body.serving === '1 bar (40 g)', 'numbers returned as printed: ' + JSON.stringify(r.body));
   ok(r.body.labelsLeftToday === 14, 'count left');
-  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 600, 'cheap model, capped tokens');
+  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 2000 && b.thinking?.type === 'disabled', 'cheap model, capped tokens');
   ok(/never guess|Do not estimate/i.test(b.system) && !JSON.stringify(b).includes(tok), 'prompt says read only, token never sent');
 }
 { // unreadable numbers stay unreadable (-1), absurd numbers are dropped, never guessed

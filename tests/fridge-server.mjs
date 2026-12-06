@@ -19,7 +19,7 @@ const tokenOf = async (h) => (await h.call('/redeem', { code: 'MOM-7K2Q-PLUM' })
   ok(aiCalls.length === 0, 'AI never called without access or valid items');
   const r = await h.call('/fridge', { token: tok, have: ['Eggs', 'spinach', 'x', 'rice!!'] });
   ok(r.status === 200 && r.body.idea.name === GOOD.name && r.body.idea.steps.length === 4 && r.body.ideasLeftToday === 5, 'idea returned: ' + JSON.stringify(r.body).slice(0, 160));
-  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 700 && !JSON.stringify(b).includes(tok), 'cheap model, capped, token never sent');
+  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 2000 && b.thinking?.type === 'disabled' && !JSON.stringify(b).includes(tok), 'cheap model, capped, token never sent');
   ok(/\["eggs","spinach"\]/.test(b.messages[0].content), 'only clean food words reach the model: ' + b.messages[0].content);
 }
 for (const [why, reply] of [

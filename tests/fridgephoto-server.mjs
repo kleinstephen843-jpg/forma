@@ -21,7 +21,7 @@ const tokenOf = async (h) => (await h.call('/redeem', { code: 'MOM-7K2Q-PLUM' })
   ok(aiCalls.length === 0, 'AI never called without access, a good photo and a good list');
   const r = await h.call('/fridgephoto', { token: tok, image: IMG, ids: IDS });
   ok(r.status === 200 && r.body.is_food && r.body.found.join() === 'eggs,milk' && r.body.photosLeftToday === 5, 'only known ids come back: ' + JSON.stringify(r.body));
-  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 300 && !JSON.stringify(b).includes(tok), 'cheap model, capped, token never sent');
+  const b = aiCalls.at(-1); ok(b.model === 'claude-haiku-5-5' && b.max_tokens <= 2000 && b.thinking?.type === 'disabled' && !JSON.stringify(b).includes(tok), 'cheap model, capped, token never sent');
   ok(JSON.stringify(b.output_config.format.schema).includes('"enum":["eggs","milk","cheese","rice","oats","beans"]'), 'the model can only answer from the list');
 }
 { aiReply = { is_food: false, found: ['eggs'] }; const h = mk(); const tok = await tokenOf(h); const r = await h.call('/fridgephoto', { token: tok, image: IMG, ids: IDS }); ok(r.status === 200 && r.body.found.length === 0, 'not food: nothing ticked'); }
