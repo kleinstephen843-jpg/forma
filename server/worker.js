@@ -46,7 +46,7 @@ async function ensureFirstYearCoupon(env) {
   });
   if (res.ok) return FIRST_YEAR_COUPON;
   await stripe(env, 'POST', '/coupons', {
-    id: FIRST_YEAR_COUPON, name: 'First year $64.99', amount_off: PLANS.year.introOff, currency: 'usd',
+    id: FIRST_YEAR_COUPON, name: 'First year offer (not used)', amount_off: PLANS.year.introOff, currency: 'usd',
     duration: 'repeating', duration_in_months: 12,
   });
   return FIRST_YEAR_COUPON;
@@ -698,7 +698,7 @@ async function eventStats(env, body) {
 }
 
 // ---------------------------------------------------------------- friend codes (off unless REFERRALS_ENABLED=true)
-// A paying member can make up to 3 one-time codes. Using a code marks it used; the free month itself is
+// A paying member can make up to 3 one-time codes. Using a code marks it used; the free time itself is
 // applied by you in Stripe (or in checkout once wired), so this only issues and validates codes.
 const referralsOn = (env) => String(env.REFERRALS_ENABLED || '').toLowerCase() === 'true';
 async function referralCreate(env, { token }) {

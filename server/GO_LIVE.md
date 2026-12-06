@@ -31,7 +31,7 @@ Until then the app says "Coming soon" and nobody can be charged. Tick each box i
 - [ ] Commit and push to `main`.
 
 ## E. Prove it with a real card (do this yourself, before anyone else)
-- [ ] On your own iPhone, start a trial with your own trial code (for example `LAUNCH`) on the **yearly** plan with a real card. Check it shows $65.98/year and 8 days free. Then try once with no code: it must charge $65.98 at checkout with no trial. **Redeploy the worker before turning `PURCHASES_OPEN` on**: an old worker would still give the old 30-day trial to everyone.
+- [ ] On your own iPhone, start a trial with your own trial code (for example `LAUNCH`) on the **yearly** plan with a real card. Check it shows $65.98/year and 8 days free. Then try once with no code: it must charge $65.98 at checkout with no trial. **Redeploy the worker before turning `PURCHASES_OPEN` on**: an old worker would still give the old, longer trial to everyone.
 - [ ] Come back to the app: Premium should unlock by itself (or tap "I've finished checkout").
 - [ ] Scan one meal. It works.
 - [ ] Profile → Premium → **Manage subscription**: it opens the portal.
