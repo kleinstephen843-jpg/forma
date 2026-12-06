@@ -17,7 +17,7 @@ import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, filterIdeas, FILTERS, SLOTS } from '../mealideas.js';
 import { RECIPES } from '../data/recipes.js';
-import { RecipeView } from './recipeview.js';
+import { RecipeView, MealArt, mealKind } from './recipeview.js';
 import { FridgeSheet } from './fridgeui.js';
 import { scanRange } from '../scantrust.js';
 import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
@@ -408,7 +408,8 @@ function MealIdeasSheet({ date, meal, onClose }) {
       <button class="btn secondary block" onClick=${() => { setQ(''); setTags([]); }}>Show all ${label.toLowerCase()} ideas</button></div>`}
     ${list.map((m) => html`<div class="card mt12" key=${m.id} data-idea=${m.id}>
       <div class="row between" style="align-items:flex-start;gap:10px">
-        <b style="font-size:1.0625rem">${m.name}</b>
+        <${MealArt} kind=${mealKind(m)} size=${48} />
+        <b class="grow" style="font-size:1.0625rem;min-width:0">${m.name}</b>
         <span style="text-align:right;white-space:nowrap"><b style="color:var(--protein-text)">${m.protein} g</b><div class="tiny">${m.calories} kcal</div></span>
       </div>
       ${q.trim() && m.slot !== slot ? html`<div class="tiny mt8">A ${slotName(m.slot).toLowerCase()} idea</div>` : null}

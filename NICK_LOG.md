@@ -2,6 +2,29 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-06 16:20 UTC - Run summary (hourly run, started 15:52 UTC)
+- **Finished and pushed:** R5 (8 new lunches), LB1 (the last cosmetic QA rows) and LB2 (meal pictures). Details in the three entries below.
+- **Checked:** screenshots at 390x844 in light, dark and 160% text for each; the quick tests plus the tests for everything touched. One test, `tests/swupdate.mjs`, fails on the cloud runner with or without these changes (blocked network address).
+- **Next run:** R6 (8 dinners), then LB3 (this week's meals planner) and LB4 (first-time walk-through).
+- **Needs a human:**
+  1. Run `node tools/check-videos.mjs` on a computer that can reach YouTube (two of the eight new video ids, l10 and l14, were confirmed from a copy stored in October, not live). A quick look at the 8 lunch videos would be good too; nobody has watched them.
+  2. The pop-up message now appears at the top of the screen instead of above the tab bar. Say if you would rather keep it at the bottom.
+  3. Two Lane B sessions pushed this hour (this scheduled run and the thread that swapped the b13/b16 videos). The rebase was clean in the end, but the brief says there should be only one.
+
+## 2026-12-06 16:19 UTC - LB2: a picture for every meal
+**Task:** LB2, a simple drawn picture for each kind of meal, on every meal idea card and at the top of every recipe.
+
+**What changed**
+- Eight small pictures drawn in code in the house colours (no photos, no image files): breakfast (toast and egg), lunch (sandwich), dinner (plate, fork and knife), snack (apple), soup (steaming bowl), bowl (grain bowl from above), oven tray meal, and salad or cold plate. Each sits in a round sage tile.
+- Meal idea cards show the picture beside the name (48 px). A recipe shows it at the top (64 px) with the kind in words, for example "Soup".
+- Fixed while testing: a recipe opened from a card far down the list used to open scrolled to its end. A recipe now always opens at its top (also when coming back from Cook mode).
+- The pictures live in `js/screens/recipeview.js`, not a new file, because the app shell is at its 90-file limit in `tests/size.mjs`.
+- New `tests/mealart.mjs` (light, dark, 160% text). `sw.js` VERSION forma-v177.
+
+**Checked:** looked at all 8 pictures in light and dark, the Lunch list and a recipe at 390x844 in light, dark and 160% text. `bash tests/run-fast.sh` with mealart, lunches, lb1, a11y, offline, fridgeui, mealsearch, recipesaved and recipeview printed FAST PASS.
+
+**Things to know:** saved meals and diary rows do not show the picture yet (only idea cards and recipes, as the task asked). After reading a recipe and going back, the list returns to its top rather than to the card she tapped; worth a small follow-up in LB4.
+
 ## 2026-12-06 16:15 UTC - LB1 finished (QA rows 2, 3, 7, 8 and 16)
 **Task:** the rest of LB1. LB1 is now checked off in `ROADMAP.md` and all five rows are marked fixed in `QA.md`.
 

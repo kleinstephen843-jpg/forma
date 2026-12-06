@@ -240,6 +240,9 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* QA row 16: at large text sizes a long sheet title must not grow into a 4-line header. It is still the biggest text on the sheet. */
 .sheet-head h2 { font-size: min(1.375rem, 26px); min-width: 0; overflow-wrap: anywhere; }
 
+/* Meal pictures (js/screens/recipeview.js): art in a round tile, like the emoji tiles. */
+.meal-art { flex: none; display: inline-grid; place-items: center; border-radius: 50%; background: var(--sage-soft); }
+
 /* ===== Toast ===== */
 .toast {
   /* QA rows 2 and 8: the message sits at the top, clear of cards, the tab bar and the main button, and taps pass through it. */
