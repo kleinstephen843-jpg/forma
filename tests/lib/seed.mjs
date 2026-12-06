@@ -21,8 +21,8 @@ export function richSeed(now = NOW) {
   s.water = { [d(0)]: 3, [d(1)]: 6 };
   return s;
 }
-export async function openApp(b, port, seed, { now = NOW, errs = [], width = 390, height = 844, dark = false } = {}) {
-  const ctx = await b.newContext({ viewport: { width, height }, userAgent: IOS_UA, hasTouch: true, isMobile: true, deviceScaleFactor: 2, serviceWorkers: 'block', colorScheme: dark ? 'dark' : 'light' });
+export async function openApp(b, port, seed, { now = NOW, errs = [], width = 390, height = 844, dark = false, scale = 2 } = {}) {
+  const ctx = await b.newContext({ viewport: { width, height }, userAgent: IOS_UA, hasTouch: true, isMobile: true, deviceScaleFactor: scale, serviceWorkers: 'block', colorScheme: dark ? 'dark' : 'light' });
   await ctx.clock.setFixedTime(now);
   await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, seed);
   // WebKit run: the sandbox answers the premium server with a page that has no CORS header, which WebKit logs as an error. Real server has CORS; answer it cleanly here.

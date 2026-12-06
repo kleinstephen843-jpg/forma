@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, twenty-fourth firing) — Phase 27: P2 App Store kit (P1 in progress)
+- **P2 done.** `tools/store-shots.mjs` makes the six Apple screenshots (1179x2556, light, made-up "Anna" data, local fake worker, zero console errors) into `launch/screenshots/` (2 MB). I looked at all six. `launch/APP_STORE.md` now has name, subtitle (30), keywords (89 bytes of 100), promo text, description, captions, privacy table matching `privacy.html`, age-rating draft, reviewer notes, and a "do not say" list. Apple page read 2026-12-06 (platform-version-information): promo 170, description 4000, keywords 100 bytes. Name/subtitle 30 limit, the privacy-details page and the age-rating page: not confirmed.
+- **Real bug found by the screenshots and fixed:** streak badges in Progress were empty circles; they now show the day count (`js/screens/progress.js`). sw.js v186. Tests: milestones, a3 pass.
+- **P1 part:** `tests/a3.mjs` now checks the Past workouts heading is on screen; `tests/run-all.sh` takes `PART/PARTS` (up to 4) and each part runs in a private copy of the repo with ports shifted by 1000 per part, so four parts ran at once. Each part took 5-7 minutes here (total about 7 minutes instead of 30+). 16 files failed once under that load; re-running them alone, see the next entry.
+- Owner items unchanged (redeploy worker, smoke, Apple enrolment, Mom's week). Next: finish P1, then H1 (Apple Health), then P3.
+
 ## Run — 2026-12-06 (UTC, improver, twenty-third firing) — Week 4 sweep: Apple re-check
 - Phase 26 is fully checked; no Lane A task left except [OWNER] ones, so I started the Week 4 launch-readiness sweep.
 - **Apple re-check (read 2026-12-06):** screenshot specifications (developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) and enrollment (developer.apple.com/support/enrollment/) still match `launch/IOS_PUBLISHING.md`: $99/yr, legal name as seller, 1179x2556 or 1206x2622 required set, Duo set required from April 2027 for iOS 27.1 SDK. No change needed. Guidelines page not re-read this run.

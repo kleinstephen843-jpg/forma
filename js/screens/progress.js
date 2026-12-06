@@ -358,6 +358,7 @@ function Badge({ m, on }) {
     <svg viewBox="-24 -24 48 48" width="64" height="64" aria-hidden="true">
       <circle r="22" style=${on ? null : 'fill:var(--track)'} fill=${on ? m.color : '#E8E3DA'} />
       <circle r="18" fill="none" stroke="#fff" stroke-opacity=${on ? 0.55 : 0.8} stroke-width="1.5" stroke-dasharray="3 3" />
+      ${m.id.startsWith('streak-') && html`<text y=${m.id.length > 9 ? 6 : 7} text-anchor="middle" font-size=${m.id.length > 9 ? 15 : 19} font-weight="700" font-family="inherit" fill=${on ? '#fff' : '#B9B2A6'}>${m.id.slice(7)}</text>`}
       ${m.id === 'ten-workouts' && html`<text y="7" text-anchor="middle" font-size="19" font-weight="700" font-family="inherit" fill=${on ? '#fff' : '#B9B2A6'}>10</text>`}
       <path d=${BADGE_ICON[m.id]} fill=${m.id === 'thirty-days' ? (on ? '#fff' : '#B9B2A6') : 'none'} stroke=${on ? '#fff' : '#B9B2A6'} stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
     </svg>

@@ -56,3 +56,91 @@ Source: Apple, "Set up offer codes", https://developer.apple.com/help/app-store-
 5. **Plugin: not confirmed.** The app calls `NativePurchases.presentCodeRedemptionSheet()` only if the plugin has it. If the plugin does not, the button never shows and people use the App Store route or the link above. Check on the Mac in January, and if needed add a tiny native call.
 6. After a code is used, the new subscription arrives like a restore. The worker already treats Apple's `OFFER_REDEEMED` notice as keeping Premium. Sandbox: Apple's sandbox codes are one-time-use, in batches of 10 to 10,000, and need iOS 16.3 or later.
 7. The app shows "Subscribe" and states the Apple charge today unless a code is redeemed. Prices do not change.
+
+---
+
+# The store listing kit (P2, written 2026-12-06)
+Everything below is a draft for the owner to paste into App Store Connect. **Purchases stay paused and no price is typed here**: if the listing mentions Premium, read the numbers from `js/config.js` (`PRICES`) on the day. No health claims, no "best" or "#1", no numbers we cannot prove.
+Sources (read 2026-12-06): Apple, "Platform version information" https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information : promotional text 170 characters, description 4,000 characters, keywords 100 **bytes**, each keyword longer than two characters, do not repeat the app or company name or use other apps' names. **Not confirmed on a page I could read:** the 30-character limit for name and subtitle (from memory; the checks below use 30). Screenshot sizes are in `IOS_PUBLISHING.md` (read 2026-12-06).
+
+## Screenshots (made by `node tools/store-shots.mjs`, 1179 x 2556, made-up demo data "Anna", light mode, no real person's data)
+They are in `launch/screenshots/` (about 2 MB). The images are plain app screens with no status bar; Apple's guideline is that screenshots show the app in use, so these are fine, but re-take them from the iPhone simulator on the Mac in January if a real status bar is wanted (**not confirmed** whether Apple asks for one). Re-run the tool after any design change.
+| File | Caption (short, plain) |
+|---|---|
+| `1-home.png` | Your day at a glance, with a streak that is easy to keep |
+| `2-build-workout.png` | Tap the body to build a workout |
+| `3-workout.png` | Every move shown step by step, at your pace |
+| `4-food-diary.png` | A food diary that adds up for you |
+| `5-recipe.png` | Easy meal ideas with clear steps |
+| `6-progress.png` | Badges and progress, just for you |
+Note for the owner: the diary shot shows the "AI estimate" tag on a scanned meal, which is the honest wording. The Premium scan itself is not shown as a feature claim.
+
+## App name, subtitle, keywords
+- **Name (max 30, not confirmed):** `FORMA: Fitness & Meals` (22 characters). Check it is free in App Store Connect first (names are first come, first served: **not confirmed**).
+- **Subtitle (max 30, not confirmed):** `Gentle workouts and easy meals` (30 characters). Alternative: `Workouts, meals, a daily streak` (31, too long: do not use).
+- **Keywords (max 100 bytes):** `workout,meal planner,food diary,calorie,protein,recipes,streak,home workout,walking,habit` (89 bytes; no app or company names; Apple adds the category and app name itself, so they are not repeated).
+- **Category:** Health & Fitness (primary), Food & Drink (secondary) (**not confirmed**: pick in App Store Connect).
+
+## Promotional text (max 170; can change without a new version)
+`Build a workout by tapping the body. Log meals in seconds. Keep a gentle daily streak. Free to start, with nothing hidden.` (123 characters)
+
+## Description (max 4,000)
+```
+FORMA is a calm fitness and nutrition app for people who want to feel better one small step at a time. No shouting, no shame, no fine print.
+
+BUILD A WORKOUT BY TAPPING THE BODY
+Tap the part of the body you want to work and pick from clear, simple exercises. Every move has a small animated demo, plain steps, a gentler version, and a short reason why it helps. Save your own workouts, plan your week, and see what you did.
+
+A FOOD DIARY THAT ADDS UP FOR YOU
+Search thousands of foods, scan a barcode, or save the meals you eat often. Your calories, protein, carbs and fat are tallied for the day. Water too.
+
+EASY MEAL IDEAS
+Simple recipes with the amounts, the steps one at a time, and a timer when a step needs one. Plan your week and get one shopping list.
+
+A STREAK THAT IS KIND
+Open FORMA each day to keep your streak. Miss a day and it simply starts again; your best is always kept.
+
+PROGRESS YOU CAN SEE
+Badges, weight and measurement history, and progress photos that stay on your phone.
+
+YOUR DATA IS YOURS
+Everything is saved on your phone. An account is optional and only used to back your data up and use FORMA on more than one device. No ads, and we never sell your information.
+
+FORMA PREMIUM (optional)
+Premium adds AI helpers: describe or photograph a meal to get an estimate, ask FORMA a question, and a written summary of your week. AI numbers are estimates, not exact. Everything else in FORMA stays free.
+
+FORMA gives general fitness and nutrition information, not medical advice. Talk to your doctor before starting a new exercise or eating plan.
+```
+(About 1,700 characters. Premium price and renewal wording is added from `PRICES` and Apple's required subscription text on the day; **not confirmed** which exact subscription disclosure lines Apple requires in the description: check Guideline 3.1.2 on the day.)
+
+## Privacy: the answers for Apple's "App Privacy" questions (must match `privacy.html`, dated December 1, 2026)
+Apple's privacy page asks what data is collected, whether it is linked to the person, and whether it is used to track. Source: https://developer.apple.com/app-store/app-privacy-details/ (**not read this run: confirm the category names on the day**). Draft answers, from `privacy.html` only:
+| Data | Collected? | Why | Linked to the person? | Tracking? |
+|---|---|---|---|---|
+| Email address | Only if she makes an account | Sign-in codes (no marketing email) | Yes | No |
+| Other user content (her backup: profile, diary, workouts, measurements, settings) | Only if she makes an account | Back up and use on more than one device | Yes | No |
+| Photos | The meal photo is sent for an AI estimate (Premium) and **not stored**; progress photos never leave the phone | Estimate a meal | Not stored | No |
+| Purchases (subscription status) | Yes, if she subscribes | Unlock Premium | Yes | No |
+| Device list name ("iPhone") and last-used date | Only with an account | Let her sign devices out | Yes | No |
+| Diagnostics (basic server logs kept briefly by Cloudflare) | Yes | Keep the service running | Not used to identify her | No |
+| Health data (Apple Health steps and workouts, once built, H1) | Read on the phone; only daily totals sync with an account | Show steps and activity | Yes if synced | No |
+Not collected: ads data, tracking identifiers, location, contacts, browsing history. **No tracking** and no third-party advertising. The AI provider (Anthropic) processes meal photos and typed questions under its own policy: say this in the review notes. Update this table whenever `privacy.html` changes.
+
+## Age rating (the questionnaire answers to give; not confirmed against Apple's current form)
+Source: https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings (**not read this run**). Likely answers: no violence, no sexual content, no profanity, no gambling, no horror, no contests, no unrestricted web access, no user-generated content shared with others, no medical or treatment information (FORMA gives general information, not advice), health and wellness topics: yes, in a general way (check the exact wording of that new question). Expected rating: 4+ (**not confirmed**; Apple computes it).
+
+## Notes for the reviewer (paste into "App Review Information")
+```
+FORMA works without an account. Open the app and tap through the short sign-up questions; nothing needs a password.
+To see Premium: Profile > Premium. In review, a free demo code is provided below. [OWNER: add a code here on the day. Never commit it.]
+Where things are:
+- Delete account: Profile > Account > Delete account (an email code confirms it is the owner; it erases the backup and the Premium link).
+- Restore purchases: Profile > Premium > Restore purchases.
+- AI food estimates (Premium): the photo is sent to an AI provider and not stored; the app labels every AI number "AI estimate" and says these are estimates, not exact values.
+- FORMA gives general fitness and nutrition information, not medical advice (stated in Profile and in the terms).
+- Apple Health (when released): read only; steps, active energy and workouts; the app explains this before asking permission.
+Contact: [OWNER: add email].
+```
+
+## Do not say (checked list)
+"Best", "#1", "lose X pounds", "cure", "treat", "doctor-approved", "clinically proven", any health or weight-loss result, any star rating or user count we cannot prove, any comparison with a named app, and any price typed by hand.
