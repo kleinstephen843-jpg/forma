@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, twenty-eighth firing) — P7 again, Q1 done
+- Phases 26-28 were all checked, so I did P7 again: re-score unchanged from the last entry (8 / 7.5 / 8 / 8 / 9; still no real stranger). Wrote Phase 29 (Q1-Q4).
+- **Q1 done.** QA W10: Premium card (with "Coming soon") was the third thing on Profile. Moved Premium and Ask FORMA below Settings. New `tests/profileorder.mjs` (Settings above Premium; light, dark, 160%; zero console errors) passes; `premiumui`, `premiummentions`, `size` pass. sw.js VERSION forma-v198. Looked at the 160% screenshot: fine. WebKit not installed here.
+- **Next:** Q2 (workout player and recipe cook in the first-week test). Owner items: none.
+
 ## Run — 2026-12-06 (UTC, improver, twenty-seventh firing) — N3b done, N3 done
 - **N3b done.** Root cause of `offline.mjs` and `swupdate.mjs` never showing the tab bar in a private network: the test filter in `tests/lib/offline-net.cjs` treated `forma.localhost` (used so the service worker registers) as an outside host and answered it with a 503 `{}`, so the page itself was blank. It now lets `*.localhost` through and maps it to loopback with Chromium's `--host-resolver-rules` (no resolver exists in a private network). `a2`, `accountsafetyui` and `freescansui` were not broken, only slow (each passes alone in a private network). No app code or sw.js changed.
 - **Proof, two full runs in a row** (`bash tests/run-parts.sh`, 3 parts on 4 CPUs): run 1 **149 of 149 passed, 1185 s**; run 2 **149 of 149 passed, 1187 s**. Slowest part about 20 minutes, so the cloud job needs a long timeout for a full run; each part is still under 8 minutes only for parts 1 and 3 (part 2 takes 1187 s: next run may want 4 parts). WebKit not run (not installed). N3 checked off.

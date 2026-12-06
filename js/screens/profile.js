@@ -60,9 +60,6 @@ export function Profile({ params = {} }) {
 
     <${AccountPanel} />
 
-    <div class="section-title" id="premium"><h2>Premium</h2></div>
-    <${PremiumPanel} />
-    <${AskCard} />
 
     <div class="section-title"><h2>Settings</h2></div>
     <div class="card" style="padding:4px 16px">
@@ -97,6 +94,9 @@ export function Profile({ params = {} }) {
       <div class="list-item"><span class="grow small">Experience</span><span class="u-ink2 small">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
     </div>
 
+    <div class="section-title" id="premium"><h2>Premium</h2></div>
+    <${PremiumPanel} />
+    <${AskCard} />
     <button class="u-danger btn ghost block mt24" onClick=${() => setSheet('reset')}>Erase all data</button>
     <p class="tiny center"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of service</a></p>
     <p class="tiny center">FORMA · v1.1 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
