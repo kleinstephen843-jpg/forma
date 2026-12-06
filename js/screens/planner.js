@@ -12,6 +12,7 @@ import { repeatPlanFromPlanTab } from '../sundayplan.js';
 import { cleanNote, NOTE_MAX } from '../notes.js';
 import { ActivitySheet } from './activity.js';
 import { typeOf, activitiesOn } from '../activities.js';
+import { importedActivities, workoutLine } from '../healthcalc.js';
 
 export function Planner({ date: initial, highlight = [] }) {
   const s = useStore();
@@ -68,6 +69,9 @@ export function Planner({ date: initial, highlight = [] }) {
       ${activitiesOn(s, sel).map((a) => html`<button class="u-wl list-item act-row" onClick=${() => setActEdit(a.id)}>
         <span class="u-fs125 thumb peach">${typeOf(a.type).emoji}</span>
         <div class="grow"><b>${typeOf(a.type).label}</b><div class="tiny">${a.minutes} min${a.felt ? ' · ' + ({ easy: 'felt easy', good: 'felt just right', tough: 'felt tough' })[a.felt] : ''}</div></div><${Icon} name="right" size=${18} /></button>`)}
+      ${importedActivities(s).filter((w) => w.date === sel).map((w) => html`<div class="u-wl list-item act-row">
+        <span class="u-fs125 thumb peach">${({ run: '🏃', walk: '🚶', bike: '🚴', swim: '🏊', yoga: '🧘', dance: '💃' })[w.kind] || '✨'}</span>
+        <div class="grow"><b>${workoutLine(w, s.profile.units)}</b><div class="tiny">From Apple Health</div></div></div>`)}
       ${!selDone.length && html`<h3 class="mt8">${selRoutine ? selRoutine.name : 'Rest day'}</h3>
         <div class="small">${selRoutine ? `${selRoutine.exercises.length} exercises${override ? ' · just this day' : ' · weekly'}` : 'No workout planned'}</div>`}
       <label class="u-mb0 field mt12"><span>Plan for this day</span>

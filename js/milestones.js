@@ -1,5 +1,6 @@
 // Milestones and badges: pure functions of the saved state. Nothing is stored except which badges she has already celebrated.
 import { MILESTONES as STREAK_DAYS } from './streak.js';
+import { healthDay, stepGoal } from './healthcalc.js';
 import { showedUpDates, dayTotals, parseYmd, calDays } from './calc.js';
 
 export const MILESTONES = [
@@ -10,6 +11,14 @@ export const MILESTONES = [
   { id: 'thirty-days', title: '30 days with FORMA', hint: 'Be here for 30 days.', color: '#5E9C88' },
   ...STREAK_DAYS.map((n, i) => ({ id: 'streak-' + n, title: n + '-day streak', hint: 'Open FORMA ' + n + ' days in a row.', color: ['#E3865E', '#E39A78', '#E2B357', '#D9884A', '#C9703E', '#B85F36', '#9E4F2E'][i] })),
 ];
+
+// Only shown once she has connected Apple Health (iPhone app), so the web app's "x of y" is unchanged.
+export const HEALTH_MILESTONES = [
+  { id: 'steps-5000', title: 'A 5,000-step day', hint: 'Walk 5,000 steps in a day.', color: '#5E9C88' },
+  { id: 'steps-10000', title: 'A 10,000-step day', hint: 'Walk 10,000 steps in a day.', color: '#4F7F6E' },
+  { id: 'steps-goal-week', title: 'A week at your step goal', hint: 'Reach your step goal 7 days in a row.', color: '#E2B357' },
+];
+export const milestonesFor = (state) => (state.health?.on ? [...MILESTONES, ...HEALTH_MILESTONES] : MILESTONES);
 
 /** True once any exercise was lifted heavier than an earlier workout's best for that exercise. */
 export function hasFirstPR(history = []) {
@@ -45,5 +54,13 @@ export function earnedMilestones(state, now = new Date()) {
   }
   const best = Math.max(0, +state.streak?.best || 0);
   for (const n of STREAK_DAYS) if (best >= n) out.add('streak-' + n);
+  if (state.health?.on) {
+    const days = Object.keys(state.health.days || {}).sort(); const goal = stepGoal(state);
+    const steps = (d) => healthDay(state, d).steps;
+    if (days.some((d) => steps(d) >= 5000)) out.add('steps-5000');
+    if (days.some((d) => steps(d) >= 10000)) out.add('steps-10000');
+    let run = 0, prev = null;
+    for (const d of days) { const ok = steps(d) >= goal; run = ok ? (prev && calDays(parseYmd(prev), parseYmd(d)) === 1 ? run + 1 : 1) : 0; prev = d; if (run >= 7) { out.add('steps-goal-week'); break; } }
+  }
   return out;
 }

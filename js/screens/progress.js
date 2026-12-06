@@ -15,7 +15,8 @@ import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { queuePhotoDelete } from '../photosync.js';
 import { account } from '../account.js';
 import { shrinkImage } from '../ai.js';
-import { MILESTONES, earnedMilestones } from '../milestones.js';
+import { StepsWeek } from './healthui.js';
+import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
@@ -61,7 +62,7 @@ export function Progress({ params = {} }) {
 
   const earned = memoFor(s, 'earned', () => earnedMilestones(s));
   const seen = s.settings.badgesSeen || [];
-  const fresh = MILESTONES.filter((m) => earned.has(m.id) && !seen.includes(m.id));
+  const fresh = milestonesFor(s).filter((m) => earned.has(m.id) && !seen.includes(m.id));
   useEffect(() => {
     if (!fresh.length) return;
     confetti();
@@ -85,9 +86,9 @@ export function Progress({ params = {} }) {
     ${sheet === 'weekcard' && html`<${WeekCardSheet} s=${s} onClose=${() => setSheet(null)} />`}
 
     <!-- Badges -->
-    <div class="section-title"><h2>Your badges</h2><span class="tiny">${earned.size} of ${MILESTONES.length}</span></div>
+    <div class="section-title"><h2>Your badges</h2><span class="tiny">${earned.size} of ${milestonesFor(s).length}</span></div>
     <div class="badges">
-      ${MILESTONES.map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
+      ${milestonesFor(s).map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
     </div>
 
     <${SinceStarted} units=${units} />
@@ -119,6 +120,8 @@ export function Progress({ params = {} }) {
       <${BarChart} unit=" workouts" bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />
       <p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `Dashed line = your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts → Plan to see your target.'}</p>
     </div>
+
+    <${StepsWeek} s=${s} />
 
     <!-- Nutrition -->
     <div class="section-title"><h2>Calories</h2><span class="small">last 14 days</span></div>

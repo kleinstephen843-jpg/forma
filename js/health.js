@@ -4,6 +4,9 @@ import { HEALTH_OPEN } from './config.js';
 import { isNativeApp } from './iap.js';
 import { store } from './store.js';
 import { ymd, addDays } from './calc.js';
+import { stepGoal as goalOf, healthDay, kindOf, STEP_GOALS, DEFAULT_STEP_GOAL, importedActivities, workoutLine } from './healthcalc.js';
+export { healthDay, kindOf, STEP_GOALS, DEFAULT_STEP_GOAL, importedActivities, workoutLine };
+export const stepGoal = (s = store.get()) => goalOf(s);
 
 const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const devOn = () => { try { return local && localStorage.getItem('unfold:devHealth') === '1'; } catch { return false; } };
@@ -12,16 +15,6 @@ const plugin = () => window.Capacitor?.Plugins?.Health || null;
 export const healthAvailable = () => isNativeApp() && (HEALTH_OPEN || devOn()) && !!plugin();
 /** She has connected it. */
 export const healthConnected = (s = store.get()) => healthAvailable() && !!s.health?.on;
-export const STEP_GOALS = [3000, 4000, 5000, 6000, 7000, 8000, 10000, 12000];
-export const DEFAULT_STEP_GOAL = 5000;
-export const stepGoal = (s = store.get()) => { const g = +s.health?.goal; return g >= 3000 && g <= 12000 ? Math.round(g) : DEFAULT_STEP_GOAL; };
-export const healthDay = (s, date) => { const d = s.health?.days?.[date]; return { steps: Math.max(0, Math.round(+d?.steps || 0)), kcal: Math.max(0, Math.round(+d?.kcal || 0)) }; };
-
-const KINDS = [[/run|jog/i, 'run', 'Run'], [/walk|hik/i, 'walk', 'Walk'], [/cycl|bik/i, 'bike', 'Bike'], [/swim/i, 'swim', 'Swim'],
-  [/yoga|pilates|stretch|flexib|mind/i, 'yoga', 'Yoga or stretch class'], [/danc/i, 'dance', 'Dance']];
-/** Apple's workout name to one of our kinds. Anything unknown becomes "other" (never dropped). */
-export const kindOf = (name) => { const k = KINDS.find((x) => x[0].test(String(name || ''))); return k ? { id: k[1], label: k[2] } : { id: 'other', label: 'Workout' }; };
-
 const iso = (d) => d.toISOString();
 const dayOf = (d) => ymd(d);
 
@@ -90,15 +83,3 @@ export const setStepGoal = (n) => store.update((st) => { st.health = { ...(st.he
 /** Show the "Connect Apple Health" card on Home. */
 export const showHealthCard = (s = store.get()) => healthAvailable() && !s.health?.on && !s.health?.hidden;
 
-/** Imported workouts that she has not already logged by hand (same day, same kind, within 30 minutes of when she logged it). */
-export function importedActivities(s) {
-  const mine = s.activities || [];
-  return (s.health?.workouts || []).filter((w) => !mine.some((a) => a.date === w.date && (a.type === w.kind) && Math.abs((a.startedAt || 0) - w.startedAt) <= 30 * 60 * 1000));
-}
-/** "Run · 3.1 miles · 32 min · 290 cal" in her units. */
-export function workoutLine(w, units) {
-  const parts = [(KINDS.find((x) => x[1] === w.kind) || [0, 0, 'Workout'])[2]];
-  if (w.meters) parts.push(units === 'metric' ? (w.meters / 1000).toFixed(1) + ' km' : (w.meters / 1609.344).toFixed(1) + ' miles');
-  parts.push(w.minutes + ' min'); if (w.kcal) parts.push(w.kcal + ' cal');
-  return parts.join(' · ');
-}

@@ -212,6 +212,7 @@ export function activeWeeksStreak(state, now = new Date()) {
   return n;
 }
 
+import { healthDay, importedActivities } from './healthcalc.js';
 // ---------- weekly recap (shown on Home early in the week) ----------
 /** Recap of the Mon-Sun week before `now`. Returns null when she did nothing that week. */
 export function weeklyRecap(state, now = new Date()) {
@@ -247,7 +248,10 @@ export function weeklyRecap(state, now = new Date()) {
   else if (proteinDays < 3 && days.some((d) => state.diary?.[d])) tip = 'A little protein at each meal helps. Eggs, yogurt or beans are easy ideas.';
   else if (hist.length >= 3) tip = 'Lovely rhythm. Keep this week just as friendly.';
   else tip = 'Keep it gentle this week. One more workout than last time is a great goal.';
-  return { weekStart: a, workouts: hist.length, minutes, activities: acts.length, activityMinutes: acts.reduce((n, x) => n + x.minutes, 0), proteinDays, waterDays, showed, wins, tip };
+  const steps = days.reduce((n, d) => n + healthDay(state, d).steps, 0);
+  const imp = importedActivities(state).filter((w) => inWeek(w.date));
+  const runs = imp.filter((w) => w.kind === 'run').length;
+  return { weekStart: a, steps, runs, importedWorkouts: imp.length, workouts: hist.length, minutes, activities: acts.length, activityMinutes: acts.reduce((n, x) => n + x.minutes, 0), proteinDays, waterDays, showed, wins, tip };
 }
 
 // ---------- "Look how far you've come" ----------

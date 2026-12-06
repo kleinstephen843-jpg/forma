@@ -333,6 +333,7 @@ function Recap({ s }) {
     <div class="mt8">
       ${r.workouts ? line('💪', `${r.workouts} ${r.workouts === 1 ? 'workout' : 'workouts'}${r.minutes ? `, ${r.minutes} minutes moving` : ''}`) : line('💪', 'A rest week for workouts, and that is okay')}
       ${r.activities > 0 && line('🚶', `${r.activities} ${r.activities === 1 ? 'walk or activity' : 'walks and activities'}, ${r.activityMinutes} minutes`)}
+      ${r.steps >= 1000 ? line('👟', `${r.steps.toLocaleString()} steps${r.runs ? ` and ${r.runs} ${r.runs === 1 ? 'run' : 'runs'}` : ''}`) : null}
       ${r.proteinDays ? line('🥚', `Protein goal reached on ${r.proteinDays} ${r.proteinDays === 1 ? 'day' : 'days'}`) : null}
       ${r.waterDays ? line('💧', `Water logged on ${r.waterDays} ${r.waterDays === 1 ? 'day' : 'days'}`) : null}
       ${r.wins.slice(0, 2).map((w) => line('⭐', `${w.name} up ${weightOut(w.gainKg, units)} ${wUnit(units)}!`))}

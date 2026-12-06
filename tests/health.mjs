@@ -87,6 +87,20 @@ for (const mode of ['web', 'off']) {
   const r = await phone('err'); await r.p.locator('#health-card button', { hasText: 'Connect' }).click(); await r.p.waitForTimeout(600);
   ok(await r.p.locator('#health-card').count() === 1, 'plugin error: card stays so she can try again'); await r.ctx.close();
 }
+// 3b. Progress: steps for 7 days and the average; web shows none
+{
+  const { ctx, p } = await phone('on', { connected: true }); await p.waitForTimeout(600);
+  await p.click('.tabbar >> text=Progress'); await p.waitForTimeout(600);
+  const t = await p.locator('#steps-week').count(); ok(t === 1, 'Progress has the Steps section');
+  const card = p.locator('#steps-week + .card'); const txt = await card.innerText();
+  ok(/5,906 a day/.test(txt), 'average of 4,812 and 7,000 = 5,906: ' + txt.replace(/\n/g, ' ').slice(0, 60));
+  await card.scrollIntoViewIfNeeded(); if (OUT) await p.screenshot({ path: OUT + '/health-progress.png' });
+  ok(await p.getByText('A 5,000-step day').count() >= 1, 'step badges listed when connected');
+  await noSideways(p, 'progress');
+  await ctx.close();
+  const w = await phone('web'); await w.p.click('.tabbar >> text=Progress'); await w.p.waitForTimeout(500);
+  ok(await w.p.locator('#steps-week').count() === 0 && await w.p.getByText('A 5,000-step day').count() === 0, 'web: no Steps section, no step badges'); await w.ctx.close();
+}
 // 4. looks: dark and 160% text, already connected
 for (const [dark, scale] of [[true, 1], [false, 1.6]]) {
   const { ctx, p } = await phone('on', { dark, scale, connected: true }); await p.waitForTimeout(500);

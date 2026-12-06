@@ -3,6 +3,7 @@ import { html, useState } from '../lib.js';
 import { useStore } from '../store.js';
 import { toast, Sheet } from '../ui.js';
 import { healthAvailable, healthConnected, showHealthCard, connectHealth, hideHealthCard, disconnectHealth, setStepGoal, stepGoal, healthDay, STEP_GOALS } from '../health.js';
+import { addDays, ymd, DOW, parseYmd } from '../calc.js';
 import { useToday } from '../today.js';
 
 /** One calm card, once, on Home. */
@@ -50,4 +51,18 @@ export function HealthProfile({ Row }) {
         <button class="btn ghost block mt16" style="min-height:52px" id="health-off" onClick=${() => { disconnectHealth(); setOpen(false); toast('Apple Health is disconnected. You can also turn it off in Settings, Health.'); }}>Disconnect Apple Health</button>`
       : html`<button class="btn block mt16" style="min-height:52px" id="health-on" onClick=${async () => { const r = await connectHealth(); if (r !== 'connected') toast(r === 'denied' ? 'Apple Health access was not allowed.' : 'Apple Health could not be reached.'); else setOpen(false); }}>Connect Apple Health</button>`}
     </${Sheet}>`}`;
+}
+
+/** Progress: steps for the last 7 days and the weekly average. */
+export function StepsWeek({ s }) {
+  if (!healthConnected(s)) return null;
+  const now = new Date(); const days = Array.from({ length: 7 }, (_, i) => ymd(addDays(now, i - 6)));
+  const rows = days.map((d) => ({ d, n: healthDay(s, d).steps })); const goal = stepGoal(s);
+  const have = rows.filter((r) => r.n > 0); const avg = have.length ? Math.round(have.reduce((a, r) => a + r.n, 0) / have.length) : 0;
+  const top = Math.max(goal, ...rows.map((r) => r.n));
+  return html`<div class="section-title" id="steps-week"><h2>Steps</h2><span class="small">last 7 days</span></div>
+    <div class="card"><div class="row between"><b>${avg.toLocaleString()} a day</b><span class="small">Goal ${goal.toLocaleString()}</span></div>
+      <div class="row mt12" style="gap:6px;align-items:flex-end;height:90px">${rows.map((r) => html`<div class="col grow" style="align-items:center;justify-content:flex-end;height:100%" aria-label=${DOW[parseYmd(r.d).getDay()] + ': ' + r.n.toLocaleString() + ' steps'}>
+        <div style=${`width:100%;border-radius:6px;min-height:3px;height:${Math.round(r.n / top * 100)}%;background:${r.n >= goal ? 'var(--sage)' : 'var(--peach)'}`}></div>
+        <span class="tiny" style="margin-top:4px">${DOW[parseYmd(r.d).getDay()][0]}</span></div>`)}</div></div>`;
 }
