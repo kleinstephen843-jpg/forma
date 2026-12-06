@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-06 (UTC, improver, thirteenth firing, third task) — Phase 23 R1b
+- 'How to make it' now works from a meal in the diary and from a saved meal that came from a meal idea (items and saved meals store `ideaId`). Looked at the Meals list at 390x844: first version had a cryptic chef icon squeezed beside the name, replaced by a labelled 48px link under the row.
+- tests/recipesaved.mjs (light and dark, real UI) passes; run-fast pass; sw v146. Offline video cache split off as R1c (no video files exist yet).
+
 ## Run — 2026-12-06 (UTC, improver, thirteenth firing, second task) — Phase 22 B4
 - server/PHOTOS_SYNC.md (R2 choice, price read from Cloudflare's page 2026-12-06, limits, privacy, 5-minute switch-on steps). server/worker.js: /photos/list|put|get|delete, per-account paths, JPEG/PNG/WebP only, 450 KB / 120 photos / 40 MB limits, wipe on account delete, `photos` in /auth/config. js/photosync.js + account.js: quiet upload/download after each sync, deletion queue. Off unless PHOTOS bucket + PHOTOS_ENABLED=true. **NEEDS MANUAL WORKER REDEPLOY** (and the R2 steps) to switch on.
 - Tests: tests/photos-server.mjs (real worker, fake R2: off by default, cross-account, path tricks, limits, wipe) and tests/syncphotos.mjs (two phones, upload, download on a new phone, delete, switch off) pass; run-fast pass. sw v145. Full suite started in background; see below if it finished.

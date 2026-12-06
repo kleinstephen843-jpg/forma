@@ -194,6 +194,7 @@ function SaveMealSheet({ items, meal, onClose }) {
     store.update((st) => {
       st.savedMeals ||= [];
       st.savedMeals.unshift({ id: uid(), name: cleanText(name, 40, `My ${label.toLowerCase()}`), createdAt: Date.now(),
+        ...(items.length && items.every((i) => i.ideaId && i.ideaId === items[0].ideaId) ? { ideaId: items[0].ideaId } : {}),
         items: items.map(({ name, serving, qty, base, source, estimated, portion }) => ({ name, serving, qty, base, source: source === 'ai-photo' ? 'saved-meal' : source, estimated, portion })) });
     });
     toast('Meal saved — find it under Add food → Meals'); onClose();
@@ -210,6 +211,8 @@ function SaveMealSheet({ items, meal, onClose }) {
 function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSave }) {
   const tot = sumItems(items);
   const prevTot = sumItems(prevItems);
+  const [recipe, setRecipe] = useState(null);
+  const ideas = [...new Set(items.map((it) => it.ideaId).filter(Boolean))].filter((id) => RECIPES[id] && MEAL_IDEAS.some((m) => m.id === id));
   return html`<div class="card mt12">
     <div class="row">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
@@ -224,6 +227,8 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
           <div class="tiny">${it.qty !== 1 ? `${it.qty} × ` : ''}${it.serving}${it.source === 'ai-photo' ? ' · ' : ''}${it.source === 'ai-photo' && html`<span class="tag peach" style="font-size:10.5px;padding:1px 6px">AI estimate</span>`}</div></div>
         <span style="font-weight:600">${r0(it.calories)}</span>
       </button>`)}</div>`}
+    ${ideas.map((id) => html`<button class="btn secondary block mt8" style="min-height:48px" aria-label=${'How to make ' + MEAL_IDEAS.find((m) => m.id === id).name} onClick=${() => setRecipe(id)}>👩‍🍳 How to make it</button>`)}
+    ${recipe && html`<${RecipeSheet} ideaId=${recipe} onClose=${() => setRecipe(null)} />`}
     ${items.length > 0 && html`<button class="link mt8" onClick=${onSave}>☆ Save as a meal</button>`}
     ${!items.length && prevItems.length > 0 && html`<button class="btn secondary sm block mt12" onClick=${onCopyPrev}>
       <${Icon} name="copy" size=${16} /> Same as yesterday (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}, ${r0(prevTot.calories)} kcal)</button>`}
@@ -245,6 +250,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   const [picked, setPicked] = useState(null);
   const [barcode, setBarcode] = useState(false);
   const [editMine, setEditMine] = useState(null);
+  const [recipeFor, setRecipeFor] = useState(null);
   const [showAllMine, setShowAllMine] = useState(false);
   const mine = q ? matchMyFoods(s.myFoods || [], q) : [];
   const results = [...mine.map((f) => ({ ...f, source: 'my-food', mine: true })), ...searchFoods(q).filter((f) => !mine.some((m) => m.name === f.name && m.serving === f.serving))];
@@ -275,16 +281,18 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     </button>
     <div class="mt16"><${Seg} value=${mode} onChange=${setMode} options=${[{ id: 'search', label: 'Search' }, { id: 'meals', label: 'Meals' }, { id: 'recent', label: 'Recent' }, { id: 'manual', label: 'Manual' }]} /></div>
 
+    ${recipeFor && html`<${RecipeSheet} ideaId=${recipeFor} onClose=${() => setRecipeFor(null)} />`}
     ${mode === 'meals' && html`<div class="card mt12" style="padding:4px 14px">
       ${!(s.savedMeals || []).length && html`<${Empty} emoji="⭐" action="Search for a food" onAction=${() => setMode('search')}>Save a meal you eat often (tap “Save as a meal” under any meal in your diary) and add it here in one tap.<//>`}
       ${(s.savedMeals || []).map((sm) => {
         const kcal = sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0);
         return html`<div class="list-item">
-          <button class="u-tl grow" onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
+          <button class="u-tl grow" onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion, ...(sm.ideaId ? { ideaId: sm.ideaId } : {}) }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
             <div class="u-fw5">${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''} · ${r0(kcal)} kcal</div></button>
           <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => store.update((st) => { st.savedMeals = st.savedMeals.filter((x) => x.id !== sm.id); })}><${Icon} name="trash" size=${18} /></button>
-          <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}><${Icon} name="plus" size=${18} /></button>
-        </div>`;
+          <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion, ...(sm.ideaId ? { ideaId: sm.ideaId } : {}) }))); toast(`${sm.name} added to ${label}`); onClose(); }}><${Icon} name="plus" size=${18} /></button>
+        </div>
+        ${sm.ideaId && RECIPES[sm.ideaId] && html`<button class="link" style="min-height:48px" aria-label=${'How to make ' + sm.name} onClick=${() => setRecipeFor(sm.ideaId)}>👩‍🍳 How to make it</button>`}`;
       })}
     </div>`}
 
@@ -300,7 +308,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
             <button class="fab-add" aria-label=${'Log ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}><${Icon} name="plus" size=${18} /></button></div>`)}
           ${s.myFoods.length > 5 && html`<button class="u-mh48 link" onClick=${() => setShowAllMine(!showAllMine)}>${showAllMine ? 'Show fewer' : `Show all ${s.myFoods.length}`}</button>`}`}
         ${!q && (s.savedMeals || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="saved-title">Your saved meals</div>
-          ${s.savedMeals.slice(0, 3).map((sm) => html`<button class="u-wl list-item" aria-label=${'Add saved meal ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
+          ${s.savedMeals.slice(0, 3).map((sm) => html`<button class="u-wl list-item" aria-label=${'Add saved meal ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion, ...(sm.ideaId ? { ideaId: sm.ideaId } : {}) }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
             <div class="grow"><div class="u-fw5">⭐ ${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}</div></div>
             <b>${r0(sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0))}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
         ${!q && !s.recentFoods.length && html`<${Empty} art="bowl">Type to search ${'100+'} common foods.<//>`}
@@ -331,6 +339,12 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
 
 // ---------- Meal ideas ----------
 const MEAL_IDEAS = buildMealIdeas(FOODS);
+/** "How to make it" for a meal that was saved or logged from a meal idea. */
+function RecipeSheet({ ideaId, onClose }) {
+  const m = MEAL_IDEAS.find((x) => x.id === ideaId);
+  if (!m || !RECIPES[ideaId]) return null;
+  return html`<${Sheet} title=${m.name} onClose=${onClose}><${RecipeView} meal=${m} /></${Sheet}>`;
+}
 function MealIdeasSheet({ date, meal, onClose }) {
   const s = useStore();
   const [slot, setSlot] = useState(meal);
@@ -339,11 +353,11 @@ function MealIdeasSheet({ date, meal, onClose }) {
   const label = MEALS.find((x) => x.id === slot).label;
   const saved = (m) => (s.savedMeals || []).some((x) => x.name === m.name);
   function add(m) {
-    addItems(date, slot, m.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'meal-idea' })));
+    addItems(date, slot, m.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'meal-idea', ideaId: m.id })));
     toast(`${m.name} added to ${label}`); onClose();
   }
   function save(m) {
-    store.update((st) => { st.savedMeals ||= []; st.savedMeals.unshift({ id: uid(), name: m.name, createdAt: Date.now(), items: m.items.map((it) => ({ ...it, source: 'meal-idea' })) }); });
+    store.update((st) => { st.savedMeals ||= []; st.savedMeals.unshift({ id: uid(), name: m.name, ideaId: m.id, createdAt: Date.now(), items: m.items.map((it) => ({ ...it, source: 'meal-idea' })) }); });
     toast('Saved. Find it under Add food, then Meals');
   }
   // "How to make it": the same sheet turns into a step-by-step recipe with a Back button.
