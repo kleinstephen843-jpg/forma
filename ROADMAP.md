@@ -729,3 +729,10 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - [x] BB1. (done 2026-12-07; QA L14: the Home "Back up your progress" card wraps so the button sits under the text at 320 px and 160%; `tests/bb.mjs`; sw.js v227) Fix the Home backup card one-syllable-per-line problem.
 - [x] BB2. (done 2026-12-07; QA L20: the two Premium price boxes stack in one column when narrow, `tests/bb.mjs`) Fix the Premium price boxes at 320 px and 160% text.
 - [x] BB3. (done 2026-12-07; `tests/smoke.mjs` About-row wait made steadier, QA L12) Fix the smoke wobble.
+
+## Phase 39: Account sheets and a fresh look (Lane A; written 2026-12-07 by the eleventh P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
+> Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
+- [x] CC1. (done 2026-12-07; `tests/a11y.mjs` now also walks the Premium page and the Profile Premium/account area: every button named, headings in order, no mystery taps; no problems found, no app change) QA A6, Lane A part: screen-reader sweep of the Premium page and Profile account area.
+- [ ] CC2. QA A6 rest: the sign-in sheet ("Sign in or create account", "Check your email") and the Delete account confirm, with accounts switched on (the fake worker from `tests/premiumui.mjs`): names, headings, focus in and back out. Fix Lane A problems.
+- [ ] CC3. Run the account and Premium tests (`premiumui`, `accountui`, `a11y`, `bb`, `w22`) in WebKit (`npx playwright install webkit` first if missing) since sw.js moved to v232; fix Lane A differences.
+

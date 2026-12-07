@@ -1330,3 +1330,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **V2:** WebKit can be installed in the cloud job (`npx playwright install webkit`, then `npx playwright install-deps webkit`, about 2 minutes). `bash tests/run-webkit.sh tests/bigtext.mjs tests/sheets160.mjs`: WEBKIT ALL PASS, no differences, no fixes needed. No app change, no sw.js bump.
 - **Next:** Phase 33 is checked; run P7 under a new Phase 34. LB5 (full WebKit run) is Lane B's. Owner items: none.
 - **Extra (same run):** also ran smoke, bigtext2, premiumui and strangerweek in WebKit: all pass. Not run: the full WebKit suite (LB5, Lane B) and the full Chromium suite.
+
+## Run — 2026-12-07 (UTC ~13:40, improver) — P7 re-score, CC1 done
+- **P7 re-score (no new real-user evidence; code and tests only):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8** (last full suite AA1 passed; Lane B changed much since, sw.js v232); 4 Looks **8**; 5 First two minutes **9**. New Phase 39 (CC1-CC3).
+- **CC1:** `tests/a11y.mjs` now walks the Premium page and the Profile Premium/account area: passes, nothing to fix, no app change, no sw.js bump. N6 in QA.md was stale (`size.mjs` passes). Not run: WebKit, full suite. Next: CC2 (sign-in sheet with accounts on). Owner items: none.

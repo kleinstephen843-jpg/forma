@@ -95,6 +95,9 @@ const SCREENS = [
   ['Meal ideas', async (p) => { await tab(p, 'Nutrition'); await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(900); }],
   ['Recipe', async (p) => { await planner(p); await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(400); await p.locator('[data-pick="d10"]').tap(); await p.waitForTimeout(400); await p.locator('[data-planned="d10"] .plan-recipe').tap(); await p.locator('#recipe-view').waitFor({ timeout: 15000 }); await p.waitForTimeout(300); }],
   ['Planner', planner],
+  // QA A6 (Lane A): the Premium page and the account sheet.
+  ['Premium page', async (p) => { await tab(p, 'Nutrition'); await p.getByRole('button', { name: 'Scan a meal photo' }).tap(); await p.waitForTimeout(700); }],
+  ['Profile: Premium and account', async (p) => { await tab(p, 'Profile'); await p.evaluate(() => document.querySelectorAll('.card h2').forEach((h) => /Premium|Account/.test(h.textContent) && h.scrollIntoView())); await p.waitForTimeout(300); }],
   ['Planner: pick a meal', async (p) => { await planner(p); await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(500); }],
 ];
 for (const [name, open] of SCREENS) {
