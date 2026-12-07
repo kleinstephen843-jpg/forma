@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~15:30, improver, EE3)
+- **EE3 done.** Redrew four cartoon demos in `js/demo_poses.js`: Dumbbell Row (near knee and far hand on the bench), Side Lunge and Band Pull-Apart (front view, band stretching wide), Clamshell (zoomed in, wider top-knee opening). Looked at frame sheets for each. `tests/preload.mjs`, `c3`, `beginnerhome`, `size` and the fast list pass. sw v242. Chromium only; WebKit not run.
+- **Next:** EE4 (P7 re-score, Phase 42). Owner items: none. Full suite not run this run.
+
 ## Run — 2026-12-07 (UTC ~14:30, improver, EE2b)
 - **EE2b done.** Remade the six store screenshots with `tools/store-shots.mjs` (Progress now says "Weeks in a row"; diary starts at the top). New `tools/store-captions.mjs` makes a captioned set in `launch/screenshots-captioned/` (captions from APP_STORE.md, no claims). Both sets about 2 MB. Looked at the images. Test `tests/storeshots.mjs`. No app change.
 - **Next:** EE3 (demo poses L7-L10), then P7. Owner items: none. Full suite not run this run.

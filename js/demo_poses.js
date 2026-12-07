@@ -131,11 +131,12 @@ export const DEMOS = {
     frames: pingpong({ ...sit, ua: 75, fa: 172 }, { ua: 166, fa: 172 }),
   },
   'band-pull-apart': {
-    name: 'Band pull-apart', cue: 'Arms straight, pull the band apart to your chest. Squeeze your back.', dur: 3400, scene: '',
-    band: (j) => { const a = j.near.arm[2], b = j.far.arm[2]; return [a, [a[0] + 2, a[1] + 7], [b[0] + 4, b[1] + 11], b]; },
-    frames: pingpong({ ...stand, hand: [128, 36], hand2: [131, 38], eb: -1 }, { hand: [112, 38], hand2: [106, 40], eb: -1 }),
+    name: 'Band pull-apart', cue: 'Arms straight, pull the band wide until your arms are out to the sides. Squeeze your back.', dur: 3400, scene: '',
+    // front view: arms at shoulder height, the band stretches wider
+    band: (j) => { const a = j.near.arm[2], b = j.far.arm[2]; return [a, [(a[0] + b[0]) / 2, a[1] + 2], b]; },
+    frames: pingpong({ ...stand, foot: undefined, foot2: undefined, th: -4, sn: -4, th2: 4, sn2: 4, ua: 22, fa: 26, ua2: -22, fa2: -26 }, { ua: 88, fa: 90, ua2: -88, fa2: -90 }),
   },
-  'face-pull': {
+    'face-pull': {
     name: 'Face pull', cue: 'Pull the rope toward your face, elbows high and wide.', dur: 3800, link: [178, 30],
     scene: '<circle cx="178" cy="30" r="5" fill="#B9AFA4"/><line x1="178" y1="35" x2="178" y2="112" stroke="#CFC6BB" stroke-width="4"/>',
     frames: pingpong({ ...stand, hand: [128, 32], hand2: [130, 33], eb: -1 }, { hand: [110, 24], hand2: [112, 25], eb: -1 }),
@@ -204,9 +205,10 @@ export const DEMOS = {
     frames: pingpong({ h: [80, 88], t: 188, foot: [140, 102], foot2: [143, 102], ft: 90, hand: [114, 62], hand2: [116, 63], eb: -1 }, { h: [80, 88], t: 176, hand: [100, 72], hand2: [102, 73], eb: -1 }),
   },
   'db-row': {
-    name: 'Dumbbell row', cue: 'Flat back. Pull the weight to your hip, elbow high.', dur: 3600, db: 'end', dbNear: true,
-    scene: bench(118, 158, 84),
-    frames: pingpong({ h: [90, 60], t: 112, foot: [84, 109], foot2: [96, 109], ft: 90, hand2: [137, 80], eb2: -1, ua: 0, fa: 0 }, { ua: 250, fa: 8 }),
+    name: 'Dumbbell row', cue: 'One hand and one knee on the bench. Flat back. Pull the weight to your hip, elbow high.', dur: 3600, db: 'end', dbNear: true,
+    scene: bench(78, 118, 70),
+    // near knee rests on the bench (thigh forward, shin along the bench); far foot on the floor; far hand on the bench
+    frames: pingpong({ h: [90, 60], t: 112, foot: undefined, th: 65, sn: 255, ft: 270, foot2: [88, 109], ft2: 90, hand2: [116, 67], eb2: -1, ua: 0, fa: 0 }, { ua: 250, fa: 8 }),
   },
   'assisted-pullup': {
     name: 'Assisted pull-up', cue: 'Pull your chin up to the bar. Lower slowly.', dur: 4200, vb: '0 -22 200 152',
@@ -237,8 +239,8 @@ export const DEMOS = {
     frames: pingpong({ h: [100, 83], S: [134, 74], tb: 1, hand: [138, 109], hand2: [138, 109], th: 0, sn: 270, th2: 0, sn2: 270, ft: 180 }, { th: 252, sn: 170, ft: 120 }),
   },
   clamshell: {
-    name: 'Clamshell', cue: 'Feet stay together. Open your top knee, then close.', dur: 3600, scene: mat(30, 175),
-    frames: pingpong({ h: [104, 103], t: 270, ua: 95, fa: 100, th: 90, sn: 282, th2: 90, sn2: 282, ft: 270, ft2: 270 }, { th: 125, sn: 313 }),
+    name: 'Clamshell', cue: 'Feet stay together. Open your top knee, then close.', dur: 3600, scene: mat(30, 175), vb: '40 58 126 82',
+    frames: pingpong({ h: [104, 103], t: 270, ua: 95, fa: 100, th: 90, sn: 282, th2: 90, sn2: 282, ft: 270, ft2: 270 }, { th2: 128, sn2: 316 }),
   },
 
   // ---------- LEGS ----------
@@ -294,9 +296,10 @@ export const DEMOS = {
   },
   'side-lunge': {
     name: 'Side lunge', cue: 'Step wide and sit back into one hip. Push back to the middle.', dur: 4200, scene: '',
-    frames: pingpong({ h: [100, 60], t: 180, foot: [92, 109], foot2: [108, 109], ft: 90, ua: 90, fa: 90, kb: 1, kb2: -1 }, { h: [78, 84], t: 160, tu: 168, foot: [64, 109], foot2: [118, 109], kb: 1, kb2: -1 }),
+    // front view: the right leg steps out to the side and bends, the left leg stays straight
+    frames: pingpong({ h: [100, 60], t: 180, foot: [95, 109], foot2: [105, 109], ft: 90, ft2: 90, ua: -6, fa: -4, ua2: 6, fa2: 4, kb: -1, kb2: 1 }, { h: [118, 84], t: 178, foot: [142, 109], foot2: [72, 109], kb: -1, kb2: 1 }),
   },
-  'kb-swing': {
+    'kb-swing': {
     name: 'Kettlebell swing', cue: 'Snap your hips forward to float the bell to chest height.', dur: 2800, db: 'end', dbNear: true, scene: '',
     frames: seq({ ...stand, ua: 0, fa: 0 }, [
       [0, { h: [80, 62], t: 112, tu: 112, ua: 40, fa: 40 }], [0.4, { h: [102, 60], t: 180, tu: 180, ua: 90, fa: 90 }],
