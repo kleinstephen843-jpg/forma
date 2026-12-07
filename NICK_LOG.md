@@ -2,6 +2,22 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 17:50 UTC - R15: eight air fryer meals, each with oven directions
+- **What is new in Meal ideas.** Four lunches and four dinners, each for one person. Typing "air fryer" in the Meal ideas search shows exactly these 8.
+  - Lunch: Air fryer salmon bites with rice and cucumber, Air fryer chicken strips with sweet potato wedges, Air fryer crispy chickpea salad with feta, Air fryer black bean quesadilla.
+  - Dinner: Air fryer chicken thighs with potatoes and green beans, Air fryer pork chop with sweet potato and broccoli, Air fryer lemon cod with asparagus and rice, Air fryer crispy tofu with broccoli and rice.
+- **No air fryer? Every recipe says what to do.** The last "Before you start" line of each one begins "No air fryer? Use the oven:" and gives the oven temperature, the tray lined with parchment paper, and the minutes. The first line reminds her that models differ, so check a minute or two early the first time.
+- **Honest numbers.** 361 to 585 calories and 26 to 46 g protein, built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card.
+- **Every recipe has:** exact amounts, what to cut before raw meat is touched, one action per step, the air fryer temperature and minutes, "one layer" in the basket, how to tell it is done, two common mistakes with the fix, three swaps, and how to keep leftovers.
+- **Safety lines:** chicken 165°F (74°C) with no pink; pork 145°F (63°C) and a 3 minute rest; salmon and cod 145°F (63°C) and flaking easily; wash hands after raw meat or fish. No health or weight claims.
+- **Videos:** one real YouTube video per meal, found by searching youtube.com and each id confirmed live with YouTube's own oEmbed address today (Simply Air Fryer, Flavored by Nikki, Team Bequette, Food Lovin' Family, Eating on a Dime, Everyday Family Cooking, Jojo Seufert, Toni Okamoto). Lengths could not be confirmed from here, so no minutes are shown. I could not watch them: the owner's session may want to glance at each (`node tools/check-videos.mjs` re-checks that they play).
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** the same file as the soups, `js/data/recipes-week.js` (now 43 KB of its 150 KB limit; recipe text is about 288 of 500 KB). No new file, and no app code changed, so the app-code allowance is untouched. The meals use the usual lunch and dinner pictures.
+- **Small things to know:** three are vegetarian (chickpea salad, quesadilla, tofu), so the Vegetarian filter now shows 13 dinners. None has the "Budget" tag.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-week.js`, `js/data/recipes-ideas.js`, `sw.js` (VERSION forma-v244), `tests/airfryer.mjs` (new), count updates in `tests/mealideas.mjs`, `lunches`, `dinners`, `dietstyle`, `mealart`, `mealplan`, and `README.md`, `FEATURES.md` (110 becomes 118), `ROADMAP.md`.
+- **Checked:** the pork chop recipe and the search list looked at in light mode, dark mode and 160% text at iPhone size. After the first look I shortened the "Before you start" box and moved the oven line to its end, because it read as a wall of text. `bash tests/run-fast.sh` with airfryer, soups, mediterranean, lunches, dinners, dietstyle, mealart, mealplan, recipelazy, budget, mealsearch and cooktwice: 77 of 77 passed and it printed **FAST PASS**.
+
 ## 2026-12-07 17:05 UTC - Run summary (scheduled run, started 16:32 UTC)
 - **Finished and pushed: R14, eight soups for the week, then one LB12 pass.** The app is at forma-v241 and now has 110 meal ideas (38 lunches, 40 dinners).
 - **Schedule check:** R15 and R16 are still unchecked, so the schedule stays hourly, as Nick decided. It changes to 3 runs a day when R16 is done.
