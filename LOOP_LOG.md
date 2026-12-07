@@ -1396,3 +1396,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-07 (UTC ~20:45, improver) — HH2
 - **HH2:** remade the six store screenshots into a scratch folder and looked at Home: the 12-day chip is unchanged; 5 of 6 images are byte-identical, only the workout demo frame differs (animation timing). Nothing remade, `launch/APP_STORE.md` date unchanged. No app change, no sw.js bump. Full suite (HH1/GG2) started in background, not finished yet. Next: HH1 once the suite finishes, then HH3. Owner items: none.
+- (UTC ~21:10) Full suite not finished: 22 of 190 files done after about 25 minutes on this slow cloud box, no failures among them. HH1, GG2 and FF2 stay open; HH3 waits for HH1. Owner items: none.
