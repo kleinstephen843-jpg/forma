@@ -102,13 +102,13 @@ export function Player() {
     ${(() => { const ln = lastNoteFor(s.history, a.routineId, a.name); return ln && html`<div class="u-ink2 small mt8" id="last-note">Last time you wrote: “${ln.text}”</div>`; })()}
     <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets} of ${totalSets} sets done</div>
 
-    <div class="row mt16" style="gap:14px" key=${a.idx}>
+    <div class="row mt16" style="gap:14px;flex-wrap:wrap" key=${a.idx}>
       ${hasDemo(ex.exId)
         ? html`<div style="width:140px;flex:none"><${ExerciseDemo} exId=${ex.exId} key=${ex.exId} small=${true} /></div>`
         : html`<div style="width:86px;flex:none;background:var(--art-bg);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
-      <div class="grow">
-        <h1 class="u-fs175">${ex.name}</h1>
-        <div class="small mt8">${ex.sets.length} sets × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
+      <div class="grow" style="flex:1 1 9.5rem;min-width:0">
+        <h1 class="u-fs175" style="overflow-wrap:break-word">${ex.name}</h1>
+        <div class="small mt8">${ex.sets.length} ${ex.sets.length === 1 ? 'set' : 'sets'} × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         ${s.settings.gentle && meta.gentle && html`<div class="u-ink2 small mt8"><b>Gentle:</b> ${meta.gentle.how}</div>`}
         <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="u-mh48 link" onClick=${() => setInfo(meta)}>How to do it ›</button>
@@ -311,7 +311,7 @@ function RestRing({ left, total }) {
       <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="#fff" stroke-width=${stroke} stroke-linecap="round"
         stroke-dasharray=${c} stroke-dashoffset=${c * (1 - pct)} style="transition:stroke-dashoffset .5s linear" />
     </svg>
-    <div class="ring-label"><div style="font-family:var(--serif);font-size:4rem;font-variant-numeric:tabular-nums">${fmtClock(Math.min(total, Math.ceil(left)))}</div></div>
+    <div class="ring-label"><div style="font-family:var(--serif);font-size:min(4rem,${Math.round(size * 0.3)}px);font-variant-numeric:tabular-nums">${fmtClock(Math.min(total, Math.ceil(left)))}</div></div>
   </div>`;
 }
 

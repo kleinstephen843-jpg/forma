@@ -4,7 +4,8 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 - Wrote Phase 37 (AA1-AA3) after the ninth P7 re-score (unchanged 8 / 7.5 / 8 / 8 / 9).
 - **AA2 done.** New `tests/emptystates.mjs`; real finds at 320 px: "Your progress" split mid-word, "Last 7 days" in five lines. Fixed with wrapping headers in `css/app.css`; looked at screenshots (light, dark, 160%/200%); passes. sw.js v223.
 - **AA1** (full suite in parts) started in the background; result below if it finished.
-- **Next:** AA3 (workout player on 320x568 at 160%). Owner items: none.
+- **AA3 done.** `tests/playersmall.mjs`: exercise name ran off the right edge at 320 px, "1 sets", rest clock bigger than its ring at 200%; fixed in `player.js`, looked at screenshots, passes in Chromium and WebKit. sw.js v224.
+- **Next:** P7 again once AA1 reports. Owner items: none.
 
 ## Run — 2026-12-07 (UTC ~08:00, improver, X3 follow-up)
 - **a3 and swupdate rechecked alone in WebKit** (WebKit reinstalled in this box). `a3`: heading at y=-0.3 px, check now allows -1 px, passes in WebKit and Chromium fast list. `swupdate`: update toast never appears in Playwright WebKit (service-worker limit, like `offline`); skipped in the full WebKit list, noted in QA.md X3. Test-only change, sw.js unchanged (v222).
