@@ -121,3 +121,21 @@ export const TAGS = {
   s1: 'quick nocook veg df vegan', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan df', s5: 'quick veg onepan df vegan', s6: 'quick nocook veg',
   s7: 'quick nocook veg', s8: 'quick nocook', s9: 'quick nocook fish', s10: 'veg onepan df vegan', s11: 'quick nocook veg', s12: 'quick nocook veg', s13: 'quick nocook veg', s14: 'quick veg onepan',
 };
+
+// R12: how long each recipe takes, so a meal card can say "How to make it · 15 min" without fetching the long recipe text
+// (js/data/recipes.js and its two parts load the first time Meal ideas or a recipe is opened; see loadRecipes in js/screens/recipeview.js).
+// A meal has a recipe exactly when it has a time here. tests/recipelazy.mjs fails if this ever differs from the recipes themselves.
+export const RECIPE_TIME = {
+  b1: '2 min, no cooking', b2: '8 min', b3: '5 min', b4: '2 min, no cooking', b5: '15 min', b6: '3 min', b7: '10 min', b8: '3 min, no cooking', b9: '5 min tonight, no cooking',
+  b10: '30 min (makes breakfast for 2 days)', b11: '20 min', b12: '12 min', b13: '8 min', b14: '15 min', b15: '5 min', b16: '12 min', b17: '10 min', b18: '15 min', l1: '15 min',
+  l2: '5 min, no cooking', l3: '3 min, no cooking', l4: '5 min', l5: '20 min (or 5 with ready-boiled eggs)', l6: '20 min (5 with ready-cooked quinoa)', l7: '5 min, no cooking',
+  l8: '3 min, no cooking', l9: '25 min', l10: '10 min, no cooking', l11: '10 min, no cooking', l12: '15 min', l13: '10 min', l14: '12 min', l15: '10 min, no cooking',
+  l16: '20 min', l17: '15 min', l18: '20 min', l19: '8 min', l20: '20 min', l21: '15 min', l22: '10 min, no cooking', l23: '10 min, no cooking', l24: '10 min, no cooking',
+  l25: '8 min, no cooking', l26: '12 min', l27: '5 min, no cooking', l28: '10 min', l29: '10 min', l30: '15 min', d1: '25 min', d2: '30 min', d3: '20 min',
+  d4: '12 min (10 more to thaw frozen shrimp)', d5: '25 min', d6: '15 min', d7: '20 min', d8: '35 min', d9: '45 min', d10: '35 min', d11: '20 min',
+  d12: '15 min, then 4 hours in the slow cooker', d13: '25 min', d14: '25 min', d15: '30 min', d16: '20 min', d17: '20 min', d18: '20 min', d19: '25 min', d20: '15 min',
+  d21: '15 min', d22: '30 min', d23: '15 min', d24: '20 min', d25: '45 min', d26: '15 min', d27: '35 min', d28: '40 min', d29: '40 min', d30: '30 min', d31: '35 min',
+  d32: '45 min', s1: '2 min, no cooking', s2: '1 min, no cooking', s3: '1 min, no cooking', s4: '15 min (make extra for the week)', s5: '3 min', s6: '1 min, no cooking',
+  s7: '3 min, no cooking', s8: '5 min, no cooking', s9: '10 min, no cooking', s10: '35 min', s11: '5 min, no cooking', s12: '5 min, no cooking', s13: '10 min, no cooking',
+  s14: '6 min',
+};

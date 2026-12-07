@@ -2,6 +2,17 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 02:00 UTC - Phase 23 R12: recipes load only when she opens them
+**Task:** the long recipe text (all 94 recipes, about 220 KB) used to arrive together with the food diary. Now it arrives the first time she opens Meal ideas or taps "How to make it".
+- **What she sees:** nothing new when it works. Meal cards still say "How to make it · 15 min" straight away (a short list of times stays with the diary). The recipe text is fetched quietly while she browses Meal ideas, so a recipe still opens at once.
+- **If the phone has no signal and the recipes were never saved:** instead of a blank sheet she reads "The recipe did not load. Check your connection, then try again." with a "Try again" button and "Back to meal ideas". Looked at in light, dark and 160% text.
+- **Offline still works:** the recipe files stay in the app's offline list, so after the first visit they open without a connection, as before.
+- **No stored data changed.** Nothing was renamed or reshaped.
+- Files: `js/screens/recipeview.js`, `js/screens/nutrition.js`, `js/screens/fridgeui.js`, `js/screens/askui.js`, `js/coach.js`, `js/data/recipes-ideas.js`, `tests/recipelazy.mjs` (new), `tests/recipecheck.mjs`, `tests/size.mjs`, `ROADMAP.md`, `sw.js` VERSION forma-v207.
+- **Checked:** the new test proves the diary opens without the recipe files, Meal ideas fetches them, a recipe opens from a diary meal, and a failed fetch recovers with "Try again" without touching the diary. `tests/recipecheck.mjs` now fails if a card's time ever differs from its recipe. `bash tests/run-fast.sh` with 13 named tests (the recipe view, meal ideas, fridge, Ask, saved recipes, offline, first-load and size tests) printed FAST PASS.
+- **NICK, ONE DECISION NEEDED:** the recipe text allowance in `tests/size.mjs` is still 250 KB and 223 KB is used. One more batch of 8 recipes (about 18 KB) fits; the batch after that does not. Now that recipes no longer slow down the first screen, is it OK to raise the allowance to 500 KB (room for about 120 more recipes)? I have not raised it. Until you say, the next run adds R13 (Mediterranean) and then recipe batches stop.
+- **Also worth knowing:** the app-code allowance (715 KB) is now completely full, to the byte. Any new feature has to make room first or load on demand.
+
 ## 2026-12-07 01:12 UTC - Run summary (scheduled run, started 00:32 UTC)
 - **Finished and pushed:** R11 part 2 (the last unread lines of all 94 recipes) and LB4's W6 (protein shown twice on Home). Details in the two entries below. The app is at forma-v205 (Lane A pushed v204 in the same hour; one small clash in `QA.md`, settled by keeping both lanes' lines).
 - **R11 has ONE thing left and it needs a person:** run `node tools/check-videos.mjs` on a normal computer (the cloud runner is blocked from YouTube; tried again this run, every video came back "network error"). When it prints no dead videos, check R11 off in `ROADMAP.md`.

@@ -4,7 +4,7 @@ import { Icon, Sheet, Notice } from '../ui.js';
 import { fridgeCall, fridgePhotoCall } from '../premium.js';
 import { prepareScanPhoto } from '../ai.js';
 import { GROUPS, matchIdeas, wordFor } from '../fridge.js';
-import { RECIPES } from '../data/recipes.js';
+import { RECIPE_TIME } from '../data/recipes-ideas.js';
 
 export function FridgeSheet({ ideas, onOpen, onClose, onBack }) {
   const [ticked, setTicked] = useState([]);
@@ -14,7 +14,7 @@ export function FridgeSheet({ ideas, onOpen, onClose, onBack }) {
   const [looking, setLooking] = useState(false);
   const [seen, setSeen] = useState(null);   // null, or how many she can tick from the photo
   const camRef = useRef(), fileRef = useRef();
-  const matches = matchIdeas(ideas.filter((m) => RECIPES[m.id]), ticked);
+  const matches = matchIdeas(ideas.filter((m) => RECIPE_TIME[m.id]), ticked);
   const toggle = (id) => { setIdea(null); setErr(null); setTicked((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id])); };
   async function more() {
     if (busy || ticked.length < 2) return;
@@ -51,7 +51,7 @@ export function FridgeSheet({ ideas, onOpen, onClose, onBack }) {
     ${matches.length > 0 && html`<h3 class="mt16" style="margin-bottom:8px">Your recipes that fit</h3>
       ${matches.map((x) => html`<div class="card mt8 fridge-match"><b style="font-size:1.0625rem">${x.meal.name}</b>
         <div class="small mt8">${x.all ? 'You have everything.' : 'You would still need: ' + x.missing.join(', ') + '.'}</div>
-        <button class="btn secondary block mt12" style="min-height:48px" onClick=${() => onOpen(x.meal)}>👩‍🍳 How to make it · ${RECIPES[x.meal.id].time}</button></div>`)}`}
+        <button class="btn secondary block mt12" style="min-height:48px" onClick=${() => onOpen(x.meal)}>👩‍🍳 How to make it · ${RECIPE_TIME[x.meal.id]}</button></div>`)}`}
     ${ticked.length >= 2 && html`<button class="btn block mt16" id="fridge-more" style="min-height:48px" disabled=${busy} onClick=${more}>${busy ? 'Thinking of something…' : '✨ Give me a new idea'}</button>`}
     ${err && html`<${Notice} kind="info"><span role="alert">${err}</span></${Notice}>`}
     ${idea && html`<div class="card mt16" id="fridge-idea"><b style="font-size:1.0625rem">${idea.name}</b><div class="tiny mt8">⏱ about ${idea.minutes} minutes · a new idea written by FORMA</div>

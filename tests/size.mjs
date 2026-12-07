@@ -22,7 +22,13 @@ const pre = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(
 const first = pre.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0);
 console.log('first visit JS: ' + pre.length + ' files, ' + kb(first) + ' KB');
 ok(first <= 290 * 1024, 'first-visit JavaScript (the preload list) under 290 KB');
-ok(recipes <= 250 * 1024, 'recipe text under 250 KB (about 130 full recipes; past that, load recipes on demand)');
+// R12 (2026-12-07): the long recipe text now loads on demand (first time Meal ideas or a recipe is opened). Only the short list rides along with the food diary.
+// The 250 KB allowance below is unchanged: raising it is Nick's call (asked in NICK_LOG.md, 2026-12-07).
+const ideasKb = fs.statSync(path.join(ROOT, 'js/data/recipes-ideas.js')).size;
+ok(ideasKb <= 40 * 1024, 'the short meal list that loads with the food diary under 40 KB (now ' + kb(ideasKb) + ' KB)');
+for (const f of ['js/screens/nutrition.js', 'js/screens/fridgeui.js', 'js/screens/askui.js', 'js/coach.js', 'js/mealideas.js', 'js/screens/home.js', 'js/app.js'])
+  ok(!/from\s+'[^']*data\/recipes(-deep|-more)?\.js'/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' does not pull in the long recipe text up front');
+ok(recipes <= 250 * 1024, 'recipe text under 250 KB (loads on demand since R12; not raised without Nick\'s say)');
 ok(sizes.every(([, s]) => s <= 150 * 1024), 'no single shell file over 150 KB');
 ok(shell.length <= 100, 'no more than 100 files in the shell');
 console.log(bad ? 'FAILED' : 'size ok'); process.exit(bad ? 1 : 0);

@@ -16,8 +16,8 @@ import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, filterIdeas, sortForDiet, FILTERS, SLOTS } from '../mealideas.js';
-import { RECIPES } from '../data/recipes.js';
-import { RecipeView, MealArt, mealKind } from './recipeview.js';
+import { RECIPE_TIME } from '../data/recipes-ideas.js';
+import { RecipeView, MealArt, mealKind, loadRecipes } from './recipeview.js';
 import { FridgeSheet } from './fridgeui.js';
 import { scanRange } from '../scantrust.js';
 import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
@@ -224,7 +224,7 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
   const tot = sumItems(items);
   const prevTot = sumItems(prevItems);
   const [recipe, setRecipe] = useState(null);
-  const ideas = [...new Set(items.map((it) => it.ideaId).filter(Boolean))].filter((id) => RECIPES[id] && MEAL_IDEAS.some((m) => m.id === id));
+  const ideas = [...new Set(items.map((it) => it.ideaId).filter(Boolean))].filter((id) => RECIPE_TIME[id] && MEAL_IDEAS.some((m) => m.id === id));
   return html`<div class="card mt12">
     <div class="row">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
@@ -322,7 +322,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
           <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => store.update((st) => { st.savedMeals = st.savedMeals.filter((x) => x.id !== sm.id); })}><${Icon} name="trash" size=${18} /></button>
           <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion, ...(sm.ideaId ? { ideaId: sm.ideaId } : {}) }))); toast(`${sm.name} added to ${label}`); onClose(); }}><${Icon} name="plus" size=${18} /></button>
         </div>
-        ${sm.ideaId && RECIPES[sm.ideaId] && html`<button class="link" style="min-height:48px" aria-label=${'How to make ' + sm.name} onClick=${() => setRecipeFor(sm.ideaId)}>👩‍🍳 How to make it</button>`}`;
+        ${sm.ideaId && RECIPE_TIME[sm.ideaId] && html`<button class="link" style="min-height:48px" aria-label=${'How to make ' + sm.name} onClick=${() => setRecipeFor(sm.ideaId)}>👩‍🍳 How to make it</button>`}`;
       })}
     </div>`}
 
@@ -390,7 +390,7 @@ const MEAL_IDEAS = buildMealIdeas(FOODS);
 /** "How to make it" for a meal that was saved or logged from a meal idea. */
 function RecipeSheet({ ideaId, onClose }) {
   const m = MEAL_IDEAS.find((x) => x.id === ideaId);
-  if (!m || !RECIPES[ideaId]) return null;
+  if (!m || !RECIPE_TIME[ideaId]) return null;
   return html`<${Sheet} title=${m.name} onClose=${onClose}><${RecipeView} meal=${m} /></${Sheet}>`;
 }
 function MealIdeasSheet({ date, meal, onClose }) {
@@ -400,6 +400,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   const [fridge, setFridge] = useState(false);
   const [q, setQ] = useState('');
   const [tags, setTags] = useState([]);
+  useEffect(() => { loadRecipes().catch(() => {}); }, []);
   const fit = sortForDiet(filterIdeas(MEAL_IDEAS, { slot, query: q, tags }), s.profile && s.profile.diet); const list = fit.list;
   const label = MEALS.find((x) => x.id === slot).label;
   const toggleTag = (t) => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);
@@ -415,7 +416,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   }
   if (fridge && !open) return html`<${FridgeSheet} ideas=${MEAL_IDEAS} onOpen=${(m) => setOpen(m)} onClose=${onClose} onBack=${() => setFridge(false)} />`;
   // "How to make it": the same sheet turns into a step-by-step recipe with a Back button.
-  if (open && RECIPES[open.id]) {
+  if (open && RECIPE_TIME[open.id]) {
     return html`<${Sheet} title=${open.name} onClose=${onClose}
         right=${html`<button class="icon-btn plain" aria-label="Back to meal ideas" onClick=${() => setOpen(null)}><${Icon} name="left" /></button>`}>
       <${RecipeView} meal=${open} label=${label} onAdd=${() => add(open)} onBack=${() => setOpen(null)} onOpen=${(id) => { const m = MEAL_IDEAS.find((x) => x.id === id); if (m) setOpen(m); }} />
@@ -444,7 +445,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
       ${q.trim() && m.slot !== slot ? html`<div class="tiny mt8">A ${slotName(m.slot).toLowerCase()} idea</div>` : null}
       <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>
       <div class="tiny mt8">${m.hint}</div>
-      ${RECIPES[m.id] && html`<button class="btn secondary block mt12" style="min-height:48px" aria-label=${'How to make ' + m.name} onClick=${() => setOpen(m)}>👩‍🍳 How to make it · ${RECIPES[m.id].time}</button>`}
+      ${RECIPE_TIME[m.id] && html`<button class="btn secondary block mt12" style="min-height:48px" aria-label=${'How to make ' + m.name} onClick=${() => setOpen(m)}>👩‍🍳 How to make it · ${RECIPE_TIME[m.id]}</button>`}
       <div class="row mt12" style="gap:10px">
         <button class="btn sm grow" onClick=${() => add(m)}>Add to ${label}</button>
         <button class="btn secondary sm" disabled=${saved(m)} aria-label=${'Save ' + m.name + ' to saved meals'} onClick=${() => save(m)}>${saved(m) ? '★ Saved' : '☆ Save'}</button>

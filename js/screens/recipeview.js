@@ -1,7 +1,9 @@
 // The "How to make it" view: ingredients, steps, tips, a Watch button, and Cook mode (one big step at a time).
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { Icon, Notice } from '../ui.js';
-import { RECIPES, recipeVideo, stepSeconds, shoppingText } from '../data/recipes.js';
+// R12: recipe text loads on first use.
+let R = null, recipesPending = null;
+export const loadRecipes = () => (recipesPending ||= import('../data/recipes.js').then((m) => (R = m), (e) => { recipesPending = null; throw e; }));
 import { keepAwake, chime, unlockAudio } from '../awake.js';
 
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -26,13 +28,13 @@ function Timer({ seconds }) {
 }
 
 function CookMode({ meal, onExit }) {
-  const r = RECIPES[meal.id]; const [i, setI] = useState(0);
+  const r = R.RECIPES[meal.id]; const [i, setI] = useState(0);
   useEffect(() => keepAwake(), []);
   const last = i === r.steps.length - 1;
   return html`<div id="cook-mode">
     <div class="row between"><span class="chip sm">Step ${i + 1} of ${r.steps.length}</span><button class="btn ghost sm" style="min-height:48px" onClick=${onExit}>Close Cook mode</button></div>
     <p id="cook-step" style="font-size:1.5rem;line-height:1.45;margin:20px 0 4px;font-weight:600">${r.steps[i]}</p>
-    <${Timer} seconds=${stepSeconds(r.steps[i])} />
+    <${Timer} seconds=${R.stepSeconds(r.steps[i])} />
     <div class="row mt16" style="gap:10px">
       <button class="btn secondary grow" style="min-height:56px" disabled=${i === 0} onClick=${() => setI(i - 1)}>Back</button>
       <button class="btn grow" style="min-height:56px" onClick=${() => (last ? onExit() : setI(i + 1))}>${last ? 'Done: enjoy!' : 'Next'}</button>
@@ -59,7 +61,7 @@ function TwiceNote({ t, onOpen }) {
 }
 
 function ShopButton({ meal }) {
-  const [note, setNote] = useState(''); const text = shoppingText(meal);
+  const [note, setNote] = useState(''); const text = R.shoppingText(meal);
   useEffect(() => { setNote(''); }, [meal.id]);
   if (!text) return null;
   const canShare = typeof navigator !== 'undefined' && !!navigator.share;
@@ -73,13 +75,23 @@ function ShopButton({ meal }) {
 }
 
 /** meal: a meal idea ({ id, name, protein, calories }). onOpen(id) opens another recipe (used by "Cook once, eat twice"). */
-export function RecipeView({ meal, label, onAdd, onBack, onOpen }) {
-  const r = RECIPES[meal.id]; const [cook, setCook] = useState(false); const [played, setPlayed] = useState(false);
+export function RecipeView(props) {
+  const [st, setSt] = useState(R ? 1 : 0);
+  const go = () => { setSt(0); loadRecipes().then(() => setSt(1), () => setSt(2)); };
+  useEffect(() => { if (!R) go(); }, []);
+  if (R) return html`<${RecipeBody} ...${props} />`;
+  if (st < 2) return html`<p class="small" id="recipe-wait" role="status" style="margin-top:0">Getting the recipe ready…</p>`;
+  return html`<p id="recipe-load-err" role="alert" style="margin-top:0">The recipe did not load. Check your connection, then try again.</p>
+    <button class="btn block" onClick=${go}>Try again</button>
+    ${props.onBack && html`<button class="btn ghost block mt8" onClick=${props.onBack}>Back to meal ideas</button>`}`;
+}
+function RecipeBody({ meal, label, onAdd, onBack, onOpen }) {
+  const r = R.RECIPES[meal.id]; const [cook, setCook] = useState(false); const [played, setPlayed] = useState(false);
   // A recipe always opens at its top, even when she tapped a card far down the Meal ideas list (the sheet keeps its scroll position otherwise).
   const topRef = useRef(null);
   useEffect(() => { const sh = topRef.current && topRef.current.closest && topRef.current.closest('.sheet'); if (sh) sh.scrollTop = 0; }, [meal.id, cook]);
   if (!r) return null;
-  const v = recipeVideo(meal);
+  const v = R.recipeVideo(meal);
   if (cook) return html`<${CookMode} meal=${meal} onExit=${() => setCook(false)} />`;
   const need = Array.isArray(r.amounts) && r.amounts.length ? r.amounts : r.need;
   return html`<div ref=${topRef}>

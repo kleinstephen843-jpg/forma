@@ -4,7 +4,7 @@ import { useStore } from '../store.js';
 import { Icon, Sheet, Notice } from '../ui.js';
 import { isPremium, askForma } from '../premium.js';
 import { byId } from '../data/exercises.js';
-import { RECIPES } from '../data/recipes.js';
+import { RECIPE_TIME } from '../data/recipes-ideas.js';
 import { programById } from '../library.js';
 import { STARTERS, DISCLAIMER, MAX_Q, pickCatalog, buildContext, loadChat, saveChat, clearChat, recipeIdeas } from '../coach.js';
 import { ExerciseSheet } from './workouts.js';
@@ -14,7 +14,7 @@ import { ProgramsSheet } from './programs.js';
 function LinkChips({ links, onOpen }) {
   const rows = (links || []).map((l) => {
     if (l.type === 'exercise' && byId[l.id]) return { ...l, label: byId[l.id].name, icon: '💪' };
-    if (l.type === 'recipe') { const m = recipeIdeas().find((x) => x.id === l.id); return m && RECIPES[l.id] ? { ...l, label: m.name, icon: '🍽️' } : null; }
+    if (l.type === 'recipe') { const m = recipeIdeas().find((x) => x.id === l.id); return m && RECIPE_TIME[l.id] ? { ...l, label: m.name, icon: '🍽️' } : null; }
     if (l.type === 'program' && programById[l.id]) return { ...l, label: programById[l.id].name, icon: '📚' };
     return null;
   }).filter(Boolean);

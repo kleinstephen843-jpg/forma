@@ -1,6 +1,6 @@
 // Phase 23 R11: every recipe is checked for the things a beginner trips on. Pure test (no browser), so it runs in tests/run-fast.sh every time.
 import { RECIPES } from '../js/data/recipes.js';
-import { IDEAS } from '../js/data/recipes-ideas.js';
+import { IDEAS, RECIPE_TIME } from '../js/data/recipes-ideas.js';
 import { FOODS } from '../js/data/foods.js';
 import { mealKind } from '../js/screens/recipeview.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
@@ -39,5 +39,8 @@ ok(/2 tablespoons/.test(amountOf(RECIPES.b4, 'almond')), 'b4: half a serving of 
 ok(RECIPES.l1.need.some((n) => /2 tablespoons vinaigrette/.test(n)) && RECIPES.l7.need.some((n) => /2 tablespoons vinaigrette/.test(n)), 'l1 and l7: the dressing is 2 tablespoons in both lists');
 ok(RECIPES.b6.need.some((n) => /2 tablespoons peanut butter/.test(n)), 'b6: 2 tablespoons of peanut butter in both lists');
 ok(/⅔ cup of water/.test(RECIPES.l6.steps.join(' ')), 'l6: a third of a cup of quinoa cooks in two-thirds of a cup of water');
+// R12: the short time list the meal cards use (so the long text can load on demand) must say exactly what the recipes say.
+ok(JSON.stringify(Object.keys(RECIPE_TIME).sort()) === JSON.stringify(Object.keys(RECIPES).sort()), 'RECIPE_TIME lists exactly the meals that have a recipe');
+for (const id of Object.keys(RECIPES)) ok(RECIPE_TIME[id] === RECIPES[id].time, id + ': RECIPE_TIME matches the recipe time (' + RECIPE_TIME[id] + ' vs ' + RECIPES[id].time + ')');
 console.log(bad ? bad + ' FAILED' : 'recipecheck OK (' + IDEAS.length + ' recipes)');
 process.exit(bad ? 1 : 0);
