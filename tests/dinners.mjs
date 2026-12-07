@@ -11,7 +11,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   const cards = () => p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
   let ids = await cards();
-  ok(ids.length === 44 && ['d9', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16'].every((x) => ids.includes(x)), 'dinner shows 44 ideas incl. the new ones: ' + ids.join());
+  ok(ids.length === 48 && ['d9', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16'].every((x) => ids.includes(x)), 'dinner shows 48 ideas incl. the new ones: ' + ids.join());
   await p.locator('[data-idea="d9"]').scrollIntoViewIfNeeded();
   if (shots) await p.screenshot({ path: `${shots}/dinner-${dark ? 'dark' : 'light'}-${zoom}.png` });
   await p.locator('#idea-filters [data-tag="onepan"]').tap(); await p.waitForTimeout(150);

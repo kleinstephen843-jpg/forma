@@ -2,6 +2,29 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 18:50 UTC - Run summary (scheduled run, started 18:32 UTC)
+- **Finished and pushed: R16, eight five-ingredient meals.** The app is at forma-v248 and now has 126 meal ideas (46 lunches, 48 dinners).
+- **THE LISTS ARE DONE, SO THE SCHEDULE HAS CHANGED.** R16 was the last recipe batch on the list, and LB1 to LB11 and LB13 are all checked. As Nick decided on 2026-12-07 (switch even though LB12 stays open, because it never ends), **Lane B has changed from hourly to 3 runs a day: 12:30 PM, 6:30 PM and 12:30 AM Eastern.** The hourly task is switched off by this run; the 3-a-day task was already waiting.
+- **Next run (3-a-day task):** LB12 passes: re-run the screen and screen-reader sweeps when the app has changed, read screens for wording, and add recipe batches.
+- **Needs a human:** nothing new. The owner's session may want to glance at the 8 new videos, since I can confirm they exist but cannot watch them.
+
+## 2026-12-07 18:45 UTC - R16: eight five-ingredient meals
+- **What is new in Meal ideas.** Four lunches and four dinners, each for one person, each made from exactly five ingredients. Salt, pepper, oil and water are not counted, and every recipe says so in its first "Before you start" line. Typing "5 ingredient" or "five ingredients" in the Meal ideas search shows exactly these 8.
+  - Lunch: 5-ingredient tuna and white bean salad (no cooking), 5-ingredient egg fried rice, 5-ingredient pesto chicken pasta, 5-ingredient broccoli and cheese stuffed potato.
+  - Dinner: 5-ingredient salsa chicken with rice and beans, 5-ingredient honey mustard salmon with green beans and potato, 5-ingredient turkey and spinach pasta, 5-ingredient black bean and sweet potato tacos.
+- **The line under each name lists the five**, for example "Five ingredients: salmon, honey, mustard, green beans and a potato. One tray."
+- **No hidden sixth ingredient.** No garlic powder, no spices, no butter. The test fails if one is added later.
+- **Honest numbers.** 349 to 557 calories and 22 to 51 g protein, built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card.
+- **Every recipe has:** exact amounts, one action per step, heat and minutes, how to tell it is done, two common mistakes with the fix, three swaps, and how to keep leftovers.
+- **Safety lines:** chicken and ground turkey 165°F (74°C) with no pink; salmon 145°F (63°C) and flaking easily; wash hands after raw meat or fish; poke a potato before it goes in the microwave; fried rice only from rice that was chilled within an hour. No health or weight claims.
+- **Videos:** one real YouTube video per meal, found by searching youtube.com and each id confirmed live with YouTube's own oEmbed address today (Liliana, Cook! Stacey Cook, My Ol' Lady's Cookin' Show, Dont Go Bacon My Heart, Erin Bottom Left of the Mitten, Kevin Is Cooking, inthekitchenwithelisa, Toni Okamoto). Lengths could not be confirmed from here, so no minutes are shown. I could not watch them: the owner's session may want to glance at each (`node tools/check-videos.mjs` re-checks that they play). The first tuna video I picked came from a channel with "Lazy" in its name, which the app's wording check rightly refuses, so I used the other confirmed one.
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** `js/data/recipes-week.js` (now 62 KB of its 150 KB limit; recipe text is about 306 of 500 KB). No new file and no app code changed, so the app-code allowance is untouched. The meals use the usual lunch and dinner pictures.
+- **Small things to know:** three are vegetarian (fried rice, stuffed potato, tacos), so the Vegetarian filter now shows 14 dinners. None has the "Budget" tag.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-week.js`, `js/data/recipes-ideas.js`, `sw.js` (VERSION forma-v248), `tests/fiveing.mjs` (new), count updates in `tests/mealideas.mjs`, `lunches`, `dinners`, `dietstyle`, `mealart`, `mealplan`, and `README.md`, `FEATURES.md` (118 becomes 126), `ROADMAP.md`.
+- **Checked:** the search list and the salsa chicken recipe looked at in light mode, dark mode and 160% text at iPhone size. `bash tests/run-fast.sh` with fiveing, airfryer, soups, lunches, dinners, dietstyle, mealart, mealplan, recipelazy, budget, mealsearch and cooktwice: all browser tests passed and only the wording check failed (the "Lazy" channel name). After the swap, `bash tests/run-fast.sh tests/fiveing.mjs`: 66 of 66 passed and it printed **FAST PASS**.
+
 ## 2026-12-07 17:55 UTC - Run summary (scheduled run, started 17:32 UTC)
 - **Finished and pushed: R15, eight air fryer meals with oven directions, then one LB12 pass.** The app is at forma-v245 and now has 118 meal ideas (42 lunches, 44 dinners).
 - **Schedule check:** R16 is still unchecked, so the schedule stays hourly, as Nick decided. It changes to 3 runs a day when R16 is done.

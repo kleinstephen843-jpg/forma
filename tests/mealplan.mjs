@@ -51,7 +51,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('[data-day]').count() === 7 && await p.getByText('· Today').count() === 1, 'seven days, today marked in words');
   if (shots) await p.screenshot({ path: `${shots}/plan-empty-${tag}.png` });
   await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(300);
-  ok((await p.locator('[data-pick]').count()) === 44 && /Dinners show first/.test(await p.locator('.sheet').last().innerText()), 'the picker opens on dinners and says so');
+  ok((await p.locator('[data-pick]').count()) === 48 && /Dinners show first/.test(await p.locator('.sheet').last().innerText()), 'the picker opens on dinners and says so');
   if (shots) await p.screenshot({ path: `${shots}/plan-pick-${tag}.png` });
   await p.locator('[data-pick="d10"]').tap(); await p.waitForTimeout(300);
   await p.getByRole('button', { name: 'Add a meal for Wednesday' }).tap(); await p.waitForTimeout(300);
