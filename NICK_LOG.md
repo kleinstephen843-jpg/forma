@@ -2,6 +2,19 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 04:15 UTC - Run summary (scheduled run, started 03:32 UTC)
+- **Finished and pushed:** LB4 part 5, the sheets read as a first-timer (entry below). Four wording fixes, nine new rows in `QA.md`. The app is at forma-v213, and the live site serves v213 with the new wording.
+- **Checked:** screenshots in light, dark and 160% text; `bash tests/run-fast.sh` printed FAST PASS. The live site was checked by reading its files, not by opening it in a browser (the cloud runner cannot open it).
+- **LB6 (slow full suite): started, NOT finished.** Run 1 of 3 ran in four parts for about 20 minutes and I stopped it at the time limit. 68 of 163 tests had run by then and all 68 passed; the other 95 did not run. This does not count as one of the three runs. The suite needs about 45 minutes here when it shares the machine with other work, so the next run should start it first, before anything else.
+- **LB5 still blocked here.** The owner's cloud job managed to install WebKit today; this one cannot (both download sites answer 403). Noted on the LB5 line in `ROADMAP.md`.
+- **Recipes:** still stopped. No Phase 23 task was done this run.
+- **Next run:** start LB6 run 1 at once in the background (`bash tests/run-parts.sh 4` in a separate copy), and walk the workout player for LB4 while it runs. Also fix W20 ("Planner" against "Plan").
+- **Needs a human:**
+  1. NICK: may the recipe text allowance go from 250 KB to 500 KB? It is at 242 KB and R14 does not fit.
+  2. NICK or the owner, for LB5: allow `cdn.playwright.dev` and `playwright.download.prss.microsoft.com` in this cloud environment, or have Lane A run `bash tests/run-webkit.sh` in full.
+  3. The owner: rows W15, W21 and W22 in `QA.md`.
+  4. Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
 ## 2026-12-07 04:05 UTC - LB4 part 5: the sheets read as a first-timer
 - Opened 20 of the pop-up sheets with a brand-new profile at iPhone size and read every line: Add food, Scan a meal, the two "Explain" notes, Protein ideas, Share my week, Log weight, Goal weight, Measurements, Progress photo, Edit profile, Daily targets, Calendar reminders, Back up & restore, Tell us what to improve, About, Privacy, Erase, Log a walk. Nine new rows in `QA.md` (W16 to W24).
 - **Fixed (4):**
