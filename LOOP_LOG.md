@@ -3,7 +3,7 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 ## Run — 2026-12-07 (UTC ~08:30, improver, Phase 37)
 - Wrote Phase 37 (AA1-AA3) after the ninth P7 re-score (unchanged 8 / 7.5 / 8 / 8 / 9).
 - **AA2 done.** New `tests/emptystates.mjs`; real finds at 320 px: "Your progress" split mid-word, "Last 7 days" in five lines. Fixed with wrapping headers in `css/app.css`; looked at screenshots (light, dark, 160%/200%); passes. sw.js v223.
-- **AA1** (full suite in parts) started in the background; result below if it finished.
+- **AA1 not finished:** the full suite in parts was started but my own test runs shared the CPU, and it had not ended when this run did (full suite not finished; about 50 `ok` so far, no FAIL lines). Left unchecked for the next run.
 - **AA3 done.** `tests/playersmall.mjs`: exercise name ran off the right edge at 320 px, "1 sets", rest clock bigger than its ring at 200%; fixed in `player.js`, looked at screenshots, passes in Chromium and WebKit. sw.js v224.
 - **Next:** P7 again once AA1 reports. Owner items: none.
 
