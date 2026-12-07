@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, V3 done, V2 blocked)
+- **V3 done.** Full suite in 3 parts at once: part 1 81/81 (942 s), part 2 80/80 (1160 s), part 3 1/1 (452 s). All pass in Chromium. It started before `bigtext2.mjs` was added, which passed on its own.
+- **V2 blocked:** WebKit is not installed in the cloud box (only chromium in /opt/pw-browsers). Needs a computer with WebKit: run `bash tests/run-webkit.sh tests/bigtext.mjs tests/bigtext2.mjs tests/sheets160.mjs`.
+- **Next:** P7 re-score under a new phase. Owner items: none.
+
 ## Run — 2026-12-07 (UTC, improver, V1 done)
 - **V1 done.** `tests/bigtext2.mjs` now also covers Meal ideas, a recipe sheet and the workout player at 160% and 200%, light and dark. All pass, screenshots of the player and recipe looked at (nothing broken). Scan sheet and later quiz steps not covered. No app code changed.
 - **Next:** V2 (WebKit, not installed in the cloud box unless already set up), V3 (full suite is running in parts this run; result below if it finished).
