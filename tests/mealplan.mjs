@@ -1,6 +1,6 @@
 // LB3: "This week's meals". Pure helpers first, then the sheet in light, dark and 160% text.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
-import { amountOf, PLAN_DAYS, readPlan, planAdd, planRemove, planClear, planCount, shoppingList, shoppingText, fmtQty, dayKey, MAX_PER_DAY } from '../js/mealplan.js';
+import { amountOf, PLAN_DAYS, readPlan, planAdd, planRemove, planClear, planCount, shoppingList, shoppingText, shopName, fmtQty, dayKey, MAX_PER_DAY } from '../js/mealplan.js';
 import { buildMealIdeas } from '../js/mealideas.js'; import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const ideas = buildMealIdeas(FOODS);
@@ -16,10 +16,16 @@ ok(planCount(readPlan(st)) === 3 && st.profile.name === 'A', 'three planned, not
 for (let i = 0; i < 10; i++) planAdd(st, 'sun', 'x' + i);
 ok(readPlan(st).days.sun.length === MAX_PER_DAY, 'a day holds at most ' + MAX_PER_DAY);
 const list = shoppingList(readPlan(st, ideas), ideas);
-const turkey = list.find((r) => r.name === 'Ground turkey, cooked'), oil = list.find((r) => r.name === 'Olive oil');
+const turkey = list.find((r) => r.name === 'Cooked ground turkey'), oil = list.find((r) => r.name === 'Olive oil');
 ok(turkey && turkey.qty === 1.5 && turkey.meals === 2 && turkey.amount === '6 oz', 'the same food in two meals is added up: ' + JSON.stringify(turkey));
 ok(oil && oil.meals === 2 && oil.amount === '¾ tbsp', 'small amounts round to a quarter: ' + JSON.stringify(oil));
 ok(list.length >= 12 && list.every((r, i) => !i || list[i - 1].name.localeCompare(r.name) <= 0) && new Set(list.map((r) => r.name)).size === list.length, 'one row per food, sorted');
+// W39: names read like a shopping list, not a food table
+for (const [a, b] of [['Onion, raw', 'Onion'], ['Oats, rolled, dry', 'Rolled oats'], ['Spinach, raw', 'Spinach'], ['Greek yogurt, plain nonfat', 'Plain nonfat Greek yogurt'], ['Wrap, whole wheat (10")', 'Whole wheat wrap (10")'], ['Chicken breast, rotisserie, no skin', 'Rotisserie chicken breast, no skin'], ['Egg, fried in oil', 'Egg, fried in oil'], ['Tuna, canned in water', 'Tuna, canned in water'], ['Brown rice, cooked', 'Cooked brown rice'], ['Olive oil', 'Olive oil'], ['', ''], [null, '']]) ok(shopName(a) === b, 'shopping name of ' + a + ': ' + shopName(a));
+{ const all = new Map(); for (const m of ideas) for (const it of m.items) { const n = shopName(it.name); ok(!/, (raw|dry)\b/.test(n) && /^[A-Z0-9]/.test(n), 'tidy shopping name: ' + n); all.set(n, (all.get(n) || new Set()).add(it.serving)); }
+  ok([...all.values()].every((v) => v.size === 1), 'two foods share a shopping name only when they share a serving: ' + [...all].filter(([, v]) => v.size > 1).map(([n]) => n).join(', '));
+  const both = shoppingList({ days: { mon: ideas.filter((m) => m.items.some((i) => /^Strawberries/.test(i.name))).map((m) => m.id) } }, ideas).filter((r) => r.name === 'Strawberries');
+  ok(both.length === 1 && both[0].meals >= 2, 'whole and sliced strawberries become one line'); }
 const text = shoppingText(list, 3);
 ok(text.startsWith("Shopping list for this week's meals (3 meals)") && text.split('\n').filter((l) => l.startsWith('- ')).length === list.length, 'text has every row');
 ok(fmtQty(1) === '1' && fmtQty(0.33) === '¼' && fmtQty(2.75) === '2¾' && fmtQty(0) === '¼' && fmtQty('x') === '¼', 'amounts: ' + [1, 0.33, 2.75, 0].map(fmtQty));
@@ -72,7 +78,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('[data-day="mon"] [data-planned]').count() === 2 && await p.locator('#recipe-view').count() === 0, 'Back to this week returns to the plan, nothing lost');
   await p.locator('#plan-list-open').tap(); await p.waitForTimeout(300);
   const rows = await p.locator('#plan-list li').allInnerTexts();
-  ok(rows.length >= 12 && rows.some((r) => /Ground turkey, cooked/.test(r) && /6 oz/.test(r) && /in 2 meals/.test(r)), 'the shopping list adds the two turkey meals together: ' + rows.length);
+  ok(rows.length >= 12 && rows.some((r) => /Cooked ground turkey/.test(r) && /6 oz/.test(r) && /in 2 meals/.test(r)), 'the shopping list adds the two turkey meals together: ' + rows.length);
   ok(/Rice, pasta and other grains are listed cooked too/.test(await p.locator('.sheet').last().innerText()), 'the list says grains are listed cooked (W38)');
   ok(await p.locator('#plan-share').count() === 0, 'no Share button when the phone cannot share');
   await p.locator('#plan-copy').tap(); await p.waitForTimeout(200);

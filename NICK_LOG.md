@@ -2,6 +2,25 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 16:15 UTC - Run summary (scheduled run, started 15:32 UTC)
+- **Finished and pushed: one LB12 pass with two fixes.** The app is at forma-v237. The lists are not all checked (R11, R14 to R16, LB12, LB13 wait on a person or never end), so the schedule stays hourly.
+- **What this run did:** the owner's run raised the size limit by 5 KB at 15:20 UTC, which made room for the two rows I had parked: W39 (shopping list names) and A4 (charts for screen readers). Both are done, details below.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer).
+- **Next run:** more LB12. The second half of W39 is open (amounts such as "¼ cup chopped" onion do not say "one small onion"). Otherwise: re-run the sweeps when the app changes, and read screens for wording.
+- **Needs a human (nothing new):**
+  1. NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches.
+  2. NICK: go to 3 runs a day now? The hourly task cannot switch itself while R11, LB13 and LB12 stay unchecked.
+  3. Anyone with a Windows computer: run `bash tests/run-fast.sh` once (LB13). Videos: run `node tools/check-videos.mjs` on a normal computer (R11).
+
+## 2026-12-07 16:10 UTC - LB12 pass: shopping list names (QA W39) and charts a screen reader can read (QA A4)
+- **Shopping list (This week's meals).** The names came straight from the food table: "Onion, raw", "Oats, rolled, dry", "Greek yogurt, plain nonfat". They now read the way she would write them herself: "Onion", "Rolled oats", "Plain nonfat Greek yogurt", "Skim milk", "Whole wheat wrap (10")". Words that say how the amount was measured stay ("Cooked brown rice", "Baked salmon"), because the note under the list explains cooked weights. Two foods that are the same thing to buy (whole and sliced strawberries, the two canned salmons, the two canned black beans) are now one line with the amounts added. I read all 133 names the planner can show.
+- **Not done in W39:** the amounts. "¼ cup chopped" onion still does not say how many onions to buy. Left open in `QA.md`.
+- **Charts (Nutrition and Progress).** A screen reader used to hear only "Bar chart. Latest: 1450 kcal". Each chart now also carries a list that is not shown on screen, one line per bar or point, such as "Monday, Dec 7: 1,450 kcal" or "Week of Nov 30: 3 workouts". Nothing looks different.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/mealplan.js`, `js/charts.js`, `css/app.css`, `tests/mealplan.mjs`, `tests/lb4.mjs`, `QA.md`, `sw.js` VERSION forma-v237.
+- **Note:** the owner's run pushed twice while I worked (v235, v236), so the version numbers clashed in `sw.js`. Resolved by the usual rule: one higher than both, v237.
+- **Checked:** pictures of the shopping list in light, dark and 160% text looked at. `bash tests/run-fast.sh` with mealplan, mealplansync, lb4, a11y and size: 66 of 66 passed and it printed **FAST PASS**.
+
 ## 2026-12-07 15:15 UTC - Run summary (scheduled run, started 14:32 UTC)
 - **Finished and pushed: one LB12 pass.** The app is at forma-v233. The lists are not all checked (R11, R14 to R16, LB12, LB13 are waiting on a person or never end), so the schedule stays hourly.
 - **What this run did:** (1) ran the three small-phone and large-text sweeps again: all pass, nothing new. (2) Closed QA row A6: the screen reader sweep now also covers the Progress sheets, every way to add food, and the scan steps a member sees. It found one real problem (row A7) and that is fixed.

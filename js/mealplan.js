@@ -59,6 +59,15 @@ export function amountOf(qty, serving) {
   return fmtQty(total) + ' ' + unit;
 }
 
+/** W39: the food table says "Onion, raw" and "Oats, rolled, dry"; a shopping list says "Onion" and "Rolled oats". */
+export function shopName(n) {
+  const m = /^(.*?)( \(.*\))?$/.exec(String(n || '').replace(/, (raw|dry|drained|sliced|shelled)(?=,|$| \()/g, ''));
+  const p = m[1].split(', ');
+  if (p.length < 2 || !/^[\w%-]+( [\w%-]+)?$/.test(p[1])) return m[0];
+  const h = /^(Greek|English)/.test(p[0]) ? p[0] : p[0][0].toLowerCase() + p[0].slice(1);
+  return p[1][0].toUpperCase() + p[1].slice(1) + ' ' + h + p.slice(2).map((x) => ', ' + x).join('') + (m[2] || '');
+}
+
 /** One combined list for every planned meal: the same food in two meals is added up. Sorted by name. */
 export function shoppingList(plan, ideas) {
   const byId = new Map((ideas || []).map((m) => [m.id, m]));
@@ -66,8 +75,9 @@ export function shoppingList(plan, ideas) {
   for (const [k] of PLAN_DAYS) for (const id of ((plan && plan.days && plan.days[k]) || [])) {
     const m = byId.get(id); if (!m) continue;
     for (const it of m.items || []) {
-      const row = sum.get(it.name) || { name: it.name, serving: it.serving, qty: 0, meals: 0 };
-      row.qty += Number(it.qty) || 0; row.meals += 1; sum.set(it.name, row);
+      const name = shopName(it.name), key = name + it.serving;
+      const row = sum.get(key) || { name, serving: it.serving, qty: 0, meals: 0 };
+      row.qty += Number(it.qty) || 0; row.meals += 1; sum.set(key, row);
     }
   }
   return [...sum.values()].sort((a, b) => a.name.localeCompare(b.name)).map((r) => {

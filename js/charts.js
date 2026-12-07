@@ -42,7 +42,7 @@ export function LineChart({ points, color = 'var(--sage)', target = null, unit =
     ${points.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.value)} r=${i === cur ? 6 : 3} style=${i === cur ? 'fill:' + color : 'fill:var(--surface)'} stroke=${color} stroke-width="2"><title>${p.label}: ${p.value}${unit}</title></circle>`)}
     ${points.map((p, i) => html`<circle class="hit" cx=${x(i)} cy=${y(p.value)} r=${Math.max(14, Math.min(24, (W - PL - PR) / points.length / 2))} fill="transparent" onClick=${() => setSel(i)} />`)}
     ${points.map((p, i) => (i % labelEvery === 0 || i === points.length - 1) && html`<text x=${x(i)} y=${H - 6} text-anchor="middle">${p.label}</text>`)}
-  </svg></div>`;
+  </svg><ul class="sr">${points.map((p) => html`<li>${p.label}: ${p.value}${unit}</li>`)}</ul></div>`;
 }
 
 /** bars: [{ label, value, color? }] */
@@ -75,5 +75,5 @@ export function BarChart({ bars, color = 'var(--sage)', target = null, overColor
       </g>`;
     })}
     ${target != null && html`<line x1=${PL} x2=${W - PR} y1=${y(target)} y2=${y(target)} stroke="var(--peach)" stroke-dasharray="4 4" stroke-width="1.5" />`}
-  </svg></div>`;
+  </svg><ul class="sr">${bars.map((b) => html`<li>${b.full || b.label}: ${Math.round(b.value).toLocaleString()}${unit}</li>`)}</ul></div>`;
 }

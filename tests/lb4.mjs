@@ -25,6 +25,8 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.keyboard.press('Escape'); await p.waitForTimeout(400);
   await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(500);
   const axis = await p.locator('svg text').evaluateAll((els) => els.map((e) => e.textContent || ''));
+  { const a4 = await p.locator('.chart-wrap').evaluateAll((ws) => ws.map((w) => { const u = w.querySelector('ul.sr'), r = u && u.getBoundingClientRect(); return { n: u ? u.children.length : 0, marks: w.querySelectorAll('.hit').length, t: u ? u.children[u.children.length - 1].textContent : '', w: r ? r.width : 99, vis: u ? getComputedStyle(u).display !== 'none' && getComputedStyle(u).visibility !== 'hidden' : false }; }));
+    ok(a4.length >= 1 && a4.every((c) => c.n > 0 && c.n === c.marks && c.w <= 1 && c.vis && /\S: [\d.,]+ \S/.test(c.t)), 'A4 Nutrition: every chart reads out each bar or point as a line of text, off screen: ' + JSON.stringify(a4)); }
   if (zoom === 1) ok(axis.some((t) => /^\d,\d{3}$/.test(t.trim())) && !axis.some((t) => /\dk$/.test(t.trim())), 'calorie chart axis uses plain numbers: ' + axis.join(' '));
   else ok(axis.some((t) => /^\d\.\dk$/.test(t.trim())), 'at very large text the axis keeps the short form so it fits: ' + axis.join(' '));
   const fit = await p.evaluate(() => [...document.querySelectorAll('svg text')].filter((t) => /^\d[,.]\d+k?$/.test(t.textContent.trim())).every((t) => t.getBoundingClientRect().left >= t.closest('.card').getBoundingClientRect().left + 2));
@@ -104,6 +106,8 @@ for (const zoom of [1, 1.6]) {
   if (zoom === 1) ok(await p.locator('#past-workouts').evaluate((el) => { const h = el.querySelector('h2'); const r = document.createRange(); r.selectNodeContents(h); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size === 1; }), 'W41 "Past workouts" stays on one line');
   await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(500);
   const ax = await p.locator('svg text').evaluateAll((els) => els.map((e) => (e.textContent || '').trim()));
+  { const a4 = await p.locator('.chart-wrap').evaluateAll((ws) => ws.map((w) => { const u = w.querySelector('ul.sr'), r = u && u.getBoundingClientRect(); return { n: u ? u.children.length : 0, marks: w.querySelectorAll('.hit').length, t: u ? u.children[u.children.length - 1].textContent : '', w: r ? r.width : 99, vis: u ? getComputedStyle(u).display !== 'none' && getComputedStyle(u).visibility !== 'hidden' : false }; }));
+    ok(a4.length >= 1 && a4.every((c) => c.n > 0 && c.n === c.marks && c.w <= 1 && c.vis && /\S: [\d.,]+ \S/.test(c.t)), 'A4 Progress: every chart reads out each bar or point as a line of text, off screen: ' + JSON.stringify(a4)); }
   if (zoom === 1) ok(ax.includes('Oct 19') && !ax.some((t) => /^\d+\/\d+$/.test(t)), 'W43 the weekly chart names the month: ' + ax.join(' '));
   else ok(ax.includes('10/19'), 'W43 at very large text the short dates stay so they fit: ' + ax.join(' '));
   await p.context().close();
