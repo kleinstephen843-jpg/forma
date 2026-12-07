@@ -192,7 +192,7 @@ Method: a brand-new profile with every first-time hint still showing, 390x844, i
 | W2 | Workouts, body map | The only instruction ("Tap a muscle to see exercises for it") was under the figure, below the bottom bar, so the first screen was a body with no hint of what to do. | Lane B | fixed 2026-12-06: the line sits above the figure; `tests/lb4.mjs` |
 | W3 | Nutrition and Progress charts | The side numbers read "1.0k" and "2.0k". | Lane B | fixed 2026-12-06: "1,000" and "2,000" at normal and 130% text; at larger text the short form stays so it fits; `tests/lb4.mjs` |
 | W4 | Workouts at 160% text | The "My workouts" switch broke as "workout" / "s". | Lane B | fixed 2026-12-06: words stay whole; `tests/lb4.mjs` |
-| W5 | Home | Two different streaks on one screen: the flame chip "1 day" at the top and a "Week streak" tile lower down, then "Rest days never break your streak" without saying which one. | Lane A (streak) | open: suggest naming the tile "Weeks in a row" and saying "your weekly streak" in the rest-day line |
+| W5 | Home | Two different streaks on one screen: the flame chip "1 day" at the top and a "Week streak" tile lower down, then "Rest days never break your streak" without saying which one. | Lane A (streak) | fixed 2026-12-07 (T2): tile is now "Weeks in a row", and the rest-day line says "weeks in a row" |
 | W6 | Home, Today's nutrition | Protein is shown twice in one card ("Protein 0g" beside the ring, then "Protein 0 / 86g" under it). | Lane B | open (next LB4 part) |
 | W7 | Home, Scan a meal card | The second line is "Photo → calories", an arrow instead of words. | Lane B | fixed 2026-12-06 (LB4 part 2): now "Take a photo, get an estimate", kept by `tests/lb4.mjs` |
 | W8 | Nutrition, Last 7 days | The note "kcal · dashed = target" is shorthand. | Lane B | fixed 2026-12-06 (LB4 part 2): now "The dashed line is your daily target", kept by `tests/lb4.mjs` |
@@ -225,3 +225,5 @@ All 1,032 foods in `js/data/foods*.js` were checked by rule, and the check now r
 | S6 | Cooking a recipe and the workout player. | **Covered (Q2)**: `tests/strangerweek.mjs` now finishes a workout in the real player on day 1 and adds a meal idea and opens its recipe on day 5. Nothing new found; Home on day 5 read by hand. | |
 
 - 2026-12-06 (Q3, Lane A): Monday Home with the rich demo data shows the recap, the "Get your 4-week plan" card and the "Back up your progress" card together (three helper-style cards before Today's nutrition). Nothing is clipped in dark or at 160% text. Not changed: a real member with a plan does not see the plan card, and the backup card only appears when no backup was made. Worth a look if real users report Home feels busy on Mondays.
+
+- 2026-12-07 (T1, Lane A): the `mealPlan` note above is closed. The sync sends the whole saved document, and the merge handles `mealPlan` day by day (newest edit wins inside one day). `tests/mealplansync.mjs` keeps it so.

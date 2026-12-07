@@ -1209,3 +1209,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC, improver, thirtieth firing) — R3 done
 - **R3:** measured `welcome.html` and three guides at 390x844 on slow 4G (150 ms, 1.6 Mbit/s): welcome 13 KB in 229 ms, guides 5-7 KB in 181-195 ms, exactly one request each (CSS is inline), no app JS, no service worker, no sideways scroll, zero console errors. Nothing to fix, so no app change and no sw.js bump. New `tests/linkspeed.mjs` keeps it that way (no app code, at most 4 requests, under 40 KB, under 3 s). Offline first open is not applicable: a follower's first open needs the network by nature; the app itself still works offline once installed.
 - **Phase 30 is now fully checked.** Not run: WebKit (tests only), full suite. Owner items: none.
+
+## Run — 2026-12-07 (UTC, improver, thirtieth firing, part 2) — P7 re-score, T1 and T2 done
+- **P7 re-score (no new real-user evidence; only what the code and tests show):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8** (full suite not re-run today: T3); 4 Looks **8**; 5 First two minutes **8**. Real gaps found: the Lane B meal plan's sync was unchecked, and two things on Home both said "streak". New Phase 31 (T1-T4).
+- **T1:** the meal plan already backs up and merges (whole-document merge, per day). Added `tests/mealplansync.mjs` (7 checks). No app change.
+- **T2:** "Week streak" tiles now read "Weeks in a row" on Home and Progress; rest-day line follows. smoke.mjs and streakui.mjs pass (FAST PASS). sw.js v204.
+- Next: T3 full suite, T4 Profile look. Not run: WebKit. Owner items: none.

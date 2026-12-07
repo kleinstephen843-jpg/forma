@@ -81,7 +81,7 @@ export function Progress({ params = {} }) {
 
     <div class="grid3">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
-      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
+      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Weeks in a row</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
     </div>
 

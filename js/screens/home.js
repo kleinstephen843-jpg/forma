@@ -247,7 +247,7 @@ export function Home() {
     </div>
     <div class="grid3 mt12">
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
-      <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Week streak</div></div></div>
+      <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Weeks in a row</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days logged</div></div></div>
     </div>
     <${ShowedUp} s=${s} wk=${wk} />
@@ -282,7 +282,7 @@ function ShowedUp({ s, wk }) {
       <div class="grow"><b>${thisWeek ? `You showed up ${thisWeek} ${thisWeek === 1 ? 'day' : 'days'} this week` : 'A fresh week, whenever you’re ready'}</b>
         <div class="small">A workout, a meal or a glass of water all count.</div></div></div>
     <div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
-    <div class="small">Rest days never break your streak.</div>
+    <div class="small">Rest days never break your weeks in a row.</div>
   </div>`;
 }
 
