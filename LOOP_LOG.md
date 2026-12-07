@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~05:45, improver, P7 + X1 done)
+- Phases 26-34 all checked, so P7 again. Re-score unchanged (8 / 7.5 / 8 / 8 / 9; still no real stranger, no new live AI reading by me). Wrote Phase 35 (X1-X3).
+- **X1 done.** New `tests/quizsmall.mjs`: every quiz step to "Your plan is ready" at 375x667 and 320x568, 100% and 160% text, light and dark, with the shared big-text check and the main-button-reachable check. Passes; looked at screenshots (nothing clipped or sideways). No app code change. The fast list passed (FAST PASS, 134 s). WebKit not run. Full suite not run this run.
+- **Next:** X2 (scan sheet at big text). Owner items: none.
+
 ## Run — 2026-12-07 (UTC, improver, W3 done)
 - **W3 done.** New `tests/keyboardroom.mjs`: with only 340 px visible (keyboard open) the Log weight box and Save, and the Add food search box, scroll into view and nothing covers them, at 100% and 160% text. Passes; looked at two screenshots. No app code change. Phase 34 is done.
 - Passing this run: bigtext3, bigtext2, smallphone, keyboardroom, size, smoke (fast list passed after W1). Not run: full suite (V3 ran it earlier today, only a CSS size change since), WebKit (not installed here).
