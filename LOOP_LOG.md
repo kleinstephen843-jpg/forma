@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~11:40, improver)
+- Phase 26 and Phase 38 had nothing unchecked. Took open QA row **W22**: on the Premium page the "Search or type food instead" button is now under the title, visible without scrolling at 390x844 and 320x568. `tests/w22.mjs` passes; sw.js v229. freescansui/paywall tests were still running when logged.
+- **Next:** P7 again. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~10:50, improver, P7 + BB1-BB3)
 - Phase 37 done, so P7 again: re-score unchanged (8 / 7.5 / 8 / 8 / 9; still no real stranger). Wrote Phase 38 from open Lane A QA rows.
 - **BB1, BB2 done:** Home backup card and Premium price boxes no longer squeeze at 320 px / 160% text; looked at screenshots; `tests/bb.mjs` passes. **BB3 done:** `smoke` failed the same way without my change (About row wait); made steadier, passes. sw.js v227. Full suite not run this run.

@@ -75,6 +75,7 @@ export function Paywall({ onManual, compact = false }) {
   return html`<div class="card mt12" style="background:var(--peach-soft);box-shadow:none">
     <div class="row"><span class="u-fs1875">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">FORMA Premium</div>
       <h2 style="margin-top:2px">${V.title}</h2></div></div>
+    ${onManual && html`<button class="btn secondary block mt12" id="paywall-manual" onClick=${onManual}><${Icon} name="search" size=${20} /> Search or type food instead</button>`}
     ${!compact && html`<div class="mt12">
       ${V.features.map((f) => html`
         <div class="row" style="gap:10px;margin-bottom:8px;min-height:28px"><span style="color:var(--sage)"><${Icon} name=${f.icon} size=${20} stroke=${2.2} /></span><span class="u-ink2 small">${f.text}</span></div>`)}
@@ -107,7 +108,6 @@ export function Paywall({ onManual, compact = false }) {
     ${accountsOn && !acct && html`<button class="btn secondary block mt12 u-mh48" onClick=${() => setSignIn(true)}>Restore my Premium</button>
       <p class="u-mb0 tiny center mt8">Already subscribed? Sign in with your email and Premium comes back, even on a new phone.</p>`}
     <${CodeEntry} />
-    ${onManual && html`<button class="btn ghost block mt8" onClick=${onManual}>Search or type food instead</button>`}
     ${signIn && html`<${SignInSheet} onClose=${() => setSignIn(false)} />`}
   </div>`;
 }
