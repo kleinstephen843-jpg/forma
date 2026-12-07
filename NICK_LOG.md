@@ -2,6 +2,28 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 12:15 UTC - Run summary (scheduled run, started 11:32 UTC)
+- **Finished and pushed: LB9, the last part. LB9 is now checked off.** The app is at forma-v230.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer). One Lane B extra this run; LB10 was not started because the time was up.
+- **Next run:** LB10 (the screen reader sweep: every button and box has a clear label, headings in order, focus goes somewhere sensible when a sheet opens and closes, nothing depends on colour alone).
+- **Needs a human:** (1) NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches. (2) The owner: rows L1 to L10, L14, L20, W15, W21, W46, W47 in `QA.md`. (3) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off. (4) For the owner to know: the whole app is now 814 KB against a limit of 815 KB in `tests/size.mjs`, so the next addition of any size will need something trimmed.
+
+## 2026-12-07 12:10 UTC - LB9 part 4: the middle sizes, dark mode, and the last small rows. LB9 is checked off
+- **Looked at:** every sheet, the workout player, the setup quiz, Meal ideas, a recipe and the planner again at three more sizes: 375 px with 130% text, 430 px in dark mode, and 390 px in dark mode with 160% text (102 pictures; the automatic check passed on all of them, and I looked at the contact sheets by eye). Nothing new was wrong in dark mode or at the middle sizes, apart from one thing already on the list: the "kcal" beside a meal's calories dropped to its own line (row L21, fixed below).
+- **Fixed, seven small rows:**
+  1. L21: on Nutrition, a meal's number and "kcal" now stay together ("160 kcal"), and a long food name may take two lines instead of being cut to "Chicken sa...".
+  2. L28: the grey hint in the Meal ideas search box now reads "Search meals" (the planner already said that) and fits on the smallest phone at the largest text.
+  3. L29: on Profile, "Calories" no longer splits; the number goes under it when both do not fit.
+  4. L30: in Edit profile, Age and Sex go on their own lines when they do not fit side by side, so "Female" shows in full.
+  5. W35: the lone grey word beside a recipe's picture ("Bowl") is now a small green label, like the other labels in the app.
+  6. W44: on the Plan tab, when last week had one workout the button now names it and its day: "Repeat last week's plan (Easy strength, Sunday)". With two or more it still says how many.
+  7. W45: the Plan calendar no longer adds a whole grey row of next month. December now ends with 1, 2 and 3 of January in grey, the days that finish its last week.
+- **Left open on purpose:** W39 (the shopping list says "Onion, raw" where a person would write "onion"). It is wording, not layout, and needs a new optional name on the commonest foods, so it is noted in `QA.md` for a later pass instead of holding LB9 open.
+- **Nothing changes on a normal phone at normal text** except items 2, 5, 6 and 7, which are meant to. No stored data touched.
+- **New test:** `tests/lb9rows.mjs` checks each of the seven at 320 px with 160% text and at 390 px, and walks the calendar four months ahead. `tests/lb9sheets.mjs` can now be asked for other sizes and dark mode (`SIZES=375:1.3,430:1:dark`).
+- **Files:** `css/app.css` (a few lines at the end), `js/screens/nutrition.js`, `planner.js`, `profile.js`, `recipeview.js`, `tests/lb9rows.mjs` (new), `tests/lb9sheets.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v230.
+- **Checked:** pictures of Nutrition, Meal ideas, Profile, Edit profile, the Plan tab and a recipe at 320 px and 160%, 375 px and 130%, and 390 px dark, looked at. `bash tests/run-fast.sh` with lb9rows, lb9sheets, sundayplan, mealart, lb9 and size: 66 of 66 passed and it printed **FAST PASS**.
+
 ## 2026-12-07 11:15 UTC - Run summary (scheduled run, started 10:32 UTC)
 - **Finished and pushed: LB9 part 3, and a real bug found on the way.** The app is at forma-v228. LB9 is NOT checked off yet (a last look at the middle sizes and a few small rows remain).
 - **The bug (row L12):** for a day the quick test had failed about one time in four at the Profile tab. It was not the test. If she tapped a tab in the very instant that tab finished loading in the background, **the tab stayed blank for good** until she left and came back. I caught it in a picture (a blank Profile tab), found the cause and fixed it with one line. It could happen on Nutrition, Workouts, Progress and Profile, rarely, mostly just after opening the app.

@@ -50,30 +50,31 @@ const SCREENS = [
   ['Planner: shopping list', async (p) => { await planner(p); await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(400); await p.locator('[data-pick="d10"]').tap(); await p.waitForTimeout(400); await p.locator('#plan-list-open').tap(); await p.waitForTimeout(400); }],
 ];
 const only = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;
-const sizes = [[320, 1.6], [390, 1]];
+// SIZES=375:1.3,430:1:dark looks at other sizes (for pictures); the default pair is what every run checks.
+const sizes = process.env.SIZES ? process.env.SIZES.split(',').map((x) => { const [w, z, d] = x.split(':'); return [+w, +z, d === 'dark']; }) : [[320, 1.6], [390, 1]];
 const zoomTo = (p, zoom) => (zoom === 1 ? null : p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom));
-const look = async (p, name, width, zoom) => {
+const look = async (p, name, width, zoom, dark) => {
   const tag = `${name} ${width}px ${Math.round(zoom * 100)}%`; const r = await scan(p);
   ok(!r.split.length, `${tag}: split mid-word: ${r.split.slice(0, 8).join(' | ')}`);
   ok(!r.wide.length, `${tag}: runs off the screen: ${r.wide.slice(0, 8).join(' | ')}`);
   ok(!r.side, `${tag}: no sideways scroll`);
-  if (shots) { await p.setViewportSize({ width, height: 2400 }); await p.waitForTimeout(200); await p.screenshot({ path: `${shots}/${name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${width}-${Math.round(zoom * 100)}.png` }); await p.setViewportSize({ width, height: 844 }); }
+  if (shots) { await p.setViewportSize({ width, height: 2400 }); await p.waitForTimeout(200); await p.screenshot({ path: `${shots}/${name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${width}-${Math.round(zoom * 100)}${dark ? '-dark' : ''}.png` }); await p.setViewportSize({ width, height: 844 }); }
 };
-for (const [width, zoom] of sizes) {
+for (const [width, zoom, dark] of sizes) {
   for (const [name, open] of SCREENS) {
     if (only && !only.test(name)) continue;
-    const p = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1 });
+    const p = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1, dark });
     await zoomTo(p, zoom);
-    try { await open(p); await look(p, name, width, zoom); } catch (e) { ok(false, `${name} ${width}px: could not open (${String(e.message).split('\n')[0]})`); }
+    try { await open(p); await look(p, name, width, zoom, dark); } catch (e) { ok(false, `${name} ${width}px: could not open (${String(e.message).split('\n')[0]})`); }
     await p.context().close();
   }
   // The setup quiz, every step.
   if (!only || only.test('quiz')) {
-    const p = await openApp(b, PORT, { version: 1 }, { errs, width, scale: 1 });
+    const p = await openApp(b, PORT, { version: 1 }, { errs, width, scale: 1, dark });
     await zoomTo(p, zoom);
     const cont = async () => { await p.getByRole('button', { name: /Continue/ }).tap(); await p.waitForTimeout(350); };
     const skip = async () => { await p.getByRole('button', { name: /Skip this one/ }).tap(); await p.waitForTimeout(350); };
-    let i = 0; const here = async () => look(p, 'Quiz step ' + (++i), width, zoom);
+    let i = 0; const here = async () => look(p, 'Quiz step ' + (++i), width, zoom, dark);
     try {
       await here(); await p.getByRole('button', { name: /Get started/ }).tap(); await p.waitForTimeout(350);
       await here(); await p.getByPlaceholder('Your first name').fill('Test'); await cont();

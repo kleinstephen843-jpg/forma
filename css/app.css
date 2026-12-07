@@ -618,3 +618,8 @@ select.input { text-overflow: ellipsis; }
 .grid2.fit2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
 .h1fit { font-size: min(2rem, 11vw); }
 #stored-counts b { white-space: nowrap; flex: none; } /* the count on the Privacy sheet split as "1 / 4" */
+
+/* LB9 last rows (L21, W35): a logged food's name may take two lines before it is cut; a number stays with its unit. */
+.clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.u-nw { white-space: nowrap; }
+#idea-search::placeholder, #plan-search::placeholder { font-size: min(1em, 6.2vw); } /* L28: the hint fits a 320 px phone at the largest text */

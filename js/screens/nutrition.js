@@ -229,13 +229,13 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
     <div class="row" style="flex-wrap:wrap">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
       <div class="grow" style="flex:1 1 7.5em;min-width:7.5em"><h3>${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
-      <b>${r0(tot.calories)}</b><span class="tiny">kcal</span>
+      <span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>
       <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button>
     </div>
     ${items.length > 0 && html`<div class="mt8">${items.map((it) => html`
       <button class="u-wl list-item" onClick=${() => onEdit(it)}>
         ${it.photoId ? html`<${PhotoThumb} id=${it.photoId} />` : null}
-        <div class="grow"><div class="u-fw5 ellipsis">${it.name}</div>
+        <div class="grow"><div class="u-fw5 clamp2">${it.name}</div>
           <div class="tiny">${it.qty !== 1 ? `${it.qty} × ` : ''}${it.serving}${it.source === 'ai-photo' || it.source === 'ai-text' ? ' · ' : ''}${(it.source === 'ai-photo' || it.source === 'ai-text') && html`<span class="tag peach" style="font-size:10.5px;padding:1px 6px">AI estimate</span>`}</div></div>
         <span style="font-weight:600">${r0(it.calories)}</span>
       </button>`)}</div>`}
@@ -425,7 +425,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
     ${isPremium(s) && html`<button id="fridge-open" class="card tint row u-mh48" style="width:100%;text-align:left;gap:12px;padding:14px 16px;align-items:center" onClick=${() => setFridge(true)}><span aria-hidden="true">✨</span><span class="grow"><b>What can I make?</b><div class="small">Tick what you have at home</div></span><${Icon} name="right" size=${18} /></button>`}
     <p class="small">Simple meals with plenty of protein. Tap <b>How to make it</b> for easy steps, or Add to put the whole meal in your diary. You can change any item afterwards.</p>
-    <div class="input-unit mt12"><input class="input" id="idea-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meal ideas by name or food" placeholder="Search meal ideas" value=${q} onInput=${(e) => setQ(e.target.value)} />
+    <div class="input-unit mt12"><input class="input" id="idea-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meal ideas by name or food" placeholder="Search meals" value=${q} onInput=${(e) => setQ(e.target.value)} />
       ${q ? html`<button class="icon-btn plain" id="idea-search-clear" aria-label="Clear search" style="position:absolute;right:2px;top:50%;transform:translateY(-50%)" onClick=${() => setQ('')}><${Icon} name="x" size=${18} /></button>` : html`<em><${Icon} name="search" size=${18} /></em>`}</div>
     ${q.trim() ? html`<p class="tiny mt8" id="idea-search-note">Searching all meals. Tap Add to put one in ${label}.</p>`
       : html`<div class="u-mb8 chips mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}

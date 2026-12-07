@@ -49,7 +49,7 @@ export function Profile({ params = {} }) {
 
     <div class="section-title"><h2>Daily targets</h2><button class="link" onClick=${() => setSheet('targets')}>Adjust</button></div>
     <div class="card">
-      <div class="row between"><span class="small">Calories</span><b class="u-fs125">${t.calories.toLocaleString()} kcal</b></div>
+      <div class="row between u-wrap"><span class="small">Calories</span><b class="u-fs125">${t.calories.toLocaleString()} kcal</b></div>
       <div class="grid3 mt12 center">
         <div><div class="tiny">Protein</div><b style="color:var(--protein-text)">${t.protein} g</b></div>
         <div><div class="tiny">Carbs</div><b style="color:var(--carbs-text)">${t.carbs} g</b></div>
@@ -164,7 +164,7 @@ function EditProfileSheet({ onClose }) {
   }
   return html`<${Sheet} title="Edit profile" onClose=${onClose} full>
     <label class="field"><span>Name</span><input class="input" value=${f.name} onInput=${(e) => set('name', e.target.value)} /></label>
-    <div class="grid2">
+    <div class="grid2 fit2">
       <label class="field"><span>Age</span><${NumInput} value=${f.age} onChange=${(v) => set('age', v)} unit="yrs" ariaLabel="Age" /></label>
       <label class="field"><span>Sex (for calories)</span><select class="input" value=${f.sex} onChange=${(e) => set('sex', e.target.value)}><option value="female">Female</option><option value="male">Male</option></select></label>
     </div>

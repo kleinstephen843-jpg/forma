@@ -25,7 +25,7 @@ export function Planner({ date: initial, highlight = [] }) {
 
   const first = new Date(month);
   const offset = (first.getDay() + 6) % 7; // Monday start
-  const cells = Array.from({ length: 42 }, (_, i) => addDays(first, i - offset));
+  const cells = Array.from({ length: 42 }, (_, i) => addDays(first, i - offset)).filter((d, i, a) => i < 28 || a[i - i % 7].getMonth() === first.getMonth()); // no row made only of next month (W45)
   const selRoutine = workoutForDate(s, sel);
   const selDone = completedOn(s, sel);
   const override = s.schedule.dates[sel];
@@ -43,7 +43,7 @@ export function Planner({ date: initial, highlight = [] }) {
 
   const rep = repeatPlanFromPlanTab(s);
   return html`<div>
-    ${rep.length > 0 && html`<button class="btn secondary block" id="repeat-week-plan" style="min-height:48px;margin-bottom:12px" onClick=${() => { store.update((d) => { for (const r of rep) d.schedule.dates[r.date] = r.routineId; }); toast('Last week’s plan is set for next week'); }}>Repeat last week’s plan (${rep.length} ${rep.length === 1 ? 'workout' : 'workouts'})</button>`}
+    ${rep.length > 0 && html`<button class="u-mh48 btn secondary block" id="repeat-week-plan" style="margin-bottom:12px" onClick=${() => { store.update((d) => { for (const r of rep) d.schedule.dates[r.date] = r.routineId; }); toast('Last week’s plan is set for next week'); }}>Repeat last week’s plan (${rep.length === 1 ? rep[0].name + ', ' + DOW_LONG[parseYmd(rep[0].date).getDay()] : rep.length + ' workouts'})</button>`}
     <div class="card">
       <div class="row between">
         <button class="icon-btn plain" aria-label="Previous month" onClick=${() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><${Icon} name="left" /></button>

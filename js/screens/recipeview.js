@@ -96,7 +96,7 @@ function RecipeBody({ meal, label, onAdd, onBack, onOpen }) {
   if (cook) return html`<${CookMode} meal=${meal} onExit=${() => setCook(false)} />`;
   const need = Array.isArray(r.amounts) && r.amounts.length ? r.amounts : r.need;
   return html`<div ref=${topRef}>
-    <div class="row" style="gap:12px;margin-bottom:12px" id="recipe-art"><${MealArt} kind=${mealKind(meal)} size=${64} /><span class="small">${mealKindName(mealKind(meal))}</span></div>
+    <div class="row" style="gap:12px;margin-bottom:12px" id="recipe-art"><${MealArt} kind=${mealKind(meal)} size=${64} /><span class="tag">${mealKindName(mealKind(meal))}</span></div>
     <div class="row" style="gap:8px;flex-wrap:wrap" id="recipe-view">
       <span class="chip sm">⏱ ${r.time}</span>${r.serves && html`<span class="chip sm">Serves ${r.serves}</span>`}<span class="chip sm">${meal.protein} g protein</span><span class="chip sm">${meal.calories} calories</span>
     </div>
