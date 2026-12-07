@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, W2 done)
+- **W2 done.** New `tests/smallphone.mjs`: five tabs on 375x667 and 320x568, light and dark, 100% and 160% text, with the shared check. Passes first time; looked at four screenshots (nothing hidden or sideways). No app code changed. Quiz on small phones not covered.
+- **Next:** W3.
+
 ## Run — 2026-12-07 (UTC, improver, P7 + W1 done)
 - Phases 26-33 all checked, so P7 again: re-score unchanged (8 / 7.5 / 8 / 8 / 9; still no real stranger). Wrote Phase 34 (W1-W3).
 - **W1 done.** New `tests/bigtext3.mjs` walks every sign-up step to "Your plan is ready" at 160% and 200% text, light and dark. It found the goal option's emoji box (fixed 44 px) overlapping the words at 200%; now `2.75rem`. Looked at the screenshot after: fine. sw.js v214.
