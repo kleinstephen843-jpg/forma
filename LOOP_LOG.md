@@ -1205,3 +1205,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-06 (UTC, improver, twenty-ninth firing, part 3) — R2 done (look only)
 - Screenshots of `welcome.html?code=LAUNCH` and a guide at 390x844, light, dark and 160% text: no sideways scroll (width 390), nothing clipped, code note reads well, buttons large. The in-app steps after the link (quiz, plan offer with code) are covered by `tests/planoffer.mjs`. No code change. Next: R3 (slow 4G open of welcome and guides). Full suite not run this run. Owner items unchanged.
+
+## Run — 2026-12-07 (UTC, improver, thirtieth firing) — R3 done
+- **R3:** measured `welcome.html` and three guides at 390x844 on slow 4G (150 ms, 1.6 Mbit/s): welcome 13 KB in 229 ms, guides 5-7 KB in 181-195 ms, exactly one request each (CSS is inline), no app JS, no service worker, no sideways scroll, zero console errors. Nothing to fix, so no app change and no sw.js bump. New `tests/linkspeed.mjs` keeps it that way (no app code, at most 4 requests, under 40 KB, under 3 s). Offline first open is not applicable: a follower's first open needs the network by nature; the app itself still works offline once installed.
+- **Phase 30 is now fully checked.** Not run: WebKit (tests only), full suite. Owner items: none.
