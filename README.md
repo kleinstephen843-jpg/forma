@@ -29,7 +29,7 @@ It then opens full-screen like a normal app and works offline (except the AI sca
 ## What it does
 **The full list, feature by feature, with where to find each one and the app's own words, is in [`FEATURES.md`](FEATURES.md).** That file is the source for the App Store listing and is kept honest by `tests/featuresdoc.mjs`. In short:
 - Home: today's nutrition, today's workout (or a 5-minute stretch on rest days), the week strip, the daily streak, a gentle recap.
-- Workouts: tap-the-body builder, 71 exercises with cartoon demos and easier versions, 11 programs, a 4-week plan made for her, a plan calendar, swap a move, rest chime and screen-awake, a note after each workout, log a walk or other activity, fix or delete past workouts.
+- Workouts: tap-the-body builder, 79 exercises with cartoon demos and easier versions, 11 programs, a 4-week plan made for her, a plan calendar, swap a move, rest chime and screen-awake, a note after each workout, log a walk or other activity, fix or delete past workouts.
 - Nutrition: search over 1,000 foods, barcode, recent, saved meals, My foods (edit, delete), water, protein help. Photo scan, "describe it" and label reading are Premium.
 - Meal ideas (inside Nutrition): 102 meals built from foods in the food list, so the calories and protein on each card are real. Each has a beginner recipe (exact amounts, before you start, one action per step, safe cooking temperatures, swaps, common mistakes, how to keep it), a chosen YouTube video, Cook mode (one big step at a time with timers), a shopping list button, and filters (10 minutes, No cooking, Vegetarian, One pan, Budget, Dairy-free, Cook once eat twice). "This week's meals" plans a few of them by day with one combined shopping list.
 - Progress: weight with an optional goal line and kind 4-week note, measurements, photos, personal bests, badges, share My week.
@@ -56,7 +56,7 @@ The smoke test alone: `node tests/smoke.mjs` (needs Playwright with Chromium; it
 | `js/store.js` | Saved data model and persistence |
 | `js/calc.js` | Calorie/macro targets (Mifflin-St Jeor), units, dates, PRs |
 | `js/anatomy.js` | Interactive front/back SVG body with tappable muscles |
-| `js/data/exercises.js`, `gentle.js`, `why.js` | 71 exercises: steps, tips, easier/harder, gentle version, sets × reps per level |
+| `js/data/exercises.js`, `gentle.js`, `why.js` | 79 exercises: steps, tips, easier/harder, gentle version, sets × reps per level |
 | `js/demos.js`, `js/demo_poses.js` | The cartoon exercise demos, drawn and animated in code |
 | `js/library.js`, `js/programs.js` | The 11 programs and the 4-week plan builder |
 | `js/data/foods*.js` | 1,032 foods. `tests/foodcheck.mjs` checks every one |

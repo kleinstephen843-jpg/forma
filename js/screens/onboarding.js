@@ -5,7 +5,7 @@ import { Icon, NumInput, Seg } from '../ui.js';
 import { cleanText } from '../clean.js';
 import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
-import { buildProgram } from '../programs.js';
+import { buildProgram, easyStart } from '../programs.js';
 import { SignInSheet, useAccountsEnabled } from './accountui.js';
 import { signedIn } from '../account.js';
 import { onDemandScreen } from '../ondemand.js';
@@ -56,7 +56,7 @@ export function starterRoutine(profile) {
   const pick = (ids) => ids.map((id) => EXERCISES.find((e) => e.id === id)).find((e) => e && hasEquipment(e, owned));
   const slots = [
     ['leg-press', 'goblet-squat', 'squat'],
-    ['machine-chest-press', 'db-chest-press', 'pushup'],
+    (easyStart(profile) ? ['machine-chest-press', 'db-chest-press', 'wall-pushup', 'pushup'] : ['machine-chest-press', 'db-chest-press', 'pushup']),
     ['seated-row', 'db-row', 'band-pull-apart', 'superman'],
     ['rdl', 'hip-thrust', 'glute-bridge'],
     ['shoulder-press', 'lateral-raise', 'band-pull-apart', 'bird-dog'],

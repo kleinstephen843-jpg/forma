@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~13:30, improver, EE2c)
+- **EE2c done.** Added 8 beginner moves that need only a wall, chair, towel or mat: Wall, Counter and Knee Push-ups, Chair Dips, Arm Circles, Standing Y Raises, Towel Curls, Prone Y Lifts. Each has steps, tips, easier/harder, gentle version, why line and a cartoon demo (looked at in screenshots; Wall Push-ups sheet seen in light and dark at 390x844). Plans: new or nervous starters get the gentlest move per slot first (Wall Push-ups, not floor Push-ups); wrist/shoulder trouble avoids the new push moves. Size limits raised (see Decisions). README/FEATURES say 79 exercises. sw.js v238.
+- Verified: `bash tests/run-fast.sh tests/beginnerhome.mjs tests/beginnerhomeui.mjs tests/programs.mjs tests/preload.mjs` FAST PASS. WebKit and full suite not run.
+- **Next:** EE2d (plain words for food rows, zero-lift summary), EE2b (store screenshots), EE3. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~12:30, improver, W21)
 - Phase 26 and 38 had nothing unchecked; P7 re-score unchanged (8 / 7.5 / 8 / 8 / 9, still no real stranger). Took open QA row **W21**: the Privacy sheet now uses short plain sentences and a two-item list of what leaves the phone; the facts are unchanged (matches privacy.html). `bash tests/run-fast.sh` printed FAST PASS (privacy, b3, lb9sheets, priceguard included). sw.js v231. Full suite not run; WebKit not run.
 - **Next:** open Lane A QA rows (W46 check, demo poses L1-L10), then P7. Owner items: none.

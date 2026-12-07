@@ -44,7 +44,7 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 | Feature | Where | What she sees |
 |---|---|---|
 | Tap the body | Workouts, Body map | A front and back drawing of the body. "Tap a muscle to see exercises for it", or pick Chest, Shoulders, Arms, Abs & Core, Back, Glutes or Legs. |
-| 71 exercises | Workouts, any muscle | Each has a moving cartoon of the move, "How to do it" steps, "Form tips", the main muscles, the equipment needed, a good amount for her level (Beginner, Intermediate, Advanced), "Make it easier", a "Gentle version" with a chair or wall, and a "Harder option". |
+| 79 exercises | Workouts, any muscle | Each has a moving cartoon of the move, "How to do it" steps, "Form tips", the main muscles, the equipment needed, a good amount for her level (Beginner, Intermediate, Advanced), "Make it easier", a "Gentle version" with a chair or wall, and a "Harder option". |
 | Only what she can do at home | Any muscle list | "Only exercises for my equipment" hides moves that need equipment she does not have. |
 | Watch a real-person video | Exercise details | Opens a YouTube search for that move. |
 | My workouts | Workouts, My workouts | Her own saved workouts. "New workout" builds one move by move, "Suggest one" makes one for her. |
@@ -166,7 +166,7 @@ Everything above is free and stays free. Premium adds the things that need an AI
 ## For the App Store listing: short lines that are all true today
 
 - Gentle strength workouts with a cartoon for every move, and an easier version of each one.
-- 71 exercises and 11 step-by-step programs, from chair-only to dumbbells.
+- 79 exercises and 11 step-by-step programs, from chair-only to dumbbells.
 - A food diary with over 1,000 foods and a barcode scanner.
 - 102 easy meal ideas with beginner recipes, Cook mode and one shopping list for the week.
 - Kind progress tracking: weight, measurements, photos, personal bests and badges.

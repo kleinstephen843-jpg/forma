@@ -397,4 +397,66 @@ export const DEMOS = {
     scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
     frames: pingpong({ h: [100, 58], t: 180, foot: [104, 109], foot2: [108, 109], ft: 90, ua: 5, fa: 0 }, { tu: 183, hn: -6 }),
   },
+  // ---------- BEGINNER MOVES FOR HOME ----------
+  'wall-pushup': {
+    name: 'Wall push-up', cue: 'Lean your chest toward the wall, then push away.', dur: 3400,
+    scene: '<rect x="143" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
+    frames: (() => {
+      const base = { hand: [141, 42], foot: [66, 109], ft: 90, tb: -1, eb: -1 };
+      const m = (S) => ({ ...base, S, h: bodyLine(S, base.foot) });
+      return pingpong(m([106, 33]), m([124, 41]));
+    })(),
+  },
+  'counter-pushup': {
+    name: 'Counter push-up', cue: 'Lower your chest toward the counter, then push up.', dur: 3400,
+    scene: '<rect x="112" y="80" width="46" height="7" rx="3" fill="#B9AFA4"/><line x1="118" y1="87" x2="118" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="152" y1="87" x2="152" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    frames: (() => {
+      const base = { hand: [122, 79], foot: [48, 108], ft: 30, tb: -1, eb: -1 };
+      const m = (S) => ({ ...base, S, h: bodyLine(S, base.foot) });
+      return pingpong(m([118, 45]), m([126, 62]));
+    })(),
+  },
+  'knee-pushup': {
+    name: 'Knee push-up', cue: 'Knees down, body in a line. Lower your chest, then push up.', dur: 3400, scene: mat(35, 175),
+    frames: (() => {
+      const hand = [142, 109];
+      const m = (S) => {
+        const d = [-(S[0] - 72), (107 - S[1])]; const L2 = Math.hypot(d[0], d[1]); const u = [d[0] / L2, d[1] / L2];
+        const h = [S[0] + u[0] * 36, S[1] + u[1] * 36];
+        return { S, hand, h, tb: -1, eb: -1, th: Math.atan2(u[0], u[1]) * 180 / Math.PI, sn: 250, ft: 200 };
+      };
+      return pingpong(m([134, 72]), m([136, 92]));
+    })(),
+  },
+  'chair-dip': {
+    name: 'Chair dip', cue: 'Bend your elbows straight back, lower a few inches, then press up.', dur: 3400,
+    scene: '<rect x="56" y="86" width="34" height="7" rx="3" fill="#B9AFA4"/><rect x="56" y="48" width="7" height="40" rx="3" fill="#B9AFA4"/><line x1="60" y1="93" x2="60" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="86" y1="93" x2="86" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    frames: pingpong(
+      { h: [98, 84], t: 180, hand: [84, 85], eb: 1, foot: [128, 109], foot2: [133, 109], ft: 90, kb: 1 },
+      { h: [98, 97] }),
+  },
+  'arm-circles': {
+    name: 'Arm circles', cue: 'Arms out to the sides. Draw slow, small circles.', dur: 5200, scene: '',
+    frames: (() => {
+      const f = (p) => ({ ...stand, foot: undefined, foot2: undefined, th: -4, sn: -4, th2: 4, sn2: 4, ua: 88 + 8 * Math.sin(p), fa: 88 + 8 * Math.sin(p) + 14 * Math.cos(p) - 14, ua2: -(88 + 8 * Math.sin(p)), fa2: -(88 + 8 * Math.sin(p) + 14 * Math.cos(p) - 14) });
+      const out = []; for (let i = 0; i <= 8; i++) out.push({ at: i / 8, ...f(i / 8 * Math.PI * 2) });
+      return out;
+    })(),
+  },
+  'standing-y-raise': {
+    name: 'Standing Y raise', cue: 'Lift your arms up and out in a big Y. Lower slowly.', dur: 4000, scene: '',
+    frames: pingpong({ ...stand, foot: undefined, foot2: undefined, th: -4, sn: -4, th2: 4, sn2: 4, ua: 12, fa: 12, ua2: -12, fa2: -12 }, { ua: 128, fa: 130, ua2: -128, fa2: -130 }),
+  },
+  'towel-curl': {
+    name: 'Towel curl', cue: 'Press your foot into the towel and curl your hands up.', dur: 4000,
+    scene: '<rect x="56" y="86" width="40" height="7" rx="3" fill="#B9AFA4"/><line x1="60" y1="93" x2="60" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="92" y1="93" x2="92" y2="112" stroke="#7A6F66" stroke-width="3"/><rect x="56" y="52" width="6" height="36" rx="3" fill="#B9AFA4"/>',
+    band: (j) => { const h = j.near.arm[2], f = [124, 108]; const sag = Math.max(0, 34 - Math.hypot(h[0] - f[0], h[1] - f[1])); return [h, [(h[0] * 2 + f[0]) / 3 + sag * 0.3, (h[1] * 2 + f[1]) / 3 + sag * 0.5], [(h[0] + f[0] * 2) / 3 + sag * 0.3, (h[1] + f[1] * 2) / 3 + sag * 0.5], f]; },
+    frames: pingpong({ ...sit, h: [92, 86], foot: [124, 109], foot2: [130, 109], ua: 15, fa: 40 }, { ua: 8, fa: 150 }),
+  },
+  'prone-y-lift': {
+    name: 'Prone Y lift', cue: 'Face down, arms in a Y. Lift them a few inches, then lower.', dur: 4400, scene: mat(35, 175),
+    frames: pingpong(
+      { h: [78, 105], t: 90, th: 270, sn: 270, th2: 270, sn2: 270, ft: 180, ua: 93, fa: 95, ua2: 93, fa2: 95, hn: 0 },
+      { tu: 101, ua: 118, fa: 122, ua2: 118, fa2: 122, hn: -8 }),
+  },
 };

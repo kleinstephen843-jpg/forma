@@ -2,7 +2,7 @@
 // Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
-import { pickFor, avoidSet } from './programs.js';
+import { pickFor, avoidSet, easyStart } from './programs.js';
 
 const L = (...ids) => ids; // a slot written as a list of move ids, best first
 
@@ -99,7 +99,7 @@ export function buildLibraryProgram(id, profile = {}) {
   const used = new Set();
   const plan = prog.workouts.map(([name, slots], i) => {
     const picks = [];
-    for (const s of slots) { const mid = pickFor(s, owned, avoid, used, profile.focus); if (mid && !picks.includes(mid)) { picks.push(mid); used.add(mid); } }
+    for (const s of slots) { const mid = pickFor(s, owned, avoid, used, profile.focus, easyStart(profile)); if (mid && !picks.includes(mid)) { picks.push(mid); used.add(mid); } }
     return { name, letter: LETTERS[i], ids: picks.slice(0, prog.moves) };
   });
   const n = prog.weeks;

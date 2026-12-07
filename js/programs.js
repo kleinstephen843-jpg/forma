@@ -1,27 +1,27 @@
 // 4-week program generator. Pure functions: no DOM, no storage.
 // buildProgram(profile) -> { weeks: [{ week, workouts: [{ name, exercises: [{exId, sets, reps, rest}] }] }], daysPerWeek, ... }
-import { EXERCISES, hasEquipment } from './data/exercises.js';
+import { EXERCISES, byId, hasEquipment } from './data/exercises.js';
 
 // Moves to leave out when a trouble spot is chosen (gentler picks fill in).
 export const AVOID = {
   knees: ['lunge', 'side-lunge', 'step-up', 'wall-sit', 'kb-swing', 'mountain-climber', 'leg-extension'],
   back: ['rdl', 'kb-swing', 'back-extension', 'russian-twist', 'superman', 'bicycle-crunch'],
-  shoulders: ['shoulder-press', 'arnold-press', 'lateral-raise', 'front-raise', 'pushup', 'bench-dip', 'incline-press', 'face-pull'],
+  shoulders: ['shoulder-press', 'arnold-press', 'lateral-raise', 'front-raise', 'pushup', 'bench-dip', 'incline-press', 'face-pull', 'chair-dip', 'counter-pushup', 'knee-pushup', 'wall-pushup', 'standing-y-raise'],
   hips: ['side-lunge', 'sumo-squat', 'lunge', 'clamshell', 'kb-swing'],
-  wrists: ['pushup', 'plank', 'side-plank', 'mountain-climber', 'bench-dip', 'wrist-curl', 'bird-dog', 'db-chest-press', 'incline-press'],
+  wrists: ['pushup', 'plank', 'side-plank', 'mountain-climber', 'bench-dip', 'wrist-curl', 'bird-dog', 'db-chest-press', 'incline-press', 'chair-dip', 'counter-pushup', 'knee-pushup', 'prone-y-lift'],
 };
 
 // Each slot lists good choices, best first. The first one she can do is used.
 const SLOTS = {
   squat: ['leg-press', 'goblet-squat', 'squat', 'wall-sit'],
   hinge: ['rdl', 'hip-thrust', 'glute-bridge', 'donkey-kick'],
-  push: ['machine-chest-press', 'db-chest-press', 'pushup', 'shoulder-press', 'lateral-raise'],
-  pull: ['seated-row', 'db-row', 'lat-pulldown', 'band-pull-apart', 'reverse-fly', 'superman'],
+  push: ['machine-chest-press', 'db-chest-press', 'pushup', 'wall-pushup', 'counter-pushup', 'knee-pushup', 'shoulder-press', 'lateral-raise'],
+  pull: ['seated-row', 'db-row', 'lat-pulldown', 'band-pull-apart', 'reverse-fly', 'superman', 'prone-y-lift'],
   core: ['dead-bug', 'plank', 'bird-dog', 'reverse-crunch', 'crunch'],
-  arms: ['bicep-curl', 'tricep-extension', 'hammer-curl', 'kickback'],
+  arms: ['bicep-curl', 'tricep-extension', 'hammer-curl', 'kickback', 'chair-dip', 'towel-curl'],
   single: ['step-up', 'lunge', 'side-lunge', 'calf-raise', 'clamshell'],
   glute: ['glute-bridge', 'hip-thrust', 'donkey-kick', 'clamshell'],
-  shoulder: ['shoulder-press', 'lateral-raise', 'reverse-fly', 'band-pull-apart'],
+  shoulder: ['shoulder-press', 'lateral-raise', 'reverse-fly', 'band-pull-apart', 'standing-y-raise', 'arm-circles'],
   carry: ['farmer-carry', 'calf-raise', 'wall-sit'],
 };
 
@@ -48,8 +48,12 @@ export function avoidSet(profile) {
   return s;
 }
 
-export function pickFor(slot, owned, avoid, used, focus) {
+/** A new or nervous starter gets the gentlest version of a slot first (Wall Push-ups before floor Push-ups). */
+export function easyStart(profile = {}) { return (profile.experience || 'beginner') === 'beginner' || profile.feeling === 'nervous'; }
+
+export function pickFor(slot, owned, avoid, used, focus, easyFirst = false) {
   let ids = Array.isArray(slot) ? slot : SLOTS[slot];
+  if (easyFirst) ids = [...ids].sort((a, b) => ((byId[a] || {}).level !== 'beginner') - ((byId[b] || {}).level !== 'beginner'));
   if (focus === 'joints' && slot === 'single') ids = [...ids].sort((a, b) => (b === 'calf-raise') - (a === 'calf-raise'));
   const ok = (id) => { const e = EXERCISES.find((x) => x.id === id); return e && !avoid.has(id) && hasEquipment(e, owned); };
   const fresh = ids.find((id) => ok(id) && !used.has(id));
@@ -57,7 +61,8 @@ export function pickFor(slot, owned, avoid, used, focus) {
   // Nothing new fits this slot: borrow a new move from a neighbouring slot before repeating one.
   for (const alt of FALLBACK) {
     if (alt === slot) continue;
-    const f = SLOTS[alt].find((id) => ok(id) && !used.has(id));
+    const alts = easyFirst ? [...SLOTS[alt]].sort((a, b) => ((byId[a] || {}).level !== 'beginner') - ((byId[b] || {}).level !== 'beginner')) : SLOTS[alt];
+    const f = alts.find((id) => ok(id) && !used.has(id));
     if (f) return f;
   }
   return ids.find(ok) || null;
@@ -72,10 +77,11 @@ export function buildProgram(profile = {}) {
   const days = clampDays((profile.workoutDays || []).length || 3);
   const avoid = avoidSet(profile);
   const count = movesFor(profile.minutes);
+  const easy = easyStart(profile);
   const used = new Set();
   const plan = TEMPLATES[days].map(([name, slots], i) => {
     const picks = [];
-    for (const s of slots) { const id = pickFor(s, owned, avoid, used, profile.focus); if (id && !picks.includes(id)) { picks.push(id); used.add(id); } }
+    for (const s of slots) { const id = pickFor(s, owned, avoid, used, profile.focus, easy); if (id && !picks.includes(id)) { picks.push(id); used.add(id); } }
     return { name, letter: LETTERS[i], ids: picks.slice(0, count) };
   });
   const weeks = PROGRESSION.map((p, w) => ({

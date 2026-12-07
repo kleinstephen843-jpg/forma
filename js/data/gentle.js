@@ -72,4 +72,12 @@ export const GENTLE = {
   'pelvic-tilt': ['Sit tall on the front of a chair and slowly tuck, then untuck, your tailbone.', 'Tiny rocking movements.'],
   'chin-tuck': ['Sit tall in a chair with your back supported and glide your head gently back.', 'Keep your nose level.'],
   'wall-stand': ['Sit with your back against a firm chair back and sit tall for a few breaths.', 'Relax your shoulders.'],
+  'wall-pushup': ['Stand close to the wall and lean in, bending your elbows just a little. Push back.', 'Small leans count. Go deeper when it feels easy.'],
+  'counter-pushup': ['Use a high counter and stand close, so most of your weight stays on your feet.', 'Keep your body in one line.'],
+  'knee-pushup': ['Try Wall Push-ups instead: lean into the wall and press back out.', 'Lighter is fine. Build up slowly.'],
+  'chair-dip': ['Sit tall in the chair and press down on the seat to lift your bottom just a little.', 'A tiny lift is a good start.'],
+  'arm-circles': ['Sit in a chair and make small, slow circles with your arms out to the sides.', 'Keep your shoulders soft.'],
+  'standing-y-raise': ['Sit tall in a chair and lift your arms in a “Y” only as high as feels easy.', 'Lower slowly and breathe.'],
+  'towel-curl': ['Sit tall and loop the towel under your foot. Press down gently and curl your hands up a few inches.', 'No rush. Light pressure is enough.'],
+  'prone-y-lift': ['Stand facing a wall, arms in a “Y” on the wall, and slide them up and down.', 'Keep your shoulders down and away from your ears.'],
 };

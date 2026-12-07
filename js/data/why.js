@@ -10,4 +10,12 @@ export const WHY = {
   'single-leg-balance': 'Practices standing steady on one foot, like when you step off a curb.',
   'calf-raise': 'Strengthens your lower legs for walking, stairs and steady balance.',
   'shoulder-press': 'Makes lifting things onto a shelf feel easier.',
+  'wall-pushup': 'A gentle start for the arm and chest strength you use to push a door or a heavy cart.',
+  'counter-pushup': 'Builds pushing strength a little at a time, so getting up from the floor feels easier.',
+  'knee-pushup': 'A friendly way to build the arm and chest strength for getting up from the floor.',
+  'chair-dip': 'Strengthens the backs of your arms for pushing up out of a chair.',
+  'arm-circles': 'Keeps your shoulders moving and warm, which helps with reaching and dressing.',
+  'standing-y-raise': 'Strengthens the muscles for reaching up to a high shelf and for standing tall.',
+  'towel-curl': 'Builds the arm strength for carrying bags and lifting grandchildren, using only a towel.',
+  'prone-y-lift': 'Strengthens the upper back muscles that help you stand tall and carry bags.',
 };
