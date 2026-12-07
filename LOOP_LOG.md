@@ -1393,3 +1393,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **GG2:** full suite started alone in the background at the start of this run; result recorded below if it finished in time.
 - **Next:** HH1. Owner items: none.
 - **GG2 result:** full suite alone, nothing else running: 22 of 190 files done after ~15 minutes, all ok, no failures; full suite not finished, so FF2 and GG2 stay open (HH1 reads the slice-by-slice route `bash tests/run-all.sh N/12`). This box is simply slow this hour.
+
+## Run — 2026-12-07 (UTC ~20:45, improver) — HH2
+- **HH2:** remade the six store screenshots into a scratch folder and looked at Home: the 12-day chip is unchanged; 5 of 6 images are byte-identical, only the workout demo frame differs (animation timing). Nothing remade, `launch/APP_STORE.md` date unchanged. No app change, no sw.js bump. Full suite (HH1/GG2) started in background, not finished yet. Next: HH1 once the suite finishes, then HH3. Owner items: none.

@@ -774,5 +774,5 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 ## Phase 44: Prove the full run, then wait for real people (Lane A; written 2026-12-07 by the sixteenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Nothing new is weak in code; the next real gains need a real stranger or the Mac. Never idle: when these are done, do P7 again under a new heading.
 - [ ] HH1. Read the finished `/tmp/run-all.txt` from GG2 (or run `bash tests/run-all.sh N/12` slices, three at a time, if it never finishes) and record the pass count in LOOP_LOG.md; then close FF2 and GG2.
-- [ ] HH2. Re-run `tools/store-shots.mjs` after the GG1 streak chip change and look at the Home image; if it changed, remake both sets and update the date in `launch/APP_STORE.md`.
+- [x] HH2. (done 2026-12-07: remade into a scratch folder; Home and four others are byte-identical, only the workout demo frame differs by timing; nothing to remake, date unchanged) Re-run `tools/store-shots.mjs` after the GG1 streak chip change and look at the Home image; if it changed, remake both sets and update the date in `launch/APP_STORE.md`.
 - [ ] HH3. P7 again under a new heading (Phase 45).
