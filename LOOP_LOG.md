@@ -1252,3 +1252,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC, improver) — V2 done
 - **V2:** WebKit can be installed in the cloud job (`npx playwright install webkit`, then `npx playwright install-deps webkit`, about 2 minutes). `bash tests/run-webkit.sh tests/bigtext.mjs tests/sheets160.mjs`: WEBKIT ALL PASS, no differences, no fixes needed. No app change, no sw.js bump.
 - **Next:** Phase 33 is checked; run P7 under a new Phase 34. LB5 (full WebKit run) is Lane B's. Owner items: none.
+- **Extra (same run):** also ran smoke, bigtext2, premiumui and strangerweek in WebKit: all pass. Not run: the full WebKit suite (LB5, Lane B) and the full Chromium suite.
