@@ -131,7 +131,8 @@ export const MEAL_KINDS = ['breakfast', 'lunch', 'dinner', 'snack', 'soup', 'bow
 const NAMES = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', soup: 'Soup', bowl: 'Bowl', sheetpan: 'Oven tray meal', nocook: 'Salad or cold plate' };
 // Meals whose kind is not simply their time of day.
 const KIND = { l1: 'nocook', l16: 'nocook', l3: 'lunch', l11: 'lunch', l15: 'lunch', l4: 'soup', l9: 'soup', l13: 'soup', b1: 'bowl', b4: 'bowl', l6: 'bowl', l12: 'bowl', d6: 'bowl', d7: 'bowl', d1: 'sheetpan', d5: 'sheetpan', d8: 'sheetpan', d9: 'sheetpan', d13: 'sheetpan', d14: 'sheetpan', d10: 'bowl', d12: 'bowl',
-  l17: 'bowl', l19: 'bowl', l21: 'bowl', l29: 'bowl', d19: 'bowl', d22: 'bowl', d28: 'bowl', l20: 'soup', d32: 'soup', d25: 'sheetpan', d27: 'sheetpan', d29: 'sheetpan', d31: 'sheetpan' };
+  l17: 'bowl', l19: 'bowl', l21: 'bowl', l29: 'bowl', d19: 'bowl', d22: 'bowl', d28: 'bowl', l20: 'soup', d32: 'soup', d25: 'sheetpan', d27: 'sheetpan', d29: 'sheetpan', d31: 'sheetpan',
+  l35: 'soup', l36: 'soup', l37: 'soup', l38: 'soup', d37: 'soup', d38: 'soup', d39: 'soup', d40: 'soup' };
 
 /** Which picture a meal idea gets. Never throws; unknown meals get the lunch picture. */
 export function mealKind(m) {

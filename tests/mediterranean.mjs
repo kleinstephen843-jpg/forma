@@ -24,9 +24,9 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(500);
   const cards = () => p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
   await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
-  let ids = await cards(); ok(ids.slice(-4).join() === 'l31,l32,l33,l34', 'the 4 lunches are at the end of Lunch: ' + ids.slice(-5).join());
+  let ids = await cards(); ok(ids.slice(30, 34).join() === 'l31,l32,l33,l34', 'the 4 lunches follow the first 30 in Lunch: ' + ids.slice(29, 35).join());
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
-  ids = await cards(); ok(ids.slice(-4).join() === 'd33,d34,d35,d36', 'the 4 dinners are at the end of Dinner: ' + ids.slice(-5).join());
+  ids = await cards(); ok(ids.slice(32, 36).join() === 'd33,d34,d35,d36', 'the 4 dinners follow the first 32 in Dinner: ' + ids.slice(31, 37).join());
   await p.locator('#idea-search').fill('feta'); await p.waitForTimeout(250);
   ids = await cards(); ok(ids.includes('d35'), 'searching "feta" finds the shrimp and orzo: ' + ids.join());
   await p.locator('[data-idea="d35"]').scrollIntoViewIfNeeded();

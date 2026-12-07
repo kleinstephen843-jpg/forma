@@ -2,6 +2,30 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 17:15 UTC - Run summary (scheduled run, started 16:32 UTC)
+- **Finished and pushed: R14, eight soups for the week.** The app is at forma-v240 and now has 110 meal ideas (the owner's job pushed v238 and v239 meanwhile, so this is v240) (38 lunches, 40 dinners).
+- **Schedule check:** R15 and R16 are still unchecked, so the schedule stays hourly, as Nick decided. It changes to 3 runs a day when R16 is done.
+- **No Lane B extras this run.** The recipe batch took the whole run (8 recipes, 8 videos, the tests that count meals). LB1 to LB13 are all checked apart from LB12, which never ends.
+- **Next run:** R15 (8 air fryer meals, each with oven directions), in the same file as the soups.
+- **Needs a human:** nothing new.
+
+## 2026-12-07 17:10 UTC - R14: eight soups for the week
+- **What is new in Meal ideas.** Four lunches and four dinners, each a pot that makes 4 bowls: one to eat now and three for the fridge or freezer.
+  - Lunch: Chicken and rice soup for the week, Black bean soup with sour cream, White bean and kale soup, Red lentil and sweet potato soup.
+  - Dinner: Turkey taco soup, Potato and ham soup, Minestrone with pasta and beans, Beef and vegetable soup.
+- **Honest numbers.** The calories and protein on each card are for ONE bowl (359 to 502 calories, 20 to 35 g protein), built from foods already in the food list. No new foods were needed. Every recipe says so in its first "Before you start" line, and every amount in the recipe is exactly four times the card.
+- **Every recipe has:** exact amounts, what to chop before the heat goes on, one action per step, how to tell it is done, two common mistakes with the fix, swaps, and how long it keeps: 3 to 4 days in the fridge, up to 3 months in the freezer, thaw in the fridge overnight, reheat until steaming hot all the way through. The potato and ham soup says plainly that milk soups go a little grainy when frozen (2 months, best from the fridge).
+- **Safety lines:** ground turkey cooked until no pink, 165°F (74°C); ground beef 160°F (71°C); wash hands after raw meat; cool the spare bowls for no more than 1 hour before they go in the fridge. No health or weight claims.
+- **Videos:** one real YouTube video per soup, found by searching youtube.com and each id confirmed live with YouTube's own oEmbed address today (MOMables, Love & Lemons, Minimalist Baker, Green Healthy Cooking, From Dorothy's Kitchen, Lia Noelle Cooking, Allrecipes, How Do You Cook - Back To Basics). Lengths could not be confirmed from here, so no minutes are shown. I could not watch them: the owner's session may want to glance at each (`node tools/check-videos.mjs` re-checks that they play).
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Recipe text allowance raised to 500 KB** in `tests/size.mjs`, as Nick said yes on 2026-12-07. Recipe text is now 267 KB. The condition holds: the long recipe text still loads only when Meal ideas or a recipe is opened. `tests/recipelazy.mjs` and the guard in `tests/size.mjs` now name every long recipe file (they had missed `recipes-med.js`).
+- **Where it lives:** a new file, `js/data/recipes-week.js`. The shell is now at 99 of its 100 files, so R15 and R16 go into this same file (it is 22 KB of a 150 KB limit).
+- **Small things to know:** the soups get the soup picture (8 short entries in `js/screens/recipeview.js`; app code is 718 of 720 KB). I did not give any soup the "Budget" tag, so the Budget filter still shows the original 8. "What's in my fridge" with chicken and rice now also offers the chicken and rice soup, so that test was widened.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-week.js` (new), `js/data/recipes-ideas.js`, `js/data/recipes.js`, `js/screens/recipeview.js`, `sw.js` (VERSION forma-v240, new file in SHELL), `tests/soups.mjs` (new), count updates in `tests/mealideas.mjs`, `lunches`, `dinners`, `dietstyle`, `mealart`, `mealplan`, `fridge`, `recipelazy`, `size`, and `README.md`, `FEATURES.md` (102 becomes 110), `ROADMAP.md`.
+- **Checked:** whole recipes looked at in light mode, dark mode and 160% text at iPhone size, plus the cards in the list. `bash tests/run-fast.sh` with soups, recipelazy, lunches, dinners, dietstyle, mealart, mealplan, budget and mediterranean: 71 of 72 passed; the one that failed was `tests/mediterranean.mjs`, which expected its 4 lunches to be the last cards in the list. Fixed (it and the new soups test now check a fixed position, so later batches do not break them), then run again with both: result on the next line.
+- **Final quick check:** `bash tests/run-fast.sh tests/soups.mjs tests/mediterranean.mjs` printed **FAST PASS** (65 of 65).
+
 ## 2026-12-07 16:15 UTC - Windows check (LB13), video check (R11) and Nick's answers (run on Nick's computer)
 - **Nick's answers (2026-12-07), also written in `ROADMAP.md` under "Owner answers for Lane B":**
   1. **Recipe text allowance: YES, 250 KB to 500 KB**, as long as the long recipe data loads only when recipes are opened, so startup is not slower. R14 to R16 can resume; the next run raises the limit in `tests/size.mjs`.
