@@ -735,4 +735,10 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - [x] CC1. (done 2026-12-07; `tests/a11y.mjs` now also walks the Premium page and the Profile Premium/account area: every button named, headings in order, no mystery taps; no problems found, no app change) QA A6, Lane A part: screen-reader sweep of the Premium page and Profile account area.
 - [x] CC2. (done 2026-12-07; `tests/a11yaccount.mjs` with the audit moved to `tests/lib/a11yaudit.mjs`: sign-in, check-your-email, Delete account, signed-in Profile all pass, nothing to fix, no app change, Chromium) QA A6 rest: the sign-in sheet ("Sign in or create account", "Check your email") and the Delete account confirm, with accounts switched on (the fake worker from `tests/premiumui.mjs`): names, headings, focus in and back out. Fix Lane A problems.
 - [x] CC3. (done 2026-12-07; WebKit ALL PASS for premiumui, accountsafetyui, bb, w22, a11yaccount; no fixes needed) Run the account and Premium tests (`premiumui`, `accountui`, `a11y`, `bb`, `w22`) in WebKit (`npx playwright install webkit` first if missing) since sw.js moved to v232; fix Lane A differences.
-- [ ] CC4. P7 again under a new heading (Phase 40). Prefer real evidence: run the full suite in parts once (`bash tests/run-parts.sh`) since Lane B moved sw.js to v232, and list failures in QA.md.
+- [x] CC4. (done 2026-12-07; full suite in 12 slices: all pass, one load flake that passes alone; scores unchanged) P7 again under a new heading (Phase 40). Prefer real evidence: run the full suite in parts once (`bash tests/run-parts.sh`) since Lane B moved sw.js to v232, and list failures in QA.md.
+
+## Phase 40: Close the stale rows (Lane A; written 2026-12-07 by the twelfth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
+> Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
+- [x] DD1. (done 2026-12-07; `tests/bb.mjs` passed in the full run, so QA W46 closed) Close QA W46 (Home backup card at 160%) as fixed by BB1.
+- [ ] DD2. Demo poses L1 and L2 in QA.md (Lateral Raises and Reverse Fly look like Front Raises): redraw the two cartoon poses with a front-on view; look at screenshots; keep `tests/preload.mjs` exact.
+- [ ] DD3. P7 again under a new heading (Phase 41).
