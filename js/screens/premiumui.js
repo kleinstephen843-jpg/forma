@@ -89,7 +89,7 @@ export function Paywall({ onManual, compact = false }) {
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
     <div class="grid2 mt16">
       <button class=${'option' + (plan === 'year' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('year')}>
-        <span class="tag">Best value</span><b class="mt8">${usd(PRICES.year)} / year</b><span class="tiny">about ${usd(PRICES.year / 12)}/month, billed yearly</span></button>
+        <span class="tag">Best value</span><b class="mt8">${usd(PRICES.year)} / year</b><span class="tiny">about ${usd(PRICES.year / 12)} a month, billed yearly</span></button>
       <button class=${'option' + (plan === 'month' ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0;padding:12px" onClick=${() => setPlan('month')}>
         <span class="tag gray">Flexible</span><b class="mt8">${usd(PRICES.month)} / month</b><span class="tiny">Billed monthly</span></button>
     </div>

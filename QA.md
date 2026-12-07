@@ -227,3 +227,5 @@ All 1,032 foods in `js/data/foods*.js` were checked by rule, and the check now r
 - 2026-12-06 (Q3, Lane A): Monday Home with the rich demo data shows the recap, the "Get your 4-week plan" card and the "Back up your progress" card together (three helper-style cards before Today's nutrition). Nothing is clipped in dark or at 160% text. Not changed: a real member with a plan does not see the plan card, and the backup card only appears when no backup was made. Worth a look if real users report Home feels busy on Mondays.
 
 - 2026-12-07 (T1, Lane A): the `mealPlan` note above is closed. The sync sends the whole saved document, and the merge handles `mealPlan` day by day (newest edit wins inside one day). `tests/mealplansync.mjs` keeps it so.
+
+- T4 (2026-12-07, Lane A, fixed): Profile at 160% text: the Goal card's "Edit" button wrapped to one letter per line; the yearly price said "$5.50/mont h". Both fixed. Note: Privacy appears three times on Profile (row, by the price, footer); kept on purpose (legal links near purchase).

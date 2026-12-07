@@ -1218,3 +1218,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-07 (UTC, improver, thirtieth firing, part 3) — T3 done
 - Full suite in 3 parts (`bash tests/run-parts.sh`): **155 of 156 passed, 1,051 s**. The one failure was `strangerweek.mjs` ("no second in a row"): my T2 label "Weeks in a row" matched it. The check now looks for "days in a row" (the intent); the test passes alone. `smoke.mjs` failed once in the 3-way run-fast and passed alone (load flake). No app change. Next: T4 Profile look. Not run: WebKit.
+
+## Run — 2026-12-07 (UTC, improver) — T4 done
+- Looked at Profile in light, dark, 160% at 390 px. Fixed Edit button squeeze and price word split (`js/screens/profile.js`, `js/screens/premiumui.js`), sw.js v206. Verified: profileorder, premiumui, size, preload and the fast list pass. WebKit not installed; full suite not run this run.
+- **Next:** P7 (re-score and write the next Lane A tasks). Owner items: none.
