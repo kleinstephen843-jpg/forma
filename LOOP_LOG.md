@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, V1 part 1)
+- **V1 part 1.** Shared check moved to `tests/lib/bigcheck.mjs` (now also looks inside sheets); new `tests/bigtext2.mjs` covers welcome, two quiz steps and the Add food sheet at 160% and 200%, light and dark. Passes; looked at the Add food and quiz screenshots (fine). Player, recipe, scan sheet still to do. No app code changed.
+- **Next:** rest of V1, V2, V3.
+
 ## Run — 2026-12-07 (UTC, improver, U2 and U3 done)
 - **U2, U3 done.** New `tests/bigtext.mjs` checks the five tabs at 160% and 200% text in light and dark: no button narrower than its longest word, no clipped button text, no heading broken into pieces, no sideways scroll, first heading above the tab bar. It found two real 200% problems, both fixed: Progress stat tiles and badge cards broke words mid-word (`.grid3` and `.badges` now use auto-fit columns: 3 across up to 160%, 2 across at 200%), and the Nutrition meal card squeezed "Breakfast" into 3 pieces (header row now wraps). Looked at screenshots before and after. 160% layout unchanged.
 - `tests/size.mjs` JS budget 715 to 720 KB: U0's shared Premium list pushed the shell to 716 KB (N2 had it tight). Passing: bigtext, sheets160, smoke, preload, size, lb1, lb4, premiumsame. sw.js v212. Not run: full suite, WebKit.

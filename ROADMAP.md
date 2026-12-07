@@ -695,6 +695,6 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 
 ## Phase 33: Big text everywhere else (Lane A; written 2026-12-07 after U2 and U3)
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
-- [ ] V1. `tests/bigtext.mjs` only covers the five tabs. Extend it (or add `tests/bigtext2.mjs`) to the workout player, the recipe screen, the food search sheet, the scan sheet and the sign-up quiz at 160% and 200% text, light and dark; fix anything squeezed, broken mid-word or hidden.
+- [ ] V1. (part 1 done 2026-12-07: `tests/bigtext2.mjs` and `tests/lib/bigcheck.mjs` cover the welcome screen, two quiz steps and the Add food sheet at 160% and 200%, light and dark, no problems; STILL TO DO: the workout player, the recipe screen, the scan sheet, the rest of the quiz) `tests/bigtext.mjs` only covers the five tabs. Extend it (or add `tests/bigtext2.mjs`) to the workout player, the recipe screen, the food search sheet, the scan sheet and the sign-up quiz at 160% and 200% text, light and dark; fix anything squeezed, broken mid-word or hidden.
 - [ ] V2. Run `tests/bigtext.mjs` and `tests/sheets160.mjs` in WebKit if it is installed (`bash tests/run-webkit.sh`), and fix differences.
 - [ ] V3. Run the full suite once in parts (`bash tests/run-parts.sh`) and log any failure in `QA.md` (this run did not).
