@@ -594,3 +594,5 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root { --line: #8C857A; --muted: var(--ink); --ink-2: var(--ink); --track: #5A544B; }
 }
+/* X2b: on a very small screen (320 px) at big text a long word like "Experienced" cannot fit beside the picture and tick, so it may break there instead of pushing the page sideways (WebKit) */
+@media (max-width: 340px) { .option b { overflow-wrap: anywhere; } .option .col { min-width: 0; } }

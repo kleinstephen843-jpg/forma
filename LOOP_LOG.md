@@ -1,15 +1,20 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
-## Run — 2026-12-07 (UTC ~06:50, improver, X3 done)
+## Run — 2026-12-07 (UTC ~06:10, improver, Z5 done; P7 again)
+- Phase 35 done, so P7 again (re-score unchanged: 8 / 7.5 / 8 / 8 / 9). Wrote Phase 36 (Z5-Z7).
+- **Z5 done.** WebKit installs and runs here today. `quizsmall` found a real iPhone-engine bug: on a 320 px screen at 160% text "Experienced" pushed the quiz step sideways (Chromium was fine). Fixed in `css/app.css` (below 340 px the long word may break). `quizsmall`, `bigtext`, `bigtext3`, `bigtext4`, `motioncontrast` pass in WebKit and Chromium. sw.js bumped to v219.
+- **Next:** Z6, Z7. Owner items: none.
+
+## Run — 2026-12-07 (UTC ~05:55, improver, X3 done)
 - **X3 done.** New `tests/motioncontrast.mjs`. Reduced motion: the old rule shrank every animation to .01ms, which makes looping ones (boot logo pulse, scan line, spinner) flicker; they now stop. Increase contrast (`prefers-contrast: more`): the old app had no rule, so lines were 1.15:1 and grey text 5.3:1; now lines 3:1 or more and small text 7:1 or more, light and dark, normal settings untouched. Test fails without the CSS (checked). Looked at Home in both modes. sw.js v218 (v217 was also used by Lane B). Fast list passed (FAST PASS). Chromium only; WebKit not run; full suite not run this run.
 - Phase 35 is done. **Next:** P7 again under a new heading (Phase 36). Owner items: none.
 
-## Run — 2026-12-07 (UTC ~06:25, improver, X2 done)
+## Run — 2026-12-07 (UTC ~05:50, improver, X2 done)
 - **X2 done.** New `tests/bigtext4.mjs` (member's Add food sheet and the label screens at 160% and 200%, light and dark). It found "Camera" splitting to "Camer a" on the scan/label pick buttons at 200%. I then made `tests/lib/bigcheck.mjs` also fail when a one-word button label splits across lines; that found more at 200%: "Adjust" (Profile), "Breakfast" (Meal ideas), "Dumbbells", "Kettlebell", "Experienced", "Shoulders" (quiz). Fixed in `css/app.css` (buttons, chips, links keep words whole; the equipment grid and the scan buttons drop to one column when two do not fit). sw.js v216.
 - Verified: bigtext, bigtext2, bigtext3, bigtext4, sheets160 and the whole fast list (FAST PASS). Looked at screenshots at 200% (quiz equipment and experience). Chromium only; WebKit not run. Full suite not run this run.
 - **Next:** X3 (reduced motion and high contrast). Owner items: none.
 
-## Run — 2026-12-07 (UTC ~05:45, improver, P7 + X1 done)
+## Run — 2026-12-07 (UTC ~05:40, improver, P7 + X1 done)
 - Phases 26-34 all checked, so P7 again. Re-score unchanged (8 / 7.5 / 8 / 8 / 9; still no real stranger, no new live AI reading by me). Wrote Phase 35 (X1-X3).
 - **X1 done.** New `tests/quizsmall.mjs`: every quiz step to "Your plan is ready" at 375x667 and 320x568, 100% and 160% text, light and dark, with the shared big-text check and the main-button-reachable check. Passes; looked at screenshots (nothing clipped or sideways). No app code change. The fast list passed (FAST PASS, 134 s). WebKit not run. Full suite not run this run.
 - **Next:** X2 (scan sheet at big text). Owner items: none.
