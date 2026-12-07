@@ -40,7 +40,7 @@ const sheet = (p) => p.locator('.sheet, [role=dialog]').last();
 const OUT = process.env.SHOTS || '';
 for (const mode of ['web', 'closed']) {   // web, and the app with the switch off: exactly today's paywall
   const { ctx, p } = await phone(mode); const t = await sheet(p).innerText();
-  ok(/Scan meals with AI/.test(t) && !/Restore purchases/.test(t), mode + ': paywall as today, no Restore purchases');
+  ok(/What Premium adds/.test(t) && !/Restore purchases/.test(t), mode + ': paywall as today, no Restore purchases');
   ok(!/Apple account|App Store/i.test(t), mode + ': no Apple words');
   if (mode === 'closed') ok(/Coming soon/.test(t) && !/Stripe/.test(t) || /Coming soon/.test(t), 'closed: Coming soon, never Stripe in the app');
   ok((await p.evaluate(() => (window.__calls || []).length)) === 0, mode + ': plugin never called');

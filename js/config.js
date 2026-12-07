@@ -21,18 +21,27 @@ export const HEALTH_OPEN = false;
 // A free trial exists only with a trial code (for example LAUNCH): 8 days free, then the plan price. Without a code she is charged at checkout.
 export const TRIAL_DAYS = 8;
 
+// What Premium includes: ONE list, shown on the paywall, the offer after "your plan" and the member's "Your Premium" page,
+// so they can never disagree. Every line must already work (tests/premiumsame.mjs and tests/premiumdoc.mjs).
+export const PREMIUM_INCLUDED = [
+  { icon: 'camera', title: 'Scan a meal, describe it, or read a label', text: 'Calories and protein without typing it all in. You can edit before anything is saved.' },
+  { icon: 'sparkle', title: 'Ask FORMA', text: 'Kind answers about workouts, food and starting again' },
+  { icon: 'calendar', title: 'Your week, in words', text: 'A short note each Monday, and a plan that adjusts itself with Undo' },
+  { icon: 'search', title: 'What can I make?', text: 'Tick what you have, or take a photo of your fridge, and get a meal' },
+];
+// The billing promises that sit under the list (also the same everywhere).
+export const PREMIUM_BILLING = [
+  { icon: 'lock', text: 'Cancel anytime in two taps' },
+  { icon: 'check', text: 'A reminder before you are charged, if you start with a code' },
+];
+
 // Paywall copy and layout live here so a future A/B test only swaps the variant name.
 // Each feature uses an icon name from ui.js. Prices always come from PRICES (never typed twice).
 export const PAYWALL_VARIANT = 'a';
 export const PAYWALL_VARIANTS = {
   a: {
-    title: 'Scan meals with AI',
+    title: 'What Premium adds',
     defaultPlan: 'year',
-    features: [
-      { icon: 'camera', text: 'Snap a photo and get an estimate in seconds' },
-      { icon: 'check', text: 'Edit portions before anything is saved' },
-      { icon: 'chart', text: 'Up to 20 scans a day' },
-      { icon: 'lock', text: 'Cancel anytime in two taps' },
-    ],
+    features: [...PREMIUM_INCLUDED.map((f) => ({ icon: f.icon, text: f.title })), ...PREMIUM_BILLING],
   },
 };

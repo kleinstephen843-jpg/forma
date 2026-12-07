@@ -107,7 +107,7 @@ YOUR DATA IS YOURS
 Everything is saved on your phone. An account is optional and only used to back your data up and use FORMA on more than one device. No ads, and we never sell your information.
 
 FORMA PREMIUM (optional)
-Premium adds AI helpers: describe or photograph a meal to get an estimate, ask FORMA a question, and a written summary of your week. AI numbers are estimates, not exact. Everything else in FORMA stays free.
+Premium adds AI helpers: scan, describe or read a label for a meal to get an estimate, Ask FORMA a question, a short written note about your week with a plan that adjusts (and Undo), and meal ideas from what you have, even a photo of your fridge. AI numbers are estimates, not exact. Everything else in FORMA stays free.
 
 FORMA gives general fitness and nutrition information, not medical advice. Talk to your doctor before starting a new exercise or eating plan.
 ```

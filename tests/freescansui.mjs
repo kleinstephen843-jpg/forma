@@ -30,7 +30,7 @@ for (const mode of ['off', 'old']) {   // switch off, and an old worker: exactly
   const h = makeWorker({ APP_URL: ORIGIN + '/', ANTHROPIC_API_KEY: 'k' });
   const { ctx, p } = await phone(h, { old: mode === 'old' }); await openScan(p);
   const t = await p.locator('.sheet, [role=dialog]').last().innerText();
-  ok(/Scan meals with AI/.test(t), mode + ': paywall shown'); ok(!/free scan|scans free/i.test(t), mode + ': no free-scan words');
+  ok(/What Premium adds/.test(t), mode + ': paywall shown'); ok(!/free scan|scans free/i.test(t), mode + ': no free-scan words');
   ok(await p.locator('input[type=file]').count() >= 0 && await p.locator('button:has-text("Camera")').count() === 0, mode + ': no camera for a non-member');
   await ctx.close();
 }
@@ -55,7 +55,7 @@ for (const mode of ['off', 'old']) {   // switch off, and an old worker: exactly
   ok(await p.evaluate(() => !JSON.parse(localStorage.getItem('unfold:v1')).settings.premium?.token), 'no Premium token was created');
   await openScan(p);
   t = await p.locator('.sheet, [role=dialog]').last().innerText();
-  ok(/used your 3 free scans/.test(t) && /Scan meals with AI/.test(t), 'the 4th time: friendly note and the paywall: ' + t.slice(0, 160));
+  ok(/used your 3 free scans/.test(t) && /What Premium adds/.test(t), 'the 4th time: friendly note and the paywall: ' + t.slice(0, 160));
   ok(await p.locator('button:has-text("Camera")').count() === 0, 'no camera after 3');
   ok(await p.locator('button:has-text("Search or type food instead")').count() >= 1, 'search stays free');
   if (OUT) await p.screenshot({ path: OUT + '/free-scans-used.png' });

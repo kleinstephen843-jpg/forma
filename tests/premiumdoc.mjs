@@ -4,7 +4,7 @@ globalThis.location = { hostname: 'example.test' };
 const { PAYWALL_VARIANTS, PRICES } = await import('../js/config.js');
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const doc = readFileSync(new URL('../PREMIUM.md', import.meta.url), 'utf8');
-const unbuilt = /ask forma|coach|describe|label|adapt|recipes? from|week.*written|voice|fridge/i;
+const unbuilt = /coach|voice|workout plan from|personal trainer|diagnos|medical/i;   // features that do not exist (Ask FORMA, describe, label, adapt, fridge now do: see premiumsame.mjs)
 for (const v of Object.values(PAYWALL_VARIANTS)) for (const f of v.features) ok(!unbuilt.test(f.text), 'paywall line promises only built things: ' + f.text);
 ok(!doc.includes('$' + PRICES.month + '/') && !doc.includes(String(PRICES.year)), 'PREMIUM.md does not restate FORMA prices');
 ok(/Source|https:\/\/www\.myfitnesspal\.com\/premium/.test(doc) && /read 2026-12-06/.test(doc), 'competitor prices cite a link and the date read');

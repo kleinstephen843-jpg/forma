@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, U0 done)
+- **U0 done.** Paywall, plan offer and member page now use one list (`PREMIUM_INCLUDED` + `PREMIUM_BILLING` in `js/config.js`); paywall title is "What Premium adds". terms.html, welcome.html, PREMIUM.md and launch/APP_STORE.md say the same. New `tests/premiumsame.mjs`; old "unbuilt" guard in `premiumdoc.mjs` updated. Verified: premiumsame, premiumdoc, priceguard, iap, planoffer, freescansui (slow, passes) in Chromium; paywall looked at in light and 160% (fits, nothing clipped). sw.js v210.
+- **Next:** U1-U3. Not run: full suite, WebKit. Owner items: none.
+
 ## Run — 2026-12-06 (UTC, improver, twenty-eighth firing, third task) — Q3 done (look only)
 - **Q3 done.** Home on a Monday in light, dark, and dark at 160% text at 390 px: no clipping, no sideways scroll, text readable. Only note (in QA.md): recap, plan and backup cards can stack on a Monday. No app code changed. Not run: full suite (no app change this run beyond Profile order; the touched tests pass), WebKit not installed.
 - **Next:** Q4 (read welcome.html and guides/ as a follower). Owner items: none.

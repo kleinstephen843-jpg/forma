@@ -3,7 +3,7 @@ import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
 import { iapOn, buyInApp, restoreInApp, isNativeApp, offerCodeOn, redeemOfferCode } from '../iap.js';
-import { PRICES, TRIAL_DAYS, PURCHASES_OPEN, PAYWALL_VARIANT, PAYWALL_VARIANTS } from '../config.js';
+import { PRICES, TRIAL_DAYS, PURCHASES_OPEN, PAYWALL_VARIANT, PAYWALL_VARIANTS, PREMIUM_INCLUDED } from '../config.js';
 import {
   premiumConfigured, premium, isPremium, startCheckout, redeemCode, checkPendingClaim, openPortal, refreshStatus, forgetPremium, freeScansNow, refreshFreeScans, onFreeScans, createFriendCode, checkTrialCode, setTrialCode,
 } from '../premium.js';
@@ -13,12 +13,7 @@ import { usageThisMonth, trialNote } from '../premiumuse.js';
 import { store } from '../store.js';
 import { track } from '../events.js';
 
-const INCLUDED = [
-  ['Ask FORMA', 'Kind answers about workouts, food and starting again'],
-  ['Scan a meal, describe it, or read a label', 'Calories and protein without typing it all in'],
-  ['Your week, in words', 'A short note each Monday, and a plan that adjusts itself with Undo'],
-  ['What can I make?', 'Tick what you have and get a meal'],
-];
+const INCLUDED = PREMIUM_INCLUDED.map((f) => [f.title, f.text]);
 const usd = (n) => '$' + n.toFixed(2);
 const fmtDay = (ms) => (ms ? fmtDate(ymd(new Date(ms))) : '');
 
