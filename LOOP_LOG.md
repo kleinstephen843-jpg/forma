@@ -1337,3 +1337,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-07 (UTC ~13:55, improver) — CC2 done
 - New `tests/a11yaccount.mjs` (real worker code, fake network): sign-in, check-your-email, Delete account and signed-in Profile have names, ordered headings, focus in and back; zero console errors. `a11y.mjs` still passes after the audit moved to `tests/lib/a11yaudit.mjs`. No app change, no sw.js bump. Next: CC3 (WebKit). Owner items: none.
+
+## Run — 2026-12-07 (UTC ~14:05, improver) — CC3 done
+- WebKit (installed in the cloud job): premiumui, accountsafetyui, bb, w22, a11yaccount all pass. No app change, no sw.js bump. Added CC4 (full suite in parts, then P7). Full suite not run this run. Owner items: none.
