@@ -415,7 +415,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .glass span { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #7FB6D6; transition: height .25s ease; }
 .glass.on { border-color: #7FB6D6; }
 .glass.on span { height: 78%; }
-.portion-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.portion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.9rem, 1fr)); gap: 5px; }
 .portion-grid .chip { min-height: 48px; padding: 12px 0; text-align: center; font-size: 0.9375rem; }
 .conf { display: inline-flex; gap: 2px; }
 .conf i { width: 6px; height: 12px; border-radius: 2px; background: #E2DDD4; }

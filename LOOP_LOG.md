@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~06:00, improver, Z6 done)
+- **Z6 done.** New `tests/bigtext5.mjs` drives the real scan flow against a fake /scan answer (no live AI) at 160% and 200%, light and dark. Real problem found and fixed: the portion-size row ("0.5x ... 2x") was a fixed six-column grid and cut "2x" off at the right edge at 160% text; it now wraps (`css/app.css`). The test fails without the fix (checked). Looked at screenshots. size and premiumui pass. sw.js bumped. WebKit not run on this one. Full suite started in the background at 05:57 UTC.
+- **Next:** Z7 (whole WebKit list). Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~06:10, improver, Z5 done; P7 again)
 - Phase 35 done, so P7 again (re-score unchanged: 8 / 7.5 / 8 / 8 / 9). Wrote Phase 36 (Z5-Z7).
 - **Z5 done.** WebKit installs and runs here today. `quizsmall` found a real iPhone-engine bug: on a 320 px screen at 160% text "Experienced" pushed the quiz step sideways (Chromium was fine). Fixed in `css/app.css` (below 340 px the long word may break). `quizsmall`, `bigtext`, `bigtext3`, `bigtext4`, `motioncontrast` pass in WebKit and Chromium. sw.js bumped to v219.
