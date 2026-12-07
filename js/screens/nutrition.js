@@ -184,7 +184,7 @@ function WaterCard({ date }) {
   const bump = (d) => store.update((st) => { st.water ||= {}; st.water[date] = Math.max(0, Math.min(16, (st.water[date] || 0) + d)); });
   return html`<div class="card mt12">
     <div class="row between">
-      <div><h3>Water</h3><div class="tiny">${n} of ${WATER_GOAL} glasses${n >= WATER_GOAL ? ' · goal reached 🎉' : ''}</div></div>
+      <div><h3 aria-level="2">Water</h3><div class="tiny">${n} of ${WATER_GOAL} glasses${n >= WATER_GOAL ? ' · goal reached 🎉' : ''}</div></div>
       <div class="row gap8">
         <button class="icon-btn soft" aria-label="Remove a glass" onClick=${() => bump(-1)}><${Icon} name="minus" size=${20} /></button>
         <button class="icon-btn soft" aria-label="Add a glass of water" onClick=${() => bump(1)}><${Icon} name="plus" size=${20} /></button>
@@ -228,7 +228,7 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
   return html`<div class="card mt12">
     <div class="row" style="flex-wrap:wrap">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
-      <div class="grow" style="flex:1 1 7.5em;min-width:7.5em"><h3>${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
+      <div class="grow" style="flex:1 1 7.5em;min-width:7.5em"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
       <span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>
       <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button>
     </div>
@@ -327,7 +327,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     </div>`}
 
     ${mode === 'search' && html`<div class="mt12">
-      <div class="input-unit"><input class="input" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => setQ(e.target.value)} autofocus />
+      <div class="input-unit"><input class="input" aria-label="Search foods" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => setQ(e.target.value)} autofocus />
         <em><${Icon} name="search" size=${18} /></em></div>
       <div class="card mt12" style="padding:4px 14px">
         ${!q && (s.myFoods || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="myfoods-title">My foods</div>

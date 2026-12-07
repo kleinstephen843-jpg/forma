@@ -82,7 +82,7 @@ export function Home() {
 
     ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
       <div class="u-aifs row"><span class="u-fs175">🌿</span>
-        <div class="grow"><h3>Using starter settings</h3>
+        <div class="grow"><h3 aria-level="2">Using starter settings</h3>
           <div class="u-mt4 small">Make them yours in Profile whenever you like.</div></div></div>
       <div class="grid2 mt12">
         <button class="btn" onClick=${() => nav.go('profile')}>Personalise</button>
@@ -91,7 +91,7 @@ export function Home() {
     </div>`}
     ${showFirstMeal && html`<div class="u-p16 card tint mt16" role="status">
       <div class="u-aifs row"><span class="u-fs175">🍽️</span>
-        <div class="grow"><h3>Log your first meal</h3>
+        <div class="grow"><h3 aria-level="2">Log your first meal</h3>
           <div class="u-mt4 small">Tap the button and pick something you ate today. It takes about a minute.</div></div></div>
       <div class="grid2 mt12">
         <button class="btn" onClick=${() => nav.go('nutrition')}>Log a meal</button>
@@ -101,7 +101,7 @@ export function Home() {
     ${(() => {
       return fw && html`<div class="u-p16 card tint mt16" role="status" id="first-week">
         <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🌱</span>
-          <div class="grow"><h3>${fw.allDone ? 'A lovely first week' : 'Your first week'}</h3>
+          <div class="grow"><h3 aria-level="2">${fw.allDone ? 'A lovely first week' : 'Your first week'}</h3>
             <div class="u-mt4 small">${fw.allDone ? 'You have tried all three. Keep going at your own pace.' : 'Three small things to try. No rush.'}</div></div></div>
         <div class="u-g8 col mt12">${fw.items.map((i) => html`<div class="row" style="min-height:48px;gap:12px"><span role="img" aria-label=${i.done ? 'Done' : 'Not yet'} style="font-size:1.375rem">${i.done ? '✅' : '⚪'}</span><span style="font-size:1.0625rem;${i.done ? 'text-decoration:line-through;opacity:.7' : ''}">${i.label}</span></div>`)}</div>
         <button class="u-mh48 btn ghost block mt8" onClick=${() => store.update((d) => { d.settings.firstWeekHidden = true; })}>${fw.allDone ? 'Close' : 'Hide this'}</button>
@@ -110,7 +110,7 @@ export function Home() {
     ${(() => {
       return sp && html`<div class="u-p16 card tint mt16" role="status" id="sunday-plan">
         <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🗓️</span>
-          <div class="grow"><h3>Plan your week</h3>
+          <div class="grow"><h3 aria-level="2">Plan your week</h3>
             <div class="u-mt4 small">Sunday is a nice time to look ahead. ${sp.openDays.length === 1 ? '1 day' : sp.openDays.length + ' days'} next week ${sp.openDays.length === 1 ? 'is' : 'are'} still open. Plan as little or as much as you like.</div></div></div>
         <div class="grid2 mt12">
           <button class="u-mh48 btn" onClick=${() => nav.go('workouts', { tab: 'plan', date: sp.openDays[0], highlight: sp.openDays })}>Open planner</button>
@@ -121,7 +121,7 @@ export function Home() {
     })()}
     ${showGetPlan && html`<div class="u-p16 card tint mt16">
       <div class="u-aifs row"><span class="u-fs175">🗓️</span>
-        <div class="grow"><h3>Get your 4-week plan</h3>
+        <div class="grow"><h3 aria-level="2">Get your 4-week plan</h3>
           <div class="u-mt4 small">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
       <div class="grid2 mt12">
         <button class="btn" onClick=${() => setPlanOpen(true)}>Make my plan</button>
@@ -172,11 +172,11 @@ export function Home() {
       <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
     </div>`}
     ${step?.finished && html`<div class="card tint mt16"><div class="row"><span class="u-fs1875">🌟</span>
-      <div class="grow"><h3>You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Keep going with your own workouts in Workouts, under Plan.</div></div></div></div>`}
+      <div class="grow"><h3 aria-level="2">You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Keep going with your own workouts in Workouts, under Plan.</div></div></div></div>`}
 
     <!-- Calories -->
     <button id="home-nutrition" class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
-      <div class="row between"><h3>Today’s nutrition</h3><span class="link" style="white-space:nowrap">Diary ›</span></div>
+      <div class="row between"><h3 aria-level="2">Today’s nutrition</h3><span class="link" style="white-space:nowrap">Diary ›</span></div>
       <div class="row mt12" style="gap:12px 18px;flex-wrap:wrap;justify-content:center">
         <${Ring} value=${tot.calories} max=${t.calories} size=${138} stroke=${13} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
           <div><div class="u-fs1875 big-num"><${CountUp} value=${Math.abs(r0(left))} /></div>
@@ -239,7 +239,7 @@ export function Home() {
       ${[0, 1, 2, 3, 4, 5, 6].map((i) => {
         const d = addDays(wk, i), ds = ymd(d);
         const done = completedOn(s, ds).length > 0, plan = !!workoutForDate(s, ds);
-        return html`<button class=${'day-pill' + (ds === today ? ' today' : '')} onClick=${() => nav.go('workouts', { tab: 'plan', date: ds })}>
+        return html`<button class=${'day-pill' + (ds === today ? ' today' : '')} aria-label=${DOW[d.getDay()] + ' ' + d.getDate() + (done ? ', workout done' : plan ? ', workout planned' : '')} onClick=${() => nav.go('workouts', { tab: 'plan', date: ds })}>
           ${DOW[d.getDay()][0]}<b>${d.getDate()}</b><i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
       })}
     </div>

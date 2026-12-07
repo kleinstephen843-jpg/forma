@@ -2,6 +2,24 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 13:15 UTC - Run summary (scheduled run, started 12:32 UTC)
+- **Finished and pushed: LB10, the screen reader sweep. LB10 is checked off.** The app is at forma-v232.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer). One Lane B extra this run; LB11 was not started because the time was up.
+- **Next run:** LB11 (bring `README.md` up to date and write the new plain-English `FEATURES.md` for the App Store listing), then LB13.
+- **Needs a human:** (1) NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches. (2) The owner: rows L1 to L10, L14, L20, W15, W21, W46, W47 in `QA.md`. (3) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off. (4) For the owner to know: the whole app now has only about 270 bytes left under the 815 KB limit in `tests/size.mjs`. The next addition of any size needs something trimmed or the limit raised.
+
+## 2026-12-07 13:10 UTC - LB10: the app as a screen reader meets it. Checked off
+- **What I did first:** rewrote `tests/a11y.mjs` so it walks the five main tabs, 19 sheets and screens (exercise details, food search, the workout player and its summary, every Profile sheet, Meal ideas, a recipe, the week planner) and every step of the setup quiz. On each it checks five things: every button, link and box has a name that can be read out; headings go down one level at a time; nothing tappable is a plain box a screen reader cannot reach; every sheet says what it is; and the focus goes into a sheet when it opens and back where it was when it closes. The first run found 33 problems.
+- **Fixed:**
+  1. **Sheets and focus (row A1, the big one).** Before, someone using VoiceOver or a keyboard opened a sheet and was left on the page behind it, and lost her place when it closed. Now every sheet takes the focus when it opens and gives it back to the button that opened it. It never jumps back into a typing box, so the phone keyboard does not pop up by surprise.
+  2. **Two boxes with no name (A2):** the food search box and the first-name box in the setup quiz are now read out as "Search foods" and "First name".
+  3. **Headings (A3):** on Home, Nutrition and the workout summary the card titles skipped a level. They are now read out one level down from the page title. Nothing looks different.
+  4. **Colour alone (A5):** on the "This week" strip and the Plan calendar, a planned day and a finished day differed only by the dot's colour (orange or green). Now a planned day is a small **ring** and a finished day a **filled dot**, the dots are a touch bigger, the calendar's key matches, and each day is read out in words, for example "Mon 30, workout planned".
+- **Left open, written in `QA.md`:** A4 (a chart is read out as one picture with its latest number; the single bars cannot be reached one by one) and A6 (the photo scan steps and the Progress sheets were not walked this run; account and Premium pages are Lane A's).
+- **What she will notice on a normal phone:** only the ring for planned days. No stored data touched.
+- **Files:** `js/ui.js`, `js/screens/home.js`, `nutrition.js`, `onboarding.js`, `planner.js`, `player.js`, `profile.js`, `css/app.css` (a few lines at the end), `tests/a11y.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v232.
+- **Checked:** pictures of a sheet open and closed in light, dark and at 160% text, and of the week strip and calendar, looked at. `bash tests/run-fast.sh` with a11y, lb9rows, size, nickqa and sundayplan: 65 of 65 passed and it printed **FAST PASS**.
+
 ## 2026-12-07 12:15 UTC - Run summary (scheduled run, started 11:32 UTC)
 - **Finished and pushed: LB9, the last part. LB9 is now checked off.** The app is at forma-v230.
 - **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer). One Lane B extra this run; LB10 was not started because the time was up.

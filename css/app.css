@@ -623,3 +623,8 @@ select.input { text-overflow: ellipsis; }
 .clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .u-nw { white-space: nowrap; }
 #idea-search::placeholder, #plan-search::placeholder { font-size: min(1em, 6.2vw); } /* L28: the hint fits a 320 px phone at the largest text */
+.sheet:focus { outline: 0; }
+/* LB10: planned and done differ by shape, not only colour: a ring is planned, a filled dot is done. */
+.dot { width: 8px; height: 8px; }
+.dot.plan, .day-pill.sel .dot.plan { background: transparent; box-shadow: inset 0 0 0 2px var(--peach); }
+.day-pill.sel .dot.plan { box-shadow: inset 0 0 0 2px currentColor; }

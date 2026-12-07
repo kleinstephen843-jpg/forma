@@ -55,10 +55,10 @@ export function Planner({ date: initial, highlight = [] }) {
         ${cells.map((d) => {
           const ds = ymd(d), done = completedOn(s, ds).length > 0, plan = !!workoutForDate(s, ds);
           const cls = ['c', highlight.includes(ds) && !done && !plan ? 'open' : '', d.getMonth() !== month.getMonth() ? 'out' : '', ds === today ? 'today' : '', ds === sel ? 'sel' : ''].join(' ');
-          return html`<button class=${cls} onClick=${() => setSel(ds)} aria-label=${fmtDate(ds)}>${d.getDate()}<i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
+          return html`<button class=${cls} onClick=${() => setSel(ds)} aria-label=${fmtDate(ds) + (done ? ', workout done' : plan ? ', workout planned' : '')}>${d.getDate()}<i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
         })}
       </div>
-      <div class="legend mt8" style="justify-content:center"><span><i style="background:var(--peach);border-radius:50%"></i>Planned</span><span><i style="background:var(--sage);border-radius:50%"></i>Completed</span>${highlight.length > 0 && html`<span><i style="border:2px solid var(--sage);border-radius:50%;background:none"></i>Still open</span>`}</div>
+      <div class="legend mt8" style="justify-content:center"><span><i style="border:2px solid var(--peach);border-radius:50%"></i>Planned</span><span><i style="background:var(--sage);border-radius:50%"></i>Completed</span>${highlight.length > 0 && html`<span><i style="border:2px solid var(--sage);border-radius:50%;background:none"></i>Still open</span>`}</div>
     </div>
 
     <div class="card mt12">

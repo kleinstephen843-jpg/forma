@@ -19,6 +19,9 @@ import { buildIcs, workoutDays } from '../reminders.js';
 import { HealthProfile } from './healthui.js';
 import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 
+const Row = ({ icon, label, value, onClick }) => html`<button class="u-wl list-item" onClick=${onClick}>
+  <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${icon} size=${20} /></span>
+  <span class="grow"><b>${label}</b>${value && html`<div class="tiny">${value}</div>`}</span><${Icon} name="right" size=${18} /></button>`;
 export function Profile({ params = {} }) {
   const s = useStore();
   const p = s.profile;
@@ -29,10 +32,6 @@ export function Profile({ params = {} }) {
   const t = currentTargets(s);
   const lp = latestProfile(s);
   const goal = GOALS.find((g) => g.id === p.goal);
-
-  const Row = ({ icon, label, value, onClick }) => html`<button class="u-wl list-item" onClick=${onClick}>
-    <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${icon} size=${20} /></span>
-    <span class="grow"><b>${label}</b>${value && html`<div class="tiny">${value}</div>`}</span><${Icon} name="right" size=${18} /></button>`;
 
   return html`<div class="screen">
     <div class="topbar"><div><div class="eyebrow">Profile</div><h1>${p.name}</h1></div></div>

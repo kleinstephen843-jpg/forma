@@ -121,15 +121,20 @@ function useBackClose(onClose) {
 }
 export function Sheet({ title, onClose, children, full = false, right = null }) {
   useBackClose(onClose);
+  const box = useRef();
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e) => e.key === 'Escape' && onClose?.();
     window.addEventListener('keydown', onKey);
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
-  }, []);
+    // Screen readers and keyboards: the sheet takes the focus as it opens and hands it back as it closes (LB10).
+    // Never back to a typing box: that would pop the phone keyboard up again.
+    const was = document.activeElement;
+    if (!box.current.contains(was)) box.current.focus();
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); if (was?.isConnected && !/INPUT|TEXTAREA/.test(was.tagName)) was.focus(); };
+  }, [title]);
   return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && onClose?.()}>
-    <div class=${'sheet' + (full ? ' full' : '')} role="dialog" aria-modal="true" aria-label=${title}>
+    <div class=${'sheet' + (full ? ' full' : '')} ref=${box} tabindex="-1" role="dialog" aria-modal="true" aria-label=${title}>
       ${!full && html`<div class="sheet-handle"></div>`}
       ${title && html`<div class="sheet-head">
         <h2>${title}</h2>

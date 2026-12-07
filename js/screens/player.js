@@ -353,24 +353,24 @@ function Summary({ a, units }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>
     </div>
     ${prs.length > 0 && html`<div class="card mt12" style="background:var(--gold-soft)">
-      <div class="row"><span class="u-fs15">🏆</span><h3>New personal best${prs.length > 1 ? 's' : ''}!</h3></div>
+      <div class="row"><span class="u-fs15">🏆</span><h3 aria-level="2">New personal best${prs.length > 1 ? 's' : ''}!</h3></div>
       ${prs.map((p) => html`<div class="row between mt8"><span>${p.name}</span><span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>`}
     <div class="card mt12">
-      <h3>Muscles worked</h3>
+      <h3 aria-level="2">Muscles worked</h3>
       <div class="chips mt8">${muscles.map((m) => html`<span class="tag peach">${MUSCLES[m].name}</span>`)}</div>
       <div class="divider"></div>
       ${exercises.map((e) => html`<div class="row between" style="padding:4px 0"><span class="u-ink2 small">${e.name}</span>
         <span class="small" style="white-space:nowrap">${e.sets.filter((x) => x.done).length} of ${e.sets.length} sets</span></div>`)}
     </div>
     <div class="card mt12" role="group" aria-label="How hard did that feel?">
-      <h3>How hard did that feel?</h3>
+      <h3 aria-level="2">How hard did that feel?</h3>
       <div class="u-g8 row mt8">
         ${[['easy', 'Easy'], ['just-right', 'Just right'], ['tough', 'Tough']].map(([id, label]) => html`<button key=${id} class=${'btn grow ' + (effort === id ? '' : 'secondary')} style="white-space:nowrap;padding-left:6px;padding-right:6px" aria-pressed=${effort === id} onClick=${() => setEffort(effort === id ? null : id)}>${label}</button>`)}
       </div>
       <p class="tiny mt8">Just for you. It helps pick your next workout.</p>
     </div>
-    <label class="card mt12" style="display:block"><h3>A note for next time <span class="tiny" style="font-weight:400">(optional)</span></h3>
+    <label class="card mt12" style="display:block"><h3 aria-level="2">A note for next time <span class="tiny" style="font-weight:400">(optional)</span></h3>
       <input class="input mt8" id="workout-note" maxlength=${NOTE_MAX} placeholder="e.g. knee felt off, used 8 lb" value=${note} onInput=${(e) => setNote(e.target.value)} /></label>
     <div class="u-f1"></div>
     <button class="btn block mt24" onClick=${done}>Save & close</button>

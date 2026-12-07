@@ -128,7 +128,7 @@ export function Onboarding() {
     },
     {
       key: 'name', valid: f.name.trim().length > 0, title: 'What should we call you?', render: () => html`
-        <input class="input" autofocus placeholder="Your first name" value=${f.name} onInput=${(e) => set('name', e.target.value)} />`,
+        <input class="input" autofocus aria-label="First name" placeholder="Your first name" value=${f.name} onInput=${(e) => set('name', e.target.value)} />`,
     },
     {
       key: 'about', valid: Number(f.age) >= 13 && Number(f.age) <= 100, title: 'A little about you',
