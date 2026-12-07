@@ -144,7 +144,7 @@ export const DEMOS = {
   },
   shrug: {
     name: 'Shrug', cue: 'Lift your shoulders toward your ears, pause, lower.', dur: 3000, db: 'end', scene: '',
-    frames: pingpong({ ...stand, S: [100, 24.2], ua: 0, fa: 0 }, { S: [100, 21.6] }),
+    frames: pingpong({ ...stand, S: [100, 24.2], ua: 0, fa: 0, sl: 0 }, { sl: 5 }),
   },
 
   // ---------- ARMS ----------
@@ -394,7 +394,7 @@ export const DEMOS = {
   },
   'chin-tuck': {
     name: 'Chin tuck', cue: 'Glide your head straight back, nose level. Hold a breath, relax.', dur: 4000, scene: '',
-    frames: pingpong({ ...stand, h: [100, 58], ua: 5, fa: 5, hn: 8 }, { hn: -10 }),
+    frames: pingpong({ ...stand, h: [100, 58], ua: 5, fa: 5, hn: 8, hx: 3 }, { hn: -4, hx: -5 }),
   },
   'wall-stand': {
     name: 'Wall posture stand', cue: 'Bottom, shoulders and head lightly on the wall. Stand tall and breathe.', dur: 4600,

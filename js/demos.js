@@ -29,6 +29,8 @@ export function solve(p) {
   else { mid = add(hip, dir(p.t ?? 180), L.torso); sh = add(mid, dir(p.tu ?? p.t ?? 180), L.torso); }
   const topDir = ang(mid, sh);
   const head = add(sh, dir(topDir + (p.hn || 0)), 4 + L.head);
+  if (p.hx) head[0] += p.hx; // head glides forward or back (chin tuck)
+  if (p.sl) sh[1] -= p.sl; // shoulders rise toward the ears while the head stays (shrug)
   const arm = (i) => {
     const hand = i ? p.hand2 ?? p.hand : p.hand;
     if (hand) { const r = ik(sh, hand, L.arm1, L.arm2, (i ? p.eb2 : null) ?? p.eb ?? -1); return [sh, r.mid, r.end]; }

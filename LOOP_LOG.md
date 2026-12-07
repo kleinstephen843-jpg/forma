@@ -1380,3 +1380,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC ~13:40, improver) — EE2
 - **EE2:** Wall Angels hands now slide up the wall (hand target on the wall, bent elbow); Chest Opener arm swings back, not forward-overhead. Screenshots looked at. `c3`, `preload` FAST PASS. sw.js v236. WebKit/full suite not run.
 - **Next:** EE3 (L7-L10). Owner items: none.
+
+## Run — 2026-12-07 (UTC ~16:20, improver, FF3)
+- **FF3 done.** Drew all 79 cartoon demos as frame sheets (0, 25, 50, 75 percent) and zoomed on twelve suspects. Found Shrug did not move at all (clamped at full reach) and Chin Tuck barely moved; fixed both with two new optional pose fields (`sl` shoulder lift, `hx` head slide) in `js/demos.js`/`js/demo_poses.js`. Logged as QA L19. sw v246. Verified: before/after frame sheets, `preload` and `c3` and the fast list pass. Chromium only.
+- **FF2:** full suite started in the background at the start of the run; not finished when this entry was written (about 1 of 189 files after ~15 min on this slow box), so FF2 stays open. No failures seen.
+- **Next:** FF2 (full suite), FF4 (P7 re-score, Phase 43). Owner items: none.
