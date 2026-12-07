@@ -2,6 +2,15 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 05:20 UTC - Run summary (scheduled run, started 04:32 UTC)
+- **Finished and pushed:** LB4 part 6, the workout player and exercise details read as a first-timer (entry below). Four wording fixes, eight new rows in `QA.md`. The app is at forma-v215 (the owner's side took v214 in the same half hour, so I went one higher).
+- **LB6, run 1 of 3: DONE. 163 of 163 tests passed.** The slow full suite ran to the end in four parts (54, 54, 54 and 1 tests) on the code as it stood at the start of this run (forma-v213). No test failed, so nothing is flaky so far. It took the whole run, about 45 minutes, because it shared the machine with my other tests. Two more full runs are needed before LB6 can be checked off.
+- **Checked:** screenshots in light, dark and 160% text; `bash tests/run-fast.sh` printed FAST PASS (65 tests). The live site still served the owner's v214 two minutes after my push, so I have not seen v215 live yet; the next run should confirm it.
+- **This run went a few minutes over the 45-minute limit**, waiting for the last ten slow tests rather than throwing the run away.
+- **LB5 still blocked here** (WebKit cannot be installed in this cloud environment). **Recipes still stopped** (waiting for Nick's yes on 500 KB).
+- **Next run:** start LB6 run 2 at once in the background, and meanwhile fix W28 (Finish should ask first) and walk Meal ideas and the week planner for LB4.
+- **Needs a human:** the same four as below: (1) NICK: recipe text allowance 250 KB to 500 KB? (2) LB5: allow the two WebKit download sites here, or the owner has Lane A run `bash tests/run-webkit.sh`. (3) The owner: rows W15, W21, W22 in `QA.md`. (4) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
 ## 2026-12-07 05:05 UTC - LB4 part 6: the workout player and exercise details read as a first-timer
 - Started a "Desk reset" workout with a brand-new profile at iPhone size and read every screen: the warm-up, the sets screen, the rest timer and its "Why rest?" note, "How to do it" (exercise details), "Swap this move", Finish and the summary. Eight new rows in `QA.md` (W25 to W32).
 - **Fixed (4):**
