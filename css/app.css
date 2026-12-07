@@ -580,3 +580,17 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 .streak-dot-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .streak-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--line); }
 .streak-dot.on { background: var(--peach); }
+
+/* ===== X3: reduced motion and "increase contrast" ===== */
+@media (prefers-reduced-motion: reduce) {
+  /* a looping animation squashed to .01ms would flicker, so loops stop instead of speeding up */
+  .boot-logo, .scan-photo .scanline, .skel, .spinner { animation: none !important; }
+  .boot-logo { opacity: .8; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: #8A847A; --muted: var(--ink-2); --track: #CFC9BF; }
+  .card, .input, .chip, .option, .btn.secondary { border: 1.5px solid var(--line); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --line: #8C857A; --muted: var(--ink); --ink-2: var(--ink); --track: #5A544B; }
+}
