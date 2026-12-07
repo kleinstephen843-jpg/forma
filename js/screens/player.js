@@ -149,7 +149,7 @@ export function Player() {
 
     <div class="u-f1"></div>
     ${next
-      ? html`<div class="card flat mt16 row"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow ellipsis">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
+      ? html`<div class="card flat mt16 row"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
       : html`<div class="card flat mt16 row"><span class="u-fs125">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
     <div class="row mt12 gap8">
       <button class="icon-btn" aria-label="Previous exercise" disabled=${a.idx === 0} style=${a.idx === 0 ? 'opacity:.35' : ''} onClick=${() => go(a.idx - 1)}><${Icon} name="left" /></button>

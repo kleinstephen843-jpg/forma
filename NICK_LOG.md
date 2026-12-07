@@ -2,6 +2,27 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 11:15 UTC - Run summary (scheduled run, started 10:32 UTC)
+- **Finished and pushed: LB9 part 3, and a real bug found on the way.** The app is at forma-v228. LB9 is NOT checked off yet (a last look at the middle sizes and a few small rows remain).
+- **The bug (row L12):** for a day the quick test had failed about one time in four at the Profile tab. It was not the test. If she tapped a tab in the very instant that tab finished loading in the background, **the tab stayed blank for good** until she left and came back. I caught it in a picture (a blank Profile tab), found the cause and fixed it with one line. It could happen on Nutrition, Workouts, Progress and Profile, rarely, mostly just after opening the app.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer). One Lane B extra this run, because LB9 is a big one.
+- **Next run:** finish LB9: look at the 375 px, 430 px and dark pictures of the sheets, then the small rows L21, L28, L29, L30, W35, W39, W44, W45, and check LB9 off. Then LB10 (screen reader sweep).
+- **Needs a human:** (1) NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches. (2) The owner: rows L1 to L10, L14, L20, W15, W21, W22, W46, W47 in `QA.md`. (3) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
+## 2026-12-07 11:10 UTC - LB9 part 3: every sheet, the player, the setup quiz, Meal ideas and the planner on the smallest phone at the largest text
+- **How:** a new test, `tests/lb9sheets.mjs`, opens 20 sheets and screens plus all 14 steps of the setup quiz at 320 px wide with 160% text, and again at 390 px with normal text. On each it looks at every word: none may split in the middle, and none may run off the side. I also looked at all 34 small-phone pictures by eye.
+- **Fixed (all at 320 px, 160% text; nothing changes at normal sizes on a normal phone):**
+  1. L22: quiz answers split beside their picture ("Feel healthie / r", "Experien / ced"). The words now go under the picture when they do not fit beside it.
+  2. L23: two-across quiz cards split "Should / ers" and "Stronges / t week". They now go one-across when a word would not fit.
+  3. L24: the big quiz heading split "preference / s?". It now stops growing at the width of the screen.
+  4. L25: in Add food, Meal ideas and the planner's "pick a meal", the Breakfast / Lunch / Dinner / Snacks row ran off the right edge ("Din"). It now wraps on to a second line. On a 320 px phone this also happens at normal text, where it used to scroll sideways.
+  5. L26: in the workout player the "NEXT" line cut the next move to "Sea...". The name now shows in full.
+  6. L27: on the Privacy sheet "Workouts finished 14" split the number as "1 / 4".
+- **Left open, small, mine:** L28 (the grey hint in the Meal ideas search box is cut to "Search meal ide"), L29 ("Calorie / s" on Profile, missed last run), L30 ("Fem..." in Edit profile).
+- **L12, the blank tab:** see the summary above. `tests/lazywait.mjs` now forces that exact timing; it fails without the fix and passes with it.
+- **Files:** `css/app.css` (one new block at the end), `js/ondemand.js` (one line), a class name each in `js/screens/onboarding.js`, `nutrition.js`, `mealplanui.js`, `player.js`, `tests/lb9sheets.mjs` (new), `tests/lazywait.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v228. No words changed and no stored data touched.
+- **Checked:** the pictures above, before and after. `bash tests/run-fast.sh` with lb9sheets, lazywait, lb9, mealplan, nickqa and size: 66 of 66 passed and it printed **FAST PASS** (the first clean fast run in several hours, now that the blank-tab bug is gone). The quick test also passed 3 times of 3 after the fix, on top of the forced-timing check.
+
 ## 2026-12-07 10:15 UTC - Run summary (scheduled run, started 09:32 UTC)
 - **Finished and pushed: LB9 part 2.** I looked at all five main tabs on the smallest phone (320 px) at the largest text (160%) and fixed every word or number that split in the middle (entry below). The app is at forma-v226. LB9 is NOT checked off yet: the sheets, the workout player, the setup quiz, Meal ideas and the planner still need the same look.
 - **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer). Only one Lane B extra was worked this run, because LB9 is a big one.

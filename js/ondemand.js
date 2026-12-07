@@ -17,7 +17,7 @@ export function onDemandScreen(load, pick, waitingText = 'Getting this ready…'
     const [failed, setFailed] = useState(false);
     const go = () => { setFailed(false); get().then((c) => setC(() => c), () => setFailed(true)); };
     useEffect(() => {
-      if (mod) return undefined;
+      if (mod) { setC(() => mod); return undefined; } // it arrived between the first draw and now (L12: the tab stayed blank)
       go(); const t = setTimeout(() => setLate(true), 400); return () => clearTimeout(t);
     }, []);
     if (C) return html`<${C} ...${props} />`;

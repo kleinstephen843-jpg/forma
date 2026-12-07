@@ -24,5 +24,21 @@ for (const scale of [1, 1.6]) {
   ok(!(await p.$('#ondemand-failed')), 'the error is gone once it loads');
   await ctx.close();
 }
+// L12: a screen whose file arrives just after its first draw (tapping a tab in the same instant the idle preload finishes) used to stay blank for good.
+{
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto('http://127.0.0.1:5412/'); await p.waitForTimeout(600);
+  const shown = await p.evaluate(async () => {
+    const { html, render } = await import('/js/lib.js'); const { onDemandScreen } = await import('/js/ondemand.js');
+    const S = onDemandScreen(() => Promise.resolve({ X: () => html`<p id="race-ok">here</p>` }), (m) => m.X);
+    const box = document.createElement('div'); document.body.appendChild(box);
+    S.preload(); render(html`<${S} />`, box); // the file lands right after this first draw
+    await new Promise((r) => setTimeout(r, 900));
+    return !!box.querySelector('#race-ok');
+  });
+  ok(shown, 'a screen that arrives right after its first draw still shows (L12)');
+  await ctx.close();
+}
 await b.close(); srv.kill(); ok(!errs.length, 'page errors ' + errs.join('|'));
 console.log(bad ? bad + ' FAILED' : 'lazywait ok'); process.exit(bad ? 1 : 0);

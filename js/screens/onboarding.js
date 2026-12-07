@@ -170,7 +170,7 @@ export function Onboarding() {
     },
     {
       key: 'trouble', valid: true, skip: true, title: 'Anything we should go easy on?', sub: 'Choose any that bother you.',
-      render: () => html`<div class="grid2">${TROUBLE.map((g) => html`
+      render: () => html`<div class="grid2 fit2">${TROUBLE.map((g) => html`
         <button class=${'option' + (f.trouble.includes(g.id) ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0"
           onClick=${() => toggle('trouble', g.id, 'none')}>
           <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`,
@@ -235,7 +235,7 @@ export function Onboarding() {
         const w1 = prog.weeks[0];
         const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
         return html`
-          <div class="u-g8 grid2">${prog.weeks.map((w) => html`
+          <div class="u-g8 grid2 fit2">${prog.weeks.map((w) => html`
             <div class=${'card' + (w.week === 1 ? ' tint' : '')} style="padding:12px;margin:0">
               <div class="small"><b>Week ${w.week}</b>${w.week === 1 ? ' · this week' : ''}</div>
               <div class="u-mt4 small">${w.note}</div></div>`)}</div>
@@ -287,7 +287,7 @@ export function Onboarding() {
       <div class="bar" style="flex:1;margin-left:12px"><i style=${`width:${(step / (steps.length - 1)) * 100}%;background:var(--sage)`}></i></div>
     </div>`}
     <div key=${cur.key} style="animation:fadeUp .35s">
-      ${cur.title && html`<h1 style=${`margin-bottom:${cur.sub ? 8 : 14}px`}>${cur.title}</h1>`}
+      ${cur.title && html`<h1 class="h1fit" style=${`margin-bottom:${cur.sub ? 8 : 14}px`}>${cur.title}</h1>`}
       ${cur.sub && html`<p class="sub" style="margin:0 0 22px">${cur.sub}</p>`}
       ${WHY[cur.key] && html`<p class="why">${WHY[cur.key]}</p>`}
       ${!cur.sub && !WHY[cur.key] && cur.title && html`<div style="height:14px"></div>`}

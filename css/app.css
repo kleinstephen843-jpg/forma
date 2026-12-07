@@ -610,3 +610,11 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 .list-item > .grow { flex-basis: 5.5rem; }
 .list-item > :last-child:not(.grow) { margin-left: auto; }
 select.input { text-overflow: ellipsis; }
+
+/* LB9 part 3: the setup quiz on the smallest phone at the largest text. A long answer ("Experienced") goes under its picture instead of
+   splitting, two-across cards go one-across when a word would not fit, and a long word in the big heading ("preferences?") stays whole. */
+.option { flex-wrap: wrap; }
+.option > .col { flex: 1 1 6.5rem; }
+.grid2.fit2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.h1fit { font-size: min(2rem, 11vw); }
+#stored-counts b { white-space: nowrap; flex: none; } /* the count on the Privacy sheet split as "1 / 4" */

@@ -288,7 +288,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       onSave=${(qty) => { addItems(date, meal, [makeItem(picked, qty, { source: picked.source || 'database' })]); toast(`Added to ${label}`); onClose(); }} onClose=${onClose} />`;
   }
   return html`<${Sheet} title="Add food" onClose=${onClose}>
-    <div class="u-mb8 muscle-pills">${MEALS.map((m) => html`<button class=${'chip sm' + (meal === m.id ? ' on' : '')} onClick=${() => setMeal(m.id)}>${m.label}</button>`)}</div>
+    <div class="u-mb8 chips">${MEALS.map((m) => html`<button class=${'chip sm' + (meal === m.id ? ' on' : '')} onClick=${() => setMeal(m.id)}>${m.label}</button>`)}</div>
     <button class="card peach row" style="width:100%;text-align:left;padding:16px" onClick=${onScan}>
       <span class="thumb peach" style="background:var(--thumb-bg)"><${Icon} name="camera" /></span>
       <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">The AI makes an estimate. You check it before it’s saved.</span></span>
@@ -428,7 +428,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
     <div class="input-unit mt12"><input class="input" id="idea-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meal ideas by name or food" placeholder="Search meal ideas" value=${q} onInput=${(e) => setQ(e.target.value)} />
       ${q ? html`<button class="icon-btn plain" id="idea-search-clear" aria-label="Clear search" style="position:absolute;right:2px;top:50%;transform:translateY(-50%)" onClick=${() => setQ('')}><${Icon} name="x" size=${18} /></button>` : html`<em><${Icon} name="search" size=${18} /></em>`}</div>
     ${q.trim() ? html`<p class="tiny mt8" id="idea-search-note">Searching all meals. Tap Add to put one in ${label}.</p>`
-      : html`<div class="u-mb8 muscle-pills mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
+      : html`<div class="u-mb8 chips mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
     <div class="tiny mt8" aria-hidden="true">Show only</div>
     <div class="chips mt8" id="idea-filters" role="group" aria-label="Show only">${FILTERS.map(([id, l]) => html`<button class=${'chip sm' + (tags.includes(id) ? ' on' : '')} data-tag=${id} aria-pressed=${tags.includes(id)} onClick=${() => toggleTag(id)}>${tags.includes(id) ? '✓ ' : ''}${l}</button>`)}</div>
     ${tags.includes('df') && html`<p class="tiny mt8" id="idea-df-note">Bread, wraps and jarred sauces differ by brand. Check the label if you avoid dairy completely.</p>`}
@@ -472,7 +472,7 @@ function FreshSheet({ date, meal, onClose, lowSalt }) {
   return html`<${Sheet} title=${lowSalt ? 'Lower-salt picks' : 'Fresh, light snacks'} onClose=${onClose}>
     <p class="small">${lowSalt ? 'Plain foods you cook or prepare yourself usually carry less added salt than packaged, deli or restaurant food. Brands and recipes vary, so check the label if you are watching your salt, and ask your doctor what is right for you.' : 'Fruit and vegetables are mostly water, so they are light and filling, and they bring a little fibre too. Pair one with something that has protein, like yogurt or cheese, for a snack that lasts.'}</p>
     <div class="tiny mt8">Adding to</div>
-    <div class="u-mb8 muscle-pills">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
+    <div class="u-mb8 chips">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
     <div class="card mt8" style="padding:4px 14px">
       ${list.map((f) => html`<button class="list-item" style="width:100%;text-align:left;min-height:56px" onClick=${() => setPicked(f)}>
         <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${logged.has(f.name) ? html` · <span class="logged-tick" data-logged="1" style="color:var(--accent-text,inherit)">✓ Already logged</span>` : ''}</div></div>
@@ -498,7 +498,7 @@ function IdeasSheet({ date, meal, target, onClose }) {
     <p class="small">${proteinWhy(target)}</p>
     <div class="row mt12" style="flex-wrap:wrap;gap:8px">${IDEA_GROUPS.map(([id, l]) => html`<button class=${'chip sm' + (group === id ? ' on' : '')} onClick=${() => setGroup(id)}>${l}</button>`)}</div>
     <div class="tiny mt8">Adding to</div>
-    <div class="u-mb8 muscle-pills">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
+    <div class="u-mb8 chips">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
     <div class="card mt8" style="padding:4px 14px">
       ${list.map((f) => html`<button class="list-item" style="width:100%;text-align:left;min-height:56px" onClick=${() => setPicked(f)}>
         <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving} · ${f.calories} kcal</div></div>
