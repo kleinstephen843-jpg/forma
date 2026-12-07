@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~09:00, improver, AA1 partial)
+- **AA1 not finished (full suite not finished).** `bash tests/run-parts.sh` ran 16 minutes: part 3 (b4 alone) ALL PASS; parts 1 and 2 reached about 27 of 86 files each, every one `ok`, no FAIL lines. Stopped at the 15-minute cap. AA1 stays unchecked. This box does about 2 files a minute per part, so the full list needs ~40 minutes; consider running it in 2 or 3 separate runs by slice (`bash tests/run-all.sh 1/6` etc.).
+- No code changes, sw.js unchanged (v224). **Next:** AA1 by slices, then P7. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~08:30, improver, Phase 37)
 - Wrote Phase 37 (AA1-AA3) after the ninth P7 re-score (unchanged 8 / 7.5 / 8 / 8 / 9).
 - **AA2 done.** New `tests/emptystates.mjs`; real finds at 320 px: "Your progress" split mid-word, "Last 7 days" in five lines. Fixed with wrapping headers in `css/app.css`; looked at screenshots (light, dark, 160%/200%); passes. sw.js v223.
