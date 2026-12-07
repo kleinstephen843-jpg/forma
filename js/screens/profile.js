@@ -128,9 +128,11 @@ export function Profile({ params = {} }) {
       <button class="btn block" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>
       ${signedIn()
-        ? html`<p>Your FORMA data is saved on this phone <b>and backed up to your FORMA account</b> (stored securely on FORMA’s server at Cloudflare) so you can use it on other devices. Progress photos stay only on this phone. You can delete your account any time in Profile.</p>`
-        : html`<p>Everything in FORMA — your profile, diary, workouts, weight, measurements and progress photos — is saved <b>only in this phone’s browser storage</b>. If you create an account, a backup is also kept in your FORMA account.</p>`}
-      <p>The exceptions: when you scan a meal with <b>FORMA Premium</b>, that photo goes through FORMA’s server to Anthropic’s Claude AI to be analyzed, and isn’t stored. Subscriptions are handled by Stripe, which keeps your email and payment details — FORMA never sees your card.</p>
+        ? html`<p>Your FORMA data is on this phone <b>and backed up to your FORMA account</b>, so you can use it on other devices. Progress photos stay only on this phone. You can delete your account any time in Profile.</p>`
+        : html`<p>Everything you put in FORMA stays <b>on this phone</b>: your profile, diary, workouts, weight, measurements and progress photos. If you make an account, a backup is also kept there.</p>`}
+      <p><b>Two things leave your phone.</b></p>
+      <ul class="small"><li>A meal photo you scan with Premium goes to FORMA’s server, then to Anthropic’s Claude AI to guess the meal. It is not saved.</li>
+        <li>Subscriptions are handled by Stripe. Stripe keeps your email and payment details. FORMA never sees your card.</li></ul>
       ${(() => { const c = storedCounts(s); const row = (n, one, many) => html`<div class="row between" style="padding:8px 0"><span>${n === 1 ? one : many}</span><b>${n}</b></div>`;
         return html`<div class="card flat" id="stored-counts" style="padding:4px 14px"><div class="eyebrow" style="padding:10px 0 0">What is saved on this phone</div>
           ${row(c.foods, 'Food logged', 'Foods logged')}${row(c.workouts, 'Workout finished', 'Workouts finished')}${row(c.weighIns, 'Weigh-in', 'Weigh-ins')}${row(c.photos, 'Progress photo', 'Progress photos')}</div>`; })()}

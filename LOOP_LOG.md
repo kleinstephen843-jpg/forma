@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~12:30, improver, W21)
+- Phase 26 and 38 had nothing unchecked; P7 re-score unchanged (8 / 7.5 / 8 / 8 / 9, still no real stranger). Took open QA row **W21**: the Privacy sheet now uses short plain sentences and a two-item list of what leaves the phone; the facts are unchanged (matches privacy.html). `bash tests/run-fast.sh` printed FAST PASS (privacy, b3, lb9sheets, priceguard included). sw.js v231. Full suite not run; WebKit not run.
+- **Next:** open Lane A QA rows (W46 check, demo poses L1-L10), then P7. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~11:40, improver)
 - Phase 26 and Phase 38 had nothing unchecked. Took open QA row **W22**: on the Premium page the "Search or type food instead" button is now under the title, visible without scrolling at 390x844 and 320x568. `tests/w22.mjs` passes; sw.js v229. freescansui/paywall tests were still running when logged.
 - **Next:** P7 again. Owner items: none.
