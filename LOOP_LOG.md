@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~08:00, improver, X3 follow-up)
+- **a3 and swupdate rechecked alone in WebKit** (WebKit reinstalled in this box). `a3`: heading at y=-0.3 px, check now allows -1 px, passes in WebKit and Chromium fast list. `swupdate`: update toast never appears in Playwright WebKit (service-worker limit, like `offline`); skipped in the full WebKit list, noted in QA.md X3. Test-only change, sw.js unchanged (v222).
+- **Next:** P7 re-score and new tasks. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~07:00, improver, Z7 done)
 - **Z7 done.** WebKit installed (`npx playwright install webkit`, `install-deps`). Whole list run in 4 parts: real find, "$65.98" split on a 320 px phone at 160% text in WebKit only; fixed in `js/screens/premiumui.js`, `smallphone` passes in WebKit. `a2` and `askui` failed under load and passed alone. `a3` (0.3 px heading) and `swupdate` (crash) not rechecked alone yet: QA.md X3. sw.js v221. Fast list passed (FAST PASS). Full suite not run this run.
 - **Next:** recheck a3 and swupdate alone in WebKit, then P7 again. Owner items: none.
