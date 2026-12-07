@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~14:30, improver, EE2b)
+- **EE2b done.** Remade the six store screenshots with `tools/store-shots.mjs` (Progress now says "Weeks in a row"; diary starts at the top). New `tools/store-captions.mjs` makes a captioned set in `launch/screenshots-captioned/` (captions from APP_STORE.md, no claims). Both sets about 2 MB. Looked at the images. Test `tests/storeshots.mjs`. No app change.
+- **Next:** EE3 (demo poses L7-L10), then P7. Owner items: none. Full suite not run this run.
+
 ## Run — 2026-12-07 (UTC ~14:00, improver, EE2d)
 - **EE2d done.** Food rows (one shared row for Search, Recent, Meals, My foods) now read "13 g protein" instead of "13P 2C 15F". The workout summary shows the number of moves ("1 Move" / "3 Moves") when no weight was lifted; "lb lifted" appears only when she lifted something. Looked at light, dark and 160% screenshots. Test `tests/plainwords.mjs`. sw.js v239.
 - Verified: `bash tests/run-fast.sh tests/plainwords.mjs tests/lb4player.mjs tests/b7.mjs` FAST PASS. WebKit and full suite not run.

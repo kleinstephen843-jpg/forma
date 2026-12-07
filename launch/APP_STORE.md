@@ -65,6 +65,8 @@ Sources (read 2026-12-06): Apple, "Platform version information" https://develop
 
 ## Screenshots (made by `node tools/store-shots.mjs`, 1179 x 2556, made-up demo data "Anna", light mode, no real person's data)
 They are in `launch/screenshots/` (about 2 MB). The images are plain app screens with no status bar; Apple's guideline is that screenshots show the app in use, so these are fine, but re-take them from the iPhone simulator on the Mac in January if a real status bar is wanted (**not confirmed** whether Apple asks for one). Re-run the tool after any design change.
+Screenshots made on 2026-12-07 (the Progress shot now says "Weeks in a row"; the diary shot starts at the top of the diary). A second set with each caption drawn above the screen is in `launch/screenshots-captioned/` (`node tools/store-captions.mjs`). Each set is about 2 MB.
+
 | File | Caption (short, plain) |
 |---|---|
 | `1-home.png` | Your day at a glance, with a streak that is easy to keep |

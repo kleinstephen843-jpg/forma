@@ -29,7 +29,7 @@ await p.getByText('My workouts', { exact: true }).first().tap(); await wait();
 await p.getByRole('button', { name: /^Start/ }).first().tap(); await wait(900);
 await p.getByText('Skip warm-up', { exact: true }).tap(); await wait(1200); await shot('3-workout');
 // 4 the food diary with a scanned meal
-await p.getByRole('button', { name: 'End workout' }).tap(); await wait(500); await p.getByRole('button', { name: 'Discard workout' }).tap(); await wait(900); await wait(3500); await tab('Nutrition'); await p.getByText('White rice').first().scrollIntoViewIfNeeded(); await p.evaluate(() => window.scrollBy(0, 330)); await wait(600); await shot('4-food-diary');
+await p.getByRole('button', { name: 'End workout' }).tap(); await wait(500); await p.getByRole('button', { name: 'Discard workout' }).tap(); await wait(900); await wait(3500); await tab('Nutrition'); await p.getByText('White rice').first().waitFor(); await p.evaluate(() => window.scrollTo(0, 0)); await wait(600); await shot('4-food-diary');
 // 5 a recipe with its video
 await p.getByText('Meal ideas').first().tap(); await wait(900);
 await p.getByRole('button', { name: /^How to make/ }).first().tap(); await wait(1000); await shot('5-recipe');
