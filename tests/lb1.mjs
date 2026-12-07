@@ -1,18 +1,23 @@
 // LB1: the open cosmetic QA rows (2, 3, 4, 7, 8, 16), one check per row.
-// Row 4: on Home, a protein total of 0 is drawn in the normal ink colour (a zero is never red; see DESIGN.md), and a real number keeps the protein colour.
+// Row 4: on Home, a protein total of 0 is drawn in the normal ink colour (a zero is never red; see DESIGN.md).
+// W6 (LB4): protein used to be shown twice in the Home nutrition card; it is now shown once, with its goal, under the ring.
 import { chromium, serve, openApp, emptySeed, richSeed } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const srv = await serve(5472); const b = await chromium.launch(); const errs = [];
 for (const dark of [false, true]) {
   const read = async (seed) => {
     const p = await openApp(b, 5472, seed, { errs, dark });
-    const r = await p.evaluate(() => { const el = document.querySelector('#home-protein'); const ink = getComputedStyle(el.parentElement.parentElement.querySelector('b')).color; return { text: el.textContent, color: getComputedStyle(el).color, ink }; });
+    const r = await p.evaluate(() => { const card = document.querySelector('#home-nutrition'); const v = card.querySelector('.macro .v'); const ink = getComputedStyle(card.querySelector('b')).color;
+      const times = [...card.querySelectorAll('span, div, b')].filter((e) => e.children.length === 0 && e.textContent.trim() === 'Protein').length;
+      return { text: v.textContent, color: getComputedStyle(v).color, ink, times, old: !!document.querySelector('#home-protein') }; });
     await p.context().close(); return r;
   };
   const zero = await read(emptySeed());
-  ok(zero.text === '0g' && zero.color === zero.ink, `row 4 (${dark ? 'dark' : 'light'}): 0g protein is plain ink, got ${zero.color} vs ${zero.ink}`);
+  ok(zero.text === '0' && zero.color === zero.ink, `row 4 (${dark ? 'dark' : 'light'}): 0 protein is plain ink, got ${zero.color} vs ${zero.ink}`);
   const some = await read(richSeed());
-  ok(some.text !== '0g' && some.color !== some.ink, `row 4 (${dark ? 'dark' : 'light'}): eaten protein keeps its colour (${some.text})`);
+  ok(some.text !== '0' && some.color === some.ink, `row 4 (${dark ? 'dark' : 'light'}): eaten protein is plain ink too (${some.text})`);
+  // W6 (LB4): protein is shown once in the Home nutrition card, not twice.
+  ok(zero.times === 1 && some.times === 1 && !zero.old, `W6 (${dark ? 'dark' : 'light'}): Home shows protein once (${zero.times}, ${some.times})`);
 }
 // Rows 2 and 8: the pop-up message sits at the top of the screen, clear of the tab bar and of every button and card in the lower
 // two-thirds of the screen, and a tap goes straight through it. An Undo button inside it can still be tapped and is 48px tall.

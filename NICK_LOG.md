@@ -2,6 +2,37 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 01:12 UTC - Run summary (scheduled run, started 00:32 UTC)
+- **Finished and pushed:** R11 part 2 (the last unread lines of all 94 recipes) and LB4's W6 (protein shown twice on Home). Details in the two entries below. The app is at forma-v205 (Lane A pushed v204 in the same hour; one small clash in `QA.md`, settled by keeping both lanes' lines).
+- **R11 has ONE thing left and it needs a person:** run `node tools/check-videos.mjs` on a normal computer (the cloud runner is blocked from YouTube; tried again this run, every video came back "network error"). When it prints no dead videos, check R11 off in `ROADMAP.md`.
+- **New recipe tasks are now in `ROADMAP.md`:** R12 (recipes load on demand, to make room), then R13 to R16 (Mediterranean, soups for the week, air fryer, five-ingredient meals, 8 each). The next run starts R12.
+- **Checked:** screenshots of the Home nutrition card in light, dark, 130% and 160% text and on a 320 px phone; `bash tests/run-fast.sh` with the Home, walk-through, meal ideas, cook-twice, size and accessibility tests.
+- **Not done:** LB6 (the slow full suite) was not started: no time left after the two tasks. LB5 is still blocked.
+- **Next run:** R12, then LB4 (the setup quiz, the sheets, the workout player), then LB6.
+- **Needs a human:**
+  1. Videos: run `node tools/check-videos.mjs` on a normal computer (see above). Nobody has watched the 94 chosen videos yet either.
+  2. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+
+## 2026-12-07 01:08 UTC - LB4 part 3: W6, protein was shown twice on Home
+- The "Today's nutrition" card on Home said "Protein 38g" beside the ring and "Protein 38 / 86g" right under it. The first one is gone; the one with her goal stays. Beside the ring are now just "Eaten" and "Target".
+- While looking at it at 160% text I saw "Target" and "1,800" breaking in the middle ("Targe / t", "1,80 / 0"). Now, when they cannot fit beside the ring, they drop underneath it on full lines and the ring sits in the middle. "Diary" and its arrow stay together. The three bars under it line up at the top.
+- Files: `js/screens/home.js`, `tests/lb1.mjs`, `tests/lb4.mjs` (new W6 check in light, dark and 160% text), `QA.md` row W6, `ROADMAP.md`, `sw.js` VERSION. No stored data changed.
+- **Still to walk for LB4:** the setup quiz, the sheets and the workout player.
+- **Seen, not fixed (for LB9):** at 160% text "0 / 232g" under Carbs breaks onto two lines while its neighbours do not.
+
+## 2026-12-07 01:00 UTC - Phase 23 R11 part 2: the rest of every recipe read as a beginner
+**Task:** read the "before you start", swaps, mistakes and "how to keep it" lines of all 94 recipes. R11 is NOT checked off: only the video re-check is left, and it needs a normal computer.
+
+**What I found and fixed (about 50 small fixes)**
+- **Words an American cook may not know (49 places).** "Baking paper" is now "parchment paper" (28 places). Also: "shop-bought" to "store-bought", "packet" to "package", "oven shelf" to "oven rack", "stock cubes" to "bouillon cubes", the blender "jug" to "jar", "washing up", "straight away", "shrivelled", "not keen on".
+- **Hand-washing missing (2).** Baked lemon tilapia never said to wash your hands after the raw fish. The burrito bowl's "cooking raw chicken instead?" swap did not either. Both do now.
+- **Unclear lines (3).** Turkey sausage: "it says fully cooked or it is raw" now reads "If it does not say fully cooked, the sausage is raw and needs the longer cooking time". Salmon rice bowl: "throw away any opened rice" now says "cooked rice". Apple and peanut butter: "Peanuts are a common allergy".
+- The fridge and freezer times, reheating temperatures and "2 hours out of the fridge" lines were all read and are right. Nothing else needed changing.
+- `tests/recipecheck.mjs` now also keeps: American kitchen words, every recipe has at least two "before" lines and two swaps, every mistake has a fix, and any recipe with raw meat or fish says to wash your hands.
+- Files: `js/data/recipes.js`, `js/data/recipes-deep.js`, `js/data/recipes-more.js`, `tests/recipecheck.mjs`, `ROADMAP.md`. No stored data changed.
+
+**Checked:** `node tests/recipecheck.mjs` passes for all 94; the fast check passes; looked at a recipe on screen in light, dark and 160% text.
+
 ## 2026-12-07 00:14 UTC - Run summary (scheduled run, started 23:32 UTC)
 - **Finished and pushed:** R11 part 1 (every recipe's time, amounts and steps read as a beginner, about 25 fixes, a new test that keeps them) and one more LB4 walk-through fix (W9). Details in the two entries below. The app is at forma-v203.
 - **R11 and LB4 are NOT checked off yet.** What is left for each is written in `ROADMAP.md` and below.

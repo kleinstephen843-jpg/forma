@@ -175,22 +175,20 @@ export function Home() {
       <div class="grow"><h3>You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Keep going with your own workouts in the Planner.</div></div></div></div>`}
 
     <!-- Calories -->
-    <button class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
-      <div class="row between"><h3>Today’s nutrition</h3><span class="link">Diary ›</span></div>
-      <div class="row mt12" style="gap:18px">
+    <button id="home-nutrition" class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
+      <div class="row between"><h3>Today’s nutrition</h3><span class="link" style="white-space:nowrap">Diary ›</span></div>
+      <div class="row mt12" style="gap:12px 18px;flex-wrap:wrap;justify-content:center">
         <${Ring} value=${tot.calories} max=${t.calories} size=${138} stroke=${13} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
           <div><div class="u-fs1875 big-num"><${CountUp} value=${Math.abs(r0(left))} /></div>
           <div class="tiny">${left < 0 ? 'calories past goal' : 'calories left'}</div></div>
         </${Ring}>
-        <div class="col grow" style="gap:10px">
-          <div class="row between"><span class="small">Eaten</span><b>${r0(tot.calories).toLocaleString()}</b></div>
-          <div class="row between"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
-          <div class="divider" style="margin:2px 0"></div>
-          <div class="row between"><span class="small">Protein</span><b id="home-protein" style=${r0(tot.protein) > 0 ? 'color:var(--protein-text)' : null}>${r0(tot.protein)}g</b></div>
-          ${healthConnected(s) && html`<${BurnedRow} />`}
+        <div class="col grow" style="gap:10px;min-width:min-content;white-space:nowrap">
+          <div class="row between" style="gap:12px"><span class="small">Eaten</span><b>${r0(tot.calories).toLocaleString()}</b></div>
+          <div class="row between" style="gap:12px"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
+          ${healthConnected(s) && html`<div class="divider" style="margin:2px 0"></div><${BurnedRow} />`}
         </div>
       </div>
-      <div class="row mt16" style="gap:14px">
+      <div class="row mt16" style="gap:14px;align-items:flex-start">
         <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
         <${MacroBar} label="Carbs" value=${tot.carbs} target=${t.carbs} color="var(--carbs)" />
         <${MacroBar} label="Fat" value=${tot.fat} target=${t.fat} color="var(--fat)" />

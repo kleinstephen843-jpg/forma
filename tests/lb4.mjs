@@ -37,6 +37,10 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   // W7: the Scan a meal card says what it does in words, with no arrow.
   await p.getByRole('button', { name: /^Home/ }).last().tap(); await p.waitForTimeout(400);
   ok(await p.getByText('Take a photo, get an estimate').count() === 1 && await p.getByText('→').count() === 0, 'W7 Scan a meal line uses words, no arrow');
+  // W6: Home shows protein once, and "Eaten" / "Target" and their numbers never break in the middle (160% text stacks them under the ring).
+  const w6 = await p.evaluate(() => { const c = document.querySelector('#home-nutrition'); const one = (e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size <= 1; };
+    return { protein: [...c.querySelectorAll('span, div, b')].filter((e) => e.children.length === 0 && e.textContent.trim() === 'Protein').length, oneLine: [...c.querySelectorAll('.col .row.between > *')].every(one), n: c.querySelectorAll('.col .row.between > *').length, wide: document.documentElement.scrollWidth <= innerWidth }; });
+  ok(w6.protein === 1 && w6.oneLine && w6.n >= 4 && w6.wide, 'W6 Home nutrition card: protein once, numbers on one line: ' + JSON.stringify(w6));
   if (shots) { await p.getByText('Take a photo, get an estimate').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/w7-${dark ? 'dark' : 'light'}-${zoom}.png` }); }
   // W9: the weight range buttons use words ("1 month"); the short form stays only where words cannot fit on one line.
   await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(400);
