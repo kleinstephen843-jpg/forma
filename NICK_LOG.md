@@ -2,6 +2,27 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 03:10 UTC - Run summary (scheduled run, started 02:32 UTC)
+- **Finished and pushed:** R13, 8 Mediterranean meals (entry below). The app is at forma-v211 (the owner's side pushed v210 in the same half hour; no clash).
+- **Not done:** no Lane B extras this run. The recipe batch, its video checks and its tests used the time, and I stopped rather than run into the next hour. LB4 (the sheets and the workout player) and LB6 (the slow full suite) are untouched. LB5 is still blocked. R11 still waits for the video check on a normal computer.
+- **Next run:** recipe batches are stopped until Nick answers (see 1 below), so the whole run goes to LB4 (the sheets, then the workout player) and then LB6.
+- **Needs a human:**
+  1. NICK: may the recipe text allowance go from 250 KB to 500 KB? It is at 242 KB and R14 does not fit.
+  2. The owner: row W15 in `QA.md` (two setup steps ask nearly the same goal question).
+  3. Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+  4. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+
+## 2026-12-07 03:00 UTC - Phase 23 R13: 8 Mediterranean meals
+**Task:** eight new meal ideas, each with a full beginner recipe and a real YouTube video. Meal ideas now has 102 meals (34 lunches, 36 dinners).
+- **Lunches:** Greek chicken pita with yogurt sauce, Chickpea, cucumber and feta salad, Tuna and white bean salad, Hummus plate with eggs and pita. Three of them need no cooking.
+- **Dinners:** Lemon chicken with couscous, Baked cod with tomatoes, olives and white beans, Shrimp and orzo with spinach and feta, Eggplant and chickpea stew with pita.
+- Every step is written by me for a first-time cook: heat level, minutes, how to tell it is done (chicken 165°F, cod 145°F, shrimp pink and curled), wash hands after raw meat or fish, what to do when it goes wrong, how to keep leftovers. All foods were already in the food list, so the calories and protein on each card are real.
+- **Videos:** found with a search limited to youtube.com. All 8 were confirmed to exist today with YouTube's own check. Two first choices were dropped (one no longer exists, one could only be checked from an October copy) and replaced with ones confirmed live. Nobody has watched them; lengths are not shown because I could not confirm them.
+- **No new "Mediterranean" filter button.** The app-code size allowance is full to the last few bytes, and a button needs room. Typing "feta", "chickpeas", "pita" or "olive" in the search box finds them.
+- **Files:** `js/data/recipes-med.js` (new, added to the offline list), `js/data/recipes.js`, `js/data/recipes-ideas.js`, `tests/mediterranean.mjs` (new), counts in `tests/mealideas.mjs`, `lunches`, `dinners`, `dietstyle`, `mealart`, `mealplan`, `ROADMAP.md`, `sw.js` VERSION. No stored data changed.
+- **Checked:** the new test in light, dark and 160% text (cards show, search finds them, the recipe opens with its video, no sideways scroll); I looked at the dark cards and the 160% recipe sheet. `bash tests/run-fast.sh` with 12 named recipe and meal tests: all passed except `tests/dietstyle.mjs`, which still expected 10 vegetarian dinners (there are now 11). I corrected that count and it passes on its own. The slow full suite was not run.
+- **NICK, STILL WAITING ON YOUR YES:** recipe text is now 242 KB of its 250 KB allowance. The next batch (R14, soups) does not fit. May it go to 500 KB? Since R12 this text no longer slows the first screen. Until you say yes, recipe batches are stopped and runs do only the LB list.
+
 ## 2026-12-07 02:45 UTC - From Nick's QA notes: the three things Nick saw on his phone
 Done before the normal list continues, as asked. All three are rows N1 to N5 in `QA.md`. The app is at forma-v209.
 1. **"Edit" wrapping on Profile (from Nick's QA notes).** I could reproduce it: with the goal "Build muscle & strength" the "t" dropped to a second line. The owner's side had fixed it about 40 minutes before the note arrived, so the live app is already right. I checked it again with that goal at iPhone size in light, dark and 160% text, and added a test that fails if "Edit" ever takes two lines.

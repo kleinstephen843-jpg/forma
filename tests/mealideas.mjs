@@ -2,7 +2,7 @@ import { buildMealIdeas, ideasFor, mealTotals, SLOTS, FILTERS, HIDDEN_TAGS, filt
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const all = buildMealIdeas(FOODS);
-ok(all.length === 94, 'all 94 ideas resolve, got ' + all.length);
+ok(all.length === 102, 'all 102 ideas resolve, got ' + all.length);
 ok(new Set(all.map((m) => m.id)).size === all.length, 'unique ids');
 for (const [slot] of SLOTS) ok(ideasFor(all, slot).length >= 4, 'enough ' + slot);
 for (const m of all) {
@@ -33,8 +33,8 @@ for (const m of all) {
   if (m.tags.includes('nocook')) ok(!m.tags.includes('onepan'), m.id + ' no-cook is not one-pan');
 }
 ok(filterIdeas(all, { slot: 'breakfast' }).length === 18, '18 breakfasts (R9)');
-ok(filterIdeas(all, { slot: 'lunch' }).length === 30, '30 lunches (R5, R8, R9, R10)');
-ok(filterIdeas(all, { slot: 'dinner' }).length === 32, '32 dinners (R6, R8, R9, R10)');
+ok(filterIdeas(all, { slot: 'lunch' }).length === 34, '34 lunches (R5, R8, R9, R10, R13)');
+ok(filterIdeas(all, { slot: 'dinner' }).length === 36, '36 dinners (R6, R8, R9, R10, R13)');
 ok(filterIdeas(all, { slot: 'snacks' }).length === 14, '14 snacks (R7)');
 // R8: the Budget filter shows the 8 pantry meals, all with real protein.
 { const bud = all.filter((m) => m.tags.includes('budget')); ok(bud.length === 8 && bud.every((m) => m.protein >= 20 && /^(l1[7-9]|l20|d1[7-9]|d20)$/.test(m.id)), 'R8: 8 budget meals: ' + bud.map((m) => m.id + ' ' + m.protein + 'g').join(', '));
@@ -59,7 +59,7 @@ ok(filterIdeas(null, {}).length === 0 && filterIdeas(all).length === all.length,
   const dairy = /milk, skim|yogurt|cheese|ricotta|parmesan|mozzarella|feta|butter(?!.*peanut)|whey|protein shake|chocolate chips|cottage/i;
   for (const m of all.filter((x) => x.tags.includes('df'))) { const r = RECIPES[m.id]; const txt = [...m.items.map((i) => i.name), ...r.need].join(' | ').replace(/peanut butter|almond butter/gi, '');
     ok(!dairy.test(txt), m.id + ' dairy-free has no dairy in its foods or its list: ' + txt); }
-  for (const m of all.filter((x) => x.tags.includes('vegan'))) ok(m.tags.includes('veg') && m.tags.includes('df') && !/egg|honey/i.test(m.items.map((i) => i.name).join(' ')), m.id + ' vegan is plants only');
+  for (const m of all.filter((x) => x.tags.includes('vegan'))) ok(m.tags.includes('veg') && m.tags.includes('df') && !/\beggs?\b|honey/i.test(m.items.map((i) => i.name).join(' ')), m.id + ' vegan is plants only');
   for (const m of all.filter((x) => x.tags.includes('fish'))) ok(!m.tags.includes('veg') && /tuna|salmon|cod|shrimp|tilapia|fish/i.test(m.items.map((i) => i.name).join(' ')) && !/chicken|turkey|beef|pork|sausage|bacon/i.test(m.items.map((i) => i.name).join(' ')), m.id + ' fish meal has fish and no meat');
   const din = filterIdeas(all, { slot: 'dinner' });
   const v = sortForDiet(din, ['Vegetarian']); ok(v.count === din.filter((m) => m.tags.includes('veg')).length && v.list.slice(0, v.count).every((m) => m.tags.includes('veg')) && v.list.length === din.length, 'Vegetarian: matching dinners first, none hidden');
