@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, U1 done)
+- **U1 done.** New `tests/sheets160.mjs` opens Edit profile, Back up & restore, Tell us what to improve and About in light and dark at 100% and 160% text; checks button height, squeezing, clipped text, sideways scroll, console errors. All pass; I looked at three screenshots (nothing cramped). No app code changed, so no sw.js bump.
+- **Next:** U2, U3. Not run: full suite, WebKit. Owner items: none.
+
 ## Run — 2026-12-07 (UTC, improver, U0 done)
 - **U0 done.** Paywall, plan offer and member page now use one list (`PREMIUM_INCLUDED` + `PREMIUM_BILLING` in `js/config.js`); paywall title is "What Premium adds". terms.html, welcome.html, PREMIUM.md and launch/APP_STORE.md say the same. New `tests/premiumsame.mjs`; old "unbuilt" guard in `premiumdoc.mjs` updated. Verified: premiumsame, premiumdoc, priceguard, iap, planoffer, freescansui (slow, passes) in Chromium; paywall looked at in light and 160% (fits, nothing clipped). sw.js v210.
 - **Next:** U1-U3. Not run: full suite, WebKit. Owner items: none.
