@@ -2,6 +2,14 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 06:20 UTC - Run summary (scheduled run, started 05:32 UTC)
+- **Finished and pushed:** LB4 part 7 (entry below). The Finish button in a workout now asks before ending when sets are left, and Meal ideas cards say "20 g protein · 235 calories". Four fixes, five new rows in `QA.md`. The app is at forma-v217 (the owner's side took v216 in the same half hour, so I went one higher).
+- **LB6, run 2 of 3: DONE, with 2 failures. 165 of 167 tests passed.** The slow full suite ran to the end in four parts on the code as it stood at the start of this run (forma-v215). `tests/recipeview.mjs` and `tests/dynamictype.mjs` each failed once. Both passed in run 1. The machine was busy with my other tests at the time. Straight afterwards, on its own, recipeview passed; dynamictype did not finish inside 80 seconds, so I do not yet know why it failed. By the LB6 rule both count as flaky. They are row N7 in `QA.md`. Neither is fixed yet.
+- **Checked:** screenshots in light, dark and 160% text; `bash tests/run-fast.sh` printed FAST PASS (71 tests); after the owner's newer commits arrived I re-ran the player test and the size check, which pass.
+- **LB5 still blocked here** (WebKit cannot be installed in this cloud environment). **Recipes still stopped** (waiting for Nick's yes on 500 KB).
+- **Next run:** first re-run recipeview and dynamictype alone on a quiet machine and read the errors, steady whichever is Lane B's; then LB6 run 3; then W36 (a planned meal should open its recipe), the planner's shopping list, and the main tabs for someone six weeks in.
+- **Needs a human:** the same four as before: (1) NICK: recipe text allowance 250 KB to 500 KB? (2) LB5: allow the two WebKit download sites here, or the owner has Lane A run `bash tests/run-webkit.sh`. (3) The owner: rows W15, W21, W22 in `QA.md`. (4) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
 ## 2026-12-07 06:10 UTC - LB4 part 7: Finish asks first; Meal ideas and the week planner read as a first-timer
 - **Fixed (4):**
   1. W28: in a workout, the "Finish" button at the top right ended the workout at one tap, even after 1 of 12 sets. While sets are left it now opens the same question the X does ("End workout? You've completed 1 of 12 sets", with Save & finish, Discard workout and Keep going). When every set is done it still ends at one tap.
