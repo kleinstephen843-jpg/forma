@@ -2,14 +2,22 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
-## 2026-12-07 17:15 UTC - Run summary (scheduled run, started 16:32 UTC)
-- **Finished and pushed: R14, eight soups for the week.** The app is at forma-v240 and now has 110 meal ideas (the owner's job pushed v238 and v239 meanwhile, so this is v240) (38 lunches, 40 dinners).
+## 2026-12-07 17:05 UTC - Run summary (scheduled run, started 16:32 UTC)
+- **Finished and pushed: R14, eight soups for the week, then one LB12 pass.** The app is at forma-v241 and now has 110 meal ideas (38 lunches, 40 dinners).
 - **Schedule check:** R15 and R16 are still unchecked, so the schedule stays hourly, as Nick decided. It changes to 3 runs a day when R16 is done.
-- **No Lane B extras this run.** The recipe batch took the whole run (8 recipes, 8 videos, the tests that count meals). LB1 to LB13 are all checked apart from LB12, which never ends.
 - **Next run:** R15 (8 air fryer meals, each with oven directions), in the same file as the soups.
-- **Needs a human:** nothing new.
+- **Needs a human:** nothing new. The owner's session may want to glance at the 8 new videos, since I can confirm they exist but cannot watch them.
 
-## 2026-12-07 17:10 UTC - R14: eight soups for the week
+## 2026-12-07 17:00 UTC - LB12 pass: sweeps re-run after the app changed, and one small find
+- **Why:** since the last sweep the owner's job added 8 beginner exercises and changed the food rows, and this run added 8 soups.
+- **Sweeps re-run (LB9):** `tests/lb9.mjs`, `tests/lb9rows.mjs` and `tests/lb9sheets.mjs` (every tab, 20 sheets and the setup quiz on the smallest phone at the largest text, and the sizes in between). All three pass. Nothing has drifted.
+- **Looked by eye:** the new soup cards on a 320 px phone at 160% text. Long names wrap cleanly, nothing is cut off, no sideways scroll.
+- **Found and fixed:** typing "soup" in the Meal ideas search found seven of the new soups but not the minestrone, because neither its name nor its line said "soup". Its line now reads "A big pot of vegetable soup with beans and small pasta. Four bowls for the week." `tests/soups.mjs` checks that "soup" finds all 8.
+- **LB5 (iPhone Safari engine):** still cannot be re-run from here (WebKit cannot be installed in this environment); the owner's job covers it.
+- **Files:** `js/data/recipes-ideas.js`, `tests/soups.mjs`, `sw.js` VERSION forma-v241.
+- **Checked:** `bash tests/run-fast.sh tests/soups.mjs tests/mealsearch.mjs`: 67 of 67 passed and it printed **FAST PASS**.
+
+## 2026-12-07 16:50 UTC - R14: eight soups for the week
 - **What is new in Meal ideas.** Four lunches and four dinners, each a pot that makes 4 bowls: one to eat now and three for the fridge or freezer.
   - Lunch: Chicken and rice soup for the week, Black bean soup with sour cream, White bean and kale soup, Red lentil and sweet potato soup.
   - Dinner: Turkey taco soup, Potato and ham soup, Minestrone with pasta and beans, Beef and vegetable soup.

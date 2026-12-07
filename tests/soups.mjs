@@ -25,6 +25,7 @@ const text = (id) => JSON.stringify(WEEK_RECIPES[id]);
 ok(/no pink at all, 165°F \(74°C\)/.test(text('d37')) && /no pink at all, 160°F \(71°C\)/.test(text('d40')), 'ground turkey and ground beef name their safe temperatures');
 ok(/Wash your hands/.test(text('d37')) && /Wash your hands/.test(text('d40')), 'raw meat: wash hands');
 ok(filterIdeas(all, { tags: ['veg'] }).filter((m) => IDS.includes(m.id)).map((m) => m.id).join() === 'l36,l37,l38,d39', 'four of the soups are vegetarian');
+ok(filterIdeas(all, { query: 'soup' }).filter((m) => IDS.includes(m.id)).length === 8, 'searching "soup" finds all 8, the minestrone too');
 ok(!/lose weight|burn fat|detox|cleanse/i.test(IDS.map(text).join(' ')), 'no health or weight claims');
 const srv = await serve(5647); const b = await chromium.launch(); const errs = [];
 const shots = process.env.SHOTS; // set SHOTS=/some/dir to save screenshots for a human look
