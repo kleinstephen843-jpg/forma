@@ -769,4 +769,10 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
 - [x] GG1. (done 2026-12-07: the streak counts days she opened FORMA, starting the day it launched, by design; a long-time user's first chip said "Welcome", now says "Day 1 of your streak. Good to see you again." when she has past workouts; her best is never reset) QA W47: a person with 14 workouts and no streak history sees "1 day / Day 1. Welcome". Check with a test whether a real long-time user (workouts logged before the streak existed) can see this; if so, make the chip count from her real workout dates, never reset her best; if it is only the test profile, close W47 with the test as proof.
 - [ ] GG2. Full suite: `tests/run-all.sh` alone in the background with nothing else running (it was starved by other test runs on 2026-12-07 and did not finish; FF2 stays open until it does). Record the pass count in LOOP_LOG.md and fix any real failure.
-- [ ] GG3. P7 again under a new heading (Phase 44).
+- [x] GG3. (done 2026-12-07: scores unchanged 8 / 7.5 / 8 / 8 / 9, still no real stranger; QA row for the store screenshots closed; Phase 44 written) P7 again under a new heading (Phase 44).
+
+## Phase 44: Prove the full run, then wait for real people (Lane A; written 2026-12-07 by the sixteenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
+> Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Nothing new is weak in code; the next real gains need a real stranger or the Mac. Never idle: when these are done, do P7 again under a new heading.
+- [ ] HH1. Read the finished `/tmp/run-all.txt` from GG2 (or run `bash tests/run-all.sh N/12` slices, three at a time, if it never finishes) and record the pass count in LOOP_LOG.md; then close FF2 and GG2.
+- [ ] HH2. Re-run `tools/store-shots.mjs` after the GG1 streak chip change and look at the Home image; if it changed, remake both sets and update the date in `launch/APP_STORE.md`.
+- [ ] HH3. P7 again under a new heading (Phase 45).
