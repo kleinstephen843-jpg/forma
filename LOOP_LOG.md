@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, W3 done)
+- **W3 done.** New `tests/keyboardroom.mjs`: with only 340 px visible (keyboard open) the Log weight box and Save, and the Add food search box, scroll into view and nothing covers them, at 100% and 160% text. Passes; looked at two screenshots. No app code change. Phase 34 is done.
+- Passing this run: bigtext3, bigtext2, smallphone, keyboardroom, size, smoke (fast list passed after W1). Not run: full suite (V3 ran it earlier today, only a CSS size change since), WebKit (not installed here).
+- **Next:** P7 again (new phase). Owner items: none.
+
 ## Run — 2026-12-07 (UTC, improver, W2 done)
 - **W2 done.** New `tests/smallphone.mjs`: five tabs on 375x667 and 320x568, light and dark, 100% and 160% text, with the shared check. Passes first time; looked at four screenshots (nothing hidden or sideways). No app code changed. Quiz on small phones not covered.
 - **Next:** W3.
