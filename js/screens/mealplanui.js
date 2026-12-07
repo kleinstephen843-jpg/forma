@@ -3,13 +3,16 @@ import { html, useState } from '../lib.js';
 import { useStore, store } from '../store.js';
 import { Icon, Sheet, Notice, toast } from '../ui.js';
 import { filterIdeas, SLOTS } from '../mealideas.js';
+import { RecipeView } from './recipeview.js';
+import { RECIPE_TIME } from '../data/recipes-ideas.js';
 import { PLAN_DAYS, MAX_PER_DAY, dayKey, readPlan, planCount, planAdd, planRemove, planClear, shoppingList, shoppingText } from '../mealplan.js';
 
 const backBtn = (label, onClick) => html`<button class="icon-btn plain" aria-label=${label} onClick=${onClick}><${Icon} name="left" /></button>`;
 
 export function MealPlanSheet({ ideas, onClose }) {
   const s = useStore();
-  const [view, setView] = useState('week');       // 'week' | 'pick' | 'list'
+  const [view, setView] = useState('week');       // 'week' | 'pick' | 'list' | 'recipe'
+  const [open, setOpen] = useState(null);         // the planned meal whose recipe is showing (W36)
   const [day, setDay] = useState(null);
   const [slot, setSlot] = useState('dinner');
   const [q, setQ] = useState('');
@@ -27,7 +30,7 @@ export function MealPlanSheet({ ideas, onClose }) {
     const list = filterIdeas(ideas, { slot, query: q }).filter((m) => !plan.days[day].includes(m.id));
     const pick = (m) => { store.update((st) => { planAdd(st, day, m.id); }); toast(`${m.name} planned for ${dayName(day)}`); toWeek(); };
     return html`<${Sheet} title=${'A meal for ' + dayName(day)} onClose=${onClose} right=${backBtn('Back to this week', toWeek)}>
-      <p class="small u-mt0">Tap a meal to plan it for ${dayName(day)}.</p>
+      <p class="small u-mt0">Tap a meal to plan it for ${dayName(day)}. Dinners show first; tap Breakfast, Lunch or Snacks to see those.</p>
       <div class="input-unit mt12"><input class="input" id="plan-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meals by name or food" placeholder="Search meals" value=${q} onInput=${(e) => setQ(e.target.value)} /><em><${Icon} name="search" size=${18} /></em></div>
       ${!q.trim() && html`<div class="u-mb8 muscle-pills mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
       <div id="plan-pick-list">
@@ -36,6 +39,14 @@ export function MealPlanSheet({ ideas, onClose }) {
         <span class="grow col" style="min-width:0"><b style="font-size:1.0625rem">${m.name}</b><span class="tiny">${m.protein} g protein · ${m.calories} calories</span></span>
         <${Icon} name="plus" size=${20} /></button>`)}
       </div>
+    </${Sheet}>`;
+  }
+
+  if (view === 'recipe' && open) {
+    // W36: a planned meal opens its recipe, so she can cook from the plan without hunting for the meal again.
+    return html`<${Sheet} title=${open.name} onClose=${onClose} right=${backBtn('Back to this week', toWeek)}>
+      <${RecipeView} meal=${open} onOpen=${(id) => { const m = byId(id); if (m) setOpen(m); }} />
+      <button class="u-mh48 btn ghost block mt16" id="plan-recipe-back" onClick=${toWeek}>Back to this week</button>
     </${Sheet}>`;
   }
 
@@ -55,7 +66,7 @@ export function MealPlanSheet({ ideas, onClose }) {
       <ul id="plan-list" class="card mt12" style="list-style:none;margin:0;padding:6px 18px;user-select:text;-webkit-user-select:text">
         ${list.map((r, i) => html`<li key=${r.name} style=${'padding:12px 0' + (i ? ';border-top:1px solid var(--line)' : '')}><b>${r.name}</b><div class="small">${r.amount}${r.meals > 1 ? ' · in ' + r.meals + ' meals' : ''}</div></li>`)}
       </ul>
-      <p class="tiny mt12">Amounts are for one person and are a guide. Meat and fish are listed as cooked weight, so buy a little more raw.</p>
+      <p class="tiny mt12">Amounts are for one person and are a guide. Meat and fish are listed as cooked weight, so buy a little more raw. Rice, pasta and other grains are listed cooked too: about half that much dry is plenty.</p>
       ${note && html`<${Notice} kind="info"><span role="status" id="plan-note">${note}</span></${Notice}>`}
       ${canShare
         ? html`<button class="u-mh48 btn block mt12" id="plan-share" onClick=${share}>Share list</button><button class="u-mh48 btn secondary block mt12" id="plan-copy" onClick=${copy}>Copy list</button>`
@@ -72,7 +83,9 @@ export function MealPlanSheet({ ideas, onClose }) {
       <h3 style="margin:0 0 4px">${name}${k === today ? html` <span class="tiny" style="font-weight:600">· Today</span>` : null}</h3>
       ${plan.days[k].length === 0 && html`<div class="tiny">Nothing planned</div>`}
       ${plan.days[k].map((id) => { const m = byId(id); return html`<div class="row between plan-meal" key=${id} data-planned=${id} style="gap:8px;padding:6px 0;align-items:center">
-        <span class="grow col" style="min-width:0"><b>${m.name}</b><span class="tiny">${m.protein} g protein · ${m.calories} calories</span></span>
+        ${RECIPE_TIME[id]
+          ? html`<button class="grow col plan-recipe" style="min-width:0;min-height:48px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;justify-content:center" aria-label=${'How to make ' + m.name} onClick=${() => { setDay(k); setOpen(m); setView('recipe'); }}><b>${m.name}</b><span class="tiny">${m.protein} g protein · ${m.calories} calories</span><span class="tiny" style="color:var(--sage-d);font-weight:600">See the recipe ›</span></button>`
+          : html`<span class="grow col" style="min-width:0"><b>${m.name}</b><span class="tiny">${m.protein} g protein · ${m.calories} calories</span></span>`}
         <button class="icon-btn plain" style="min-width:48px;min-height:48px" aria-label=${'Remove ' + m.name + ' from ' + name} onClick=${() => store.update((st) => { planRemove(st, k, id); })}><${Icon} name="x" size=${20} /></button></div>`; })}
       ${plan.days[k].length < MAX_PER_DAY && html`<button class="u-mh48 btn secondary block mt8 plan-add" aria-label=${'Add a meal for ' + name} onClick=${() => { setDay(k); setSure(false); setView('pick'); }}>＋ Add a meal</button>`}
     </section>`)}

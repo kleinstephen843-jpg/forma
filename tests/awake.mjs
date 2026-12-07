@@ -25,7 +25,7 @@ if (wl.req < 1) bad.push('wake lock not requested');
 // simulate returning to the app
 await p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
 await p.waitForTimeout(200);
-await p.getByText('Got it', { exact: true }).click().catch(() => {});
+{ const g = p.getByText('Got it', { exact: true }); if (await g.count()) await g.first().click({ timeout: 3000 }).catch(() => {}); }
 await p.getByRole('button', { name: 'Complete set' }).first().click(); await p.waitForTimeout(500);
 if ((await p.evaluate(() => window.__ac)) < 1) bad.push('audio not unlocked by a tap');
 await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Save & finish' }).click(); await p.waitForTimeout(400);

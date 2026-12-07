@@ -2,6 +2,27 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 07:15 UTC - Run summary (scheduled run, started 06:32 UTC)
+- **Finished and pushed:** LB4 part 8 and the LB6 flaky-test fix (entry below). In "This week's meals" a planned meal now opens its recipe. The app is at forma-v222 (the owner's side took v221 in the same half hour).
+- **LB6:** the reason `tests/dynamictype.mjs` failed in full run 2 is found and fixed. It was the test, not the app. `tests/recipeview.mjs` passed alone and I found nothing wrong with it. **Full run 3 was NOT started this run**: looking into the two tests came first, and the full suite needs about 45 minutes, which no longer fitted. LB6 stays unchecked.
+- **Checked:** screenshots of the planner, the recipe opened from it and the shopping list in light, dark and 160% text, all looked at; `bash tests/run-fast.sh` with 12 named tests: 71 of 72 passed; `tests/smoke.mjs` failed inside the fast run and passed twice alone (details in the entry below).
+- **LB5 still blocked here** (WebKit cannot be installed in this cloud environment). **Recipes still stopped** (waiting for Nick's yes on 500 KB).
+- **Next run:** start LB6 run 3 at once (`bash tests/run-parts.sh 4` in a separate copy) and do little else beside it, so it runs on a quiet machine. Then the last LB4 piece: the main tabs for someone six weeks in.
+- **Needs a human:** the same four as before: (1) NICK: recipe text allowance 250 KB to 500 KB? (2) LB5: allow the two WebKit download sites here, or the owner has Lane A run `bash tests/run-webkit.sh`. (3) The owner: rows W15, W21, W22 in `QA.md`. (4) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
+## 2026-12-07 07:10 UTC - LB4 part 8: a planned meal opens its recipe; shopping list read. LB6: one flaky test steadied
+- **Fixed for LB4 (3):**
+  1. W36: in "This week's meals" each planned meal is now a button. Under the name and numbers it says "See the recipe ›". Tapping it opens the full recipe (with Cook mode and the shopping button), and "Back to this week" returns to the same day. Nothing in the plan changes.
+  2. W36, second half: the meal picker opened on Dinner without saying why. Its first line now reads "Tap a meal to plan it for Monday. Dinners show first; tap Breakfast, Lunch or Snacks to see those."
+  3. W38 (new): the shopping list shows "Pasta, whole wheat, cooked: 1 cup", but nobody buys cooked pasta. The note under the list now adds "Rice, pasta and other grains are listed cooked too: about half that much dry is plenty."
+- **Read:** the planner's shopping list, top to bottom. One row left open: W39, food names read like a database ("Onion, raw", "Oats, rolled, dry"). Small, mine.
+- **LB6, the two tests that failed in full run 2 (QA row N7):**
+  - `tests/dynamictype.mjs`: cause found. A shared helper (`tests/lib/sheets.mjs`) waited 30 seconds for a "Got it" tip that only shows the first time, three times per run, and that wait is stretched up to three times on a busy machine. That pushed the test past the suite's 170-second limit. It now taps the tip only when it is there. Alone, the test passes in about 80 seconds. The same wait is gone from `awake`, `interrupted` and `swupdate`. The helper also taps "Save & finish" now, which it needs since the Finish button started asking first (W28, last run).
+  - `tests/recipeview.mjs`: passed alone on a quiet machine. No cause found. I will watch it in run 3.
+- **Files:** `js/screens/mealplanui.js` (loaded on demand, so the first-load size is unchanged), `tests/mealplan.mjs`, `tests/lib/sheets.mjs`, `tests/awake.mjs`, `tests/interrupted.mjs`, `tests/swupdate.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v222 (the owner's side took v221 in the same half hour). No stored data changed.
+- **Checked:** screenshots in light, dark and 160% text, all looked at. `bash tests/run-fast.sh` with mealplan, dynamictype, b9, contrast, awake, interrupted, lb4, size, copy, a11y, recipeview and mealideas: 71 of 72 passed and it printed **1 FAILED, not FAST PASS**. The one failure was `tests/smoke.mjs`, which then passed twice when run alone (50 checks, no console errors). This is the known wobble from the 2026-12-06 20:12 note in `QA.md` (smoke fails inside the fast run on a busy machine and passes alone); nothing I changed is on a screen smoke opens. I pushed on that basis.
+- **Still to do for LB4:** the main tabs for someone six weeks in.
+
 ## 2026-12-07 06:20 UTC - Run summary (scheduled run, started 05:32 UTC)
 - **Finished and pushed:** LB4 part 7 (entry below). The Finish button in a workout now asks before ending when sets are left, and Meal ideas cards say "20 g protein · 235 calories". Four fixes, five new rows in `QA.md`. The app is at forma-v217 (the owner's side took v216 in the same half hour, so I went one higher).
 - **LB6, run 2 of 3: DONE, with 2 failures. 165 of 167 tests passed.** The slow full suite ran to the end in four parts on the code as it stood at the start of this run (forma-v215). `tests/recipeview.mjs` and `tests/dynamictype.mjs` each failed once. Both passed in run 1. The machine was busy with my other tests at the time. Straight afterwards, on its own, recipeview passed; dynamictype did not finish inside 80 seconds, so I do not yet know why it failed. By the LB6 rule both count as flaky. They are row N7 in `QA.md`. Neither is fixed yet.

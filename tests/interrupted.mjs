@@ -10,7 +10,7 @@ p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pagee
 await p.addInitScript(() => { if (localStorage.getItem('unfold:v1')) return; localStorage.setItem('unfold:v1', JSON.stringify({ version: 1, profile: { name: 'Mom', units: 'imperial', sex: 'f', age: 58, heightCm: 165, weightKg: 70, goal: 'maintain', activity: 'light', createdAt: Date.now(), equipment: [] }, settings: { onboarded: true, firstMealHintHidden: true } })); });
 await p.goto('http://127.0.0.1:5303/'); await p.waitForTimeout(800);
 await p.getByRole('button', { name: /Try a 5-minute stretch/ }).click(); await p.waitForTimeout(600);
-await p.getByText('Got it', { exact: true }).click().catch(() => {});
+{ const g = p.getByText('Got it', { exact: true }); if (await g.count()) await g.first().click({ timeout: 3000 }).catch(() => {}); }
 await p.getByLabel('Set 1 reps').fill('9'); await p.getByLabel('Set 1 reps').blur();
 await p.getByText('+ Add set').click(); await p.waitForTimeout(200);
 await p.getByRole('button', { name: 'Complete set' }).first().click(); await p.waitForTimeout(300);

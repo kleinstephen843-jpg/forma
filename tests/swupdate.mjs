@@ -16,7 +16,7 @@ await p.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise(
 await p.reload(); await p.waitForSelector('nav.tabbar'); await p.waitForTimeout(500); // now under worker control
 if (!(await p.evaluate(() => !!navigator.serviceWorker.controller))) bad.push('page not controlled by the worker');
 await p.getByRole('button', { name: /Try a 5-minute stretch/ }).click(); await p.waitForTimeout(600);
-await p.getByText('Got it', { exact: true }).click().catch(() => {});
+{ const g = p.getByText('Got it', { exact: true }); if (await g.count()) await g.first().click({ timeout: 3000 }).catch(() => {}); }
 await p.getByLabel('Set 1 reps').fill('9'); await p.getByLabel('Set 1 reps').blur();
 await p.getByRole('button', { name: 'Complete set' }).first().click(); await p.waitForTimeout(300);
 const snap = () => p.evaluate(() => { const a = JSON.parse(localStorage.getItem('unfold:v1')).active; return a && JSON.stringify({ name: a.name, idx: a.idx, sets: a.exercises[a.idx].sets.map((s) => [s.reps, !!s.done]), startedAt: a.startedAt }); });

@@ -1,5 +1,8 @@
 // Shared: open the sheets that the readability tests also check. Each opener starts from any tab and leaves the sheet open.
 const tab = async (p, name) => { await p.getByText(name, { exact: true }).last().evaluate((e) => (e.closest('button') || e).click()); await p.waitForTimeout(400); };
+// The pain tip shows only the first time. Tap it when it is there; never wait half a minute for it when it is not (N7: that wait,
+// three times per run and stretched on a busy machine, pushed dynamictype past the suite's time limit).
+const gotIt = async (p) => { const g = p.getByText('Got it', { exact: true }); if (await g.count()) await g.first().click({ timeout: 3000 }).catch(() => {}); };
 export const SHEETS = [
   ['Exercise sheet', async (p) => {
     await tab(p, 'Workouts');
@@ -30,15 +33,16 @@ export const SHEETS = [
   ['Player rest screen', async (p) => {
     await tab(p, 'Home');
     await p.getByRole('button', { name: /Try a 5-minute stretch/ }).click(); await p.waitForTimeout(600);
-    await p.getByText('Got it', { exact: true }).click().catch(() => {});
+    await gotIt(p);
     await p.getByRole('button', { name: 'Complete set' }).first().click(); await p.waitForTimeout(700);
   }],
   ['Workout summary sheet', async (p) => {
     await tab(p, 'Home');
     await p.getByRole('button', { name: /Try a 5-minute stretch/ }).click(); await p.waitForTimeout(600);
-    await p.getByText('Got it', { exact: true }).click().catch(() => {});
+    await gotIt(p);
     await p.getByRole('button', { name: 'Complete set' }).first().click(); await p.waitForTimeout(400);
     await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(700);
+    const save = p.getByRole('button', { name: 'Save & finish' }); if (await save.count()) { await save.first().click(); await p.waitForTimeout(700); } // sets are left, so Finish asks first (W28)
   }],
 ];
 export const reset = async (p) => { await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('unfold:v1') || 'null'); if (d) { delete d.active; localStorage.setItem('unfold:v1', JSON.stringify(d)); } }); await p.reload(); await p.waitForTimeout(700); };

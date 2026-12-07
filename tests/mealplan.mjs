@@ -45,7 +45,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('[data-day]').count() === 7 && await p.getByText('· Today').count() === 1, 'seven days, today marked in words');
   if (shots) await p.screenshot({ path: `${shots}/plan-empty-${tag}.png` });
   await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(300);
-  ok((await p.locator('[data-pick]').count()) === 36, 'the picker opens on dinners');
+  ok((await p.locator('[data-pick]').count()) === 36 && /Dinners show first/.test(await p.locator('.sheet').last().innerText()), 'the picker opens on dinners and says so');
   if (shots) await p.screenshot({ path: `${shots}/plan-pick-${tag}.png` });
   await p.locator('[data-pick="d10"]').tap(); await p.waitForTimeout(300);
   await p.getByRole('button', { name: 'Add a meal for Wednesday' }).tap(); await p.waitForTimeout(300);
@@ -62,9 +62,18 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(small.length === 0, 'every button is at least 48 px: ' + small.join(' | '));
   if (shots) await p.screenshot({ path: `${shots}/plan-week-${tag}.png` });
   if (shots) await p.screenshot({ path: `${shots}/plan-weekfull-${tag}.png`, fullPage: true });
+  // W36: a planned meal opens its recipe, and Back returns to the same week
+  ok(/^How to make /.test(await p.locator('[data-planned="d10"] .plan-recipe').getAttribute('aria-label') || '') && /See the recipe/.test(await p.locator('[data-planned="d10"] .plan-recipe').innerText()), 'a planned meal says it opens its recipe');
+  await p.locator('[data-planned="d10"] .plan-recipe').tap(); await p.locator('#recipe-view').waitFor({ timeout: 15000 }).catch(() => {});
+  ok(await p.locator('#recipe-view').count() === 1 && await p.locator('#cook-start').count() === 1 && await p.locator('[data-planned]').count() === 0, 'the recipe opens from the planner');
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'recipe from the planner: no sideways scroll');
+  if (shots) await p.screenshot({ path: `${shots}/plan-recipe-${tag}.png` });
+  await p.locator('#plan-recipe-back').tap(); await p.waitForTimeout(300);
+  ok(await p.locator('[data-day="mon"] [data-planned]').count() === 2 && await p.locator('#recipe-view').count() === 0, 'Back to this week returns to the plan, nothing lost');
   await p.locator('#plan-list-open').tap(); await p.waitForTimeout(300);
   const rows = await p.locator('#plan-list li').allInnerTexts();
   ok(rows.length >= 12 && rows.some((r) => /Ground turkey, cooked/.test(r) && /6 oz/.test(r) && /in 2 meals/.test(r)), 'the shopping list adds the two turkey meals together: ' + rows.length);
+  ok(/Rice, pasta and other grains are listed cooked too/.test(await p.locator('.sheet').last().innerText()), 'the list says grains are listed cooked (W38)');
   ok(await p.locator('#plan-share').count() === 0, 'no Share button when the phone cannot share');
   await p.locator('#plan-copy').tap(); await p.waitForTimeout(200);
   const copied = await p.evaluate(() => window.__copied);
