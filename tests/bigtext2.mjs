@@ -29,7 +29,19 @@ for (const scale of [1.6, 2]) for (const scheme of ['light', 'dark']) {
     const { ctx, p } = await mk(true);
     await p.evaluate(() => window.unfold.nav.go('nutrition')); await p.waitForTimeout(600);
     const add = p.locator('.fab-add').first(); await add.scrollIntoViewIfNeeded(); await add.click(); await p.waitForTimeout(500); await look(p, 'add food ' + sfx);
-    await p.keyboard.press('Escape'); await ctx.close();
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    await p.getByText('Meal ideas').first().click(); await p.waitForTimeout(500); await look(p, 'meal ideas ' + sfx);
+    const how = p.getByRole('button', { name: /^How to make/ }).first();
+    if (await how.count()) { await how.click(); await p.waitForTimeout(500); await look(p, 'recipe ' + sfx); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
+    await ctx.close();
+  }
+  { // the workout player
+    const { ctx, p } = await mk(true);
+    await p.evaluate(() => window.unfold.nav.go('home')); await p.waitForTimeout(500);
+    const st = p.getByRole('button', { name: /Start workout/ }).first();
+    if (await st.count()) { await st.scrollIntoViewIfNeeded(); await st.click(); await p.waitForSelector('.player'); await p.waitForTimeout(500); await look(p, 'player ' + sfx); }
+    else ok(false, 'player ' + sfx + ': no Start workout button');
+    await ctx.close();
   }
 }
 ok(errs.length === 0, 'no console errors: ' + errs.slice(0, 3).join(' | '));

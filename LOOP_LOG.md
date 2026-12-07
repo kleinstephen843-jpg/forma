@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, V1 done)
+- **V1 done.** `tests/bigtext2.mjs` now also covers Meal ideas, a recipe sheet and the workout player at 160% and 200%, light and dark. All pass, screenshots of the player and recipe looked at (nothing broken). Scan sheet and later quiz steps not covered. No app code changed.
+- **Next:** V2 (WebKit, not installed in the cloud box unless already set up), V3 (full suite is running in parts this run; result below if it finished).
+
 ## Run — 2026-12-07 (UTC, improver, V1 part 1)
 - **V1 part 1.** Shared check moved to `tests/lib/bigcheck.mjs` (now also looks inside sheets); new `tests/bigtext2.mjs` covers welcome, two quiz steps and the Add food sheet at 160% and 200%, light and dark. Passes; looked at the Add food and quiz screenshots (fine). Player, recipe, scan sheet still to do. No app code changed.
 - **Next:** rest of V1, V2, V3.
