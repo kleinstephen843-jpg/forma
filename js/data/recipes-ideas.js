@@ -20,6 +20,14 @@ export const IDEAS = [
   ['b16', 'breakfast', 'Turkey sausage, eggs and berries', 'A cooked breakfast in one pan, ready in about 12 minutes.', [['Turkey sausage', 1], ['Egg, fried in oil', 2], ['Blueberries', 0.5]]],
   ['b17', 'breakfast', 'Peanut butter oatmeal with soy milk', 'Warm, creamy and filling, with no dairy at all.', [['Oats, rolled, dry', 1], ['Soy milk, unsweetened', 1], ['Peanut butter', 1], ['Banana', 0.5], ['Chia seeds', 1]]],
   ['b18', 'breakfast', 'Banana oat pancakes', 'Three everyday foods make a stack of small pancakes. No flour, no milk.', [['Banana', 1], ['Egg, large (boiled or poached)', 2], ['Oats, rolled, dry', 1], ['Peanut butter', 0.5], ['Olive oil', 0.33]]],
+  ['b19', 'breakfast', 'Spinach and feta egg wrap', 'Soft scrambled eggs, spinach and feta rolled in a warm tortilla.', [['Tortilla, flour (8")', 1], ['Egg, scrambled with butter', 1], ['Egg whites', 0.5], ['Spinach, raw', 1], ['Feta cheese', 0.5]]],
+  ['b20', 'breakfast', 'Baked blueberry oatmeal with yogurt', 'Bake one dish and breakfast is ready for four mornings.', [['Oats, rolled, dry', 1], ['Milk, skim', 0.5], ['Egg, large (boiled or poached)', 0.5], ['Blueberries', 0.25], ['Honey', 0.5], ['Greek yogurt, plain nonfat', 1]]],
+  ['b21', 'breakfast', 'Mango chia pudding with yogurt', 'Stir it at night, eat it cold in the morning. No cooking.', [['Chia seeds', 2], ['Milk, skim', 0.5], ['Greek yogurt, plain nonfat', 1], ['Mango', 0.5]]],
+  ['b22', 'breakfast', 'Sweet potato and black bean hash with eggs', 'A warm, filling breakfast in one pan, with no dairy.', [['Sweet potato, baked', 1], ['Canned black beans, drained', 1], ['Bell pepper, raw', 0.5], ['Egg, fried in oil', 2], ['Olive oil', 0.33]]],
+  ['b23', 'breakfast', 'Cottage cheese and tomato toast with boiled eggs', 'Creamy cottage cheese and juicy tomato on toast, with two eggs on the side.', [['Toast, whole wheat', 2], ['Cottage cheese, low-fat', 1], ['Tomato, raw', 1], ['Egg, large (boiled or poached)', 2]]],
+  ['b24', 'breakfast', 'Ham and cheese egg mug', 'Eggs cooked in a mug in the microwave. No pan to wash.', [['Egg, large (boiled or poached)', 2], ['Ham, deli', 0.5], ['Cheddar cheese', 0.5], ['Toast, whole wheat', 1], ['Orange', 1]]],
+  ['b25', 'breakfast', 'Eggs in tomato sauce with toast', 'Eggs cooked gently in warm tomato sauce. Scoop it up with toast.', [['Jarred marinara sauce', 2], ['Egg, large (boiled or poached)', 3], ['Feta cheese', 0.5], ['Toast, whole wheat', 1]]],
+  ['b26', 'breakfast', 'French toast with yogurt and strawberries', 'Golden French toast with cool yogurt and fruit on top.', [['Sandwich bread, whole wheat', 1], ['Egg, large (boiled or poached)', 1], ['Milk, skim', 0.25], ['Olive oil', 0.33], ['Greek yogurt, plain nonfat', 1], ['Strawberries, sliced', 0.5], ['Maple syrup', 0.5]]],
   ['l1', 'lunch', 'Chicken salad plate', 'Chicken on mixed greens with tomatoes and a light dressing.', [['Chicken breast, grilled', 1], ['Mixed salad greens', 2], ['Cherry tomatoes', 0.5], ['Salad dressing, vinaigrette', 1]]],
   ['l2', 'lunch', 'Tuna salad on greens', 'Scoop the tuna salad over greens, with crackers on the side.', [['Tuna salad', 1], ['Mixed salad greens', 2], ['Crackers, Triscuit', 1]]],
   ['l3', 'lunch', 'Turkey and cheese wrap', 'Roll turkey, cheese and greens in a whole wheat wrap.', [['Wrap, whole wheat (10")', 1], ['Deli turkey', 1.5], ['Swiss cheese', 1], ['Spinach, raw', 1]]],
@@ -158,6 +166,7 @@ export const TAGS = {
   d37: 'onepan', d38: 'onepan', d39: 'veg onepan', d40: 'onepan df',
   d41: 'onepan df', d42: 'onepan df', d43: 'df fish', d44: 'veg df vegan',
   d45: 'onepan', d46: 'onepan df fish', d47: 'onepan', d48: 'veg',
+  b19: 'quick veg onepan', b20: 'veg', b21: 'quick nocook veg', b22: 'veg onepan df', b23: 'veg', b24: 'quick', b25: 'veg onepan', b26: 'veg onepan',
   s1: 'quick nocook veg df vegan', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan df', s5: 'quick veg onepan df vegan', s6: 'quick nocook veg',
   s7: 'quick nocook veg', s8: 'quick nocook', s9: 'quick nocook fish', s10: 'veg onepan df vegan', s11: 'quick nocook veg', s12: 'quick nocook veg', s13: 'quick nocook veg', s14: 'quick veg onepan',
 };
@@ -181,4 +190,5 @@ export const RECIPE_TIME = {
   l35: '30 min', l36: '30 min', l37: '35 min', l38: '40 min', d37: '35 min', d38: '40 min', d39: '40 min', d40: '45 min',
   l39: '15 min', l40: '30 min', l41: '20 min', l42: '12 min', d41: '30 min', d42: '25 min', d43: '15 min', d44: '25 min',
   l43: '10 min, no cooking', l44: '10 min', l45: '15 min', l46: '15 min', d45: '25 min', d46: '35 min', d47: '20 min', d48: '15 min',
+  b19: '10 min', b20: '45 min (makes breakfast for 4 days)', b21: '5 min tonight, no cooking', b22: '20 min', b23: '15 min', b24: '5 min', b25: '15 min', b26: '12 min',
 };

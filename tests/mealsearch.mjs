@@ -11,23 +11,23 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   const cards = () => p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
   await p.getByRole('button', { name: 'Breakfast', exact: true }).tap(); await p.waitForTimeout(200);
   let ids = await cards();
-  ok(ids.length === 18 && ids.includes('b9') && ids.includes('b16'), 'breakfast shows 18 ideas incl. the new ones: ' + ids.join());
+  ok(ids.length === 26 && ids.includes('b9') && ids.includes('b16'), 'breakfast shows 26 ideas incl. the new ones: ' + ids.join());
   if (shots) await p.screenshot({ path: `${shots}/ideas-${dark ? 'dark' : 'light'}-${zoom}.png` });
   // filters
   await p.locator('#idea-filters [data-tag="nocook"]').tap(); await p.waitForTimeout(150);
-  ids = await cards(); ok(ids.length >= 4 && ids.every((x) => ['b1', 'b4', 'b8', 'b9'].includes(x)), 'No cooking breakfasts: ' + ids.join());
+  ids = await cards(); ok(ids.length >= 4 && ids.every((x) => ['b1', 'b4', 'b8', 'b9', 'b21'].includes(x)), 'No cooking breakfasts: ' + ids.join());
   ok(await p.locator('#idea-filters [data-tag="nocook"]').getAttribute('aria-pressed') === 'true', 'chip says it is on');
   await p.locator('#idea-filters [data-tag="onepan"]').tap(); await p.waitForTimeout(150);
   ok(await p.locator('#idea-empty').count() === 1, 'no match shows a friendly empty card');
   await p.locator('#idea-empty button').tap(); await p.waitForTimeout(150);
-  ok((await cards()).length === 18, 'empty card button clears filters');
+  ok((await cards()).length === 26, 'empty card button clears filters');
   // search looks across meals
   await p.locator('#idea-search').fill('salmon'); await p.waitForTimeout(200);
   ids = await cards(); ok(ids.includes('l7') && ids.includes('d1') && !ids.includes('b1'), 'search finds salmon lunches and dinners: ' + ids.join());
   ok(await p.locator('#idea-search-note').count() === 1, 'search says it covers all meals');
   if (shots) await p.screenshot({ path: `${shots}/search-${dark ? 'dark' : 'light'}-${zoom}.png` });
   await p.locator('#idea-search-clear').tap(); await p.waitForTimeout(150);
-  ok((await cards()).length === 18 && await p.locator('#idea-search').inputValue() === '', 'clear button empties the search');
+  ok((await cards()).length === 26 && await p.locator('#idea-search').inputValue() === '', 'clear button empties the search');
   // a new recipe opens with its verified video
   await p.getByRole('button', { name: 'How to make Overnight oats with berries' }).tap(); await p.waitForTimeout(300);
   ok(/Downshiftology/.test(await p.locator('#recipe-video').innerText()), 'b9 shows its video');

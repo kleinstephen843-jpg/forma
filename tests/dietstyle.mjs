@@ -55,7 +55,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
 { let p = await open(['Dairy-free', 'High protein'], false, 1);
   let ids = await cards(p); // opens on a meal slot; go to breakfast
   await p.getByRole('button', { name: 'Breakfast', exact: true }).tap(); await p.waitForTimeout(200);
-  ids = await cards(p); ok(ids.length === 18 && ids.slice(0, 5).join() === 'b5,b14,b16,b17,b18', 'Dairy-free: dairy-free breakfasts first: ' + ids.join());
+  ids = await cards(p); ok(ids.length === 26 && ids.slice(0, 6).join() === 'b5,b14,b16,b17,b18,b22', 'Dairy-free: dairy-free breakfasts first: ' + ids.join());
   ok(/\(Dairy-free\)/.test(await p.locator('#idea-diet-note').innerText()), 'only the style we can judge is named');
   await p.context().close();
   p = await open(['Mediterranean'], false, 1);

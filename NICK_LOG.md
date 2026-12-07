@@ -2,6 +2,35 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 23:38 UTC start - Run summary (first 3-a-day run, the 6:30 PM Eastern one)
+- **Finished and pushed: 8 new breakfasts, and the LB12 checks re-run.** The app is at forma-v249 and now has 134 meal ideas (26 breakfasts, 46 lunches, 48 dinners, 14 snacks).
+- **Schedule:** as noted in the entry below this one, every Phase 23 and LB1-LB13 task is checked off, so Lane B now runs 3 times a day (12:30 PM, 6:30 PM, 12:30 AM Eastern). This was the first of those runs and it worked as planned.
+- **Next run:** LB12 again: re-run the sweeps if the app has changed, then another batch. Snacks are now the smallest group (14), so 8 more snacks is the natural next batch.
+- **Needs a human:** nothing new. The owner's session may want to glance at the 8 new videos, since I can confirm they exist but cannot watch them.
+
+## 2026-12-07 23:38 UTC start - LB12: checks re-run, then 8 more breakfasts (b19-b26)
+- **Checks re-run first (the owner's job has pushed since the last sweep):** `tests/lb9.mjs`, `tests/lb9rows.mjs`, `tests/lb9sheets.mjs` (every tab, 20 sheets and the setup quiz from the smallest phone at the largest text upward) and `tests/a11y.mjs` (screen reader names, labels and focus). All four pass. Nothing has drifted. LB5 (iPhone Safari engine) still cannot run from here; the owner's job logged the same block today (II1).
+- **Why breakfasts:** Breakfast had only 18 ideas while Lunch had 46 and Dinner 48. It now has 26.
+- **The 8 new breakfasts**, each with at least 20 g protein:
+  - Spinach and feta egg wrap (10 min)
+  - Baked blueberry oatmeal with yogurt (one dish makes 4 squares, for 4 mornings; the card shows 1 square with yogurt)
+  - Mango chia pudding with yogurt (5 min the night before, no cooking)
+  - Sweet potato and black bean hash with eggs (one pan, no dairy)
+  - Cottage cheese and tomato toast with boiled eggs
+  - Ham and cheese egg mug (microwave, 5 min)
+  - Eggs in tomato sauce with toast (one pan, from a jar of marinara)
+  - French toast with yogurt and strawberries
+- **Honest numbers.** 307 to 486 calories and 23 to 34 g protein, built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card.
+- **Every recipe has:** exact amounts, two "Before you start" lines, one action per step, heat and minutes, how to tell it is done, a tip, two common mistakes with the fix, three swaps, and how to keep it.
+- **Safety lines:** scrambled and mug eggs cook until no runny egg is left; eggs cooked whole until the whites are firm; the baked oatmeal until the middle does not wobble; French toast until no wet egg comes out. No health or weight claims.
+- **Videos:** one real YouTube video per breakfast, found by searching youtube.com and each id confirmed live with YouTube's own oEmbed address today (Victoria Tschopp, Crazy for Crust, CookingWithRashee, Tasty, Molly Thompson, volusialibrary, The Frugal Chef, Allrecipes). Lengths could not be confirmed from here, so no minutes are shown. I could not watch them.
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** `js/data/recipes-week.js` (now 79 KB of its 150 KB limit). No new app file and no app code changed. The ideas sit right after b18, so all breakfasts stay together in the list.
+- **Small things to know:** seven are vegetarian (all but the ham mug), one is dairy-free (the hash), three carry the "10 minutes" tag. None has the "Budget" tag.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-week.js`, `js/data/recipes-ideas.js`, `sw.js` (VERSION forma-v249), `tests/breakfasts2.mjs` (new, port 5650), count updates in `tests/mealideas.mjs`, `mealsearch`, `budget`, `dietstyle`, and `README.md`, `FEATURES.md` (126 becomes 134).
+- **Checked:** the breakfast list and the French toast recipe looked at in light mode, dark mode and 160% text at iPhone size. First `bash tests/run-fast.sh` with breakfasts2, mealsearch, budget, dietstyle, mealart, recipelazy, mealplan and fiveing: everything passed except `mealsearch`, whose "No cooking breakfasts" list did not yet know the new chia pudding. After adding it, `bash tests/run-fast.sh tests/mealsearch.mjs tests/breakfasts2.mjs` printed **FAST PASS** with zero console errors.
+
 ## 2026-12-07 18:50 UTC - Run summary (scheduled run, started 18:32 UTC)
 - **Finished and pushed: R16, eight five-ingredient meals.** The app is at forma-v248 and now has 126 meal ideas (46 lunches, 48 dinners).
 - **THE LISTS ARE DONE, SO THE SCHEDULE HAS CHANGED.** R16 was the last recipe batch on the list, and LB1 to LB11 and LB13 are all checked. As Nick decided on 2026-12-07 (switch even though LB12 stays open, because it never ends), **Lane B has changed from hourly to 3 runs a day: 12:30 PM, 6:30 PM and 12:30 AM Eastern.** The hourly task is switched off by this run; the 3-a-day task was already waiting.
