@@ -289,8 +289,8 @@ All 71 exercises read line by line: the one-line description, the steps, the tip
 
 | # | Demo | What it shows against what the steps say | Status | Who |
 |---|---|---|---|---|
-| L1 | Lateral Raises | The arm lifts straight forward, exactly like the Front Raises demo. The steps say "raise your arms out to the sides". Needs a front-on view. | Open | Lane A |
-| L2 | Reverse Fly | Bent over, the arm swings forward until the weight is in front of the head. The steps say "raise your arms out to the sides" and squeeze the shoulder blades. | Open | Lane A |
+| L1 | Lateral Raises | The arm lifts straight forward, exactly like the Front Raises demo. The steps say "raise your arms out to the sides". Needs a front-on view. | Fixed 2026-12-07: drawn from the front, both arms open to the sides (`js/demo_poses.js`); looked at screenshot | Lane A |
+| L2 | Reverse Fly | Bent over, the arm swings forward until the weight is in front of the head. The steps say "raise your arms out to the sides" and squeeze the shoulder blades. | Open: a bent-over front view needs a new rig (foreshortened torso); not done | Lane A |
 | L3 | Wall Angels | The arm swings forward, away from the wall, on its way up. The steps say the arms rest on the wall with elbows bent like goalposts and slide up it. | Open | Lane A |
 | L4 | Child's Pose | The last frame shows her lying flat, face down, legs straight out behind. The steps say hips sit back toward the heels with knees folded. | Open | Lane A |
 | L5 | Side Plank | She faces the floor as in a normal plank with one arm pointing up. The steps say lie on your side, legs stacked. | Open | Lane A |

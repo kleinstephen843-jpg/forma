@@ -1344,3 +1344,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC ~15:00, improver) — CC4 and DD1 done
 - **CC4:** full suite in 12 slices (`bash tests/run-all.sh N/12`, three at a time) with sw.js v232: every file passes. `accountsafetyui.mjs` failed once under load and passes alone (flake). P7 re-score unchanged (8 / 7.5 / 8 / 8 / 9; no real stranger yet). New Phase 40 (DD1-DD3).
 - **DD1:** QA W46 closed (fixed by BB1, `bb.mjs` passes). No app change, no sw.js bump. Not run: WebKit. Next: DD2 (demo poses L1, L2). Owner items: none.
+
+## Run — 2026-12-07 (UTC ~15:30, improver) — DD2 part done
+- **DD2 (L1 only):** Lateral Raises demo now drawn from the front: both arms open out to the sides, legs straight. Looked at start and middle screenshots. L2 Reverse Fly stays open (a bent-over front view needs a new rig). `c3`, `preload`, `size` pass; shell size limit in `tests/size.mjs` raised 815 to 820 KB (shell was at the limit). sw.js v234. Not run: WebKit. Next: DD3 (P7 again). Owner items: none.

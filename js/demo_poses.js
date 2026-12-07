@@ -115,7 +115,8 @@ export const DEMOS = {
   },
   'lateral-raise': {
     name: 'Lateral raise', cue: 'Lift your arms out to the sides to shoulder height, elbows leading.', dur: 3600, db: 'end', scene: '',
-    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { ua: 88, fa: 70 }),
+    // front view: far arm mirrors near
+    frames: pingpong({ ...stand, foot: undefined, foot2: undefined, th: -4, sn: -4, th2: 4, sn2: 4, ua: 0, fa: 0, ua2: 0, fa2: 0 }, { ua: 88, fa: 86, ua2: -88, fa2: -86 }),
   },
   'front-raise': {
     name: 'Front raise', cue: 'Lift straight ahead to shoulder height. Lower slowly.', dur: 3600, db: 'end', scene: '',

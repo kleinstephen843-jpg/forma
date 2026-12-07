@@ -740,5 +740,5 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 ## Phase 40: Close the stale rows (Lane A; written 2026-12-07 by the twelfth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
 - [x] DD1. (done 2026-12-07; `tests/bb.mjs` passed in the full run, so QA W46 closed) Close QA W46 (Home backup card at 160%) as fixed by BB1.
-- [ ] DD2. Demo poses L1 and L2 in QA.md (Lateral Raises and Reverse Fly look like Front Raises): redraw the two cartoon poses with a front-on view; look at screenshots; keep `tests/preload.mjs` exact.
+- [x] DD2. (done 2026-12-07 for L1 only: Lateral Raises now seen from the front, both arms open to the sides; L2 Reverse Fly stays open because a bent-over front view needs a new rig, see QA.md) Demo poses L1 and L2 in QA.md (Lateral Raises and Reverse Fly look like Front Raises): redraw the two cartoon poses with a front-on view; look at screenshots; keep `tests/preload.mjs` exact.
 - [ ] DD3. P7 again under a new heading (Phase 41).
