@@ -1,7 +1,7 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
 ## Run — 2026-12-07 (UTC ~06:50, improver, X3 done)
-- **X3 done.** New `tests/motioncontrast.mjs`. Reduced motion: the old rule shrank every animation to .01ms, which makes looping ones (boot logo pulse, scan line, spinner) flicker; they now stop. Increase contrast (`prefers-contrast: more`): the old app had no rule, so lines were 1.15:1 and grey text 5.3:1; now lines 3:1 or more and small text 7:1 or more, light and dark, normal settings untouched. Test fails without the CSS (checked). Looked at Home in both modes. sw.js v217. Fast list passed (FAST PASS). Chromium only; WebKit not run; full suite not run this run.
+- **X3 done.** New `tests/motioncontrast.mjs`. Reduced motion: the old rule shrank every animation to .01ms, which makes looping ones (boot logo pulse, scan line, spinner) flicker; they now stop. Increase contrast (`prefers-contrast: more`): the old app had no rule, so lines were 1.15:1 and grey text 5.3:1; now lines 3:1 or more and small text 7:1 or more, light and dark, normal settings untouched. Test fails without the CSS (checked). Looked at Home in both modes. sw.js v218 (v217 was also used by Lane B). Fast list passed (FAST PASS). Chromium only; WebKit not run; full suite not run this run.
 - Phase 35 is done. **Next:** P7 again under a new heading (Phase 36). Owner items: none.
 
 ## Run — 2026-12-07 (UTC ~06:25, improver, X2 done)
