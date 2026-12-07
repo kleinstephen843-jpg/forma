@@ -49,6 +49,15 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
   await p.context().close();
 }
+// W12, W13: the setup quiz asks for "Sex", not "Body type for calorie formula", and no step says the same thing twice.
+{
+  const p = await openApp(b, 5492, { version: 1 }, { errs }); await p.getByRole('button', { name: /^Get started/ }).tap(); await p.waitForTimeout(400);
+  await p.locator('input[placeholder="Your first name"]').fill('Mary'); await p.getByRole('button', { name: /^Continue/ }).tap(); await p.waitForTimeout(400);
+  const t = await p.locator('body').innerText();
+  ok(/Sex \(for the calorie estimate\)/.test(t) && !/Body type/.test(t), 'W12 the quiz asks for Sex in plain words');
+  ok((t.match(/estimate/g) || []).length === 2 && !/Used only to estimate/.test(t), 'W13 the age step explains itself once: ' + (t.match(/estimate/g) || []).length);
+  await p.context().close();
+}
 ok(errs.length === 0, 'zero console errors: ' + errs.join(' | '));
 await b.close(); srv.kill();
 console.log(bad ? bad + ' FAILED' : 'lb4 OK'); process.exit(bad ? 1 : 0);

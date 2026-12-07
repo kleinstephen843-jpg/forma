@@ -74,7 +74,7 @@ export function starterRoutine(profile) {
 
 const WHY = {
   plan: 'Built from your answers. Nothing is locked in: change anything later.',
-  about: 'We use your age to estimate how much energy your body needs. Nothing else.',
+  about: 'We use your age and sex only to estimate how much energy your body needs.',
   body: 'Height and weight help us set calorie and protein targets that fit you.',
   goal: 'Your goal shapes your calorie target. You can change it any time.',
   focus: 'This helps us choose which exercises to show you first.',
@@ -132,9 +132,9 @@ export function Onboarding() {
     },
     {
       key: 'about', valid: Number(f.age) >= 13 && Number(f.age) <= 100, title: 'A little about you',
-      sub: 'Used only to estimate your daily energy needs.', render: () => html`
+      render: () => html`
         <label class="field"><span>Age</span><${NumInput} value=${f.age} onChange=${(v) => set('age', v)} placeholder="e.g. 48" unit="years" ariaLabel="Age" /></label>
-        <label class="field"><span>Body type for calorie formula</span>
+        <label class="field"><span>Sex (for the calorie estimate)</span>
           <${Seg} value=${f.sex} onChange=${(v) => set('sex', v)} options=${[{ id: 'female', label: 'Female' }, { id: 'male', label: 'Male' }]} /></label>`,
     },
     {
@@ -169,7 +169,7 @@ export function Onboarding() {
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
     {
-      key: 'trouble', valid: true, skip: true, title: 'Anything we should go easy on?', sub: 'Choose any that bother you. We’ll lean on gentler moves for them.',
+      key: 'trouble', valid: true, skip: true, title: 'Anything we should go easy on?', sub: 'Choose any that bother you.',
       render: () => html`<div class="grid2">${TROUBLE.map((g) => html`
         <button class=${'option' + (f.trouble.includes(g.id) ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0"
           onClick=${() => toggle('trouble', g.id, 'none')}>
@@ -287,7 +287,7 @@ export function Onboarding() {
       <div class="bar" style="flex:1;margin-left:12px"><i style=${`width:${(step / (steps.length - 1)) * 100}%;background:var(--sage)`}></i></div>
     </div>`}
     <div key=${cur.key} style="animation:fadeUp .35s">
-      ${cur.title && html`<h1 class="u-mb8">${cur.title}</h1>`}
+      ${cur.title && html`<h1 style=${`margin-bottom:${cur.sub ? 8 : 14}px`}>${cur.title}</h1>`}
       ${cur.sub && html`<p class="sub" style="margin:0 0 22px">${cur.sub}</p>`}
       ${WHY[cur.key] && html`<p class="why">${WHY[cur.key]}</p>`}
       ${!cur.sub && !WHY[cur.key] && cur.title && html`<div style="height:14px"></div>`}

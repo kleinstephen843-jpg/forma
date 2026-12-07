@@ -2,6 +2,25 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 02:16 UTC - Run summary (scheduled run, started 01:32 UTC)
+- **Finished and pushed:** R12 (recipes load only when she opens them) and one more part of LB4 (the setup quiz read as a first-timer). Details in the two entries below. The app is at forma-v208.
+- **Checked:** screenshots in light, dark and 160% text for the recipe sheet; `bash tests/run-fast.sh` printed FAST PASS twice (13 recipe and meal tests, then the walk-through and setup tests).
+- **Not checked this run:** the two setup wording fixes were looked at in light mode at normal text size only, not in dark or at 160% text. The slow full suite was not run.
+- **Not done:** LB6 (the slow full suite) was not started, no time left. LB5 is still blocked. R11 still waits for the video check on a normal computer.
+- **Next run:** R13 (8 Mediterranean meals, in a NEW file because `js/data/recipes-more.js` is nearly at its per-file limit), then LB4 (the sheets and the workout player), then LB6.
+- **Needs a human:**
+  1. NICK: may the recipe text allowance go from 250 KB to 500 KB? See the R12 entry below. Without a yes, recipe batches stop after R13.
+  2. The owner: row W15 in `QA.md` (setup asks "main goal" and then "what do you want most", with "Lose weight" in both). Merge them or leave them?
+  3. Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+  4. LB5: Nick allows the two WebKit download sites in the cloud environment, or the owner has Lane A run `bash tests/run-webkit.sh`.
+
+## 2026-12-07 02:14 UTC - LB4 part 4: the setup quiz read as a first-timer
+- Walked all the setup steps at iPhone size and read every line. Four new rows in `QA.md` (W12 to W15).
+- **Fixed (2):** the second question on "A little about you" was labelled "Body type for calorie formula"; it now reads "Sex (for the calorie estimate)". Two steps said the same thing twice (under the heading and again in the grey line); each now says it once.
+- **Left open (2):** the "lb / ft" switch uses short forms (W14, needs a layout that fits at large text), and two steps in a row ask nearly the same goal question (W15, the owner's call).
+- Files: `js/screens/onboarding.js` (wording only, nothing about sign-in touched), `tests/lb4.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v208. No stored data changed.
+- **Still to walk for LB4:** the sheets and the workout player.
+
 ## 2026-12-07 02:00 UTC - Phase 23 R12: recipes load only when she opens them
 **Task:** the long recipe text (all 94 recipes, about 220 KB) used to arrive together with the food diary. Now it arrives the first time she opens Meal ideas or taps "How to make it".
 - **What she sees:** nothing new when it works. Meal cards still say "How to make it · 15 min" straight away (a short list of times stays with the diary). The recipe text is fetched quietly while she browses Meal ideas, so a recipe still opens at once.
