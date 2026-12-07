@@ -9,9 +9,10 @@ const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 export const Flame = ({ size = 22, on = true }) => html`<svg width=${size} height=${size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5c.5 3.2-1.6 4.6-3.3 6.7C7.2 11 6 12.8 6 15.2 6 18.6 8.6 21.5 12 21.5s6-2.9 6-6.3c0-2.4-1.1-4-2.4-5.4-.3 1.2-.9 2.1-1.9 2.6.5-3.6-.4-7.6-1.7-9.9z" fill=${on ? 'var(--peach)' : 'var(--line)'}/><path d="M12 21.5c-1.9 0-3.3-1.5-3.3-3.4 0-1.7 1.2-2.5 2-3.7.4-.6.6-1.3.6-2.1 1.5 1.1 4 3 4 5.8 0 1.9-1.4 3.4-3.3 3.4z" fill=${on ? '#FBEAE1' : 'var(--surface)'} opacity=${on ? 0.85 : 1}/></svg>`;
 
 /** The line under the chip on the day it changed. Never shames. */
-export function momentText(ev) {
+export function momentText(ev, hasHistory = false) {
   if (!ev) return '';
   if (ev.event === 'restart') return ev.best > 1 ? `New streak, day 1. Your best is ${ev.best} days.` : 'New streak, day 1.';
+  if (ev.event === 'start' && hasHistory) return 'Day 1 of your streak. Good to see you again.';
   if (ev.event === 'start') return 'Day 1. Welcome, and see you tomorrow.';
   if (MILESTONES.includes(ev.current)) return `${ev.current} days in a row. That is a real habit.`;
   return `Day ${ev.current}. Nice to see you again.`;
@@ -31,7 +32,7 @@ export function StreakChip({ s, today }) {
   }, []);
   if (!s.streak && !ev) return null;
   const n = v.current;
-  const msg = momentText(ev);
+  const msg = momentText(ev, (s.history || []).length > 0);
   return html`<div class="streak-wrap">
     <button class="streak-chip" id="streak-chip" onClick=${() => setOpen(true)} aria-label=${`${n}-day streak. Tap for details.`}>
       <${Flame} on=${n > 0} /><span class="streak-n">${n > 0 ? html`<${CountUp} value=${n} /> ${n === 1 ? 'day' : 'days'}` : 'Start a streak'}</span>
