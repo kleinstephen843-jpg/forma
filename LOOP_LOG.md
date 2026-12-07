@@ -1,6 +1,6 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
-- FF1 done (same run, UTC ~15:50): Reverse Fly redrawn as a front view of a forward hinge; looked at the frame sheet; `preload` and `c3` pass; sw v243. FF2 full suite started in the background; result below if it finished.
+- FF1 done (same run, UTC ~15:50): Reverse Fly redrawn as a front view of a forward hinge; looked at the frame sheet; `preload` and `c3` pass; sw v243. FF2 full suite: not finished (only 4 of 188 files done after about 12 minutes on this slow cloud box, no failures among them); full suite not finished, so FF2 stays open.
 
 ## Run — 2026-12-07 (UTC ~15:30, improver, EE3)
 - **EE3 done.** Redrew four cartoon demos in `js/demo_poses.js`: Dumbbell Row (near knee and far hand on the bench), Side Lunge and Band Pull-Apart (front view, band stretching wide), Clamshell (zoomed in, wider top-knee opening). Looked at frame sheets for each. `tests/preload.mjs`, `c3`, `beginnerhome`, `size` and the fast list pass. sw v242. Chromium only; WebKit not run.
