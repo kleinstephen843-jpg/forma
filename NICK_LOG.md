@@ -2,6 +2,19 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 08:05 UTC - LB4 part 9, the last part: the main tabs read as someone six weeks in. LB4 is checked off
+- **How:** opened the app at iPhone size with a profile that has six weeks of use (14 workouts, a walk, weekly weigh-ins, five days of food) and read Home, Workouts (all three views), Nutrition, Progress and Profile top to bottom. Eight new rows in `QA.md` (W40 to W47).
+- **Fixed (4):**
+  1. W40: the Home tile "5 / Days logged" did not say what was logged. It now reads "Days of food logged".
+  2. W41: under Plan, "Past workouts" counted "14 workouts · 1 other". It now reads "14 workouts · 1 activity", and the heading stays on one line.
+  3. W42: her own workout card said "~10 min". It now says "about 10 min", like the gentle resets under it.
+  4. W43: the weekly bars on Progress were dated "10/19, 11/2". They now read "Oct 19, Nov 2" like every other date in the app. At the very largest text the short form stays, because the words ran into each other there (I saw that in the screenshot and changed it).
+- **Left open (4):** W44, the "Repeat last week's plan (1 workout)" button does not say which workout or day (mine, small). W45, the calendar runs into January with no month name (mine, small). W46, at 160% text the Home backup card breaks "progres / s" (the owner's card). W47, the test profile shows "Day 1. Welcome" to a six-week user; most likely only the test profile, logged for the owner's side to check.
+- **LB4 is now checked off** in `ROADMAP.md`: every screen has been read. The small open rows that are mine (W35, W39, W44, W45) will be picked up with LB9.
+- **LB5 is checked off too, but not by me.** The owner's cloud job installed WebKit (the iPhone Safari engine) and ran the whole test list in it this morning (its task Z7; rows X1 and X3 in `QA.md`), fixed what it found and re-checked the two doubtful tests. That is what LB5 asked for. My own cloud environment still cannot install WebKit, so later re-runs (LB12) need the owner's job or the two download sites allowed here. **Nick: if you would rather LB5 stay open until Lane B runs it itself, say so and I will uncheck it.**
+- **Files:** `js/screens/home.js`, `planner.js`, `progress.js`, `workouts.js`, `js/charts.js` (one word, to share the large-text check), `tests/lb4.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v224 (the owner's side took v223 in the same half hour). No stored data changed.
+- **Checked:** screenshots of all five tabs in light, dark and 160% text, looked at before and after. `bash tests/run-fast.sh` with lb4, size, copy, b5 and sincestarted: **FAST PASS** (61 tests, no console errors).
+
 ## 2026-12-07 07:15 UTC - Run summary (scheduled run, started 06:32 UTC)
 - **Finished and pushed:** LB4 part 8 and the LB6 flaky-test fix (entry below). In "This week's meals" a planned meal now opens its recipe. The app is at forma-v222 (the owner's side took v221 in the same half hour).
 - **LB6:** the reason `tests/dynamictype.mjs` failed in full run 2 is found and fixed. It was the test, not the app. `tests/recipeview.mjs` passed alone and I found nothing wrong with it. **Full run 3 was NOT started this run**: looking into the two tests came first, and the full suite needs about 45 minutes, which no longer fitted. LB6 stays unchecked.

@@ -4,7 +4,7 @@ import { useStore, store, uid } from '../store.js';
 import { nav } from '../nav.js';
 import { InfoTip, Empty, Art, Skeleton, Icon, Sheet, NumInput, toast, Seg, Confirm, Notice } from '../ui.js';
 import { cleanText } from '../clean.js';
-import { LineChart, BarChart } from '../charts.js';
+import { LineChart, BarChart, bigText } from '../charts.js';
 import {
   ymd, parseYmd, addDays, histDay, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
@@ -51,7 +51,7 @@ export function Progress({ params = {} }) {
   const weeks = Array.from({ length: 8 }, (_, i) => {
     const start = addDays(wk0, (i - 7) * 7), end = addDays(start, 7);
     const n = s.history.filter((h) => histDay(h) >= ymd(start) && histDay(h) < ymd(end)).length + (s.activities || []).filter((x) => x.date >= ymd(start) && x.date < ymd(end)).length;
-    return { label: `${start.getMonth() + 1}/${start.getDate()}`, full: 'Week of ' + fmtShort(ymd(start)), value: n };
+    return { label: bigText() ? `${start.getMonth() + 1}/${start.getDate()}` : fmtShort(ymd(start)), full: 'Week of ' + fmtShort(ymd(start)), value: n };
   });
   const plannedPerWeek = Object.keys(s.schedule.weekly).length || null;
 

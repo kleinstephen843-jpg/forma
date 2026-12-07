@@ -14,7 +14,7 @@ function ticks(lo, hi, n = 4) {
 }
 // Plain numbers on the axis ("1,000", not "1.0k"). The short form is kept for five-figure values and for large text sizes,
 // where the longer label would not fit in the space beside the chart.
-const bigText = () => { try { return parseFloat(getComputedStyle(document.documentElement).fontSize) > 19; } catch { return false; } };
+export const bigText = () => { try { return parseFloat(getComputedStyle(document.documentElement).fontSize) > 19; } catch { return false; } };
 const fmt = (v) => (Math.abs(v) >= 10000 || (Math.abs(v) >= 1000 && bigText()) ? (v / 1000).toFixed(1) + 'k' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : Math.round(v));
 
 /** points: [{ label, value }] in time order */

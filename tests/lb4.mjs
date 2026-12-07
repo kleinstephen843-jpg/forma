@@ -89,6 +89,25 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.getByText('Set a weekly routine in Workouts, under Plan, to see your target.').count() === 1 && await p.getByText('→').count() === 0, 'W18 Progress points to Plan in words');
   await p.context().close();
 }
+// Part 9 (W40-W43): the main tabs for someone six weeks in.
+for (const zoom of [1, 1.6]) {
+  const { richSeed } = await import('./lib/seed.mjs');
+  const p = await openApp(b, 5492, richSeed(), { errs });
+  if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
+  ok(await p.getByText('Days of food logged').count() === 1 && await p.getByText('Days logged', { exact: true }).count() === 0, 'W40 the Home tile says what was logged');
+  await p.getByRole('button', { name: /^Workouts/ }).last().tap(); await p.waitForTimeout(400);
+  await p.locator('.seg button', { hasText: 'My workouts' }).tap(); await p.waitForTimeout(400);
+  ok(await p.getByText('3 exercises · about 10 min').count() === 1 && await p.getByText(/~\d/).count() === 0, 'W42 a workout card says "about 10 min", no "~"');
+  await p.locator('.seg button', { hasText: 'Plan' }).tap(); await p.waitForTimeout(400);
+  const past = await p.locator('#past-workouts').innerText();
+  ok(/14 workouts · 1 activity/.test(past), 'W41 past workouts counts "1 activity", not "1 other": ' + past);
+  if (zoom === 1) ok(await p.locator('#past-workouts').evaluate((el) => { const h = el.querySelector('h2'); const r = document.createRange(); r.selectNodeContents(h); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size === 1; }), 'W41 "Past workouts" stays on one line');
+  await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(500);
+  const ax = await p.locator('svg text').evaluateAll((els) => els.map((e) => (e.textContent || '').trim()));
+  if (zoom === 1) ok(ax.includes('Oct 19') && !ax.some((t) => /^\d+\/\d+$/.test(t)), 'W43 the weekly chart names the month: ' + ax.join(' '));
+  else ok(ax.includes('10/19'), 'W43 at very large text the short dates stay so they fit: ' + ax.join(' '));
+  await p.context().close();
+}
 { const { FOODS } = await import('../js/data/foods.js').catch(() => ({})); if (FOODS) ok(FOODS.length > 1000, 'there really are over 1,000 foods: ' + FOODS.length); }
 ok(errs.length === 0, 'zero console errors: ' + errs.join(' | '));
 await b.close(); srv.kill();
