@@ -775,4 +775,9 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Nothing new is weak in code; the next real gains need a real stranger or the Mac. Never idle: when these are done, do P7 again under a new heading.
 - [x] HH1. (done 2026-12-07: full suite run as 12 slices, 190 of 190 files pass; dynamictype failed once on a false positive, fixed in the test) Read the finished `/tmp/run-all.txt` from GG2 (or run `bash tests/run-all.sh N/12` slices, three at a time, if it never finishes) and record the pass count in LOOP_LOG.md; then close FF2 and GG2.
 - [x] HH2. (done 2026-12-07: remade into a scratch folder; Home and four others are byte-identical, only the workout demo frame differs by timing; nothing to remake, date unchanged) Re-run `tools/store-shots.mjs` after the GG1 streak chip change and look at the Home image; if it changed, remake both sets and update the date in `launch/APP_STORE.md`.
-- [ ] HH3. P7 again under a new heading (Phase 45).
+- [x] HH3. (done 2026-12-07: scores unchanged 8 / 7.5 / 8 / 8 / 9, still no real stranger; no open Lane A QA row left; Phase 45 written) P7 again under a new heading (Phase 45).
+
+## Phase 45: WebKit on the newest changes (Lane A; written 2026-12-07 by the seventeenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
+> Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. No open Lane A QA row is left; the next real gains need a real stranger or the Mac. Never idle: when these are done, do P7 again under a new heading.
+- [ ] II1. Run the tests for this week's changes in WebKit (`bash tests/run-webkit.sh beginnerhomeui plainwords streakui storeshots`; install WebKit first if missing) and fix Lane A differences; log any file that cannot run.
+- [ ] II2. P7 again under a new heading (Phase 46).
