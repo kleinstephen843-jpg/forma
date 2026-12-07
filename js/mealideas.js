@@ -50,14 +50,18 @@ export function mealTotals(items) {
 
 export const ideasFor = (ideas, slot) => ideas.filter((m) => m.slot === slot);
 
-const fold = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
-/** What the Meal ideas sheet shows. Typed words search every meal (name, foods and hint, each word must match);
- *  with no words it shows the chosen slot. Every picked filter must apply. Never throws. */
-export function filterIdeas(ideas, { slot, query = '', tags = [] } = {}) {
+const fold = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const stem = (w) => w.replace(/ies$/, 'y').replace(/oes$/, 'o').replace(/s$/, '');
+/** The Meal ideas list. Each typed word must match a meal's name, foods, hint or more(id), the recipe's list; "eggs" finds "egg".
+ *  No words: the chosen slot. Every picked filter must apply. Never throws. */
+export function filterIdeas(ideas, { slot, query = '', tags = [], more } = {}) {
   const words = fold(query).split(' ').filter(Boolean);
   return (ideas || []).filter((m) => {
     if (!words.length && slot && m.slot !== slot) return false;
-    if (words.length) { const hay = fold([m.name, m.hint, ...m.items.map((i) => i.name)].join(' ')); if (!words.every((w) => hay.includes(w))) return false; }
+    if (words.length) {
+      const hay = fold([m.name, m.hint, ...m.items.map((i) => i.name), more ? more(m.id) : ''].join(' ')), hs = ' ' + hay.split(' ').map(stem).join(' ') + ' ';
+      if (!words.every((w) => hay.includes(w) || hs.includes(' ' + stem(w) + ' '))) return false;
+    }
     return (tags || []).every((t) => (m.tags || []).includes(t));
   });
 }

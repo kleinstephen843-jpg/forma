@@ -17,7 +17,7 @@ import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
 import { buildMealIdeas, filterIdeas, sortForDiet, FILTERS, SLOTS } from '../mealideas.js';
 import { RECIPE_TIME } from '../data/recipes-ideas.js';
-import { RecipeView, MealArt, mealKind, loadRecipes } from './recipeview.js';
+import { RecipeView, MealArt, mealKind, loadRecipes, recipeNeed } from './recipeview.js';
 import { FridgeSheet } from './fridgeui.js';
 import { scanRange } from '../scantrust.js';
 import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
@@ -239,7 +239,7 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
           <div class="tiny">${it.qty !== 1 ? `${it.qty} × ` : ''}${it.serving}${it.source === 'ai-photo' || it.source === 'ai-text' ? ' · ' : ''}${(it.source === 'ai-photo' || it.source === 'ai-text') && html`<span class="tag peach" style="font-size:10.5px;padding:1px 6px">AI estimate</span>`}</div></div>
         <span style="font-weight:600">${r0(it.calories)}</span>
       </button>`)}</div>`}
-    ${ideas.map((id) => html`<button class="btn secondary block mt8" style="min-height:48px" aria-label=${'How to make ' + MEAL_IDEAS.find((m) => m.id === id).name} onClick=${() => setRecipe(id)}>👩‍🍳 How to make it</button>`)}
+    ${ideas.map((id) => html`<button class="u-mh48 btn secondary block mt8" aria-label=${'How to make ' + MEAL_IDEAS.find((m) => m.id === id).name} onClick=${() => setRecipe(id)}>👩‍🍳 How to make it</button>`)}
     ${recipe && html`<${RecipeSheet} ideaId=${recipe} onClose=${() => setRecipe(null)} />`}
     ${items.length > 0 && html`<button class="link mt8" onClick=${onSave}>☆ Save as a meal</button>`}
     ${!items.length && prevItems.length > 0 && html`<button class="btn secondary sm block mt12" onClick=${onCopyPrev}>
@@ -322,7 +322,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
           <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => store.update((st) => { st.savedMeals = st.savedMeals.filter((x) => x.id !== sm.id); })}><${Icon} name="trash" size=${18} /></button>
           <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion, ...(sm.ideaId ? { ideaId: sm.ideaId } : {}) }))); toast(`${sm.name} added to ${label}`); onClose(); }}><${Icon} name="plus" size=${18} /></button>
         </div>
-        ${sm.ideaId && RECIPE_TIME[sm.ideaId] && html`<button class="link" style="min-height:48px" aria-label=${'How to make ' + sm.name} onClick=${() => setRecipeFor(sm.ideaId)}>👩‍🍳 How to make it</button>`}`;
+        ${sm.ideaId && RECIPE_TIME[sm.ideaId] && html`<button class="u-mh48 link" aria-label=${'How to make ' + sm.name} onClick=${() => setRecipeFor(sm.ideaId)}>👩‍🍳 How to make it</button>`}`;
       })}
     </div>`}
 
@@ -379,9 +379,9 @@ function MealPlanLazy({ ideas, onClose }) {
   useEffect(() => { if (!m) loadPlan().then((x) => setM(x)).catch(() => setErr(true)); }, [tries]);
   if (m) return html`<${m.MealPlanSheet} ideas=${ideas} onClose=${onClose} />`;
   return html`<${Sheet} title="This week's meals" onClose=${onClose}>
-    ${err ? html`<p id="plan-load-err" role="alert" style="margin-top:0">That did not load. Check your connection, then try again.</p>
-        <button class="btn block" style="min-height:48px" onClick=${() => { setErr(false); setTries(tries + 1); }}>Try again</button>`
-      : html`<p class="small" role="status" style="margin-top:0">Getting your week ready…</p>`}
+    ${err ? html`<p class="u-mt0" id="plan-load-err" role="alert">That did not load. Check your connection, then try again.</p>
+        <button class="u-mh48 btn block" onClick=${() => { setErr(false); setTries(tries + 1); }}>Try again</button>`
+      : html`<p class="small u-mt0" role="status">Getting your week ready…</p>`}
   </${Sheet}>`;
 }
 
@@ -400,8 +400,8 @@ function MealIdeasSheet({ date, meal, onClose }) {
   const [fridge, setFridge] = useState(false);
   const [q, setQ] = useState('');
   const [tags, setTags] = useState([]);
-  useEffect(() => { loadRecipes().catch(() => {}); }, []);
-  const fit = sortForDiet(filterIdeas(MEAL_IDEAS, { slot, query: q, tags }), s.profile && s.profile.diet); const list = fit.list;
+  useEffect(() => { loadRecipes().then(() => setTags((t) => [...t]), () => {}); }, []);
+  const fit = sortForDiet(filterIdeas(MEAL_IDEAS, { slot, query: q, tags, more: recipeNeed }), s.profile && s.profile.diet); const list = fit.list;
   const label = MEALS.find((x) => x.id === slot).label;
   const toggleTag = (t) => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);
   const slotName = (id) => (SLOTS.find(([x]) => x === id) || [id, id])[1];
@@ -434,7 +434,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
     ${tags.includes('df') && html`<p class="tiny mt8" id="idea-df-note">Bread, wraps and jarred sauces differ by brand. Check the label if you avoid dairy completely.</p>`}
     <div id="idea-list">
     ${fit.count > 0 && fit.count < list.length && html`<p class="tiny mt12" id="idea-diet-note" style="margin-bottom:0">Meals that fit your eating style (${fit.styles.join(', ')}) come first.</p>`}
-    ${list.length === 0 && html`<div class="card flat mt12 center" id="idea-empty"><p style="margin:0 0 8px">No meal ideas match that yet.</p>
+    ${list.length === 0 && html`<div class="card flat mt12 center" id="idea-empty"><p style="margin:0 0 8px">No meal ideas match that yet.${q && ' Try one food, like chicken or eggs.'}</p>
       <button class="btn secondary block" onClick=${() => { setQ(''); setTags([]); }}>Show all ${label.toLowerCase()} ideas</button></div>`}
     ${list.map((m) => html`<div class="card mt12" key=${m.id} data-idea=${m.id}>
       <div class="row between" style="align-items:flex-start;gap:10px">
@@ -445,7 +445,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
       ${q.trim() && m.slot !== slot ? html`<div class="tiny mt8">A ${slotName(m.slot).toLowerCase()} idea</div>` : null}
       <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>
       <div class="tiny mt8">${m.hint}</div>
-      ${RECIPE_TIME[m.id] && html`<button class="btn secondary block mt12" style="min-height:48px" aria-label=${'How to make ' + m.name} onClick=${() => setOpen(m)}>👩‍🍳 How to make it · ${RECIPE_TIME[m.id]}</button>`}
+      ${RECIPE_TIME[m.id] && html`<button class="u-mh48 btn secondary block mt12" aria-label=${'How to make ' + m.name} onClick=${() => setOpen(m)}>👩‍🍳 How to make it · ${RECIPE_TIME[m.id]}</button>`}
       <div class="row mt12" style="gap:10px">
         <button class="btn sm grow" onClick=${() => add(m)}>Add to ${label}</button>
         <button class="btn secondary sm" disabled=${saved(m)} aria-label=${'Save ' + m.name + ' to saved meals'} onClick=${() => save(m)}>${saved(m) ? '★ Saved' : '☆ Save'}</button>

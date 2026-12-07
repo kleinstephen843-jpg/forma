@@ -3,6 +3,7 @@ import { html, useState, useEffect, useRef } from '../lib.js';
 import { Icon, Notice } from '../ui.js';
 // R12: recipe text loads on first use.
 let R = null, recipesPending = null;
+export const recipeNeed = (id) => { const r = (R && R.RECIPES[id]) || {}; return String([r.need, r.amounts]); };
 export const loadRecipes = () => (recipesPending ||= import('../data/recipes.js').then((m) => (R = m), (e) => { recipesPending = null; throw e; }));
 import { keepAwake, chime, unlockAudio } from '../awake.js';
 
@@ -24,7 +25,7 @@ function Timer({ seconds }) {
   const start = () => { unlockAudio(); end.current = Date.now() + seconds * 1000; setLeft(seconds); };
   if (left === null) return html`<button class="btn secondary block mt16" style="min-height:56px" onClick=${start}>⏱ Start ${fmt(seconds)} timer</button>`;
   return html`<div class="card mt16 center" role="timer" aria-live="off"><div style="font-size:2.5rem;font-weight:700" id="cook-timer">${left > 0 ? fmt(left) : 'Time is up'}</div>
-    <button class="btn ghost" style="min-height:48px" onClick=${() => setLeft(null)}>${left > 0 ? 'Stop timer' : 'Done'}</button></div>`;
+    <button class="u-mh48 btn ghost" onClick=${() => setLeft(null)}>${left > 0 ? 'Stop timer' : 'Done'}</button></div>`;
 }
 
 function CookMode({ meal, onExit }) {
@@ -32,7 +33,7 @@ function CookMode({ meal, onExit }) {
   useEffect(() => keepAwake(), []);
   const last = i === r.steps.length - 1;
   return html`<div id="cook-mode">
-    <div class="row between"><span class="chip sm">Step ${i + 1} of ${r.steps.length}</span><button class="btn ghost sm" style="min-height:48px" onClick=${onExit}>Close Cook mode</button></div>
+    <div class="row between"><span class="chip sm">Step ${i + 1} of ${r.steps.length}</span><button class="u-mh48 btn ghost sm" onClick=${onExit}>Close Cook mode</button></div>
     <p id="cook-step" style="font-size:1.5rem;line-height:1.45;margin:20px 0 4px;font-weight:600">${r.steps[i]}</p>
     <${Timer} seconds=${R.stepSeconds(r.steps[i])} />
     <div class="row mt16" style="gap:10px">
@@ -80,8 +81,8 @@ export function RecipeView(props) {
   const go = () => { setSt(0); loadRecipes().then(() => setSt(1), () => setSt(2)); };
   useEffect(() => { if (!R) go(); }, []);
   if (R) return html`<${RecipeBody} ...${props} />`;
-  if (st < 2) return html`<p class="small" id="recipe-wait" role="status" style="margin-top:0">Getting the recipe ready…</p>`;
-  return html`<p id="recipe-load-err" role="alert" style="margin-top:0">The recipe did not load. Check your connection, then try again.</p>
+  if (st < 2) return html`<p class="small u-mt0" id="recipe-wait" role="status">Getting the recipe ready…</p>`;
+  return html`<p class="u-mt0" id="recipe-load-err" role="alert">The recipe did not load. Check your connection, then try again.</p>
     <button class="btn block" onClick=${go}>Try again</button>
     ${props.onBack && html`<button class="btn ghost block mt8" onClick=${props.onBack}>Back to meal ideas</button>`}`;
 }

@@ -233,3 +233,13 @@ All 1,032 foods in `js/data/foods*.js` were checked by rule, and the check now r
 - 2026-12-07 (T1, Lane A): the `mealPlan` note above is closed. The sync sends the whole saved document, and the merge handles `mealPlan` day by day (newest edit wins inside one day). `tests/mealplansync.mjs` keeps it so.
 
 - T4 (2026-12-07, Lane A, fixed): Profile at 160% text: the Goal card's "Edit" button wrapped to one letter per line; the yearly price said "$5.50/mont h". Both fixed. Note: Privacy appears three times on Profile (row, by the price, footer); kept on purpose (legal links near purchase).
+
+## Nick's phone QA notes (2026-12-07; `tests/nickqa.mjs`, checked at 390x844 in light, dark and 160% text)
+| # | What Nick saw on his phone | Status | Who |
+|---|---|---|---|
+| N1 | Profile: the word "Edit" on the green Goal card wrapped, the "t" dropped under "Edi". It happened with the longest goal ("Build muscle & strength") at normal text size. | **Fixed** by Lane A's T4 fix a few minutes before Nick's note (the button no longer shrinks or wraps). Lane B re-checked it with that goal in all three views and `tests/nickqa.mjs` now fails if "Edit" ever takes two lines. | Lane A fixed, Lane B test |
+| N2 | Edit profile had no way to update weight, only a grey line saying to go to Progress. | **Fixed**: a full-width "Update my weight" button under Height. It saves what she typed in the profile form, then opens the usual "Log weight" entry on Progress. Weight is stored exactly as before (`weights` list, `{date, kg}`); `js/store.js` not touched. | Lane B |
+| N2b | A real weight box inside Edit profile (type the number there and stay on the page) would need the Progress weight entry to be shared between the two screens, or the profile save to write into `weights`. Not done: it touches how the saved weight is written. Say if it is wanted. | Open | Lane A |
+| N3 | Meal ideas need a search bar to find foods faster. | R4's search box and filter chips were already live. **Gaps fixed**: "eggs" now finds "egg" meals (17 instead of 9), "potatoes" 9 instead of 1, "avocados" 10 instead of 0; search now also reads each recipe's "what you need" list, so "garlic" or "honey" finds meals; the empty card now adds "Try one food, like chicken or eggs." | Lane B |
+| N4 | Seen while checking N2 at 160% text: the "Private" chip at the top of Progress breaks into "Priv / ate". | Open (for LB9) | Lane B |
+| N5 | Seen while checking N2 at 160% text: in Edit profile the Goal box cuts off "Build muscle & strengt". The full words show when the list is opened. | Open (for LB9) | Lane B |

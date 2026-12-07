@@ -171,15 +171,15 @@ function EditProfileSheet({ onClose }) {
     ${imperial
       ? html`<label class="field"><span>Height</span><div class="grid2"><${NumInput} value=${f.ft} onChange=${(v) => set('ft', v)} unit="ft" ariaLabel="Feet" /><${NumInput} value=${f.inch} onChange=${(v) => set('inch', v)} unit="in" ariaLabel="Inches" /></div></label>`
       : html`<label class="field"><span>Height</span><${NumInput} value=${f.cm} onChange=${(v) => set('cm', v)} unit="cm" ariaLabel="Height" /></label>`}
-    <p class="tiny" style="margin-top:-6px">To update your weight, log it in Progress.</p>
+    <button class="btn secondary block u-mb8" id="edit-weight" onClick=${() => { save(); nav.go('progress', { open: 'weight' }); }}>Update my weight</button>
     <label class="field"><span>Goal</span><select class="input" value=${f.goal} onChange=${(e) => set('goal', e.target.value)}>${GOALS.map((g) => html`<option value=${g.id}>${g.label}</option>`)}</select></label>
     <label class="field"><span>Daily activity</span><select class="input" value=${f.activity} onChange=${(e) => set('activity', e.target.value)}>${ACTIVITY.map((g) => html`<option value=${g.id}>${g.label}</option>`)}</select></label>
     <label class="field"><span>Experience</span><select class="input" value=${f.experience} onChange=${(e) => set('experience', e.target.value)}>${EXPERIENCE.map((g) => html`<option value=${g.id}>${g.label}</option>`)}</select></label>
-    <div class="field"><span class="small" style="font-weight:600;display:block;margin:0 2px 8px">Equipment</span>
+    <div class="field"><span class="small u-fl">Equipment</span>
       <div class="chips">${EQUIP_OPTIONS.map((o) => html`<button class=${'chip sm' + ((f.equipment || []).includes(o.id) ? ' on' : '')} onClick=${() => toggle('equipment', o.id)}>${o.label}</button>`)}</div></div>
-    <div class="field"><span class="small" style="font-weight:600;display:block;margin:0 2px 8px">Preferred workout days</span>
+    <div class="field"><span class="small u-fl">Preferred workout days</span>
       <div class="chips">${[1, 2, 3, 4, 5, 6, 0].map((d) => html`<button class=${'chip sm' + ((f.workoutDays || []).includes(d) ? ' on' : '')} onClick=${() => toggle('workoutDays', d)}>${DOW[d]}</button>`)}</div></div>
-    <div class="field"><span class="small" style="font-weight:600;display:block;margin:0 2px 8px">Eating style</span>
+    <div class="field"><span class="small u-fl">Eating style</span>
       <div class="chips">${DIETS.map((d) => html`<button class=${'chip sm' + ([].concat(f.diet || []).includes(d) ? ' on' : '')} onClick=${() => toggle('diet', d)}>${d}</button>`)}</div></div>
     ${!formOk && html`<p class="tiny">Please check your age (13–100) and height.</p>`}
     <button class="btn block mt12" disabled=${!formOk} onClick=${save}>Save changes</button>
@@ -337,9 +337,9 @@ function FeedbackSheet({ onClose }) {
     catch { setNote('Please select the words above, copy them and paste them into a message.'); }
   }
   return html`<${Sheet} title="Tell us what to improve" onClose=${onClose}>
-    <p class="small" style="margin-top:0">Anything at all: something confusing, something you wish it did, something you love. Write it here, then send it in a message to the person who gave you FORMA.</p>
+    <p class="small u-mt0">Anything at all: something confusing, something you wish it did, something you love. Write it here, then send it in a message to the person who gave you FORMA.</p>
     <label class="field"><span>Your note</span><textarea id="fb-text" class="input" rows="6" maxlength="1500" placeholder="Type here" value=${text} onInput=${(e) => setText(e.target.value)}></textarea></label>
-    <button class="btn block mt12" id="fb-send" style="min-height:48px" disabled=${text.trim().length < 3} onClick=${send}>Send in a message</button>
+    <button class="u-mh48 btn block mt12" id="fb-send" disabled=${text.trim().length < 3} onClick=${send}>Send in a message</button>
     ${note && html`<${Notice} kind="info"><span role="status">${note}</span></${Notice}>`}
     <p class="tiny mt12" style="margin-bottom:0">FORMA does not send this anywhere by itself. You choose where it goes.</p>
   </${Sheet}>`;

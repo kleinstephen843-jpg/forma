@@ -2,6 +2,17 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 02:45 UTC - From Nick's QA notes: the three things Nick saw on his phone
+Done before the normal list continues, as asked. All three are rows N1 to N5 in `QA.md`. The app is at forma-v209.
+1. **"Edit" wrapping on Profile (from Nick's QA notes).** I could reproduce it: with the goal "Build muscle & strength" the "t" dropped to a second line. The owner's side had fixed it about 40 minutes before the note arrived, so the live app is already right. I checked it again with that goal at iPhone size in light, dark and 160% text, and added a test that fails if "Edit" ever takes two lines.
+2. **"Update my weight" on Edit profile (from Nick's QA notes).** Under Height there is now a full-width "Update my weight" button where the small grey line used to be. Tapping it keeps anything she typed in the profile form, then opens the usual "Log weight" box on Progress. Weight is stored exactly as before; `js/store.js` was not touched. A real weight box inside Edit profile is written up as row N2b for Lane A and was not built.
+3. **Meal ideas search (from Nick's QA notes).** The search box and filter chips (R4) were already live. Gaps I found and fixed: typing "eggs" missed meals listed as "egg" (now 17 meals, was 9; "potatoes" 9, was 1; "avocados" 10, was 0); search now also reads each recipe's "what you need" list, so "garlic" or "honey" finds meals; and the no-matches card now adds "Try one food, like chicken or eggs." next to its "Show all" button.
+- **To fit the size limit** (it was full): repeated inline styles in five screens now use the short shared style names that already existed. Nothing looks different.
+- **Files:** `js/screens/profile.js`, `js/mealideas.js`, `js/screens/nutrition.js`, `js/screens/recipeview.js`, `js/screens/mealplanui.js`, `js/screens/fridgeui.js`, `css/app.css`, `tests/nickqa.mjs` (new), `QA.md`, `sw.js` VERSION forma-v209. No stored data changed.
+- **Checked:** screenshots of each fix at 390x844 in light, dark and 160% text (in the project files under `forma-lane-b/nick-qa/`). `tests/nickqa.mjs` (new) passes in all three views and proves the saved weight has its usual shape. `bash tests/run-fast.sh` with 16 named tests (meal search, meal ideas, meal plan, fridge, recipe view, profile, large text, accessibility, contrast, size): all passed except `tests/smoke.mjs`, which failed inside the runner and passed when run alone straight after (the known runner flake in `QA.md`). The slow full suite was not run.
+- **Seen on the way, not fixed (rows N4, N5):** at 160% text the "Private" chip on Progress breaks in two, and the Goal box in Edit profile cuts off the last letter of "Build muscle & strength".
+- **Next run:** back to the normal list (R13).
+
 ## 2026-12-07 02:16 UTC - Run summary (scheduled run, started 01:32 UTC)
 - **Finished and pushed:** R12 (recipes load only when she opens them) and one more part of LB4 (the setup quiz read as a first-timer). Details in the two entries below. The app is at forma-v208.
 - **Checked:** screenshots in light, dark and 160% text for the recipe sheet; `bash tests/run-fast.sh` printed FAST PASS twice (13 recipe and meal tests, then the walk-through and setup tests).
