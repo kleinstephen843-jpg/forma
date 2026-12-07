@@ -760,7 +760,7 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 
 ## Phase 42: Last demo pose and a clean full run (Lane A; written 2026-12-07 by the fourteenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
-- [ ] FF1. QA L2 Reverse Fly: the bent-over arm swing still reads as a front raise from the side. Try a front-on view with the torso tilted (short, foreshortened body) and both arms opening wide, or a seated bent-over side view with the far arm visibly opening out; look at frame sheets; keep `tests/preload.mjs` exact.
+- [x] FF1. (done 2026-12-07: front view of a forward hinge, arms hang then open wide; seen in a frame sheet) QA L2 Reverse Fly: the bent-over arm swing still reads as a front raise from the side. Try a front-on view with the torso tilted (short, foreshortened body) and both arms opening wide, or a seated bent-over side view with the far arm visibly opening out; look at frame sheets; keep `tests/preload.mjs` exact.
 - [ ] FF2. Run `tests/run-all.sh` once at the start of the run in the background and fix any real failure it finds (a failure that passes alone under load is a load timeout: log it, do not "fix" it). Record the pass count in LOOP_LOG.md.
 - [ ] FF3. Look at every cartoon demo as a frame sheet (0, 25, 50, 75 percent) in one pass, list any other move whose picture does not match its steps in QA.md as new L rows, and fix the two clearest. Never edit Lane B's files.
 - [ ] FF4. P7 again under a new heading (Phase 43).

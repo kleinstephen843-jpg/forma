@@ -1,5 +1,7 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+- FF1 done (same run, UTC ~15:50): Reverse Fly redrawn as a front view of a forward hinge; looked at the frame sheet; `preload` and `c3` pass; sw v243. FF2 full suite started in the background; result below if it finished.
+
 ## Run — 2026-12-07 (UTC ~15:30, improver, EE3)
 - **EE3 done.** Redrew four cartoon demos in `js/demo_poses.js`: Dumbbell Row (near knee and far hand on the bench), Side Lunge and Band Pull-Apart (front view, band stretching wide), Clamshell (zoomed in, wider top-knee opening). Looked at frame sheets for each. `tests/preload.mjs`, `c3`, `beginnerhome`, `size` and the fast list pass. sw v242. Chromium only; WebKit not run.
 - EE4 done: P7 re-score (W10 questions, honest, still no real stranger and no live AI reading by me): 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8** (four demos redrawn and seen); 5 First two minutes **9**. All unchanged. Added Phase 42 tasks FF1-FF4 (FF1 is the last open demo pose, QA L2).

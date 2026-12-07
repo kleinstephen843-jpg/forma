@@ -123,8 +123,9 @@ export const DEMOS = {
     frames: pingpong({ ...stand, ua: 0, fa: 0 }, { ua: 90, fa: 90 }),
   },
   'reverse-fly': {
-    name: 'Reverse fly', cue: 'Hinge forward. Open your arms wide, squeezing your shoulder blades.', dur: 3800, db: 'end', scene: '',
-    frames: pingpong({ ...hinge, ua: 0, fa: 0 }, { ua: 82, fa: 92 }),
+    name: 'Reverse fly', cue: 'Hinge forward, arms hanging. Open your arms wide, squeezing your shoulder blades.', dur: 3800, db: 'end', scene: '',
+    // front view of a forward hinge: the body looks shorter, the arms hang then open wide
+    frames: pingpong({ ...stand, foot: undefined, foot2: undefined, th: -4, sn: -4, th2: 4, sn2: 4, S: [100, 42], tb: 1, ua: 12, fa: 4, ua2: -12, fa2: -4 }, { ua: 84, fa: 90, ua2: -84, fa2: -90 }),
   },
   'arnold-press': {
     name: 'Arnold press', cue: 'Start with palms facing you, turn them out as you press up.', dur: 4200, db: 'end', scene: bench(80, 120, 92),
