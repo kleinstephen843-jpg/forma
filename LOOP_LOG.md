@@ -1397,3 +1397,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC ~20:45, improver) — HH2
 - **HH2:** remade the six store screenshots into a scratch folder and looked at Home: the 12-day chip is unchanged; 5 of 6 images are byte-identical, only the workout demo frame differs (animation timing). Nothing remade, `launch/APP_STORE.md` date unchanged. No app change, no sw.js bump. Full suite (HH1/GG2) started in background, not finished yet. Next: HH1 once the suite finishes, then HH3. Owner items: none.
 - (UTC ~21:10) Full suite not finished: 22 of 190 files done after about 25 minutes on this slow cloud box, no failures among them. HH1, GG2 and FF2 stay open; HH3 waits for HH1. Owner items: none.
+
+## Run — 2026-12-07 (UTC ~22:20, improver) — HH1 (closes FF2, GG2)
+- **HH1 done:** ran `bash tests/run-all.sh N/12` in slices, 3-4 at a time. Pass count: **190 of 190 test files pass** (syntax check clean). One failure, `tests/dynamictype.mjs`, was a real test bug, not an app bug: the screen-reader-only chart lists (`ul.sr`, 1 px by design, added by Lane B's A4) were flagged "clipped". The test now skips anything inside `.sr`; it passes alone. No app change, no sw.js bump.
+- **Next:** HH3 (P7 re-score, Phase 45). Owner items: none.

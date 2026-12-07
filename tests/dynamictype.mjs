@@ -19,6 +19,7 @@ const checkLayout = () => {
         if (!e.offsetParent && getComputedStyle(e).position !== 'fixed') continue;
         const cs = getComputedStyle(e), r = e.getBoundingClientRect();
         if (!r.width || cs.visibility === 'hidden') continue;
+        if (e.closest('.sr')) continue; // screen-reader-only lists are 1 px wide by design
         let sc = false; for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') { sc = true; break; } }
         if (!sc && r.right > W + 2 && r.left < W) out.push('off-screen right: ' + e.tagName + '.' + e.className + ' ' + (e.innerText || '').slice(0, 30));
         if ((cs.overflow === 'hidden' || cs.overflowX === 'hidden') && cs.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2 && (e.innerText || '').trim()) out.push('clipped: ' + e.tagName + '.' + e.className + ' ' + (e.innerText || '').slice(0, 30));
