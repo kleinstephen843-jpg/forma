@@ -2,7 +2,22 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
-## 2026-12-07 17:50 UTC - R15: eight air fryer meals, each with oven directions
+## 2026-12-07 17:55 UTC - Run summary (scheduled run, started 17:32 UTC)
+- **Finished and pushed: R15, eight air fryer meals with oven directions, then one LB12 pass.** The app is at forma-v245 and now has 118 meal ideas (42 lunches, 44 dinners).
+- **Schedule check:** R16 is still unchecked, so the schedule stays hourly, as Nick decided. It changes to 3 runs a day when R16 is done.
+- **Next run:** R16 (8 five-ingredient meals), in the same file as the soups and the air fryer meals.
+- **Needs a human:** nothing new. The owner's session may want to glance at the 8 new videos, since I can confirm they exist but cannot watch them.
+
+## 2026-12-07 17:52 UTC - LB12 pass: sweeps re-run after the app changed, and one small find
+- **Why:** this run added 8 air fryer meals, and the owner's job has pushed since the last sweep.
+- **Sweeps re-run:** `tests/lb9.mjs`, `tests/lb9rows.mjs`, `tests/lb9sheets.mjs` (every tab, 20 sheets and the setup quiz on the smallest phone at the largest text, and the sizes in between) and `tests/a11y.mjs` (screen reader names, labels and focus). All four pass. Nothing has drifted.
+- **Looked by eye:** the new air fryer cards and the chicken strips recipe on a 320 px phone at 160% text. Names wrap cleanly, no sideways scroll.
+- **Found and fixed:** the video button on the chicken strips recipe cut its title off in the middle of a word ("Chicken Te"), because the button shows at most 80 letters and that YouTube title has 85. The stored title is now the first part only, "Juicy Air Fryer Naked Chicken Tenders". I checked all 118 recipes: it was the only one. `tests/recipecheck.mjs` now fails if any stored video title is longer than the button shows.
+- **LB5 (iPhone Safari engine):** still cannot be re-run from here (WebKit cannot be installed in this environment); the owner's job covers it.
+- **Files:** `js/data/recipes-week.js`, `tests/recipecheck.mjs`, `sw.js` VERSION forma-v245.
+- **Checked:** `tests/recipecheck.mjs` and `tests/airfryer.mjs` pass after the change; the fast suite result is in the commit that carries this entry: `bash tests/run-fast.sh tests/airfryer.mjs tests/recipeview.mjs`: 67 of 67 passed and it printed **FAST PASS**.
+
+## 2026-12-07 17:43 UTC - R15: eight air fryer meals, each with oven directions
 - **What is new in Meal ideas.** Four lunches and four dinners, each for one person. Typing "air fryer" in the Meal ideas search shows exactly these 8.
   - Lunch: Air fryer salmon bites with rice and cucumber, Air fryer chicken strips with sweet potato wedges, Air fryer crispy chickpea salad with feta, Air fryer black bean quesadilla.
   - Dinner: Air fryer chicken thighs with potatoes and green beans, Air fryer pork chop with sweet potato and broccoli, Air fryer lemon cod with asparagus and rice, Air fryer crispy tofu with broccoli and rice.

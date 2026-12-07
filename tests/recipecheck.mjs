@@ -29,6 +29,8 @@ for (const [id, slot, name, , foods] of IDEAS) {
   // 4c. Raw meat or fish in the amounts means the recipe says to wash your hands.
   const rawMeat = r.amounts.some((a) => /chicken|turkey|beef|pork|salmon|cod\b|tilapia|shrimp|sausage|fish|bacon/i.test(a) && !/cooked|canned|can |deli|rotisserie|leftover|saved|broth|sliced turkey|slices/i.test(a));
   if (rawMeat) ok(/wash your hands|wash them again/i.test(JSON.stringify(r)), `${id} ${name}: says to wash your hands after raw meat or fish`);
+  // 4d. The video button shows at most 80 letters of a title, so a longer one would be cut mid-word (LB12, 2026-12-07).
+  if (r.video && r.video.title) ok(r.video.title.length <= 80, `${id} ${name}: the video title fits the button (${r.video.title.length} letters)`);
   // 5. Anything called a bowl gets the bowl picture, and a soup gets the soup picture.
   if (/\bbowl\b/i.test(name) && slot !== 'snacks') ok(mealKind({ id, slot }) === 'bowl', `${id} ${name} shows the bowl picture`);
   if (/\bsoup\b/i.test(name) && !/pasta/i.test(name)) ok(mealKind({ id, slot }) === 'soup', `${id} ${name} shows the soup picture`);

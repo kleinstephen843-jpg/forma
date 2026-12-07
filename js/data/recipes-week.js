@@ -113,7 +113,7 @@ export const WEEK_RECIPES = {
     swaps: ['Chicken tenderloins save the cutting. Cook them the same way.', 'A regular potato works in place of the sweet potato. Give the wedges 3 minutes longer before the chicken goes in.', 'No Greek yogurt? Dip in salsa.'],
     mistakes: [{ wrong: 'The chicken is dry.', fix: 'The strips were thin. Check them at 7 minutes next time.' }, { wrong: 'The wedges are soft, not crisp.', fix: 'The basket was crowded. Cook them in one layer, and give them 2 minutes more after the chicken comes out.' }],
     keep: 'Keeps covered in the fridge for 3 days. Reheat in the air fryer at 350°F (175°C) for 3 to 4 minutes, until the chicken is steaming hot all the way through.',
-    video: { id: 'CFVknDd58ZQ', title: 'Juicy Air Fryer Naked Chicken Tenders | No Breading Air Fryer Grilled Chicken Tenders', channel: 'Flavored by Nikki' } },
+    video: { id: 'CFVknDd58ZQ', title: 'Juicy Air Fryer Naked Chicken Tenders', channel: 'Flavored by Nikki' } },
   l41: { time: '20 min', serves: '1 person',
     need: ['A can of chickpeas', 'Mixed salad greens', 'A cucumber', 'Cherry tomatoes', 'Feta cheese', 'Olive oil', 'A lemon', 'Paprika', 'Salt and pepper', AF + ', a strainer, paper towels, a knife, a cutting board, a big bowl'],
     amounts: ['1 can (15 oz) chickpeas, drained and rinsed (about 1½ cups)', '2 cups mixed salad greens', '½ cup cucumber slices', '½ cup cherry tomatoes, cut in half', '¼ cup crumbled feta cheese', '½ tablespoon olive oil (1½ teaspoons)', '1 tablespoon lemon juice (about half a lemon)', '½ teaspoon paprika', '¼ teaspoon salt and a pinch of pepper', AF + ', a strainer, paper towels, a knife, a cutting board, a big bowl'],
