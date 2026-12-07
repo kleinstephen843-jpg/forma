@@ -359,7 +359,7 @@ export const DEMOS = {
     name: 'Child’s pose', cue: 'Sit your hips back toward your heels and rest. Breathe into your back.', dur: 5600, scene: mat(35, 175),
     frames: pingpong(
       { h: [96, 84], t: 180, th: 0, sn: 270, th2: 0, sn2: 270, ft: 180, ua: 0, fa: 0 },
-      { h: [82, 98], t: 85, tu: 82, th: 80, sn: 270, th2: 80, sn2: 270, ua: 90, fa: 92, hn: 15 }),
+      { h: [66, 99], t: 78, tu: 100, th: 70, sn: 270, th2: 70, sn2: 270, ft: 270, ua: 100, fa: 92, hn: 15 }),
   },
   'thread-the-needle': {
     name: 'Thread the needle', cue: 'Slide one arm under your chest, then open it up to the ceiling.', dur: 7000, scene: mat(40, 175),

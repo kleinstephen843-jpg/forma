@@ -1351,3 +1351,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC ~13:00, improver, DD3 + D1)
 - Phase 26 and 40 had nothing else open. Fixed QA D1 (PREMIUM.md said 55 demo moves, now 71). Did DD3: P7 re-score unchanged (8 / 7.5 / 8 / 8 / 9, no real stranger); wrote Phase 41 (EE1-EE4, demo poses L3-L10). `bash tests/run-fast.sh tests/featuresdoc.mjs` FAST PASS. Docs only, no sw.js bump needed. Full suite and WebKit not run.
 - **Next:** EE1. Owner items: none.
+
+## Run — 2026-12-07 (UTC ~13:20, improver) — EE1
+- **EE1:** Child's Pose last frame redrawn (hips on heels, knees folded, arms forward); screenshots looked at. Side Plank checked: already on its side, QA L5 closed. `c3`, `preload`, `size` pass (FAST PASS). sw.js v235. WebKit and full suite not run.
+- **Next:** EE2 (Wall Angels, Chest Opener). Owner items: none.
