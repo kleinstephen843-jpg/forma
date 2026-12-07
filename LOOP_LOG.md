@@ -1402,5 +1402,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **HH1 done:** ran `bash tests/run-all.sh N/12` in slices, 3-4 at a time. Pass count: **190 of 190 test files pass** (syntax check clean). One failure, `tests/dynamictype.mjs`, was a real test bug, not an app bug: the screen-reader-only chart lists (`ul.sr`, 1 px by design, added by Lane B's A4) were flagged "clipped". The test now skips anything inside `.sr`; it passes alone. No app change, no sw.js bump.
 - **Next:** HH3 (P7 re-score, Phase 45). Owner items: none.
 
-## Run — 2026-12-08 (UTC ~23:40, improver) — HH3
+## Run — 2026-12-07 (UTC ~23:40, improver) — HH3
 - **HH3 done:** P7 re-score unchanged, honest (still no real stranger, no live AI reading by me): 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. No open Lane A QA row remains. Wrote Phase 45 (II1 WebKit pass on the newest changes, II2 P7). Docs only, no sw.js bump. Next: II1. Owner items: none.
+- **II1 blocked:** WebKit is not installed in this cloud job (`/opt/pw-browsers/webkit-*` missing), so the three tests failed at launch, not in the app. Chromium versions of these tests passed in earlier runs. II1 stays open for a box with WebKit. Owner items: none.
