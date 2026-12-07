@@ -291,10 +291,10 @@ All 71 exercises read line by line: the one-line description, the steps, the tip
 |---|---|---|---|---|
 | L1 | Lateral Raises | The arm lifts straight forward, exactly like the Front Raises demo. The steps say "raise your arms out to the sides". Needs a front-on view. | Fixed 2026-12-07: drawn from the front, both arms open to the sides (`js/demo_poses.js`); looked at screenshot | Lane A |
 | L2 | Reverse Fly | Bent over, the arm swings forward until the weight is in front of the head. The steps say "raise your arms out to the sides" and squeeze the shoulder blades. | Open: a bent-over front view needs a new rig (foreshortened torso); not done | Lane A |
-| L3 | Wall Angels | The arm swings forward, away from the wall, on its way up. The steps say the arms rest on the wall with elbows bent like goalposts and slide up it. | Open | Lane A |
+| L3 | Wall Angels | The arm swings forward, away from the wall, on its way up. The steps say the arms rest on the wall with elbows bent like goalposts and slide up it. | Fixed 2026-12-07 (EE2) | Lane A |
 | L4 | Child's Pose | The last frame shows her lying flat, face down, legs straight out behind. The steps say hips sit back toward the heels with knees folded. | Fixed 2026-12-07 (EE1) | Lane A |
 | L5 | Side Plank | She faces the floor as in a normal plank with one arm pointing up. The steps say lie on your side, legs stacked. | Closed 2026-12-07: looked at screenshots, it is drawn on its side | Lane A |
-| L6 | Chest Opener | The arm goes forward and overhead before it reaches back. The steps only say reach your arms behind you and clasp your hands. | Open (small) | Lane A |
+| L6 | Chest Opener | The arm goes forward and overhead before it reaches back. The steps only say reach your arms behind you and clasp your hands. | Fixed 2026-12-07 (EE2) | Lane A |
 | L7 | Dumbbell Rows | She stands with one hand on the bench. The steps say one hand and one knee on the bench. | Open (small) | Lane A |
 | L8 | Side Lunges | From the side it reads as a squat; the step out to the side cannot be seen. | Open (small) | Lane A |
 | L9 | Band Pull-Aparts | From the side the hands come back to the chest like a row; the band stretching wide cannot be seen. | Open (small) | Lane A |

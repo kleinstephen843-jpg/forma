@@ -1355,3 +1355,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC ~13:20, improver) — EE1
 - **EE1:** Child's Pose last frame redrawn (hips on heels, knees folded, arms forward); screenshots looked at. Side Plank checked: already on its side, QA L5 closed. `c3`, `preload`, `size` pass (FAST PASS). sw.js v235. WebKit and full suite not run.
 - **Next:** EE2 (Wall Angels, Chest Opener). Owner items: none.
+
+## Run — 2026-12-07 (UTC ~13:40, improver) — EE2
+- **EE2:** Wall Angels hands now slide up the wall (hand target on the wall, bent elbow); Chest Opener arm swings back, not forward-overhead. Screenshots looked at. `c3`, `preload` FAST PASS. sw.js v236. WebKit/full suite not run.
+- **Next:** EE3 (L7-L10). Owner items: none.

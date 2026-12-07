@@ -746,6 +746,6 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 ## Phase 41: Demo poses that match the steps (Lane A; written 2026-12-07 by the thirteenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
 > Lane A only. Up to three tasks per run, in order. Look at screenshots; keep `tests/preload.mjs` exact. Never idle: when these are done, do P7 again under a new heading.
 - [x] EE1. (done 2026-12-07: Child's Pose now ends with hips back on the heels and arms reaching forward; Side Plank looked at in screenshots: already drawn on its side with one arm up, so QA L5 closed as not a bug) QA L4 Child's Pose and L5 Side Plank: redraw the last frame of Child's Pose (hips back to heels, knees folded) and show Side Plank lying on her side.
-- [ ] EE2. QA L3 Wall Angels and L6 Chest Opener: arms stay against the wall with elbows bent; Chest Opener reaches straight back.
+- [x] EE2. (done 2026-12-07: hands slide up the wall with bent elbows; Chest Opener arm now swings back, not forward) QA L3 Wall Angels and L6 Chest Opener: arms stay against the wall with elbows bent; Chest Opener reaches straight back.
 - [ ] EE3. QA L7-L10 (small): Dumbbell Rows with a knee on the bench, Side Lunges, Band Pull-Aparts, Clamshells seen so the move can be understood.
 - [ ] EE4. P7 again under a new heading (Phase 42).

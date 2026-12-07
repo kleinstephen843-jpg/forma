@@ -314,7 +314,7 @@ export const DEMOS = {
   },
   'chest-opener': {
     name: 'Chest opener', cue: 'Reach your arms back, lift your chest, and breathe in.', dur: 4400, scene: '',
-    frames: pingpong({ ...stand, h: [100, 58], ua: 5, fa: 5 }, { tu: 190, ua: 270, fa: 300, hn: -8 }),
+    frames: pingpong({ ...stand, h: [100, 58], ua: 365, fa: 365 }, { tu: 190, ua: 270, fa: 300, hn: -8 }),
   },
   'hamstring-stretch': {
     name: 'Seated hamstring stretch', cue: 'One leg straight, heel down. Hinge forward with a long back.', dur: 5200, vb: '0 0 200 130',
@@ -347,7 +347,7 @@ export const DEMOS = {
   'wall-angels': {
     name: 'Wall angels', cue: 'Back and arms against the wall. Slide your arms up and down like a snow angel.', dur: 4600,
     scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
-    frames: pingpong({ h: [100, 58], t: 180, foot: [104, 109], foot2: [108, 109], ft: 90, ua: 5, fa: 0 }, { ua: 175, fa: 178 }),
+    frames: pingpong({ h: [96, 58], t: 180, foot: [100, 109], foot2: [104, 109], ft: 90, hand: [91, 78], eb: 1 }, { hand: [91, 8] }),
   },
   'ankle-circles': {
     name: 'Ankle circles', cue: 'Lift one foot and draw slow circles with your toes. Switch directions.', dur: 4800,
