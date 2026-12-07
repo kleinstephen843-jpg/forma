@@ -2,6 +2,29 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 09:10 UTC - Run summary (scheduled run, started 08:32 UTC)
+- **Finished and pushed: LB8, checked off.** Every exercise's words read and tidied, and every cartoon demo compared with its steps (entry below). The app is at forma-v225.
+- **Not started: LB9** (every screen at four widths). LB8 took the run. One LB9 item is already logged: at the largest text the "Beginner / Intermediate / Advanced" row on an exercise's details cuts off "Advanced" (row L11 in `QA.md`).
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer).
+- **Next run:** LB9, starting with row L11 and the open rows N4, N5, W35, W37, W39, W44, W45.
+- **Needs a human:** (1) NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches. (2) The owner: 10 cartoon demos show a different movement from their written steps (rows L1 to L10 in `QA.md`); redrawing is the owner's side. Also still open for the owner: rows W15, W21, W22, W46, W47. (3) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
+## 2026-12-07 09:05 UTC - LB8: every exercise's words read and fixed; every cartoon demo compared with its steps. LB8 is checked off
+- **Read:** all 71 exercises, line by line: the one-line description, the 3 or 4 steps, the tips, "make it easier", "make it harder", the gentle version, the 10 "why this move" lines, and the 15 one-line muscle descriptions on the Workouts tab.
+- **Fixed, about 45 lines. The kinds of thing:**
+  1. Anatomy words she would not know, on the muscle pages: "Pectorals", "Deltoids", "Rectus abdominis", "Spinal erectors", "Lats and rhomboids", "Adductors". They now read like "The muscles you use to push and to hug."
+  2. Gym words inside the steps: "brace", "pike up", "high plank", "hip-hinge", "hip flexors", "isolates", "split squat", "range of motion", "obliques", "upper traps". Each is now said in plain words, for example "Start in a push-up position, arms straight" and "Tighten your stomach".
+  3. Two moves never said to pick up a weight (Concentration Curls and Tricep Kickbacks). Their first step now does.
+  4. Shorthand: "More assistance weight = easier." is now "More help from the machine makes it easier."
+  5. A promise about looks: "for firm, strong triceps" is now "for the back of the arm".
+  6. Two lines that leaned toward a health promise ("eases the lower back", "to ease a rounded upper back") are now softer: "It can feel good for the lower back too."
+  7. British spelling in two "why" lines ("Practises") now matches the rest of the app ("Practices").
+  8. Four gentle-version cues that were hard to follow, for example "Raise the angle slowly as you get stronger" is now "Bend a little deeper as you get stronger."
+- **Demos:** I drew all 71 cartoon demos at their start, middle and end and looked at each beside its steps. Every exercise has a demo. 61 match. **10 show a different movement from the words**, mostly because the cartoon is drawn from the side, so a move that goes out to the side looks like one that goes forward. The clearest: Lateral Raises looks exactly like Front Raises; Reverse Fly, Wall Angels, Child's Pose and Side Plank are also off. All 10 are rows L1 to L10 in `QA.md` for the owner's side. I did not redraw anything.
+- **New test:** `tests/exercisecopy.mjs` runs in every fast check. It fails if any of those gym or anatomy words comes back, if a line reads like a medical claim, if a move with dumbbells does not mention the weight in its steps, or if any exercise loses its gentle version.
+- **Files:** `js/data/exercises.js`, `js/data/gentle.js`, `js/data/why.js`, `tests/exercisecopy.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v225. Words only: no stored data changed, and the app did not get bigger (716 of 720 KB).
+- **Checked:** the exercise details sheet in light, dark and 160% text, looked at. That is where I saw row L11 (the level row cuts off "Advanced" at the largest text); left for LB9 because the same control is used on many screens. `bash tests/run-fast.sh` with lb4player and lb4: 65 of 66 passed, and it printed **1 FAILED, not FAST PASS**. The one failure is again `tests/smoke.mjs`, which wobbles: over five runs this hour it passed three times and failed twice, and when it fails it is always at the same spot, waiting for "Who made it, and how it works" on the Profile tab (the About sheet). Nothing I changed is on that screen (I changed exercise words only), so I pushed. It is row L12 in `QA.md`; the next run should look at why that tap sometimes misses.
+
 ## 2026-12-07 08:20 UTC - Run summary (scheduled run, started 07:32 UTC)
 - **Three tasks checked off this run: LB4, LB5 and LB6.**
 - **LB6, full run 3 of 3: DONE. 171 of 171 tests passed**, nothing failed (the slow full suite, four parts at once, on the code as it stood at the start of this run, forma-v222). The three results: run 1, 163 of 163. Run 2, 165 of 167. Run 3, 171 of 171. Two tests failed once each in run 2: `tests/dynamictype.mjs`, whose cause was found and fixed last run, and `tests/recipeview.mjs`, which passed alone and in runs 1 and 3 and has no known cause. It stays on watch (row N8 in `QA.md`).

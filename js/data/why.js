@@ -6,8 +6,8 @@ export const WHY = {
   'db-row': 'Strengthens the upper back, which helps you stand tall and carry bags.',
   'rdl': 'Teaches a safe way to bend and pick things up from the floor.',
   'pushup': 'Builds arm, chest and core strength for pushing a door or getting up from the floor.',
-  'bird-dog': 'Practises balance and a steady middle, so everyday movements feel more stable.',
-  'single-leg-balance': 'Practises standing steady on one foot, like when you step off a curb.',
+  'bird-dog': 'Practices balance and a steady middle, so everyday movements feel more stable.',
+  'single-leg-balance': 'Practices standing steady on one foot, like when you step off a curb.',
   'calf-raise': 'Strengthens your lower legs for walking, stairs and steady balance.',
   'shoulder-press': 'Makes lifting things onto a shelf feel easier.',
 };

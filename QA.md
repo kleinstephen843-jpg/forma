@@ -283,3 +283,21 @@ All 1,032 foods in `js/data/foods*.js` were checked by rule, and the check now r
 | X3 | 2026-12-07 (Lane A, Z7): whole WebKit list run in 4 parallel parts (about 25 min; the box was loaded). Real find: on a 320 px phone at 160% text the Premium plan buttons broke "$65.98" across two lines in WebKit only; fixed (price kept whole in `js/screens/premiumui.js`), `smallphone` passes in WebKit. Failed under load, passed alone: `a2`, `askui`. Not confirmed (load, rerun alone next time): `a3` ("rich heading y=-0.3", 0.3 px), `swupdate` (crashed, no message). `offline` is the known Playwright WebKit limit. | Rechecked alone 2026-12-07: `a3` was 0.3 px (check now allows -1 px, passes in WebKit); `swupdate` never shows its update toast in Playwright WebKit (like `offline`), skipped in the WebKit list, checked on a real iPhone. Closed. |
 | AA2 | 2026-12-07 (Lane A): new member's Progress and Nutrition at 320 px, 160-200% text: the page title "Your progress" broke mid-word and "Last 7 days" took five lines. Fixed in `css/app.css` (`.topbar` and `.section-title` wrap). `tests/emptystates.mjs` guards it. | fixed |
 | AA3 | 2026-12-07 (Lane A): workout player at 320 px and 160-200% text: exercise name "Chest Opener" ran off the screen beside the demo picture; "1 sets" wording; rest clock wider than its ring at 200%. Fixed in `js/screens/player.js`; `tests/playersmall.mjs` guards it (Chromium, WebKit). | fixed |
+
+## LB8: exercise words and cartoon demos (2026-12-07, Lane B; `tests/exercisecopy.mjs`)
+All 71 exercises read line by line: the one-line description, the steps, the tips, the easier and harder versions, the gentle version and the 10 "why this move" lines. About 45 lines fixed (list in `NICK_LOG.md`). Then every cartoon demo was drawn at its start, middle and end and compared with its steps. All 71 exercises have a demo. 61 match their steps. The 10 below do not show the movement the words describe. Mostly this is because the cartoon is drawn from the side, so a move that goes out to the side looks like one that goes forward. Lane B does not redraw demos.
+
+| # | Demo | What it shows against what the steps say | Status | Who |
+|---|---|---|---|---|
+| L1 | Lateral Raises | The arm lifts straight forward, exactly like the Front Raises demo. The steps say "raise your arms out to the sides". Needs a front-on view. | Open | Lane A |
+| L2 | Reverse Fly | Bent over, the arm swings forward until the weight is in front of the head. The steps say "raise your arms out to the sides" and squeeze the shoulder blades. | Open | Lane A |
+| L3 | Wall Angels | The arm swings forward, away from the wall, on its way up. The steps say the arms rest on the wall with elbows bent like goalposts and slide up it. | Open | Lane A |
+| L4 | Child's Pose | The last frame shows her lying flat, face down, legs straight out behind. The steps say hips sit back toward the heels with knees folded. | Open | Lane A |
+| L5 | Side Plank | She faces the floor as in a normal plank with one arm pointing up. The steps say lie on your side, legs stacked. | Open | Lane A |
+| L6 | Chest Opener | The arm goes forward and overhead before it reaches back. The steps only say reach your arms behind you and clasp your hands. | Open (small) | Lane A |
+| L7 | Dumbbell Rows | She stands with one hand on the bench. The steps say one hand and one knee on the bench. | Open (small) | Lane A |
+| L8 | Side Lunges | From the side it reads as a squat; the step out to the side cannot be seen. | Open (small) | Lane A |
+| L9 | Band Pull-Aparts | From the side the hands come back to the chest like a row; the band stretching wide cannot be seen. | Open (small) | Lane A |
+| L10 | Clamshells | Drawn from the side at floor level, the top knee opening is hard to make out. | Open (small) | Lane A |
+| L11 | Exercise details sheet, 160% text | Seen while checking LB8: the "Beginner / Intermediate / Advanced" row under "Your level" cuts off the last word ("Advanc"). | Open (for LB9) | Lane B |
+| L12 | `tests/smoke.mjs` wobble | 2026-12-07 about 09:00 UTC: in five runs it passed three times and failed twice, each time at line 135, an 8-second wait for the Profile row "Who made it, and how it works" (the About sheet). The change under test touched exercise words only. Needs a look at whether the row is slow to appear or something covers it. | Open | Lane B |
