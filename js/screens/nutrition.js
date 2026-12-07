@@ -87,7 +87,7 @@ export function Nutrition({ params = {} }) {
     </div>
 
     <div class="card mt12">
-      <div class="row" style="gap:18px">
+      <div class="row u-wrap" style="gap:18px">
         <${Ring} value=${tot.calories} max=${t.calories} size=${132} stroke=${12} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
           <div><div class="u-fs175 big-num">${Math.abs(r0(left)).toLocaleString()}</div><div class="tiny">${left < 0 ? 'over' : 'remaining'}</div></div>
         </${Ring}>
@@ -446,7 +446,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
       <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>
       <div class="tiny mt8">${m.hint}</div>
       ${RECIPE_TIME[m.id] && html`<button class="u-mh48 btn secondary block mt12" aria-label=${'How to make ' + m.name} onClick=${() => setOpen(m)}>👩‍🍳 How to make it · ${RECIPE_TIME[m.id]}</button>`}
-      <div class="row mt12" style="gap:10px">
+      <div class="row u-wrap mt12" style="gap:10px">
         <button class="btn sm grow" onClick=${() => add(m)}>Add to ${label}</button>
         <button class="btn secondary sm" disabled=${saved(m)} aria-label=${'Save ' + m.name + ' to saved meals'} onClick=${() => save(m)}>${saved(m) ? '★ Saved' : '☆ Save'}</button>
       </div>

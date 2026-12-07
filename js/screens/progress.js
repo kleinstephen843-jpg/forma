@@ -100,7 +100,7 @@ export function Progress({ params = {} }) {
     <!-- Weight -->
     <div class="section-title"><h2>Body weight</h2><button class="link" onClick=${() => setSheet('weight')}>+ Log</button></div>
     <div class="card">
-      <div class="row between">
+      <div class="row between u-wrap">
         <div><div class="big-num">${last ? weightOut(last.kg, units) : '—'}<span class="small"> ${wUnit(units)}</span></div>
           <div class="tiny mt8">${last ? `Last logged ${fmtDate(last.date)}` : 'No entries yet'}</div></div>
         ${weights.length > 1 && html`<span class=${'tag ' + (change <= 0 ? '' : 'peach')}>${change > 0 ? '+' : ''}${round1(change)} ${wUnit(units)} since ${fmtShort(first.date)}</span>`}

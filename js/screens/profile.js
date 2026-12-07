@@ -38,7 +38,7 @@ export function Profile({ params = {} }) {
     <div class="topbar"><div><div class="eyebrow">Profile</div><h1>${p.name}</h1></div></div>
 
     <div class="hero-card">
-      <div class="row between" style="align-items:flex-start;gap:12px"><div style="min-width:0"><div class="small">Goal</div><h2 style="color:#fff">${goal?.emoji} ${goal?.label}</h2></div>
+      <div class="row between u-wrap" style="align-items:flex-start;gap:12px"><div style="min-width:0"><div class="small">Goal</div><h2 style="color:#fff">${goal?.emoji} ${goal?.label}</h2></div>
         <button class="btn white sm" style="flex:none;white-space:nowrap" onClick=${() => setSheet('edit')}>Edit</button></div>
       <div class="grid3 mt16">
         <div><div class="small">Age</div><b>${p.age}</b></div>

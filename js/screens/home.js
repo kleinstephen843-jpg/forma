@@ -188,7 +188,7 @@ export function Home() {
           ${healthConnected(s) && html`<div class="divider" style="margin:2px 0"></div><${BurnedRow} />`}
         </div>
       </div>
-      <div class="row mt16" style="gap:14px;align-items:flex-start">
+      <div class="row macro-row mt16" style="gap:14px;align-items:flex-start">
         <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
         <${MacroBar} label="Carbs" value=${tot.carbs} target=${t.carbs} color="var(--carbs)" />
         <${MacroBar} label="Fat" value=${tot.fat} target=${t.fat} color="var(--fat)" />

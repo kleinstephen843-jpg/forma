@@ -598,3 +598,15 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 }
 /* X2b: on a very small screen (320 px) at big text a long word like "Experienced" cannot fit beside the picture and tick, so it may break there instead of pushing the page sideways (WebKit) */
 @media (max-width: 340px) { .option b { overflow-wrap: anywhere; } .option .col { min-width: 0; } }
+
+/* LB9 part 2 (rows L11, L13, L15-L20, W37, N5): on the smallest phone at the largest text a short word or a number never splits in the middle; the row wraps on to a second line instead. */
+.seg { flex-wrap: wrap; }
+.u-wrap { flex-wrap: wrap !important; }
+.u-wrap > .btn.grow { flex-basis: auto; }
+.macro .l, .big-num, .pr-badge, .cal-side .small, .hero-card h2, .list-item > .small { overflow-wrap: normal; word-break: normal; }
+.big-num, .pr-badge { white-space: nowrap; }
+.cal-side { flex-basis: 7.5rem; }
+.list-item { flex-wrap: wrap; }
+.list-item > .grow { flex-basis: 5.5rem; }
+.list-item > :last-child:not(.grow) { margin-left: auto; }
+select.input { text-overflow: ellipsis; }

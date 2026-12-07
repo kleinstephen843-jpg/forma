@@ -2,6 +2,30 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 10:15 UTC - Run summary (scheduled run, started 09:32 UTC)
+- **Finished and pushed: LB9 part 2.** I looked at all five main tabs on the smallest phone (320 px) at the largest text (160%) and fixed every word or number that split in the middle (entry below). The app is at forma-v226. LB9 is NOT checked off yet: the sheets, the workout player, the setup quiz, Meal ideas and the planner still need the same look.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer). Only one Lane B extra was worked this run, because LB9 is a big one.
+- **Next run:** LB9 part 3: every sheet, the player, the setup quiz, Meal ideas and the planner at 320 px and 160%, then the small open rows L12, L21, W35, W39, W44, W45.
+- **Needs a human:** (1) NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches. (2) The owner: new row L20 (the two Premium price boxes are tight at the largest text on a small phone), plus the rows already waiting: L1 to L10, L14, W15, W21, W22, W46, W47. (3) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
+## 2026-12-07 10:10 UTC - LB9 part 2: nothing splits mid-word on the smallest phone at the largest text (main tabs)
+- **What was wrong (all at 320 px wide, 160% text; found by looking at the pictures, the automatic check had missed them):**
+  1. L11: on an exercise's details, the "Beginner / Intermediate / Advanced" row cut off "Advanced". The row now wraps, so "Advanced" sits on a second line.
+  2. L13: on Home, "Protein" broke into "Protei / n". The three bars now stack when they do not fit side by side.
+  3. L15: on Nutrition, "Remaining" broke into "Remaini / ng" beside the calorie ring. The ring now sits above the three lines when there is no room beside it.
+  4. L16: on Progress, the body weight broke inside the number ("157." then "9 lb"). The number now stays whole and the "-5.2 lb since Oct 22" pill goes under it.
+  5. L17: on Progress, Personal bests, the date was squeezed to two letters a line. The gold badge now goes on its own line.
+  6. L18: on Profile, the goal broke as "Maintai / n my weight". The Edit button now goes under the goal when both do not fit.
+  7. L19: on Profile, "Equipment", "Workout days", "Eating style" and "Experience" broke mid-word. The answer now goes on the line under its label.
+  8. W37: in Meal ideas, "Add to Breakfast" was cut to "Add to Breakf". Save now drops to its own line when both do not fit.
+  9. N5: in Edit profile the Goal box cut off mid-letter. A phone's own drop-down box cannot wrap, so it now ends in "..." ("Maintain my w..."). The full words show when the list is opened.
+  10. N4 ("Private" breaking on Progress) no longer happens; an earlier fix covers it. Closed.
+- **Nothing changes at normal text sizes.** I compared the 390 px pictures at 100% before and after: Profile, Progress, the exercise details and Edit profile look the same.
+- **Left open:** L20, the two Premium price boxes are tight at the largest text (the owner's side). L21, a long food name in a meal card is cut to "Chicken sa..." and an empty meal shows "0" and "kcal" on two lines (mine, small).
+- **Test:** `tests/lb9.mjs` now also checks, at all four widths and three text sizes, that these numbers and labels stay on one line and that every level word shows in full. The line that skipped the known "Protein" problem is gone.
+- **Files:** `css/app.css` (one new block at the end), one class name each in `js/screens/home.js`, `nutrition.js` (two rows), `progress.js`, `profile.js`, `tests/lb9.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v226. Layout only: no words changed and no stored data touched.
+- **Checked:** 105 full-page pictures before and after; the 320 px, 160% pictures of Home, Nutrition, Progress and Profile looked at one by one, plus the exercise details, Edit profile and Meal ideas at four sizes including dark. `bash tests/run-fast.sh` with lb9, nickqa and size: 62 of 63 passed and it printed **1 FAILED, not FAST PASS**. The one failure is again `tests/smoke.mjs` at its known wobbly spot (row L12: it cannot find "Who made it, and how it works" on Profile). This run it passed inside the first fast run and once alone, and failed inside the second fast run and once alone, the same rate as before my change. My change does touch how those Profile rows wrap, and the pictures of that row look right at every size, so I pushed; the next run must find the real cause of L12 first.
+
 ## 2026-12-07 09:10 UTC - Run summary (scheduled run, started 08:32 UTC)
 - **Finished and pushed: LB8, checked off.** Every exercise's words read and tidied, and every cartoon demo compared with its steps (entry below). The app is at forma-v225.
 - **LB9 started, part 1 (added after the LB8 push):** new test `tests/lb9.mjs` opens the five main tabs, a muscle's exercise list and an exercise's details at 320, 375, 390 and 430 px wide, at 100%, 130% and 160% text (light at every width, dark at 390): 105 screens. The automatic check flagged one thing, and I looked at the smallest-phone, largest-text pictures of Home and the Workouts sheets by eye. Two new rows in `QA.md`: L13, "Protein" breaks into "Protei / n" on Home at 320 px and 160% (mine, not fixed yet; the test skips that one line until it is), and L14, the "Back up your progress" card runs one syllable per line there (the owner's card). Nutrition, Progress and Profile pictures are taken but NOT yet looked at by eye. Nothing in the app changed in this part. One more item was already logged: at the largest text the "Beginner / Intermediate / Advanced" row on an exercise's details cuts off "Advanced" (row L11 in `QA.md`).
