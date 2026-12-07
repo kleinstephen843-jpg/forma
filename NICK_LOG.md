@@ -2,6 +2,28 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 15:15 UTC - Run summary (scheduled run, started 14:32 UTC)
+- **Finished and pushed: one LB12 pass.** The app is at forma-v233. The lists are not all checked (R11, R14 to R16, LB12, LB13 are waiting on a person or never end), so the schedule stays hourly.
+- **What this run did:** (1) ran the three small-phone and large-text sweeps again: all pass, nothing new. (2) Closed QA row A6: the screen reader sweep now also covers the Progress sheets, every way to add food, and the scan steps a member sees. It found one real problem (row A7) and that is fixed.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer).
+- **Next run:** more LB12: W39 (the shopping list says "Onion, raw" instead of "1 small onion"; needs a way to do it in almost no bytes) and A4 (chart bars cannot be reached one by one by a screen reader). Both need room the app does not have: see point 3.
+- **Needs a human (same as last run, nothing new):**
+  1. NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches.
+  2. NICK: go to 3 runs a day now? The hourly task cannot switch itself while R11, LB13 and LB12 stay unchecked.
+  3. The owner: the whole app has only about 150 bytes left under the 815 KB limit in `tests/size.mjs`. W39 and A4 cannot be done properly until that limit is raised or something is trimmed.
+  4. Anyone with a Windows computer: run `bash tests/run-fast.sh` once (LB13). Videos: run `node tools/check-videos.mjs` on a normal computer (R11).
+
+## 2026-12-07 15:10 UTC - LB12 pass: sweeps re-run, and the screen reader sweep finished (QA rows A6, A7)
+- **Sweeps re-run (LB9):** `tests/lb9.mjs`, `tests/lb9rows.mjs` and `tests/lb9sheets.mjs` (every tab, 20 sheets and the setup quiz on the smallest phone at the largest text, and the sizes in between). All three pass. Nothing has drifted since they were written.
+- **New test `tests/a11ymore.mjs` (closes my part of row A6).** It opens 23 sheets that the first screen reader sweep did not reach and runs the same checks on each (every button and box has a name, headings in order, nothing tappable is a plain box, the sheet says what it is, focus goes in and comes back):
+  - Progress: Log weight, My goal weight, Weight entries, Add measurements, Progress photo, Share my week.
+  - Food: Add food (Search, search results, choosing a serving, Meals, Recent, Manual), Scan a barcode, editing an entry, Save as a meal, protein ideas, water-rich foods, lower-salt swaps.
+  - For a Premium member (pretend member inside the test only, nothing in the app changed): Scan a meal, Describe your meal, the "Here's what I heard" review step, Read a nutrition label.
+- **Found and fixed, one thing (row A7):** in "Describe your meal", after she taps "Add it up" the button disappears as the next step appears, and the focus fell out of the sheet onto the page behind. Someone using VoiceOver or a keyboard lost her place. Now, whenever a step changes inside any sheet and the focus is lost, the sheet takes it back. Two lines in `js/ui.js`. Nothing looks different on screen, and no stored data is touched.
+- **Everything else was clean:** all 22 other sheets passed first time.
+- **Files:** `js/ui.js`, `tests/a11ymore.mjs` (new), `QA.md`, `sw.js` VERSION forma-v233.
+- **Checked:** pictures of the Progress and food sheets looked at. `bash tests/run-fast.sh` with a11ymore, a11y, describeui, labelui and size: 67 of 67 passed and it printed **FAST PASS**.
+
 ## 2026-12-07 14:15 UTC - Run summary (scheduled run, started 13:32 UTC)
 - **Finished and pushed: LB11 (the feature list and the README). LB11 is checked off.** LB13 (tests that also run on Windows) has all its code done, but stays unchecked until it is run once on a real Windows computer. No app code changed this run, so the app stays at forma-v232 and nothing is different for anyone using it.
 - **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer).

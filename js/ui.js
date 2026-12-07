@@ -133,6 +133,8 @@ export function Sheet({ title, onClose, children, full = false, right = null }) 
     if (!box.current.contains(was)) box.current.focus();
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); if (was?.isConnected && !/INPUT|TEXTAREA/.test(was.tagName)) was.focus(); };
   }, [title]);
+  // A step inside the sheet changed and the focused button went with it: stay in the sheet (QA A7).
+  useEffect(() => { if (document.activeElement === document.body) box.current.focus(); });
   return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && onClose?.()}>
     <div class=${'sheet' + (full ? ' full' : '')} ref=${box} tabindex="-1" role="dialog" aria-modal="true" aria-label=${title}>
       ${!full && html`<div class="sheet-handle"></div>`}
