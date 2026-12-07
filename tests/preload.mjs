@@ -3,9 +3,10 @@ import fs from 'node:fs'; import path from 'node:path';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const seen = new Set(), dyn = new Set();
 const re = /(?:^|[;\n])\s*(?:import|export)\s[^'"`;]*?from\s*['"](\.[^'"]+)['"]|(?:^|\n)\s*import\s*['"](\.[^'"]+)['"]/g;
-const walk = (f) => { if (seen.has(f)) return; seen.add(f); const s = fs.readFileSync(f, 'utf8'); const d = path.dirname(f);
-  for (const m of s.matchAll(re)) walk(path.normalize(path.join(d, m[1] || m[2])));
-  for (const m of s.matchAll(/import\(\s*['"](\.[^'"]+)['"]/g)) dyn.add(path.normalize(path.join(d, m[1]))); };
+// path.posix on purpose: these are web paths compared with index.html and sw.js, so Windows backslashes must never appear.
+const walk = (f) => { if (seen.has(f)) return; seen.add(f); const s = fs.readFileSync(f, 'utf8'); const d = path.posix.dirname(f);
+  for (const m of s.matchAll(re)) walk(path.posix.join(d, m[1] || m[2]));
+  for (const m of s.matchAll(/import\(\s*['"](\.[^'"]+)['"]/g)) dyn.add(path.posix.join(d, m[1])); };
 walk('js/app.js');
 const html = fs.readFileSync('index.html', 'utf8'), sw = fs.readFileSync('sw.js', 'utf8');
 const pre = new Set([...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]));

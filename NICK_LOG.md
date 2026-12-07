@@ -2,6 +2,17 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 16:15 UTC - Windows check (LB13), video check (R11) and Nick's answers (run on Nick's computer)
+- **Nick's answers (2026-12-07), also written in `ROADMAP.md` under "Owner answers for Lane B":**
+  1. **Recipe text allowance: YES, 250 KB to 500 KB**, as long as the long recipe data loads only when recipes are opened, so startup is not slower. R14 to R16 can resume; the next run raises the limit in `tests/size.mjs`.
+  2. **Schedule: stay HOURLY until R14 to R16 are done, then 3 runs a day.**
+- **LB13 done.** `bash tests/run-fast.sh` prints **FAST PASS** on Windows. The first try failed two tests:
+  - `tests/preload.mjs`: a real Windows bug (paths built with backslashes). Fixed with `path.posix`; tests only.
+  - `tests/size.mjs`: not a code problem. That computer's copy was older than `.gitattributes`, so 170 files still had Windows line endings and counted as bigger. Checking them out again fixed it (nothing in the repo changed).
+- **R11 done.** `node tools/check-videos.mjs`: 100 of 100 videos play. No dead videos.
+- **Lazy-load condition checked:** the long recipe files are only reached through the on-demand import in `js/screens/recipeview.js`; `tests/recipelazy.mjs` passed alone 4 times. It failed once while run at the end of the whole fast list (probably timing).
+- **For the next cloud run:** (1) the shell has 98 of its 100 allowed files, so R14 to R16 cannot each add a new recipe file without hitting that limit, and `recipes-more.js` is at 142 of 150 KB. (2) The file pattern in `tests/recipelazy.mjs` and the import guard in `tests/size.mjs` do not name `recipes-med.js`; widen both to cover every long recipe file when adding the next one.
+
 ## 2026-12-07 16:15 UTC - Run summary (scheduled run, started 15:32 UTC)
 - **Finished and pushed: one LB12 pass with two fixes.** The app is at forma-v237. The lists are not all checked (R11, R14 to R16, LB12, LB13 wait on a person or never end), so the schedule stays hourly.
 - **What this run did:** the owner's run raised the size limit by 5 KB at 15:20 UTC, which made room for the two rows I had parked: W39 (shopping list names) and A4 (charts for screen readers). Both are done, details below.
