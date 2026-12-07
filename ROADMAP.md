@@ -685,3 +685,9 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 - [x] T2. (done 2026-12-07; labels "Weeks in a row" on Home and Progress, rest-day line says "weeks in a row"; `tests/smoke.mjs`; sw.js v204) QA W5: two streaks on one screen were both called "streak".
 - [x] T3. (done 2026-12-07; 3 parts 155 of 156 in 1,051 s; the one failure, `strangerweek.mjs`, was my T2 wording and is fixed; Chromium) Run the full suite once in parts (`bash tests/run-parts.sh`), list any failure in QA.md with who fixes it, fix the Lane A ones.
 - [x] T4. (done 2026-12-07; light, dark, 160% looked at; fixed the Edit button squeezed to one letter per line at 160% and "/mont h" splitting in the yearly price; the three Privacy links left: the row, the one by the price and the footer one are each wanted; sw.js v206) Look at the Profile screen end to end (light, dark, 160% text, 390x844) now that it holds Health, accounts, feedback and Premium rows: anything cramped, repeated or confusing gets fixed (Lane A) or logged (Lane B).
+
+## Phase 32: Sheets and small screens at big text (Lane A; written 2026-12-07 by the fifth P7 re-score)
+> Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
+- [ ] U1. T4 found a button squeezed at 160% text; look for the same on the sheets opened from Profile and Home (Edit profile, Have a code, Back up & restore, Tell us what to improve, About): screenshot each at 390x844, light and 160%, fix anything squeezed, clipped or under 48 px.
+- [ ] U2. Same look at the Plan, Progress and Nutrition headers and the tab bar at 160% and 200% text: nothing wraps one letter per line or hides behind the tab bar.
+- [ ] U3. Add a small shared test that, for the main screens at 160% text, fails if any button is narrower than its text's longest word (catches T4-type squeezes everywhere).
