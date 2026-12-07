@@ -1392,3 +1392,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **GG3 done:** P7 re-score unchanged, honest (still no real stranger, no live AI reading by me): 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Closed the stale QA row about the store screenshots (EE2b did it). Wrote Phase 44 (HH1-HH3).
 - **GG2:** full suite started alone in the background at the start of this run; result recorded below if it finished in time.
 - **Next:** HH1. Owner items: none.
+- **GG2 result:** full suite alone, nothing else running: 22 of 190 files done after ~15 minutes, all ok, no failures; full suite not finished, so FF2 and GG2 stay open (HH1 reads the slice-by-slice route `bash tests/run-all.sh N/12`). This box is simply slow this hour.
