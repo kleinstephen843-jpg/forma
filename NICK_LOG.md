@@ -2,6 +2,18 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 04:05 UTC - LB4 part 5: the sheets read as a first-timer
+- Opened 20 of the pop-up sheets with a brand-new profile at iPhone size and read every line: Add food, Scan a meal, the two "Explain" notes, Protein ideas, Share my week, Log weight, Goal weight, Measurements, Progress photo, Edit profile, Daily targets, Calendar reminders, Back up & restore, Tell us what to improve, About, Privacy, Erase, Log a walk. Nine new rows in `QA.md` (W16 to W24).
+- **Fixed (4):**
+  1. Edit profile labelled the Female/Male box "Formula". It now reads "Sex (for calories)".
+  2. Daily targets wrote "1810 kcal" and "1315 calories". Now "1,810" and "1,315", like Home.
+  3. Three places used an arrow for directions ("Profile → Back up & restore", "Workouts → Plan", "Add food → Meals"). They now use words. The Progress chart note "Dashed line = your plan" is now a sentence.
+  4. Add food said "Type to search 100+ common foods". There are 1,032, so it now says "over 1,000 foods", and the test counts them so the line stays true.
+- **Left open (5):** the app says "the Planner" in about six places but the tab is called "Plan" (W20, mine, next run); the Privacy sheet is hard going (W21, Lane A); "Scan a meal photo" without Premium opens the full Premium page with the way out below the fold (W22, Lane A); two cramped spots at 160% text (W23, W24, for LB9).
+- **Files:** `js/screens/profile.js`, `js/screens/nutrition.js`, `js/screens/progress.js` (wording only), `tests/lb4.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v213. No stored data changed.
+- **Checked:** screenshots of Edit profile, Daily targets, Back up & restore and Add food in light, dark and 160% text, all looked at. `bash tests/run-fast.sh` with lb4, nickqa, size, copy, a11y, profileorder and lb1: FAST PASS.
+- **Still to walk for LB4:** the workout player, exercise details, Meal ideas and the week planner, and the main tabs for someone six weeks in.
+
 ## 2026-12-07 03:10 UTC - Run summary (scheduled run, started 02:32 UTC)
 - **Finished and pushed:** R13, 8 Mediterranean meals (entry below). The app is at forma-v211 (the owner's side pushed v210 in the same half hour; no clash).
 - **Not done:** no Lane B extras this run. The recipe batch, its video checks and its tests used the time, and I stopped rather than run into the next hour. LB4 (the sheets and the workout player) and LB6 (the slow full suite) are untouched. LB5 is still blocked. R11 still waits for the video check on a normal computer.

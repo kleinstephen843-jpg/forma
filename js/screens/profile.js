@@ -166,7 +166,7 @@ function EditProfileSheet({ onClose }) {
     <label class="field"><span>Name</span><input class="input" value=${f.name} onInput=${(e) => set('name', e.target.value)} /></label>
     <div class="grid2">
       <label class="field"><span>Age</span><${NumInput} value=${f.age} onChange=${(v) => set('age', v)} unit="yrs" ariaLabel="Age" /></label>
-      <label class="field"><span>Formula</span><select class="input" value=${f.sex} onChange=${(e) => set('sex', e.target.value)}><option value="female">Female</option><option value="male">Male</option></select></label>
+      <label class="field"><span>Sex (for calories)</span><select class="input" value=${f.sex} onChange=${(e) => set('sex', e.target.value)}><option value="female">Female</option><option value="male">Male</option></select></label>
     </div>
     ${imperial
       ? html`<label class="field"><span>Height</span><div class="grid2"><${NumInput} value=${f.ft} onChange=${(v) => set('ft', v)} unit="ft" ariaLabel="Feet" /><${NumInput} value=${f.inch} onChange=${(v) => set('inch', v)} unit="in" ariaLabel="Inches" /></div></label>`
@@ -201,12 +201,12 @@ function TargetsSheet({ onClose }) {
     <${Seg} value=${auto ? 'auto' : 'custom'} onChange=${(v) => { setAuto(v === 'auto'); if (v === 'auto') setF(sug); }}
       options=${[{ id: 'auto', label: 'Recommended' }, { id: 'custom', label: 'Custom' }]} />
     ${auto ? html`<div class="card mt12">
-        <div class="row between"><span>Calories <${InfoTip} id="calories" /></span><b>${sug.calories} kcal</b></div>
+        <div class="row between"><span>Calories <${InfoTip} id="calories" /></span><b>${sug.calories.toLocaleString()} kcal</b></div>
         <div class="row between mt8"><span>Protein <${InfoTip} id="protein" /></span><b>${sug.protein} g</b></div>
         <div class="row between mt8"><span>Carbs</span><b>${sug.carbs} g</b></div>
         <div class="row between mt8"><span>Fat</span><b>${sug.fat} g</b></div>
         <div class="divider"></div>
-        <div class="tiny">Your body uses about ${sug.bmr} calories at rest and about ${sug.tdee} calories on a typical day. These are estimates from your age, height, weight, activity and goal.</div>
+        <div class="tiny">Your body uses about ${sug.bmr.toLocaleString()} calories at rest and about ${sug.tdee.toLocaleString()} calories on a typical day. These are estimates from your age, height, weight, activity and goal.</div>
       </div>`
       : html`<div class="mt12">
         <label class="field"><span>Calories</span><${NumInput} value=${f.calories} onChange=${set('calories')} unit="kcal" ariaLabel="Calories" /></label>
@@ -271,7 +271,7 @@ function BackupSheet({ onClose }) {
     ${canShare && html`<button class="btn secondary block mt8" disabled=${busy} onClick=${() => exportData(false)}>Download as a file instead</button>`}
     <h3 class="mt12" style="margin-bottom:4px">Getting it back</h3>
     <ol class="small" style="margin:0 0 8px 18px;padding:0;line-height:1.5">
-      <li>Open FORMA on your phone, then <b>Profile → Back up & restore</b>.</li>
+      <li>Open FORMA on your phone, then <b>Profile</b>, then <b>Back up & restore</b>.</li>
       <li>Tap <b>Restore from a backup</b>.</li>
       <li>Pick your <b>forma-backup</b> file from Files, iCloud Drive or wherever you saved it.</li>
     </ol>

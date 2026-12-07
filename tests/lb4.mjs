@@ -58,6 +58,38 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok((t.match(/estimate/g) || []).length === 2 && !/Used only to estimate/.test(t), 'W13 the age step explains itself once: ' + (t.match(/estimate/g) || []).length);
   await p.context().close();
 }
+// W16-W19 (the sheets): plain labels, whole numbers with commas, words instead of arrows, an honest food count.
+for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
+  const p = await openApp(b, 5492, emptySeed(), { errs, dark });
+  if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
+  const tag = `${dark ? 'dark' : 'light'}-${zoom}`;
+  const sheet = async () => { await p.waitForTimeout(400); return p.evaluate(() => { const s = [...document.querySelectorAll('.sheet')].pop(); return s ? s.innerText : ''; }); };
+  const fits = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  const shut = async () => { await p.keyboard.press('Escape'); await p.waitForTimeout(400); };
+  await p.getByRole('button', { name: /^Profile/ }).last().tap(); await p.waitForTimeout(400);
+  await p.getByRole('button', { name: 'Edit', exact: true }).tap(); let t = await sheet();
+  ok(/Sex \(for calories\)/.test(t) && !/Formula/.test(t), 'W16 Edit profile asks for Sex in plain words');
+  ok(await fits(), 'W16 no sideways scroll ' + tag);
+  if (shots) await p.screenshot({ path: `${shots}/w16-${tag}.png` });
+  await shut();
+  await p.getByRole('button', { name: 'Adjust', exact: true }).tap(); t = await sheet();
+  ok(/1,810 kcal/.test(t) && /about 1,\d{3} calories at rest/.test(t) && !/\b\d{4}\b/.test(t), 'W17 Daily targets writes thousands with a comma: ' + t.replace(/\n+/g, ' | ').slice(0, 200));
+  if (shots) await p.screenshot({ path: `${shots}/w17-${tag}.png` });
+  await shut();
+  const bk = p.getByRole('button', { name: /Back up & restore/ }).first(); await bk.scrollIntoViewIfNeeded(); await bk.tap(); t = await sheet();
+  ok(/Profile, then Back up & restore/.test(t) && !/→/.test(t) && await fits(), 'W18 the backup steps use words, not an arrow');
+  if (shots) { await p.getByText('Getting it back').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/w18-${tag}.png` }); }
+  await shut();
+  await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(400);
+  const add = p.getByRole('button', { name: 'Add food to Breakfast' }); await add.scrollIntoViewIfNeeded(); await add.tap(); t = await sheet();
+  ok(/Type to search over 1,000 foods\./.test(t) && !/100\+/.test(t) && await fits(), 'W19 Add food says how many foods there really are');
+  if (shots) { await p.getByText('Type to search over').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/w19-${tag}.png` }); }
+  await shut();
+  await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(400);
+  ok(await p.getByText('Set a weekly routine in Workouts, under Plan, to see your target.').count() === 1 && await p.getByText('→').count() === 0, 'W18 Progress points to Plan in words');
+  await p.context().close();
+}
+{ const { FOODS } = await import('../js/data/foods.js').catch(() => ({})); if (FOODS) ok(FOODS.length > 1000, 'there really are over 1,000 foods: ' + FOODS.length); }
 ok(errs.length === 0, 'zero console errors: ' + errs.join(' | '));
 await b.close(); srv.kill();
 console.log(bad ? bad + ' FAILED' : 'lb4 OK'); process.exit(bad ? 1 : 0);

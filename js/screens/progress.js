@@ -121,7 +121,7 @@ export function Progress({ params = {} }) {
     <div class="section-title"><h2>Workout consistency</h2><span class="small">per week</span></div>
     <div class="card">
       <${BarChart} unit=" workouts" bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />
-      <p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `Dashed line = your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts → Plan to see your target.'}</p>
+      <p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `The dashed line is your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts, under Plan, to see your target.'}</p>
     </div>
 
     <${StepsWeek} s=${s} />
