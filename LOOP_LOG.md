@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~06:05, improver, end of run)
+- Z7 not finished: the whole WebKit list is too long for this run. Ran `bigtext2`, `bigtext5`, `sheets160` and the earlier ones in WebKit: all pass. Z7 stays unchecked for the next run.
+- **Full suite not finished** (started 05:57 UTC in the background; about 17 of 170 files done in 6 minutes, so it is far over the 15-minute cap on this machine; the fast list passed twice today). Problems found today are in QA.md rows X1 and X2.
+- **Next:** Z7, then P7 again. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~06:00, improver, Z6 done)
 - **Z6 done.** New `tests/bigtext5.mjs` drives the real scan flow against a fake /scan answer (no live AI) at 160% and 200%, light and dark. Real problem found and fixed: the portion-size row ("0.5x ... 2x") was a fixed six-column grid and cut "2x" off at the right edge at 160% text; it now wraps (`css/app.css`). The test fails without the fix (checked). Looked at screenshots. size and premiumui pass. sw.js bumped. WebKit not run on this one. Full suite started in the background at 05:57 UTC.
 - **Next:** Z7 (whole WebKit list). Owner items: none.
