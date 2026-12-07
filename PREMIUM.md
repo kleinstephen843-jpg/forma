@@ -6,7 +6,7 @@ Prices of FORMA itself live only in `js/config.js` and are not repeated here. Pu
 | | Free | Premium |
 |---|---|---|
 | Food diary, 1,000+ foods, My foods, saved meals, barcode scan, meal ideas with how-to recipes, water, weight and measurements | yes | yes |
-| Workouts, 55 demo moves, programs, routines, rest timer, progress, badges, daily streak (coming), weekly recap, reminders | yes | yes |
+| Workouts, 71 demo moves, programs, routines, rest timer, progress, badges, daily streak (coming), weekly recap, reminders | yes | yes |
 | Email account, backup and sync between phones | yes | yes |
 | **AI meal photo scan** (photo to estimated foods you edit before saving, up to 20 a day) | no | **yes** |
 | Anything else | | nothing yet |

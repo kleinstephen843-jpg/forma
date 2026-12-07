@@ -1347,3 +1347,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-07 (UTC ~15:30, improver) — DD2 part done
 - **DD2 (L1 only):** Lateral Raises demo now drawn from the front: both arms open out to the sides, legs straight. Looked at start and middle screenshots. L2 Reverse Fly stays open (a bent-over front view needs a new rig). `c3`, `preload`, `size` pass; shell size limit in `tests/size.mjs` raised 815 to 820 KB (shell was at the limit). sw.js v234. Not run: WebKit. Next: DD3 (P7 again). Owner items: none.
+
+## Run — 2026-12-07 (UTC ~13:00, improver, DD3 + D1)
+- Phase 26 and 40 had nothing else open. Fixed QA D1 (PREMIUM.md said 55 demo moves, now 71). Did DD3: P7 re-score unchanged (8 / 7.5 / 8 / 8 / 9, no real stranger); wrote Phase 41 (EE1-EE4, demo poses L3-L10). `bash tests/run-fast.sh tests/featuresdoc.mjs` FAST PASS. Docs only, no sw.js bump needed. Full suite and WebKit not run.
+- **Next:** EE1. Owner items: none.

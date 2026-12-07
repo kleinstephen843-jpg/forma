@@ -741,4 +741,11 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
 - [x] DD1. (done 2026-12-07; `tests/bb.mjs` passed in the full run, so QA W46 closed) Close QA W46 (Home backup card at 160%) as fixed by BB1.
 - [x] DD2. (done 2026-12-07 for L1 only: Lateral Raises now seen from the front, both arms open to the sides; L2 Reverse Fly stays open because a bent-over front view needs a new rig, see QA.md) Demo poses L1 and L2 in QA.md (Lateral Raises and Reverse Fly look like Front Raises): redraw the two cartoon poses with a front-on view; look at screenshots; keep `tests/preload.mjs` exact.
-- [ ] DD3. P7 again under a new heading (Phase 41).
+- [x] DD3. (done 2026-12-07: scores unchanged 8 / 7.5 / 8 / 8 / 9, still no real stranger; QA D1 fixed; Phase 41 written from the open demo-pose rows) P7 again under a new heading (Phase 41).
+
+## Phase 41: Demo poses that match the steps (Lane A; written 2026-12-07 by the thirteenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
+> Lane A only. Up to three tasks per run, in order. Look at screenshots; keep `tests/preload.mjs` exact. Never idle: when these are done, do P7 again under a new heading.
+- [ ] EE1. QA L4 Child's Pose and L5 Side Plank: redraw the last frame of Child's Pose (hips back to heels, knees folded) and show Side Plank lying on her side.
+- [ ] EE2. QA L3 Wall Angels and L6 Chest Opener: arms stay against the wall with elbows bent; Chest Opener reaches straight back.
+- [ ] EE3. QA L7-L10 (small): Dumbbell Rows with a knee on the bench, Side Lunges, Band Pull-Aparts, Clamshells seen so the move can be understood.
+- [ ] EE4. P7 again under a new heading (Phase 42).
