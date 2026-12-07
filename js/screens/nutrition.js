@@ -226,9 +226,9 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
   const [recipe, setRecipe] = useState(null);
   const ideas = [...new Set(items.map((it) => it.ideaId).filter(Boolean))].filter((id) => RECIPE_TIME[id] && MEAL_IDEAS.some((m) => m.id === id));
   return html`<div class="card mt12">
-    <div class="row">
+    <div class="row" style="flex-wrap:wrap">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
-      <div class="grow"><h3>${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
+      <div class="grow" style="flex:1 1 7.5em;min-width:7.5em"><h3>${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
       <b>${r0(tot.calories)}</b><span class="tiny">kcal</span>
       <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button>
     </div>

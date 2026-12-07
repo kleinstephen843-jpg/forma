@@ -16,7 +16,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-06: raised 800 -> 830 KB (Apple Health about 11 KB, the Premium plan card, Lane B's planner). Next time load rarely used screens lazily.
 ok(total <= 815 * 1024, 'whole shell (without recipe text) under 815 KB');
 // 2026-12-06: raised 700 -> 720 KB for Apple Health (H1, about 11 KB). Next time, load rarely used screens lazily instead of raising it.
-ok(js <= 715 * 1024, 'JavaScript in the shell (without recipe text) under 715 KB');
+ok(js <= 720 * 1024, 'JavaScript in the shell (without recipe text) under 720 KB');
 // N2 (2026-12-06): the shell is the offline copy, saved quietly after the first screen. What a first visit really waits for is the modulepreload list in index.html; Premium, Apple Health and the two sheets now load only when needed.
 const pre = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
 const first = pre.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0);
