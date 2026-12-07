@@ -45,7 +45,7 @@ export function PlanSheet({ onClose }) {
       s.schedule = { ...s.schedule, weekly };
     });
     confetti();
-    toast('Your plan is in the Planner');
+    toast('Your plan is in Workouts, under Plan');
     onClose();
   }
 

@@ -31,7 +31,7 @@ export function ProgramsSheet({ onClose }) {
       st.schedule = { ...st.schedule, weekly };
     });
     confetti();
-    toast(`${prog.name} is in your Planner`);
+    toast(`${prog.name} is in your Plan`);
     onClose();
   }
 

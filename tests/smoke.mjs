@@ -353,7 +353,7 @@ async function main() {
   await page2.screenshot({ path: SH + '/programs-detail.png' });
   await page2.click('text=Start this program');
   await page2.click('button:has-text("Switch")');
-  await page2.waitForSelector('text=is in your Planner');
+  await page2.waitForSelector('text=is in your Plan');
   const afterP = await page2.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));
   check(afterP.plan?.id === 'balance' && afterP.plan.weeks.length === 6, 'library program replaces the plan (6 weeks)');
   check(afterP.routines.some((r) => r.id === 'r1'), 'old routine still saved after switching programs');

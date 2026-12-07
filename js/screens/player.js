@@ -100,7 +100,7 @@ export function Player() {
       <button class="link" style="display:block;min-height:48px" onClick=${() => store.update((st) => { st.settings.painTipSeen = true; })}>Got it</button></div></div>`}
     <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>
     ${(() => { const ln = lastNoteFor(s.history, a.routineId, a.name); return ln && html`<div class="u-ink2 small mt8" id="last-note">Last time you wrote: “${ln.text}”</div>`; })()}
-    <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets}/${totalSets} sets done</div>
+    <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets} of ${totalSets} sets done</div>
 
     <div class="row mt16" style="gap:14px" key=${a.idx}>
       ${hasDemo(ex.exId)
@@ -145,7 +145,7 @@ export function Player() {
         ${ex.sets.length > 1 && html`<button class="link" style="color:var(--muted)" onClick=${() => upd((x) => { x.exercises[x.idx].sets.pop(); })}>Remove last set</button>`}
       </div>
     </div>
-    <p class="tiny center mt8">Weight is optional — leave blank for bodyweight moves.</p>
+    <p class="tiny center mt8">Weight is optional. Leave it blank for moves with no weights.</p>
 
     <div class="u-f1"></div>
     ${next
@@ -361,7 +361,7 @@ function Summary({ a, units }) {
       <div class="chips mt8">${muscles.map((m) => html`<span class="tag peach">${MUSCLES[m].name}</span>`)}</div>
       <div class="divider"></div>
       ${exercises.map((e) => html`<div class="row between" style="padding:4px 0"><span class="u-ink2 small">${e.name}</span>
-        <span class="small">${e.sets.filter((x) => x.done).length}/${e.sets.length} sets</span></div>`)}
+        <span class="small" style="white-space:nowrap">${e.sets.filter((x) => x.done).length} of ${e.sets.length} sets</span></div>`)}
     </div>
     <div class="card mt12" role="group" aria-label="How hard did that feel?">
       <h3>How hard did that feel?</h3>

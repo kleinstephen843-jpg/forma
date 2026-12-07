@@ -321,8 +321,8 @@ function CalendarSheet({ onClose }) {
           <li>Let Calendar alert you: Settings, then Notifications, then Calendar, then turn on <b>Allow Notifications</b>.</li>
         </ol>
         <p class="tiny mt12">You choose what to keep. Delete the events in Calendar any time. Nothing leaves your phone.</p>`
-      : html`<p>You haven’t picked workout days yet. Choose them in the Planner, then come back here.</p>
-        <button class="btn block" onClick=${() => { onClose(); nav.go('workouts', { tab: 'plan' }); }}>Open the Planner</button>`}
+      : html`<p>You haven’t picked workout days yet. Choose them in Workouts, under Plan, then come back here.</p>
+        <button class="btn block" onClick=${() => { onClose(); nav.go('workouts', { tab: 'plan' }); }}>Open Plan</button>`}
   </${Sheet}>`;
 }
 

@@ -181,7 +181,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
     <${Seg} value=${level} onChange=${setLevel} options=${LEVELS} />
     <div class="row between mt12"><span class="small">A good amount for your level</span><${InfoTip} id="reps" label="sets and reps" /></div>
     <div class="grid3 mt8">
-      <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.sets}</div><div class="l">sets</div></div></div>
+      <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.sets}</div><div class="l">set${dose.sets === 1 ? '' : 's'}</div></div></div>
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.reps}</div><div class="l">${unit}</div></div></div>
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.rest}s</div><div class="l">rest</div></div></div>
     </div>

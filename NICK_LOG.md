@@ -2,6 +2,18 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 05:05 UTC - LB4 part 6: the workout player and exercise details read as a first-timer
+- Started a "Desk reset" workout with a brand-new profile at iPhone size and read every screen: the warm-up, the sets screen, the rest timer and its "Why rest?" note, "How to do it" (exercise details), "Swap this move", Finish and the summary. Eight new rows in `QA.md` (W25 to W32).
+- **Fixed (4):**
+  1. W20 from last run: the app said "the Planner" in five places, but the tab is called "Plan". They now say "Workouts, under Plan", "Open Plan" and "is in your Plan".
+  2. Set counts read "0/12 sets done" and "1/2 sets". Now "0 of 12 sets done" and "1 of 2 sets", and the count stays on one line at large text.
+  3. Under the sets table: "Weight is optional — leave blank for bodyweight moves." is now "Weight is optional. Leave it blank for moves with no weights."
+  4. Exercise details wrote "1 sets". Now "1 set".
+- **Left open (5):** the Finish button ends the workout at one tap with no question, even after 1 of 12 sets (W28, mine, next run); the player and the "How to do it" sheet give different sets and rest for the same move (W29, mine); "Traps" and "0 lb lifted" on a stretching workout (W30, for LB8); "Make it easier" and "Gentle version" say nearly the same thing (W31, for LB8); cramped spots in the player at 160% text (W32, for LB9).
+- **Files:** `js/screens/player.js`, `workouts.js`, `profile.js`, `home.js`, `getplan.js`, `programs.js` (wording only), `tests/lb4player.mjs` (new), `tests/smoke.mjs`, `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v215. No stored data changed.
+- **Checked:** screenshots of the sets screen, exercise details, the summary and Calendar reminders in light, dark and 160% text, all looked at. `bash tests/run-fast.sh` with lb4player, lb4, size, copy, a11y, b2 and nickqa: FAST PASS (65 tests).
+- **Still to walk for LB4:** Meal ideas and the week planner, and the main tabs for someone six weeks in.
+
 ## 2026-12-07 04:15 UTC - Run summary (scheduled run, started 03:32 UTC)
 - **Finished and pushed:** LB4 part 5, the sheets read as a first-timer (entry below). Four wording fixes, nine new rows in `QA.md`. The app is at forma-v213, and the live site serves v213 with the new wording.
 - **Checked:** screenshots in light, dark and 160% text; `bash tests/run-fast.sh` printed FAST PASS. The live site was checked by reading its files, not by opening it in a browser (the cloud runner cannot open it).
