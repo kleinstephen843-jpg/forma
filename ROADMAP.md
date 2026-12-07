@@ -683,5 +683,5 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. Never idle: when these are done, do P7 again under a new heading.
 - [x] T1. (done 2026-12-07; `tests/mealplansync.mjs`, pure Node; no code change needed: the whole-document merge already carries `mealPlan`, per day, newest edit wins) QA.md Lane B note: check the meal plan backs up to the account and merges sensibly.
 - [x] T2. (done 2026-12-07; labels "Weeks in a row" on Home and Progress, rest-day line says "weeks in a row"; `tests/smoke.mjs`; sw.js v204) QA W5: two streaks on one screen were both called "streak".
-- [ ] T3. Run the full suite once in parts (`bash tests/run-parts.sh`), list any failure in QA.md with who fixes it, fix the Lane A ones.
+- [x] T3. (done 2026-12-07; 3 parts 155 of 156 in 1,051 s; the one failure, `strangerweek.mjs`, was my T2 wording and is fixed; Chromium) Run the full suite once in parts (`bash tests/run-parts.sh`), list any failure in QA.md with who fixes it, fix the Lane A ones.
 - [ ] T4. Look at the Profile screen end to end (light, dark, 160% text, 390x844) now that it holds Health, accounts, feedback and Premium rows: anything cramped, repeated or confusing gets fixed (Lane A) or logged (Lane B).

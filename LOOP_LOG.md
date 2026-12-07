@@ -1215,3 +1215,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **T1:** the meal plan already backs up and merges (whole-document merge, per day). Added `tests/mealplansync.mjs` (7 checks). No app change.
 - **T2:** "Week streak" tiles now read "Weeks in a row" on Home and Progress; rest-day line follows. smoke.mjs and streakui.mjs pass (FAST PASS). sw.js v204.
 - Next: T3 full suite, T4 Profile look. Not run: WebKit. Owner items: none.
+
+## Run — 2026-12-07 (UTC, improver, thirtieth firing, part 3) — T3 done
+- Full suite in 3 parts (`bash tests/run-parts.sh`): **155 of 156 passed, 1,051 s**. The one failure was `strangerweek.mjs` ("no second in a row"): my T2 label "Weeks in a row" matched it. The check now looks for "days in a row" (the intent); the test passes alone. `smoke.mjs` failed once in the 3-way run-fast and passed alone (load flake). No app change. Next: T4 Profile look. Not run: WebKit.

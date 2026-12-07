@@ -78,7 +78,7 @@ ok(!/Your first week|A lovely first week/.test(t), 'day 8: one helper card only 
 ok(/2 workouts/.test(t), 'day 8: recap says 2 workouts (she did 2)');
 ok(!/\b0 (workouts|walks)\b/.test(t), 'day 8: recap never says "0 workouts"');
 ok(!/steps/i.test(t), 'day 8: no steps line on the web');
-ok(!/in a row/.test(t), 'day 8: only one kind of streak number on Home (the chip), no second "in a row"');
+ok(!/days? in a row/.test(t), 'day 8: only one kind of streak number on Home (the chip), no second "days in a row" (the "Weeks in a row" tile is a different thing)');
 ok(!/Premium|subscribe|\$/i.test(t), 'day 8: no Premium or price words on Home');
 ok(errs.length === 0, 'zero console errors: ' + errs.slice(0, 3).join(' | '));
 await b.close(); srv.close?.(); console.log(bad ? bad + ' FAILED' : 'strangerweek: all ok'); process.exit(bad ? 1 : 0);
