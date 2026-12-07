@@ -2,6 +2,15 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 08:20 UTC - Run summary (scheduled run, started 07:32 UTC)
+- **Three tasks checked off this run: LB4, LB5 and LB6.**
+- **LB6, full run 3 of 3: DONE. 171 of 171 tests passed**, nothing failed (the slow full suite, four parts at once, on the code as it stood at the start of this run, forma-v222). The three results: run 1, 163 of 163. Run 2, 165 of 167. Run 3, 171 of 171. Two tests failed once each in run 2: `tests/dynamictype.mjs`, whose cause was found and fixed last run, and `tests/recipeview.mjs`, which passed alone and in runs 1 and 3 and has no known cause. It stays on watch (row N8 in `QA.md`).
+- **LB4: DONE.** The last piece, the main tabs for someone six weeks in, is in the entry below: four wording fixes, eight new rows. Pushed as forma-v224, and I saw v224 on the live site.
+- **LB5: checked off because the owner's cloud job did it** (the whole test list in the iPhone Safari engine, this morning). See the entry below. Nick, tell me if you would rather it stay open.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer).
+- **Next run:** LB8 (read every exercise's steps, tips, gentle version and "why this move" line), then LB9 (every screen at four widths), which also picks up the small open rows W35, W37, W39, W44, W45.
+- **Needs a human:** (1) NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches. (2) The owner: rows W15, W21, W22, W46, W47 in `QA.md`. (3) Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+
 ## 2026-12-07 08:05 UTC - LB4 part 9, the last part: the main tabs read as someone six weeks in. LB4 is checked off
 - **How:** opened the app at iPhone size with a profile that has six weeks of use (14 workouts, a walk, weekly weigh-ins, five days of food) and read Home, Workouts (all three views), Nutrition, Progress and Profile top to bottom. Eight new rows in `QA.md` (W40 to W47).
 - **Fixed (4):**
