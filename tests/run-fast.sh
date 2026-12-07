@@ -3,7 +3,8 @@
 # the smoke test, and any test files you name.   Usage: bash tests/run-fast.sh [tests/extra.mjs ...]
 # The slow full suite is tests/run-all.sh; run that in the background once at the end of a run.
 cd "$(dirname "$0")/.." || exit 1
-export NODE_OPTIONS="--require $PWD/tests/lib/steady.cjs $NODE_OPTIONS"   # steadier under load (N3)
+root="$(pwd -W 2>/dev/null || pwd)"   # Git Bash on Windows: C:/... instead of /c/..., which Node cannot read (LB13)
+export NODE_OPTIONS="--require \"$root/tests/lib/steady.cjs\" $NODE_OPTIONS"   # steadier under load (N3); quoted, so a folder name with a space works
 bad=0; start=$(date +%s)
 for f in $(find js sw.js -name '*.js' -not -path 'js/vendor/*'); do
   node --check "$f" >/dev/null 2>&1 || { echo "SYNTAX FAIL $f"; bad=$((bad+1)); }

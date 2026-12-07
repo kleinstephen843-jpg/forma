@@ -7,7 +7,7 @@ export const IOS_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) Ap
 export const NOW = new Date(2026, 11, 3, 10); // Thu 3 Dec 2026
 export const ymd = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
 export const ds = (n, now = NOW) => ymd(new Date(now.getTime() - n * 86400000));
-export async function serve(port) { const s = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 800)); return s; }
+export async function serve(port) { const s = spawn(require('./py.cjs').pythonCmd(), ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 800)); return s; }
 const baseProfile = (now) => ({ name: 'Mom', units: 'imperial', sex: 'female', age: 55, heightCm: 165, weightKg: 72, goal: 'maintain', activity: 'light', createdAt: now.getTime() - 42 * 86400000, equipment: ['none'], experience: 'beginner', trouble: ['knees'], workoutDays: [1, 3, 5], minutes: 30, diet: ['No preference'] });
 export function emptySeed(now = NOW) { return { version: 1, profile: baseProfile(now), settings: { onboarded: true, firstMealHintHidden: true, starterHintHidden: true, firstWeekHidden: true, painTipSeen: true } }; }
 export function richSeed(now = NOW) {

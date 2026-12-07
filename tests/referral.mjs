@@ -2,9 +2,10 @@
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';   // a bare C:\ path cannot be imported on Windows (LB13)
 const d = mkdtempSync(join(tmpdir(), 'w-'));
 writeFileSync(join(d, 'worker.mjs'), readFileSync(new URL('../server/worker.js', import.meta.url), 'utf8'));
-const w = (await import(join(d, 'worker.mjs'))).default;
+const w = (await import(pathToFileURL(join(d, 'worker.mjs')).href)).default;
 const store = new Map();
 const kv = { get: async (k, t) => { const v = store.get(k) ?? null; return v && t === 'json' ? JSON.parse(v) : v; }, put: async (k, v) => { store.set(k, v); }, delete: async (k) => { store.delete(k); } };
 const base = { APP_URL: 'https://x.github.io/forma/', FORMA_KV: kv, TOKEN_SECRET: 'x'.repeat(32) };

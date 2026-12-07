@@ -2,6 +2,7 @@
 // the tests' fixed pauses (page.waitForTimeout) are stretched by how busy the machine is right now (1x when idle, up to 3x),
 // and the default wait for a thing to appear gets the same stretch. Nothing else changes; a quiet machine behaves exactly as before.
 const os = require('os'); const pw = require('playwright');
+require('./py.cjs').patchSpawn();   // LB13: tests that start `python3` themselves get `python` where python3 is missing (Windows)
 const factor = () => Math.max(1, Math.min(3, os.loadavg()[0] / Math.max(1, os.cpus().length)));
 const fixPage = (p) => {
   if (p.__steady) return p; p.__steady = true;

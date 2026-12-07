@@ -13,7 +13,7 @@ const PORT = 5199;
 const URL = `http://127.0.0.1:${PORT}/`;
 const OUT = process.env.SMOKE_SHOTS || '';
 
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
+const server = spawn(require('./lib/py.cjs').pythonCmd(), ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
 const errors = [];
 let failed = false;
 const step = (m) => console.log('•', m);

@@ -1,0 +1,2 @@
+# LB13: every text file is checked out with Unix line endings on every computer, so the tests read the same bytes on Windows.
+* text=auto eol=lf

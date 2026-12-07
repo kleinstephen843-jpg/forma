@@ -2,6 +2,37 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 14:15 UTC - Run summary (scheduled run, started 13:32 UTC)
+- **Finished and pushed: LB11 (the feature list and the README). LB11 is checked off.** LB13 (tests that also run on Windows) has all its code done, but stays unchecked until it is run once on a real Windows computer. No app code changed this run, so the app stays at forma-v232 and nothing is different for anyone using it.
+- **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer).
+- **Next run:** every list item a cloud run can do is now done or waiting on a person. So the next runs do LB12: re-run the small-phone and large-text sweeps (LB9) as the app changes, walk the screens LB10 left open (QA rows A4 and A6), and fix W39 (the shopping list wording).
+- **Needs a human:**
+  1. NICK: recipe text allowance 250 KB to 500 KB? Until then no new recipe batches.
+  2. NICK or the owner: read `FEATURES.md` once. It is what the App Store listing will be written from, so say if anything in it is wrong or missing.
+  3. Anyone with a Windows computer: run `bash tests/run-fast.sh` once. If it prints FAST PASS, LB13 can be checked off. If not, paste the lines that say FAIL into `QA.md`.
+  4. Videos: run `node tools/check-videos.mjs` on a normal computer, then check R11 off.
+  5. NICK, about the schedule: this hourly task only switches itself to 3 runs a day when every list item is checked. Three items can never be checked from the cloud (R11, LB13, and LB12, which is written as never-ending) and R14 to R16 wait for item 1. So the hourly runs will carry on as they are until you decide otherwise. That is fine if you want hourly LB12 passes; just say if you would rather go to 3 a day now.
+  6. The owner: rows L1 to L10, L14, L20, W15, W46, W47 in `QA.md`, and the whole app has only about 270 bytes left under the 815 KB limit.
+
+## 2026-12-07 14:10 UTC - LB13: tests that also run on Windows (code done, needs one Windows run)
+- **Why:** QA row 17. On a Windows computer the quick check could never print FAST PASS, for three reasons, all in the tests and none in the app.
+- **Fixed:**
+  1. **Python.** The tests start a small web server with a program called `python3`. Windows calls it `python`. A new helper, `tests/lib/py.cjs`, finds whichever one works. It is used by the shared `serve()`, by the smoke test, and (through the helper every test run already loads) by the 30 or so older tests that start the server themselves, so none of those files had to change.
+  2. **File paths.** `tests/events.mjs` and `tests/referral.mjs` loaded a file by its plain path, which Windows refuses ("C:\..."). They now use the proper form. `tests/copy.mjs` now reads files with Windows line endings correctly and prints the same file names on both systems. `tests/run-fast.sh` hands Node a path Windows can read, also when the folder name has a space in it.
+  3. **Line endings.** A new `.gitattributes` file tells git to give every computer the same Unix line endings, so a test reads the same bytes on Windows as here. No file in the project changed because of it.
+- **Not done, and why:** the last step of the task is "run it on Windows until it prints FAST PASS". This cloud computer is Linux, so I could not. I copied the Windows situation as closely as I could here (a computer where only `python` exists) and that passes. LB13 stays unchecked with a note saying exactly this.
+- **New test:** `tests/winsafe.mjs` (no browser, so it runs in every quick check).
+- **Files:** `tests/lib/py.cjs` (new), `tests/winsafe.mjs` (new), `.gitattributes` (new), `tests/lib/seed.mjs`, `tests/lib/steady.cjs`, `tests/smoke.mjs`, `tests/copy.mjs`, `tests/events.mjs`, `tests/referral.mjs`, `tests/run-fast.sh`, `QA.md`, `ROADMAP.md`. Tests only: no app code.
+- **Checked:** `bash tests/run-fast.sh` with size and lb4 added: 64 of 64 passed, including the smoke test in a real browser (served by the new Python helper), and it printed **FAST PASS**. The new test also passes on a pretend computer that has `python` but no `python3`.
+
+## 2026-12-07 14:00 UTC - LB11: FEATURES.md written and README brought up to date. Checked off
+- **New file `FEATURES.md`:** every feature in plain English, screen by screen (Getting started, Home, Workouts, Food, Meal ideas and recipes, Progress, Profile, Premium, Account), each with where to find it and the words the app itself uses. It ends with the privacy promises in the app's own words, the honest limits, and seven short lines for the App Store listing that are all true today. It does not state any price.
+- **How I made sure it is true:** I opened every tab and about 40 sheets and screens in a phone-sized browser and wrote from what was on the screen, not from memory or old notes.
+- **`README.md` was out of date in several places and is fixed:** it said the food scanner needs a key pasted into Profile (that was removed long ago; the scanner is part of Premium and goes through FORMA's server), 55 exercises (there are 71), "100+ foods" (1,032), 94 meals (102), and that exercise demos are only a muscle map (they are cartoons). It now also explains the quick test command and points to `FEATURES.md`.
+- **Kept honest from now on:** a new test, `tests/featuresdoc.mjs`, runs in every quick check. It fails if either file quotes a number of exercises, programs, foods or meals that no longer matches the app, leaves out a program or a Premium line, writes a price, or uses a word `COPY.md` forbids. So when a recipe batch is added, the run that adds it must update the two files.
+- **One thing for the owner to decide (not changed, it is Lane A's):** `PREMIUM.md` still says "55 demo moves"; there are 71.
+- **Files:** `FEATURES.md` (new), `README.md`, `tests/featuresdoc.mjs` (new), `ROADMAP.md`. Docs and a test only: nothing in the app, and neither file is part of what the phone downloads.
+
 ## 2026-12-07 13:15 UTC - Run summary (scheduled run, started 12:32 UTC)
 - **Finished and pushed: LB10, the screen reader sweep. LB10 is checked off.** The app is at forma-v232.
 - **Recipes still stopped** (R14 to R16 wait for Nick's yes on 500 KB; R11 waits for the video check on a normal computer). One Lane B extra this run; LB11 was not started because the time was up.

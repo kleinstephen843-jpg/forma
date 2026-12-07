@@ -11,8 +11,8 @@ const BANNED = /\b(senior|elderly|older adults?|anti-?aging|menopause fix|over b
 const CAPS = /\b(TDEE|BMR)\b/;   // upper-case jargon only; lower-case tdee/bmr are code names
 let bad = 0;
 for (const f of files) {
-  const rel = path.relative(ROOT, f);
-  fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+  const rel = path.relative(ROOT, f).split(path.sep).join('/');   // same name on Windows and Linux (LB13)
+  fs.readFileSync(f, 'utf8').split(/\r?\n/).forEach((line, i) => {
     const t = line.replace(/^\s*(\/\/|\*|\/\*).*$/, '');   // ignore pure comment lines
     const noCode = t.replace(/\/\/.*$/, '');
     if (BANNED.test(noCode) || CAPS.test(noCode)) { bad++; console.log('FAIL', rel + ':' + (i + 1), noCode.trim().slice(0, 120)); }
