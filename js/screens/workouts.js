@@ -143,7 +143,7 @@ function ExCard({ ex, onOpen }) {
   </button>`;
 }
 
-export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
+export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) {
   const s = useStore();
   const [level, setLevel] = useState(s.profile.experience || 'beginner');
   const dose = ex.dose[level];
@@ -179,7 +179,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false }) {
 
     <h3 class="mt16" style="margin-bottom:10px">Your level</h3>
     <${Seg} value=${level} onChange=${setLevel} options=${LEVELS} />
-    <div class="row between mt12"><span class="small">A good amount for your level</span><${InfoTip} id="reps" label="sets and reps" /></div>
+    <div class="row between mt12"><span class="small">${today ? 'A usual amount for this move. Your workout today may ask for a little more or less.' : 'A good amount for your level'}</span><${InfoTip} id="reps" label="sets and reps" /></div>
     <div class="grid3 mt8">
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.sets}</div><div class="l">set${dose.sets === 1 ? '' : 's'}</div></div></div>
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.reps}</div><div class="l">${unit}</div></div></div>

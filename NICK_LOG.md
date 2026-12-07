@@ -2,6 +2,18 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-07 06:10 UTC - LB4 part 7: Finish asks first; Meal ideas and the week planner read as a first-timer
+- **Fixed (4):**
+  1. W28: in a workout, the "Finish" button at the top right ended the workout at one tap, even after 1 of 12 sets. While sets are left it now opens the same question the X does ("End workout? You've completed 1 of 12 sets", with Save & finish, Discard workout and Keep going). When every set is done it still ends at one tap.
+  2. W29: "How to do it", opened during a workout, showed different sets and rest from the workout and called them "a good amount for your level". That line now reads "A usual amount for this move. Your workout today may ask for a little more or less."
+  3. W33: Meal ideas cards showed "20 g" and "235 kcal" at the right with no word saying the first is protein. They now show one line under the meal name, "20 g protein · 235 calories", the same as the week planner. This also gives the meal name the full width at large text.
+  4. W34: the first line of Meal ideas said "made from foods in your list". A new user has no list. Those words are gone.
+- **Walked:** Meal ideas (the list, the filters, one recipe page) and This week's meals (empty week, picking a meal for two days). Five new rows in `QA.md` (W33 to W37).
+- **Left open (3):** a lone word such as "Bowl" beside the recipe picture (W35, mine); a planned meal in the week planner cannot be tapped to see its recipe (W36, mine, next run); "Add to Breakfast" is cut short at the largest text on the smallest phone (W37, for LB9).
+- **Files:** `js/screens/player.js`, `workouts.js`, `nutrition.js`, `tests/lb4player.mjs`, four tests that tap Finish with sets left (`notes`, `awake`, `interrupted`, `swupdate`), `QA.md`, `ROADMAP.md`, `sw.js` VERSION forma-v217 (the owner's side took v216 in the same half hour). No stored data changed.
+- **Checked:** screenshots of the Finish question, the details sheet and the Meal ideas cards in light, dark and 160% text (and 320 px wide), all looked at. `bash tests/run-fast.sh` with lb4player, notes, awake, interrupted, strangerweek, b2, mealideas, lb4, size, copy, a11y, nickqa, mealplan and dietstyle: FAST PASS (71 tests, no console errors).
+- **Still to do for LB4:** the planner's shopping list and W36, then the main tabs for someone six weeks in.
+
 ## 2026-12-07 05:20 UTC - Run summary (scheduled run, started 04:32 UTC)
 - **Finished and pushed:** LB4 part 6, the workout player and exercise details read as a first-timer (entry below). Four wording fixes, eight new rows in `QA.md`. The app is at forma-v215 (the owner's side took v214 in the same half hour, so I went one higher).
 - **LB6, run 1 of 3: DONE. 163 of 163 tests passed.** The slow full suite ran to the end in four parts (54, 54, 54 and 1 tests) on the code as it stood at the start of this run (forma-v213). No test failed, so nothing is flaky so far. It took the whole run, about 45 minutes, because it shared the machine with my other tests. Two more full runs are needed before LB6 can be checked off.

@@ -23,7 +23,7 @@ if (JSON.stringify(before) !== JSON.stringify(after)) bad.push('workout changed 
 if (!(await p.getByText('5-minute gentle stretch').count())) bad.push('player not shown after reload');
 if (!(await p.getByRole('button', { name: 'Mark set not done' }).count())) bad.push('finished set not shown as done after reload');
 if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Save & finish' }).click(); await p.waitForTimeout(500);
 if (process.env.SHOT2) await p.screenshot({ path: process.env.SHOT2 });
 if (!(await p.getByText('Well done!').count())) bad.push('could not finish the recovered workout');
 await p.getByRole('button', { name: 'Save & close' }).click(); await p.waitForTimeout(400);

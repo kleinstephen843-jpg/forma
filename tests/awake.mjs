@@ -28,7 +28,7 @@ await p.waitForTimeout(200);
 await p.getByText('Got it', { exact: true }).click().catch(() => {});
 await p.getByRole('button', { name: 'Complete set' }).first().click(); await p.waitForTimeout(500);
 if ((await p.evaluate(() => window.__ac)) < 1) bad.push('audio not unlocked by a tap');
-await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(400);
+await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Save & finish' }).click(); await p.waitForTimeout(400);
 await p.getByRole('button', { name: 'Save & close' }).click(); await p.waitForTimeout(400);
 wl = await p.evaluate(() => window.__wl);
 if (wl.rel < 1) bad.push('wake lock not released after workout (' + JSON.stringify(wl) + ')');

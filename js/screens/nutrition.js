@@ -424,7 +424,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   }
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
     ${isPremium(s) && html`<button id="fridge-open" class="card tint row u-mh48" style="width:100%;text-align:left;gap:12px;padding:14px 16px;align-items:center" onClick=${() => setFridge(true)}><span aria-hidden="true">✨</span><span class="grow"><b>What can I make?</b><div class="small">Tick what you have at home</div></span><${Icon} name="right" size=${18} /></button>`}
-    <p class="small">Simple meals with plenty of protein, made from foods in your list. Tap <b>How to make it</b> for easy steps, or Add to put the whole meal in your diary. You can change any item afterwards.</p>
+    <p class="small">Simple meals with plenty of protein. Tap <b>How to make it</b> for easy steps, or Add to put the whole meal in your diary. You can change any item afterwards.</p>
     <div class="input-unit mt12"><input class="input" id="idea-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meal ideas by name or food" placeholder="Search meal ideas" value=${q} onInput=${(e) => setQ(e.target.value)} />
       ${q ? html`<button class="icon-btn plain" id="idea-search-clear" aria-label="Clear search" style="position:absolute;right:2px;top:50%;transform:translateY(-50%)" onClick=${() => setQ('')}><${Icon} name="x" size=${18} /></button>` : html`<em><${Icon} name="search" size=${18} /></em>`}</div>
     ${q.trim() ? html`<p class="tiny mt8" id="idea-search-note">Searching all meals. Tap Add to put one in ${label}.</p>`
@@ -439,8 +439,8 @@ function MealIdeasSheet({ date, meal, onClose }) {
     ${list.map((m) => html`<div class="card mt12" key=${m.id} data-idea=${m.id}>
       <div class="row between" style="align-items:flex-start;gap:10px">
         <${MealArt} kind=${mealKind(m)} size=${48} />
-        <b class="grow" style="font-size:1.0625rem;min-width:0">${m.name}</b>
-        <span style="text-align:right;white-space:nowrap"><b style="color:var(--protein-text)">${m.protein} g</b><div class="tiny">${m.calories} kcal</div></span>
+        <span class="grow col" style="min-width:0"><b style="font-size:1.0625rem">${m.name}</b>
+          <span class="small idea-nums"><b style="color:var(--protein-text)">${m.protein} g protein</b> · ${m.calories} calories</span></span>
       </div>
       ${q.trim() && m.slot !== slot ? html`<div class="tiny mt8">A ${slotName(m.slot).toLowerCase()} idea</div>` : null}
       <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>

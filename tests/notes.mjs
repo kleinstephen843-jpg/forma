@@ -27,7 +27,7 @@ const goPlay = async () => { await p.getByRole('button', { name: /Workouts/ }).l
 await goPlay();
 if (await p.locator('#last-note').count()) bad.push('Last time line shown before any note exists');
 await p.getByRole('button', { name: 'Complete set' }).first().click(); await p.waitForTimeout(200);
-await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Save & finish' }).click(); await p.waitForTimeout(500);
 const inp = p.locator('#workout-note'); if (!(await inp.count())) bad.push('no note box on the summary');
 else {
   await inp.scrollIntoViewIfNeeded(); const bb = await inp.boundingBox(); if (bb.height < 48) bad.push('note box small');

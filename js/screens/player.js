@@ -94,7 +94,7 @@ export function Player() {
     <div class="row between">
       <button class="icon-btn" aria-label="End workout" onClick=${() => setAsk(true)}><${Icon} name="x" /></button>
       <div class="center"><div class="tiny">${a.name}</div><${Elapsed} since=${a.startedAt} /></div>
-      <button class="btn secondary sm" onClick=${finish}>Finish</button>
+      <button class="btn secondary sm" onClick=${() => (doneSets < totalSets ? setAsk(true) : finish())}>Finish</button>
     </div>
     ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div class="u-f1">Go at your own pace. Stop if you feel sharp pain.
       <button class="link" style="display:block;min-height:48px" onClick=${() => store.update((st) => { st.settings.painTipSeen = true; })}>Got it</button></div></div>`}
@@ -173,7 +173,7 @@ export function Player() {
         setSwap(false);
         toast(always ? 'Swapped. Saved in this workout.' : 'Swapped for today');
       }} />`}
-    ${info && html`<${ExerciseSheet} ex=${info} readOnly onClose=${() => setInfo(null)} />`}
+    ${info && html`<${ExerciseSheet} ex=${info} readOnly today onClose=${() => setInfo(null)} />`}
     ${ask && html`<${Sheet} title="End workout?" onClose=${() => setAsk(false)}>
       <p class="u-mt0 sub">You’ve completed ${doneSets} of ${totalSets} sets.</p>
       <button class="btn block" disabled=${!doneSets} onClick=${() => { setAsk(false); finish(); }}>Save & finish</button>

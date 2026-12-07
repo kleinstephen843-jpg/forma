@@ -37,7 +37,7 @@ if (await snap() !== before) bad.push('workout not restored after tapping refres
 if (!(await p.getByText('5-minute gentle stretch').count())) bad.push('player not shown after refresh');
 if (!(await p.getByRole('button', { name: 'Mark set not done' }).count())) bad.push('done set not shown after refresh');
 const cv = await p.evaluate(() => caches.keys()); if (!cv.includes('forma-v99999') || cv.length !== 1) bad.push('old cache not cleaned: ' + cv);
-await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: 'Finish' }).click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Save & finish' }).click(); await p.waitForTimeout(500);
 if (!(await p.getByText('Well done!').count())) bad.push('could not finish after update');
 errs.forEach((e) => bad.push('console: ' + e));
 await b.close(); srv.kill(); fs.rmSync(TMP, { recursive: true, force: true });
