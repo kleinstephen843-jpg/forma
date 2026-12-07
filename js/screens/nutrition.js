@@ -603,7 +603,7 @@ function LabelSheet({ onBack, onClose, onSave }) {
       <div style="font-size:2.75rem">🏷️</div>
       <h3 class="mt8">Snap the label</h3>
       <p class="small" style="margin:6px 0 18px">Lay the package flat and get the whole Nutrition Facts box in view, in good light.</p>
-      <div class="grid2">
+      <div class="grid2 scanbtns">
         <button class="btn" onClick=${() => camRef.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
         <button class="btn secondary" onClick=${() => fileRef.current.click()}><${Icon} name="image" size=${20} /> Photos</button>
       </div></div>`}
@@ -823,7 +823,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual, mode = 'photo' }) {
       <div style="font-size:2.75rem">📸</div>
       <h3 class="mt8">Snap your plate</h3>
       <p class="small" style="margin:6px 0 18px">Take the photo from above, in good light, with the whole plate in view.</p>
-      <div class="grid2">
+      <div class="grid2 scanbtns">
         <button class="btn" onClick=${() => camRef.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
         <button class="btn secondary" onClick=${() => fileRef.current.click()}><${Icon} name="image" size=${20} /> Photos</button>
       </div>

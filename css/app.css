@@ -80,6 +80,8 @@ a { color: var(--sage-d); }
 .eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 h1, .h1 { font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.1; margin: 4px 0 0; letter-spacing: -.01em; }
 .screen, .sheet { overflow-wrap: anywhere; } /* a long unbroken name wraps instead of widening the page (WebKit showed it) */
+.chip, .link, .btn, .tag, button.chip, .option b { overflow-wrap: normal; word-break: normal; } /* X2: a button word never splits mid-word ("Camer a"); the button wraps at spaces or goes to the next line instead */
+.section-title .link { white-space: nowrap; flex: none; margin-left: 12px; }
 h2, .h2 { font-family: var(--serif); font-weight: 600; font-size: 1.375rem; margin: 0; letter-spacing: -.005em; }
 h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .sub { color: var(--muted); font-size: 1rem; }
@@ -137,6 +139,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .btn:disabled { opacity: .45; pointer-events: none; }
 .btn.block { width: 100%; }
 .grid2 > .btn { padding: 6px 10px; white-space: normal; line-height: 1.2; min-width: 0; font-size: 0.9375rem; }
+.grid2.scanbtns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
 .btn.secondary { background: var(--sage-soft); color: var(--sage-d); }
 .btn.ghost { background: transparent; color: var(--sage-d); }
 .btn.white { background: #fff; color: var(--sage-d); }

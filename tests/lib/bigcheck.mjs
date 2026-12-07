@@ -7,6 +7,7 @@ export const bigCheck = (p) => p.evaluate(() => {
         const fs = parseFloat(getComputedStyle(el).fontSize); const words = text.split(/\s+/);
         const longest = Math.max(...words.map((w) => w.length));
         if (bb.width < Math.min(longest, 8) * fs * 0.42) bad.push(`"${text.slice(0, 24)}" squeezed to ${Math.round(bb.width)}px`);
+        { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t.length > 3 && !/\s/.test(t)) { const r = document.createRange(); r.selectNodeContents(n); if (new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) bad.push(`"${t.slice(0, 24)}" is split across lines`); } } }
         if (el.scrollWidth > el.clientWidth + 3 && getComputedStyle(el).overflow !== 'visible') bad.push(`"${text.slice(0, 24)}" clipped`);
       }
       for (const h of document.querySelectorAll('.screen h1, .screen h2, .screen h3, .sheet h2, .sheet h3')) {

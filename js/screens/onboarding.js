@@ -190,7 +190,7 @@ export function Onboarding() {
     },
     {
       key: 'equipment', skip: true, valid: f.equipment.length > 0, title: 'What equipment do you have?', sub: 'Choose all that apply.',
-      render: () => html`<div class="grid2">${EQUIP_OPTIONS.map((g) => html`
+      render: () => html`<div class="grid2 scanbtns">${EQUIP_OPTIONS.map((g) => html`
         <button class=${'option' + (f.equipment.includes(g.id) ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0"
           onClick=${() => toggle('equipment', g.id)}>
           <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`,
