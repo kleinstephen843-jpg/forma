@@ -323,6 +323,7 @@ function Summary({ a, units }) {
   const duration = Math.round(((a.endedAt || Date.now()) - a.startedAt) / 1000);
   const exercises = a.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, weight: x.weight === '' ? 0 : +x.weight })) }));
   const totalSets = exercises.reduce((t, e) => t + e.sets.filter((x) => x.done).length, 0);
+  const movesDone = exercises.filter((e) => e.sets.some((x) => x.done)).length;
   const volume = exercises.reduce((t, e) => t + e.sets.filter((x) => x.done).reduce((u, x) => u + x.weight * x.reps, 0), 0);
   const after = personalRecords([{ date: ymd(), exercises }]);
   const prs = Object.values(after).filter((p) => p.weight > 0 && (!before[p.exId] || p.weight > before[p.exId].weight));
@@ -350,7 +351,9 @@ function Summary({ a, units }) {
     <div class="grid3 mt24">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${totalSets}</div><div class="l">Sets</div></div></div>
-      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>
+      ${volume > 0 && Math.round(weightOut(volume, units)) > 0
+        ? html`<div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>`
+        : html`<div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${movesDone}</div><div class="l">${movesDone === 1 ? 'Move' : 'Moves'}</div></div></div>`}
     </div>
     ${prs.length > 0 && html`<div class="card mt12" style="background:var(--gold-soft)">
       <div class="row"><span class="u-fs15">🏆</span><h3 aria-level="2">New personal best${prs.length > 1 ? 's' : ''}!</h3></div>

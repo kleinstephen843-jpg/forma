@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~14:00, improver, EE2d)
+- **EE2d done.** Food rows (one shared row for Search, Recent, Meals, My foods) now read "13 g protein" instead of "13P 2C 15F". The workout summary shows the number of moves ("1 Move" / "3 Moves") when no weight was lifted; "lb lifted" appears only when she lifted something. Looked at light, dark and 160% screenshots. Test `tests/plainwords.mjs`. sw.js v239.
+- Verified: `bash tests/run-fast.sh tests/plainwords.mjs tests/lb4player.mjs tests/b7.mjs` FAST PASS. WebKit and full suite not run.
+- **Next:** EE2b (store screenshots), EE3. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~13:30, improver, EE2c)
 - **EE2c done.** Added 8 beginner moves that need only a wall, chair, towel or mat: Wall, Counter and Knee Push-ups, Chair Dips, Arm Circles, Standing Y Raises, Towel Curls, Prone Y Lifts. Each has steps, tips, easier/harder, gentle version, why line and a cartoon demo (looked at in screenshots; Wall Push-ups sheet seen in light and dark at 390x844). Plans: new or nervous starters get the gentlest move per slot first (Wall Push-ups, not floor Push-ups); wrist/shoulder trouble avoids the new push moves. Size limits raised (see Decisions). README/FEATURES say 79 exercises. sw.js v238.
 - Verified: `bash tests/run-fast.sh tests/beginnerhome.mjs tests/beginnerhomeui.mjs tests/programs.mjs tests/preload.mjs` FAST PASS. WebKit and full suite not run.

@@ -348,7 +348,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
             <b>${r0(f.calories)}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
         ${q && !results.length && html`<${Empty} action="Add it by hand" onAction=${() => setMode('manual')}>No match yet. Try fewer words, or add it yourself.<//>`}
         ${results.map((f) => html`<button class="u-wl list-item" onClick=${() => setPicked(f)}>
-          <div class="grow"><div class="u-fw5">${f.name}${f.mine && html` <span class="tag" style="font-size:0.75rem">My food</span>`}</div><div class="tiny">${f.serving} · ${r0(f.protein)}P ${r0(f.carbs)}C ${r0(f.fat)}F</div></div>
+          <div class="grow"><div class="u-fw5">${f.name}${f.mine && html` <span class="tag" style="font-size:0.75rem">My food</span>`}</div><div class="tiny">${f.serving} · ${r0(f.protein)} g protein</div></div>
           <b>${f.calories}</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
       </div>
       <p class="tiny mt8">Values are typical averages; brands vary.</p>
