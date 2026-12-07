@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~10:50, improver, P7 + BB1-BB3)
+- Phase 37 done, so P7 again: re-score unchanged (8 / 7.5 / 8 / 8 / 9; still no real stranger). Wrote Phase 38 from open Lane A QA rows.
+- **BB1, BB2 done:** Home backup card and Premium price boxes no longer squeeze at 320 px / 160% text; looked at screenshots; `tests/bb.mjs` passes. **BB3 done:** `smoke` failed the same way without my change (About row wait); made steadier, passes. sw.js v227. Full suite not run this run.
+- **Next:** P7 again. Owner items: none.
 ## Run — 2026-12-07 (UTC, improver, AA1 done)
 - **AA1 done: the whole suite passes.** Ran `bash tests/run-all.sh N/12` for N=1..12, three slices at a time (about 4-7 minutes each): 16+16+16+16+16+16+16+16+16+15+15+1 = all test files `ok`, zero FAIL lines. Slicing works better than `run-parts.sh` on this box.
 - No code changes, sw.js unchanged (v224). **Next:** P7 re-score under a new heading. Owner items: none.

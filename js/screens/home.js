@@ -250,9 +250,9 @@ export function Home() {
     </div>
     <${ShowedUp} s=${s} wk=${wk} />
     <${AskCard} />
-    ${needsBackup(s) && html`<div class="u-p14 card peach mt16 row">
+    ${needsBackup(s) && html`<div class="u-p14 card peach mt16 row" style="flex-wrap:wrap">
       <span class="u-fs15">💾</span>
-      <div class="grow"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
+      <div class="grow" style="flex:1 1 9.5rem"><b>Back up your progress</b><div class="tiny">Your data lives only on this phone. A backup file keeps it safe if anything happens.</div></div>
       <button class="btn sm" onClick=${() => nav.go('profile', { open: 'backup' })}>Back up</button>
     </div>`}
   </div>`;

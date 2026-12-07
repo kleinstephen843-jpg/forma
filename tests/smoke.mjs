@@ -130,8 +130,10 @@ async function main() {
   await page.waitForSelector('nav.tabbar');
 
   step('About FORMA trust sheet');
+  await page.waitForTimeout(500);
   await page.evaluate(() => window.unfold.nav.go('profile'));
   await page.waitForTimeout(300);
+  await page.getByRole('button', { name: /^Profile/ }).last().click();
   await page.getByText('Who made it, and how it works').click();
   await page.getByText(/Where your data lives/).waitFor();
   check(await page.getByText(/made for my mom/).count() > 0, 'About sheet tells who made FORMA');
