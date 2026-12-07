@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC ~07:00, improver, Z7 done)
+- **Z7 done.** WebKit installed (`npx playwright install webkit`, `install-deps`). Whole list run in 4 parts: real find, "$65.98" split on a 320 px phone at 160% text in WebKit only; fixed in `js/screens/premiumui.js`, `smallphone` passes in WebKit. `a2` and `askui` failed under load and passed alone. `a3` (0.3 px heading) and `swupdate` (crash) not rechecked alone yet: QA.md X3. sw.js v221. Fast list passed (FAST PASS). Full suite not run this run.
+- **Next:** recheck a3 and swupdate alone in WebKit, then P7 again. Owner items: none.
+
 ## Run — 2026-12-07 (UTC ~06:05, improver, end of run)
 - Z7 not finished: the whole WebKit list is too long for this run. Ran `bigtext2`, `bigtext5`, `sheets160` and the earlier ones in WebKit: all pass. Z7 stays unchecked for the next run.
 - **Full suite not finished** (started 05:57 UTC in the background; about 17 of 170 files done in 6 minutes, so it is far over the 15-minute cap on this machine; the fast list passed twice today). Problems found today are in QA.md rows X1 and X2.
