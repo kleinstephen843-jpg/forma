@@ -5,6 +5,7 @@ Newest run at the top. Each entry: UTC time, task, what changed, how it was chec
 ## 2026-12-07 03:10 UTC - Run summary (scheduled run, started 02:32 UTC)
 - **Finished and pushed:** R13, 8 Mediterranean meals (entry below). The app is at forma-v211 (the owner's side pushed v210 in the same half hour; no clash).
 - **Not done:** no Lane B extras this run. The recipe batch, its video checks and its tests used the time, and I stopped rather than run into the next hour. LB4 (the sheets and the workout player) and LB6 (the slow full suite) are untouched. LB5 is still blocked. R11 still waits for the video check on a normal computer.
+- **One red check that is not from this run:** after the owner's side pushed its Premium list change (U0) in the same half hour, the app-code size check is 597 bytes over its limit (`js/config.js`, Lane A's file). The app works. It is row N6 in `QA.md` for Lane A. I did not touch their file or raise the limit. My own tests passed before that change arrived; after it I re-ran the recipe check and the smoke test, which pass.
 - **Next run:** recipe batches are stopped until Nick answers (see 1 below), so the whole run goes to LB4 (the sheets, then the workout player) and then LB6.
 - **Needs a human:**
   1. NICK: may the recipe text allowance go from 250 KB to 500 KB? It is at 242 KB and R14 does not fit.
