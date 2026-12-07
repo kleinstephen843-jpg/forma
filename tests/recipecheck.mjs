@@ -23,6 +23,12 @@ for (const [id, slot, name, , foods] of IDEAS) {
   // 4. One spelling for one country (the app is written in American English).
   ok(!/colour|flavour|\bgrey|favourite|yoghurt|\bcentre|avocado[^.]{0,40}\bstone/i.test(JSON.stringify(r)), id + ' uses American spellings');
   ok(!/—/.test(JSON.stringify(r)), id + ' has no long dashes (COPY.md)');
+  // 4b. Words an American beginner knows (R11 part 2), and the extra lines are whole sentences.
+  ok(!/baking paper|shop-bought|washing up|shrivelled|oven shelf|stock cube|straight away|the jug\b|keen on/i.test(JSON.stringify(r)), id + ' uses American kitchen words');
+  ok(r.before.length >= 2 && r.swaps.length >= 2 && r.mistakes.every((m) => m.wrong && /[.!]$/.test(m.fix)) && /[.!]$/.test(r.keep), id + ' has full before, swaps, mistakes and keep lines');
+  // 4c. Raw meat or fish in the amounts means the recipe says to wash your hands.
+  const rawMeat = r.amounts.some((a) => /chicken|turkey|beef|pork|salmon|cod\b|tilapia|shrimp|sausage|fish|bacon/i.test(a) && !/cooked|canned|can |deli|rotisserie|leftover|saved|broth|sliced turkey|slices/i.test(a));
+  if (rawMeat) ok(/wash your hands|wash them again/i.test(JSON.stringify(r)), `${id} ${name}: says to wash your hands after raw meat or fish`);
   // 5. Anything called a bowl gets the bowl picture, and a soup gets the soup picture.
   if (/\bbowl\b/i.test(name) && slot !== 'snacks') ok(mealKind({ id, slot }) === 'bowl', `${id} ${name} shows the bowl picture`);
   if (/\bsoup\b/i.test(name) && !/pasta/i.test(name)) ok(mealKind({ id, slot }) === 'soup', `${id} ${name} shows the soup picture`);

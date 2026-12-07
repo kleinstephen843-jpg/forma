@@ -49,11 +49,11 @@ export const RECIPES = {
   l8: { time: '3 min, no cooking', need: ['A few tablespoons of hummus', 'A handful of baby carrots', 'Half a cucumber', '2 string cheeses', '1 small whole wheat pita', 'A plate, a knife'],
     steps: ['Spoon the hummus onto one side of a plate.', 'Slice the cucumber into rounds.', 'Cut the pita into triangles.', 'Arrange the carrots, cucumber, pita and cheese around the hummus and dip as you go.'] },
 
-  d1: { time: '25 min', need: ['1 salmon fillet', '1 sweet potato', '2 cups broccoli pieces', '1 tablespoon olive oil', 'Salt and pepper', 'A baking tray, foil or baking paper, a fork'],
+  d1: { time: '25 min', need: ['1 salmon fillet', '1 sweet potato', '2 cups broccoli pieces', '1 tablespoon olive oil', 'Salt and pepper', 'A baking tray, foil or parchment paper, a fork'],
     steps: ['Turn the oven on to 400°F (200°C).', 'Wash the sweet potato and poke it 5 or 6 times with a fork. Microwave it for 5 minutes to give it a head start.', 'Line the tray with foil. Put the salmon in the middle, skin side down. Put the broccoli around it.', 'Drizzle the oil over the salmon and broccoli. Sprinkle with salt and pepper.', 'Bake for 12 to 15 minutes. The salmon is done when it is pale pink and flakes apart easily with a fork, 145°F (63°C) in the thickest part.', 'Microwave the sweet potato 2 to 3 minutes more, until a fork slides in easily. Cut it open and serve everything together.'],
     tip: 'Use oven mitts, and let the tray cool before washing it.', video: 'easy baked salmon sheet pan for beginners' },
   d2: { time: '30 min', need: ['1 chicken breast', 'Half a cup of dry brown rice (or a microwave pouch)', '2 handfuls of green beans (fresh or frozen)', '1 teaspoon olive oil', 'Salt and pepper', 'A baking dish, a pot with a lid'],
-    steps: ['Turn the oven on to 400°F (200°C).', 'Put the chicken in a baking dish. Rub it with the oil and sprinkle with salt and pepper.', 'Bake for 20 to 25 minutes. Cut into the thickest part: it should be white all the way through with no pink, 165°F (74°C).', 'While it bakes, cook the rice: follow the packet, or microwave a ready pouch for 90 seconds.', 'Put the green beans in a bowl with 2 tablespoons of water, cover with a plate and microwave for 3 minutes.', 'Let the chicken rest for 3 minutes, slice it and serve with the rice and beans.'],
+    steps: ['Turn the oven on to 400°F (200°C).', 'Put the chicken in a baking dish. Rub it with the oil and sprinkle with salt and pepper.', 'Bake for 20 to 25 minutes. Cut into the thickest part: it should be white all the way through with no pink, 165°F (74°C).', 'While it bakes, cook the rice: follow the package, or microwave a ready pouch for 90 seconds.', 'Put the green beans in a bowl with 2 tablespoons of water, cover with a plate and microwave for 3 minutes.', 'Let the chicken rest for 3 minutes, slice it and serve with the rice and beans.'],
     tip: 'Wash your hands and anything the raw chicken touched.', video: 'how to bake chicken breast for beginners' },
   d3: { time: '20 min', need: ['1 turkey burger patty', '2 big handfuls of salad greens', '2 tablespoons vinaigrette dressing', '1 sweet potato', '1 teaspoon oil', 'A pan, a spatula, a fork'],
     steps: ['Wash the sweet potato and poke it 5 or 6 times with a fork. Microwave it for 6 to 8 minutes, until a fork slides in easily.', 'Heat the oil in a pan on medium heat.', 'Add the patty and cook for 5 to 6 minutes. Flip it and cook 5 to 6 minutes more.', 'Cut into the middle: it should be cooked through with no pink, 165°F (74°C).', 'Put the greens on a plate and drizzle with the dressing.', 'Add the burger and the sweet potato, cut open.'],
@@ -128,7 +128,7 @@ export function stepSeconds(step) {
 }
 
 // R10: a shopping list for one recipe, to share or copy. The last "what you need" lines are usually the tools (a pan, a bowl); those are left off.
-const TOOLS = /\b(pan|pot|bowl|tray|knife|spoon|fork|jar|blender|toaster|plate|skillet|mug|grater|board|container|whisk|spatula|strainer|colander|baking paper)\b/i;
+const TOOLS = /\b(pan|pot|bowl|tray|knife|spoon|fork|jar|blender|toaster|plate|skillet|mug|grater|board|container|whisk|spatula|strainer|colander|parchment paper)\b/i;
 /** The foods to buy for a recipe (no tools). Never throws; an unknown meal gives []. */
 export function shoppingItems(meal) {
   const r = meal && RECIPES[meal.id]; if (!r) return [];
