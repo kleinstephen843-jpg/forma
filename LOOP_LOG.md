@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-07 (UTC, improver, P7 + W1 done)
+- Phases 26-33 all checked, so P7 again: re-score unchanged (8 / 7.5 / 8 / 8 / 9; still no real stranger). Wrote Phase 34 (W1-W3).
+- **W1 done.** New `tests/bigtext3.mjs` walks every sign-up step to "Your plan is ready" at 160% and 200% text, light and dark. It found the goal option's emoji box (fixed 44 px) overlapping the words at 200%; now `2.75rem`. Looked at the screenshot after: fine. sw.js v214.
+- **Next:** W2 (small phones), W3 (keyboard open). Owner items: none.
+
 ## Run — 2026-12-07 (UTC, improver, V3 done, V2 blocked)
 - **V3 done.** Full suite in 3 parts at once: part 1 81/81 (942 s), part 2 80/80 (1160 s), part 3 1/1 (452 s). All pass in Chromium. It started before `bigtext2.mjs` was added, which passed on its own.
 - **V2 blocked:** WebKit is not installed in the cloud box (only chromium in /opt/pw-browsers). Needs a computer with WebKit: run `bash tests/run-webkit.sh tests/bigtext.mjs tests/bigtext2.mjs tests/sheets160.mjs`.

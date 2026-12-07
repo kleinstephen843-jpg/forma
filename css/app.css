@@ -198,7 +198,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   box-shadow: var(--shadow); transition: all var(--t-press); margin-bottom: 10px;
 }
 .option.on { border-color: var(--sage); background: #E8F1EC; box-shadow: 0 0 0 2px var(--sage) inset; }
-.option .emoji { font-size: 1.625rem; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--sage-soft); display: grid; place-items: center; flex: none; }
+.option .emoji { font-size: 1.625rem; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-sm); background: var(--sage-soft); display: grid; place-items: center; flex: none; }
 .option .check { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: grid; place-items: center; }
 .option .check svg { opacity: 0; }
 .option.on .check { background: var(--sage); border-color: var(--sage); color: #fff; }
