@@ -7,6 +7,7 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 - Fixed a break I caused in the WK3 run: `js/ui.js` touched `document` at import time, which crashed `tests/recipecheck.mjs` in Node; now guarded.
 - Verified: Chromium fast set pass; **WebKit ALL PASS** (rename, wk3, a11y, starterdays); screenshots of first screen and Home looked at. Full suite in slices: see below. sw v272.
 - **NEEDS MANUAL WORKER REDEPLOY** (server/worker.js texts only; nothing breaks until then, old emails just say FORMA).
+- Full suite slices 1-6 of 12 so far: all pass except `c4` and `emptystates` (both already failing before KK10, logged in QA.md) and `persona23` (flake, passes alone). Slices 7-12 not read this run.
 - Next: KK5 persona walk 36 (personas 36-40 still to write). Owner items: redeploy the worker; rename of the App Store listing / Stripe product label is yours.
 ## Run — 2026-12-08 (UTC ~20:55, improver) — WK3
 - Installed WebKit (ok). No open Lane A QA row except WK3 (handed over from Lane B's note): fixed in `js/ui.js` (sheet returns focus to the last tapped button; Safari never focuses tapped buttons). New `tests/wk3.mjs`. Chromium: wk3, a11y, persona33, whole fast set pass. **WebKit ALL PASS** (wk3, a11y, persona33). `tests/lb9sheets.mjs` (WK2, Lane B's) still fails in WebKit: left for Lane B. sw v271. JS guard in `tests/size.mjs` raised 745 -> 750 KB (the shell was exactly on the line).
