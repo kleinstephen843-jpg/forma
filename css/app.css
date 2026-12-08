@@ -108,13 +108,13 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .card.peach { background: var(--peach-soft); box-shadow: none; }
 .card.flat { box-shadow: none; border: 1px solid var(--line); }
 .hero-card {
-  background: linear-gradient(150deg, #5E8C7B 0%, #3F6B5C 100%);
+  background: linear-gradient(150deg, #4A7A69 0%, #3A6354 100%);
   color: #fff;
   border-radius: var(--radius-lg);
   padding: 20px;
   box-shadow: 0 12px 30px rgba(63, 107, 92, .28);
 }
-.hero-card .sub, .hero-card .small { color: rgba(255, 255, 255, .78); }
+.hero-card .sub, .hero-card .small { color: rgba(255, 255, 255, .92); } /* KK5 p36: the green was lighter and the labels fainter, about 3:1; now above 4.5:1 */
 
 .row { display: flex; align-items: center; gap: 12px; }
 .row.between { justify-content: space-between; }
@@ -593,6 +593,7 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 @media (prefers-contrast: more) {
   :root { --line: #8A847A; --muted: var(--ink-2); --track: #CFC9BF; }
   .card, .input, .chip, .option, .btn.secondary { border: 1.5px solid var(--line); }
+  .hero-card .sub, .hero-card .small { color: #fff; }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root { --line: #8C857A; --muted: var(--ink); --ink-2: var(--ink); --track: #5A544B; }

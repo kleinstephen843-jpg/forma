@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~21:39, improver) — KK5 persona 36
+- Wrote personas 37-40 in ROADMAP.md. **Persona 36** (Increase contrast on): one real problem, the green hero card (Home, Profile) had about 3:1 white labels; darkened and fixed. New `tests/persona36.mjs`; sw v274.
+- Verified: `run-fast` persona36 FAST PASS; **WebKit persona36, homestack, restagree ALL PASS**. Looked at Home (dark) and Profile (light). Full suite not run.
+- Next: persona 37 (one-handed / left-handed), then 38-40, then KK6 P7 after 40. Owner items: none.
+
 ## Run — 2026-12-08 (UTC ~21:38, improver) — open test failures after KK10
 - Fixed the two failures logged after KK10 (c4 was a stale test timing; emptystates was a real day-one Progress gap plus a mid-word badge split). New `tests/progressstep.mjs`; sw v273.
 - Verified: `run-fast` progressstep, progressday1, emptystates FAST PASS; **WebKit progressstep, emptystates, progressday1, c4 ALL PASS** (WebKit installed to /tmp/pwb). Looked at Progress day one at 160%. Full suite not run.
