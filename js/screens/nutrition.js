@@ -73,7 +73,13 @@ export function Nutrition({ params = {} }) {
   });
   const mealColors = { breakfast: '#E2B357', lunch: '#E39A78', dinner: '#4F7F6E', snacks: '#8C86C9' };
 
-  return html`<div class="screen">
+  // One-handed (persona 37): swipe sideways anywhere on the diary to change day, so the arrows at the top are not the only way.
+  const swipe = useRef(null);
+  const onTs = (e) => { const t = e.touches[0]; const sc = e.target.closest && e.target.closest('input,textarea,select,[data-noswipe]'); swipe.current = !sc && t.clientX > 28 && t.clientX < innerWidth - 28 ? { x: t.clientX, y: t.clientY } : null; };
+  const onTe = (e) => { const a = swipe.current; swipe.current = null; if (!a) return; const t = e.changedTouches[0]; const dx = t.clientX - a.x, dy = t.clientY - a.y;
+    if (Math.abs(dx) < 80 || Math.abs(dx) < 2.5 * Math.abs(dy)) return;
+    if (dx > 0) setDate(ymd(addDays(parseYmd(date), -1))); else if (!isToday) setDate(ymd(addDays(parseYmd(date), 1))); };
+  return html`<div class="screen" onTouchStart=${onTs} onTouchEnd=${onTe}>
     <div class="topbar">
       <div><div class="eyebrow">Nutrition</div><h1>Food diary</h1></div>
       <button class="icon-btn soft" aria-label="Scan a meal photo" onClick=${() => setSheet({ kind: 'scan', meal: defaultMeal() })}><${Icon} name="camera" /></button>

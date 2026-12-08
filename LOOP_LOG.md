@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~22:40, improver) — KK5 persona 37
+- **Persona 37** (one-handed): one real problem, day arrows only at the top corners of the Food diary; added sideways swipe to change day (edge-safe, ignores text boxes). New `tests/persona37.mjs`; sw v275. Fewer than three problems found; none invented.
+- Verified: `run-fast` persona37 + kk9 FAST PASS; **WebKit persona37, kk9, persona36 ALL PASS** (WebKit installed to /tmp/pwb this run). Looked at Nutrition and Profile screenshots. Full suite not run.
+- Next: persona 38 (night shifts), then 39, 40, then KK6 P7. Owner items: none.
+
 ## Run — 2026-12-08 (UTC ~21:39, improver) — KK5 persona 36
 - Wrote personas 37-40 in ROADMAP.md. **Persona 36** (Increase contrast on): one real problem, the green hero card (Home, Profile) had about 3:1 white labels; darkened and fixed. New `tests/persona36.mjs`; sw v274.
 - Verified: `run-fast` persona36 FAST PASS; **WebKit persona36, homestack, restagree ALL PASS**. Looked at Home (dark) and Profile (light). Full suite not run.
