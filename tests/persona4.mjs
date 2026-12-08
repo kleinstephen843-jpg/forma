@@ -1,0 +1,20 @@
+// KK5 persona 4 (back after 16 days away): one helper card at a time (Welcome back, not also "Get your 4-week plan"), and no "0 rest days free" penalty line.
+import { chromium, serve, richSeed, openApp, ds, NOW } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const srv = await serve(5641); const b = await chromium.launch(); const errs = [];
+const s = richSeed(); const cut = ds(16);
+s.history = s.history.filter((h) => (h.startedAt || 0) <= NOW.getTime() - 16 * 86400000);
+for (const k of Object.keys(s.diary)) if (k > cut) delete s.diary[k];
+for (const k of Object.keys(s.water)) if (k > cut) delete s.water[k];
+s.activities = []; s.weights = s.weights.filter((w) => w.date <= cut); s.streak = { current: 5, best: 9, lastDay: cut };
+const p = await openApp(b, 5641, s, { errs });
+let t = await p.locator('main, #app').first().innerText();
+ok(/Welcome back/.test(t), 'welcome back shows');
+ok(!/Get your 4-week plan/.test(t), 'plan card waits while welcome back shows');
+ok(!/^0 rest days|0 rest days free/m.test(t), 'no "0 rest days free" line');
+ok(/best is 9/i.test(t), 'her best is kept and shown');
+await p.getByText('Not today').first().tap(); await p.waitForTimeout(400);
+t = await p.locator('main, #app').first().innerText();
+ok(/Get your 4-week plan/.test(t), 'plan card comes back after Not today');
+ok(errs.length === 0, 'zero console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED ' + bad : 'persona4 OK'); process.exit(bad ? 1 : 0);

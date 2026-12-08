@@ -1440,3 +1440,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-08 (UTC ~07:35, improver) — KK5 persona 3
 - **Persona 3 walked** (three weeks in): no real problems found, so no code change and no sw bump; the log says so rather than inventing some. Next persona: 4 (back after 16 days away). Full suite not run this run. WebKit: no change to test. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~08:00, improver) — KK5 persona 4
+- **Persona 4 walked** (back after 16 days away, test clock Thu 3 Dec, all activity 16+ days old): Home looked at in a full-page screenshot. Two real findings, fixed: (1) "Get your 4-week plan" sat above "Welcome back!", two helper cards at once; the plan card now waits while Welcome back shows and returns after "Not today". (2) The "A fresh week" card said "0 rest days free this week", which read like a penalty; the rest-day lines now show only when she has some left. Her best streak (9 days) stays shown, tone was already kind. Fewer than three problems found; none invented. New `tests/persona4.mjs`; `smoke.mjs` dismisses Welcome back like it does the Sunday card. sw v256.
+- Verified: Chromium persona4, a2, welcomeback, preload, smoke pass. **WebKit: persona4 ALL PASS.** Full suite not run this run.
+- Next: KK5 persona 5 (320 px, 200% text, dark), then KK6 (P7 re-score). Owner items: none.

@@ -57,7 +57,7 @@ export function Home() {
   const recapShown = !!recapNow(s);   // on recap mornings the recap is the one helper card
   const fw = !recapShown && !showFirstMeal && !showStarter && (loggedDays(s) > 0 || s.history.length > 0 || s.settings.firstMealHintHidden) ? firstWeek(s) : null;
   const sp = !showFirstMeal && !showStarter && !fw ? sundayPlan(s) : null;
-  const showGetPlan = !showFirstMeal && !showStarter && !fw && !sp && s.profile && !s.plan && !s.settings.planCardHidden;
+  const showGetPlan = !showFirstMeal && !showStarter && !fw && !sp && !welcomeBack(s, { doneToday: doneToday.length > 0 }) && s.profile && !s.plan && !s.settings.planCardHidden;
   const acct = useAccount();
   const showBackup = !acct?.session && !showFirstMeal && !showStarter && !fw && !sp && !showGetPlan && s.profile && !s.settings.accountCardHidden && (loggedDays(s) > 0 || s.history.length > 0);
   const units = s.profile.units;
@@ -279,8 +279,8 @@ function ShowedUp({ s, wk }) {
     <div class="row"><span class="u-fs15" aria-hidden="true">🌿</span>
       <div class="grow"><b>${thisWeek ? `You showed up ${thisWeek} ${thisWeek === 1 ? 'day' : 'days'} this week` : 'A fresh week, whenever you’re ready'}</b>
         <div class="small">A workout, a meal or a glass of water all count.</div></div></div>
-    <div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
-    <div class="small">Rest days never break your weeks in a row.</div>
+    ${passesLeft > 0 && html`<div><div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
+    <div class="small">Rest days never break your weeks in a row.</div></div>`}
   </div>`;
 }
 
