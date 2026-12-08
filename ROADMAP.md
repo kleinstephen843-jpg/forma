@@ -779,10 +779,10 @@ These are the everyday features the top apps have and FORMA lacks. Build each fu
 
 ## Phase 45: WebKit on the newest changes (Lane A; written 2026-12-07 by the seventeenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
 > Lane A only. Up to three tasks per run, in order. Same rules as Phase 27. No open Lane A QA row is left; the next real gains need a real stranger or the Mac. Never idle: when these are done, do P7 again under a new heading.
-- [ ] II1. Run the tests for this week's changes in WebKit (`bash tests/run-webkit.sh beginnerhomeui plainwords streakui storeshots`; install WebKit first if missing) and fix Lane A differences; log any file that cannot run.
+- [x] II1. (done 2026-12-08: all four pass in WebKit) Run the tests for this week's changes in WebKit (`bash tests/run-webkit.sh beginnerhomeui plainwords streakui storeshots`; install WebKit first if missing) and fix Lane A differences; log any file that cannot run.
 - [x] II2. (done 2026-12-08: scores unchanged 8 / 7.5 / 8 / 8 / 9, still no real stranger; `smoke` passes; Phase 46 written) P7 again under a new heading (Phase 46).
 
 ## Phase 46: Waiting for WebKit and a real stranger (Lane A; written 2026-12-08 by the eighteenth P7 re-score, unchanged 8 / 7.5 / 8 / 8 / 9)
 > Lane A only. Same rules as Phase 27. No open Lane A QA row is left and WebKit is still not installed in the cloud job, so only the items below remain. Never idle.
-- [ ] JJ1. Run `bash tests/run-webkit.sh beginnerhomeui plainwords streakui storeshots` as soon as WebKit exists in the box (II1 is the same job); fix Lane A differences.
+- [x] JJ1. (done 2026-12-08: same job as II1; WebKit installs in the cloud box with `PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb npx playwright install webkit` then `npx playwright install-deps webkit`; test files need the `tests/x.mjs` path) Run `bash tests/run-webkit.sh beginnerhomeui plainwords streakui storeshots` as soon as WebKit exists in the box (II1 is the same job); fix Lane A differences.
 - [ ] JJ2. P7 again under a new heading (Phase 47), only if a real stranger's feedback, the Mac, or a new Lane A weakness has appeared; otherwise leave the scores as they are and stop without a log entry.

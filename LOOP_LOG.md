@@ -1408,3 +1408,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-08 (UTC ~00:40, improver) — II2
 - **II2 done:** P7 re-score unchanged, honest (no real stranger, no live AI reading by me): 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. `tests/smoke.mjs` passes. II1 still blocked (no WebKit in the cloud box). Wrote Phase 46 (JJ1 WebKit, JJ2 P7 only when something new appears). Docs only, no sw.js bump. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~03:45, improver, II1/JJ1)
+- WebKit installed in the cloud box (`PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb npx playwright install webkit`, then `npx playwright install-deps webkit`). `PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb bash tests/run-webkit.sh tests/beginnerhomeui.mjs tests/plainwords.mjs tests/streakui.mjs tests/storeshots.mjs`: WEBKIT ALL PASS. No code change, so no sw bump. Note: pass full `tests/x.mjs` paths.
+- Next: JJ2 only if a stranger/Mac/new weakness appears; optionally run the whole suite in WebKit.
+- Owner items: none.
