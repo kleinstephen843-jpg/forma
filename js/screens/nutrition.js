@@ -228,11 +228,11 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
   useIdeas(ideaIds.length > 0);
   const ideas = ideaIds.filter((id) => MEAL_IDEAS.some((m) => m.id === id));
   return html`<div class="card mt12">
-    <div class="row">
+    <div class="row" style="flex-wrap:wrap;row-gap:8px">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
-      <div class="grow" style="flex:1 1 0;min-width:0"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
-      <span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>
-      <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button>
+      <div class="grow" style="flex:1 1 7.5em;min-width:min(7.5em,100%)"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
+      <span class="row" style="flex:none;margin-left:auto;flex-wrap:nowrap"><span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>
+      <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button></span>
     </div>
     ${items.length > 0 && html`<div class="mt8">${items.map((it) => html`
       <button class="u-wl list-item" onClick=${() => onEdit(it)}>
