@@ -1,5 +1,6 @@
 // Gentle re-engagement: if she has been away 4+ days, offer an easy 10-minute restart.
 // Pure functions. Never guilt: no counts of missed days, no streak talk.
+import { avoidSet } from './programs.js';
 import { showedUpDates, ymd, parseYmd, calDays } from './calc.js';
 
 export const AWAY_DAYS = 4;
@@ -22,8 +23,10 @@ export function welcomeBack(state, { now = new Date(), doneToday = false } = {})
 }
 
 /** An easy, no-equipment, floor-and-standing routine of about 10 minutes. */
-export function easyRestartRoutine(uid) {
-  const mk = (exId, sets, reps) => ({ uid: uid(), exId, sets, reps, rest: 30 });
+const SOFT = { 'bird-dog': 'reverse-crunch' };
+export function easyRestartRoutine(uid, profile = {}) {
+  const avoid = avoidSet(profile); // a move that bothers her spot is swapped for a kind one
+  const mk = (exId, sets, reps) => ({ uid: uid(), exId: avoid.has(exId) ? (SOFT[exId] || 'standing-march') : exId, sets, reps, rest: 30 });
   return {
     id: 'restart-easy', name: 'Easy 10-minute restart',
     exercises: [mk('squat', 2, 8), mk('glute-bridge', 2, 10), mk('bird-dog', 2, 6), mk('calf-raise', 2, 10), mk('dead-bug', 2, 6)],

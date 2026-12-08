@@ -1471,3 +1471,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~08:50, improver) — KK5 persona 9
 - Persona 9 (accessibility tree only) walked on all five tabs: names, alt text, headings all fine; fixed the doubled main landmark (inner `<main>` in `js/app.js` is now a div). New `tests/onemain.mjs`. sw v258. Verified: Chromium onemain, b1, b2, lazytabs, restagree, offline, persona4, preload (see FAST result below); **WebKit: onemain and lazytabs ALL PASS.** Full suite not run this run.
 - Next: KK5 persona 10 (wrist injury, "Just my body"), then KK6 P7 re-score. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~10:00, improver) — KK5 persona 10
+- **Persona 10 walked** (wrist injury, "Just my body"): checked the built plan and all 12 library programs for beginner and intermediate, three goals: none hand her a wrist-loading move. One real finding, fixed: the "Easy 10-minute restart" on the Welcome back card always included Bird Dog (a wrist move) whatever she picked; it now swaps in a kind move from her trouble spots (`js/welcomeback.js`, `js/screens/home.js`). Honest: only one problem, nothing invented. New `tests/persona10.mjs`. sw v259.
+- Verified: `run-fast` of welcomeback, persona4, preload, size, library, persona10: FAST PASS. **WebKit (installed with /tmp/pwb): persona4 and welcomeback ALL PASS.** Full suite not run this run.
+- Next: KK6 (P7 re-score after persona 10), then persona 11. Owner items: none.

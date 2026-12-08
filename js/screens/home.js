@@ -138,7 +138,7 @@ export function Home() {
         <div class="row between top"><div><h2 style="color:#fff">Welcome back!</h2>
           <div class="small mt8">Here’s an easy 10-minute workout to restart. No pressure, just a gentle start.</div></div>
           <span style="font-size:2.125rem" aria-hidden="true">🌿</span></div>
-        <button class="btn white block mt16" onClick=${() => startWorkout(easyRestartRoutine(uid))}><${Icon} name="play" size=${18} fill="currentColor" /> Start easy workout</button>
+        <button class="btn white block mt16" onClick=${() => startWorkout(easyRestartRoutine(uid, s.profile))}><${Icon} name="play" size=${18} fill="currentColor" /> Start easy workout</button>
         <button class="btn ghost block mt8" style="min-height:48px;color:#fff" onClick=${() => store.update((d) => { d.settings.welcomeSeen = today; })}>Not today</button>
       </div>`;
     })()}
