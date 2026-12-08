@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC, improver) — KK5 persona 41 (iPad)
+- 0 real problems; app stays a centred phone column on an iPad (owner choice if a wider layout is ever wanted). `tests/persona41.mjs`: Chromium pass, WebKit see below. No app change, no sw bump. Next: persona 42 (a week offline, then back online).
+
 ## Run — 2026-12-08 (UTC, improver) — KK6 P7 re-score after persona 40
 - Honest scores, unchanged: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8** (WebKit now installed here and the new tests pass in it); 4 Looks **8**; 5 First two minutes **9**. Reason: no real stranger, no Mac, no new weakness found (personas 36-40: three had 0 problems, two had one small fix each). No new phase written.
 - Wrote personas 41-45 into KK5 so the walks never run out. Persona 40 test fixed to throttle only in Chromium; WebKit passes. WebKit and Chromium both need their own PLAYWRIGHT_BROWSERS_PATH here (Chromium: /opt/pw-browsers, WebKit: /tmp/pwb).
