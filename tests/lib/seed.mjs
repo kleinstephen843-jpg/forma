@@ -9,7 +9,7 @@ export const ymd = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStar
 export const ds = (n, now = NOW) => ymd(new Date(now.getTime() - n * 86400000));
 export async function serve(port) { const s = spawn(require('./py.cjs').pythonCmd(), ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 800)); return s; }
 const baseProfile = (now) => ({ name: 'Mom', units: 'imperial', sex: 'female', age: 55, heightCm: 165, weightKg: 72, goal: 'maintain', activity: 'light', createdAt: now.getTime() - 42 * 86400000, equipment: ['none'], experience: 'beginner', trouble: ['knees'], workoutDays: [1, 3, 5], minutes: 30, diet: ['No preference'] });
-export function emptySeed(now = NOW) { return { version: 1, profile: baseProfile(now), settings: { onboarded: true, firstMealHintHidden: true, starterHintHidden: true, firstWeekHidden: true, painTipSeen: true } }; }
+export function emptySeed(now = NOW) { return { version: 1, profile: baseProfile(now), settings: { onboarded: true, firstMealHintHidden: true, starterHintHidden: true, firstWeekHidden: true, painTipSeen: true, renameSeen: true } }; }
 export function richSeed(now = NOW) {
   const s = emptySeed(now); const d = (n) => ds(n, now);
   s.routines = [{ id: 'r1', name: 'Easy strength', exercises: [{ uid: 'u1', exId: 'glute-bridge', sets: 2, reps: 10, rest: 30 }, { uid: 'u2', exId: 'plank', sets: 2, reps: 20, rest: 30 }, { uid: 'u3', exId: 'sit-to-stand', sets: 2, reps: 10, rest: 30 }] }];

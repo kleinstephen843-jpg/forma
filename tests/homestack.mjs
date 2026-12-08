@@ -12,7 +12,7 @@ async function open(settings, extra = {}) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   await ctx.clock.setFixedTime(sun);
   await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } },
-    { version: 1, profile: { name: 'Test', sex: 'female', age: 57, heightCm: 163, weightKg: 68, units: 'imperial', goal: 'tone', activity: 'light', equipment: ['none'], workoutDays: [], diet: 'any', trouble: [], minutes: 30, createdAt: sun.getTime() }, settings, ...extra });
+    { version: 1, profile: { name: 'Test', sex: 'female', age: 57, heightCm: 163, weightKg: 68, units: 'imperial', goal: 'tone', activity: 'light', equipment: ['none'], workoutDays: [], diet: 'any', trouble: [], minutes: 30, createdAt: sun.getTime() }, settings: { renameSeen: true, ...settings }, ...extra });
   const p = await ctx.newPage(); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('http://127.0.0.1:5198/'); await p.waitForTimeout(700);
   await p.evaluate(() => document.documentElement.style.setProperty('font-size', '25.6px', 'important')); await p.waitForTimeout(300); return p;
@@ -25,11 +25,11 @@ ok(await helpers(p) === 1, 'one helper on a brand-new Sunday profile, got ' + aw
 ok(await nutTop(p) < 844, 'nutrition card above the fold: ' + await nutTop(p));
 if (OUT) await p.screenshot({ path: path.join(OUT, 'home160-new.png') });
 // first meal hidden: next helper takes over, still one
-p = await open({ starterDefaults: true, starterHintHidden: true, firstMealHintHidden: true });
+p = await open({ starterDefaults: true, starterHintHidden: true, renameSeen: true, firstMealHintHidden: true });
 ok(await helpers(p) === 1, 'one helper after dismissing: ' + await helpers(p));
 ok(await nutTop(p) < 844, 'nutrition above the fold (2): ' + await nutTop(p));
 // everything dismissed except sunday + plan
-p = await open({ starterHintHidden: true, firstMealHintHidden: true, firstWeekHidden: true });
+p = await open({ starterHintHidden: true, renameSeen: true, firstMealHintHidden: true, firstWeekHidden: true });
 ok(await helpers(p) === 1 && await p.locator('#sunday-plan').count() === 1, 'sunday card wins over get-plan');
 if (OUT) await p.screenshot({ path: path.join(OUT, 'home160-sunday.png') });
 ok(!errs.length, 'console errors ' + errs.join('|'));

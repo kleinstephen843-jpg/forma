@@ -22,7 +22,7 @@ const old = JSON.stringify({ version: 1, profile: { name: 'Mom', units: 'imperia
 const r = parseBackup(old); ok(r.state.profile.name === 'Mom' && r.state.weights.length === 1, 'old backup parses');
 let threw = false; try { parseBackup('{"hello":1}'); } catch (e) { threw = /Falwyna backup/.test(e.message); } ok(threw, 'a non-backup file is refused');
 // 3. Existing user: data saved before the rename is all there, one card, shown once.
-const seed = richSeed(); const before = JSON.stringify({ w: seed.weights, h: seed.history, d: seed.diary });
+const seed = richSeed(); delete seed.settings.renameSeen; const before = JSON.stringify({ w: seed.weights, h: seed.history, d: seed.diary });
 const p = await openApp(b, PORT, seed, { errs });
 await p.waitForSelector('nav.tabbar'); await p.evaluate(() => window.unfold.nav.go('home')); await p.waitForTimeout(500);
 const t = await p.locator('.screen').first().innerText();
