@@ -32,5 +32,6 @@ for (const f of ['js/screens/nutrition.js', 'js/screens/fridgeui.js', 'js/screen
   ok(!/from\s+'[^']*data\/recipes(-deep|-more|-med|-week)?\.js'/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' does not pull in the long recipe text up front');
 ok(recipes <= 500 * 1024, 'recipe text under 500 KB (loads on demand since R12; Nick said yes to 500 KB on 2026-12-07)');
 ok(sizes.every(([, s]) => s <= 150 * 1024), 'no single shell file over 150 KB');
-ok(shell.length <= 100, 'no more than 100 files in the shell');
+// 2026-12-08 (owner): 100 to 110 so new recipe files have room; the 150 KB per-file cap above stays.
+ok(shell.length <= 110, 'no more than 110 files in the shell');
 console.log(bad ? 'FAILED' : 'size ok'); process.exit(bad ? 1 : 0);
