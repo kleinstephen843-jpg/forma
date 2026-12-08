@@ -1502,3 +1502,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 15** (second device, signed in): the sign-in sheet on the welcome screen only shows when the live server says accounts are on, and I never call the live worker, so I could not walk it by hand. The fake-worker account tests (`accounts*`, `signin*`) still cover it. No change, no sw bump; said honestly.
 - **KK6 P7 (after persona 15):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: fifteen walks found small things only (all fixed except the 320 px + 160% footer overlap in QA.md), and there is still no real stranger or Mac. Next KK6 after persona 20; personas 16-20 still need writing.
 - Full suite not run this run (the fast lists and WebKit passed for both changes). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~13:30, improver) — KK5 persona 16
+- Phase 26 has nothing left. Ran Lane B's four left-over files (`snacks2`, `snacks`, `mealsearch`, `mealideas`) in WebKit (installed to /tmp/pwb): ALL PASS.
+- Wrote personas 16-20 (metric, reduce motion, erase and restart, update while open, a year of history). **Persona 16 walked** (metric kg/cm): Home, Plan, Nutrition, Progress, Profile show no lb, oz, feet or inches. No problem found; said honestly, no code change, no sw bump. New `tests/persona16.mjs` (checked it is not empty: the same scan finds text with imperial units). Chromium fast PASS; **WebKit persona16 ALL PASS.** Full suite not run.
+- Next: persona 17 (Reduce motion). Owner items: none.
