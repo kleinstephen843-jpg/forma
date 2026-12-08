@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC, improver) — KK6 P7 re-score after persona 40
+- Honest scores, unchanged: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8** (WebKit now installed here and the new tests pass in it); 4 Looks **8**; 5 First two minutes **9**. Reason: no real stranger, no Mac, no new weakness found (personas 36-40: three had 0 problems, two had one small fix each). No new phase written.
+- Wrote personas 41-45 into KK5 so the walks never run out. Persona 40 test fixed to throttle only in Chromium; WebKit passes. WebKit and Chromium both need their own PLAYWRIGHT_BROWSERS_PATH here (Chromium: /opt/pw-browsers, WebKit: /tmp/pwb).
+- Not done this run: the full suite in slices (due once a day; start it next run). Next: persona 41 (iPad). Owner items: NEEDS MANUAL WORKER REDEPLOY from KK11 still stands.
+
 ## Run — 2026-12-08 (UTC, improver) — KK5 persona 40
 - Persona 40 (older iPhone, Low Power Mode, 4x CPU slowdown): 0 real problems; tabs open in 100-215 ms, longest freeze 93 ms. `tests/persona40.mjs` added. Chromium pass; WebKit pass (no throttling there). No app change, no sw bump.
 - Personas 36-40 are now all walked: KK6 (P7 re-score) is due next run per its note; personas 41+ are not written yet.
