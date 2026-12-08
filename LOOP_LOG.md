@@ -1542,3 +1542,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~18:00, improver) — KK5 persona 27
 - Phase 26 has nothing left. **Persona 27** (phone held sideways, 844x390): all five tabs open, no sideways scroll, no console errors, tab bar fully on screen, no cluster of small tap targets; looked at Home and Nutrition. The screen is one centred column with the tab bar covering about a third of the height, which scrolls normally. No problem found; said honestly, nothing invented. New `tests/persona27.mjs`. No app code change, no sw bump.
 - Verified: Chromium pass; WebKit result in the line below. Full suite not run. Next: persona 28 (bold text and Display zoom). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~18:20, improver) — KK5 persona 28
+- **Persona 28** (bold text and Display zoom, simulated as 320x568 with all fonts bold): five tabs, no sideways scroll, no clipped buttons, no errors; looked at Home and Progress. No problem found; said honestly. New `tests/persona28.mjs`. No app code change, no sw bump.
+- Verified: Chromium pass; WebKit ALL PASS. Full suite not run. Next: persona 29 (shared recipe or referral link while signed out). Owner items: none.
