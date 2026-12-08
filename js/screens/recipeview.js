@@ -117,7 +117,7 @@ function RecipeBody({ meal, label, onAdd, onBack, onOpen }) {
       ? html`<video id="recipe-file" class="mt16" style="width:100%;border-radius:14px;background:#000" controls playsinline preload="none" poster=${v.poster || null} src=${v.url} aria-label=${'Video: how to make ' + meal.name}></video>`
       : html`<a class="btn secondary block mt16" id="recipe-video" href=${v.url} target="_blank" rel="noopener" style="min-height:56px;height:auto;white-space:normal;text-align:center"><span style="flex:none;display:inline-flex;margin-right:8px"><${Icon} name="video" size=${20} /></span><span>${v.label}</span></a>
         <p class="tiny center" style="margin-top:6px">${v.note}</p>`}
-    <p class="tiny mt12" id="allergy-note">FORMA does not check recipes for allergies. If you have one, please read every ingredient yourself.</p>
+    <p class="tiny mt12" id="allergy-note">Kindstart does not check recipes for allergies. If you have one, please read every ingredient yourself.</p>
     ${onAdd && html`<button class="btn block mt12" onClick=${onAdd}>Add to ${label}</button>`}
     ${onBack && html`<button class="btn ghost block mt8" onClick=${onBack}>Back to meal ideas</button>`}
   </div>`;
