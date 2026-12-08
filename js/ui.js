@@ -119,10 +119,16 @@ function useBackClose(onClose) {
     };
   }, []);
 }
+/** A sheet just closed: a second quick tap (double-tap) must not land on whatever is under it, such as a tab (persona 33). */
+function tapShield() {
+  const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'tap-shield';
+  d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:transparent'; document.body.appendChild(d); setTimeout(() => d.remove(), 350);
+}
 export function Sheet({ title, onClose, children, full = false, right = null }) {
   useBackClose(onClose);
-  const box = useRef();
+  const box = useRef(); const born = useRef(Date.now());
   useEffect(() => {
+    born.current = Date.now(); // a second quick tap (double-tap) must not land on the backdrop of a sheet that just opened and close it (persona 33)
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e) => e.key === 'Escape' && onClose?.();
@@ -131,11 +137,11 @@ export function Sheet({ title, onClose, children, full = false, right = null }) 
     // Never back to a typing box: that would pop the phone keyboard up again.
     const was = document.activeElement;
     if (!box.current.contains(was)) box.current.focus();
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); if (was?.isConnected && !/INPUT|TEXTAREA/.test(was.tagName)) was.focus(); };
+    return () => { tapShield(); document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); if (was?.isConnected && !/INPUT|TEXTAREA/.test(was.tagName)) was.focus(); };
   }, [title]);
   // A step inside the sheet changed and the focused button went with it: stay in the sheet (QA A7).
   useEffect(() => { if (document.activeElement === document.body) box.current.focus(); });
-  return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && onClose?.()}>
+  return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && Date.now() - born.current > 450 && onClose?.()}>
     <div class=${'sheet' + (full ? ' full' : '')} ref=${box} tabindex="-1" role="dialog" aria-modal="true" aria-label=${title}>
       ${!full && html`<div class="sheet-handle"></div>`}
       ${title && html`<div class="sheet-head">
