@@ -3,14 +3,14 @@
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { WEEK_RECIPES } from '../js/data/recipes-week.js';
 import { IDEAS } from '../js/data/recipes-ideas.js';
-import { buildMealIdeas, filterIdeas } from '../js/mealideas.js';
+import { loadIdeas, buildMealIdeas, filterIdeas } from '../js/mealideas.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const IDS = ['l43', 'l44', 'l45', 'l46', 'd45', 'd46', 'd47', 'd48'];
 const FREE = /^(Salt|Olive oil|Cooking oil|Water)\b/; // the things the roadmap says are not counted
 // Pure checks first.
 ok(IDS.every((id) => WEEK_RECIPES[id]), 'the file holds the 8 five-ingredient meals');
-const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
+await loadIdeas(); const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
 ok(meals.length === 8 && meals.every((m) => m.calories >= 300 && m.calories <= 650 && m.protein >= 20), 'all 8 resolve with sensible numbers: ' + meals.map((m) => `${m.id} ${m.calories}/${m.protein}`).join(', '));
 ok(meals.every((m) => /^5-ingredient /.test(m.name) && /^Five ingredients: /.test(m.hint)), 'every name starts with "5-ingredient" and every line names the five');
 for (const id of IDS) {

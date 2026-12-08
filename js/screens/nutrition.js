@@ -15,8 +15,8 @@ import { clampNum, cleanText, cleanMacros } from '../clean.js';
 import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
-import { buildMealIdeas, filterIdeas, sortForDiet, FILTERS, SLOTS } from '../mealideas.js';
-import { RECIPE_TIME } from '../data/recipes-ideas.js';
+import { buildMealIdeas, loadIdeas, filterIdeas, sortForDiet, FILTERS, SLOTS } from '../mealideas.js';
+import { RECIPE_TIME } from '../data/recipes-tags.js';
 import { RecipeView, MealArt, mealKind, loadRecipes, recipeNeed } from './recipeview.js';
 import { FridgeSheet } from './fridgeui.js';
 import { scanRange } from '../scantrust.js';
@@ -168,7 +168,7 @@ export function Nutrition({ params = {} }) {
     ${sheet?.kind === 'fresh' && html`<${FreshSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'lowsalt' && html`<${FreshSheet} lowSalt=${true} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'ideas' && html`<${IdeasSheet} date=${date} meal=${sheet.meal} target=${t.protein} onClose=${() => setSheet(null)} />`}
-    ${sheet?.kind === 'mealplan' && html`<${MealPlanLazy} ideas=${MEAL_IDEAS} onClose=${() => setSheet(null)} />`}
+    ${sheet?.kind === 'mealplan' && html`<${MealPlanLazy} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'mealideas' && html`<${MealIdeasSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'edit' && html`<${EditItemSheet} date=${date} meal=${sheet.meal} item=${sheet.item} onClose=${() => setSheet(null)} />`}
     ${sheet?.kind === 'savemeal' && html`<${SaveMealSheet} items=${day[sheet.meal]} meal=${sheet.meal} onClose=${() => setSheet(null)} />`}
@@ -224,7 +224,9 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
   const tot = sumItems(items);
   const prevTot = sumItems(prevItems);
   const [recipe, setRecipe] = useState(null);
-  const ideas = [...new Set(items.map((it) => it.ideaId).filter(Boolean))].filter((id) => RECIPE_TIME[id] && MEAL_IDEAS.some((m) => m.id === id));
+  const ideaIds = [...new Set(items.map((it) => it.ideaId).filter(Boolean))].filter((id) => RECIPE_TIME[id]);
+  useIdeas(ideaIds.length > 0);
+  const ideas = ideaIds.filter((id) => MEAL_IDEAS.some((m) => m.id === id));
   return html`<div class="card mt12">
     <div class="row" style="flex-wrap:wrap">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
@@ -372,23 +374,32 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
 // It stays out of the service worker's shell list so the first load stays inside its size budget; once fetched it is kept for offline use.
 let planMod = null;
 const loadPlan = () => (planMod ? Promise.resolve(planMod) : import('./mealplanui.js').then((m) => (planMod = m)));
-function MealPlanLazy({ ideas, onClose }) {
+function MealPlanLazy({ onClose }) {
+  const [ideas, ideasFailed, retryIdeas] = useIdeas(true);
   const [m, setM] = useState(planMod);
   const [err, setErr] = useState(false);
   const [tries, setTries] = useState(0);
   useEffect(() => { if (!m) loadPlan().then((x) => setM(x)).catch(() => setErr(true)); }, [tries]);
-  if (m) return html`<${m.MealPlanSheet} ideas=${ideas} onClose=${onClose} />`;
+  if (m && ideas.length) return html`<${m.MealPlanSheet} ideas=${ideas} onClose=${onClose} />`;
   return html`<${Sheet} title="This week's meals" onClose=${onClose}>
-    ${err ? html`<p class="u-mt0" id="plan-load-err" role="alert">That did not load. Check your connection, then try again.</p>
-        <button class="u-mh48 btn block" onClick=${() => { setErr(false); setTries(tries + 1); }}>Try again</button>`
+    ${err || ideasFailed ? html`<p class="u-mt0" id="plan-load-err" role="alert">That did not load. Check your connection, then try again.</p>
+        <button class="u-mh48 btn block" onClick=${() => { setErr(false); setTries(tries + 1); retryIdeas(); }}>Try again</button>`
       : html`<p class="small u-mt0" role="status">Getting your week ready…</p>`}
   </${Sheet}>`;
 }
 
 // ---------- Meal ideas ----------
-const MEAL_IDEAS = buildMealIdeas(FOODS);
+// The ideas list loads the first time it is needed (KK8). useIdeas() gives [list, failed, tryAgain]; the list is empty until it has arrived.
+let MEAL_IDEAS = [];
+const ensureIdeas = () => loadIdeas().then(() => (MEAL_IDEAS.length ? MEAL_IDEAS : (MEAL_IDEAS = buildMealIdeas(FOODS))));
+function useIdeas(on = true) {
+  const [, bump] = useState(0); const [failed, setFailed] = useState(false); const [tries, setTries] = useState(0);
+  useEffect(() => { if (on && !MEAL_IDEAS.length) ensureIdeas().then(() => bump((n) => n + 1), () => setFailed(true)); }, [on, tries]);
+  return [MEAL_IDEAS, failed, () => { setFailed(false); setTries(tries + 1); }];
+}
 /** "How to make it" for a meal that was saved or logged from a meal idea. */
 function RecipeSheet({ ideaId, onClose }) {
+  useIdeas(true);
   const m = MEAL_IDEAS.find((x) => x.id === ideaId);
   if (!m || !RECIPE_TIME[ideaId]) return null;
   return html`<${Sheet} title=${m.name} onClose=${onClose}><${RecipeView} meal=${m} /></${Sheet}>`;
@@ -400,7 +411,12 @@ function MealIdeasSheet({ date, meal, onClose }) {
   const [fridge, setFridge] = useState(false);
   const [q, setQ] = useState('');
   const [tags, setTags] = useState([]);
+  const [, ideasFailed, retryIdeas] = useIdeas(true);
   useEffect(() => { loadRecipes().then(() => setTags((t) => [...t]), () => {}); }, []);
+  if (!MEAL_IDEAS.length) return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
+    ${ideasFailed ? html`<p class="u-mt0" id="ideas-load-err" role="alert">That did not load. Check your connection, then try again.</p><button class="u-mh48 btn block" onClick=${retryIdeas}>Try again</button>`
+      : html`<p class="small u-mt0" role="status">Getting your meal ideas ready…</p>`}
+  </${Sheet}>`;
   const fit = sortForDiet(filterIdeas(MEAL_IDEAS, { slot, query: q, tags, more: recipeNeed }), s.profile && s.profile.diet); const list = fit.list;
   const label = MEALS.find((x) => x.id === slot).label;
   const toggleTag = (t) => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);

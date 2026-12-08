@@ -1,8 +1,8 @@
 // Ask FORMA (Premium): builds the small, private summary the server needs, and keeps the chat on this phone only.
 import { EXERCISES } from './data/exercises.js';
-import { RECIPE_TIME } from './data/recipes-ideas.js';
+import { RECIPE_TIME } from './data/recipes-tags.js';
 import { PROGRAMS } from './library.js';
-import { buildMealIdeas } from './mealideas.js';
+import { buildMealIdeas, loadIdeas } from './mealideas.js';
 import { FOODS } from './data/foods.js';
 import { dayTotals, addDays, ymd, r0, histDay } from './calc.js';
 
@@ -15,7 +15,9 @@ export const DISCLAIMER = 'This is general guidance, not medical advice. For pai
 export const MAX_Q = 400;
 
 let ideas = null;
-export const recipeIdeas = () => (ideas ||= buildMealIdeas(FOODS).filter((m) => RECIPE_TIME[m.id]));
+/** The meal ideas Ask FORMA can point at. Empty until loadRecipeIdeas() has finished (the list loads on demand). */
+export const recipeIdeas = () => ideas || [];
+export const loadRecipeIdeas = () => loadIdeas().then(() => (ideas ||= buildMealIdeas(FOODS).filter((m) => RECIPE_TIME[m.id])));
 
 const words = (q) => String(q).toLowerCase().match(/[a-z]{3,}/g) || [];
 const STAPLE = ['squat', 'wall-pushup', 'glute-bridge', 'plank', 'bird-dog', 'dead-bug'];

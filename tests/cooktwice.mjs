@@ -1,11 +1,11 @@
 // Phase 23 R10: "Cook once, eat twice" (6 batch dinners, each with a next-day meal from the leftovers) and a shopping list button on every recipe.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { FOODS } from '../js/data/foods.js';
-import { buildMealIdeas, FILTERS } from '../js/mealideas.js';
+import { loadIdeas, buildMealIdeas, FILTERS } from '../js/mealideas.js';
 import { RECIPES, shoppingItems, shoppingText } from '../js/data/recipes.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 // ---- data ----
-const ideas = buildMealIdeas(FOODS); const byId = new Map(ideas.map((m) => [m.id, m]));
+await loadIdeas(); const ideas = buildMealIdeas(FOODS); const byId = new Map(ideas.map((m) => [m.id, m]));
 const twice = ideas.filter((m) => m.tags.includes('twice'));
 ok(FILTERS.some(([id, l]) => id === 'twice' && l === 'Cook once, eat twice'), 'there is a Cook once, eat twice filter');
 ok(twice.length === 12, 'batch meals come in pairs: ' + twice.length);

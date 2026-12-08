@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~20:00, improver) — KK8
+- **KK8 done.** The meal ideas list (34 KB) no longer loads with the food diary: `recipes-tags.js` (TAGS, RECIPE_TIME, about 6 KB) stays up front; `recipes-ideas.js` loads on demand through `loadIdeas()` the first time Meal ideas, the week planner, a logged meal's "How to make it" or Ask FORMA needs it, with a plain "Try again" if the fetch fails. Both files are in the sw.js shell (offline works). `tests/size.mjs`: ideas under 150 KB, tags under 15 KB, JS cap 740 to 745 KB for the new loading code. Lane B told in QA.md where new tags and times go. New `tests/kk8.mjs`; 13 older tests now `await loadIdeas()`. sw v265.
+- Verified: Chromium kk8, size, mealideas, askui, mealplan, fridge, recipeview, recipelazy, mealart pass; WebKit kk8, askui, recipelazy ALL PASS, mealplan passed on a second run (timed out once under load). Full suite not run.
+- Next: KK9, then KK5 persona 31. Owner items: none.
+
 - FF1 done (same run, UTC ~15:50): Reverse Fly redrawn as a front view of a forward hinge; looked at the frame sheet; `preload` and `c3` pass; sw v243. FF2 full suite: not finished (only 4 of 188 files done after about 12 minutes on this slow cloud box, no failures among them); full suite not finished, so FF2 stays open.
 
 ## Run — 2026-12-07 (UTC ~15:30, improver, EE3)

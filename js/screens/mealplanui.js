@@ -4,7 +4,7 @@ import { useStore, store } from '../store.js';
 import { Icon, Sheet, Notice, toast } from '../ui.js';
 import { filterIdeas, SLOTS } from '../mealideas.js';
 import { RecipeView } from './recipeview.js';
-import { RECIPE_TIME } from '../data/recipes-ideas.js';
+import { RECIPE_TIME } from '../data/recipes-tags.js';
 import { PLAN_DAYS, MAX_PER_DAY, dayKey, readPlan, planCount, planAdd, planRemove, planClear, shoppingList, shoppingText } from '../mealplan.js';
 
 const backBtn = (label, onClick) => html`<button class="icon-btn plain" aria-label=${label} onClick=${onClick}><${Icon} name="left" /></button>`;

@@ -2,13 +2,13 @@
 // open full recipes, give oven directions for anyone without an air fryer, and carry a checked video.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { WEEK_RECIPES } from '../js/data/recipes-week.js';
-import { buildMealIdeas, filterIdeas } from '../js/mealideas.js';
+import { loadIdeas, buildMealIdeas, filterIdeas } from '../js/mealideas.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const IDS = ['l39', 'l40', 'l41', 'l42', 'd41', 'd42', 'd43', 'd44'];
 // Pure checks first.
 ok(IDS.every((id) => WEEK_RECIPES[id]), 'the file holds the 8 air fryer meals');
-const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
+await loadIdeas(); const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
 ok(meals.length === 8 && meals.every((m) => m.calories >= 300 && m.calories <= 650 && m.protein >= 25), 'all 8 resolve with sensible numbers: ' + meals.map((m) => `${m.id} ${m.calories}/${m.protein}`).join(', '));
 ok(meals.every((m) => /^Air fryer /.test(m.name)), 'every name starts with "Air fryer"');
 for (const id of IDS) {

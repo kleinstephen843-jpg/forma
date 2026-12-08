@@ -1,7 +1,7 @@
-import { buildMealIdeas, ideasFor, mealTotals, SLOTS, FILTERS, HIDDEN_TAGS, filterIdeas, sortForDiet } from '../js/mealideas.js';
+import { loadIdeas, buildMealIdeas, ideasFor, mealTotals, SLOTS, FILTERS, HIDDEN_TAGS, filterIdeas, sortForDiet } from '../js/mealideas.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
-const all = buildMealIdeas(FOODS);
+await loadIdeas(); const all = buildMealIdeas(FOODS);
 ok(all.length === 142, 'all 142 ideas resolve, got ' + all.length);
 ok(new Set(all.map((m) => m.id)).size === all.length, 'unique ids');
 for (const [slot] of SLOTS) ok(ideasFor(all, slot).length >= 4, 'enough ' + slot);

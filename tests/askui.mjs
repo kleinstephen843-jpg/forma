@@ -59,7 +59,7 @@ ok(await p.locator('.ask-coach').count() === 2 && /emergency/i.test(await p.loca
 // sent text includes a catalog and context
 await p.click('text=Clear this chat'); await p.waitForTimeout(200);
 ok(await p.locator('.ask-starter').count() === 3, 'clear chat works');
-const ctxInfo = await p.evaluate(async () => { const m = await import('/js/coach.js'); const s = JSON.parse(localStorage.getItem('unfold:v1')); return { c: m.buildContext(s, new Date('2026-12-06T12:00:00')), cat: m.pickCatalog('my knee hurts in squats') }; });
+const ctxInfo = await p.evaluate(async () => { const m = await import('/js/coach.js'); await m.loadRecipeIdeas(); const s = JSON.parse(localStorage.getItem('unfold:v1')); return { c: m.buildContext(s, new Date('2026-12-06T12:00:00')), cat: m.pickCatalog('my knee hurts in squats') }; });
 ok(ctxInfo.cat.exercises.length <= 40 && ctxInfo.cat.recipes.length <= 40 && ctxInfo.cat.exercises.some((e) => e.id === 'squat'), 'catalog is small and relevant');
 ok(Array.isArray(ctxInfo.c.recentWorkouts) && Array.isArray(ctxInfo.c.goEasy), 'context shape');
 await M.ctx.close();

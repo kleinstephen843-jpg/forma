@@ -1,6 +1,6 @@
 // Phase 23 R11: every recipe is checked for the things a beginner trips on. Pure test (no browser), so it runs in tests/run-fast.sh every time.
 import { RECIPES } from '../js/data/recipes.js';
-import { IDEAS, RECIPE_TIME } from '../js/data/recipes-ideas.js';
+import { IDEAS } from '../js/data/recipes-ideas.js'; import { RECIPE_TIME } from '../js/data/recipes-tags.js';
 import { FOODS } from '../js/data/foods.js';
 import { mealKind } from '../js/screens/recipeview.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };

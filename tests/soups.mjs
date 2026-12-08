@@ -2,14 +2,14 @@
 // open full recipes that make 4 bowls, say how long each keeps in the fridge and the freezer, and carry a checked video.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { WEEK_RECIPES } from '../js/data/recipes-week.js';
-import { buildMealIdeas, filterIdeas } from '../js/mealideas.js';
+import { loadIdeas, buildMealIdeas, filterIdeas } from '../js/mealideas.js';
 import { mealKind } from '../js/screens/recipeview.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const IDS = ['l35', 'l36', 'l37', 'l38', 'd37', 'd38', 'd39', 'd40'];
 // Pure checks first.
 ok(IDS.every((id) => WEEK_RECIPES[id]), 'the file holds the 8 soups');
-const all = buildMealIdeas(FOODS); const soups = all.filter((m) => IDS.includes(m.id));
+await loadIdeas(); const all = buildMealIdeas(FOODS); const soups = all.filter((m) => IDS.includes(m.id));
 ok(soups.length === 8 && soups.every((m) => m.calories >= 300 && m.calories <= 600 && m.protein >= 19), 'all 8 resolve with sensible numbers for one bowl: ' + soups.map((m) => `${m.id} ${m.calories}/${m.protein}`).join(', '));
 ok(soups.every((m) => mealKind(m) === 'soup'), 'every one gets the soup picture');
 for (const id of IDS) {

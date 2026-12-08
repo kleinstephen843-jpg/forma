@@ -7,7 +7,7 @@ for (const dark of [false, true]) {
   await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(400);
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(400);
   // Save the first idea, then add it to the diary
-  const name = await p.evaluate(async () => { const { buildMealIdeas } = await import('/js/mealideas.js'); const { FOODS } = await import('/js/data/foods.js'); return buildMealIdeas(FOODS).find((m) => m.id === 'b1').name; });
+  const name = await p.evaluate(async () => { const { buildMealIdeas, loadIdeas } = await import('/js/mealideas.js'); await loadIdeas(); const { FOODS } = await import('/js/data/foods.js'); return buildMealIdeas(FOODS).find((m) => m.id === 'b1').name; });
   await p.getByRole('button', { name: 'Save ' + name + ' to saved meals' }).tap();
   await p.getByRole('button', { name: /^Add to/ }).first().tap(); await p.waitForTimeout(500);
   let d = await p.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));

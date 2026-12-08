@@ -4,9 +4,9 @@ import { useStore } from '../store.js';
 import { Icon, Sheet, Notice } from '../ui.js';
 import { isPremium, askForma } from '../premium.js';
 import { byId } from '../data/exercises.js';
-import { RECIPE_TIME } from '../data/recipes-ideas.js';
+import { RECIPE_TIME } from '../data/recipes-tags.js';
 import { programById } from '../library.js';
-import { STARTERS, DISCLAIMER, MAX_Q, pickCatalog, buildContext, loadChat, saveChat, clearChat, recipeIdeas } from '../coach.js';
+import { STARTERS, DISCLAIMER, MAX_Q, pickCatalog, buildContext, loadChat, saveChat, clearChat, recipeIdeas, loadRecipeIdeas } from '../coach.js';
 import { ExerciseSheet } from './workouts.js';
 import { RecipeView } from './recipeview.js';
 import { ProgramsSheet } from './programs.js';
@@ -31,6 +31,9 @@ export function AskSheet({ onClose }) {
   const [err, setErr] = useState(null);
   const [soon, setSoon] = useState(false);
   const [open, setOpen] = useState(null);
+  const [, setIdeasIn] = useState(0);
+  // The meal list loads on demand; chips that point at a recipe appear when it has arrived.
+  useEffect(() => { loadRecipeIdeas().then(() => setIdeasIn(1), () => {}); }, []);
   const end = useRef(null);
   useEffect(() => { end.current?.scrollIntoView?.({ block: 'end' }); }, [chat.length, busy]);
 
@@ -41,6 +44,7 @@ export function AskSheet({ onClose }) {
     const next = [...chat, { role: 'me', text: question }];
     setChat(next); saveChat(next);
     try {
+      await loadRecipeIdeas().catch(() => {});
       const r = await askForma(question, buildContext(s), pickCatalog(question));
       const done = [...next, { role: 'coach', text: r.answer, links: r.links || [], left: r.asksLeftToday }];
       setChat(done); saveChat(done);
@@ -57,6 +61,7 @@ export function AskSheet({ onClose }) {
   if (open?.type === 'exercise') return html`<${ExerciseSheet} ex=${byId[open.id]} readOnly onBack=${() => setOpen(null)} onClose=${onClose} />`;
   if (open?.type === 'recipe') {
     const m = recipeIdeas().find((x) => x.id === open.id);
+    if (!m) return null;
     return html`<${Sheet} title=${m.name} onClose=${onClose}
       right=${html`<button class="icon-btn plain" aria-label="Back to Ask FORMA" onClick=${() => setOpen(null)}><${Icon} name="left" /></button>`}><${RecipeView} meal=${m} /></${Sheet}>`;
   }

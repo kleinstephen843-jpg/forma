@@ -33,7 +33,7 @@ for (const dark of [false, true]) {
   });
   await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(400);
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(400);
-  const nm = await p.evaluate(async () => { const { buildMealIdeas } = await import('/js/mealideas.js'); const { FOODS } = await import('/js/data/foods.js'); return buildMealIdeas(FOODS).find((m) => m.id === 'b2').name; });
+  const nm = await p.evaluate(async () => { const { buildMealIdeas, loadIdeas } = await import('/js/mealideas.js'); await loadIdeas(); const { FOODS } = await import('/js/data/foods.js'); return buildMealIdeas(FOODS).find((m) => m.id === 'b2').name; });
   await p.getByRole('button', { name: 'How to make ' + nm }).tap(); await p.waitForTimeout(400);
   const txt = await p.locator('#recipe-view').evaluate((e) => e.parentElement.innerText);
   for (const s of ['Serves 1 person', 'Before you start', '3 large eggs', 'Common mistakes', 'Heat too high.', 'Easy swaps', 'Keeping leftovers', 'Best eaten right away']) ok(txt.includes(s), `${dark ? 'dark ' : ''}recipe shows: ${s}`);

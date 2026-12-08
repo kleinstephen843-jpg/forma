@@ -1,8 +1,8 @@
 // Phase 24 W7: the matcher (pure).
 import { matchIdeas, groupsOf, GROUPS, wordFor } from '../js/fridge.js';
-import { buildMealIdeas } from '../js/mealideas.js'; import { FOODS } from '../js/data/foods.js';
+import { loadIdeas, buildMealIdeas } from '../js/mealideas.js'; import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
-const ideas = buildMealIdeas(FOODS);
+await loadIdeas(); const ideas = buildMealIdeas(FOODS);
 ok(matchIdeas(ideas, []).length === 0, 'nothing ticked, nothing shown');
 let m = matchIdeas(ideas, ['eggs', 'bread']); ok(m.length === 3 && m[0].all && /eggs/i.test(m[0].meal.name), 'eggs + bread: a full match first: ' + m.map((x) => x.meal.name));
 ok(m.every((x) => x.missing.length <= 2 && x.have.length >= 1), 'at most 2 missing, at least 1 had');

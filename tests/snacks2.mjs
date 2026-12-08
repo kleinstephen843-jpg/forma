@@ -2,14 +2,14 @@
 // open full recipes, say how to tell the eggs are done, and carry a checked video.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { WEEK_RECIPES } from '../js/data/recipes-week.js';
-import { IDEAS, TAGS } from '../js/data/recipes-ideas.js';
-import { buildMealIdeas, filterIdeas } from '../js/mealideas.js';
+import { IDEAS } from '../js/data/recipes-ideas.js'; import { TAGS } from '../js/data/recipes-tags.js';
+import { loadIdeas, buildMealIdeas, filterIdeas } from '../js/mealideas.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const IDS = ['s15', 's16', 's17', 's18', 's19', 's20', 's21', 's22'];
 // Pure checks first.
 ok(IDS.every((id) => WEEK_RECIPES[id]), 'the file holds the 8 snacks');
-const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
+await loadIdeas(); const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
 ok(meals.length === 8 && meals.every((m) => m.slot === 'snacks' && m.calories >= 150 && m.calories <= 330 && m.protein >= 9), 'all 8 are snacks of 150 to 330 calories with at least 9 g protein: ' + meals.map((m) => `${m.id} ${m.calories}/${m.protein}`).join(', '));
 ok(IDEAS.findIndex((i) => i[0] === 's15') === IDEAS.findIndex((i) => i[0] === 's14') + 1, 'they sit right after s14, so snacks stay together');
 for (const id of IDS) {

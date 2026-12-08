@@ -1,13 +1,13 @@
 // Phase 23 R13: the 8 Mediterranean meals (l31-l34, d33-d36) show in Meal ideas with honest numbers and open full recipes with a checked video.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { MED_RECIPES } from '../js/data/recipes-med.js';
-import { buildMealIdeas, filterIdeas } from '../js/mealideas.js';
+import { loadIdeas, buildMealIdeas, filterIdeas } from '../js/mealideas.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const IDS = ['l31', 'l32', 'l33', 'l34', 'd33', 'd34', 'd35', 'd36'];
 // Pure checks first.
 ok(Object.keys(MED_RECIPES).join() === IDS.join(), 'the file holds exactly the 8 meals: ' + Object.keys(MED_RECIPES).join());
-const all = buildMealIdeas(FOODS); const med = all.filter((m) => IDS.includes(m.id));
+await loadIdeas(); const all = buildMealIdeas(FOODS); const med = all.filter((m) => IDS.includes(m.id));
 ok(med.length === 8 && med.every((m) => m.calories >= 300 && m.calories <= 700 && m.protein >= 19), 'all 8 resolve with sensible numbers: ' + med.map((m) => `${m.id} ${m.calories}/${m.protein}`).join(', '));
 for (const id of IDS) { const v = MED_RECIPES[id].video; ok(v && /^[\w-]{11}$/.test(v.id) && v.title && v.channel && v.minutes == null, id + ' has a video id, title and channel and no guessed length'); }
 ok(new Set(IDS.map((id) => MED_RECIPES[id].video.id)).size === 8, 'eight different videos');

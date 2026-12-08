@@ -4,7 +4,7 @@ import { Icon, Sheet, Notice } from '../ui.js';
 import { fridgeCall, fridgePhotoCall } from '../premium.js';
 import { prepareScanPhoto } from '../ai.js';
 import { GROUPS, matchIdeas, wordFor } from '../fridge.js';
-import { RECIPE_TIME } from '../data/recipes-ideas.js';
+import { RECIPE_TIME } from '../data/recipes-tags.js';
 
 export function FridgeSheet({ ideas, onOpen, onClose, onBack }) {
   const [ticked, setTicked] = useState([]);

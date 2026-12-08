@@ -1,9 +1,9 @@
 // LB3: "This week's meals". Pure helpers first, then the sheet in light, dark and 160% text.
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
 import { amountOf, PLAN_DAYS, readPlan, planAdd, planRemove, planClear, planCount, shoppingList, shoppingText, shopName, fmtQty, dayKey, MAX_PER_DAY } from '../js/mealplan.js';
-import { buildMealIdeas } from '../js/mealideas.js'; import { FOODS } from '../js/data/foods.js';
+import { loadIdeas, buildMealIdeas } from '../js/mealideas.js'; import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
-const ideas = buildMealIdeas(FOODS);
+await loadIdeas(); const ideas = buildMealIdeas(FOODS);
 // ---- pure ----
 for (const junk of [undefined, null, {}, { mealPlan: 'x' }, { mealPlan: { days: 5 } }, { mealPlan: { days: { mon: 'd1', tue: [1, null, 'nope', 'd1', 'd1'] } } }]) {
   const p = readPlan(junk, ideas);

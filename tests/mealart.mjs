@@ -8,7 +8,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
   // The picker: all 8 kinds are used by the real meal list, every kind draws something, and it never throws.
   const kinds = await p.evaluate(async () => {
-    const { mealKind, mealKindName, MEAL_KINDS } = await import('./js/screens/recipeview.js'); const { buildMealIdeas } = await import('./js/mealideas.js'); const { FOODS } = await import('./js/data/foods.js');
+    const { mealKind, mealKindName, MEAL_KINDS } = await import('./js/screens/recipeview.js'); const { buildMealIdeas, loadIdeas } = await import('./js/mealideas.js'); await loadIdeas(); const { FOODS } = await import('./js/data/foods.js');
     const all = buildMealIdeas(FOODS); const by = {}; for (const m of all) by[m.id] = mealKind(m);
     return { by, used: [...new Set(Object.values(by))].sort(), all: [...MEAL_KINDS].sort(), odd: [mealKind(null), mealKind({}), mealKind({ slot: 'zzz' })], names: MEAL_KINDS.map(mealKindName) };
   });

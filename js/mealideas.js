@@ -1,6 +1,11 @@
 // Simple meal ideas: about 80 easy, high-protein meals built from foods already in the database.
 // Pure helpers (no UI). Tested in tests/mealideas.mjs.
-import { IDEAS, TAGS } from './data/recipes-ideas.js';
+import { TAGS } from './data/recipes-tags.js';
+
+// The list of ideas (js/data/recipes-ideas.js, about 35 KB) loads the first time something needs it, not with the food diary (KK8).
+let LIST = null; let pending = null;
+export const loadIdeas = () => (pending ||= import('./data/recipes-ideas.js').then((m) => (LIST = m.IDEAS), (e) => { pending = null; throw e; }));
+export const ideasLoaded = () => !!LIST;
 
 // Browse filters for the Meal ideas sheet. quick: ready in 10 minutes or less of work (the first number in the recipe's time);
 // nocook: no stove, oven or microwave; veg: no meat or fish; onepan: all the cooking happens in one pan, pot, tray or bowl
@@ -23,11 +28,12 @@ export function sortForDiet(ideas, diet) {
 export const SLOTS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snacks', 'Snacks']];
 
 // Turn the ideas into meals with real numbers from the food list. Ideas whose foods are missing are dropped.
-export function buildMealIdeas(foods) {
+export function buildMealIdeas(foods, list = LIST) {
+  if (!list) return [];
   const byName = new Map();
   for (const f of foods) if (!byName.has(f.name)) byName.set(f.name, f);
   const out = [];
-  for (const [id, slot, name, hint, parts] of IDEAS) {
+  for (const [id, slot, name, hint, parts] of list) {
     const items = [];
     for (const [fname, qty] of parts) {
       const f = byName.get(fname);
