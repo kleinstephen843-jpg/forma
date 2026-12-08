@@ -1481,3 +1481,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~11:00, improver) — KK5 persona 11
 - **Persona 11 walked** (slow connection that drops while logging, 390 px, Chromium): with the network off the whole time, Nutrition opens, "Add food" search finds and lists foods, and the diary keeps its numbers (all local). Photo scan, label read, barcode and "Describe it" each say plainly that they are offline and offer search or hand entry; the Profile screen and the code box with a reset connection show "Couldn't reach FORMA's server. Check your connection and try again." with no stuck spinner. The only console lines were the browser's own "connection reset" notes for the blocked request. Honest: zero real problems, nothing invented, no code change, no sw bump. WebKit: nothing changed to test. Full suite not run this run.
 - Next: KK5 persona 12 (finished the 4-week plan yesterday). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~11:30, improver) — KK5 persona 12
+- **Persona 12 walked** (finished the 4-week plan yesterday): Home congratulated her but only told her where to go ("Workouts, under Plan"), no button. One real finding, fixed: the finished card now has a 48 px "Make my next 4-week plan" button that opens the plan quiz; a new plan restarts progress from zero (checked in code, `getplan.js`). Other screens fine. New `tests/persona12.mjs`. sw v260.
+- Verified: persona12 and preload pass in Chromium; **WebKit: persona12 ALL PASS.** The wider fast list was still running at the end; not waited on. Full suite not run.
+- Next: KK5 persona 13 is not defined (list ends at 12); KK6 P7 re-score is due after persona 15, so persona list needs extending next run. Owner items: none.

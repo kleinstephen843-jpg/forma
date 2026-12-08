@@ -172,7 +172,8 @@ export function Home() {
       <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
     </div>`}
     ${step?.finished && html`<div class="card tint mt16"><div class="row"><span class="u-fs1875">🌟</span>
-      <div class="grow"><h3 aria-level="2">You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Keep going with your own workouts in Workouts, under Plan.</div></div></div></div>`}
+      <div class="grow"><h3 aria-level="2">You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Ready for more? Make a fresh 4-week plan, or keep going with your own workouts in Workouts.</div></div></div>
+      <button id="next-plan" class="btn block u-mh48 mt12" onClick=${() => setPlanOpen(true)}>Make my next 4-week plan</button></div>`}
 
     <!-- Calories -->
     <button id="home-nutrition" class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
