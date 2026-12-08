@@ -27,7 +27,8 @@ ok(first <= 300 * 1024, 'first-visit JavaScript (the preload list) under 300 KB'
 // The allowance below was raised from 250 KB to 500 KB on 2026-12-07 with Nick's yes (ROADMAP.md, "Owner answers for Lane B"), on the condition
 // that the long recipe text keeps loading only when recipes are opened (the guard just above and tests/recipelazy.mjs hold that).
 const ideasKb = fs.statSync(path.join(ROOT, 'js/data/recipes-ideas.js')).size;
-ok(ideasKb <= 40 * 1024, 'the short meal list that loads with the food diary under 40 KB (now ' + kb(ideasKb) + ' KB)');
+// 2026-12-08 (owner): 40 to 60 KB so Lane B's recipe batches are not blocked (142 ideas at 39.9 KB). Lane A task KK8 moves the ideas list to load on demand; lower this again then.
+ok(ideasKb <= 60 * 1024, 'the short meal list that loads with the food diary under 60 KB (now ' + kb(ideasKb) + ' KB)');
 for (const f of ['js/screens/nutrition.js', 'js/screens/fridgeui.js', 'js/screens/askui.js', 'js/coach.js', 'js/mealideas.js', 'js/screens/home.js', 'js/app.js'])
   ok(!/from\s+'[^']*data\/recipes(-deep|-more|-med|-week)?\.js'/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' does not pull in the long recipe text up front');
 ok(recipes <= 500 * 1024, 'recipe text under 500 KB (loads on demand since R12; Nick said yes to 500 KB on 2026-12-07)');
