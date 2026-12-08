@@ -1477,3 +1477,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: `run-fast` of welcomeback, persona4, preload, size, library, persona10: FAST PASS. **WebKit (installed with /tmp/pwb): persona4 and welcomeback ALL PASS.** Full suite not run this run.
 - Next: KK6 (P7 re-score after persona 10), then persona 11. Owner items: none.
 - **KK6 P7 (after persona 10):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: ten walks found small things only (all fixed), and there is still no real stranger or Mac. Next KK6 after persona 15.
+
+## Run — 2026-12-08 (UTC ~11:00, improver) — KK5 persona 11
+- **Persona 11 walked** (slow connection that drops while logging, 390 px, Chromium): with the network off the whole time, Nutrition opens, "Add food" search finds and lists foods, and the diary keeps its numbers (all local). Photo scan, label read, barcode and "Describe it" each say plainly that they are offline and offer search or hand entry; the Profile screen and the code box with a reset connection show "Couldn't reach FORMA's server. Check your connection and try again." with no stuck spinner. The only console lines were the browser's own "connection reset" notes for the blocked request. Honest: zero real problems, nothing invented, no code change, no sw bump. WebKit: nothing changed to test. Full suite not run this run.
+- Next: KK5 persona 12 (finished the 4-week plan yesterday). Owner items: none.
