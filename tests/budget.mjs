@@ -26,7 +26,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByRole('button', { name: 'Breakfast', exact: true }).tap(); await p.waitForTimeout(200);
   ok(await p.locator('#idea-empty').count() === 1, 'no budget breakfasts yet shows the kind empty card');
   await p.locator('#idea-empty button').tap(); await p.waitForTimeout(200);
-  ok((await cards()).length === 26, 'the empty card button shows all breakfasts again');
+  ok((await cards()).length === 34, 'the empty card button shows all breakfasts again');
   await p.locator('#idea-search').fill('salmon patties'); await p.waitForTimeout(200);
   ids = await cards(); ok(ids.includes('d18'), 'search finds the salmon patties: ' + ids.join());
   await p.getByRole('button', { name: 'How to make Salmon patties with vegetables' }).tap(); await p.waitForTimeout(300);

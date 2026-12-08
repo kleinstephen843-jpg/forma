@@ -26,6 +26,7 @@ export const TAGS = {
   d41: 'onepan df', d42: 'onepan df', d43: 'df fish', d44: 'veg df vegan',
   d45: 'onepan', d46: 'onepan df fish', d47: 'onepan', d48: 'veg',
   b19: 'quick veg onepan', b20: 'veg', b21: 'quick nocook veg', b22: 'veg onepan df', b23: 'veg', b24: 'quick', b25: 'veg onepan', b26: 'veg onepan',
+  b27: 'quick fish', b28: 'quick veg onepan', b29: 'quick veg onepan', b30: 'veg onepan', b31: 'quick nocook veg', b32: 'quick nocook veg', b33: 'quick veg', b34: 'veg onepan',
   s1: 'quick nocook veg df vegan', s2: 'quick nocook veg', s3: 'quick nocook veg', s4: 'veg onepan df', s5: 'quick veg onepan df vegan', s6: 'quick nocook veg',
   s7: 'quick nocook veg', s8: 'quick nocook', s9: 'quick nocook fish', s10: 'veg onepan df vegan', s11: 'quick nocook veg', s12: 'quick nocook veg', s13: 'quick nocook veg', s14: 'quick veg onepan',
   s15: 'nocook veg', s16: 'veg onepan df', s17: 'quick nocook veg', s18: 'quick nocook veg', s19: 'quick nocook', s20: 'quick nocook veg', s21: 'veg onepan', s22: 'quick veg',
@@ -49,5 +50,6 @@ export const RECIPE_TIME = {
   l39: '15 min', l40: '30 min', l41: '20 min', l42: '12 min', d41: '30 min', d42: '25 min', d43: '15 min', d44: '25 min',
   l43: '10 min, no cooking', l44: '10 min', l45: '15 min', l46: '15 min', d45: '25 min', d46: '35 min', d47: '20 min', d48: '15 min',
   b19: '10 min', b20: '45 min (makes breakfast for 4 days)', b21: '5 min tonight, no cooking', b22: '20 min', b23: '15 min', b24: '5 min', b25: '15 min', b26: '12 min',
+  b27: '5 min', b28: '8 min', b29: '10 min', b30: '12 min', b31: '3 min, no cooking', b32: '5 min, no cooking', b33: '5 min', b34: '25 min (8 with ready-cooked quinoa)',
   s15: '15 min, no cooking (makes 12)', s16: '15 min (5 with a ready-boiled egg)', s17: '5 min, no cooking', s18: '3 min, no cooking', s19: '5 min, no cooking', s20: '2 min, no cooking', s21: '25 min', s22: '5 min',
 };

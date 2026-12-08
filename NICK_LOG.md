@@ -2,6 +2,38 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-08 17:38 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one)
+- **Finished and pushed: 8 new breakfasts, and all four screen sweeps re-run.** The app is at forma-v266 and now has 150 meal ideas (34 breakfasts, 46 lunches, 48 dinners, 22 snacks).
+- **Good news: the iPhone engine (WebKit) now installs here.** The download that was refused this morning went through today, so this run tested its own change in WebKit: **WEBKIT ALL PASS**. Nick, nothing to do on the two blocked hosts for now. If it is refused again a later run will say so.
+- **Recipe batches are unblocked for good.** While this run was working, the owner's job finished its task KK8: the meal list now loads only when Meal ideas is opened and may be 150 KB (it is 36 KB). New ideas go in `js/data/recipes-ideas.js` as before; their tags and times now go in `js/data/recipes-tags.js`.
+- **REBASE CONFLICT, RESOLVED AND PUSHED (not aborted).** KK8 rewrote the same meal list file while I was adding to it, so the pull before the push clashed in `js/data/recipes-ideas.js`, `tests/mealideas.mjs` and `QA.md`. The right result was clear from the owner's own note in `QA.md`: I kept the owner's new layout untouched, put my 8 idea lines into it, moved my 8 tags and times into the new tags file, kept both sides' `QA.md` lines, and set the version one higher (v266). Then every test below was run again on the merged result, in Chromium and WebKit, before pushing. Because of this the run went a little past its 45 minutes.
+- **Next run:** sweeps again if the app has changed, then another batch. Snacks (22) are now the smallest group.
+- **Needs a human:** nothing. The owner's session may want to glance at the 8 new videos, since I can confirm they exist but cannot watch them.
+
+## 2026-12-08 17:38 UTC start - LB12: checks re-run, then 8 more breakfasts (b27-b34)
+- **Checks re-run first** (the owner's job changed about 15 app files since the last sweep): `tests/lb9.mjs`, `tests/lb9rows.mjs`, `tests/lb9sheets.mjs` (every tab, sheet and the setup quiz from the smallest phone at the largest text upward) and `tests/a11y.mjs` (screen reader names, labels, focus). All four pass. Nothing has drifted.
+- **Why breakfasts:** the idea was quick ones for busy mornings; six of the eight take 10 minutes or less.
+- **The 8 new breakfasts**, 368 to 486 calories and 23 to 31 g protein:
+  - Smoked salmon bagel with cucumber (5 min)
+  - Pumpkin spice oatmeal with pecans (8 min)
+  - Breakfast tacos with eggs and avocado (10 min)
+  - Mushroom and spinach scramble on toast (12 min)
+  - Peach and granola yogurt cup (3 min, no cooking)
+  - Berry kefir smoothie with oats (5 min, no cooking)
+  - Waffles with peanut butter, banana and yogurt (5 min, frozen waffles in the toaster)
+  - Warm apple cinnamon quinoa (25 min, or 8 with ready-cooked quinoa)
+- **Honest numbers.** Built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card (the quinoa recipe says ⅓ cup yogurt where the card counts ⅜ cup, the nearest spoonable amount).
+- **Every recipe has:** exact amounts, two "Before you start" lines, one action per step, how to tell it is done when something is cooked, a tip, two common mistakes with the fix, three swaps, and how to keep it.
+- **Safety lines:** scrambled eggs cook until no runny egg is left; smoked salmon stays in the fridge, keeps 3 days once opened and is not left out more than 2 hours; reheated leftovers until steaming hot. No health or weight claims (the test also refuses "healthy", "probiotic" and "gut").
+- **Videos:** one real YouTube video per breakfast, found by searching youtube.com and each id confirmed live with YouTube's own oEmbed address today (Blue Peppercorn, The Sweetest Journey, Breakfast For One, Jernej Kitchen, CICOAmedia, Indian Curry Trail, Everyday Food, At Home With Shay). Five first picks were dropped: four did not answer live and one could only be confirmed from an October copy. Lengths could not be confirmed, so no minutes are shown. I could not watch them. Things the owner's session may want to glance at: the waffle video makes waffles from scratch while my recipe uses frozen ones; the kefir video uses blueberries while mine uses a berry mix; the taco video adds guacamole and cheese; three titles are shortened to their main part ("The Perfect Everything Smoked Salmon Bagel", "Blueberry Kefir Smoothie", "How to Make Apple & Cinnamon Quinoa").
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** `js/data/recipes-week.js` (now 109 KB of its 150 KB limit, so the batch after next needs a new recipe file) and the ideas list in `js/data/recipes-ideas.js` with tags and times in `js/data/recipes-tags.js` (7 KB of 15). No new app file and no app code changed. The ideas sit right after b26, so all breakfasts stay together.
+- **Small things to know:** seven are vegetarian (all but the salmon bagel), none is dairy-free, two carry the "No cooking" tag. None has the "Budget" tag.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-week.js`, `js/data/recipes-ideas.js`, `js/data/recipes-tags.js`, `sw.js` (VERSION forma-v266), `tests/breakfasts3.mjs` (new, port 5652), count updates in `tests/mealideas.mjs`, `tests/mealsearch.mjs`, `tests/budget.mjs`, `tests/dietstyle.mjs`, `tests/breakfasts2.mjs`, `README.md`, `FEATURES.md` (142 becomes 150), `QA.md`, `ROADMAP.md` (one line added to LB12).
+- **Checked:** the breakfast list and the quinoa recipe looked at in light mode, dark mode and 160% text at iPhone size. `bash tests/run-fast.sh` with breakfasts3, breakfasts2, mealsearch, budget, dietstyle, recipelazy, mealplan and mealart: all passed except two lines of my own new checks, which I fixed; then `bash tests/run-fast.sh tests/breakfasts3.mjs tests/mealsearch.mjs` printed **FAST PASS** with zero console errors. After the merge with KK8: `bash tests/run-fast.sh` with breakfasts3, mealsearch, kk8 and recipelazy, **FAST PASS**.
+- **WebKit:** `bash tests/run-webkit.sh` on breakfasts3, breakfasts2, mealsearch, budget and dietstyle: **WEBKIT ALL PASS** before the merge; after the merge the same five plus kk8: **WEBKIT ALL PASS**.
+
 ## 2026-12-08 05:38 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one)
 - **Finished and pushed: 8 new snacks, and one small fix the owner's review asked for.** The app is at forma-v253 and now has 142 meal ideas (26 breakfasts, 46 lunches, 48 dinners, 22 snacks).
 - **WEBKIT NOT RUN (iPhone Safari engine).** The owner's new rule says every visible change must also pass in WebKit. I tried the install exactly as the roadmap says and it was refused: `403 request blocked: no rule or allowlist entry allows host "playwright.download.prss.microsoft.com"`. As the rule says for that case, I added a `QA.md` row for Lane A naming the four test files to run. **Nick, to fix this for good:** this project's cloud environment needs two hosts allowed, `cdn.playwright.dev` and `playwright.download.prss.microsoft.com`. Until then every Lane B run has to hand its WebKit check to Lane A.

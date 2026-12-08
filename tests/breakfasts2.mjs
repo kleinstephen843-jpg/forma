@@ -40,7 +40,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(500);
   const cards = () => p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
   await p.getByRole('button', { name: 'Breakfast', exact: true }).tap(); await p.waitForTimeout(200);
-  let ids = await cards(); ok(ids.length === 26 && ids.slice(18, 26).join() === IDS.join(), 'the 8 new breakfasts follow the first 18 in Breakfast: ' + ids.slice(17).join());
+  let ids = await cards(); ok(ids.length === 34 && ids.slice(18, 26).join() === IDS.join(), 'the 8 new breakfasts follow the first 18 in Breakfast: ' + ids.slice(17).join());
   await p.locator('#idea-search').fill('french toast'); await p.waitForTimeout(250);
   ids = await cards(); ok(ids.includes('b26'), 'searching "french toast" finds it: ' + ids.join());
   if (shots) await p.screenshot({ path: `${shots}/bk-cards-${tag}.png` });
