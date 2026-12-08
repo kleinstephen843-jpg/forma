@@ -3,8 +3,7 @@ import { chromium, serve, richSeed, openApp } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
 const srv = await serve(5442); const b = await chromium.launch(); const errs = [];
 const p = await openApp(b, 5442, richSeed(), { errs });
-const cdp = await p.context().newCDPSession(p);
-if (process.env.FORMA_BROWSER !== 'webkit') await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+if (process.env.FORMA_BROWSER !== 'webkit') await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
 await p.evaluate(() => { window.__long = 0; window.__max = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__long++; window.__max = Math.max(window.__max, e.duration); } }).observe({ entryTypes: ['longtask'] }); } catch (e) {} });
 for (const tab of ['Nutrition', 'Workouts', 'Progress', 'Profile', 'Home']) {
   const t0 = Date.now();
