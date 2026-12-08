@@ -1463,3 +1463,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~09:10, improver) — KK5 persona 6 finished
 - Persona 6 Home and Nutrition walked (390 px, text read in full, screenshots taken): no new problems beyond the program gap that KK7 fixed, so no code change, no sw bump, said honestly. WebKit: nothing changed to test. Full suite not run this run.
 - Next: KK5 persona 7 (logs food only). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~08:55, improver) — KK5 personas 7 and 8
+- Walked persona 7 (food only) and 8 (workouts only) on Home and Progress at 390 px with a test clock: read the full text, looked for scolding or wrong numbers, found none; two judgment-call notes in QA.md (plan card for a regular, workout badges for a food-only user) that I did not change since both are optional cards and changing them risks many tests for little gain. No code change, no sw bump. WebKit: nothing changed to test. Full suite not run this run.
+- Next: KK5 persona 9 (VoiceOver / accessibility tree), then KK6 P7 re-score after persona 10. Owner items: none.
