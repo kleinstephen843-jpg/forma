@@ -1486,3 +1486,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 12 walked** (finished the 4-week plan yesterday): Home congratulated her but only told her where to go ("Workouts, under Plan"), no button. One real finding, fixed: the finished card now has a 48 px "Make my next 4-week plan" button that opens the plan quiz; a new plan restarts progress from zero (checked in code, `getplan.js`). Other screens fine. New `tests/persona12.mjs`. sw v260.
 - Verified: persona12 and preload pass in Chromium; **WebKit: persona12 ALL PASS.** The wider fast list was still running at the end; not waited on. Full suite not run.
 - Next: KK5 persona 13 is not defined (list ends at 12); KK6 P7 re-score is due after persona 15, so persona list needs extending next run. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~12:00, improver) — KK5 persona 13 (new phone with a backup file)
+- Phase 26 and KK1-KK4/KK7 are done, so KK5 carried on; the persona list had ended at 12, so I added 13-15 (new phone with a backup, logging across midnight, second device with an account).
+- **Persona 13:** a new phone's first screen had no way to restore a saved backup (only Profile, after skipping setup). Fixed: a 48 px "I have a backup file" button on the welcome screen; it loads the backup code only when tapped (so `tests/preload.mjs` stays exact), keeps Premium state, shows a plain message for a wrong file and leaves "Get started" available. New `tests/restoreob.mjs`. sw v261. Second small finding (320 px + 160% text: footer covers the welcome title until she scrolls) logged in QA.md, not fixed. Fewer than three real problems found; said honestly.
+- Verified: `run-fast` with restoreob and preload FAST PASS; **WebKit: restoreob and preload ALL PASS** (installed to /tmp/pwb). Looked at the screenshot at 390 px and at 320 px with 160% text. Full suite not run this run.
+- Next: KK5 persona 14, then KK6 P7 after persona 15. Owner items: none.

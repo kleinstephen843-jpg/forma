@@ -1,5 +1,5 @@
 // First-run onboarding: a few friendly questions → personalized targets + a starter workout.
-import { html, useState } from '../lib.js';
+import { html, useState, useRef } from '../lib.js';
 import { store, uid } from '../store.js';
 import { Icon, NumInput, Seg } from '../ui.js';
 import { cleanText } from '../clean.js';
@@ -268,6 +268,20 @@ export function Onboarding() {
     finish(pr);
     store.update((x) => { x.settings = { ...(x.settings || {}), starterDefaults: true }; });
   }
+  // New phone: a saved backup file brings everything back from the first screen.
+  const fileRef = useRef();
+  const [restoreErr, setRestoreErr] = useState('');
+  async function restoreFile(e) {
+    const file = e.target.files?.[0]; e.target.value = '';
+    if (!file) return;
+    try {
+      const [{ parseBackup }, { putPhoto }] = await Promise.all([import('../backup.js'), import('../photos.js')]); // only loaded if she taps it
+      const { state, photos } = parseBackup(await file.text());
+      const { premium, pendingClaim } = store.get().settings || {};
+      for (const id in photos) await putPhoto(id, photos[id]);
+      store.replace({ ...state, settings: { ...state.settings, premium, pendingClaim } });
+    } catch { setRestoreErr('That file doesn’t look like a FORMA backup. Pick the .json file you saved, or start fresh below.'); }
+  }
   function finish(over) {
     const profile = over && over.name ? over : profileNow;
     const routine = starterRoutine(profile);
@@ -298,6 +312,9 @@ export function Onboarding() {
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
         ${step === 0 ? 'Get started' : last ? 'Start using FORMA' : 'Continue'} <${Icon} name="right" size=${18} /></button>
       ${step === 0 && html`<button class="btn ghost block mt8" onClick=${skipSetup}>Skip setup, show me around</button>`}
+      ${step === 0 && html`<input ref=${fileRef} type="file" accept="application/json,.json" hidden onChange=${restoreFile} />
+        <button class="btn ghost block mt8" id="ob-restore" onClick=${() => fileRef.current.click()}>I have a backup file</button>
+        ${restoreErr && html`<p class="small" role="alert" style="margin:8px 0 0">${restoreErr}</p>`}`}
       ${step === 0 && accountsOn && html`<button class="btn ghost block mt8" onClick=${() => setSignIn(true)}>I already have an account</button>`}
     </div>
     ${signIn && html`<${SignInSheet} onClose=${() => setSignIn(false)} />`}
