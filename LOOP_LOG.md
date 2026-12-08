@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~20:40, improver) — KK5 persona 35 and KK6
+- **Persona 35** (clock a year ahead): all tabs clean, Home reads "Welcome back", no scolding, no NaN; no problem found, said honestly. New `tests/persona35.mjs`, Chromium and WebKit ALL PASS. No app change, no sw bump.
+- **KK6 P7 (after persona 35):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: WK1 was the only real fix since persona 30 plus two sheet and search fixes; still no real stranger and no Mac.
+- Next: personas 36-40 need writing, then persona 36. Owner items: none.
+
 ## Run — 2026-12-08 (UTC ~20:15, improver) — WK1 and KK5 persona 34
 - **WK1 fixed** (QA row, Lane A, first in line): the empty meal card at 320 px and 130-160% text in WebKit squeezed the heading to 55 px; the row now wraps, with a 7.5em text block and the kcal number and + button kept together on the right. `tests/lb9.mjs` failed before in WebKit and passes now. sw v270.
 - **Persona 34** (rotates the phone with a sheet open): Add food (typed text) and Log weight, portrait to 844x390 and back: nothing lost, Close reachable, sheets scroll, no sideways scroll; looked at the sideways screenshot. No problem found; said honestly, nothing invented. New `tests/persona34.mjs`. No app change for it.
