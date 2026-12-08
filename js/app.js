@@ -43,10 +43,10 @@ function App() {
 
   const Screen = { home: Home, nutrition: Nutrition, workouts: Workouts, progress: Progress, profile: Profile }[route.tab] || Home;
   return html`
-    <main key=${route.tab + JSON.stringify(route.params || {})}>
+    <div key=${route.tab + JSON.stringify(route.params || {})}>
       ${store.restored() && html`<div class="notice info" id="restored-note" role="status" style="margin:0 0 12px;border-radius:14px;align-items:center"><div style="flex:1">Your saved data could not be read, so we put back yesterday’s copy. Your recent entries from today may need adding again.</div><button class="btn ghost" style="min-height:48px" onClick=${() => store.dismissRestored()}>Got it</button></div>`}
       ${store.saveError() && html`<div class="notice err" id="storage-full" role="alert" style="margin:0 0 12px;border-radius:14px"><${Icon} name="alert" size=${18} /><div>Your phone’s storage is full, so recent changes may not be saved. Delete some progress photos or free up space on your phone.</div></div>`}
-      <${Screen} params=${route.params} /></main>
+      <${Screen} params=${route.params} /></div>
     <nav class="tabbar" aria-label="Main">
       ${TABS.map((t) => html`<button class=${'tab' + (route.tab === t.id ? ' on' : '')}
           aria-current=${route.tab === t.id ? 'page' : null} onClick=${() => nav.go(t.id)}>

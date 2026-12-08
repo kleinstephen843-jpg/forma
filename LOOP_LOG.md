@@ -1467,3 +1467,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~08:55, improver) — KK5 personas 7 and 8
 - Walked persona 7 (food only) and 8 (workouts only) on Home and Progress at 390 px with a test clock: read the full text, looked for scolding or wrong numbers, found none; two judgment-call notes in QA.md (plan card for a regular, workout badges for a food-only user) that I did not change since both are optional cards and changing them risks many tests for little gain. No code change, no sw bump. WebKit: nothing changed to test. Full suite not run this run.
 - Next: KK5 persona 9 (VoiceOver / accessibility tree), then KK6 P7 re-score after persona 10. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~08:50, improver) — KK5 persona 9
+- Persona 9 (accessibility tree only) walked on all five tabs: names, alt text, headings all fine; fixed the doubled main landmark (inner `<main>` in `js/app.js` is now a div). New `tests/onemain.mjs`. sw v258. Verified: Chromium onemain, b1, b2, lazytabs, restagree, offline, persona4, preload (see FAST result below); **WebKit: onemain and lazytabs ALL PASS.** Full suite not run this run.
+- Next: KK5 persona 10 (wrist injury, "Just my body"), then KK6 P7 re-score. Owner items: none.
