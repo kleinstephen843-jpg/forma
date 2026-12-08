@@ -1546,3 +1546,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~18:20, improver) — KK5 persona 28
 - **Persona 28** (bold text and Display zoom, simulated as 320x568 with all fonts bold): five tabs, no sideways scroll, no clipped buttons, no errors; looked at Home and Progress. No problem found; said honestly. New `tests/persona28.mjs`. No app code change, no sw bump.
 - Verified: Chromium pass; WebKit ALL PASS. Full suite not run. Next: persona 29 (shared recipe or referral link while signed out). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~18:40, improver) — KK5 persona 29
+- **Persona 29** (shared recipe or friend link while signed out): six odd addresses all open the normal welcome with no errors, no alert, no sideways scroll; looked at the `?code=LAUNCH` one. No problem found; said honestly. The app has no recipe deep links (product note in QA.md, not built). New `tests/persona29.mjs`. No app code change, no sw bump.
+- Verified: Chromium pass; WebKit ALL PASS. Full suite not run. Next: persona 30 (pays nothing for a month then asks what they lose), then KK6 P7. Owner items: none.
