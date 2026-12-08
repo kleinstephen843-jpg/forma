@@ -1,11 +1,17 @@
 // Protein made simple: pure helpers (no UI). Tested in tests/protein.mjs.
 
 // Foods worth suggesting: real protein in a sensible serving, not restaurant plates.
-export function proteinIdeas(foods, group = 'all') {
+const MEAT = /\b(chicken|turkey|beef|steak|pork|ham|bacon|sausage|lamb|salmon|tuna|shrimp|prawn|fish|tilapia|cod|sardines?|anchov\w*|crab|lobster|scallops?|jerky|meatballs?|burger|brisket|sashimi|souvlaki|gyro|duck|venison|bologna|salami|pepperoni)\b/i;
+const FAKE = /plant|beyond|impossible|tofu|tempeh|seitan|veggie|vegetable|meatless/i;
+export const isMeat = (f) => (f.category === 'Meat & fish' || MEAT.test(f.name)) && !FAKE.test(f.name);
+export function proteinIdeas(foods, group = 'all', diet = []) {
+  const styles = [].concat(diet || []); const noMeat = styles.includes('Vegetarian') || styles.includes('Vegan'), noDairy = styles.includes('Vegan');
   const plant = (f) => /tofu|tempeh|seitan|bean|lentil|edamame|chickpea|hummus|plant|beyond|quinoa/i.test(f.name) || f.category === 'Beans, nuts & seeds';
   const shake = (f) => /shake|protein bar|protein powder|protein smoothie/i.test(f.name);
   const list = foods.filter((f) => {
     if (f.category === 'Restaurants' || f.calories > 450) return false;
+    if (group !== 'meat' && noMeat && isMeat(f)) return false;   // a vegetarian is never shown meat in the lists that suggest foods
+    if (noDairy && f.category === 'Dairy & eggs' && !plant(f)) return false;
     const enough = f.protein >= 12 || (f.category === 'Beans, nuts & seeds' && f.protein >= 8);
     if (!enough) return false;
     if (f.category !== 'Beans, nuts & seeds' && (f.protein * 4) / Math.max(1, f.calories) < 0.2) return false;

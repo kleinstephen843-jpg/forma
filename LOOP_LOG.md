@@ -1433,3 +1433,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~07:00, improver) — KK5 persona 1
 - **Persona 1 walked** (woman 55, beginner, sore knees, 150% text, test clock Wed 9 Dec): Home, food search, first workout. One real finding, fixed: knee trouble did not change what the first workout showed; the chair/wall version is now shown right under the move ("Easier on you:") whenever she picked a trouble spot. Everything else fit at big text, so I did not invent more. New `tests/persona1.mjs`. sw v254. Chromium persona1 passes; **WebKit: persona1 ALL PASS**, and the QA-listed Lane B files snacks2, snacks, mealsearch, mealideas **ALL PASS in WebKit**. Full suite not run this run.
 - Next: KK5 persona 2 (vegetarian). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~07:20, improver) — KK5 persona 2
+- **Persona 2 walked** (vegetarian): one real problem, fixed: Protein ideas suggested meat and fish to a vegetarian. Now filtered by eating style (name-based, since food categories mix meat in). Honest: fewer than three problems found; I did not invent more. `tests/persona2.mjs` passes in Chromium; **WebKit: persona2 and protein ALL PASS.** sw v255. Chromium protein, proteinlight pass. Full suite not run this run.
+- Next: KK5 persona 3 (three weeks in). Owner items: none.

@@ -488,7 +488,7 @@ function IdeasSheet({ date, meal, target, onClose }) {
   const [group, setGroup] = useState('all');
   const [picked, setPicked] = useState(null);
   const [m, setM] = useState(meal);
-  const list = proteinIdeas(FOODS, group).slice(0, 40);
+  const list = proteinIdeas(FOODS, group, useStore().profile?.diet).slice(0, 40);
   const label = MEALS.find((x) => x.id === m).label;
   if (picked) {
     return html`<${ServingSheet} food=${picked} meal=${m} onBack=${() => setPicked(null)} onClose=${onClose}
