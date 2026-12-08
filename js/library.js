@@ -1,4 +1,4 @@
-// Program library: eleven friendly multi-week programs built from the same moves as the plan generator.
+// Program library: twelve friendly multi-week programs built from the same moves as the plan generator.
 // Pure functions (no DOM, no storage). buildLibraryProgram(id, profile) returns the same shape as
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
@@ -76,6 +76,13 @@ export const PROGRAMS = [
       ['Legs and core', [L('sit-to-stand', 'squat'), L('glute-bridge', 'pelvic-tilt'), L('dead-bug', 'bird-dog', 'standing-march'), L('cat-cow', 'childs-pose')]],
       ['Posture and core', [L('wall-angels', 'chest-opener', 'band-pull-apart'), L('push', 'chest-opener'), L('superman', 'reverse-fly', 'pelvic-tilt'), L('chest-opener', 'cat-cow')]],
       ['Whole body', [L('squat', 'sit-to-stand'), L('glute-bridge', 'clamshell'), L('standing-march', 'calf-raise'), L('childs-pose', 'cat-cow', 'ankle-circles')]]] },
+  { id: 'dbstrength', emoji: '🏋️', name: 'Dumbbell strength', tag: 'Dumbbells, build muscle', weeks: 8, days: 3, moves: 5, level: 'beginner', maxSets: 4, keepOrder: true,
+    intro: 'Eight weeks of steady strength work with a pair of dumbbells. Three days a week: legs and glutes, push, then pull. Each week asks for a little more, so your muscles have a reason to grow.',
+    note: 'Needs a pair of dumbbells. A sturdy bench or chair helps.',
+    workouts: [
+      ['Legs and glutes', [L('goblet-squat', 'squat'), L('rdl', 'glute-bridge'), L('hip-thrust', 'glute-bridge'), L('step-up', 'lunge'), L('calf-raise', 'plank')]],
+      ['Push', [L('db-chest-press', 'pushup'), L('shoulder-press', 'arnold-press'), L('lateral-raise', 'front-raise'), L('tricep-extension', 'kickback'), L('plank', 'dead-bug')]],
+      ['Pull', [L('db-row', 'band-pull-apart'), L('reverse-fly', 'band-pull-apart'), L('bicep-curl', 'hammer-curl'), L('farmer-carry', 'shrug'), L('dead-bug', 'bird-dog')]]] },
 ];
 
 export const programById = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));
@@ -99,7 +106,7 @@ export function buildLibraryProgram(id, profile = {}) {
   const used = new Set();
   const plan = prog.workouts.map(([name, slots], i) => {
     const picks = [];
-    for (const s of slots) { const mid = pickFor(s, owned, avoid, used, profile.focus, easyStart(profile)); if (mid && !picks.includes(mid)) { picks.push(mid); used.add(mid); } }
+    for (const s of slots) { const mid = pickFor(s, owned, avoid, used, profile.focus, prog.keepOrder ? false : easyStart(profile)); if (mid && !picks.includes(mid)) { picks.push(mid); used.add(mid); } }
     return { name, letter: LETTERS[i], ids: picks.slice(0, prog.moves) };
   });
   const n = prog.weeks;
@@ -126,4 +133,10 @@ export function buildLibraryProgram(id, profile = {}) {
 export function programMinutes(p) {
   const w = p.weeks[0].workouts[0];
   return Math.round(w.exercises.reduce((m, x) => m + x.sets * (x.reps * 3 + x.rest) / 60 + 0.3, 0) + 1);
+}
+
+/** Programs in the order to show them: the dumbbell program goes first for someone who wants muscle and owns dumbbells. */
+export function orderedPrograms(profile = {}) {
+  const first = profile.goal === 'muscle' && (profile.equipment || []).includes('dumbbells');
+  return first ? [...PROGRAMS].sort((a, b) => (b.id === 'dbstrength') - (a.id === 'dbstrength')) : PROGRAMS;
 }

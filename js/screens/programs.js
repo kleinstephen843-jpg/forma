@@ -5,7 +5,7 @@ import { store, uid } from '../store.js';
 import { Icon, Sheet, toast, confetti, Confirm } from '../ui.js';
 import { DOW } from '../calc.js';
 import { EXERCISES } from '../data/exercises.js';
-import { PROGRAMS, buildLibraryProgram, programMinutes } from '../library.js';
+import { PROGRAMS, orderedPrograms, buildLibraryProgram, programMinutes } from '../library.js';
 
 const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
 
@@ -37,7 +37,7 @@ export function ProgramsSheet({ onClose }) {
 
   if (!pick) return html`<${Sheet} title="Programs" onClose=${onClose}>
     <p class="small" style="margin:0 0 12px">Pick one that sounds like you. Each is a gentle, step-by-step program. You can change your mind any time.</p>
-    ${PROGRAMS.map((p) => html`<button class="card mt8" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:72px;display:flex;gap:14px;align-items:center" onClick=${() => setPick(p.id)}>
+    ${orderedPrograms(profile).map((p) => html`<button class="card mt8" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:72px;display:flex;gap:14px;align-items:center" onClick=${() => setPick(p.id)}>
       <span style="font-size:1.9rem">${p.emoji}</span>
       <span class="grow"><b style="font-size:1.0625rem">${p.name}</b>
         <div class="small">${p.weeks} weeks · ${p.days} days a week · ${p.tag}</div></span>

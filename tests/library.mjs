@@ -5,7 +5,7 @@ import { byId, hasEquipment } from '../js/data/exercises.js';
 let bad = 0;
 const t = (ok, m) => { if (!ok) { bad++; console.error('✗', m); } else console.log('✓', m); };
 const all = (p) => p.weeks.flatMap((w) => w.workouts.flatMap((x) => x.exercises));
-t(PROGRAMS.length === 11, 'eleven programs');
+t(PROGRAMS.length === 12, 'twelve programs');
 const kits = [['none'], ['none', 'mat', 'chair'], ['dumbbells', 'bands', 'mat', 'bench', 'chair', 'step']];
 for (const pr of PROGRAMS) for (const eq of kits) {
   const p = buildLibraryProgram(pr.id, { equipment: eq });

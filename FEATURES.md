@@ -49,7 +49,7 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 | Watch a real-person video | Exercise details | Opens a YouTube search for that move. |
 | My workouts | Workouts, My workouts | Her own saved workouts. "New workout" builds one move by move, "Suggest one" makes one for her. |
 | Gentle 10-minute resets | Workouts, My workouts | "Desk reset", "Bedtime wind-down" and "Morning stiffness". Every move has an easier version. |
-| 11 programs | Workouts, Plan, Programs | Step-by-step plans of 4 to 8 weeks: Strong at 50, Kind to your joints, Better balance, Tone at home, Walk + strength, 10-minute days, Stronger back and posture, Desk-worker reset, Pelvic floor and core gently, Seated strength, Short on time. "You can change your mind any time." |
+| 12 programs | Workouts, Plan, Programs | Step-by-step plans of 4 to 8 weeks: Strong at 50, Kind to your joints, Better balance, Tone at home, Walk + strength, 10-minute days, Stronger back and posture, Desk-worker reset, Pelvic floor and core gently, Seated strength, Short on time, Dumbbell strength. "You can change your mind any time." |
 | Plan and calendar | Workouts, Plan | A month calendar with planned and completed days, a weekly routine she can edit, what is coming up, and "Repeat last week's plan". |
 | Posture and pelvic floor | Workouts, Plan | "Short ideas and gentle moves, at your pace." |
 | The workout player | Start any workout | One move at a time in large type, with the cartoon, "Complete set", a rest timer with a soft chime, and what comes next. The screen stays on. |

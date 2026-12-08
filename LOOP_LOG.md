@@ -1454,3 +1454,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~09:00, improver) — KK5 persona 6 (partial)
 - Walked the Workouts tab and tab-by-tab big-text checks for a 40-year-old muscle-goal man: no layout problems. Found a content gap (no muscle-building program), added KK7. Did not finish the Home and food steps; persona 6 stays open. No app code change, so no sw bump. WebKit: nothing changed to test. Full suite not run.
 - Next: finish persona 6, then KK7. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~09:00, improver) — KK7
+- **KK7 done:** new program "Dumbbell strength" (8 weeks, 3 days: legs and glutes, push, pull; only moves already in the library; keeps its dumbbell moves even for a beginner; one more set in the second half). The Programs sheet lists it first when goal is muscle and she owns dumbbells; nothing is hidden for anyone else. Counts updated (12 programs) in README, FEATURES, `tests/library.mjs`. New `tests/kk7.mjs` (program shape, order rules, light and dark at 160% text, zero console errors). Looked at screenshots: clean.
+- Verified: `run-fast` FAST PASS; **WebKit: kk7 and library ALL PASS.** sw v257. Full suite not run this run.
+- Next: KK5 persona 6 Home and food steps, then persona 7. Owner items: none.
