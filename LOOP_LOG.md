@@ -1533,3 +1533,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 25** (shares a phone): read only. One person's data per phone is by design; a second person sees the first one's data. Logged in QA.md as an owner decision (a profile switcher would touch the `unfold:v1` shape, so not built). No code change, no sw bump.
 - **KK6 P7 (after persona 25):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 23-25 found nothing in the code; still no real stranger and no Mac. Personas 26-30 are not written yet.
 - Verified: docs only after the last commit. Full suite not run. Owner items: the shared-phone question in QA.md (optional).
+
+## Run — 2026-12-08 (UTC ~17:00, improver) — KK5 persona 26
+- Phase 26 has nothing left. Wrote personas 27-30. **Persona 26** (odd numbers and very long names already in the data: weights of 0, 9999 and -5 kg, an 8-digit calorie entry, a 100-character name, a 50-character first name): all five tabs open, no errors, no NaN, no sideways scroll; looked at Home and Nutrition. Only rough edges, none reachable by typing: the calorie ring number spills over its circle at 8 digits, and the protein target reads "0 g" when the latest weight is 0 kg. Real inputs are already clamped (`cleanMacros` caps calories at 5000, weight sheet accepts 25-350 kg, names cut at 80), so these need hand-edited or corrupted data; fewer than three real problems, said honestly, no code change, no sw bump. New `tests/persona26.mjs`.
+- Verified: Chromium persona26 passes; WebKit run started (result below if it finished). Full suite not run.
+- Next: persona 27 (landscape). Owner items: none.
