@@ -1405,3 +1405,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-07 (UTC ~23:40, improver) — HH3
 - **HH3 done:** P7 re-score unchanged, honest (still no real stranger, no live AI reading by me): 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. No open Lane A QA row remains. Wrote Phase 45 (II1 WebKit pass on the newest changes, II2 P7). Docs only, no sw.js bump. Next: II1. Owner items: none.
 - **II1 blocked:** WebKit is not installed in this cloud job (`/opt/pw-browsers/webkit-*` missing), so the three tests failed at launch, not in the app. Chromium versions of these tests passed in earlier runs. II1 stays open for a box with WebKit. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~00:40, improver) — II2
+- **II2 done:** P7 re-score unchanged, honest (no real stranger, no live AI reading by me): 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. `tests/smoke.mjs` passes. II1 still blocked (no WebKit in the cloud box). Wrote Phase 46 (JJ1 WebKit, JJ2 P7 only when something new appears). Docs only, no sw.js bump. Owner items: none.
