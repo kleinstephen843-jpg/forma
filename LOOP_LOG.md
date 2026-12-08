@@ -1,5 +1,6 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+KK11 IN PROGRESS 2026-12-08 23:00 UTC
 ## Run — 2026-12-08 (UTC ~22:40, improver) — KK5 persona 37
 - **Persona 37** (one-handed): one real problem, day arrows only at the top corners of the Food diary; added sideways swipe to change day (edge-safe, ignores text boxes). New `tests/persona37.mjs`; sw v275. Fewer than three problems found; none invented.
 - Verified: `run-fast` persona37 + kk9 FAST PASS; **WebKit persona37, kk9, persona36 ALL PASS** (WebKit installed to /tmp/pwb this run). Looked at Nutrition and Profile screenshots. Full suite not run.
