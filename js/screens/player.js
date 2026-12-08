@@ -149,7 +149,7 @@ export function Player() {
 
     <div class="u-f1"></div>
     ${next
-      ? html`<div class="card flat mt16 row"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
+      ? html`<div class="card flat mt16 row" style="flex-wrap:wrap"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
       : html`<div class="card flat mt16 row"><span class="u-fs125">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
     <div class="row mt12 gap8">
       <button class="icon-btn" aria-label="Previous exercise" disabled=${a.idx === 0} style=${a.idx === 0 ? 'opacity:.35' : ''} onClick=${() => go(a.idx - 1)}><${Icon} name="left" /></button>
@@ -368,8 +368,8 @@ function Summary({ a, units }) {
     </div>
     <div class="card mt12" role="group" aria-label="How hard did that feel?">
       <h3 aria-level="2">How hard did that feel?</h3>
-      <div class="u-g8 row mt8">
-        ${[['easy', 'Easy'], ['just-right', 'Just right'], ['tough', 'Tough']].map(([id, label]) => html`<button key=${id} class=${'btn grow ' + (effort === id ? '' : 'secondary')} style="white-space:nowrap;padding-left:6px;padding-right:6px" aria-pressed=${effort === id} onClick=${() => setEffort(effort === id ? null : id)}>${label}</button>`)}
+      <div class="u-g8 row mt8" style="flex-wrap:wrap">
+        ${[['easy', 'Easy'], ['just-right', 'Just right'], ['tough', 'Tough']].map(([id, label]) => html`<button key=${id} class=${'btn grow ' + (effort === id ? '' : 'secondary')} style="white-space:nowrap;padding-left:10px;padding-right:10px;min-width:max-content" aria-pressed=${effort === id} onClick=${() => setEffort(effort === id ? null : id)}>${label}</button>`)}
       </div>
       <p class="tiny mt8">Just for you. It helps pick your next workout.</p>
     </div>

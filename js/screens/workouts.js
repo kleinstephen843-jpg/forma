@@ -162,7 +162,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) 
   return html`<${Sheet} title=${ex.name} onClose=${onClose}
       right=${onBack && html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`}>
     ${hasDemo(ex.id) && html`<div class="mb12" style="margin-bottom:12px"><${ExerciseDemo} exId=${ex.id} key=${ex.id} /></div>`}
-    ${gentleOn && ex.gentle && html`<div class="notice info" id="gentle-box" style="margin:0 0 12px"><${Icon} name="heart" size=${18} /><div><b>Gentle version:</b> ${ex.gentle.how}<div class="small mt8">${ex.gentle.cue}</div></div></div>`}
+    ${gentleOn && ex.gentle && html`<div class="notice info" id="gentle-box" style="margin:0 0 12px"><${Icon} name="heart" size=${18} /><div><b>Sitting or wall version:</b> ${ex.gentle.how}<div class="small mt8">${ex.gentle.cue}</div></div></div>`}
     <div class="card" style="padding:12px;display:flex;gap:14px;align-items:center">
       <div style="width:110px;flex:none;background:var(--art-bg);border-radius:16px;padding:6px">
         <${MiniBody} primary=${ex.primary} secondary=${ex.secondary} /></div>
@@ -188,7 +188,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) 
     ${level === 'beginner' && html`<div class="notice info mt12"><${Icon} name="heart" size=${18} /><div><b>Make it easier:</b> ${ex.easier}</div></div>`}
     ${level === 'advanced' && html`<div class="notice warn mt12"><${Icon} name="flame" size=${18} /><div><b>Make it harder:</b> ${ex.harder}</div></div>`}
 
-    ${!gentleOn && ex.gentle && html`<p class="small"><b>Gentle version:</b> ${ex.gentle.how} <span class="u-ink2">${ex.gentle.cue}</span></p>`}
+    ${!gentleOn && ex.gentle && html`<p class="small"><b>Sitting or wall version:</b> ${ex.gentle.how} <span class="u-ink2">${ex.gentle.cue}</span></p>`}
     <h3 class="mt24" style="margin-bottom:12px">How to do it</h3>
     <ol class="steps">${ex.steps.map((st) => html`<li>${st}</li>`)}</ol>
     <h3 class="u-mb8 mt8">Form tips</h3>

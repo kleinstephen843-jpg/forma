@@ -10,7 +10,7 @@ export const MUSCLES = {
   forearms:   { name: 'Forearms', group: 'arms', about: 'Grip strength and wrist control.' },
   abs:        { name: 'Abs', group: 'core', about: 'The front of your middle.' },
   obliques:   { name: 'Obliques', group: 'core', about: 'Sides of the waist — twisting and side-bending.' },
-  traps:      { name: 'Traps', group: 'back', about: 'Upper back and neck — posture and shrugging.' },
+  traps:      { name: 'Upper back and neck', group: 'back', about: 'Posture and shrugging.' },
   lats:       { name: 'Upper Back', group: 'back', about: 'The muscles that pull, and hold you upright.' },
   lowerback:  { name: 'Lower Back', group: 'back', about: 'The muscles that support your spine.' },
   glutes:     { name: 'Glutes', group: 'glutes', about: 'Hips and seat — the body’s strongest muscles.' },
