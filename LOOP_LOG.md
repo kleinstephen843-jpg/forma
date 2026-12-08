@@ -1513,3 +1513,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 18** (erased all data, starts over): real finding, fixed: "Erase all data" left the Ask FORMA conversation (`forma:ask`, her questions about her body) and the pre-sync spare copy of her whole data (`forma:backup-before-sync`) on the phone. Both are now removed on erase (`js/screens/profile.js`). The account sign-in is left alone on purpose. New `tests/persona18.mjs` (fails without the fix, checked). sw v263.
 - Verified: `run-fast` persona18, preload, size FAST PASS; **WebKit persona18 and preload ALL PASS.** Full suite not run.
 - Next: persona 19 (new version ships while the app is open). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~14:20, improver) — KK5 personas 19 and 20
+- **Persona 19** (new version ships while the app is open): covered by `tests/swupdate.mjs` and `offline.mjs`; no change.
+- **Persona 20** (a year of history: 365 diary days, 150 workouts, 120 weigh-ins): every tab opens in under 3 s, no sideways scroll, no errors. No problem found; said honestly. New `tests/persona20.mjs`. Chromium pass; **WebKit ALL PASS.** No code change, no sw bump. Full suite not run.
+- Next: KK6 P7 re-score after persona 20 (due), then new personas. Owner items: none.
