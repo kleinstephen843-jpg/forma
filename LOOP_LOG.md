@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~21:38, improver) — open test failures after KK10
+- Fixed the two failures logged after KK10 (c4 was a stale test timing; emptystates was a real day-one Progress gap plus a mid-word badge split). New `tests/progressstep.mjs`; sw v273.
+- Verified: `run-fast` progressstep, progressday1, emptystates FAST PASS; **WebKit progressstep, emptystates, progressday1, c4 ALL PASS** (WebKit installed to /tmp/pwb). Looked at Progress day one at 160%. Full suite not run.
+- Persona 36 is not written yet (personas 36-40 need writing first); next run: write 36-40 and walk 36. Owner items: none.
+
 
 ## Run — 2026-12-08 (UTC ~21:30, improver) — KK10 rename FORMA to Falwyna
 - Replaced every readable "FORMA" with "Falwyna" in app text, index/manifest/pages/guides, sw.js comment, server/worker.js texts (emails, errors, SMS, coach prompt), docs, ios, launch/marketing, tests. Kept identifiers (FORMA_KV, FORMA_BROWSER etc.), storage keys, `forma-vNNN` cache prefix, URLs, history logs. App Store name draft "Falwyna: Fitness & Meals" is 24 characters (limit 30); fixed "thousands of foods" to "over 1,000 foods" in launch/APP_STORE.md.

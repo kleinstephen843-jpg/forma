@@ -90,6 +90,7 @@ export function Progress({ params = {} }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
     </div>
 
+    ${s.history.length === 0 && html`<button id="first-step" class="btn block mt12" style="min-height:52px" onClick=${() => nav.go('workouts')}>Start my first workout</button>`}
     ${weeks[7].value > 0 && html`<button class="btn secondary block mt12" style="min-height:52px" onClick=${() => setSheet('weekcard')}>Share my week</button>`}
     ${sheet === 'weekcard' && html`<${WeekCardSheet} s=${s} onClose=${() => setSheet(null)} />`}
 

@@ -1,0 +1,12 @@
+import { chromium, serve, IOS_UA } from './lib/seed.mjs';
+const NOW = new Date(2026, 11, 9, 10);
+const srv = await serve(5598); const b = await chromium.launch();
+const seed = { version: 1, profile: { name: 'Sam', units: 'imperial', sex: 'f', age: 40, heightCm: 165, weightKg: 70, goal: 'maintain', activity: 'light', createdAt: NOW.getTime(), equipment: [] }, settings: { onboarded: true } };
+const ctx = await b.newContext({ viewport:{width:390,height:844}, userAgent: IOS_UA, serviceWorkers:'block'});
+await ctx.clock.setFixedTime(NOW);
+await ctx.addInitScript((o)=>{ if(!sessionStorage.getItem('s')){localStorage.setItem('unfold:v1',JSON.stringify(o));sessionStorage.setItem('s','1');}}, seed);
+const p = await ctx.newPage(); await p.goto('http://127.0.0.1:5598/'); await p.waitForTimeout(700);
+await p.addStyleTag({content:'html{font-size:160%}'});
+await p.evaluate(()=>window.unfold.nav.go('progress')); await p.waitForTimeout(900);
+await p.screenshot({path:'/tmp/dbg1.png'});
+await b.close(); process.exit(0);

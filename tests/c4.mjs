@@ -19,8 +19,8 @@ try {
         if (!hit) fail(`${view} ${x.m} centre is not on any muscle`);
         const sel = await p.$(`.body-svg .muscle[data-muscle="${x.m}"]`); await sel.dispatchEvent('click'); await p.waitForTimeout(250);
         if (!(await p.locator('.sheet').count())) fail(`${view} ${x.m}: sheet did not open`);
-        await p.keyboard.press('Escape'); await p.waitForTimeout(250);
-        if (await p.locator('.sheet').count()) { await p.locator('.sheet .x, .sheet [aria-label="Close"]').first().click().catch(() => {}); await p.waitForTimeout(250); }
+        await p.keyboard.press('Escape'); await p.waitForTimeout(450);
+        if (await p.locator('.sheet').count()) { await p.locator('.sheet .x, .sheet [aria-label="Close"]').first().click().catch(() => {}); await p.waitForTimeout(450); }
       }
     }
     await p.screenshot({ path: `${out}/c4-${dark ? 'dark' : 'light'}.png` });
