@@ -1497,3 +1497,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 14:** with the app left open from 11:50 pm to 12:10 am, the new day counted (chip 2 days, empty diary), but the line under the chip still said "Day 1 of your streak" from the night before. Fixed: the streak chip now picks up the new day's moment when the streak changes ("Day 2. Nice to see you again."). New `tests/midnightstreak.mjs`. sw v262. One real problem; said honestly.
 - Verified: `run-fast` (midnightstreak, streakui, streak, preload) FAST PASS; **WebKit: midnightstreak and streakui ALL PASS.** Full suite not run this run.
 - Next: KK5 persona 15, then KK6 P7 re-score. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~12:45, improver) — KK5 persona 15 and KK6
+- **Persona 15** (second device, signed in): the sign-in sheet on the welcome screen only shows when the live server says accounts are on, and I never call the live worker, so I could not walk it by hand. The fake-worker account tests (`accounts*`, `signin*`) still cover it. No change, no sw bump; said honestly.
+- **KK6 P7 (after persona 15):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: fifteen walks found small things only (all fixed except the 320 px + 160% footer overlap in QA.md), and there is still no real stranger or Mac. Next KK6 after persona 20; personas 16-20 still need writing.
+- Full suite not run this run (the fast lists and WebKit passed for both changes). Owner items: none.
