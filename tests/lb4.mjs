@@ -6,7 +6,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } }
 const srv = await serve(5492); const b = await chromium.launch(); const errs = [];
 const shots = process.env.SHOTS;
 for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
-  const seed = emptySeed(); seed.profile.days = [];
+  const seed = emptySeed(); seed.profile.days = []; seed.diary = { [new Date(2026, 11, 3).toISOString().slice(0, 10)]: { breakfast: [{ id: 'f1', name: 'Oatmeal', serving: '1 cup', qty: 1, calories: 160, protein: 6, carbs: 28, fat: 3 }], lunch: [], dinner: [], snacks: [] } };
   const p = await openApp(b, 5492, seed, { errs, dark });
   if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
   const wk = await p.locator('#week-count').innerText();

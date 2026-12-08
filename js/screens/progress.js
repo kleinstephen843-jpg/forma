@@ -8,7 +8,7 @@ import { LineChart, BarChart, bigText } from '../charts.js';
 import {
   ymd, parseYmd, addDays, histDay, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
-  strengthHighlights, photoPair, sinceStarted, bestWeek,
+  strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg,
 } from '../calc.js';
 import { goalSentence, validGoalKg } from '../goalweight.js';
 // LB4 W9: the range buttons say "1 month", not "1M". The short form is kept only where the words cannot fit (very large text, or a narrow phone with large text).
@@ -44,6 +44,7 @@ export function Progress({ params = {} }) {
   const wShown = weights.filter((w) => w.date >= cutoff);
   const goalOn = validGoalKg(s.profile?.goalKg);
   const first = weights[0], last = weights[weights.length - 1];
+  const starterW = !!(s.settings.starterDefaults && weights.length === 1 && Math.abs(last.kg - lbToKg(150)) < 0.05);
   const change = first && last ? weightOut(last.kg, units) - weightOut(first.kg, units) : 0;
 
   // consistency: last 8 weeks
@@ -64,6 +65,10 @@ export function Progress({ params = {} }) {
   const avgProt = logged.length ? Math.round(prot.filter((p, i) => cal[i].value > 0).reduce((a, b) => a + b.value, 0) / logged.length) : 0;
 
   const earned = memoFor(s, 'earned', () => earnedMilestones(s));
+  const [allBadges_, setAllBadges] = useState(false);
+  const allBadges = milestonesFor(s);
+  const nextStreak = allBadges.find((m) => m.id.startsWith('streak-') && !earned.has(m.id));
+  const shownBadges = allBadges_ ? allBadges : allBadges.filter((m) => !m.id.startsWith('streak-') || earned.has(m.id) || m === nextStreak);
   const seen = s.settings.badgesSeen || [];
   const fresh = milestonesFor(s).filter((m) => earned.has(m.id) && !seen.includes(m.id));
   useEffect(() => {
@@ -85,14 +90,15 @@ export function Progress({ params = {} }) {
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
     </div>
 
-    <button class="btn secondary block mt12" style="min-height:52px" onClick=${() => setSheet('weekcard')}>Share my week</button>
+    ${weeks[7].value > 0 && html`<button class="btn secondary block mt12" style="min-height:52px" onClick=${() => setSheet('weekcard')}>Share my week</button>`}
     ${sheet === 'weekcard' && html`<${WeekCardSheet} s=${s} onClose=${() => setSheet(null)} />`}
 
     <!-- Badges -->
     <div class="section-title"><h2>Your badges</h2><span class="tiny">${earned.size} of ${milestonesFor(s).length}</span></div>
-    <div class="badges">
-      ${milestonesFor(s).map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
+    <div class="badges" id="badge-grid">
+      ${shownBadges.map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
     </div>
+    ${shownBadges.length < allBadges.length && html`<button class="u-mh48 link" id="badges-all" onClick=${() => setAllBadges(true)}>See all badges</button>`}
 
     <${SinceStarted} units=${units} />
     <${HowFar} units=${units} />
@@ -102,7 +108,7 @@ export function Progress({ params = {} }) {
     <div class="card">
       <div class="row between u-wrap">
         <div><div class="big-num">${last ? weightOut(last.kg, units) : '—'}<span class="small"> ${wUnit(units)}</span></div>
-          <div class="tiny mt8">${last ? `Last logged ${fmtDate(last.date)}` : 'No entries yet'}</div></div>
+          <div class="tiny mt8">${starterW ? 'Starter number. Log your real weight when you like.' : last ? `Last logged ${fmtDate(last.date)}` : 'No entries yet'}</div></div>
         ${weights.length > 1 && html`<span class=${'tag ' + (change <= 0 ? '' : 'peach')}>${change > 0 ? '+' : ''}${round1(change)} ${wUnit(units)} since ${fmtShort(first.date)}</span>`}
       </div>
       <div class="mt12"><${Seg} value=${range} onChange=${setRange} options=${rangeOptions()} /></div>
@@ -120,7 +126,7 @@ export function Progress({ params = {} }) {
     <!-- Consistency -->
     <div class="section-title"><h2>Workout consistency</h2><span class="small">per week</span></div>
     <div class="card">
-      <${BarChart} unit=" workouts" bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />
+      ${weeks.some((w) => w.value > 0) ? html`<${BarChart} unit=" workouts" bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}
       <p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `The dashed line is your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts, under Plan, to see your target.'}</p>
     </div>
 
@@ -131,12 +137,12 @@ export function Progress({ params = {} }) {
     <div class="card">
       <div class="row between"><div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
         <span class="tag gray">${logged.length} days logged</span></div>
-      <div class="mt12"><${BarChart} unit=" kcal" bars=${cal} target=${t.calories} /></div>
+      <div class="mt12">${logged.length ? html`<${BarChart} unit=" kcal" bars=${cal} target=${t.calories} />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>
     </div>
     <div class="section-title"><h2>Protein</h2><span class="small">last 14 days</span></div>
     <div class="card">
       <div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
-      <div class="mt12"><${BarChart} unit=" g" bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" /></div>
+      <div class="mt12">${logged.length ? html`<${BarChart} unit=" g" bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>
     </div>
 
     <!-- PRs -->

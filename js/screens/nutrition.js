@@ -159,7 +159,7 @@ export function Nutrition({ params = {} }) {
     })}
 
     <div class="section-title"><h2>Last 7 days</h2><span class="small">The dashed line is your daily target</span></div>
-    <div class="card"><${BarChart} unit=" kcal" bars=${week} target=${t.calories} /></div>
+    <div class="card">${week.some((w) => w.value > 0) ? html`<${BarChart} unit=" kcal" bars=${week} target=${t.calories} />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>
 
     ${sheet?.kind === 'add' && html`<${AddFoodSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onScan=${(mode) => setSheet({ kind: 'scan', meal: sheet.meal, mode: mode === 'text' ? 'text' : 'photo' })} />`}
