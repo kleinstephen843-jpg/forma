@@ -303,7 +303,7 @@ async function main() {
   await page2.waitForSelector('text=Week 1 ·');
   check(await page2.isVisible('text=Workout 1 of'), 'home shows next plan workout (1)');
   await page2.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/home-planstep.png' : '/tmp/home-planstep.png' });
-  await page2.getByRole('button', { name: /Start workout/ }).first().click();
+  await page2.getByRole('button', { name: /Start workout|Start it today instead/ }).first().click();
   await page2.waitForSelector('.player');
   await page2.getByRole('button', { name: 'Skip warm-up' }).last().click();
   await page2.evaluate(() => window.unfold.store.update((s) => { s.active.exercises = s.active.exercises.slice(0, 1); s.active.exercises[0].sets = s.active.exercises[0].sets.slice(0, 1); s.active.idx = 0; }));

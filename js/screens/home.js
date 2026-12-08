@@ -169,7 +169,7 @@ export function Home() {
         <div class="small mt8">${step.item.workout.exercises.length} exercises · about ${estMinutes({ exercises: step.item.workout.exercises })} min</div></div>
         <span style="font-size:2.125rem">🗓️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
-      <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
+      <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
     </div>`}
     ${step?.finished && html`<div class="card tint mt16"><div class="row"><span class="u-fs1875">🌟</span>
       <div class="grow"><h3 aria-level="2">You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Keep going with your own workouts in Workouts, under Plan.</div></div></div></div>`}
@@ -225,7 +225,7 @@ export function Home() {
             <button class="btn white block mt16" onClick=${() => startWorkout(routine)}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
           </div>`
         : html`<div class="card"><div class="row"><span class="u-fs1875">🌿</span>
-            <div class="grow"><h3>Rest day</h3><div class="small">Nothing scheduled. A walk or stretch is always a good idea.</div></div></div>
+            <div class="grow"><h3>Rest day</h3><div class="small" id="rest-note">${step && !step.finished && !doneToday.length ? 'Today is a rest day. Your next workout is at the top of this page for when you feel ready. A walk or stretch is always a good idea.' : 'Nothing scheduled. A walk or stretch is always a good idea.'}</div></div></div>
             <button class="btn block mt16" id="rest-stretch" onClick=${() => startWorkout(restDayStretchRoutine(uid), { noWarmup: true })}><${Icon} name="play" size=${18} fill="currentColor" /> Try a 5-minute stretch</button>
             <div class="grid2 mt16">
               <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>

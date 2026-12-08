@@ -1413,3 +1413,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - WebKit installed in the cloud box (`PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb npx playwright install webkit`, then `npx playwright install-deps webkit`). `PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb bash tests/run-webkit.sh tests/beginnerhomeui.mjs tests/plainwords.mjs tests/streakui.mjs tests/storeshots.mjs`: WEBKIT ALL PASS. No code change, so no sw bump. Note: pass full `tests/x.mjs` paths.
 - Next: JJ2 only if a stranger/Mac/new weakness appears; optionally run the whole suite in WebKit.
 - Owner items: none.
+
+## Run — 2026-12-08 (UTC ~05:45, improver) — KK1
+- **KK1 done:** on a rest day with a plan, the plan card button now says "Start it today instead" and the rest card says "Today is a rest day. Your next workout is at the top of this page for when you feel ready." (no more "Nothing scheduled" beside "Next up"); with no plan the old text stays. New `tests/restagree.mjs` (light, dark+160% text, no plan). `smoke` and `a2` matched the old button text on a rest day, updated. sw v250. Looked at the dark 160% screenshot: fits. Chromium: restagree, reststretch, homestack, beginnerhomeui, smoke, a2, bigtext2, strangerweek pass. **WebKit: restagree, reststretch, homestack ALL PASS.**
+- Next: KK2. Owner items: none.

@@ -192,7 +192,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   let d = await data(p); ok(d.plan?.weeks?.length === 4 && d.profile.name === 'Linda', 'plan built, name saved');
   await shot(p, 'a2-new-home');
   const body = await p.locator('body').innerText(); ok(/Week 1/.test(body), 'Home says Week 1 workout'); ok(!/NaN|undefined/.test(body), 'no NaN on new Home');
-  await p.getByRole('button', { name: /Start workout/ }).first().tap(); await p.waitForTimeout(700);
+  await p.getByRole('button', { name: /Start workout|Start it today instead/ }).first().tap(); await p.waitForTimeout(700);
   const skipW = p.getByRole('button', { name: /Skip warm-up/ }); if (await skipW.count()) { await skipW.last().tap(); await p.waitForTimeout(400); }
   for (let k = 0; k < 40; k++) {
     if (await p.getByRole('button', { name: /Complete workout/ }).count() && !(await p.getByRole('button', { name: 'Complete set' }).count())) break;
