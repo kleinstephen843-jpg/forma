@@ -1518,3 +1518,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 19** (new version ships while the app is open): covered by `tests/swupdate.mjs` and `offline.mjs`; no change.
 - **Persona 20** (a year of history: 365 diary days, 150 workouts, 120 weigh-ins): every tab opens in under 3 s, no sideways scroll, no errors. No problem found; said honestly. New `tests/persona20.mjs`. Chromium pass; **WebKit ALL PASS.** No code change, no sw bump. Full suite not run.
 - Next: KK6 P7 re-score after persona 20 (due), then new personas. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~15:00, improver) — KK5 personas 21-22 and KK6
+- Phase 26 has nothing left. **Persona 21** (phone storage full): already covered by `tests/storagefull.mjs` and the red notice in `js/app.js`; no change. **Persona 22** (iPad width 820x1180, five tabs): one centred column, no sideways scroll, no console errors; looked at Home. No problem found; said honestly. No code change, no sw bump. Wrote personas 23-25.
+- **KK6 P7 (after persona 20):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: no real stranger and no Mac yet; recent walks found nothing new.
+- Verified: Playwright Chromium check only (WebKit not run: no code or screen changed). Full suite not run. Next: persona 23. Owner items: none.
