@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC, improver) — KK5 persona 40
+- Persona 40 (older iPhone, Low Power Mode, 4x CPU slowdown): 0 real problems; tabs open in 100-215 ms, longest freeze 93 ms. `tests/persona40.mjs` added. Chromium pass; WebKit pass (no throttling there). No app change, no sw bump.
+- Personas 36-40 are now all walked: KK6 (P7 re-score) is due next run per its note; personas 41+ are not written yet.
+
 ## Run — 2026-12-08 (UTC, improver) — KK5 persona 39 fix landed
 - Brought the parked persona-39 fix onto main (copied only its code and test, since the branch's log, QA and sw.js conflicted): "Kindstart does not check meals for allergies. If you have one, please read every ingredient yourself." on Meal ideas and in each recipe. sw v277.
 - Verified: `tests/persona39.mjs` + `tests/rename.mjs` and the fast set pass in Chromium; WebKit installed here (`PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb`) and `persona39` passes in WebKit.
