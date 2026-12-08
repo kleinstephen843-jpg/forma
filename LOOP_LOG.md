@@ -1,5 +1,7 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+KK10 IN PROGRESS 2026-12-08T21:00Z
+
 ## Run — 2026-12-08 (UTC ~20:55, improver) — WK3
 - Installed WebKit (ok). No open Lane A QA row except WK3 (handed over from Lane B's note): fixed in `js/ui.js` (sheet returns focus to the last tapped button; Safari never focuses tapped buttons). New `tests/wk3.mjs`. Chromium: wk3, a11y, persona33, whole fast set pass. **WebKit ALL PASS** (wk3, a11y, persona33). `tests/lb9sheets.mjs` (WK2, Lane B's) still fails in WebKit: left for Lane B. sw v271. JS guard in `tests/size.mjs` raised 745 -> 750 KB (the shell was exactly on the line).
 - Persona 36 not walked: personas 36-40 are not written yet and the run's time ran out on WebKit setup. Next: write personas 36-40, walk 36. Owner items: none.
