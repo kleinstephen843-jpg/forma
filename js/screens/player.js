@@ -110,7 +110,7 @@ export function Player() {
         <h1 class="u-fs175" style="overflow-wrap:break-word">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} ${ex.sets.length === 1 ? 'set' : 'sets'} × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
-        ${s.settings.gentle && meta.gentle && html`<div class="u-ink2 small mt8"><b>Gentle:</b> ${meta.gentle.how}</div>`}
+        ${(s.settings.gentle || (s.profile?.trouble || []).some((x) => x !== 'none')) && meta.gentle && html`<div class="u-ink2 small mt8" id="gentle-line"><b>${s.settings.gentle ? 'Gentle' : 'Easier on you'}:</b> ${meta.gentle.how}</div>`}
         <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="u-mh48 link" onClick=${() => setInfo(meta)}>How to do it ›</button>
           ${!ex.sets.some((x) => x.done) && html`<button class="u-mh48 link" onClick=${() => setSwap(true)}>Swap this move ⇄</button>`}</div>
       </div>
