@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC, improver) — KK5 persona 39 fix landed
+- Brought the parked persona-39 fix onto main (copied only its code and test, since the branch's log, QA and sw.js conflicted): "Kindstart does not check meals for allergies. If you have one, please read every ingredient yourself." on Meal ideas and in each recipe. sw v277.
+- Verified: `tests/persona39.mjs` + `tests/rename.mjs` and the fast set pass in Chromium; WebKit installed here (`PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb`) and `persona39` passes in WebKit.
+- Next: persona 40 (older iPhone, Low Power Mode, 4x CPU slowdown). Owner items: none new; the NEEDS MANUAL WORKER REDEPLOY from KK11 still stands.
+
 ## Run — 2026-12-08 (UTC ~23:30, improver) — KK11 rename Falwyna to Kindstart
 - Replaced every readable "Falwyna" with "Kindstart" (app text, titles, manifest, welcome/privacy/terms/stats, guides, server texts, docs, ios, launch/marketing, tests). Kept identifiers, `unfold:v1`, `forma:` keys, `forma-vNNN` cache prefix, URLs, history logs.
 - Icon letter F is now K (`icons/icon.svg`, same sage square, cream letter, peach dot); re-rendered icon-180/192/512 and all 22 splash images; `marketing/og.png` wordmark redrawn as KINDSTART; store screenshots regenerated (`tools/store-shots.mjs`, `store-captions.mjs`). Looked at the icon, first screen, Home with the card and the og image.

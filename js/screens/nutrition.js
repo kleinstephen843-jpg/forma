@@ -450,6 +450,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
   return html`<${Sheet} title="Meal ideas" onClose=${onClose}>
     ${isPremium(s) && html`<button id="fridge-open" class="card tint row u-mh48" style="width:100%;text-align:left;gap:12px;padding:14px 16px;align-items:center" onClick=${() => setFridge(true)}><span aria-hidden="true">✨</span><span class="grow"><b>What can I make?</b><div class="small">Tick what you have at home</div></span><${Icon} name="right" size=${18} /></button>`}
     <p class="small">Simple meals with plenty of protein. Tap <b>How to make it</b> for easy steps, or Add to put the whole meal in your diary. You can change any item afterwards.</p>
+    <p class="tiny" id="ideas-allergy-note">Kindstart does not check meals for allergies. If you have one, please read every ingredient yourself.</p>
     <div class="input-unit mt12"><input class="input" id="idea-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meal ideas by name or food" placeholder="Search meals" value=${q} onInput=${(e) => setQ(e.target.value)} />
       ${q ? html`<button class="icon-btn plain" id="idea-search-clear" aria-label="Clear search" style="position:absolute;right:2px;top:50%;transform:translateY(-50%)" onClick=${() => setQ('')}><${Icon} name="x" size=${18} /></button>` : html`<em><${Icon} name="search" size=${18} /></em>`}</div>
     ${q.trim() ? html`<p class="tiny mt8" id="idea-search-note">Searching all meals. Tap Add to put one in ${label}.</p>`
