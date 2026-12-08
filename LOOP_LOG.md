@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~20:15, improver) — WK1 and KK5 persona 34
+- **WK1 fixed** (QA row, Lane A, first in line): the empty meal card at 320 px and 130-160% text in WebKit squeezed the heading to 55 px; the row now wraps, with a 7.5em text block and the kcal number and + button kept together on the right. `tests/lb9.mjs` failed before in WebKit and passes now. sw v270.
+- **Persona 34** (rotates the phone with a sheet open): Add food (typed text) and Log weight, portrait to 844x390 and back: nothing lost, Close reachable, sheets scroll, no sideways scroll; looked at the sideways screenshot. No problem found; said honestly, nothing invented. New `tests/persona34.mjs`. No app change for it.
+- Verified: Chromium lb9, kk9, size, persona34 pass; WebKit lb9, kk9, persona34 ALL PASS; zero console errors. Full suite not run. WK2/WK3 are Lane B's rows. Next: persona 35 (clock a year ahead), then KK6 P7. Owner items: none. No worker change.
+
 ## Run — 2026-12-08 (UTC ~19:45, improver) — KK5 persona 33
 - **Persona 33** (taps every button twice): two real bugs, fixed in `js/ui.js`: double-tap on a food result closed the Add food sheet; double-tap on "Add to diary" dropped her onto another tab. Sheets now ignore backdrop taps for 450 ms after opening and a 350 ms invisible shield follows a close. Double taps on Add to diary, Save food, water verified to add exactly the right amounts. New `tests/persona33.mjs` (fails without the fix); sw v269. Verified: Chromium persona33, a11y, sheets160, keyboardroom, myfoods pass; WebKit persona33, sheets160, myfoods ALL PASS (a11y WebKit not re-run, it is slow here: left for the next run); zero console errors. Next: persona 34 (rotates the phone while a sheet is open). No owner items; no worker change.
 
