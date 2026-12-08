@@ -1449,3 +1449,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~08:30, improver) — KK5 persona 5 + Lane B WebKit row
 - Ran Lane B's four snack test files in WebKit: WEBKIT ALL PASS (installed WebKit again with /tmp/pwb). Persona 5 (320 px, 200% text, dark) walked across all five tabs and the Meal ideas sheet with the big-text check: no squeezed or clipped buttons, no sideways scroll, zero console errors. One cosmetic note in QA.md only; honestly fewer than three problems, so no code change and no sw bump. Full suite not run this run.
 - Next: KK6 (P7 re-score, persona 5 done), then KK5 persona 6. Owner items: none.
+- **KK6 P7 (after persona 5):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: five persona walks found small things only (fixed), and there is still no real stranger or Mac. Next KK6 after persona 10.
