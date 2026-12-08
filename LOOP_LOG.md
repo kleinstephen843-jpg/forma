@@ -1459,3 +1459,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **KK7 done:** new program "Dumbbell strength" (8 weeks, 3 days: legs and glutes, push, pull; only moves already in the library; keeps its dumbbell moves even for a beginner; one more set in the second half). The Programs sheet lists it first when goal is muscle and she owns dumbbells; nothing is hidden for anyone else. Counts updated (12 programs) in README, FEATURES, `tests/library.mjs`. New `tests/kk7.mjs` (program shape, order rules, light and dark at 160% text, zero console errors). Looked at screenshots: clean.
 - Verified: `run-fast` FAST PASS; **WebKit: kk7 and library ALL PASS.** sw v257. Full suite not run this run.
 - Next: KK5 persona 6 Home and food steps, then persona 7. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~09:10, improver) — KK5 persona 6 finished
+- Persona 6 Home and Nutrition walked (390 px, text read in full, screenshots taken): no new problems beyond the program gap that KK7 fixed, so no code change, no sw bump, said honestly. WebKit: nothing changed to test. Full suite not run this run.
+- Next: KK5 persona 7 (logs food only). Owner items: none.
