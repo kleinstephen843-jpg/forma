@@ -80,7 +80,7 @@ async function main() {
   }
 
   step('exercise sheet + demo');
-  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.evaluate(() => window.unfold.nav.go('workouts', { tab: 'body' }));
   await page.waitForTimeout(300);
   await page.locator('button:has-text("Chest")').first().click();
   await page.waitForSelector('.ex-card');
@@ -90,7 +90,7 @@ async function main() {
   await shot('exercise-sheet');
   // new mobility moves show up (Back -> Child's Pose) with a demo
   await page.keyboard.press('Escape').catch(() => {});
-  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.evaluate(() => window.unfold.nav.go('workouts', { tab: 'body' }));
   await page.waitForTimeout(300);
   await page.locator('button:has-text("Back")').first().click();
   await page.waitForSelector('.ex-card');
@@ -103,7 +103,7 @@ async function main() {
   await page.reload();
   await page.waitForSelector('nav.tabbar');
   // posture and pelvic floor basics sheet
-  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.evaluate(() => window.unfold.nav.go('workouts', { tab: 'body' }));
   await page.waitForTimeout(300);
   await page.getByText('Plan', { exact: true }).first().click();
   await page.getByText('Posture and pelvic floor').first().click();
@@ -193,7 +193,7 @@ async function main() {
   check(await page.evaluate((b) => Object.values(JSON.parse(localStorage.getItem('unfold:v1')).diary).flatMap((x) => Object.values(x).flat()).filter((i) => i.source === 'meal-idea').length >= 2, before), 'whole meal idea logged in one tap');
 
   step('1-exercise workout');
-  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.evaluate(() => window.unfold.nav.go('workouts', { tab: 'body' }));
   await page.waitForTimeout(300);
   if (!(await page.getByRole('button', { name: /Start/ }).count())) await page.locator('button:has-text("Saved"), button:has-text("My")').first().click();
   await page.getByRole('button', { name: /Start/ }).first().click();
@@ -227,7 +227,7 @@ async function main() {
     const r = s.routines[0]; const x = r.exercises[0];
     s.history.push({ id: 'prog1', name: r.name, date: '2000-01-02', startedAt: 946800000000, endedAt: 946803600000, effort: 'easy', exercises: [{ exId: x.exId, name: x.exId, sets: Array.from({ length: x.sets }, () => ({ reps: x.reps, weight: 4.5359237, done: true })) }] });
   }));
-  await page.evaluate(() => window.unfold.nav.go('workouts'));
+  await page.evaluate(() => window.unfold.nav.go('workouts', { tab: 'body' }));
   await page.waitForTimeout(300);
   if (!(await page.getByRole('button', { name: /Start/ }).count())) await page.locator('button:has-text("Saved"), button:has-text("My")').first().click();
   await page.getByRole('button', { name: /Start/ }).first().click();

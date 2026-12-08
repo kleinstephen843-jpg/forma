@@ -45,6 +45,7 @@ for (const scheme of ['light', 'dark']) {
   await p.getByText('Plan', { exact: true }).first().click(); await p.waitForTimeout(300);
   await p.getByText('My workouts', { exact: true }).first().click(); await p.waitForTimeout(700);
   (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} My workouts: ${x}`));
+  await p.getByText('Body map', { exact: true }).first().click(); await p.waitForTimeout(300); // the Workouts tab remembers the part she used last (persona 31)
   for (const [label, open] of SHEETS) {  await reset(p); await open(p); (await p.evaluate(measure)).forEach((x) => bad.push(`${scheme} ${label}: ${x}`)); }
   await ctx.close();
 }

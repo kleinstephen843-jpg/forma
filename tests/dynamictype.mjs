@@ -47,7 +47,8 @@ for (const scale of [1.3, 1.6]) {
     if (shots) await p.screenshot({ path: `${shots}/dt-${scale}-${label.replace(' ', '')}.png` });
   }
   for (const [label, open] of SHEETS) {
-    await reset(p); await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
+    await reset(p); { const bm = p.getByText('Body map', { exact: true }); if (await bm.count()) await bm.first().click().catch(() => {}); } // Workouts remembers its last part (persona 31)
+    await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
     await open(p); const r3 = await p.evaluate(checkLayout); r3.forEach((x) => bad.push(`${scale}x ${label}: ${x}`));
     if (shots) await p.screenshot({ path: `${shots}/dt-${scale}-${label.replace(/ /g, '')}.png` });
   }

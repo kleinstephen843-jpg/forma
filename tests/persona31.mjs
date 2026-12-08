@@ -1,0 +1,20 @@
+// KK5 persona 31: only ever uses the Workouts tab, and only its Plan part. It should open on Plan each time, not on the body map.
+import { chromium, serve, richSeed, openApp } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ✓', m); };
+const srv = await serve(5431); const b = await chromium.launch(); const errs = [];
+const p = await openApp(b, 5431, richSeed(), { errs });
+const go = async (t) => { await p.locator('nav.tabbar').getByText(new RegExp(t, 'i')).first().click(); await p.waitForTimeout(500); };
+await go('Workouts');
+ok(/Build your workout/.test(await p.innerText('main, #app')), 'first time it opens on the body map');
+await p.getByText('Plan', { exact: true }).first().click(); await p.waitForTimeout(400);
+ok(/Workout plan/.test(await p.innerText('main, #app')), 'Plan opens');
+await go('Progress'); await go('Workouts');
+ok(/Workout plan/.test(await p.innerText('main, #app')), 'coming back it opens on Plan');
+await p.reload(); await p.waitForTimeout(1200); await go('Workouts');
+ok(/Workout plan/.test(await p.innerText('main, #app')), 'after closing and reopening it still opens on Plan');
+const st = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('unfold:v1'))).join());
+ok(!/workouts-tab/.test(st), 'her saved data is untouched by the memory');
+await p.evaluate(() => localStorage.setItem('forma:workouts-tab', 'nonsense')); await p.reload(); await p.waitForTimeout(1200); await go('Workouts');
+ok(/Build your workout/.test(await p.innerText('main, #app')), 'a bad stored value falls back to the body map');
+await b.close(); srv.kill(); ok(!errs.length, 'no console errors ' + errs.slice(0, 2).join('|'));
+console.log(bad ? 'FAILED' : 'persona31 ok'); process.exit(bad ? 1 : 0);

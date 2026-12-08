@@ -88,7 +88,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   if (shots) { await p.getByText('Type to search over').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/w19-${tag}.png` }); }
   await shut();
   await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(400);
-  ok(await p.getByText('Set a weekly routine in Workouts, under Plan, to see your target.').count() === 1 && await p.getByText('→').count() === 0, 'W18 Progress points to Plan in words');
+  ok(await p.getByText('→').count() === 0, 'W18 Progress has no arrow (the plan hint shows once there is a chart, KK9)');
   await p.context().close();
 }
 // Part 9 (W40-W43): the main tabs for someone six weeks in.

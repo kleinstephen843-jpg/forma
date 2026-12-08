@@ -22,9 +22,13 @@ import { cleanText } from '../clean.js';
 const LEVELS = [{ id: 'beginner', label: 'Beginner' }, { id: 'intermediate', label: 'Intermediate' }, { id: 'advanced', label: 'Advanced' }];
 const LEVEL_TAG = { beginner: '', intermediate: 'gold', advanced: 'peach' };
 
+const lastTab = () => { try { const t = localStorage.getItem('forma:workouts-tab'); return ['body', 'mine', 'plan'].includes(t) ? t : 'body'; } catch (e) { return 'body'; } };
+
 export function Workouts({ params = {} }) {
   const s = useStore();
-  const [tab, setTab] = useState(params.tab || 'body');
+  // KK5 persona 31: the Workouts tab opens on the part she used last (a small per-phone memory, never her data).
+  const [tab, setTabNow] = useState(() => params.tab || lastTab());
+  const setTab = (t) => { setTabNow(t); try { localStorage.setItem('forma:workouts-tab', t); } catch (e) { /* private window: fine */ } };
   const [builder, setBuilder] = useState(false);
   const [progs, setProgs] = useState(false);
   const [basics, setBasics] = useState(false);

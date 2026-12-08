@@ -1,11 +1,16 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
-## Run — 2026-12-08 (UTC ~20:40, improver) — KK9
+## Run — 2026-12-08 (UTC ~18:20, improver) — KK5 persona 31
+- **Persona 31** (only uses Workouts → Plan, never Home): the Workouts tab always opened on the Body map, so she had to tap Plan every visit. One real problem; fixed: Workouts now opens on the part she used last (`forma:workouts-tab`, a per-phone memory outside her data, falls back to the body map). Said honestly: fewer than three problems. New `tests/persona31.mjs`; sw v267. Four older tests (smoke, contrast, dynamictype, lb4) assumed the body map first or the Progress plan hint on an empty chart and were adjusted.
+- Verified: Chromium persona31, smoke, contrast, dynamictype, lb4, a11y, activity, fixworkout, kk7, lb9rows, sundayplan pass; WebKit persona31 ALL PASS. Full suite not run (other tests that click Plan then return to Workouts could still assume the body map; none found by grep).
+- Next: persona 32 (types food in capitals or with typos). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~18:00, improver) — KK9
 - **KK9 done.** (a) Add food: the scan cards fold away while the search box is tapped or has text (the first result then sits above a 336 px keyboard) and return when it is cleared; (b) food details show "6 g" for protein, carbs and fat; (c) the meal card row no longer wraps, so the + button stays on the right; (d) empty Progress hides "The dashed line is your plan" and, for a starter weight, "See all entries". Looked at the diary and Progress screenshots. New `tests/kk9.mjs`; sw v266.
 - Verified: Chromium kk9 plus 22 related tests pass; WebKit kk9, a1, kk8 ALL PASS, a2 passed on a second run (one `SecurityError` in the first, a WebKit timing flake). Full suite not run.
 - Next: KK5 persona 31. Owner items: none.
 
-## Run — 2026-12-08 (UTC ~20:00, improver) — KK8
+## Run — 2026-12-08 (UTC ~17:50, improver) — KK8
 - **KK8 done.** The meal ideas list (34 KB) no longer loads with the food diary: `recipes-tags.js` (TAGS, RECIPE_TIME, about 6 KB) stays up front; `recipes-ideas.js` loads on demand through `loadIdeas()` the first time Meal ideas, the week planner, a logged meal's "How to make it" or Ask FORMA needs it, with a plain "Try again" if the fetch fails. Both files are in the sw.js shell (offline works). `tests/size.mjs`: ideas under 150 KB, tags under 15 KB, JS cap 740 to 745 KB for the new loading code. Lane B told in QA.md where new tags and times go. New `tests/kk8.mjs`; 13 older tests now `await loadIdeas()`. sw v265.
 - Verified: Chromium kk8, size, mealideas, askui, mealplan, fridge, recipeview, recipelazy, mealart pass; WebKit kk8, askui, recipelazy ALL PASS, mealplan passed on a second run (timed out once under load). Full suite not run.
 - Next: KK9, then KK5 persona 31. Owner items: none.
