@@ -80,11 +80,11 @@ export function Home() {
     ${s.settings.premiumTourPending && !s.settings.premiumTourSeen && isPremium(s) && html`<${PremiumTour} />`}
     <${Recap} s=${s} />
 
-    ${s.profile && !s.settings.renameSeen && html`<div class="u-p16 card tint mt16" role="status" id="rename-note">
+    ${s.profile && s.settings.nameSeen !== 'Kindstart' && html`<div class="u-p16 card tint mt16" role="status" id="rename-note">
       <div class="u-aifs row"><span class="u-fs175">👋</span>
-        <div class="grow"><h3 aria-level="2">Falwyna is our new name</h3>
-          <div class="u-mt4 small">FORMA has a new name: Falwyna. Everything you saved is still here.</div></div></div>
-      <button class="btn block mt12" onClick=${() => store.update((d) => { d.settings.renameSeen = true; })}>OK</button>
+        <div class="grow"><h3 aria-level="2">We have a new name</h3>
+          <div class="u-mt4 small">Our name is now Kindstart. Everything you saved is still here.</div></div></div>
+      <button class="btn block mt12" onClick=${() => store.update((d) => { d.settings.nameSeen = 'Kindstart'; })}>OK</button>
     </div>`}
     ${showStarter && html`<div class="u-p16 card tint mt16" role="status">
       <div class="u-aifs row"><span class="u-fs175">🌿</span>

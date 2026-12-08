@@ -8,8 +8,8 @@ export const MILESTONES = [
   { id: 'ten-workouts', title: '10 workouts', hint: 'Finish 10 workouts.', color: '#E39A78' },
   { id: 'first-pr', title: 'First personal best', hint: 'Lift a little more than before.', color: '#E2B357' },
   { id: 'food-week', title: '7 days of food logging', hint: 'Log food on 7 different days.', color: '#8C86C9' },
-  { id: 'thirty-days', title: '30 days with Falwyna', hint: 'Be here for 30 days.', color: '#5E9C88' },
-  ...STREAK_DAYS.map((n, i) => ({ id: 'streak-' + n, title: n + '-day streak', hint: 'Open Falwyna ' + n + ' days in a row.', color: ['#E3865E', '#E39A78', '#E2B357', '#D9884A', '#C9703E', '#B85F36', '#9E4F2E'][i] })),
+  { id: 'thirty-days', title: '30 days with Kindstart', hint: 'Be here for 30 days.', color: '#5E9C88' },
+  ...STREAK_DAYS.map((n, i) => ({ id: 'streak-' + n, title: n + '-day streak', hint: 'Open Kindstart ' + n + ' days in a row.', color: ['#E3865E', '#E39A78', '#E2B357', '#D9884A', '#C9703E', '#B85F36', '#9E4F2E'][i] })),
 ];
 
 // Only shown once she has connected Apple Health (iPhone app), so the web app's "x of y" is unchanged.

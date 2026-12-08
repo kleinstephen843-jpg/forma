@@ -1,4 +1,4 @@
-// Falwyna smoke test. Run: node tests/smoke.mjs   (needs Playwright + Chromium)
+// Kindstart smoke test. Run: node tests/smoke.mjs   (needs Playwright + Chromium)
 // Serves the repo, finishes onboarding at 390x844, visits all tabs, opens an exercise
 // demo, logs a food, runs a 1-exercise workout. Fails on ANY console/page error.
 // Optional: SMOKE_SHOTS=/some/dir saves screenshots there.
@@ -64,7 +64,7 @@ async function main() {
   await page.getByText(/Your plan is ready/).waitFor();
   await page.waitForTimeout(600);
   await shot('onboarding-plan');
-  await page.getByRole('button', { name: /Start using Falwyna/ }).click();
+  await page.getByRole('button', { name: /Start using Kindstart/ }).click();
   await page.waitForSelector('nav.tabbar');
   check(await page.evaluate(() => !!JSON.parse(localStorage.getItem('unfold:v1')).profile), 'profile saved to unfold:v1');
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')).plan?.weeks?.length === 4), 'plan saved (4 weeks)');
@@ -129,14 +129,14 @@ async function main() {
   await page.reload();
   await page.waitForSelector('nav.tabbar');
 
-  step('About Falwyna trust sheet');
+  step('About Kindstart trust sheet');
   await page.waitForTimeout(500);
   await page.evaluate(() => window.unfold.nav.go('profile'));
   await page.waitForTimeout(300);
   await page.getByRole('button', { name: /^Profile/ }).last().click();
   await page.getByText('Who made it, and how it works').click();
   await page.getByText(/Where your data lives/).waitFor();
-  check(await page.getByText(/made for my mom/).count() > 0, 'About sheet tells who made Falwyna');
+  check(await page.getByText(/made for my mom/).count() > 0, 'About sheet tells who made Kindstart');
   await page.waitForTimeout(600);
   await shot('about');
   await page.getByRole('button', { name: 'Done' }).click();

@@ -2,16 +2,16 @@ Add these keys to ios/App/App/Info.plist after `npx cap add ios` (Xcode: App tar
 The words are what Apple shows the user; keep them plain and true.
 
 NSCameraUsageDescription
-  Falwyna uses the camera to scan a barcode or a photo of your meal. Nothing is taken unless you tap the button.
+  Kindstart uses the camera to scan a barcode or a photo of your meal. Nothing is taken unless you tap the button.
 
 NSPhotoLibraryUsageDescription
-  Falwyna lets you pick a food or progress photo. Photos stay on your phone unless you choose otherwise.
+  Kindstart lets you pick a food or progress photo. Photos stay on your phone unless you choose otherwise.
 
 NSHealthShareUsageDescription   (only when Apple Health is switched on, H1; also turn on the HealthKit capability in Xcode)
-  Falwyna reads your steps, the calories you burn and your workouts from Apple Health, so you do not have to type them. It only reads, and it never shares or sells this information.
+  Kindstart reads your steps, the calories you burn and your workouts from Apple Health, so you do not have to type them. It only reads, and it never shares or sells this information.
 
-Do NOT add NSHealthUpdateUsageDescription: Falwyna does not write to Apple Health.
+Do NOT add NSHealthUpdateUsageDescription: Kindstart does not write to Apple Health.
 
 Notifications need no Info.plist key. The app asks when she turns reminders on (Local Notifications plugin).
 
-Do NOT add: location, contacts, microphone, tracking (NSUserTrackingUsageDescription). Falwyna uses none of them.
+Do NOT add: location, contacts, microphone, tracking (NSUserTrackingUsageDescription). Kindstart uses none of them.

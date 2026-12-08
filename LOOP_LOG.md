@@ -1,6 +1,12 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
-KK11 IN PROGRESS 2026-12-08 23:00 UTC
+## Run — 2026-12-08 (UTC ~23:30, improver) — KK11 rename Falwyna to Kindstart
+- Replaced every readable "Falwyna" with "Kindstart" (app text, titles, manifest, welcome/privacy/terms/stats, guides, server texts, docs, ios, launch/marketing, tests). Kept identifiers, `unfold:v1`, `forma:` keys, `forma-vNNN` cache prefix, URLs, history logs.
+- Icon letter F is now K (`icons/icon.svg`, same sage square, cream letter, peach dot); re-rendered icon-180/192/512 and all 22 splash images; `marketing/og.png` wordmark redrawn as KINDSTART; store screenshots regenerated (`tools/store-shots.mjs`, `store-captions.mjs`). Looked at the icon, first screen, Home with the card and the og image.
+- One-time card: "We have a new name / Our name is now Kindstart. Everything you saved is still here." keyed on new `settings.nameSeen = 'Kindstart'`; brand-new and erased stores start with it set; stores from the FORMA or Falwyna days see exactly one card. `tests/rename.mjs` covers: no old name in readable files, both eras, Falwyna-era backup, data unchanged, shows once, never for new users. Test seeds set `nameSeen`. sw v276.
+- Verified: whole fast set pass in Chromium; **WebKit ALL PASS** (rename, firstminutes, homestack, premiumsame, c8; WebKit installed to /tmp/pwb). Full suite in 12 slices not run this run.
+- **NEEDS MANUAL WORKER REDEPLOY** (server texts say Kindstart). Owner items: App Store name draft is "Kindstart: Fitness & Meals" (26 chars); rename of the Stripe product label and any App Store listing is yours. KK5 persona 38 next run.
+
 ## Run — 2026-12-08 (UTC ~22:40, improver) — KK5 persona 37
 - **Persona 37** (one-handed): one real problem, day arrows only at the top corners of the Food diary; added sideways swipe to change day (edge-safe, ignores text boxes). New `tests/persona37.mjs`; sw v275. Fewer than three problems found; none invented.
 - Verified: `run-fast` persona37 + kk9 FAST PASS; **WebKit persona37, kk9, persona36 ALL PASS** (WebKit installed to /tmp/pwb this run). Looked at Nutrition and Profile screenshots. Full suite not run.

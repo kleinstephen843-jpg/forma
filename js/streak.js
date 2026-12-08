@@ -1,4 +1,4 @@
-// The daily streak: every calendar day she opens Falwyna adds 1; if a whole day is missed it restarts at 1.
+// The daily streak: every calendar day she opens Kindstart adds 1; if a whole day is missed it restarts at 1.
 // Separate from the kind "days you showed up" card in calc.js. Pure functions plus one small installer.
 // Stored (optional) as state.streak = { current, best, lastDay, startedOn }. Days are the phone's LOCAL
 // date as 'YYYY-MM-DD'. All day maths uses UTC calendar numbers, so daylight-saving days are always 24h.
@@ -23,7 +23,7 @@ export function cleanStreak(s) {
   };
 }
 
-/** Record that she opened Falwyna on `today` (local day). Returns the new streak, and `changed`.
+/** Record that she opened Kindstart on `today` (local day). Returns the new streak, and `changed`.
  *  - same day again: nothing happens (counts once per day)
  *  - the next day: +1
  *  - a whole day or more missed: restarts at 1 (best is kept)
@@ -41,7 +41,7 @@ export function touch(streak, today) {
   return { streak: { current: 1, best: s.best, lastDay: today, startedOn: today }, changed: true, event: 'restart', previous: s.current };
 }
 
-/** What to show today: `current` is 0 only if she has not opened Falwyna yet today AND yesterday was missed.
+/** What to show today: `current` is 0 only if she has not opened Kindstart yet today AND yesterday was missed.
  *  Before she opens today the number still shows (yesterday counts). `ended` = the streak has already lapsed. */
 export function view(streak, today) {
   const s = cleanStreak(streak);

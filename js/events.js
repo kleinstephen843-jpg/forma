@@ -1,4 +1,4 @@
-// Anonymous step counts (Y3). The app tells the Falwyna server only "someone reached step X": no id, no name, no cookie, no token.
+// Anonymous step counts (Y3). The app tells the Kindstart server only "someone reached step X": no id, no name, no cookie, no token.
 // It sends nothing unless the server's /event answers ok:true (the owner turns that on with EVENTS_ENABLED); if the server says
 // no, or is an old version, the app stays silent for a day. Each step is sent at most once per phone.
 import { PREMIUM_API, NO_LIVE_CALLS } from './config.js';

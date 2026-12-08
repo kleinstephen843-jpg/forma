@@ -1,11 +1,11 @@
-# Tiny static file server for local testing of Falwyna (no Node/Python needed).
+# Tiny static file server for local testing of Kindstart (no Node/Python needed).
 # Usage: powershell -ExecutionPolicy Bypass -File serve.ps1 [-Port 5173]
 param([int]$Port = 5173)
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")
 $listener.Start()
-Write-Host "Falwyna running at http://localhost:$Port/"
+Write-Host "Kindstart running at http://localhost:$Port/"
 $types = @{
   '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.css'='text/css; charset=utf-8';
   '.json'='application/json'; '.webmanifest'='application/manifest+json'; '.svg'='image/svg+xml';

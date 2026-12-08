@@ -50,7 +50,7 @@ export async function restoreInApp() {
   return { restored: false };
 }
 
-/** Apple offer codes (for example LAUNCH: 8 days free). Redeemed through Apple's own sheet, so the code never passes through Falwyna.
+/** Apple offer codes (for example LAUNCH: 8 days free). Redeemed through Apple's own sheet, so the code never passes through Kindstart.
  *  Needs a plugin method that opens the sheet (StoreKit's presentOfferCodeRedeemSheet). Which plugin method does this is NOT confirmed; see launch/APP_STORE.md. */
 export const offerCodeOn = () => iapOn() && typeof plugin()?.presentCodeRedemptionSheet === 'function';
 export async function redeemOfferCode() {

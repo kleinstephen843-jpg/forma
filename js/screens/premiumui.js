@@ -1,4 +1,4 @@
-// Falwyna Premium screens: the paywall, code redemption and subscription details.
+// Kindstart Premium screens: the paywall, code redemption and subscription details.
 import { html, useState, useEffect } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Seg, Notice, Sheet, toast, confetti } from '../ui.js';
@@ -51,7 +51,7 @@ export function Paywall({ onManual, compact = false }) {
     return html`<div class="drop mt12">
       <div style="font-size:2.75rem">✨</div>
       <h3 class="mt8">AI meal scanning is coming soon</h3>
-      <p class="small" style="margin:6px 0 18px">Falwyna Premium isn’t available yet. You can still log food by searching or typing it in.</p>
+      <p class="small" style="margin:6px 0 18px">Kindstart Premium isn’t available yet. You can still log food by searching or typing it in.</p>
       ${onManual && html`<button class="btn block" onClick=${onManual}><${Icon} name="search" size=${20} /> Search or type food instead</button>`}
     </div>`;
   }
@@ -60,7 +60,7 @@ export function Paywall({ onManual, compact = false }) {
   async function buy() {
     setBusy(true); setErr(null);
     if (iap) {
-      try { const r = await buyInApp(plan); if (r.active) { confetti(); toast('Falwyna Premium unlocked'); } } catch (e) { setErr(e.message); }
+      try { const r = await buyInApp(plan); if (r.active) { confetti(); toast('Kindstart Premium unlocked'); } } catch (e) { setErr(e.message); }
       setBusy(false); return;
     }
     try { await startCheckout(plan); } catch (e) { setErr(e.message); setBusy(false); }
@@ -69,11 +69,11 @@ export function Paywall({ onManual, compact = false }) {
     setBusy(true);
     const ok = await checkPendingClaim();
     setBusy(false);
-    if (ok) { confetti(); toast('Falwyna Premium unlocked'); } else toast('Checkout isn’t finished yet. Finish it, then tap here again.', 'error');
+    if (ok) { confetti(); toast('Kindstart Premium unlocked'); } else toast('Checkout isn’t finished yet. Finish it, then tap here again.', 'error');
   }
 
   return html`<div class="card mt12" style="background:var(--peach-soft);box-shadow:none">
-    <div class="row"><span class="u-fs1875">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">Falwyna Premium</div>
+    <div class="row"><span class="u-fs1875">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">Kindstart Premium</div>
       <h2 style="margin-top:2px">${V.title}</h2></div></div>
     ${onManual && html`<button class="btn secondary block mt12" id="paywall-manual" onClick=${onManual}><${Icon} name="search" size=${20} /> Search or type food instead</button>`}
     ${!compact && html`<div class="mt12">
@@ -100,7 +100,7 @@ export function Paywall({ onManual, compact = false }) {
         ${!iap && trialCode && html`<p class="u-mb0 tiny center mt8" id="trial-code-on">Trial code <b>${trialCode}</b> is on. <button class="link" style="min-height:48px" onClick=${() => setTrialCode(null)}>Remove it</button></p>`}
         ${iap && offerCodeOn() && html`<button class="btn secondary block mt12 u-mh48" id="offer-code" disabled=${busy} onClick=${async () => { setErr(null); try { await redeemOfferCode(); } catch (e) { setErr(e.message); } }}>Have an offer code? Redeem it</button>
           <p class="u-mb0 tiny center mt8">A code from a friend or creator gives ${TRIAL_DAYS} days free, then the plan price.</p>`}
-        ${iap && html`<button class="btn secondary block mt12 u-mh48" disabled=${busy} onClick=${async () => { setBusy(true); setErr(null); try { const r = await restoreInApp(); if (r.restored) { confetti(); toast('Falwyna Premium is back'); } else if (!r.cancelled) toast('No active subscription was found for this Apple account.', 'error'); } catch (e) { setErr(e.message); } setBusy(false); }}>Restore purchases</button>`}`
+        ${iap && html`<button class="btn secondary block mt12 u-mh48" disabled=${busy} onClick=${async () => { setBusy(true); setErr(null); try { const r = await restoreInApp(); if (r.restored) { confetti(); toast('Kindstart Premium is back'); } else if (!r.cancelled) toast('No active subscription was found for this Apple account.', 'error'); } catch (e) { setErr(e.message); } setBusy(false); }}>Restore purchases</button>`}`
       : html`<button class="btn peach block mt16" disabled>Coming soon</button>
         <p class="u-mb0 tiny center mt8">Subscriptions open soon. Have a code? You can unlock Premium now.</p>`}
     <${BillingFAQ} />
@@ -135,7 +135,7 @@ export function CodeEntry() {
         }
       }
       if (c.length < 6) throw new Error('That code isn’t valid.');
-      await redeemCode(c); store.update((d) => { delete d.settings.trialCodeDraft; }); confetti(); toast('Falwyna Premium unlocked'); setOpen(false);
+      await redeemCode(c); store.update((d) => { delete d.settings.trialCodeDraft; }); confetti(); toast('Kindstart Premium unlocked'); setOpen(false);
     } catch (e) { setErr(e.message); }
     setBusy(false);
   }
@@ -149,7 +149,7 @@ export function CodeEntry() {
   </div>`;
 }
 
-/** "Share Falwyna with a friend": a one-time code from the server. Only for paying members, only once purchases are open, and only when the server has it on. */
+/** "Share Kindstart with a friend": a one-time code from the server. Only for paying members, only once purchases are open, and only when the server has it on. */
 export function FriendCode({ open = PURCHASES_OPEN }) {
   const [code, setCode] = useState(null);
   const [state, setState] = useState('idle');   // idle | busy | off | err
@@ -159,9 +159,9 @@ export function FriendCode({ open = PURCHASES_OPEN }) {
     try { const c = await createFriendCode(); if (c) { setCode(c); setState('idle'); } else setState('off'); }
     catch (e) { setState(e.status === 429 ? 'limit' : 'err'); }
   }
-  const msg = `Here is a one-time code for Falwyna, the gentle fitness and food app: ${code}`;
+  const msg = `Here is a one-time code for Kindstart, the gentle fitness and food app: ${code}`;
   return html`<div id="friend-code"><div class="divider"></div>
-    <h3 style="margin:0 0 8px">Share Falwyna with a friend</h3>
+    <h3 style="margin:0 0 8px">Share Kindstart with a friend</h3>
     ${!code && html`<p class="small u-mt0">Make a one-time code to send to a friend. You can share up to 3.</p>
       <button class="btn secondary block u-mh48" disabled=${state === 'busy'} onClick=${make}>${state === 'busy' ? 'Making your code…' : 'Make a friend code'}</button>`}
     ${code && html`<p class="small u-mt0">Your code is <b>${code}</b>. It works once.</p>
@@ -202,7 +202,7 @@ export function PremiumPanel() {
     <div class="divider"></div>
     <div id="premium-use"><h3 style="margin:0 0 8px">This month</h3>
       ${use.length ? use.map((u) => html`<div class="row between" style="padding:4px 0"><span>${u.label}</span><b>${u.n}</b></div>`)
-        : html`<p class="small" style="margin:0">Nothing yet this month. Try <b>Ask Falwyna</b> or scan a meal when you are ready.</p>`}
+        : html`<p class="small" style="margin:0">Nothing yet this month. Try <b>Ask Kindstart</b> or scan a meal when you are ready.</p>`}
       <p class="tiny" style="margin:8px 0 0">Counted on this phone only.</p></div>
     <div class="divider"></div>
     <div id="premium-included"><h3 style="margin:0 0 8px">What is included</h3>
@@ -256,7 +256,7 @@ export function PlanOffer({ onFree, onPremium }) {
   if (!PURCHASES_OPEN || isPremium()) return null;
   const trialCode = st.settings.trialCode || null;
   const lines = [INCLUDED[0], INCLUDED[1], INCLUDED[2]];
-  return html`<div class="card mt12" id="plan-offer"><h3>Falwyna Premium, if you want it</h3>
+  return html`<div class="card mt12" id="plan-offer"><h3>Kindstart Premium, if you want it</h3>
     <p class="small u-mt4">Everything you just saw stays free. Premium adds:</p>
     <ul class="small" style="margin:6px 0 0;padding-left:20px">${lines.map(([t]) => html`<li>${t}</li>`)}</ul>
     <p class="mt8"><b>${usd(PRICES.month)}</b> a month, or <b>${usd(PRICES.year)}</b> a year. Cancel any time.</p>

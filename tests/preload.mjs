@@ -16,6 +16,6 @@ for (const f of ['js/data/foods.js', 'js/data/recipes.js', 'js/coach.js', 'js/sc
 for (const f of ['js/screens/premiumui.js', 'js/screens/healthui.js', 'js/screens/getplan.js', 'js/screens/activity.js', 'js/activities.js']) ok(!seen.has(f), f + ' must load on demand (N2)');
 for (const f of ['js/screens/workouts.js', 'js/screens/progress.js', 'js/screens/profile.js', 'js/screens/player.js', 'js/demo_poses.js']) { ok(!seen.has(f), f + ' must load on demand, not at first visit (Z3)'); }
 ok(['workouts', 'progress', 'profile', 'player'].every((n) => dyn.has('js/screens/' + n + '.js')), 'Workouts, Progress, Profile and the player are fetched on demand (Z3)');
-ok(dyn.has('js/screens/nutrition.js') && dyn.has('js/screens/askui.js'), 'Nutrition and the Ask Falwyna chat are fetched on demand');
+ok(dyn.has('js/screens/nutrition.js') && dyn.has('js/screens/askui.js'), 'Nutrition and the Ask Kindstart chat are fetched on demand');
 for (const f of [...seen, ...dyn]) ok(sw.includes("'./" + f + "'"), f + ' is missing from the offline shell in sw.js');
 console.log(bad ? bad + ' FAILED' : 'preload ok (' + seen.size + ' first-screen modules, ' + dyn.size + ' on-demand)'); process.exit(bad ? 1 : 0);

@@ -1,4 +1,4 @@
-// KK5 persona 18: "Erase all data" also removes the Ask Falwyna chat and the pre-sync spare copy, then onboarding shows.
+// KK5 persona 18: "Erase all data" also removes the Ask Kindstart chat and the pre-sync spare copy, then onboarding shows.
 import { chromium, serve, richSeed, openApp } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const srv = await serve(5425); const b = await chromium.launch();

@@ -46,7 +46,7 @@ const SCREENS = [
     const save = p.getByRole('button', { name: 'Save & finish' }); if (await save.count()) { await save.first().tap(); await p.waitForTimeout(900); }
   }],
   profileSheet('Edit'), profileSheet('Adjust'), profileSheet('Units'), profileSheet('Back up & restore'),
-  profileSheet('Tell us what to improve'), profileSheet('About Falwyna'), profileSheet('Privacy'), profileSheet('Erase all data'),
+  profileSheet('Tell us what to improve'), profileSheet('About Kindstart'), profileSheet('Privacy'), profileSheet('Erase all data'),
   ['Meal ideas', async (p) => { await tab(p, 'Nutrition'); await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(900); }],
   ['Recipe', async (p) => { await planner(p); await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(400); await p.locator('[data-pick="d10"]').tap(); await p.waitForTimeout(400); await p.locator('[data-planned="d10"] .plan-recipe').tap(); await p.locator('#recipe-view').waitFor({ timeout: 15000 }); await p.waitForTimeout(300); }],
   ['Planner', planner],

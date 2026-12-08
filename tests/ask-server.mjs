@@ -1,4 +1,4 @@
-// Phase 24 W2 (server): Ask Falwyna. Fake AI responder; proves access, caps, refunds, safety refusals (no AI call), link validation, injection hygiene.
+// Phase 24 W2 (server): Ask Kindstart. Fake AI responder; proves access, caps, refunds, safety refusals (no AI call), link validation, injection hygiene.
 import { makeWorker } from './lib/worker-harness.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const real = globalThis.fetch; let aiCalls = []; let aiReply = { answer: 'Try a chair squat: sit back slowly and stand up. Go only as low as feels easy.', links: [{ type: 'exercise', id: 'e1' }, { type: 'exercise', id: 'evil' }, { type: 'recipe', id: 'e1' }] }; let aiStatus = 200;

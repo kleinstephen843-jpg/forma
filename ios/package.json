@@ -2,7 +2,7 @@
   "name": "forma-ios",
   "private": true,
   "version": "0.0.0",
-  "description": "iPhone wrapper for Falwyna (Capacitor). Not part of the website.",
+  "description": "iPhone wrapper for Kindstart (Capacitor). Not part of the website.",
   "scripts": {
     "prepare-www": "bash build-www.sh",
     "sync": "bash build-www.sh && npx cap sync ios"

@@ -3,7 +3,7 @@
 The App Store plan and the listing live in [IOS_PUBLISHING.md](IOS_PUBLISHING.md); the day-by-day plan is [JANUARY.md](JANUARY.md). This page is only about **paying inside the iPhone app** and how the server (`server/worker.js`) handles it. The app side (the StoreKit code, `js/iap.js`) is built too (Y5; plugin and what is not confirmed: `ios/README.md`); nothing here changes the web app or its Stripe checkout.
 
 ## How it works (plain words)
-1. In the iPhone app she taps Subscribe. Apple's own purchase sheet appears and charges her Apple account. Falwyna never sees a card.
+1. In the iPhone app she taps Subscribe. Apple's own purchase sheet appears and charges her Apple account. Kindstart never sees a card.
 2. Apple gives the app a **signed transaction** (a short text signed by Apple). The app sends it to our worker at `/appstore/verify`.
 3. The worker checks Apple's signature (no secret key needed: Apple's signatures are public), checks it is for **our app** and **our subscription products**, and keeps "this subscription ends on this date" in the same KV store as everything else. It hands back the same kind of Premium key Stripe members get, so **Premium follows the account**: sign in on any device and it works.
 4. Later, Apple tells the worker about renewals, expiry and refunds by calling `/appstore/notify` itself. Premium turns off the day Apple says it ended, or the day the paid-through date passes, whichever comes first.
@@ -47,7 +47,7 @@ The worker also checks the two Apple marker extensions on the signing and interm
 4. Purchases in the app stay paused until you flip the switch (`js/config.js`; see `server/GO_LIVE.md`).
 
 ## The 8-day free trial on the iPhone: Apple offer codes (Y5b)
-The rule is the same as on the web: **no free trial for everyone; 8 days free, then the plan price, only with a code.** On the iPhone Apple, not Falwyna, owns the code, so use Apple's **offer codes**.
+The rule is the same as on the web: **no free trial for everyone; 8 days free, then the plan price, only with a code.** On the iPhone Apple, not Kindstart, owns the code, so use Apple's **offer codes**.
 Source: Apple, "Set up offer codes", https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-offer-codes (read 2026-12-06). What it says, in short:
 1. In App Store Connect, open each subscription (month and year) and create an **offer code** offer of type **Free**, with a duration of **1 week** or the closest option. **Not confirmed:** whether Apple offers exactly 8 days. Apple's free offers come in set durations (3 days, 1 week, 2 weeks and so on, from memory, not confirmed), so pick the nearest one in the menu. If it cannot be 8, the web and iPhone trials will differ by a day or two and the paywall wording for iPhone must say the real number. Tell the owner to decide.
 2. Choose **Custom codes**: you name them (for example `LAUNCH`, or a creator's name), up to 64 characters, no special characters, for mass use. An optional redemption cap goes up to 25,000 per batch; the expiry is at most six months, or "No End Date" for custom codes. One redemption per offer per customer. Up to 10 active offers per subscription; offers cannot be edited once made (make a new one). Codes can take up to an hour to work after they are made.
@@ -78,7 +78,7 @@ Screenshots made on 2026-12-07 (the Progress shot now says "Weeks in a row"; the
 Note for the owner: the diary shot shows the "AI estimate" tag on a scanned meal, which is the honest wording. The Premium scan itself is not shown as a feature claim.
 
 ## App name, subtitle, keywords
-- **Name (max 30, not confirmed):** `Falwyna: Fitness & Meals` (24 characters). Check it is free in App Store Connect first (names are first come, first served: **not confirmed**).
+- **Name (max 30, not confirmed):** `Kindstart: Fitness & Meals` (24 characters). Check it is free in App Store Connect first (names are first come, first served: **not confirmed**).
 - **Subtitle (max 30, not confirmed):** `Gentle workouts and easy meals` (30 characters). Alternative: `Workouts, meals, a daily streak` (31, too long: do not use).
 - **Keywords (max 100 bytes):** `workout,meal planner,food diary,calorie,protein,recipes,streak,home workout,walking,habit` (89 bytes; no app or company names; Apple adds the category and app name itself, so they are not repeated).
 - **Category:** Health & Fitness (primary), Food & Drink (secondary) (**not confirmed**: pick in App Store Connect).
@@ -88,7 +88,7 @@ Note for the owner: the diary shot shows the "AI estimate" tag on a scanned meal
 
 ## Description (max 4,000)
 ```
-Falwyna is a calm fitness and nutrition app for people who want to feel better one small step at a time. No shouting, no shame, no fine print.
+Kindstart is a calm fitness and nutrition app for people who want to feel better one small step at a time. No shouting, no shame, no fine print.
 
 BUILD A WORKOUT BY TAPPING THE BODY
 Tap the part of the body you want to work and pick from clear, simple exercises. Every move has a small animated demo, plain steps, a gentler version, and a short reason why it helps. Save your own workouts, plan your week, and see what you did.
@@ -100,18 +100,18 @@ EASY MEAL IDEAS
 Simple recipes with the amounts, the steps one at a time, and a timer when a step needs one. Plan your week and get one shopping list.
 
 A STREAK THAT IS KIND
-Open Falwyna each day to keep your streak. Miss a day and it simply starts again; your best is always kept.
+Open Kindstart each day to keep your streak. Miss a day and it simply starts again; your best is always kept.
 
 PROGRESS YOU CAN SEE
 Badges, weight and measurement history, and progress photos that stay on your phone.
 
 YOUR DATA IS YOURS
-Everything is saved on your phone. An account is optional and only used to back your data up and use Falwyna on more than one device. No ads, and we never sell your information.
+Everything is saved on your phone. An account is optional and only used to back your data up and use Kindstart on more than one device. No ads, and we never sell your information.
 
-Falwyna PREMIUM (optional)
-Premium adds AI helpers: scan, describe or read a label for a meal to get an estimate, Ask Falwyna a question, a short written note about your week with a plan that adjusts (and Undo), and meal ideas from what you have, even a photo of your fridge. AI numbers are estimates, not exact. Everything else in Falwyna stays free.
+Kindstart PREMIUM (optional)
+Premium adds AI helpers: scan, describe or read a label for a meal to get an estimate, Ask Kindstart a question, a short written note about your week with a plan that adjusts (and Undo), and meal ideas from what you have, even a photo of your fridge. AI numbers are estimates, not exact. Everything else in Kindstart stays free.
 
-Falwyna gives general fitness and nutrition information, not medical advice. Talk to your doctor before starting a new exercise or eating plan.
+Kindstart gives general fitness and nutrition information, not medical advice. Talk to your doctor before starting a new exercise or eating plan.
 ```
 (About 1,700 characters. Premium price and renewal wording is added from `PRICES` and Apple's required subscription text on the day; **not confirmed** which exact subscription disclosure lines Apple requires in the description: check Guideline 3.1.2 on the day.)
 
@@ -129,17 +129,17 @@ Apple's privacy page asks what data is collected, whether it is linked to the pe
 Not collected: ads data, tracking identifiers, location, contacts, browsing history. **No tracking** and no third-party advertising. The AI provider (Anthropic) processes meal photos and typed questions under its own policy: say this in the review notes. Update this table whenever `privacy.html` changes.
 
 ## Age rating (the questionnaire answers to give; not confirmed against Apple's current form)
-Source: https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings (**not read this run**). Likely answers: no violence, no sexual content, no profanity, no gambling, no horror, no contests, no unrestricted web access, no user-generated content shared with others, no medical or treatment information (Falwyna gives general information, not advice), health and wellness topics: yes, in a general way (check the exact wording of that new question). Expected rating: 4+ (**not confirmed**; Apple computes it).
+Source: https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings (**not read this run**). Likely answers: no violence, no sexual content, no profanity, no gambling, no horror, no contests, no unrestricted web access, no user-generated content shared with others, no medical or treatment information (Kindstart gives general information, not advice), health and wellness topics: yes, in a general way (check the exact wording of that new question). Expected rating: 4+ (**not confirmed**; Apple computes it).
 
 ## Notes for the reviewer (paste into "App Review Information")
 ```
-Falwyna works without an account. Open the app and tap through the short sign-up questions; nothing needs a password.
+Kindstart works without an account. Open the app and tap through the short sign-up questions; nothing needs a password.
 To see Premium: Profile > Premium. In review, a free demo code is provided below. [OWNER: add a code here on the day. Never commit it.]
 Where things are:
 - Delete account: Profile > Account > Delete account (an email code confirms it is the owner; it erases the backup and the Premium link).
 - Restore purchases: Profile > Premium > Restore purchases.
 - AI food estimates (Premium): the photo is sent to an AI provider and not stored; the app labels every AI number "AI estimate" and says these are estimates, not exact values.
-- Falwyna gives general fitness and nutrition information, not medical advice (stated in Profile and in the terms).
+- Kindstart gives general fitness and nutrition information, not medical advice (stated in Profile and in the terms).
 - Apple Health (when released): read only; steps, active energy and workouts; the app explains this before asking permission.
 Contact: [OWNER: add email].
 ```
@@ -151,5 +151,5 @@ Contact: [OWNER: add email].
 ## Apple Health (HealthKit) notes for review (H1, written 2026-12-06)
 - **What the app reads (read-only):** step count, active energy burned, workouts. Nothing else; nothing is written to Health. Matches `privacy.html` ("Apple Health (iPhone app only)").
 - **Apple's rules, to check on the day:** App Review Guidelines section on health data (clear purpose in the app and in the usage text, no use for advertising or data mining, privacy policy says what is read). Source: https://developer.apple.com/app-store/review/guidelines/ (**not re-read this run: confirm the exact section number and wording on the day**).
-- **Reviewer note to paste:** "Falwyna reads steps, active calories and workouts from Apple Health only if the user taps Connect on Home or in Profile. It never writes to Health, never uses the data for advertising and never shares it. Disconnect in Profile erases what Falwyna kept."
+- **Reviewer note to paste:** "Kindstart reads steps, active calories and workouts from Apple Health only if the user taps Connect on Home or in Profile. It never writes to Health, never uses the data for advertising and never shares it. Disconnect in Profile erases what Kindstart kept."
 - **Xcode:** turn on the HealthKit capability for the app target (Signing & Capabilities). The plugin is `@capgo/capacitor-health` (docs read 2026-12-06); add it with the other plugins on the Mac, then set `HEALTH_OPEN = true` in `js/config.js` only after the iPhone test in `launch/JANUARY.md`.

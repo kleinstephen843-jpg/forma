@@ -11,7 +11,7 @@ const now = new Date(2026, 11, 3, 10);
 const ds = (n) => { const x = new Date(now.getTime() - n * 86400000); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 const history = Array.from({ length: 14 }, (_, i) => ({ id: 'h' + i, routineId: 'r1', name: 'Test Day', date: ds(i * 3 + 1), startedAt: now.getTime() - (i * 3 + 1) * 86400000, durationMin: 25, sets: 3, exercises: [{ exId: 'glute-bridge', sets: [{ reps: 10, kg: 0, done: true }] }] }));
 const seed = { version: 1, profile: { name: 'Mom', units: 'imperial', sex: 'female', age: 58, heightCm: 165, weightKg: 72, goal: 'maintain', activity: 'light', createdAt: now.getTime() - 42 * 86400000, equipment: [], experience: 'beginner', trouble: ['knees'], workoutDays: [1, 3, 5], goalKg: 68 },
-  settings: { onboarded: true, firstMealHintHidden: true, starterHintHidden: true, renameSeen: true, firstWeekHidden: true, painTipSeen: true },
+  settings: { onboarded: true, firstMealHintHidden: true, starterHintHidden: true, renameSeen: true, nameSeen: 'Kindstart', firstWeekHidden: true, painTipSeen: true },
   routines: [{ id: 'r1', name: 'Test Day', exercises: [{ uid: 'u1', exId: 'glute-bridge', sets: 2, reps: 10, rest: 30 }] }],
   weights: [42, 35, 28, 21, 14, 7, 0].map((n, i) => ({ date: ds(n), kg: 74 - i * 0.4 })), history,
   activities: [{ id: 'a1', date: ds(2), type: 'walk', minutes: 30 }] };

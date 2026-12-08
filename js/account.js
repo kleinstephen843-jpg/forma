@@ -1,4 +1,4 @@
-// Falwyna accounts on the phone: sign in with an emailed code, then keep this phone's data
+// Kindstart accounts on the phone: sign in with an emailed code, then keep this phone's data
 // backed up to the account and synced between devices.
 //
 // Account details live in their own small localStorage key, so the main data ('unfold:v1')
@@ -61,7 +61,7 @@ async function call(path, body, { timeout = 30000 } = {}) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal,
     });
   } catch (e) {
-    throw new PremiumError(e?.name === 'AbortError' ? 'timeout' : 'offline', 'Couldn’t reach Falwyna. Check your connection and try again.');
+    throw new PremiumError(e?.name === 'AbortError' ? 'timeout' : 'offline', 'Couldn’t reach Kindstart. Check your connection and try again.');
   } finally { clearTimeout(timer); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

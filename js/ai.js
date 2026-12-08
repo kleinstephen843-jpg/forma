@@ -1,4 +1,4 @@
-// AI food photo recognition. Photos go to the Falwyna Premium server, which asks Claude to estimate
+// AI food photo recognition. Photos go to the Kindstart Premium server, which asks Claude to estimate
 // the foods, portions, calories and macros. Results are always shown as editable estimates.
 import { scanMeal } from './premium.js';
 

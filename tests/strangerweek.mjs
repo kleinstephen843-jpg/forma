@@ -32,7 +32,7 @@ await p.getByText('What do you want most?').waitFor(); await p.getByRole('button
 await p.getByRole('button', { name: /Skip this one/ }).click(); await p.getByText('Anything we should go easy on?').waitFor(); await cont();
 await p.getByText('Your fitness experience').waitFor(); await p.getByRole('button', { name: /Skip this one/ }).click(); await p.getByRole('button', { name: /Skip this one/ }).click();
 for (let i = 0; i < 2; i++) await cont(); await cont();
-await p.getByText(/Your plan is ready/).waitFor(); await p.getByRole('button', { name: /Start using Falwyna/ }).click(); await p.waitForSelector('nav.tabbar'); await p.waitForTimeout(700);
+await p.getByText(/Your plan is ready/).waitFor(); await p.getByRole('button', { name: /Start using Kindstart/ }).click(); await p.waitForSelector('nav.tabbar'); await p.waitForTimeout(700);
 let t = await home(0);
 ok(/Joan/.test(t), 'day 1: greets her by name'); ok(!/recap|last week/i.test(t), 'day 1: no recap of a week that never happened');
 ok((await st()).streak?.current === 1, 'day 1: streak 1');

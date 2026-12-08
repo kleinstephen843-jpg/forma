@@ -141,5 +141,5 @@ export function shoppingItems(meal) {
 }
 export function shoppingText(meal) {
   const items = shoppingItems(meal); if (!items.length) return '';
-  return 'Shopping list: ' + cleanStr(meal.name, 80) + '\n' + items.map((x) => '• ' + x).join('\n') + '\n\nFrom Falwyna. Check what you already have at home first.';
+  return 'Shopping list: ' + cleanStr(meal.name, 80) + '\n' + items.map((x) => '• ' + x).join('\n') + '\n\nFrom Kindstart. Check what you already have at home first.';
 }

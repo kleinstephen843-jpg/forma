@@ -14,7 +14,7 @@ for (const scale of [1.6, 2]) for (const scheme of ['light', 'dark']) {
     await p.waitForTimeout(350); n++; const r = await bigCheck(p);
     for (const m of r.bad) ok(false, `step ${n} ${name} ${sfx}: ${m}`); ok(!r.side, `step ${n} ${name} ${sfx}: no sideways scroll`);
     // the main action must stay reachable: visible, or reachable by scrolling the page
-    const main = p.getByRole('button', { name: /Continue|Skip this one|Start using Falwyna|Get started/ }).first();
+    const main = p.getByRole('button', { name: /Continue|Skip this one|Start using Kindstart|Get started/ }).first();
     if (await main.count()) { await main.scrollIntoViewIfNeeded(); const bb = await main.boundingBox(); const tb = await p.evaluate(() => { const t = document.querySelector('nav.tabbar'); return t ? t.getBoundingClientRect().top : innerHeight; }); ok(bb && bb.y >= 0 && bb.y + bb.height <= 844 + 1 && bb.height >= 44, `step ${n} ${name} ${sfx}: main button reachable (${bb && Math.round(bb.y)},${bb && Math.round(bb.height)})`); }
     if (OUT) await p.screenshot({ path: `${OUT}/b3-${n}-${scheme}-${scale}.png` });
   };

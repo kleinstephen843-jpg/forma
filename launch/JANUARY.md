@@ -1,4 +1,4 @@
-# January plan: from "Mac arrives" to "Falwyna on the App Store"
+# January plan: from "Mac arrives" to "Kindstart on the App Store"
 
 Written 2026-12-06 from `launch/IOS_PUBLISHING.md`, `ios/README.md` and `server/SETUP.md`. Apple's own pages change: re-read the linked ones in IOS_PUBLISHING.md at each step (sizes, fees and review rules marked "not confirmed" there are still not confirmed).
 Times are estimates. "You" = the owner. "Claude" = a cloud session you start by saying what day you are on.
@@ -31,7 +31,7 @@ Claude writes, you test on the phone, in this order:
 2. Reminders (Local Notifications), haptics, share sheet for backup, links open in the system browser.
 3. Copy of her data into her account or the backup file (never change `unfold:v1` / `unfold-photos`).
 4. Airplane-mode test on the real phone: no crash, no blank screen.
-5. **Test Apple Health on your own iPhone** (H1): set `HEALTH_OPEN = true` for the test build only. Open Falwyna, tap Connect on Home, allow steps, active energy and workouts in Apple's sheet. Check: today's steps match the Health app; "Burned today" shows; walk or log a short workout on the Watch or iPhone and see it in Plan under the right day with the right miles; log the same walk by hand and see it appears once; Disconnect in Profile and see the numbers go; turn off a permission in Settings, Health and check nothing breaks. Then set it back to false until the owner decides to ship it.
+5. **Test Apple Health on your own iPhone** (H1): set `HEALTH_OPEN = true` for the test build only. Open Kindstart, tap Connect on Home, allow steps, active energy and workouts in Apple's sheet. Check: today's steps match the Health app; "Burned today" shows; walk or log a short workout on the Watch or iPhone and see it in Plan under the right day with the right miles; log the same walk by hand and see it appears once; Disconnect in Profile and see the numbers go; turn off a permission in Settings, Health and check nothing breaks. Then set it back to false until the owner decides to ship it.
 
 ## Days 10-14: In-App Purchase (Premium)
 - You: create the subscription product in App Store Connect (name, price: $8.28/month and $65.98/year match the web prices; do not change prices without deciding it).

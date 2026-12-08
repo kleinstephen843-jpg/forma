@@ -34,7 +34,7 @@ const noSide = async (p, m) => ok(!(await p.evaluate(() => document.documentElem
   const { ctx, p } = await toPlan();
   ok(await p.locator('#plan-offer').count() === 0, 'purchases paused: no Premium card');
   ok(!/premium|subscribe|\$8/i.test(await p.locator('.screen').innerText()), 'paused: no Premium words in the plan screen');
-  await p.getByRole('button', { name: /Start using Falwyna/ }).click(); await p.waitForSelector('nav.tabbar'); ok(true, 'paused: sign-up still finishes');
+  await p.getByRole('button', { name: /Start using Kindstart/ }).click(); await p.waitForSelector('nav.tabbar'); ok(true, 'paused: sign-up still finishes');
   await ctx.close();
 }
 { // open, no code

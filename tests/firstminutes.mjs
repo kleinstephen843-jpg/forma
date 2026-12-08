@@ -21,7 +21,7 @@ for (let i = 0; i < 40; i++) {
   const skip = p.getByRole('button', { name: /Skip this one/ });
   await tap((await skip.count()) ? skip.first() : btn(/Continue/));
 }
-await tap(btn(/Start using Falwyna/));
+await tap(btn(/Start using Kindstart/));
 await p.getByText('Log your first meal').waitFor(); await shot();
 const before = taps;
 await tap(btn(/Log a meal/));

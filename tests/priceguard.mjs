@@ -17,13 +17,13 @@ for (const f of SEEN) {
   const t = read(f);
   for (const m of t.matchAll(money)) { const v = m[1].replace(/,/g, ''); const n = Number(v).toFixed(2); if (!allowed.has(n) && !/\$\{/.test(t.slice(m.index, m.index + 2))) ok(false, `${f}: "$${m[1]}" is not a price from PRICES (${[...allowed].join(', ')})`); }
 }
-// 2. Stale prices never appear anywhere, docs included (competitor research rows in PREMIUM.md are not Falwyna prices).
+// 2. Stale prices never appear anywhere, docs included (competitor research rows in PREMIUM.md are not Kindstart prices).
 const STALE = [/\$\s?64\.99/, /\$\s?8\.00\b/, /\$\s?8 (a|per) month/i, /\$\s?8\/(mo|month)/i];
 for (const f of [...SEEN, ...DOCS]) { if (f === path.join('tests', 'priceguard.mjs')) continue; const t = read(f); for (const re of STALE) ok(!re.test(t), `${f}: old price ${re}`); }
 // 3. Old offers never appear anywhere (a competitor's offer in a research table is the only exception).
 const OLD = /free month|first month free|30-day|30 day (free|trial|money)|month free/i;
 for (const f of [...SEEN, ...DOCS]) { read(f).split('\n').forEach((line, i) => { if (OLD.test(line) && !/apple\.com\/apple-fitness|noom\.com|competitor/i.test(line)) ok(false, `${f}:${i + 1}: old offer wording: ${line.trim().slice(0, 90)}`); }); }
-// 4. The numbers in the owner's docs for Falwyna's own price, when written as "$8.28" / "$65.98", are the real ones (checked above); the worker agrees with the app.
+// 4. The numbers in the owner's docs for Kindstart's own price, when written as "$8.28" / "$65.98", are the real ones (checked above); the worker agrees with the app.
 const w = read('server/worker.js');
 ok(new RegExp(`amount: ${Math.round(PRICES.month * 100)},`).test(w) && new RegExp(`amount: ${Math.round(PRICES.year * 100)},`).test(w), 'worker PLANS amounts match PRICES');
 console.log(bad ? bad + ' FAILED' : `priceguard: all ok (${SEEN.length} visible files, ${DOCS.length} docs)`); process.exit(bad ? 1 : 0);

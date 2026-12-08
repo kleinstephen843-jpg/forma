@@ -1,4 +1,4 @@
-// Falwyna data store: one JSON document saved in this phone's localStorage.
+// Kindstart data store: one JSON document saved in this phone's localStorage.
 // Nothing leaves the device except food photos she chooses to scan (sent to the AI service).
 import { useState, useEffect } from './lib.js';
 
@@ -61,8 +61,8 @@ function rotateLastGood() {
   } catch { /* no room or unreadable: skip, the main data is what matters */ }
 }
 
-// A brand-new store never needs the one-time "new name" card (renameSeen); only data saved before the rename does.
-function fresh() { const d = defaults(); d.settings.renameSeen = true; return d; }
+// A brand-new store never needs the one-time "new name" card (nameSeen); only data saved before the rename does.
+function fresh() { const d = defaults(); d.settings.nameSeen = 'Kindstart'; return d; }
 
 // Old or damaged data may hold the wrong kind of value in a field (a number where a list belongs).
 // Every field gets the kind of value its default has, so later code can always read and push to it.

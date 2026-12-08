@@ -18,7 +18,7 @@ const E = 'mom@example.com';
   const h = makeWorker();
   ok((await h.call('/auth/start', { email: 'nope' })).body.error === 'bad_email', 'bad email');
   ok((await h.call('/auth/start', { email: ' Mom@Example.com ' })).body.sent === true, 'start ok');
-  ok(h.sent.length === 1 && /^\d{6} is your Falwyna/.test(h.sent[0].subject), 'code emailed');
+  ok(h.sent.length === 1 && /^\d{6} is your Kindstart/.test(h.sent[0].subject), 'code emailed');
   const code = h.lastCode(E);
   ok(!JSON.stringify([...h.kv._m.values()]).includes(code), 'code never stored in plain text');
   const v = await h.call('/auth/verify', { email: E, code: code.slice(0, 3) + ' ' + code.slice(3) });

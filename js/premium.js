@@ -1,4 +1,4 @@
-// Falwyna Premium on the phone: checkout, unlocking, status and AI scans (all through the Falwyna server).
+// Kindstart Premium on the phone: checkout, unlocking, status and AI scans (all through the Kindstart server).
 import { store } from './store.js';
 import { bump } from './premiumuse.js';
 import { PREMIUM_API, NO_LIVE_CALLS } from './config.js';
@@ -15,7 +15,7 @@ export const premium = (s = store.get()) => s.settings.premium || null;
 export const isPremium = (s = store.get()) => !!premium(s)?.active;
 
 async function call(path, body, { timeout = 30000 } = {}) {
-  if (!PREMIUM_API) throw new PremiumError('setup', 'Falwyna Premium isn’t available yet.');
+  if (!PREMIUM_API) throw new PremiumError('setup', 'Kindstart Premium isn’t available yet.');
   if (!navigator.onLine) throw new PremiumError('offline', 'You’re offline. Connect to the internet and try again.');
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeout);
@@ -26,14 +26,14 @@ async function call(path, body, { timeout = 30000 } = {}) {
     });
   } catch (e) {
     if (e?.name === 'AbortError') throw new PremiumError('timeout', 'That took too long. Check your connection and try again.');
-    throw new PremiumError('offline', 'Couldn’t reach Falwyna’s server. Check your connection and try again.');
+    throw new PremiumError('offline', 'Couldn’t reach Kindstart’s server. Check your connection and try again.');
   } finally {
     clearTimeout(timer);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const fallback = res.status === 413 ? 'That photo is too large. Try a different one.'
-      : res.status >= 500 ? 'Falwyna’s server had a hiccup. Please try again in a minute.'
+      : res.status >= 500 ? 'Kindstart’s server had a hiccup. Please try again in a minute.'
       : 'That didn’t work this time. Please try again.';
     const err = new PremiumError(data.error || 'server', data.message || fallback); err.status = res.status; throw err;
   }
@@ -178,13 +178,13 @@ export async function createFriendCode() {
   return r && r.ok === true && r.code ? r.code : null;
 }
 
-/** Send a meal photo to the Falwyna server for an AI estimate. */
+/** Send a meal photo to the Kindstart server for an AI estimate. */
 export async function scanMeal(dataUrl, hint) {
   // Development-only hook for testing the review screen on localhost; never active on a real phone.
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__unfoldScanMock) return structuredClone(window.__unfoldScanMock);
   const p = premium();
   if (!p?.token) {
-    if (!freeScansNow()) throw new PremiumError('premium_required', 'The AI scanner is part of Falwyna Premium.');
+    if (!freeScansNow()) throw new PremiumError('premium_required', 'The AI scanner is part of Kindstart Premium.');
     const r = await call('/scan', { freeDevice: fsDevice(), image: dataUrl, hint }, { timeout: 75000 }).catch((e) => { if (e.kind === 'free_scans_used') fsSet({ enabled: true, total: fsInfo.total, left: 0 }); throw e; });
     if (typeof r.freeScansLeft === 'number') fsSet({ enabled: true, total: fsInfo.total, left: r.freeScansLeft });
     return r;
@@ -203,13 +203,13 @@ export async function scanMeal(dataUrl, hint) {
   }
 }
 
-/** Ask Falwyna: one question to the coach. A server that doesn't know /ask yet (404/405) means "coming soon", never an error. */
+/** Ask Kindstart: one question to the coach. A server that doesn't know /ask yet (404/405) means "coming soon", never an error. */
 export async function askForma(question, context, catalog) {
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaAskMock) return structuredClone(await window.__formaAskMock(question));
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'Ask Falwyna is part of Falwyna Premium.');
+  if (!p?.token) throw new PremiumError('premium_required', 'Ask Kindstart is part of Kindstart Premium.');
   try { return await call('/ask', { token: p.token, question, context, catalog }, { timeout: 40000 }); } catch (e) {
-    if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Ask Falwyna is coming soon. We’ll let you know here when it’s ready.');
+    if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Ask Kindstart is coming soon. We’ll let you know here when it’s ready.');
     if (e.kind === 'premium_required') refreshStatus({ force: true });
     throw e;
   }
@@ -220,7 +220,7 @@ export async function describeMeal(text, candidates) {
   const slim = (candidates || []).map(({ id, name, serving }) => ({ id, name, serving }));
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaDescribeMock) return structuredClone(await window.__formaDescribeMock(text, slim));
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'Describing a meal is part of Falwyna Premium.');
+  if (!p?.token) throw new PremiumError('premium_required', 'Describing a meal is part of Kindstart Premium.');
   try { return await call('/describe', { token: p.token, text, candidates: slim }, { timeout: 40000 }); } catch (e) {
     if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Describing a meal is coming soon. For now, search for the food or scan a photo.');
     if (e.kind === 'premium_required') refreshStatus({ force: true });
@@ -232,7 +232,7 @@ export async function describeMeal(text, candidates) {
 export async function readLabel(dataUrl) {
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaLabelMock) return structuredClone(await window.__formaLabelMock(dataUrl));
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'Reading a label is part of Falwyna Premium.');
+  if (!p?.token) throw new PremiumError('premium_required', 'Reading a label is part of Kindstart Premium.');
   try { return await call('/label', { token: p.token, image: dataUrl }, { timeout: 50000 }); } catch (e) {
     if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Reading a label is coming soon. For now, type the numbers in by hand.');
     if (e.kind === 'premium_required') refreshStatus({ force: true });
@@ -244,7 +244,7 @@ export async function readLabel(dataUrl) {
 export async function fridgePhotoCall(dataUrl, ids) {
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaFridgePhotoMock) return structuredClone(await window.__formaFridgePhotoMock(dataUrl, ids));
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'Looking in your fridge is part of Falwyna Premium.');
+  if (!p?.token) throw new PremiumError('premium_required', 'Looking in your fridge is part of Kindstart Premium.');
   try { return await call('/fridgephoto', { token: p.token, image: dataUrl, ids }, { timeout: 50000 }); } catch (e) {
     if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'Looking at a photo is coming soon. For now, tick what you have.');
     if (e.kind === 'premium_required') refreshStatus({ force: true });
@@ -256,7 +256,7 @@ export async function fridgePhotoCall(dataUrl, ids) {
 export async function weekNoteCall(week, tweaks) {
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaWeekMock) return structuredClone(await window.__formaWeekMock(week, tweaks));
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'Your week, written for you, is part of Falwyna Premium.');
+  if (!p?.token) throw new PremiumError('premium_required', 'Your week, written for you, is part of Kindstart Premium.');
   return call('/week', { token: p.token, week, tweaks }, { timeout: 40000 });
 }
 
@@ -264,7 +264,7 @@ export async function weekNoteCall(week, tweaks) {
 export async function fridgeCall(have) {
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.__formaFridgeMock) return structuredClone(await window.__formaFridgeMock(have));
   const p = premium();
-  if (!p?.token) throw new PremiumError('premium_required', 'What can I make? is part of Falwyna Premium.');
+  if (!p?.token) throw new PremiumError('premium_required', 'What can I make? is part of Kindstart Premium.');
   try { return await call('/fridge', { token: p.token, have }, { timeout: 40000 }); } catch (e) {
     if (e.status === 404 || e.status === 405) throw new PremiumError('soon', 'New ideas are coming soon. Your matching recipes are shown above.');
     if (e.kind === 'premium_required') refreshStatus({ force: true });
