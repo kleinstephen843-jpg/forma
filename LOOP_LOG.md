@@ -1437,3 +1437,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~07:20, improver) — KK5 persona 2
 - **Persona 2 walked** (vegetarian): one real problem, fixed: Protein ideas suggested meat and fish to a vegetarian. Now filtered by eating style (name-based, since food categories mix meat in). Honest: fewer than three problems found; I did not invent more. `tests/persona2.mjs` passes in Chromium; **WebKit: persona2 and protein ALL PASS.** sw v255. Chromium protein, proteinlight pass. Full suite not run this run.
 - Next: KK5 persona 3 (three weeks in). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~07:35, improver) — KK5 persona 3
+- **Persona 3 walked** (three weeks in): no real problems found, so no code change and no sw bump; the log says so rather than inventing some. Next persona: 4 (back after 16 days away). Full suite not run this run. WebKit: no change to test. Owner items: none.
