@@ -19,7 +19,9 @@ export function momentText(ev, hasHistory = false) {
 }
 
 export function StreakChip({ s, today }) {
-  const [ev] = useState(() => takeEvent());
+  const [ev, setEv] = useState(() => takeEvent());
+  // The app can stay open across midnight (iPhone resumes it): pick up the new day's moment instead of keeping yesterday's line.
+  useEffect(() => { const e = takeEvent(); if (e) setEv(e); }, [s.streak]);
   const [open, setOpen] = useState(false);
   const v = view(s.streak, today);
   useEffect(() => {
@@ -29,7 +31,7 @@ export function StreakChip({ s, today }) {
       confetti(); toast(`${ev.current}-day streak. Well done!`);
       store.update((d) => { d.settings.badgesSeen = [...new Set([...(d.settings.badgesSeen || []), 'streak-' + ev.current])]; });
     }
-  }, []);
+  }, [ev]);
   if (!s.streak && !ev) return null;
   const n = v.current;
   const msg = momentText(ev, (s.history || []).length > 0);

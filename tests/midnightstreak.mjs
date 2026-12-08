@@ -1,0 +1,22 @@
+// Persona 14: the app stays open across midnight (iPhone resumes it). The new day counts, the line under the streak chip is the new day's, and Nutrition starts a fresh diary.
+import { chromium, serve, IOS_UA, richSeed } from './lib/seed.mjs';
+const PORT = 5496; const srv = await serve(PORT); const b = await chromium.launch(); const errs = []; let bad = 0;
+const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const t1 = new Date(2026, 11, 3, 23, 50), t2 = new Date(2026, 11, 4, 0, 10);
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: IOS_UA, serviceWorkers: 'block' });
+await c.route(/workers\.dev/, (r) => r.fulfill({ status: 503, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{}' }));
+await c.clock.setFixedTime(t1);
+await c.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, richSeed(t1));
+const p = await c.newPage(); p.on('console', (m) => m.type() === 'error' && !/503|Failed to load resource/.test(m.text()) && errs.push(m.text())); p.on('pageerror', (e) => errs.push(e.message));
+await p.goto(`http://127.0.0.1:${PORT}/`); await p.waitForSelector('#streak-chip'); await p.waitForTimeout(700);
+const chip = () => p.locator('#streak-chip').innerText(), msg = () => p.locator('#streak-msg').innerText().catch(() => '');
+ok(/1 day/.test(await chip()) && /Day 1/.test(await msg()), 'before midnight: 1 day, day 1 line');
+await c.clock.setFixedTime(t2);
+await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(1200);
+ok(/2 days/.test(await chip()), 'after midnight the chip counts day 2: ' + await chip());
+ok(/Day 2/.test(await msg()) && !/Day 1/.test(await msg()), 'the line under the chip is the new day\'s: ' + await msg());
+await p.evaluate(() => window.unfold.nav.go('nutrition')); await p.waitForTimeout(800);
+const t = await p.locator('.screen').first().innerText();
+ok(/Eaten\s*\n?\s*0/.test(t) || /Eaten[\s\S]{0,12}0/.test(t), 'a fresh empty diary after midnight');
+ok(!errs.length, 'no console errors: ' + errs.join('|'));
+await b.close(); srv.kill(); if (bad) process.exit(1); console.log('midnightstreak ok');

@@ -1492,3 +1492,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 13:** a new phone's first screen had no way to restore a saved backup (only Profile, after skipping setup). Fixed: a 48 px "I have a backup file" button on the welcome screen; it loads the backup code only when tapped (so `tests/preload.mjs` stays exact), keeps Premium state, shows a plain message for a wrong file and leaves "Get started" available. New `tests/restoreob.mjs`. sw v261. Second small finding (320 px + 160% text: footer covers the welcome title until she scrolls) logged in QA.md, not fixed. Fewer than three real problems found; said honestly.
 - Verified: `run-fast` with restoreob and preload FAST PASS; **WebKit: restoreob and preload ALL PASS** (installed to /tmp/pwb). Looked at the screenshot at 390 px and at 320 px with 160% text. Full suite not run this run.
 - Next: KK5 persona 14, then KK6 P7 after persona 15. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~12:30, improver) — KK5 persona 14 (logs across midnight)
+- **Persona 14:** with the app left open from 11:50 pm to 12:10 am, the new day counted (chip 2 days, empty diary), but the line under the chip still said "Day 1 of your streak" from the night before. Fixed: the streak chip now picks up the new day's moment when the streak changes ("Day 2. Nice to see you again."). New `tests/midnightstreak.mjs`. sw v262. One real problem; said honestly.
+- Verified: `run-fast` (midnightstreak, streakui, streak, preload) FAST PASS; **WebKit: midnightstreak and streakui ALL PASS.** Full suite not run this run.
+- Next: KK5 persona 15, then KK6 P7 re-score. Owner items: none.
