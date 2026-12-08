@@ -1555,3 +1555,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - **Persona 30** (free for a month, asks what she loses): no pressure wording on any tab. One gap fixed: the non-member Premium card now says "Everything that is free today stays free." (true by hard rule). New `tests/persona30.mjs`; sw v264. Fewer than three problems, said honestly.
 - Verified: `run-fast` premiumsame, priceguard, planoffer, premiumui, preload, size, smoke FAST PASS; **WebKit persona30, planoffer, premiumui ALL PASS**. Full suite not run.
 - Next: KK6 P7 re-score after persona 30, then write personas 31-35 (owner items: none).
+- **KK6 P7 (after persona 30):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 26-30 found one small wording gap; still no real stranger and no Mac. Wrote personas 31-35 in ROADMAP.md.
