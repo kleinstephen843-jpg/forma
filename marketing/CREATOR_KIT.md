@@ -1,4 +1,4 @@
-# FORMA creator kit
+# Falwyna creator kit
 
 For the owner. Nothing here is live. Use it when you launch. All claims must stay honest: no fake testimonials, no medical claims, no countdown pressure, no prices that aren't in the app.
 

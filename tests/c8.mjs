@@ -14,12 +14,12 @@ try {
     if (w !== +m[1] * +m[3] || h !== +m[2] * +m[3]) fail(`size ${href} ${w}x${h}`);
   }
   for (const f of ['icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon.svg']) if (!fs.existsSync(f)) fail('icon ' + f);
-  for (const need of ['apple-touch-icon', 'apple-mobile-web-app-capable', 'apple-mobile-web-app-title" content="FORMA', 'viewport-fit=cover', 'prefers-color-scheme: dark)" />']) if (!html.includes(need)) fail('missing ' + need);
+  for (const need of ['apple-touch-icon', 'apple-mobile-web-app-capable', 'apple-mobile-web-app-title" content="Falwyna', 'viewport-fit=cover', 'prefers-color-scheme: dark)" />']) if (!html.includes(need)) fail('missing ' + need);
   const b = await chromium.launch();
   for (const dark of [false, true]) {
     const errs = []; const p = await openApp(b, PORT, richSeed(), { errs, dark });
     await p.waitForTimeout(600);
-    const t = await p.title(); if (t !== 'FORMA') fail('title ' + t);
+    const t = await p.title(); if (t !== 'Falwyna') fail('title ' + t);
     const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
     if (bg !== (dark ? 'rgb(28, 26, 23)' : 'rgb(246, 243, 238)')) fail('launch colour ' + bg + ' dark=' + dark);
     if (process.env.SHOTS) {

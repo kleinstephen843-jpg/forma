@@ -82,7 +82,7 @@ export function Profile({ params = {} }) {
       <${Row} icon="calendar" label="Calendar reminders" value="Add your workout days to your phone’s calendar" onClick=${() => setSheet('calendar')} />
       <${Row} icon="download" label="Back up & restore" value="Save a copy of your data" onClick=${() => setSheet('backup')} />
       <${Row} icon="heart" label="Tell us what to improve" value="Write a note and send it in a message" onClick=${() => setSheet('feedback')} />
-      <${Row} icon="info" label="About FORMA" value="Who made it, and how it works" onClick=${() => setSheet('about')} />
+      <${Row} icon="info" label="About Falwyna" value="Who made it, and how it works" onClick=${() => setSheet('about')} />
       <${Row} icon="lock" label="Privacy" value=${signedIn() ? 'On this phone + your account backup' : 'Your data stays on this phone'} onClick=${() => setSheet('privacy')} />
     </div>
 
@@ -98,7 +98,7 @@ export function Profile({ params = {} }) {
     <${AskCard} />
     <button class="u-danger btn ghost block mt24" onClick=${() => setSheet('reset')}>Erase all data</button>
     <p class="tiny center"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of service</a></p>
-    <p class="tiny center">FORMA · v1.1 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
+    <p class="tiny center">Falwyna · v1.1 · Not medical advice. Check with a doctor before starting a new exercise or diet plan.</p>
 
     ${sheet === 'edit' && html`<${EditProfileSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'targets' && html`<${TargetsSheet} onClose=${() => setSheet(null)} />`}
@@ -109,8 +109,8 @@ export function Profile({ params = {} }) {
     ${sheet === 'calendar' && html`<${CalendarSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'feedback' && html`<${FeedbackSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'backup' && html`<${BackupSheet} onClose=${() => setSheet(null)} />`}
-    ${sheet === 'about' && html`<${Sheet} title="About FORMA" onClose=${() => setSheet(null)}>
-      <p><b>Why FORMA exists.</b> FORMA was made for my mom, who wanted one simple, kind place for her workouts and meals. If it works for her, it should work for you.</p>
+    ${sheet === 'about' && html`<${Sheet} title="About Falwyna" onClose=${() => setSheet(null)}>
+      <p><b>Why Falwyna exists.</b> Falwyna was made for my mom, who wanted one simple, kind place for her workouts and meals. If it works for her, it should work for you.</p>
       <p><b>How the food scanner works.</b> When you scan a meal, an AI makes its best guess at what is on the plate. It can be off, so every guess is yours to check and change before you save it.</p>
       <p><b>Where your data lives.</b> Your diary, workouts, weight and photos are saved on this phone. Nobody else can see them.</p>
       <ul class="small" id="keeps-list" style="margin:-4px 0 12px;padding-left:20px">
@@ -118,20 +118,20 @@ export function Profile({ params = {} }) {
         <li>Sent out only if you choose: a photo you scan (to guess the meal), or a backup if you sign in.</li>
         <li>Never sold, and never shown to anyone else.</li>
       </ul>
-      <p><b>Not medical advice.</b> FORMA is a wellness app. Talk to your doctor before starting a new exercise or eating plan.</p>
+      <p><b>Not medical advice.</b> Falwyna is a wellness app. Talk to your doctor before starting a new exercise or eating plan.</p>
       <!-- TODO-OWNER: at launch, replace this line with a real contact email link -->
-      <p><b>Say hello.</b> Questions or ideas? Tell the person who set up FORMA for you. They’d love to hear it.</p>
+      <p><b>Say hello.</b> Questions or ideas? Tell the person who set up Falwyna for you. They’d love to hear it.</p>
       <hr style="border:0;border-top:1px solid var(--line);margin:16px 0" />
-      <p class="small">FORMA · v1.1. If something ever looks off, close and reopen FORMA first.</p>
+      <p class="small">Falwyna · v1.1. If something ever looks off, close and reopen Falwyna first.</p>
       <p class="tiny">${lastError() ? 'Last problem this session: ' + lastError().message : 'No problems this session.'}</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'privacy' && html`<${Sheet} title="Privacy" onClose=${() => setSheet(null)}>
       ${signedIn()
-        ? html`<p>Your FORMA data is on this phone <b>and backed up to your FORMA account</b>, so you can use it on other devices. Progress photos stay only on this phone. You can delete your account any time in Profile.</p>`
-        : html`<p>Everything you put in FORMA stays <b>on this phone</b>: your profile, diary, workouts, weight, measurements and progress photos. If you make an account, a backup is also kept there.</p>`}
+        ? html`<p>Your Falwyna data is on this phone <b>and backed up to your Falwyna account</b>, so you can use it on other devices. Progress photos stay only on this phone. You can delete your account any time in Profile.</p>`
+        : html`<p>Everything you put in Falwyna stays <b>on this phone</b>: your profile, diary, workouts, weight, measurements and progress photos. If you make an account, a backup is also kept there.</p>`}
       <p><b>Two things leave your phone.</b></p>
-      <ul class="small"><li>A meal photo you scan with Premium goes to FORMA’s server, then to Anthropic’s Claude AI to guess the meal. It is not saved.</li>
-        <li>Subscriptions are handled by Stripe. Stripe keeps your email and payment details. FORMA never sees your card.</li></ul>
+      <ul class="small"><li>A meal photo you scan with Premium goes to Falwyna’s server, then to Anthropic’s Claude AI to guess the meal. It is not saved.</li>
+        <li>Subscriptions are handled by Stripe. Stripe keeps your email and payment details. Falwyna never sees your card.</li></ul>
       ${(() => { const c = storedCounts(s); const row = (n, one, many) => html`<div class="row between" style="padding:8px 0"><span>${n === 1 ? one : many}</span><b>${n}</b></div>`;
         return html`<div class="card flat" id="stored-counts" style="padding:4px 14px"><div class="eyebrow" style="padding:10px 0 0">What is saved on this phone</div>
           ${row(c.foods, 'Food logged', 'Foods logged')}${row(c.workouts, 'Workout finished', 'Workouts finished')}${row(c.weighIns, 'Weigh-in', 'Weigh-ins')}${row(c.photos, 'Progress photo', 'Progress photos')}</div>`; })()}
@@ -139,7 +139,7 @@ export function Profile({ params = {} }) {
       <button class="btn block" onClick=${() => setSheet(null)}>Got it</button></${Sheet}>`}
     ${sheet === 'reset' && html`<${Confirm} title="Erase everything?" message="This permanently deletes your profile, diary, workouts, history and measurements from this phone. It cannot be undone."
       confirmLabel="Erase all data" onClose=${() => setSheet(null)} onConfirm=${() => { store.reset(); indexedDB.deleteDatabase('unfold-photos');
-        // Erasing means erasing: the Ask FORMA chat and the pre-sync spare copy live in their own keys.
+        // Erasing means erasing: the Ask Falwyna chat and the pre-sync spare copy live in their own keys.
         try { localStorage.removeItem('forma:ask'); localStorage.removeItem('forma:backup-before-sync'); } catch {} }} />`}
   </div>`;
 }
@@ -241,7 +241,7 @@ function BackupSheet({ onClose }) {
       const name = `forma-backup-${ymd()}.json`;
       const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
       if (share && navigator.canShare?.({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: 'My FORMA backup' }); }
+        try { await navigator.share({ files: [file], title: 'My Falwyna backup' }); }
         catch (e) { if (e?.name === 'AbortError') { setBusy(false); return; } throw e; }
       } else {
         const a = document.createElement('a');
@@ -262,7 +262,7 @@ function BackupSheet({ onClose }) {
       for (const id in photos) await putPhoto(id, photos[id]);
       store.replace({ ...state, settings: { ...state.settings, premium, pendingClaim } });
       toast('Data restored'); onClose();
-    } catch { setErr('That file doesn’t look like a FORMA backup. Pick the .json file you saved, and try again.'); }
+    } catch { setErr('That file doesn’t look like a Falwyna backup. Pick the .json file you saved, and try again.'); }
   }
   const canShare = typeof navigator !== 'undefined' && !!navigator.share;
   return html`<${Sheet} title="Back up & restore" onClose=${onClose}>
@@ -274,7 +274,7 @@ function BackupSheet({ onClose }) {
     ${canShare && html`<button class="btn secondary block mt8" disabled=${busy} onClick=${() => exportData(false)}>Download as a file instead</button>`}
     <h3 class="mt12" style="margin-bottom:4px">Getting it back</h3>
     <ol class="small" style="margin:0 0 8px 18px;padding:0;line-height:1.5">
-      <li>Open FORMA on your phone, then <b>Profile</b>, then <b>Back up & restore</b>.</li>
+      <li>Open Falwyna on your phone, then <b>Profile</b>, then <b>Back up & restore</b>.</li>
       <li>Tap <b>Restore from a backup</b>.</li>
       <li>Pick your <b>forma-backup</b> file from Files, iCloud Drive or wherever you saved it.</li>
     </ol>
@@ -301,7 +301,7 @@ function CalendarSheet({ onClose }) {
     if (!ics) return;
     const file = new File([ics], 'forma-workouts.ics', { type: 'text/calendar' });
     try {
-      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'FORMA workout days' }); onClose(); return; }
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'Falwyna workout days' }); onClose(); return; }
     } catch (e) { if (e?.name === 'AbortError') return; }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(file); a.download = 'forma-workouts.ics';
@@ -319,7 +319,7 @@ function CalendarSheet({ onClose }) {
         <button class="btn block" onClick=${add}><${Icon} name="calendar" size=${18} /> Add to my calendar</button>
         <h3 class="u-mb8 mt16">Getting reminders on iPhone</h3>
         <ol class="small" style="padding-left:22px;margin:0;line-height:1.6">
-          <li>Keep FORMA handy: in Safari tap Share, then <b>Add to Home Screen</b>.</li>
+          <li>Keep Falwyna handy: in Safari tap Share, then <b>Add to Home Screen</b>.</li>
           <li>Tap <b>Add to my calendar</b> above, then <b>Add All</b> in the window that opens.</li>
           <li>Let Calendar alert you: Settings, then Notifications, then Calendar, then turn on <b>Allow Notifications</b>.</li>
         </ol>
@@ -329,21 +329,21 @@ function CalendarSheet({ onClose }) {
   </${Sheet}>`;
 }
 
-/** A note to the person who made FORMA. Nothing is sent by the app: she picks Messages (or any app) herself, so there is no address, account or tracking. */
+/** A note to the person who made Falwyna. Nothing is sent by the app: she picks Messages (or any app) herself, so there is no address, account or tracking. */
 function FeedbackSheet({ onClose }) {
   const [text, setText] = useState('');
   const [note, setNote] = useState('');
   async function send() {
-    const body = ('FORMA feedback:\n' + text.trim()).slice(0, 2000);
+    const body = ('Falwyna feedback:\n' + text.trim()).slice(0, 2000);
     try { if (navigator.share) { await navigator.share({ text: body }); onClose(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(body); setNote('Copied. Paste it into a message to the person who gave you FORMA.'); }
+    try { await navigator.clipboard.writeText(body); setNote('Copied. Paste it into a message to the person who gave you Falwyna.'); }
     catch { setNote('Please select the words above, copy them and paste them into a message.'); }
   }
   return html`<${Sheet} title="Tell us what to improve" onClose=${onClose}>
-    <p class="small u-mt0">Anything at all: something confusing, something you wish it did, something you love. Write it here, then send it in a message to the person who gave you FORMA.</p>
+    <p class="small u-mt0">Anything at all: something confusing, something you wish it did, something you love. Write it here, then send it in a message to the person who gave you Falwyna.</p>
     <label class="field"><span>Your note</span><textarea id="fb-text" class="input" rows="6" maxlength="1500" placeholder="Type here" value=${text} onInput=${(e) => setText(e.target.value)}></textarea></label>
     <button class="u-mh48 btn block mt12" id="fb-send" disabled=${text.trim().length < 3} onClick=${send}>Send in a message</button>
     ${note && html`<${Notice} kind="info"><span role="status">${note}</span></${Notice}>`}
-    <p class="tiny mt12" style="margin-bottom:0">FORMA does not send this anywhere by itself. You choose where it goes.</p>
+    <p class="tiny mt12" style="margin-bottom:0">Falwyna does not send this anywhere by itself. You choose where it goes.</p>
   </${Sheet}>`;
 }

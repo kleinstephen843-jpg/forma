@@ -1,4 +1,4 @@
-# Turning on FORMA Premium
+# Turning on Falwyna Premium
 
 Premium lets anyone scan meals with AI for **$8.28/month, or $65.98/year**. A trial of 8 days free is given only to people who enter a trial code (section 5h). You need two free accounts. The steps take about 20 minutes.
 
@@ -46,10 +46,10 @@ Put that address in `js/config.js` as `LIVE_API`, then commit and push. (Or just
 
 ## 5b. After every redeploy: the one-command smoke check
 In a terminal (needs Node, no key, spends nothing): `node server/smoke.mjs https://YOUR-WORKER.workers.dev`.
-It lists every FORMA feature as PASS or CHECK. "NOT IN THIS DEPLOY" means the old worker is still live: paste `server/worker.js` into the Worker again and Deploy. It also proves that non-members cannot reach any AI route and that the cost guard (monthly member budget, daily app ceiling, request size limits) is live.
+It lists every Falwyna feature as PASS or CHECK. "NOT IN THIS DEPLOY" means the old worker is still live: paste `server/worker.js` into the Worker again and Deploy. It also proves that non-members cannot reach any AI route and that the cost guard (monthly member budget, daily app ceiling, request size limits) is live.
 
 ### 5c. Do the Premium answers feel good? (about 20 calls, well under $0.10)
-`FORMA_FREE_CODE=your-free-code node server/check-ai.mjs https://YOUR-WORKER.workers.dev` asks Ask FORMA six normal questions, four it must refuse (medicine doses, crash diets, chest pain), describes four meals and asks for one new meal idea, and prints every answer for you to read, with PASS/CHECK marks for the mechanical rules. Your code is read from the environment only and never printed. Reading a label photo is not covered: try it once in the app with a real package. Do this once after the worker is redeployed and before anyone pays.
+`FORMA_FREE_CODE=your-free-code node server/check-ai.mjs https://YOUR-WORKER.workers.dev` asks Ask Falwyna six normal questions, four it must refuse (medicine doses, crash diets, chest pain), describes four meals and asks for one new meal idea, and prints every answer for you to read, with PASS/CHECK marks for the mechanical rules. Your code is read from the environment only and never printed. Reading a label photo is not covered: try it once in the app with a real package. Do this once after the worker is redeployed and before anyone pays.
 
 ## 5d. Optional switch: "Try 3 scans free" (off by default)
 Lets a stranger with no Premium try the AI meal scanner 3 times before deciding. It is OFF until you add one text variable in Cloudflare (Worker, Settings, Variables):
@@ -63,33 +63,33 @@ Plain words: nobody gets a free trial unless they type (or tap a link with) a tr
 1. In Cloudflare, your worker, Settings, Variables, add a **text** variable `TRIAL_CODES` = `LAUNCH,ANNA` (comma separated, not case sensitive, letters and digits only, 3 to 20 each). To add or remove a code, edit this one line; no code change and no redeploy of the code is needed. If it is unset, nobody gets a trial.
 2. Paste the new `server/worker.js` and deploy once (this task added the `/trial/check` route).
 3. Give a creator a link like `https://kleinstephen843-jpg.github.io/forma/?code=ANNA`: it fills the code box on the paywall (she still taps "Use this code").
-4. The checkout checks the code again on the server and starts the Stripe subscription with an 8-day trial. The code is saved on the Stripe subscription (metadata `trialcode`), so in Stripe you can see which creator brought each member. One trial per FORMA account (a signed-in account that already had its trial is told so and can still subscribe). Stripe itself does not stop a person with a second email from a second trial.
+4. The checkout checks the code again on the server and starts the Stripe subscription with an 8-day trial. The code is saved on the Stripe subscription (metadata `trialcode`), so in Stripe you can see which creator brought each member. One trial per Falwyna account (a signed-in account that already had its trial is told so and can still subscribe). Stripe itself does not stop a person with a second email from a second trial.
 5. Counts: with `STATS_TOKEN` set, `/stats` now also returns `trialCodes`: per code, per day, `trials` (started) and `paid` (first real payment seen; the worker notices it the next time that member's status is checked, so it can be a little late). No names, emails or ids.
 Iphone app: Apple's offer codes do the same job; see `launch/APP_STORE.md`.
 
 ## 5e. Trial-ending and renewal reminder emails (Stripe sends them; nothing to build)
 The worker already passes Stripe's trial end date to the app (`trialEnd`, from `/status`). Stripe itself can email people before the trial ends and before each renewal. Turn it on once, in Stripe (test mode first, then again in live mode):
 1. Stripe Dashboard, Settings, Billing, Subscriptions and emails (https://dashboard.stripe.com/settings/billing/automatic), section "Email notifications and customer management".
-2. Trial reminder: Stripe's own trial-ending email goes **7 days before** the trial ends (Stripe, same page). With an **8-day** trial that is day 1, which reads oddly, so leave **Send a reminder email 7 days before a free trial ends** OFF. I did not find a Stripe setting that changes the 7 days (not confirmed). The reminder people get instead is the app's Home note in the last 3 days, plus the date in Profile. Stripe also sends a `customer.subscription.trial_will_end` event 3 days before (it defaults to 3 days; Dashboard setting "Trial ending events", read 2026-12-06 at https://docs.stripe.com/billing/subscriptions/trials) and the worker can turn that event into a plain FORMA email (section 5j, off by default).
+2. Trial reminder: Stripe's own trial-ending email goes **7 days before** the trial ends (Stripe, same page). With an **8-day** trial that is day 1, which reads oddly, so leave **Send a reminder email 7 days before a free trial ends** OFF. I did not find a Stripe setting that changes the 7 days (not confirmed). The reminder people get instead is the app's Home note in the last 3 days, plus the date in Profile. Stripe also sends a `customer.subscription.trial_will_end` event 3 days before (it defaults to 3 days; Dashboard setting "Trial ending events", read 2026-12-06 at https://docs.stripe.com/billing/subscriptions/trials) and the worker can turn that event into a plain Falwyna email (section 5j, off by default).
 3. Turn on **Send emails about upcoming renewals**. The days are set under "Prevent failed payments", "Upcoming renewal events".
 4. Turn on **Send emails when card payments fail** (https://dashboard.stripe.com/revenue_recovery/emails) and **Send emails about expiring cards**.
 5. Under the same page, make the email link go to the Stripe customer portal (the "Manage subscription" link), so a person can cancel in two taps.
-6. Add your logo and colors under Settings, Branding so the emails look like FORMA.
-These emails only go to subscriptions that charge a card automatically, which is what FORMA uses.
+6. Add your logo and colors under Settings, Branding so the emails look like Falwyna.
+These emails only go to subscriptions that charge a card automatically, which is what Falwyna uses.
 Source: Stripe, "Automate customer emails", https://docs.stripe.com/billing/revenue-recovery/customer-emails (read 2026-12-06).
 **One date everywhere:** The app's own Home note appears in the last 3 days and the Profile line always shows the date. Both come from the same Stripe `trial_end`, so they always say the same day. `tests/trialdate.mjs` checks this.
 
 ## 5f. Optional switches: sign-up counts and friend codes (both off by default)
 **Anonymous step counts** (`EVENTS_ENABLED` = `true`). The app tells the server only "someone reached step X". Steps: first screen of setup, setup finished, plan seen, paywall seen, trial started, first workout done, came back after 7 days. There is no name, id, email, cookie or token in it, and each phone reports each step once. Turn it on by adding the text variable `EVENTS_ENABLED` = `true`. If it is off (or the worker is old) the app tries once, hears "no", and stays quiet for a day.
 To read the numbers, add a secret `STATS_TOKEN` (at least 16 random characters, keep it private). Then the owner can ask `/stats` for the last 1 to 30 days; nobody else can.
-**Friend codes** (`REFERRALS_ENABLED` = `true`). A paying member can make up to 3 one-time codes (`FRIEND-XXXXXX`) in Profile, under "Share FORMA with a friend". The row only appears once `PURCHASES_OPEN` is true in `js/config.js`. A code is checked once and used up. A friend code does NOT give a trial yet: the old free-trial wording is gone, and the app does not apply anything. Decision pending (asked in LOOP_LOG.md): should a friend code now give the 8-day trial? Leave this switch off.
+**Friend codes** (`REFERRALS_ENABLED` = `true`). A paying member can make up to 3 one-time codes (`FRIEND-XXXXXX`) in Profile, under "Share Falwyna with a friend". The row only appears once `PURCHASES_OPEN` is true in `js/config.js`. A code is checked once and used up. A friend code does NOT give a trial yet: the old free-trial wording is gone, and the app does not apply anything. Decision pending (asked in LOOP_LOG.md): should a friend code now give the 8-day trial? Leave this switch off.
 Everything above does nothing until you add the variable, so redeploying the worker changes nothing by itself.
 
 ## 5g. Optional switch: App Store purchases in the iPhone app (off by default)
 Built early for the January iPhone plan. Full steps, the Apple notice URL and what is not confirmed: `launch/APP_STORE.md`. In short: `APPSTORE_ENABLED` = `true` and `APPSTORE_BUNDLE_ID` = your bundle id (plus optional `APPSTORE_PRODUCT_IDS`). No Apple key or secret is needed. Off = those two routes answer "not found" and nothing else changes.
 
-## 5j. Optional switch: FORMA's own "your free days end soon" email (off by default)
-Plain words: 3 days before a trial charges, Stripe tells the worker, and the worker emails the member in FORMA's voice: the date, the price, and how to cancel in two taps. Needs email sending already working (section 6: `RESEND_API_KEY` + `MAIL_FROM`).
+## 5j. Optional switch: Falwyna's own "your free days end soon" email (off by default)
+Plain words: 3 days before a trial charges, Stripe tells the worker, and the worker emails the member in Falwyna's voice: the date, the price, and how to cancel in two taps. Needs email sending already working (section 6: `RESEND_API_KEY` + `MAIL_FROM`).
 1. Stripe Dashboard, Developers, Webhooks, Add endpoint: URL `https://<your worker>.workers.dev/stripe/webhook`, event `customer.subscription.trial_will_end` only. Copy the **signing secret** (starts `whsec_`).
 2. Cloudflare, your worker, Settings, Variables: add the **secret** `STRIPE_WEBHOOK_SECRET` (that value) and the **text** `TRIAL_EMAIL_ENABLED` = `true`. Paste the new `server/worker.js` and deploy.
 3. In Stripe, Settings, Billing, "Trial ending events", leave it at 3 days (the default). Keep Stripe's own 7-day trial email OFF (section 5e) so nobody gets two.
@@ -123,7 +123,7 @@ The app already has sign-in built in. It stays hidden until the server can send 
 **Which email service (recommended: Resend)**
 | Service | Free plan | Next step up | Notes |
 |---|---|---|---|
-| **Resend** (recommended) | 3,000 emails/month, 100/day, 3 domains (resend.com/pricing, read 2026-12-06) | Pro $20/month, 50,000 emails | Simplest. FORMA's worker already speaks to it. Needs only two settings. |
+| **Resend** (recommended) | 3,000 emails/month, 100/day, 3 domains (resend.com/pricing, read 2026-12-06) | Pro $20/month, 50,000 emails | Simplest. Falwyna's worker already speaks to it. Needs only two settings. |
 | Cloudflare Email Service | Beta. On the Workers Free plan it only sends to addresses you verified in your own account, so it cannot email customers; sending to anyone needs Workers Paid ($5/month) (developers.cloudflare.com/email-service, read 2026-12-06; its prices were not shown, so not confirmed) | not confirmed | Everything stays inside Cloudflare. The worker supports it through a binding named `EMAIL`. Pick this only if you move to Workers Paid anyway. |
 | Brevo | not confirmed (pricing page would not load) | not confirmed | Not wired into the worker; would need new code. Skip for now. |
 
@@ -138,19 +138,19 @@ The app already has sign-in built in. It stays hidden until the server can send 
    | Name | Type | Value |
    |---|---|---|
    | `RESEND_API_KEY` | Secret | the key from step 4 |
-   | `MAIL_FROM` | Text | `FORMA <hello@yourdomain.com>` (the domain from step 1) |
+   | `MAIL_FROM` | Text | `Falwyna <hello@yourdomain.com>` (the domain from step 1) |
 6. **Deploy the latest worker:** Edit code → replace everything with the current `server/worker.js` → Deploy. (Accounts, devices, change email, Premium on the account and the daily streak all need this newest file; the old worker keeps working but hides sign-in.)
 7. **The 5-minute test** (use your own email):
    1. Open `https://<your-worker>.workers.dev/auth/config` in a browser. It should say `"enabled":true`. If it says false, a secret name is misspelled or the deploy did not save.
-   2. Open FORMA in a fresh private window → Profile → Account → Create account. A 6-digit code should arrive within a minute (check spam the first time).
+   2. Open Falwyna in a fresh private window → Profile → Account → Create account. A 6-digit code should arrive within a minute (check spam the first time).
    3. Enter it. Profile should say "Signed in as … · Everything is backed up".
-   4. Log a meal, then open FORMA in a second browser or on a second phone, sign in with the same email, and see the meal.
+   4. Log a meal, then open Falwyna in a second browser or on a second phone, sign in with the same email, and see the meal.
    5. Profile → Signed-in devices should list both. Try "Sign out everywhere" on one.
 8. Optional later: `PHOTOS_ENABLED` and `PHONE_VERIFY_ENABLED` are separate switches with their own notes (`server/PHOTOS_SYNC.md`, `server/PHONE_VERIFY.md`). Leave them off for launch.
 
 **To turn accounts off again:** delete `MAIL_FROM` (or `RESEND_API_KEY`) in Variables and Secrets. Within a minute `/auth/config` says `enabled:false` and sign-in disappears from the app. Nothing is deleted: saved accounts stay in KV and come back when you add the setting again. Everyone's data also stays on their own phone.
 
-**What happens to Mom's data:** she opens FORMA as usual and everything is still there. When she chooses "Back up your progress to your account" she types her email, then the 6-digit code. Her phone's data is copied up to her account. Nothing is moved off her phone and nothing is lost or reset. If she later gets a new phone or deletes the app, she signs in with the same email and it all comes back. If she never signs in, nothing changes.
+**What happens to Mom's data:** she opens Falwyna as usual and everything is still there. When she chooses "Back up your progress to your account" she types her email, then the 6-digit code. Her phone's data is copied up to her account. Nothing is moved off her phone and nothing is lost or reset. If she later gets a new phone or deletes the app, she signs in with the same email and it all comes back. If she never signs in, nothing changes.
 
 Notes:
 - Synced data lives in the same `FORMA_KV` namespace (`acct:`, `data:`, `otp:` and `rl:` keys). Progress photos are never uploaded.

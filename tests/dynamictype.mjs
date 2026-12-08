@@ -31,7 +31,7 @@ for (const scale of [1.3, 1.6]) {
   await p.evaluate((s) => { document.documentElement.style.setProperty('font-size', 16 * s + 'px', 'important'); }, scale);
   for (const tab of ['Home', 'Nutrition', 'Workouts', 'Progress', 'Profile']) {
     const t = p.getByText(tab, { exact: true }).last(); if (await t.count()) { await t.click(); await p.waitForTimeout(400); } else bad.push(`${scale}x ${tab}: tab button not found`);
-    if (await p.getByText('FORMA needs a quick reload').count()) bad.push(`${scale}x ${tab}: crash screen shown`);
+    if (await p.getByText('Falwyna needs a quick reload').count()) bad.push(`${scale}x ${tab}: crash screen shown`);
     const r = await p.evaluate(checkLayout);
     r.forEach((x) => bad.push(`${scale}x ${tab}: ${x}`));
     if (shots) await p.screenshot({ path: `${shots}/dt-${scale}-${tab}.png` });

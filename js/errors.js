@@ -19,9 +19,9 @@ export class ErrorBoundary extends Component {
     return html`<main style="display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px">
       <div class="card center" style="max-width:420px">
         <${Art} name="warn" />
-        <h2>FORMA needs a quick reload</h2>
+        <h2>Falwyna needs a quick reload</h2>
         <p>Your data is safe. It’s saved on this phone. Reloading usually fixes it.</p>
-        <button class="btn block" onClick=${() => location.reload()}>Reload FORMA</button>
+        <button class="btn block" onClick=${() => location.reload()}>Reload Falwyna</button>
         <button class="btn ghost block mt12" onClick=${() => this.setState({ failed: false })}>Try again</button>
       </div></main>`;
   }

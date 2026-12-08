@@ -1,4 +1,4 @@
-// Meal ideas (names, hints, foods). Loads on demand (the first time Meal ideas, the week planner, the fridge sheet or Ask FORMA needs it), so tests/size.mjs holds it under 60 KB. TAGS and RECIPE_TIME for each idea live in js/data/recipes-tags.js, which loads up front: add new ones there.
+// Meal ideas (names, hints, foods). Loads on demand (the first time Meal ideas, the week planner, the fridge sheet or Ask Falwyna needs it), so tests/size.mjs holds it under 60 KB. TAGS and RECIPE_TIME for each idea live in js/data/recipes-tags.js, which loads up front: add new ones there.
 // Each idea: [id, slot, name, hint, [[food name, servings], ...]]  (slot: breakfast|lunch|dinner|snacks)
 export const IDEAS = [
   ['b1', 'breakfast', 'Greek yogurt with berries and nuts', 'Spoon berries and a few walnuts over the yogurt.',[['Greek yogurt, plain nonfat', 1],['Blueberries', 0.5],['Walnuts', 0.5]]],

@@ -1,4 +1,4 @@
-# FORMA go-live checklist (Premium)
+# Falwyna go-live checklist (Premium)
 
 Do this **only** when you have a bank account, Stripe is fully set up, and you've decided to launch.
 Until then the app says "Coming soon" and nobody can be charged. Tick each box in order.

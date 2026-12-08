@@ -20,7 +20,7 @@ try {
   await page.goto(`http://127.0.0.1:${PORT}/`);
   await page.waitForSelector('nav.tabbar');
   await page.locator('nav.tabbar').getByText('Profile').click();
-  await page.getByText('About FORMA').first().click();
+  await page.getByText('About Falwyna').first().click();
   const t = await page.locator('#keeps-list').innerText();
   if (!/Kept on your phone/.test(t) || !/Never sold/.test(t)) { bad++; console.log('FAIL list text', t); }
   await page.waitForTimeout(700);

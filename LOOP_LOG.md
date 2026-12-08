@@ -1,7 +1,13 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
-KK10 IN PROGRESS 2026-12-08T21:00Z
 
+## Run — 2026-12-08 (UTC ~21:30, improver) — KK10 rename FORMA to Falwyna
+- Replaced every readable "FORMA" with "Falwyna" in app text, index/manifest/pages/guides, sw.js comment, server/worker.js texts (emails, errors, SMS, coach prompt), docs, ios, launch/marketing, tests. Kept identifiers (FORMA_KV, FORMA_BROWSER etc.), storage keys, `forma-vNNN` cache prefix, URLs, history logs. App Store name draft "Falwyna: Fitness & Meals" is 24 characters (limit 30); fixed "thousands of foods" to "over 1,000 foods" in launch/APP_STORE.md.
+- New one-time Home card "Falwyna is our new name" (OK), only for stores saved before the rename (`settings.renameSeen`; fresh and erased stores start with it set). New `tests/rename.mjs`: no FORMA left in readable files, old backup still parses, saved data unchanged, card shows once, new users never see it.
+- Fixed a break I caused in the WK3 run: `js/ui.js` touched `document` at import time, which crashed `tests/recipecheck.mjs` in Node; now guarded.
+- Verified: Chromium fast set pass; **WebKit ALL PASS** (rename, wk3, a11y, starterdays); screenshots of first screen and Home looked at. Full suite in slices: see below. sw v272.
+- **NEEDS MANUAL WORKER REDEPLOY** (server/worker.js texts only; nothing breaks until then, old emails just say FORMA).
+- Next: KK5 persona walk 36 (personas 36-40 still to write). Owner items: redeploy the worker; rename of the App Store listing / Stripe product label is yours.
 ## Run — 2026-12-08 (UTC ~20:55, improver) — WK3
 - Installed WebKit (ok). No open Lane A QA row except WK3 (handed over from Lane B's note): fixed in `js/ui.js` (sheet returns focus to the last tapped button; Safari never focuses tapped buttons). New `tests/wk3.mjs`. Chromium: wk3, a11y, persona33, whole fast set pass. **WebKit ALL PASS** (wk3, a11y, persona33). `tests/lb9sheets.mjs` (WK2, Lane B's) still fails in WebKit: left for Lane B. sw v271. JS guard in `tests/size.mjs` raised 745 -> 750 KB (the shell was exactly on the line).
 - Persona 36 not walked: personas 36-40 are not written yet and the run's time ran out on WebKit setup. Next: write personas 36-40, walk 36. Owner items: none.

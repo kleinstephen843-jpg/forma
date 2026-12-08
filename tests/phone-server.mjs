@@ -3,7 +3,7 @@ import { makeWorker, signIn } from './lib/worker-harness.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const E = 'mom@example.com';
 const mk = (extra = {}) => { const texts = []; const h = makeWorker({ PHONE_VERIFY_ENABLED: 'true', SMS: { async send(m) { texts.push(m); } }, ...extra }); h.texts = texts; return h; };
-const code = (h) => /^(\d{6}) is your FORMA/.exec(h.texts.at(-1).body)[1];
+const code = (h) => /^(\d{6}) is your Falwyna/.exec(h.texts.at(-1).body)[1];
 { // off by default: email still works, config says no phone
   const h = makeWorker(); const s = await signIn(h, E);
   ok(s.session, 'email sign-in works with phone off');

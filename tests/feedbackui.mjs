@@ -21,7 +21,7 @@ async function phone({ share = true, dark = false, scale = 0 } = {}) {
   ok((await p.locator('#fb-send').boundingBox()).height >= 48, 'big Send button');
   if (OUT) await p.screenshot({ path: OUT + '/feedback.png' });
   await p.locator('#fb-send').click(); await p.waitForTimeout(300);
-  const sh = await p.evaluate(() => window.__shared); ok(sh.length === 1 && /bigger on the food screen/.test(sh[0].text) && /^FORMA feedback:/.test(sh[0].text), 'her words go to the share sheet: ' + JSON.stringify(sh));
+  const sh = await p.evaluate(() => window.__shared); ok(sh.length === 1 && /bigger on the food screen/.test(sh[0].text) && /^Falwyna feedback:/.test(sh[0].text), 'her words go to the share sheet: ' + JSON.stringify(sh));
   ok(await p.locator('#fb-text').count() === 0, 'the sheet closes after sharing');
   const net = await p.evaluate(() => window.__net.filter((u) => !u.startsWith(location.origin))); ok(net.length === 0, 'the app itself sends nothing anywhere: ' + net.join()); await ctx.close(); }
 { const { ctx, p } = await phone({ share: false }); await p.locator('#fb-text').fill('I love the walking videos.'); await p.locator('#fb-send').click(); await p.waitForTimeout(300);

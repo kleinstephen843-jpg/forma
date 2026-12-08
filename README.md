@@ -1,6 +1,6 @@
-# FORMA: Fitness & Nutrition
+# Falwyna: Fitness & Nutrition
 
-FORMA is a mobile-first fitness app (an installable PWA) with no build step: plain HTML/CSS/JS, using Preact and htm from a CDN.
+Falwyna is a mobile-first fitness app (an installable PWA) with no build step: plain HTML/CSS/JS, using Preact and htm from a CDN.
 
 ## Run it on this PC
 ```powershell
@@ -21,7 +21,7 @@ On the phone, open the URL, then:
 It then opens full-screen like a normal app and works offline (except the AI scanner).
 
 ## AI food photo scanner
-- Part of **FORMA Premium**. The photo goes from the phone to FORMA's own server (`server/worker.js`), which asks Claude for an estimate and saves nothing. No key is typed into the app or stored on the phone.
+- Part of **Falwyna Premium**. The photo goes from the phone to Falwyna's own server (`server/worker.js`), which asks Claude for an estimate and saves nothing. No key is typed into the app or stored on the phone.
 - Results are always shown as **estimates**. She can change portions, numbers or items, add missing ones, and nothing is saved until she adds it to the diary.
 - Without Premium, the scanner shows what Premium adds and a "Search or type food instead" button. Search (over 1,000 foods), barcode, Recent, saved meals and Manual entry are all free.
 - Purchases are paused; the app says "Subscriptions open soon."
@@ -34,12 +34,12 @@ It then opens full-screen like a normal app and works offline (except the AI sca
 - Meal ideas (inside Nutrition): 150 meals built from foods in the food list, so the calories and protein on each card are real. Each has a beginner recipe (exact amounts, before you start, one action per step, safe cooking temperatures, swaps, common mistakes, how to keep it), a chosen YouTube video, Cook mode (one big step at a time with timers), a shopping list button, and filters (10 minutes, No cooking, Vegetarian, One pan, Budget, Dairy-free, Cook once eat twice). "This week's meals" plans a few of them by day with one combined shopping list.
 - Progress: weight with an optional goal line and kind 4-week note, measurements, photos, personal bests, badges, share My week.
 - Profile: units, Gentle mode, warm-up and cool-down, sounds, calendar reminders, back up and restore, privacy.
-- Premium (purchases paused): scan a meal, describe it or read a label; Ask FORMA; your week in words and a plan that adjusts with Undo; What can I make?
+- Premium (purchases paused): scan a meal, describe it or read a label; Ask Falwyna; your week in words and a plan that adjusts with Undo; What can I make?
 
 ## Where data lives
 - Everything is stored on the phone: `localStorage` for the data and IndexedDB for photos. Without an account there is no server.
 - **Optional account** (hidden until the server has email sending switched on, see `server/SETUP.md` section 6): sign in with a 6-digit emailed code; data is backed up and merged record by record across phones, Premium and the daily streak follow the account, photos stay on the phone until the owner turns photo backup on (`server/PHOTOS_SYNC.md`). `tests/journey.mjs` proves "delete the app, sign back in, everything is there" against the real worker code.
-- **Daily streak** (`js/streak.js`): every calendar day FORMA is opened adds 1; a missed day restarts it at 1 (best is kept). The worker keeps its own record so it survives deleting the app and cannot be grown by moving the phone clock forward.
+- **Daily streak** (`js/streak.js`): every calendar day Falwyna is opened adds 1; a missed day restarts it at 1 (best is kept). The worker keeps its own record so it survives deleting the app and cannot be grown by moving the phone clock forward.
 - **Profile → Back up & restore** downloads a JSON backup. Photos can be included (optional); Premium access never is.
 
 ## Tests
@@ -61,7 +61,7 @@ The smoke test alone: `node tests/smoke.mjs` (needs Playwright with Chromium; it
 | `js/library.js`, `js/programs.js` | The 12 programs and the 4-week plan builder |
 | `js/data/foods*.js` | 1,032 foods. `tests/foodcheck.mjs` checks every one |
 | `js/data/recipes*.js`, `js/mealideas.js` | Meal ideas and their recipes. `tests/recipecheck.mjs` checks every recipe; `tools/check-videos.mjs` re-checks every video id (needs to reach YouTube) |
-| `js/ai.js`, `js/describe.js`, `js/fridge.js`, `js/coach.js` | The Premium helpers (photo scan, describe, label, What can I make?, Ask FORMA); all go through `server/worker.js` |
+| `js/ai.js`, `js/describe.js`, `js/fridge.js`, `js/coach.js` | The Premium helpers (photo scan, describe, label, What can I make?, Ask Falwyna); all go through `server/worker.js` |
 | `js/mealplan.js`, `js/screens/mealplanui.js` | This week's meals and its shopping list |
 | `js/streak.js` | The daily streak |
 | `sw.js` | Offline shell. Bump `VERSION` with every app change |

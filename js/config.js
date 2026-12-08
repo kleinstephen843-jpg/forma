@@ -1,4 +1,4 @@
-// Address of the FORMA Premium server (Cloudflare Worker), e.g. 'https://forma-premium.yourname.workers.dev'.
+// Address of the Falwyna Premium server (Cloudflare Worker), e.g. 'https://forma-premium.yourname.workers.dev'.
 // Leave empty until the server is deployed; the app then shows Premium as "coming soon".
 const LIVE_API = 'https://forma-premium.kleinstephen843.workers.dev';
 
@@ -25,7 +25,7 @@ export const TRIAL_DAYS = 8;
 // so they can never disagree. Every line must already work (tests/premiumsame.mjs and tests/premiumdoc.mjs).
 export const PREMIUM_INCLUDED = [
   { icon: 'camera', title: 'Scan a meal, describe it, or read a label', text: 'Calories and protein without typing it all in. You can edit before anything is saved.' },
-  { icon: 'sparkle', title: 'Ask FORMA', text: 'Kind answers about workouts, food and starting again' },
+  { icon: 'sparkle', title: 'Ask Falwyna', text: 'Kind answers about workouts, food and starting again' },
   { icon: 'calendar', title: 'Your week, in words', text: 'A short note each Monday, and a plan that adjusts itself with Undo' },
   { icon: 'search', title: 'What can I make?', text: 'Tick what you have, or take a photo of your fridge, and get a meal' },
 ];

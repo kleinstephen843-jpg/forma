@@ -1,4 +1,4 @@
-// FORMA app shell: tabs, navigation, overlays.
+// Falwyna app shell: tabs, navigation, overlays.
 import { html, render, useState, useEffect } from './lib.js';
 import { store, useStore } from './store.js';
 import { Icon, toast, confetti } from './ui.js';
@@ -66,7 +66,7 @@ if (ret) {
     checkPendingClaim().then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('unfold:premium-unlocked')); });
   }
 }
-window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('FORMA Premium unlocked — happy scanning!'); });
+window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('Falwyna Premium unlocked — happy scanning!'); });
 
 try { captureSource(store); } catch {}
 try { installStreak(store); } catch {}
@@ -74,7 +74,7 @@ try { installEvents(store); } catch {}
 // Apple Health (iPhone app only): read it when the app opens and when she comes back to it.
 if (window.Capacitor) import('./health.js').then((m) => { m.refreshHealth(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') m.refreshHealth(); }); }).catch(() => {});
 whenIdle(() => { Nutrition.preload(); whenIdle(() => { Workouts.preload(); Player.preload(); whenIdle(() => { Progress.preload(); Profile.preload(); import('./screens/getplan.js').catch(() => {}); import('./screens/activity.js').catch(() => {}); }); }); });
-document.getElementById('app').replaceChildren(); // drop the "FORMA" start-up logo; left in place it added a blank screen at the bottom of every page
+document.getElementById('app').replaceChildren(); // drop the "Falwyna" start-up logo; left in place it added a blank screen at the bottom of every page
 render(html`<${ErrorBoundary}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
 
 // expose for debugging in dev tools

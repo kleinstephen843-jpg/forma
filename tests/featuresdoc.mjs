@@ -1,5 +1,5 @@
 // LB11: FEATURES.md (the plain-English feature list the App Store listing is written from) and README.md stay true.
-// Pure: the numbers they quote must match the app's data, FORMA's prices are never written there, and the
+// Pure: the numbers they quote must match the app's data, Falwyna's prices are never written there, and the
 // wording keeps to COPY.md (no labels for her, no medical promises). No browser needed, so it runs in every fast check.
 import { readFileSync } from 'node:fs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };

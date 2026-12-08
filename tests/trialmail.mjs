@@ -1,4 +1,4 @@
-// Y5c: Stripe's trial_will_end event -> one plain FORMA email. Real worker, Stripe faked, signed events made here.
+// Y5c: Stripe's trial_will_end event -> one plain Falwyna email. Real worker, Stripe faked, signed events made here.
 import { makeWorker } from './lib/worker-harness.mjs';
 import worker from '../server/worker.js';
 import { createHmac } from 'node:crypto';

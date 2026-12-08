@@ -27,7 +27,7 @@ export function makeR2() {
 }
 export function makeWorker(extra = {}) {
   const sent = [];
-  const env = { APP_URL: APP + '/forma/', TOKEN_SECRET: 'test-secret-test-secret-test-secret-1234', MAIL_FROM: 'FORMA <hi@example.test>',
+  const env = { APP_URL: APP + '/forma/', TOKEN_SECRET: 'test-secret-test-secret-test-secret-1234', MAIL_FROM: 'Falwyna <hi@example.test>',
     FORMA_KV: makeKV(), EMAIL: { async send(m) { sent.push(m); } }, ...extra };
   // h.setDay('2026-12-04') makes the SERVER believe it is that day (noon UTC) while a call runs; h.setDay(null) goes back to real time.
   let fakeAt = null;

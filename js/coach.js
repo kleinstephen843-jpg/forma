@@ -1,4 +1,4 @@
-// Ask FORMA (Premium): builds the small, private summary the server needs, and keeps the chat on this phone only.
+// Ask Falwyna (Premium): builds the small, private summary the server needs, and keeps the chat on this phone only.
 import { EXERCISES } from './data/exercises.js';
 import { RECIPE_TIME } from './data/recipes-tags.js';
 import { PROGRAMS } from './library.js';
@@ -15,7 +15,7 @@ export const DISCLAIMER = 'This is general guidance, not medical advice. For pai
 export const MAX_Q = 400;
 
 let ideas = null;
-/** The meal ideas Ask FORMA can point at. Empty until loadRecipeIdeas() has finished (the list loads on demand). */
+/** The meal ideas Ask Falwyna can point at. Empty until loadRecipeIdeas() has finished (the list loads on demand). */
 export const recipeIdeas = () => ideas || [];
 export const loadRecipeIdeas = () => loadIdeas().then(() => (ideas ||= buildMealIdeas(FOODS).filter((m) => RECIPE_TIME[m.id])));
 
@@ -36,7 +36,7 @@ export function pickCatalog(question) {
   };
 }
 
-/** A compact summary of her own data. Nothing here leaves the phone except to the FORMA server, for this one question. */
+/** A compact summary of her own data. Nothing here leaves the phone except to the Falwyna server, for this one question. */
 export function buildContext(s, now = new Date()) {
   const p = s.profile || {};
   const from = ymd(addDays(now, -14));

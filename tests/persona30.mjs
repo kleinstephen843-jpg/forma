@@ -1,4 +1,4 @@
-// KK5 persona 30: has used FORMA free for a month and asks "what do I lose if I never pay?"
+// KK5 persona 30: has used Falwyna free for a month and asks "what do I lose if I never pay?"
 // Answer must be honest and calm: nothing is taken away, no countdown, no scolding, Premium listed as extras; her data and the free screens all still work.
 import { chromium, serve, richSeed, openApp } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };

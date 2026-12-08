@@ -1,4 +1,4 @@
-# What FORMA does
+# What Falwyna does
 
 A plain-English list of every feature, where to find it, and the words the app itself uses. Written for the App Store listing and for anyone who wants to know what is in the app without opening the code.
 
@@ -8,7 +8,7 @@ Last checked against the app: 2026-12-07 (forma-v232).
 
 ## In one paragraph
 
-FORMA is a calm, kind fitness and food app for women who want to get stronger at their own pace. It covers the whole day in one place: gentle workouts with a cartoon showing each move, a food diary with over 1,000 foods, 150 easy meal ideas with step-by-step recipes, and progress tracking that celebrates showing up. Nothing is shamed, nothing is hidden behind small print, and everything she enters stays on her phone unless she chooses otherwise.
+Falwyna is a calm, kind fitness and food app for women who want to get stronger at their own pace. It covers the whole day in one place: gentle workouts with a cartoon showing each move, a food diary with over 1,000 foods, 150 easy meal ideas with step-by-step recipes, and progress tracking that celebrates showing up. Nothing is shamed, nothing is hidden behind small print, and everything she enters stays on her phone unless she chooses otherwise.
 
 ## Who it is for
 
@@ -30,7 +30,7 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 | Feature | Where | What she sees |
 |---|---|---|
 | Today at a glance | Home | "Today's nutrition" with calories left, and Protein, Carbs and Fat bars. "Today's workout", or on a rest day: "A walk or stretch is always a good idea." |
-| Daily streak | Top of Home | Tap it for "Your daily streak": current streak, best streak and the last two weeks. "Open FORMA each day to keep it going." |
+| Daily streak | Top of Home | Tap it for "Your daily streak": current streak, best streak and the last two weeks. "Open Falwyna each day to keep it going." |
 | This week | Home | A strip of the seven days. A small ring means a workout is planned, a filled dot means it is done. |
 | A kind recap | Home | "You showed up 4 days this week. A workout, a meal or a glass of water all count." Rest days never break her weeks in a row. |
 | Try a 5-minute stretch | Home, on rest days | A short, gentle routine for days with nothing planned. |
@@ -60,7 +60,7 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 | Log a walk or other activity | Home and Workouts | Walk, Swim, Bike, Yoga or stretch class, Dance, Gardening or Something else, with minutes and how it felt. "It all counts." |
 | Past workouts | Workouts | Every finished workout and activity. Each can be opened, fixed or deleted. |
 | Gentle mode | Profile | "Show easier chair or wall versions first." |
-| Progress on her terms | Player | From what she logged and how it felt, FORMA suggests a weight for next time. Nothing changes unless she taps. |
+| Progress on her terms | Player | From what she logged and how it felt, Falwyna suggests a weight for next time. Nothing changes unless she taps. |
 
 ## Food
 
@@ -117,8 +117,8 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 | Sounds | Profile | "A soft chime when a rest is over." |
 | Calendar reminders | Profile | Adds her workout days to her phone's own calendar at a time she picks. "Nothing leaves your phone." |
 | Back up & restore | Profile | "Save a copy of your profile, diary, workouts and progress, so a lost or new phone never means starting over." |
-| Tell us what to improve | Profile | A note she sends herself, by message. "FORMA does not send this anywhere by itself." |
-| About FORMA | Profile | Why it exists, how the food scanner works, and where her data lives. |
+| Tell us what to improve | Profile | A note she sends herself, by message. "Falwyna does not send this anywhere by itself." |
+| About Falwyna | Profile | Why it exists, how the food scanner works, and where her data lives. |
 | Privacy | Profile | In short plain sentences, with a count of what is saved on the phone. |
 | Erase all data | Profile | Removes everything from the phone, after asking. |
 | Light and dark | Follows the phone | Both are fully supported, and so is the phone's larger text setting. |
@@ -133,12 +133,12 @@ Everything above is free and stays free. Premium adds the things that need an AI
 | Scan a meal | Home, and Nutrition, Add food | She takes a photo and gets an estimate of what is on the plate. "The AI makes an estimate. You check it before it's saved." Up to 20 a day. |
 | Describe it | Add food | She types what she ate in her own words, for example "two eggs, toast and a coffee", and checks the result before saving. |
 | Read a label | Add food | A photo of a nutrition label becomes a food in My foods. |
-| Ask FORMA | Home | "A kind answer about workouts, food, or restarting." It knows her goal and her go-easy spots. |
+| Ask Falwyna | Home | "A kind answer about workouts, food, or restarting." It knows her goal and her go-easy spots. |
 | Your week, in words | Home, each Monday | A short note about her week and one small change she can accept or leave. |
 | A plan that adjusts | Home | After "How hard did that feel?", the plan eases or builds a little, says why in one line, and offers Undo. |
 | What can I make? | Nutrition | "Tick what you have at home", or take a photo of the fridge, and see which recipes fit and what is still needed. |
 | Your Premium | Profile | What she used this month, what is included, and "Cancel anytime in two taps". "Everything that was free stays free." |
-| Share FORMA with a friend | Your Premium | A one-time code to send to a friend, up to 3 (once friend codes are open). |
+| Share Falwyna with a friend | Your Premium | A one-time code to send to a friend, up to 3 (once friend codes are open). |
 
 ## Account (optional, switched on by the owner at launch)
 
@@ -161,7 +161,7 @@ Everything above is free and stays free. Premium adds the things that need an AI
 - Food values are typical averages, not brand-specific.
 - The exercise demos are cartoons, not videos. The video button opens a YouTube search.
 - Recipe videos are other people's YouTube videos of a similar dish, picked by hand. They need a connection.
-- FORMA is a wellness app, not medical advice. "Talk to your doctor before starting a new exercise or eating plan."
+- Falwyna is a wellness app, not medical advice. "Talk to your doctor before starting a new exercise or eating plan."
 
 ## For the App Store listing: short lines that are all true today
 

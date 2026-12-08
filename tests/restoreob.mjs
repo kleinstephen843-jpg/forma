@@ -21,7 +21,7 @@ await btn.waitFor();
 const box = await btn.boundingBox(); ok(box.height >= 48, 'restore button is at least 48 px tall');
 if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/restoreob.png' });
 await p.setInputFiles('input[type=file]', junk); await p.waitForTimeout(500);
-ok(/doesn.t look like a FORMA backup/.test(await p.locator('body').innerText()), 'wrong file: plain message');
+ok(/doesn.t look like a Falwyna backup/.test(await p.locator('body').innerText()), 'wrong file: plain message');
 ok(await p.getByRole('button', { name: /Get started/ }).isVisible(), 'wrong file: she can still start fresh');
 await p.setInputFiles('input[type=file]', good); await p.waitForSelector('nav.tabbar'); await p.waitForTimeout(600);
 const st = await p.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));

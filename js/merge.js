@@ -1,4 +1,4 @@
-// Three-way merge of FORMA data, so two phones never overwrite each other.
+// Three-way merge of Falwyna data, so two phones never overwrite each other.
 //   base   = the copy both sides last agreed on (what this phone last synced); may be null
 //   local  = this phone now        remote = the account now
 //   localNewer = true when this phone's latest edit is newer than the account's (breaks real ties)

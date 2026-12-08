@@ -19,7 +19,7 @@ export function photoSizeMB(photos) {
 /** Read a backup file's text. Returns { state, photos } or throws. */
 export function parseBackup(text) {
   const data = JSON.parse(text);
-  if (!data || data.version !== 1 || !data.profile) throw new Error('not a FORMA backup');
+  if (!data || data.version !== 1 || !data.profile) throw new Error('not a Falwyna backup');
   const { photoData, exportedAt, ...state } = data;
   return { state, photos: photoData && typeof photoData === 'object' ? photoData : {}, exportedAt };
 }

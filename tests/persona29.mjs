@@ -11,7 +11,7 @@ for (const u of urls) {
   p.on('dialog', (d) => { errs.push('dialog ' + d.message()); d.dismiss(); });
   await p.goto(`http://127.0.0.1:5429${u}`); await p.waitForTimeout(1200);
   const txt = await p.innerText('body');
-  ok(/welcome|get started|set up|skip setup|FORMA/i.test(txt) && txt.trim().length > 40, u + ' no welcome: ' + txt.slice(0, 80));
+  ok(/welcome|get started|set up|skip setup|Falwyna/i.test(txt) && txt.trim().length > 40, u + ' no welcome: ' + txt.slice(0, 80));
   ok(!/NaN|undefined|\bnull\b/.test(txt), u + ' odd text');
   const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   ok(w[0] <= w[1] + 1, u + ' sideways');

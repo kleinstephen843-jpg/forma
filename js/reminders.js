@@ -24,7 +24,7 @@ export function buildIcs(state, { hour = 9, minute = 0, minutes = 30, url = '', 
   const days = workoutDays(state);
   if (!days.length) return null;
   const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FORMA//Workout days//EN', 'CALSCALE:GREGORIAN'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Falwyna//Workout days//EN', 'CALSCALE:GREGORIAN'];
   for (const d of days) {
     // first occurrence: the next date (today included) that falls on this weekday
     const first = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -37,8 +37,8 @@ export function buildIcs(state, { hour = 9, minute = 0, minutes = 30, url = '', 
       `DTSTART:${day}T${pad(hour)}${pad(minute)}00`,
       `DTEND:${day}T${pad(Math.min(23, Math.floor(endMin / 60)))}${pad(endMin >= 1440 ? 59 : endMin % 60)}00`,
       `RRULE:FREQ=WEEKLY;BYDAY=${ICS_DAYS[d.dow]}`,
-      `SUMMARY:${esc('FORMA: ' + d.name)}`,
-      `DESCRIPTION:${esc('Your gentle workout time. Even 10 minutes counts.' + (url ? ' Open FORMA: ' + url : ''))}`,
+      `SUMMARY:${esc('Falwyna: ' + d.name)}`,
+      `DESCRIPTION:${esc('Your gentle workout time. Even 10 minutes counts.' + (url ? ' Open Falwyna: ' + url : ''))}`,
       ...(url ? [`URL:${url}`] : []),
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc('Workout time, whenever you are ready')}`, 'TRIGGER:-PT10M', 'END:VALARM',
       'END:VEVENT');

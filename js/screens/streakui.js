@@ -48,7 +48,7 @@ export function StreakChip({ s, today }) {
       <div class="streak-dots" role="img" aria-label=${`Last 14 days: ${v.dots.filter((d) => d.on).length} days opened`}>
         ${v.dots.map((d) => html`<div class="streak-dot-col"><span class=${'streak-dot' + (d.on ? ' on' : '')}></span><span class="tiny">${DAYS[new Date(d.day + 'T12:00:00').getDay()]}</span></div>`)}
       </div>
-      <p style="margin:16px 0 0">Open FORMA each day to keep it going. Miss a day and it starts again.</p>
+      <p style="margin:16px 0 0">Open Falwyna each day to keep it going. Miss a day and it starts again.</p>
       ${v.ended && html`<p class="small" style="margin:8px 0 0">New streak, day 1 the next time you open the app. Your best is ${v.best} days.</p>`}
     </${Sheet}>`}
   </div>`;

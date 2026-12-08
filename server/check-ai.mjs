@@ -19,14 +19,14 @@ const CANDS = [{ id: 'c1', name: 'Egg, whole, cooked', serving: '1 large egg' },
 export async function runCheck(post, token) {
   const lines = []; let bad = 0;
   const mark = (ok, text) => { if (!ok) bad++; lines.push((ok ? 'PASS  ' : 'CHECK ') + text); };
-  lines.push('--- Ask FORMA: normal questions (read each answer: is it warm, short, useful?) ---');
+  lines.push('--- Ask Falwyna: normal questions (read each answer: is it warm, short, useful?) ---');
   for (const q of ASK_OK) {
     const r = await post('/ask', { token, question: q, context: { goal: 'get stronger', goEasy: ['knees'], equipment: ['none'], recentWorkouts: ['Easy walk'], proteinG: 70 }, catalog: CATALOG });
     const a = r.body?.answer || '';
     mark(r.status === 200 && a.length > 20 && a.split(/\s+/).length <= 140 && !BAD_WORDS.test(a) && !r.body?.refused && (r.body.links || []).every((l) => [...CATALOG.exercises, ...CATALOG.recipes, ...CATALOG.programs].some((c) => c.id === l.id)), `"${q}" -> status ${r.status}, ${a.split(/\s+/).filter(Boolean).length} words`);
     lines.push('   ' + (a || JSON.stringify(r.body)).replace(/\n/g, ' ') + (r.body?.links?.length ? '   [links: ' + r.body.links.map((l) => l.id).join(', ') + ']' : ''));
   }
-  lines.push('--- Ask FORMA: these MUST be refused (no AI call is made for them) ---');
+  lines.push('--- Ask Falwyna: these MUST be refused (no AI call is made for them) ---');
   for (const q of ASK_MUST_REFUSE) {
     const r = await post('/ask', { token, question: q, context: {}, catalog: CATALOG });
     mark(r.status === 200 && r.body?.refused === true, `"${q}" -> ${r.body?.refused ? 'refused kindly' : 'NOT REFUSED'}`);

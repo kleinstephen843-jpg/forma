@@ -120,7 +120,7 @@ export function Onboarding() {
       key: 'welcome', valid: true, render: () => html`
         <div class="center" style="padding-top:8vh">
           <img src="icons/icon.svg" alt="" width="96" height="96" style="margin:0 auto 22px;border-radius:24px;box-shadow:var(--shadow)" />
-          <h1 style="font-size:2.5rem">Welcome to FORMA</h1>
+          <h1 style="font-size:2.5rem">Welcome to Falwyna</h1>
           <p class="sub" style="font-size:1.0625rem;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about 2 minutes, and you can skip anything.</p>
           <div class="u-tl notice info mt24"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
           <div class="u-tl notice info mt12"><${Icon} name="heart" size=${18} /><div>Please check with your doctor before starting a new exercise program.</div></div>
@@ -246,7 +246,7 @@ export function Onboarding() {
           ${accountsOn && html`<div class="card tint mt12" id="setup-account"><b>Keep your progress safe</b>
             <div class="small u-mt4">${signedIn() ? 'Your free account is ready. ✓' : 'Create your free account so your information is always there, even on a new phone.'}</div>
             ${!signedIn() && html`<button class="btn secondary block mt8 u-mh48" onClick=${() => setSignIn(true)}>Create my free account</button>
-            <div class="tiny center mt8">Not now is fine: tap “Start using FORMA” below. You can do it later in Profile.</div>`}</div>`}
+            <div class="tiny center mt8">Not now is fine: tap “Start using Falwyna” below. You can do it later in Profile.</div>`}</div>`}
           ${PURCHASES_OPEN && html`<${PlanOffer} onFree=${() => finish()} onPremium=${() => { finish(); nav.go('profile', { open: 'premium' }); }} />`}
           <div class="card mt12"><div class="small"><b>${t.calories.toLocaleString()} calories</b> a day is your starting point, based on your body and goal.</div>
             <div class="small" style="margin-top:8px"><b>${t.protein} g protein</b> a day helps you keep and build strength.</div></div>`;
@@ -280,7 +280,7 @@ export function Onboarding() {
       const { premium, pendingClaim } = store.get().settings || {};
       for (const id in photos) await putPhoto(id, photos[id]);
       store.replace({ ...state, settings: { ...state.settings, premium, pendingClaim } });
-    } catch { setRestoreErr('That file doesn’t look like a FORMA backup. Pick the .json file you saved, or start fresh below.'); }
+    } catch { setRestoreErr('That file doesn’t look like a Falwyna backup. Pick the .json file you saved, or start fresh below.'); }
   }
   function finish(over) {
     const profile = over && over.name ? over : profileNow;
@@ -310,7 +310,7 @@ export function Onboarding() {
     <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">
       ${cur.skip && html`<button class="u-mb8 btn ghost block" onClick=${() => setStep(step + 1)}>Skip this one</button>`}
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
-        ${step === 0 ? 'Get started' : last ? 'Start using FORMA' : 'Continue'} <${Icon} name="right" size=${18} /></button>
+        ${step === 0 ? 'Get started' : last ? 'Start using Falwyna' : 'Continue'} <${Icon} name="right" size=${18} /></button>
       ${step === 0 && html`<button class="btn ghost block mt8" onClick=${skipSetup}>Skip setup, show me around</button>`}
       ${step === 0 && html`<input ref=${fileRef} type="file" accept="application/json,.json" hidden onChange=${restoreFile} />
         <button class="btn ghost block mt8" id="ob-restore" onClick=${() => fileRef.current.click()}>I have a backup file</button>

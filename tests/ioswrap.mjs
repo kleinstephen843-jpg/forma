@@ -4,7 +4,7 @@ import { execSync, spawn } from 'node:child_process'; import fs from 'node:fs'; 
 import { chromium, ROOT, emptySeed } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'ios/capacitor.config.json'), 'utf8'));
-ok(cfg.appName === 'FORMA' && cfg.webDir === 'www' && /^com\.example\./.test(cfg.appId), 'config placeholders');
+ok(cfg.appName === 'Falwyna' && cfg.webDir === 'www' && /^com\.example\./.test(cfg.appId), 'config placeholders');
 JSON.parse(fs.readFileSync(path.join(ROOT, 'ios/package.json'), 'utf8'));
 const files = execSync('git ls-files ios', { cwd: ROOT }).toString().split('\n').filter(Boolean).concat(fs.readdirSync(path.join(ROOT, 'ios')).map((f) => 'ios/' + f));
 ok(!files.some((f) => /\.(p12|mobileprovision|cer|p8|env)$/.test(f)), 'no signing files');

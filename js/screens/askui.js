@@ -1,4 +1,4 @@
-// Ask FORMA (Premium): a simple coach chat. Type or use the keyboard's microphone. The chat stays on this phone.
+// Ask Falwyna (Premium): a simple coach chat. Type or use the keyboard's microphone. The chat stays on this phone.
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Sheet, Notice } from '../ui.js';
@@ -63,12 +63,12 @@ export function AskSheet({ onClose }) {
     const m = recipeIdeas().find((x) => x.id === open.id);
     if (!m) return null;
     return html`<${Sheet} title=${m.name} onClose=${onClose}
-      right=${html`<button class="icon-btn plain" aria-label="Back to Ask FORMA" onClick=${() => setOpen(null)}><${Icon} name="left" /></button>`}><${RecipeView} meal=${m} /></${Sheet}>`;
+      right=${html`<button class="icon-btn plain" aria-label="Back to Ask Falwyna" onClick=${() => setOpen(null)}><${Icon} name="left" /></button>`}><${RecipeView} meal=${m} /></${Sheet}>`;
   }
   if (open?.type === 'program') return html`<${ProgramsSheet} onClose=${() => setOpen(null)} />`;
 
   const last = [...chat].reverse().find((m) => m.role === 'coach');
-  return html`<${Sheet} title="✨ Ask FORMA" onClose=${onClose}>
+  return html`<${Sheet} title="✨ Ask Falwyna" onClose=${onClose}>
     <div id="ask-chat" aria-live="polite">
       ${!chat.length && html`<p class="small" style="margin:0 0 12px">Ask me about a workout, a meal, or getting back on track. Type, or tap the microphone on your keyboard to speak.</p>
         <div class="col" style="gap:8px">${STARTERS.map((t) => html`<button class="btn secondary block ask-starter" style="min-height:52px;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.3" onClick=${() => send(t)}>${t}</button>`)}</div>`}
@@ -77,7 +77,7 @@ export function AskSheet({ onClose }) {
         : html`<div key=${i} class="ask-coach card" style="margin:12px auto 0 0;max-width:95%;padding:12px 14px;box-shadow:none;border:1px solid var(--line, #0001)">
             <div style="font-size:1rem;line-height:1.5;white-space:pre-wrap">${m.text}</div>
             <${LinkChips} links=${m.links} onOpen=${openLink} /></div>`)}
-      ${busy && html`<div class="small mt12" role="status">FORMA is thinking…</div>`}
+      ${busy && html`<div class="small mt12" role="status">Falwyna is thinking…</div>`}
       <div ref=${end}></div>
     </div>
     ${err && html`<div class="mt12"><${Notice} kind=${soon ? 'info' : 'warn'}>${err.text}</${Notice}></div>`}

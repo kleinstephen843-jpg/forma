@@ -1,5 +1,5 @@
 // "My week" share card: a picture of the body map with this week's trained muscles glowing.
-// Private by default: no weight, no food, no photos. Only counts, streak and the FORMA name.
+// Private by default: no weight, no food, no photos. Only counts, streak and the Falwyna name.
 import { byId } from './data/exercises.js';
 import { VIEW_MUSCLES, bodyShapes } from './anatomy.js';
 import { view as viewStreak, localDay } from './streak.js';
@@ -66,7 +66,7 @@ export function drawWeekCard(canvas, sum) {
     ctx.fillStyle = '#2F4A3F'; ctx.font = '700 84px Georgia, serif'; ctx.fillText(String(n), x, 1130);
     ctx.fillStyle = '#5F7A6E'; ctx.font = '400 32px system-ui, sans-serif'; ctx.fillText(l, x, 1175);
   });
-  ctx.fillStyle = '#2F4A3F'; ctx.font = '700 42px Georgia, serif'; ctx.fillText('FORMA', W / 2, 1275);
+  ctx.fillStyle = '#2F4A3F'; ctx.font = '700 42px Georgia, serif'; ctx.fillText('Falwyna', W / 2, 1275);
   ctx.fillStyle = '#5F7A6E'; ctx.font = '400 28px system-ui, sans-serif'; ctx.fillText('kleinstephen843-jpg.github.io/forma', W / 2, 1315);
   return canvas;
 }
@@ -76,7 +76,7 @@ export async function shareWeekCard(canvas) {
   const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
   const file = new File([blob], 'my-week.png', { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'My week on FORMA' }); return 'shared'; }
+    try { await navigator.share({ files: [file], title: 'My week on Falwyna' }); return 'shared'; }
     catch (e) { if (e.name === 'AbortError') return 'cancelled'; }
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-week.png';

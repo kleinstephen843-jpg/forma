@@ -16,7 +16,7 @@ export function HealthCard() {
     else if (r === 'error') toast('Apple Health could not be reached. Please try again.');
   };
   return html`<div class="card tint mt12" id="health-card"><h3>Connect Apple Health</h3>
-    <p class="small mt8">FORMA can read your steps, calories burned and workouts from your iPhone or Apple Watch, so you do not have to type them. It only reads. It stays on your phone.</p>
+    <p class="small mt8">Falwyna can read your steps, calories burned and workouts from your iPhone or Apple Watch, so you do not have to type them. It only reads. It stays on your phone.</p>
     <div class="row mt12" style="gap:10px"><button class="btn block" style="min-height:52px" disabled=${busy} onClick=${go}>Connect</button>
     <button class="btn ghost block" style="min-height:52px" onClick=${hideHealthCard}>Not now</button></div></div>`;
 }
@@ -26,7 +26,7 @@ export function StepsToday() {
   const s = useStore(); const today = useToday();
   if (!healthConnected(s)) return null;
   const { steps } = healthDay(s, today); const goal = stepGoal(s);
-  if (!steps) return html`<div class="card mt12" id="steps-today"><b>Your steps will show here</b><div class="small">As you move today, FORMA reads them from Apple Health. Goal ${goal.toLocaleString()}.</div></div>`;
+  if (!steps) return html`<div class="card mt12" id="steps-today"><b>Your steps will show here</b><div class="small">As you move today, Falwyna reads them from Apple Health. Goal ${goal.toLocaleString()}.</div></div>`;
   return html`<div class="card mt12" id="steps-today"><div class="row between"><b>${steps.toLocaleString()} steps today</b><span class="small">Goal ${goal.toLocaleString()}</span></div>
     <div class="bar mt8" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden"><div style=${`height:100%;width:${Math.min(100, Math.round(steps / goal * 100))}%;background:var(--sage)`}></div></div></div>`;
 }
@@ -46,7 +46,7 @@ export function HealthProfile({ Row }) {
   const on = healthConnected(s);
   return html`<${Row} icon="heart" label="Apple Health" value=${on ? 'Connected. Steps, calories burned and workouts' : 'Read your steps and workouts from your iPhone'} onClick=${() => setOpen(true)} />
     ${open && html`<${Sheet} title="Apple Health" onClose=${() => setOpen(false)}>
-      <p>FORMA only reads your steps, the calories you burn, and your workouts (type, time, distance). It does not read your heart rate, sleep or anything else. It never writes to Apple Health. Only the daily totals are kept, on this phone and in your FORMA account backup if you have one.</p>
+      <p>Falwyna only reads your steps, the calories you burn, and your workouts (type, time, distance). It does not read your heart rate, sleep or anything else. It never writes to Apple Health. Only the daily totals are kept, on this phone and in your Falwyna account backup if you have one.</p>
       ${on ? html`<label class="field mt12" style="display:block"><span style="display:block;margin-bottom:6px">Daily step goal</span>
           <select id="step-goal" style="width:100%;min-height:52px;font-size:1.0625rem" value=${stepGoal(s)} onChange=${(e) => setStepGoal(e.target.value)}>${STEP_GOALS.map((g) => html`<option value=${g} selected=${g === stepGoal(s)}>${g.toLocaleString()} steps</option>`)}</select></label>
         <button class="btn ghost block mt16" style="min-height:52px" id="health-off" onClick=${() => { disconnectHealth(); setOpen(false); toast('Apple Health is disconnected. You can also turn it off in Settings, Health.'); }}>Disconnect Apple Health</button>`

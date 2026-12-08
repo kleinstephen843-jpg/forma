@@ -6,7 +6,7 @@ const AI = ['/scan', '/ask', '/describe', '/label', '/week', '/fridge', '/fridge
 const FEATURES = [
   ['/status', 'Premium status'], ['/auth/config', 'Accounts (sign-in config)'], ['/sync/pull', 'Account sync'], ['/account/devices', 'Signed-in devices'],
   ['/account/email/start', 'Change email'], ['/account/phone/start', 'Phone verification (off until switched on)'], ['/photos/list', 'Progress photos in the account (off until switched on)'],
-  ['/ask', 'Ask FORMA'], ['/describe', 'Describe a meal'], ['/label', 'Read a nutrition label'], ['/week', 'Your week, written for you'], ['/fridge', 'What can I make?: new idea'], ['/fridgephoto', 'What can I make?: fridge photo'],
+  ['/ask', 'Ask Falwyna'], ['/describe', 'Describe a meal'], ['/label', 'Read a nutrition label'], ['/week', 'Your week, written for you'], ['/fridge', 'What can I make?: new idea'], ['/fridgephoto', 'What can I make?: fridge photo'],
 ];
 /** post(path, bodyText) -> { status, error? }. Pure and testable: the CLI below passes a real fetch, tests pass the worker itself. */
 export async function runSmoke(post) {

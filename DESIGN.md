@@ -1,4 +1,4 @@
-# FORMA house style
+# Falwyna house style
 
 Taken from what is already best in the app. Tokens live at the top of `css/app.css` (`:root`, and the dark set under `prefers-color-scheme: dark`). Use a token, never a new number. If a screen needs something the scale does not have, change the scale here first.
 
@@ -12,7 +12,7 @@ Taken from what is already best in the app. Tokens live at the top of `css/app.c
 
 ## Radius
 `--radius-sm` 14 (inputs, small cards, icon buttons) · `--radius-md` 18 (option cards, list cards) · `--radius` 22 (cards) · `--radius-lg` 28 (sheet top corners) · pill 999 (chips, tags) · controls: buttons 16, small buttons 12.
-Round things are friendly; nothing in FORMA has a sharp corner.
+Round things are friendly; nothing in Falwyna has a sharp corner.
 
 ## Type
 Serif (Fraunces) is for names and numbers that matter: screen titles, section headings, big numbers. Everything else is sans (Inter).

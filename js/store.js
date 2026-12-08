@@ -1,4 +1,4 @@
-// FORMA data store: one JSON document saved in this phone's localStorage.
+// Falwyna data store: one JSON document saved in this phone's localStorage.
 // Nothing leaves the device except food photos she chooses to scan (sent to the AI service).
 import { useState, useEffect } from './lib.js';
 
@@ -61,6 +61,9 @@ function rotateLastGood() {
   } catch { /* no room or unreadable: skip, the main data is what matters */ }
 }
 
+// A brand-new store never needs the one-time "new name" card (renameSeen); only data saved before the rename does.
+function fresh() { const d = defaults(); d.settings.renameSeen = true; return d; }
+
 // Old or damaged data may hold the wrong kind of value in a field (a number where a list belongs).
 // Every field gets the kind of value its default has, so later code can always read and push to it.
 // Values of the right kind are never touched; nothing is written until she next saves something.
@@ -86,7 +89,7 @@ function load() {
   let raw = null;
   try {
     raw = localStorage.getItem(KEY);
-    if (!raw) return defaults();
+    if (!raw) return fresh();
     const data = JSON.parse(raw);
     if (!isObj(data)) throw new Error('unreadable');
     return shape(data);
@@ -97,7 +100,7 @@ function load() {
       try { localStorage.setItem(KEY, lg.raw); localStorage.setItem(RESTORED_KEY, String(lg.day || '1')); } catch {}
       return shape(lg.data);
     }
-    return defaults();
+    return fresh();
   }
 }
 
@@ -144,7 +147,7 @@ export const store = {
     // Erasing means erasing: the spare copy goes too, and today's rotation is skipped.
     try { localStorage.removeItem(LG_KEY); localStorage.removeItem(RESTORED_KEY); } catch {}
     lgDay = localDay(); restoredFrom = null;
-    state = defaults();
+    state = fresh();
     persist();
     listeners.forEach((l) => l(state));
   },

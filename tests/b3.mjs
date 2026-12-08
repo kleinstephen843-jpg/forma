@@ -48,7 +48,7 @@ for (const [w, mk, label] of [[320, richSeed, 'rich'], [390, emptySeed, 'empty']
   await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('4'); await p.getByLabel('Weight').fill('160'); await click(/Continue/);
   for (let i = 0; i < 14 && !(await p.getByText(/Your plan is ready/).count()); i++) { if (!(await click(/Skip this one|Skip/))) { if (!(await click(/Continue/))) break; } let x = await st(p); ok(!x.wide && !x.bad, 'onboarding step ' + i + ' clean'); }
   await p.getByText(/Your plan is ready/).waitFor({ timeout: 6000 }).catch(() => ok(false, 'plan ready screen reached via skips')); await shot(p, 'b3-plan-ready');
-  await click(/Start using FORMA/); await p.waitForSelector('nav.tabbar').catch(() => ok(false, 'reached app')); const d = await data(p); ok(d.profile.name && d.profile.name.trim() === d.profile.name, 'name trimmed: ' + JSON.stringify(d.profile.name));
+  await click(/Start using Falwyna/); await p.waitForSelector('nav.tabbar').catch(() => ok(false, 'reached app')); const d = await data(p); ok(d.profile.name && d.profile.name.trim() === d.profile.name, 'name trimmed: ' + JSON.stringify(d.profile.name));
   await p.context().close();
 }
 const real = errs.filter((e) => !/Failed to load resource|net::ERR|offline/i.test(e));

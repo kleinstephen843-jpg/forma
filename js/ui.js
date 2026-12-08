@@ -125,7 +125,7 @@ function tapShield() {
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:transparent'; document.body.appendChild(d); setTimeout(() => d.remove(), 350);
 }
 let lastTap = null; // Safari does not focus tapped buttons: WK3
-document.addEventListener('pointerdown', (e) => { lastTap = e.target.closest?.('button,a,[role=button]'); }, true);
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', (e) => { lastTap = e.target.closest?.('button,a,[role=button]'); }, true);
 export function Sheet({ title, onClose, children, full = false, right = null }) {
   useBackClose(onClose);
   const box = useRef(); const born = useRef(Date.now());

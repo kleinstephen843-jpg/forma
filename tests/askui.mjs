@@ -1,4 +1,4 @@
-// Phase 24 W2b: the Ask FORMA screen. Members (incl. free-code holders) see it with no upgrade prompt; free users never do.
+// Phase 24 W2b: the Ask Falwyna screen. Members (incl. free-code holders) see it with no upgrade prompt; free users never do.
 import { chromium, serve, richSeed, IOS_UA, NOW } from './lib/seed.mjs';
 const PORT = 5471, ORIGIN = `http://127.0.0.1:${PORT}`, API = 'http://worker.test';
 const srv = await serve(PORT); const b = await chromium.launch(); const errs = []; let bad = 0;
@@ -22,7 +22,7 @@ const member = structuredClone(base); member.settings.premium = { token: 'UF1.a.
 
 // free user: nothing at all, no upgrade prompt
 const F = await phone(base);
-ok(await F.p.locator('#ask-card').count() === 0, 'free user sees no Ask FORMA card');
+ok(await F.p.locator('#ask-card').count() === 0, 'free user sees no Ask Falwyna card');
 await F.ctx.close();
 
 // member

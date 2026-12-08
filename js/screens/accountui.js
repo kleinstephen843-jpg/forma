@@ -1,4 +1,4 @@
-// FORMA account screens: sign in with an emailed code, the Profile account card,
+// Falwyna account screens: sign in with an emailed code, the Profile account card,
 // and the "which copy should we keep?" choice.
 import { html, useState, useEffect } from '../lib.js';
 import { Icon, Sheet, Notice, toast, Confirm } from '../ui.js';
@@ -77,7 +77,7 @@ export function SignInSheet({ onClose, onDone }) {
 
   return html`<${Sheet} title=${step === 'email' ? 'Sign in or create account' : 'Check your email'} onClose=${onClose}>
     ${step === 'email' ? html`
-      <p class="u-mt0 sub">Your data gets backed up to your account, so you can use FORMA on a new phone and never lose your progress. No password needed.</p>
+      <p class="u-mt0 sub">Your data gets backed up to your account, so you can use Falwyna on a new phone and never lose your progress. No password needed.</p>
       <label class="field"><span>Email</span>
         <input class="input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
           placeholder="you@example.com" value=${email} onInput=${(e) => setEmail(e.target.value)}
@@ -111,7 +111,7 @@ export function KeepWhichSheet({ onClose }) {
     catch (e) { toast(e.message, 'error'); setBusy(false); }
   }
   return html`<${Sheet} title="Which data should we keep?" onClose=${() => !busy && onClose()}>
-    <p class="u-mt0 sub">This phone and your account both have FORMA data, and they’re different. Combining keeps everything from both. Or pick just one.</p>
+    <p class="u-mt0 sub">This phone and your account both have Falwyna data, and they’re different. Combining keeps everything from both. Or pick just one.</p>
     <button class="option" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('merge')}>
       <b>✨ Combine both (best)</b><span class="tiny">Keeps the meals, workouts and weigh-ins from this phone and your account.</span></button>
     <button class="option mt8" style="width:100%;flex-direction:column;align-items:flex-start;padding:14px" disabled=${busy} onClick=${() => pick('phone')}>
@@ -162,7 +162,7 @@ function DeleteSheet({ onClose }) {
   }
   return html`<${Sheet} title="Delete your account?" onClose=${onClose}>
     ${step === 'ask' ? html`
-      <p class="u-mt0 sub">This erases the backup stored in your FORMA account. The data on this phone stays.</p>
+      <p class="u-mt0 sub">This erases the backup stored in your Falwyna account. The data on this phone stays.</p>
       <p class="sub">If you pay for Premium, cancel it first under <b>Manage subscription</b> in Profile.</p>
       <p class="sub">To be sure it’s you, we’ll email a code to <b>${a?.email}</b>.</p>
       ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
@@ -170,7 +170,7 @@ function DeleteSheet({ onClose }) {
       <button class="btn ghost block mt8 u-mh48" onClick=${onClose}>Keep my account</button>`
     : html`
       <p class="u-mt0 sub">Enter the 6-digit code we emailed to <b>${a?.email}</b>.</p>
-      ${sub?.active && !sub.cancelAtPeriodEnd && html`<${Notice} kind="warn">Your FORMA Premium subscription is still active. <b>Deleting your account does not cancel it.</b> Cancel it first, then come back here.
+      ${sub?.active && !sub.cancelAtPeriodEnd && html`<${Notice} kind="warn">Your Falwyna Premium subscription is still active. <b>Deleting your account does not cancel it.</b> Cancel it first, then come back here.
         <button class="btn secondary block mt8 u-mh48" onClick=${async () => { try { await openPortal(); } catch (e) { toast(e.message, 'error'); } }}>Manage subscription</button></${Notice}>`}
       <${CodeField} value=${code} onChange=${(v) => { setCode(v); setErr(null); }} onEnter=${() => code.length === 6 && !busy && !(sub?.active && !ack) && del()} />
       ${err && html`<${Notice} kind="err">${err}</${Notice}>`}
@@ -219,7 +219,7 @@ function DevicesSheet({ onClose }) {
     setBusy(false);
   }
   return html`<${Sheet} title="Signed-in devices" onClose=${onClose}>
-    <p class="u-mt0 sub">These phones can open your FORMA account. Don’t see one you know? Sign out everywhere, then sign in again on this phone.</p>
+    <p class="u-mt0 sub">These phones can open your Falwyna account. Don’t see one you know? Sign out everywhere, then sign in again on this phone.</p>
     ${list === null && html`<div class="center"><div class="spinner" style="margin:auto"></div></div>`}
     ${(list || []).map((d) => html`<div class="card row between" style="margin:8px 0;padding:12px" key=${d.name + d.first}>
       <div><b>${d.name}${d.current ? ' (this phone)' : ''}</b><div class="tiny">Last used ${ago(d.last)}</div></div></div>`)}
@@ -261,7 +261,7 @@ export function AccountPanel() {
   const [sheet, setSheet] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  // While accounts are switched off (FORMA is private for now), show nothing at all.
+  // While accounts are switched off (Falwyna is private for now), show nothing at all.
   if (!signedIn() && !on) return null;
   const title = html`<div class="section-title" id="account"><h2>Account</h2></div>`;
 
@@ -269,7 +269,7 @@ export function AccountPanel() {
     return html`${title}<div class="card">
       <div class="row" style="gap:12px">
         <span class="thumb" style="width:44px;height:44px;border-radius:14px"><${Icon} name="cloud" size=${22} /></span>
-        <div class="grow"><b>Keep your progress safe</b><div class="tiny">Create a free account to back up your data and use FORMA on any device.</div></div>
+        <div class="grow"><b>Keep your progress safe</b><div class="tiny">Create a free account to back up your data and use Falwyna on any device.</div></div>
       </div>
       ${expiredSignIn() && html`<${Notice} kind="err">Your sign-in ended. Sign in again with <b>${expiredSignIn().email}</b> to keep backing up. Nothing on this phone was lost.</${Notice}>`}
       <button class="btn block mt12" disabled=${on === null} onClick=${() => setSheet('signin')}><${Icon} name="mail" size=${18} /> Sign in or create account</button>
@@ -302,7 +302,7 @@ export function AccountPanel() {
     ${sheet === 'email' && html`<${ChangeEmailSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'delete' && html`<${DeleteSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'signout' && html`<${Confirm} title="Sign out?" danger=${false} confirmLabel="Sign out"
-      message="Your data stays on this phone, but it will stop backing up and won’t reach your other phones. If you delete FORMA while signed out, anything not backed up is lost. Sign in again any time."
+      message="Your data stays on this phone, but it will stop backing up and won’t reach your other phones. If you delete Falwyna while signed out, anything not backed up is lost. Sign in again any time."
       onConfirm=${() => { signOut(); toast('Signed out'); }} onClose=${() => setSheet(null)} />`}
 
   </div>`;

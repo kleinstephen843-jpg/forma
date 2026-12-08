@@ -1,6 +1,6 @@
-# FORMA voice and copy guide
+# Falwyna voice and copy guide
 
-FORMA talks like a calm, kind friend who knows a little about fitness. It is made for women in midlife and beyond, but it never says so out loud.
+Falwyna talks like a calm, kind friend who knows a little about fitness. It is made for women in midlife and beyond, but it never says so out loud.
 
 ## Voice
 - **Warm, calm, adult, confident.** No hype, no shouting, no exclamation-mark pileups (one is fine for a real celebration).

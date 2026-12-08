@@ -1,4 +1,4 @@
-# FORMA iPhone wrapper (prepared, not built)
+# Falwyna iPhone wrapper (prepared, not built)
 
 Nothing here has been built, signed or submitted. Read `launch/IOS_PUBLISHING.md` first. This folder holds the config the owner (or a cloud Mac / build service) uses.
 
@@ -21,7 +21,7 @@ Then in Xcode: set your Team under Signing, change the bundle ID, add the Info.p
 
 ## Icons and launch screen
 - App icon: Xcode needs one square PNG with no transparency. Start from `icons/icon-512.png` (the master art is `icons/icon.svg`); export the size Apple's current icon page asks for (not confirmed in the plan; read it at that step).
-- Launch screen: use the `#FAF6F0` cream background with the FORMA mark. The web splash images in `icons/splash/` are for the home-screen web app only.
+- Launch screen: use the `#FAF6F0` cream background with the Falwyna mark. The web splash images in `icons/splash/` are for the home-screen web app only.
 
 ## Code changes still needed (each is its own later task)
 1. **Worker origin.** `server/worker.js` allows only the website's origin. The app's page origin (Capacitor 7 uses `capacitor://localhost`, not confirmed) must be added, with a test, then the worker redeployed by hand. Until then sign-in, sync and the AI scan will fail inside the app.

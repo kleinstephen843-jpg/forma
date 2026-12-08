@@ -54,7 +54,7 @@ export function FridgeSheet({ ideas, onOpen, onClose, onBack }) {
         <button class="u-mh48 btn secondary block mt12" onClick=${() => onOpen(x.meal)}>👩‍🍳 How to make it · ${RECIPE_TIME[x.meal.id]}</button></div>`)}`}
     ${ticked.length >= 2 && html`<button class="u-mh48 btn block mt16" id="fridge-more" disabled=${busy} onClick=${more}>${busy ? 'Thinking of something…' : '✨ Give me a new idea'}</button>`}
     ${err && html`<${Notice} kind="info"><span role="alert">${err}</span></${Notice}>`}
-    ${idea && html`<div class="card mt16" id="fridge-idea"><b style="font-size:1.0625rem">${idea.name}</b><div class="tiny mt8">⏱ about ${idea.minutes} minutes · a new idea written by FORMA</div>
+    ${idea && html`<div class="card mt16" id="fridge-idea"><b style="font-size:1.0625rem">${idea.name}</b><div class="tiny mt8">⏱ about ${idea.minutes} minutes · a new idea written by Falwyna</div>
       <h3 class="mt12" style="margin-bottom:6px">What you need</h3><ul style="margin:0;padding-left:22px">${idea.need.map((n) => html`<li style="margin:4px 0">${n}</li>`)}</ul>
       <h3 class="mt12" style="margin-bottom:6px">Step by step</h3><ol style="margin:0;padding-left:22px">${idea.steps.map((st) => html`<li style="margin:6px 0">${st}</li>`)}</ol>
       ${idea.tip && html`<p class="small mt12" style="margin-bottom:0">${idea.tip}</p>`}
