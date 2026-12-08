@@ -1550,3 +1550,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-08 (UTC ~18:40, improver) — KK5 persona 29
 - **Persona 29** (shared recipe or friend link while signed out): six odd addresses all open the normal welcome with no errors, no alert, no sideways scroll; looked at the `?code=LAUNCH` one. No problem found; said honestly. The app has no recipe deep links (product note in QA.md, not built). New `tests/persona29.mjs`. No app code change, no sw bump.
 - Verified: Chromium pass; WebKit ALL PASS. Full suite not run. Next: persona 30 (pays nothing for a month then asks what they lose), then KK6 P7. Owner items: none.
+
+## Run — 2026-12-08 (UTC ~19:00, improver) — KK5 persona 30
+- **Persona 30** (free for a month, asks what she loses): no pressure wording on any tab. One gap fixed: the non-member Premium card now says "Everything that is free today stays free." (true by hard rule). New `tests/persona30.mjs`; sw v264. Fewer than three problems, said honestly.
+- Verified: `run-fast` premiumsame, priceguard, planoffer, premiumui, preload, size, smoke FAST PASS; **WebKit persona30, planoffer, premiumui ALL PASS**. Full suite not run.
+- Next: KK6 P7 re-score after persona 30, then write personas 31-35 (owner items: none).

@@ -80,6 +80,7 @@ export function Paywall({ onManual, compact = false }) {
       ${V.features.map((f) => html`
         <div class="row" style="gap:10px;margin-bottom:8px;min-height:28px"><span style="color:var(--sage)"><${Icon} name=${f.icon} size=${20} stroke=${2.2} /></span><span class="u-ink2 small">${f.text}</span></div>`)}
     </div>`}
+    ${!compact && html`<p class="small u-ink2" id="paywall-stays-free" style="margin:4px 0 0">Everything that is free today stays free.</p>`}
     ${fs && fs.left > 0 && html`<p class="small u-ink2 mt12" style="margin:12px 0 0"><b>Try ${fs.total} scans free.</b> Tap “Scan a photo of your meal” under Add food. No card needed.</p>`}
     ${pending && html`<div class="mt12"><${Notice} kind="info">Finished paying? Tap below to unlock.</${Notice}>
       <button class="btn block mt8" disabled=${busy} onClick=${check}>${busy ? 'Checking…' : 'I’ve finished checkout'}</button></div>`}
