@@ -118,7 +118,7 @@ export function Progress({ params = {} }) {
       ${goalOn && html`<p id="goal-sentence" class="mt12" style="font-size:16px;line-height:1.45;margin-bottom:0">${goalSentence(s.profile.goalKg, weights, (kg) => `${weightOut(kg, units)} ${wUnit(units)}`)}</p>
         <div class="tiny mt8"><span style="display:inline-block;width:18px;border-top:2px dashed var(--peach);vertical-align:middle"></span> Your goal: ${weightOut(s.profile.goalKg, units)} ${wUnit(units)}</div>`}
       <div class="row mt8" style="gap:16px;flex-wrap:wrap">
-        ${weights.length > 0 && html`<button class="u-mh48 link" onClick=${() => setSheet('weights')}>See all entries</button>`}
+        ${weights.length > 0 && !starterW && html`<button class="u-mh48 link" onClick=${() => setSheet('weights')}>See all entries</button>`}
         <button id="goal-btn" class="u-mh48 link" onClick=${() => setSheet('goal')}>${goalOn ? 'Change my goal' : 'Set a goal (optional)'}</button>
       </div>
     </div>
@@ -127,7 +127,7 @@ export function Progress({ params = {} }) {
     <div class="section-title"><h2>Workout consistency</h2><span class="small">per week</span></div>
     <div class="card">
       ${weeks.some((w) => w.value > 0) ? html`<${BarChart} unit=" workouts" bars=${weeks} target=${plannedPerWeek} color="var(--sage)" overColor="var(--sage)" />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}
-      <p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `The dashed line is your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts, under Plan, to see your target.'}</p>
+      ${weeks.some((w) => w.value > 0) && html`<p class="tiny" style="margin:6px 0 0">${plannedPerWeek ? `The dashed line is your plan (${plannedPerWeek} per week).` : 'Set a weekly routine in Workouts, under Plan, to see your target.'}</p>`}
     </div>
 
     <${StepsWeek} s=${s} />

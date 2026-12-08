@@ -228,9 +228,9 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
   useIdeas(ideaIds.length > 0);
   const ideas = ideaIds.filter((id) => MEAL_IDEAS.some((m) => m.id === id));
   return html`<div class="card mt12">
-    <div class="row" style="flex-wrap:wrap">
+    <div class="row">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
-      <div class="grow" style="flex:1 1 7.5em;min-width:7.5em"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
+      <div class="grow" style="flex:1 1 0;min-width:0"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
       <span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>
       <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button>
     </div>
@@ -261,6 +261,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   const [meal, setMeal] = useState(meal0);
   const [mode, setMode] = useState('search');
   const [q, setQ] = useState('');
+  const [typing, setTyping] = useState(false); // KK9a: while she types, the scan cards fold away so the results sit above the keyboard
   const [picked, setPicked] = useState(null);
   const [barcode, setBarcode] = useState(false);
   const [labelOpen, setLabelOpen] = useState(false);
@@ -291,6 +292,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   }
   return html`<${Sheet} title="Add food" onClose=${onClose}>
     <div class="u-mb8 chips">${MEALS.map((m) => html`<button class=${'chip sm' + (meal === m.id ? ' on' : '')} onClick=${() => setMeal(m.id)}>${m.label}</button>`)}</div>
+    ${!(mode === 'search' && (typing || q)) && html`<div id="scan-cards">
     <button class="card peach row" style="width:100%;text-align:left;padding:16px" onClick=${onScan}>
       <span class="thumb peach" style="background:var(--thumb-bg)"><${Icon} name="camera" /></span>
       <span class="grow col"><b>Scan a photo of your meal</b><span class="tiny">The AI makes an estimate. You check it before it’s saved.</span></span>
@@ -311,6 +313,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       <span class="grow col"><b>Scan a barcode</b><span class="tiny">For packaged foods. You can check the numbers before saving.</span></span>
       <${Icon} name="right" size=${18} />
     </button>
+    </div>`}
     <div class="mt16"><${Seg} value=${mode} onChange=${setMode} options=${[{ id: 'search', label: 'Search' }, { id: 'meals', label: 'Meals' }, { id: 'recent', label: 'Recent' }, { id: 'manual', label: 'Manual' }]} /></div>
 
     ${recipeFor && html`<${RecipeSheet} ideaId=${recipeFor} onClose=${() => setRecipeFor(null)} />`}
@@ -329,7 +332,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
     </div>`}
 
     ${mode === 'search' && html`<div class="mt12">
-      <div class="input-unit"><input class="input" aria-label="Search foods" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => setQ(e.target.value)} autofocus />
+      <div class="input-unit"><input class="input" aria-label="Search foods" placeholder="Search foods, e.g. “chicken”" value=${q} onInput=${(e) => { setQ(e.target.value); setTyping(true); }} onPointerDown=${() => setTyping(true)} onBlur=${() => setTimeout(() => setTyping(false), 250)} autofocus />
         <em><${Icon} name="search" size=${18} /></em></div>
       <div class="card mt12" style="padding:4px 14px">
         ${!q && (s.myFoods || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="myfoods-title">My foods</div>
@@ -644,9 +647,9 @@ function ServingSheet({ food, onBack, onSave, onClose }) {
       <div class="divider"></div>
       <div class="grid2" style="grid-template-columns:repeat(4,1fr);text-align:center">
         <div><div class="stat"><div class="n" style="font-size:1.375rem">${v.calories}</div><div class="l">kcal</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--protein-text)">${r0(v.protein)}</div><div class="l">protein</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--carbs-text)">${r0(v.carbs)}</div><div class="l">carbs</div></div></div>
-        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--fat-text)">${r0(v.fat)}</div><div class="l">fat</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--protein-text)">${r0(v.protein)}<span style="font-size:0.875rem"> g</span></div><div class="l">protein</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--carbs-text)">${r0(v.carbs)}<span style="font-size:0.875rem"> g</span></div><div class="l">carbs</div></div></div>
+        <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--fat-text)">${r0(v.fat)}<span style="font-size:0.875rem"> g</span></div><div class="l">fat</div></div></div>
       </div>
     </div>
     <button class="btn block mt16" onClick=${() => onSave(qty)}>Add to diary</button>
