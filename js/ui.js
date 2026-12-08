@@ -124,6 +124,8 @@ function tapShield() {
   const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'tap-shield';
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:transparent'; document.body.appendChild(d); setTimeout(() => d.remove(), 350);
 }
+let lastTap = null; // Safari does not focus tapped buttons: WK3
+document.addEventListener('pointerdown', (e) => { lastTap = e.target.closest?.('button,a,[role=button]'); }, true);
 export function Sheet({ title, onClose, children, full = false, right = null }) {
   useBackClose(onClose);
   const box = useRef(); const born = useRef(Date.now());
@@ -135,8 +137,8 @@ export function Sheet({ title, onClose, children, full = false, right = null }) 
     window.addEventListener('keydown', onKey);
     // Screen readers and keyboards: the sheet takes the focus as it opens and hands it back as it closes (LB10).
     // Never back to a typing box: that would pop the phone keyboard up again.
-    const was = document.activeElement;
-    if (!box.current.contains(was)) box.current.focus();
+    const ae = document.activeElement; const was = ae && ae !== document.body && !box.current.contains(ae) ? ae : lastTap;
+    if (!box.current.contains(document.activeElement)) box.current.focus();
     return () => { tapShield(); document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); if (was?.isConnected && !/INPUT|TEXTAREA/.test(was.tagName)) was.focus(); };
   }, [title]);
   // A step inside the sheet changed and the focused button went with it: stay in the sheet (QA A7).

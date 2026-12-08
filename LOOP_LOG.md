@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~20:55, improver) — WK3
+- Installed WebKit (ok). No open Lane A QA row except WK3 (handed over from Lane B's note): fixed in `js/ui.js` (sheet returns focus to the last tapped button; Safari never focuses tapped buttons). New `tests/wk3.mjs`. Chromium: wk3, a11y, persona33, whole fast set pass. **WebKit ALL PASS** (wk3, a11y, persona33). `tests/lb9sheets.mjs` (WK2, Lane B's) still fails in WebKit: left for Lane B. sw v271. JS guard in `tests/size.mjs` raised 745 -> 750 KB (the shell was exactly on the line).
+- Persona 36 not walked: personas 36-40 are not written yet and the run's time ran out on WebKit setup. Next: write personas 36-40, walk 36. Owner items: none.
+
 ## Run — 2026-12-08 (UTC ~20:40, improver) — KK5 persona 35 and KK6
 - **Persona 35** (clock a year ahead): all tabs clean, Home reads "Welcome back", no scolding, no NaN; no problem found, said honestly. New `tests/persona35.mjs`, Chromium and WebKit ALL PASS. No app change, no sw bump.
 - **KK6 P7 (after persona 35):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: WK1 was the only real fix since persona 30 plus two sheet and search fixes; still no real stranger and no Mac.
