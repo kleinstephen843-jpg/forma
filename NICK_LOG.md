@@ -2,6 +2,37 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-08 05:38 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one)
+- **Finished and pushed: 8 new snacks, and one small fix the owner's review asked for.** The app is at forma-v253 and now has 142 meal ideas (26 breakfasts, 46 lunches, 48 dinners, 22 snacks).
+- **WEBKIT NOT RUN (iPhone Safari engine).** The owner's new rule says every visible change must also pass in WebKit. I tried the install exactly as the roadmap says and it was refused: `403 request blocked: no rule or allowlist entry allows host "playwright.download.prss.microsoft.com"`. As the rule says for that case, I added a `QA.md` row for Lane A naming the four test files to run. **Nick, to fix this for good:** this project's cloud environment needs two hosts allowed, `cdn.playwright.dev` and `playwright.download.prss.microsoft.com`. Until then every Lane B run has to hand its WebKit check to Lane A.
+- **NEEDS A DECISION: the short meal list is full.** The small file that loads with the food diary (`js/data/recipes-ideas.js`) may be at most 40 KB and is now 39.9 KB. This batch only fit because I shortened that file's notes and spacing (no meal was changed). **No further recipe batch fits** until the owner's side raises that one limit in `tests/size.mjs` (for example to 60 KB; Lane B is not allowed to edit that file), or says the list should be split. Until someone answers, the next runs will do sweeps and wording checks only, not new recipes.
+- **Next run:** LB12 sweeps and wording; a new batch (more snacks or breakfasts) only if the limit has been raised.
+
+## 2026-12-08 05:38 UTC start - LB12: 8 more snacks (s15-s22), and the two tuna salads no longer share a name
+- **Checks first:** nothing in the app had changed since the last sweep (the owner's job pushed only notes and one test limit), so the sweeps were re-run after my change instead: `tests/lb9sheets.mjs` (every sheet and the setup quiz at the smallest phone and largest text) and `tests/a11y.mjs` (screen reader names, labels, focus). Results are in "Checked" below.
+- **Why snacks:** Snacks had only 14 ideas while Breakfast had 26. It now has 22.
+- **The 8 new snacks**, each 184 to 308 calories with at least 10 g protein:
+  - Peanut butter oat bites (no cooking; one batch makes 12 bites, the card shows 2)
+  - Hummus plate with veggies and a boiled egg (no dairy)
+  - Cottage cheese with tomato and cucumber (5 min, no cooking)
+  - Vanilla protein yogurt with raspberries (3 min, no cooking)
+  - Turkey, cheddar and apple roll-ups (5 min, no cooking)
+  - Popcorn, nut and chocolate mix (2 min, no cooking)
+  - Deviled eggs with yogurt (25 min)
+  - Ricotta toast with strawberries and honey (5 min)
+- **Honest numbers.** Built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card.
+- **Every recipe has:** exact amounts, two "Before you start" lines, one action per step, how to tell it is done when something is cooked, a tip, two common mistakes with the fix, three swaps, and how to keep it.
+- **Safety lines:** boiled eggs sit 12 minutes in the hot water until the yolk is firm all the way through; deviled eggs are eaten within 2 days and not left out more than 2 hours; the turkey roll-ups travel with an ice pack and are eaten within 4 hours. No health or weight claims.
+- **Videos:** one real YouTube video per snack, found by searching youtube.com and each id confirmed live with YouTube's own oEmbed address today (emi wong, America's Test Kitchen, Daisybeet, essy cooks, Vanessa Cooks, My Fussy Eater, The Mediterranean Dish, Jerry James Stone). Lengths could not be confirmed from here, so no minutes are shown. I could not watch them. Three things the owner's session may want to glance at: the egg video for the hummus plate shows a slightly different way to cook the egg than my steps (it is there for the peeling skill); the oat bites video is a vegan version while mine uses whey powder and honey; the yogurt video's title is shortened to its first four words ("High Protein Yogurt Parfait").
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **The owner's review note, fixed:** two lunches were both called "Tuna and white bean salad". The second one (the Mediterranean one with spinach) is now "Tuna, white bean and spinach salad", as the note suggested. The `QA.md` note is marked fixed.
+- **Where it lives:** `js/data/recipes-week.js` (now 93 KB of its 150 KB limit) and the short list in `js/data/recipes-ideas.js`. No new app file and no app code changed. The snacks sit right after s14, so all snacks stay together.
+- **Small things to know:** seven are vegetarian (all but the turkey roll-ups), one is dairy-free (the hummus plate), five carry the "No cooking" tag. None has the "Budget" tag.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-week.js`, `js/data/recipes-ideas.js`, `sw.js` (VERSION forma-v253; the owner's job pushed three times during this run, so the number moved up from 250), `tests/snacks2.mjs` (new, port 5651), count updates in `tests/mealideas.mjs` and `tests/snacks.mjs`, `README.md`, `FEATURES.md` (134 becomes 142), `QA.md`, `ROADMAP.md` (one line added to LB12).
+- **Checked:** the snack list and the deviled eggs recipe looked at in light mode, dark mode and 160% text at iPhone size. First `bash tests/run-fast.sh` with snacks2, snacks, freshsnacks, mealsearch, budget, dietstyle, mealart, recipelazy, mealplan, breakfasts2, lb9sheets and a11y: every browser test and both sweeps passed; the only failure was the size check (the short meal list was 1.3 KB over its 40 KB limit). After shortening that file's notes and spacing, `bash tests/run-fast.sh` with snacks2, mealsearch, recipelazy, mediterranean and fiveing printed **FAST PASS** with zero console errors.
+- **WebKit:** NOT RUN, install refused (see the summary above); `QA.md` row added for Lane A.
+
 ## 2026-12-07 23:38 UTC start - Run summary (first 3-a-day run, the 6:30 PM Eastern one)
 - **Finished and pushed: 8 new breakfasts, and the LB12 checks re-run.** The app is at forma-v249 and now has 134 meal ideas (26 breakfasts, 46 lunches, 48 dinners, 14 snacks).
 - **Schedule:** as noted in the entry below this one, every Phase 23 and LB1-LB13 task is checked off, so Lane B now runs 3 times a day (12:30 PM, 6:30 PM, 12:30 AM Eastern). This was the first of those runs and it worked as planned.
