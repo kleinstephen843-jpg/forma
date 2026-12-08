@@ -6,7 +6,7 @@ import { nav } from '../nav.js';
 import { Icon, Ring, CountUp, MacroBar, InfoTip, toast } from '../ui.js';
 import {
   ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays, histDay,
-  DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap,
+  DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap, lbToKg,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
 import { AskCard } from './askcard.js';
@@ -70,7 +70,7 @@ export function Home() {
     <div class="topbar">
       <div>
         <div class="eyebrow">${fmtDate(today)}</div>
-        <h1>${greeting()},<br />${s.profile.name}</h1>
+        <h1>${s.settings.starterDefaults && s.profile.name === 'Friend' ? greeting() : html`${greeting()},<br />${s.profile.name}`}</h1>
       </div>
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
@@ -85,7 +85,7 @@ export function Home() {
         <div class="grow"><h3 aria-level="2">Using starter settings</h3>
           <div class="u-mt4 small">Make them yours in Profile whenever you like.</div></div></div>
       <div class="grid2 mt12">
-        <button class="btn" onClick=${() => nav.go('profile')}>Personalise</button>
+        <button class="btn" onClick=${() => { store.update((d) => { d.settings.starterHintHidden = true; }); nav.go('profile'); }}>Personalise</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.starterHintHidden = true; })}>Not now</button>
       </div>
     </div>`}
@@ -206,7 +206,7 @@ export function Home() {
       </button>
       <button class="u-p16 card tint row" onClick=${() => nav.go('progress', { open: 'weight' })}>
         <span class="thumb" style="background:var(--thumb-bg)"><${Icon} name="scale" /></span>
-        <span class="u-tl col"><b>Log weight</b><span class="tiny">${lastW ? `${weightOut(lastW.kg, units)} ${wUnit(units)}` : 'Add today'}</span></span>
+        <span class="u-tl col"><b>Log weight</b><span class="tiny">${lastW && !(s.settings.starterDefaults && s.weights.length === 1 && Math.abs(lastW.kg - lbToKg(150)) < 0.05) ? `${weightOut(lastW.kg, units)} ${wUnit(units)}` : 'Add today'}</span></span>
       </button>
     </div>
 
