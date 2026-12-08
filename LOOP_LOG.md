@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-08 (UTC ~19:10, improver) — KK5 persona 32
+- **Persona 32** (types in capitals, with typos): search already coped; three real gaps fixed: amounts in the search ("2 eggs" gave 2% cottage cheese, "1 cup rice" nothing), accents folded (jalapeño, café), My foods forgiving of one slip and ALL CAPS names saved as a sentence; "pbj" alias. New `tests/persona32.mjs`; sw v268; `tests/size.mjs` shell cap 840 to 845 KB (decision logged in the test). Verified: Chromium persona32, myfoods, mealsearch, recentfoods, size pass; WebKit (installed to /tmp/pwb) ALL PASS, zero console errors. Next: persona 33 (taps every button twice). No owner items. No worker change.
+
 ## Run — 2026-12-08 (UTC ~18:20, improver) — KK5 persona 31
 - **Persona 31** (only uses Workouts → Plan, never Home): the Workouts tab always opened on the Body map, so she had to tap Plan every visit. One real problem; fixed: Workouts now opens on the part she used last (`forma:workouts-tab`, a per-phone memory outside her data, falls back to the body map). Said honestly: fewer than three problems. New `tests/persona31.mjs`; sw v267. Four older tests (smoke, contrast, dynamictype, lb4) assumed the body map first or the Progress plan hint on an empty chart and were adjusted.
 - Verified: Chromium persona31, smoke, contrast, dynamictype, lb4, a11y, activity, fixworkout, kk7, lb9rows, sundayplan pass; WebKit persona31 ALL PASS. Full suite not run (other tests that click Plan then return to Workouts could still assume the body map; none found by grep).

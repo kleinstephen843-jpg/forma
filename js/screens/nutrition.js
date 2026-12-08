@@ -20,7 +20,7 @@ import { RECIPE_TIME } from '../data/recipes-tags.js';
 import { RecipeView, MealArt, mealKind, loadRecipes, recipeNeed } from './recipeview.js';
 import { FridgeSheet } from './fridgeui.js';
 import { scanRange } from '../scantrust.js';
-import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood } from '../myfoods.js';
+import { addMyFood, updateMyFood, removeMyFood, hasMyFood, itemToFood, matchMyFoods, idOf, cleanFood, calmName } from '../myfoods.js';
 import { proteinIdeas, proteinWhy, proteinHint, waterRichIdeas, lowerSaltIdeas } from '../protein.js';
 
 const scaleItem = (base, qty) => ({
@@ -670,7 +670,7 @@ function ManualForm({ onSave, initial }) {
       <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" placeholder="0" ariaLabel="Fat" /></label>
     </div>
     ${f.calories === '' && fromMacros > 0 && html`<button class="link" style="margin-bottom:12px" onClick=${() => set('calories')(fromMacros)}>Use ${fromMacros} calories (worked out from protein, carbs and fat)</button>`}
-    <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: cleanText(f.name, 80), serving: cleanText(f.serving, 60, '1 serving'), ...cleanMacros(f) })}>Save food</button>
+    <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: calmName(cleanText(f.name, 80)), serving: cleanText(f.serving, 60, '1 serving'), ...cleanMacros(f) })}>Save food</button>
   </div>`;
 }
 

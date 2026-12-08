@@ -245,7 +245,7 @@ export const MORE = {
     ['Chia seeds', '1 tbsp', 58, 2, 5, 3.7],
     ['Flax seeds, ground', '1 tbsp', 37, 1.3, 2, 3],
     ['Peanut butter, Jif creamy', '2 tbsp', 190, 7, 8, 16, 'jif skippy'],
-    ['Peanut butter and jelly sandwich', '1 sandwich', 380, 12, 50, 16, 'pb&j'],
+    ['Peanut butter and jelly sandwich', '1 sandwich', 380, 12, 50, 16, 'pb&j pbj pb and j'],
     ['Nutella', '2 tbsp', 200, 2, 22, 12, 'hazelnut spread'],
     ['Tahini', '1 tbsp', 89, 2.6, 3.2, 8],
     ['Hummus, store-bought', '¼ cup', 100, 4, 8, 7],

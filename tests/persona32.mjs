@@ -1,0 +1,37 @@
+// KK5 persona 32: types food in ALL CAPITALS, with typos, and with amounts ("2 eggs"). Search should just work, and her own foods too.
+import { searchFoods } from '../js/data/foods.js';
+import { matchMyFoods, calmName, cleanFood } from '../js/myfoods.js';
+import { chromium, serve, richSeed, openApp } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ✓', m); };
+const top = (q, n = 5) => searchFoods(q, n).map((f) => f.name.toLowerCase());
+ok(top('CHICKEN BREAST')[0].startsWith('chicken breast'), 'capitals');
+ok(top('Chiken brest')[0].startsWith('chicken breast'), 'two typos');
+ok(top('2 eggs')[0].startsWith('egg'), '"2 eggs" finds egg, not "2%" foods');
+ok(top('1 cup rice').some((n) => n.includes('rice')), '"1 cup rice" finds rice');
+ok(top('a banana')[0] === 'banana', '"a banana"');
+ok(top('half an avocado')[0] === 'avocado', '"half an avocado"');
+ok(top('pbj')[0].includes('peanut butter and jelly'), 'pbj');
+ok(top('2% milk').some((n) => n.includes('milk')), '"2% milk" still works');
+ok(searchFoods('7', 5).length >= 0, 'a lone number does not crash');
+const mine = [{ name: 'Homemade chicken chili', serving: '1 bowl' }, { name: 'Café mocha', serving: '1' }, { name: 'Greek yogurt bowl', serving: '1' }];
+ok(matchMyFoods(mine, 'chiken').length === 1, 'My foods: one slip');
+ok(matchMyFoods(mine, 'CHILI').length === 1, 'My foods: capitals');
+ok(matchMyFoods(mine, 'cafe').length === 1, 'My foods: accents');
+ok(matchMyFoods(mine, '2 chili').length === 1, 'My foods: amount ignored');
+ok(matchMyFoods(mine, 'pizza').length === 0, 'My foods: no false match');
+ok(calmName('HOMEMADE CHILI') === 'Homemade chili', 'shouting name made calm');
+ok(calmName('BBQ') === 'BBQ' && calmName('KFC Famous Bowl') === 'KFC Famous Bowl', 'short or mixed-case names untouched');
+ok(cleanFood({ name: 'GREEK YOGURT' }).name === 'Greek yogurt', 'saved name is calm');
+const srv = await serve(5432); const b = await chromium.launch(); const errs = [];
+const p = await openApp(b, 5432, richSeed(), { errs });
+await p.locator('nav.tabbar').getByText(/Nutrition|Food/i).first().click(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: /Add food|Breakfast/i }).first().click().catch(() => {}); await p.waitForTimeout(500);
+const box = p.getByLabel('Search foods');
+if (await box.count()) {
+  await box.fill('2 EGGS'); await p.waitForTimeout(300);
+  ok(/Egg/.test(await p.locator('.sheet, [role=dialog]').first().innerText()), 'in the app: "2 EGGS" shows eggs');
+  await box.fill('zzqx'); await p.waitForTimeout(300);
+  ok(/No match yet/.test(await p.innerText('body')), 'in the app: nonsense says No match yet');
+} else ok(false, 'could not open Add food');
+await b.close(); srv.kill(); ok(!errs.length, 'no console errors ' + errs.slice(0, 2).join('|'));
+console.log(bad ? 'FAILED' : 'persona32 ok'); process.exit(bad ? 1 : 0);

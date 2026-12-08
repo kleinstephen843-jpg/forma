@@ -145,7 +145,7 @@ export const FOODS = ALL.map(([name, serving, calories, protein, carbs, fat, ali
 export const FOOD_CATEGORIES = [BASE_CAT, ...Object.keys(MORE)];
 
 function norm(t) {
-  return t.toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function stem(w) {
   if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
@@ -185,8 +185,15 @@ function wordScore(qw, fw) {
   return best;
 }
 
+// KK5 persona 32: people type what they ate ("2 eggs", "1 cup rice", "a banana"). The amount is not part of the food's name.
+const QTY_WORDS = new Set(['a', 'an', 'some', 'of', 'half', 'one', 'two', 'three', 'four', 'cup', 'cups', 'tbsp', 'tsp', 'tablespoon', 'tablespoons', 'teaspoon', 'teaspoons', 'oz', 'g', 'gram', 'grams', 'slice', 'slices', 'piece', 'pieces', 'bowl', 'glass', 'serving', 'servings', 'the']);
+export function withoutAmount(qn) {
+  const w = qn.split(' ').filter(Boolean);
+  const kept = w.filter((x) => !(/^\d+(\.\d+)?$/.test(x) || QTY_WORDS.has(x)));
+  return kept.length ? kept.join(' ') : qn;
+}
 export function searchFoods(q, limit = 30) {
-  const qn = norm(q || '');
+  const qn = withoutAmount(norm(q || ''));
   if (!qn) return [];
   const qw = qn.split(' ').map(stem);
   const out = [];
