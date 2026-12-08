@@ -138,7 +138,9 @@ export function Profile({ params = {} }) {
       <p class="small">Because data lives on this phone, clearing your browser data or deleting the app removes it. Use <b>Back up & restore</b> now and then.</p>
       <button class="btn block" onClick=${() => setSheet(null)}>Got it</button></${Sheet}>`}
     ${sheet === 'reset' && html`<${Confirm} title="Erase everything?" message="This permanently deletes your profile, diary, workouts, history and measurements from this phone. It cannot be undone."
-      confirmLabel="Erase all data" onClose=${() => setSheet(null)} onConfirm=${() => { store.reset(); indexedDB.deleteDatabase('unfold-photos'); }} />`}
+      confirmLabel="Erase all data" onClose=${() => setSheet(null)} onConfirm=${() => { store.reset(); indexedDB.deleteDatabase('unfold-photos');
+        // Erasing means erasing: the Ask FORMA chat and the pre-sync spare copy live in their own keys.
+        try { localStorage.removeItem('forma:ask'); localStorage.removeItem('forma:backup-before-sync'); } catch {} }} />`}
   </div>`;
 }
 

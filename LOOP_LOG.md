@@ -1507,3 +1507,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Phase 26 has nothing left. Ran Lane B's four left-over files (`snacks2`, `snacks`, `mealsearch`, `mealideas`) in WebKit (installed to /tmp/pwb): ALL PASS.
 - Wrote personas 16-20 (metric, reduce motion, erase and restart, update while open, a year of history). **Persona 16 walked** (metric kg/cm): Home, Plan, Nutrition, Progress, Profile show no lb, oz, feet or inches. No problem found; said honestly, no code change, no sw bump. New `tests/persona16.mjs` (checked it is not empty: the same scan finds text with imperial units). Chromium fast PASS; **WebKit persona16 ALL PASS.** Full suite not run.
 - Next: persona 17 (Reduce motion). Owner items: none.
+
+## Run — 2026-12-08 (UTC ~14:00, improver) — KK5 personas 17 and 18
+- **Persona 17** (Reduce motion): already covered by `tests/motioncontrast.mjs` (no looping animation on any tab, light and dark) and one global CSS rule; confetti is skipped in `js/ui.js`. No problem; no change.
+- **Persona 18** (erased all data, starts over): real finding, fixed: "Erase all data" left the Ask FORMA conversation (`forma:ask`, her questions about her body) and the pre-sync spare copy of her whole data (`forma:backup-before-sync`) on the phone. Both are now removed on erase (`js/screens/profile.js`). The account sign-in is left alone on purpose. New `tests/persona18.mjs` (fails without the fix, checked). sw v263.
+- Verified: `run-fast` persona18, preload, size FAST PASS; **WebKit persona18 and preload ALL PASS.** Full suite not run.
+- Next: persona 19 (new version ships while the app is open). Owner items: none.
