@@ -1853,3 +1853,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-09 (improver) — KK5 persona 93
 - Persona 93 (cancel the share sheet): 0 real problems, guard `tests/persona93.mjs`. No app code changed, sw v311 unchanged, no worker change.
 - Verified: Chromium PASS; WebKit ALL PASS; looked at the screenshot. Next: persona 94 (Low Power Mode, dimmed screen, grey label contrast). Owner items: none.
+
+## Run — 2026-12-09 (improver) — KK5 persona 94 + test helper fix
+- Persona 94 (dim screen): 0 real app problems, covered by contrast.mjs / persona36. Found `tests/contrast.mjs` failing (timeout at Workout summary sheet): shared `reset()` in `tests/lib/sheets.mjs` let the app save the running workout on unload; fixed in the test helper only. No app code changed, sw v311 unchanged, no worker change.
+- Verified: contrast, a11y, lb9sheets Chromium PASS; WebKit persona36 ALL PASS. Next: persona 95 (nine-year-old taps every button on Home). Owner items: none.

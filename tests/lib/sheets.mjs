@@ -45,4 +45,4 @@ export const SHEETS = [
     const save = p.getByRole('button', { name: 'Save & finish' }); if (await save.count()) { await save.first().click(); await p.waitForTimeout(700); } // sets are left, so Finish asks first (W28)
   }],
 ];
-export const reset = async (p) => { await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('unfold:v1') || 'null'); if (d) { delete d.active; localStorage.setItem('unfold:v1', JSON.stringify(d)); } }); await p.reload(); await p.waitForTimeout(700); };
+export const reset = async (p) => { await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('unfold:v1') || 'null'); if (d) { delete d.active; localStorage.setItem('unfold:v1', JSON.stringify(d)); } Storage.prototype.setItem = () => {}; /* the app saves a running workout again when the page unloads (persona 77); this page is going away, so stop that */ }); await p.reload(); await p.waitForTimeout(700); };
