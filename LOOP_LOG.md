@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 15:00 UTC (improver) — KK5 persona 82 (edits a saved workout her plan uses)
+- One real problem fixed: she added a set to "Plan: Full Body A" in My workouts, but Home's plan card ("Start workout") started the plan's own unedited copy, so her change never showed. Saving a changed plan workout now marks it `edited`; Home's card and the player use her version (exercise count too). Untouched workouts behave as before; nothing removed.
+- Verified: persona82, persona73, size, smoke Chromium PASS. WebKit persona82 + persona73 ALL PASS (WebKit installed in this box under /tmp/pwb). sw.js v310. No worker change.
+- Next: persona 83 (fridge sheet with typos and plurals). Owner items: none.
+
 ## Run — 2026-12-09 14:25 UTC (improver) — KK5 persona 81 (three-hour hike, zero-minute walk)
 - One small real problem fixed: typing 900 minutes for an activity was saved as 600 without a word (the same silent cut as the servings box, persona 71). Now a plain red note "That is more than 10 hours. Please check the minutes." and nothing saved. 180 saves normally; 0 was already refused.
 - Verified: persona81, activity, size, smoke Chromium PASS; WebKit persona81 + activity ALL PASS. Looked at the 390-wide screenshot: note readable above the sheet. sw.js v309. No worker change.

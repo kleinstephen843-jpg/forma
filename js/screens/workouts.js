@@ -226,7 +226,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
     store.update((st) => {
       const r = { id, name: cleanText(st.draft.name, 40, 'My Workout'), exercises: st.draft.exercises, updatedAt: Date.now() };
       const i = st.routines.findIndex((x) => x.id === id);
-      if (i >= 0) st.routines[i] = { ...st.routines[i], ...r };
+      if (i >= 0) { const was = JSON.stringify((st.routines[i].exercises || []).map(({ uid: _u, ...x }) => x)); st.routines[i] = { ...st.routines[i], ...r }; if (was !== JSON.stringify(r.exercises.map(({ uid: _u, ...x }) => x))) st.routines[i].edited = true; }
       else st.routines.push({ ...r, createdAt: Date.now() });
       for (const k of Object.keys(st.schedule.weekly)) if (st.schedule.weekly[k] === id && !days.includes(+k)) delete st.schedule.weekly[k];
       for (const k of days) st.schedule.weekly[k] = id;

@@ -24,3 +24,11 @@ export function routineFor(step, uid) {
   const w = step.item.workout;
   return { id: 'plan-' + step.idx, name: `Week ${step.item.week} · ${w.name}`, exercises: w.exercises.map((x) => ({ uid: uid(), ...x })) };
 }
+
+/** Her own edit (a set added, a move swapped) of the saved "Plan: ..." workout wins over the plan's copy, so Home starts what she changed. */
+export function routineForEdited(state, step, uid) {
+  const r = routineFor(step, uid);
+  const mine = (state.routines || []).find((x) => x.edited && x.note === 'From your 4-week plan' && x.name === 'Plan: ' + step.item.name);
+  if (mine && mine.exercises?.length) r.exercises = mine.exercises.map((x) => ({ ...x, uid: uid() }));
+  return r;
+}

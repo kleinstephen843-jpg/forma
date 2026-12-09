@@ -20,7 +20,7 @@ import { isPremium, premium, weekNoteCall } from '../premium.js';
 import { tweakOptions, weekPayload, applyTweak } from '../weeknote.js';
 import { bump } from '../premiumuse.js';
 import { planAdaptations, applyAdaptations, undoAdaptations } from '../adapt.js';
-import { nextPlanStep, routineFor } from '../planprogress.js';
+import { nextPlanStep, routineForEdited } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
 import { firstWeek } from '../firstweek.js';
@@ -173,10 +173,10 @@ export function Home() {
     ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
       <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · ' + (s.plan?.name || 'your 4-week plan') : 'Next up · ' + (s.plan?.name || 'your 4-week plan')}</div>
         <h2 style="color:#fff;margin-top:4px">Week ${step.item.week} · ${step.item.name}</h2>
-        <div class="small mt8">${step.item.workout.exercises.length} exercises · about ${estMinutes({ exercises: step.item.workout.exercises })} min</div></div>
+        <div class="small mt8">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
         <span style="font-size:2.125rem">🗓️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
-      <button class="btn white block mt16" onClick=${() => startWorkout(routineFor(step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
+      <button class="btn white block mt16" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
     </div>`}
     ${step?.finished && html`<div class="card tint mt16"><div class="row"><span class="u-fs1875">🌟</span>
       <div class="grow"><h3 aria-level="2">You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Ready for more? Make a fresh 4-week plan, or keep going with your own workouts in Workouts.</div></div></div>
