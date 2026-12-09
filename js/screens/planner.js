@@ -142,7 +142,12 @@ function HistorySheet({ h: h0, onClose }) {
   const [confirmDel, setConfirmDel] = useState(false);
   const setRow = (i, j, patch) => setRows((r) => r.map((a, ii) => (ii === i ? a.map((b, jj) => (jj === j ? { ...b, ...patch } : b)) : a)));
   function save() {
-    const sets = rows.map((a) => a.map((x) => ({ weight: x.weight === '' ? 0 : weightIn(String(x.weight).replace(',', '.'), units), reps: x.reps, done: x.done })));
+    // A weight she did not touch keeps its exact saved kilograms: the box only shows it rounded to one decimal.
+    const sets = rows.map((a, i) => a.map((x, j) => {
+      const was = h.exercises[i]?.sets[j]?.weight;
+      const same = was && String(x.weight).replace(',', '.') === String(weightOut(was, units));
+      return { weight: same ? was : x.weight === '' ? 0 : weightIn(String(x.weight).replace(',', '.'), units), reps: x.reps, done: x.done };
+    }));
     store.update((st) => { editWorkout(st, h.id, { date, sets }); });
     toast('Workout updated');
     setEditing(false);
