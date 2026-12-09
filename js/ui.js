@@ -232,10 +232,19 @@ export function Stepper({ value, onChange, step = 1, min = 0, max = 999, ariaLab
     const n = Math.min(max, Math.max(min, Math.round(Number(v) / step) * step));
     if (!Number.isNaN(n)) onChange(n);
   };
+  // Typed text: always show the number actually used (a typo like 500 or -2 never lingers on screen), and say so when it was cut to the most allowed.
+  const typed = (e) => {
+    const raw = Number(String(e.target.value).replace(',', '.'));
+    if (e.target.value.trim() === '' || Number.isNaN(raw)) { e.target.value = String(value); return; }
+    const n = Math.min(max, Math.max(min, Math.round(raw / step) * step));
+    if (raw > max) toast(`The most is ${max}, so I set it to ${max}.`, 'info');
+    e.target.value = String(n);
+    set(n);
+  };
   return html`<div class="stepper">
     <button type="button" aria-label=${'Decrease ' + (ariaLabel || '')} onClick=${() => set(value - step)}>−</button>
     <input inputmode="numeric" aria-label=${ariaLabel} value=${value}
-      onChange=${(e) => set(e.target.value)} onFocus=${(e) => e.target.select()} />
+      onChange=${typed} onFocus=${(e) => e.target.select()} />
     <button type="button" aria-label=${'Increase ' + (ariaLabel || '')} onClick=${() => set(value + step)}>+</button>
   </div>`;
 }

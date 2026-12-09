@@ -1,0 +1,24 @@
+// KK5 persona 71: a typo in the servings box (500, -2, abc, blank) never leaves junk on screen or a surprise in the diary.
+import { chromium, serve, richSeed, openApp, data } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const srv = await serve(5471); const b = await chromium.launch(); const errs = [];
+const seed = richSeed(); seed.diary = {};
+const p = await openApp(b, 5471, seed, { errs });
+await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: /^Add food to Breakfast/ }).tap(); await p.waitForTimeout(500);
+await p.getByLabel('Search foods').fill('egg'); await p.waitForTimeout(500);
+await p.getByText(/egg/i).nth(1).tap(); await p.waitForTimeout(400);
+const q = p.getByRole('textbox', { name: 'servings' });
+const t = async (v) => { await q.fill(v); await q.blur(); await p.waitForTimeout(250); return q.inputValue(); };
+ok(await t('500') === '20', 'too many is shown as 20');
+ok(await p.getByText('The most is 20, so I set it to 20.').count() === 1, 'a plain note says so');
+ok(await t('-2') === '0.25', 'a negative becomes the smallest amount: ' + await q.inputValue());
+ok(await t('abc') === '0.25', 'letters put the last good number back');
+ok(await t('') === '0.25', 'blank puts the last good number back');
+ok(await t('2,5') === '2.5', 'comma decimal works');
+await p.screenshot({ path: '/tmp/s/p71.png' });
+await p.getByRole('button', { name: /Add to diary/ }).tap(); await p.waitForTimeout(500);
+const d = await data(p); const it = Object.values(d.diary).flatMap((x) => Object.values(x.meals || x).flat())[0];
+ok(it && it.qty === 2.5, 'diary has 2.5 servings: ' + (it && it.qty));
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona71 ok'); process.exit(bad ? 1 : 0);

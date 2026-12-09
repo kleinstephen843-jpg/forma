@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 11:55 UTC (improver) — KK5 persona 71 (typo in the servings box)
+- One real problem fixed: typing 500 in the servings box silently became 20 servings (4000 kcal) and "-2" or letters stayed on screen while the diary used another number. The shared Stepper (`js/ui.js`) now always shows the number actually used, puts the last good number back for letters or blank, accepts a comma decimal, and says "The most is 20, so I set it to 20." Applies to every stepper in the app.
+- Verified: persona71, persona66, persona51, size, smoke Chromium PASS; WebKit persona71 + persona66 ALL PASS (WebKit installed to /tmp/pwb). Looked at the 390-wide screenshot: note is readable, field shows 2.5. sw.js v304. No worker change.
+- Next: persona 72 (progress photo, storage low). Owner items: none.
+
 ## Run — 2026-12-09 11:35 UTC (improver) — KK6 P7 re-score after persona 70
 - Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 66-70 gave two small data-safety/entry fixes and three clean walks. Wrote personas 71-75 in ROADMAP.md; KK6 is next due after persona 75.
 
