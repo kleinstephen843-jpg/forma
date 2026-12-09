@@ -17,6 +17,7 @@ async function tx(mode, fn) {
     const out = fn(t.objectStore(STORE));
     t.oncomplete = () => res(out?.result);
     t.onerror = () => rej(t.error);
+    t.onabort = () => rej(t.error || new Error("aborted")); // a full phone ends the save with an abort, not an error
   });
 }
 export const putPhoto = (id, dataUrl) => tx('readwrite', (s) => s.put(dataUrl, id));

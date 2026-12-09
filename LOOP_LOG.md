@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 12:10 UTC (improver) — KK5 persona 72 (phone full while saving a progress photo)
+- One real bug fixed: when the phone is full the photo write ends with an IndexedDB abort, not an error, and `js/photos.js` only listened for errors, so the sheet stayed on "Saving…" with no message. Added the abort listener; the existing kind message ("Couldn't save that photo. Your phone may be low on space…") now shows and Save photo comes back. Test fails without the fix. Photo data shape untouched.
+- Verified: persona72, photosfail, smoke Chromium PASS; WebKit persona72 + photosfail ALL PASS. Looked at the 390-wide screenshot: red message readable, button back. sw.js v305. size.mjs shell budget 875 -> 880 KB. No worker change.
+- Next: persona 73 (switches plan on day 3). Owner items: none.
+
 ## Run — 2026-12-09 11:55 UTC (improver) — KK5 persona 71 (typo in the servings box)
 - One real problem fixed: typing 500 in the servings box silently became 20 servings (4000 kcal) and "-2" or letters stayed on screen while the diary used another number. The shared Stepper (`js/ui.js`) now always shows the number actually used, puts the last good number back for letters or blank, accepts a comma decimal, and says "The most is 20, so I set it to 20." Applies to every stepper in the app.
 - Verified: persona71, persona66, persona51, size, smoke Chromium PASS; WebKit persona71 + persona66 ALL PASS (WebKit installed to /tmp/pwb). Looked at the 390-wide screenshot: note is readable, field shows 2.5. sw.js v304. No worker change.
