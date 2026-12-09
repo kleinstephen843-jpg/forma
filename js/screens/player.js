@@ -336,9 +336,11 @@ function Summary({ a, units }) {
   const prs = Object.values(after).filter((p) => p.weight > 0 && (!before[p.exId] || p.weight > before[p.exId].weight));
   const muscles = [...new Set(exercises.filter((e) => e.sets.some((x) => x.done)).flatMap((e) => byId[e.exId]?.primary || []))];
 
+  const savedOnce = useRef(false);
   useEffect(() => { confetti(); }, []);
   function done() {
     store.update((st) => {
+      if (st.history.some((h) => h.id === a.id)) { st.active = null; return; } // a second quick tap must not save it twice
       st.history.push({
         id: a.id, routineId: a.routineId, name: a.name, date: ymd(new Date(a.startedAt)),
         startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}), ...(cleanNote(note) ? { note: cleanNote(note) } : {}), ...(typeof a.planIdx === 'number' ? { planIdx: a.planIdx } : {}),
@@ -346,7 +348,7 @@ function Summary({ a, units }) {
       });
       st.active = null;
     });
-    toast('Workout saved to your history');
+    if (!savedOnce.current) { savedOnce.current = true; toast('Workout saved to your history'); }
   }
 
   return html`<div class="player" style="justify-content:flex-start">

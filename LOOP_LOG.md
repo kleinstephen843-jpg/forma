@@ -1750,3 +1750,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-09 (UTC ~09:45, improver) — KK5 personas 64, 65 and KK6 P7 after persona 65
 - 64 (VoiceOver): audited Home, Nutrition, Workouts, Progress, Profile and Add food for controls with no name and images with no alt: none. Heading levels skip (noted in QA.md, left). 65 (deleted a logged workout): delete already shows a toast with Undo that restores it. Found nothing real in either; not inventing problems.
 - KK6 P7: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 61-65 gave one real fix (custom targets after a goal change). Still no real stranger, no Mac. Wrote personas 66-70 in ROADMAP.md. No code change this entry; sw.js stays v301. Owner items: none.
+
+## Run — 2026-12-09 (UTC ~09:55, improver) — KK5 persona 67 (double-tap Save & close)
+- One real bug: two quick taps on "Save & close" on the workout summary saved the workout twice (same id, counted twice in the week and badges). The save now skips an id already in history and the toast shows once. Persona 66 skipped for now (order flexible), next: 66, then 68.
+- Verified: persona67 + fast set Chromium PASS; WebKit persona67 + lb4player ALL PASS. sw.js v302. No worker change. Owner items: none.
