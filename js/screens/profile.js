@@ -163,12 +163,15 @@ function EditProfileSheet({ onClose }) {
   const formOk = Number(f.age) >= 13 && Number(f.age) <= 100 && heightCm > 120 && heightCm < 230;
   function save() {
     if (!formOk) return;
+    const goalChanged = f.goal !== s.profile.goal && s.targets.auto === false;
     store.update((st) => {
       st.profile = { ...st.profile, name: cleanText(f.name, 40, st.profile.name), age: Math.round(Number(f.age)), sex: f.sex, heightCm,
         goal: f.goal, activity: f.activity, experience: f.experience,
         equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet.length ? f.diet : ['No preference'] };
     });
-    toast('Profile updated'); onClose();
+    if (goalChanged) toast('Profile updated. Your calorie goal is custom, so it stayed the same.', 'ok', { action: 'Update', ms: 8000, onAction: () => store.update((st) => { st.targets = { auto: true, ...suggestTargets(latestProfile(st)) }; }) });
+    else toast('Profile updated');
+    onClose();
   }
   return html`<${Sheet} title="Edit profile" onClose=${onClose} full>
     <label class="field"><span>Name</span><input class="input" value=${f.name} onInput=${(e) => set('name', e.target.value)} /></label>

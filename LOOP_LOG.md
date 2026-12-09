@@ -1740,3 +1740,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-09 (UTC ~09:35, improver) — KK6 P7 re-score after persona 60
 - Honest scores, still no real stranger, no Mac: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged. Personas 56-60 each found one real fix (quick-add keep box, undo on saved-meal delete, away-time in workouts, no-equipment swap, dictated phrases). Wrote personas 61-65 in ROADMAP.md.
+
+## Run — 2026-12-09 (UTC ~10:05, improver) — KK5 personas 61, 62, 63
+- 61 (iPhone SE 320x568, every tab and Add food): no sideways scroll, nothing cut off; found nothing real. 62 (weight after a month away): calm, no scolding, chart shows the dates she has; found nothing real.
+- 63 (goal lose to maintain): recommended targets follow the goal; custom targets silently stayed, so she would keep eating the old deficit. Now a toast says "Your calorie goal is custom, so it stayed the same" with an Update button (switches to recommended). Toast buttons never wrap (nowrap). Screenshot looked at.
+- Verified: persona63 + fast set (size included) Chromium PASS; WebKit persona63 ALL PASS (installed to /tmp/pwb). sw.js v301. No worker change.
+- Next: persona 64 (VoiceOver names). Owner items: none.
