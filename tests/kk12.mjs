@@ -1,0 +1,50 @@
+// KK12 (persona 46): "Cooking for 1-4" on "This week's meals". Shopping list and recipe amounts scale; the food diary stays one portion.
+import { chromium, serve, emptySeed, openApp } from './lib/seed.mjs';
+import { readPlan, planCook, planAdd, planClear, shoppingList, shoppingText } from '../js/mealplan.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+// pure helpers
+ok(readPlan({}).cook === 1 && readPlan({ mealPlan: { days: {}, cook: 9 } }).cook === 1 && readPlan({ mealPlan: { days: {}, cook: 'x' } }).cook === 1 && readPlan({ mealPlan: { days: {}, cook: 3 } }).cook === 3, 'cook defaults to 1; odd values mean 1');
+const st = {}; ok(planCook(st, 2) && st.mealPlan.cook === 2 && !planCook(st, 2) && !planCook(st, 0) && !planCook(st, 5), 'planCook accepts 1-4 only');
+planAdd(st, 'mon', 'x'); ok(st.mealPlan.cook === 2, 'adding a meal keeps the number');
+planClear(st); ok(st.mealPlan.cook === 2, 'clearing the week keeps the number');
+const ideas = [{ id: 'x', items: [{ name: 'Egg, whole', serving: '1 large', qty: 2 }, { name: 'Cooked ground turkey', serving: '4 oz (113 g)', qty: 1.5 }] }];
+const one = shoppingList({ days: { mon: ['x'] }, cook: 1 }, ideas), three = shoppingList({ days: { mon: ['x'] }, cook: 3 }, ideas);
+ok(one.find((r) => /turkey/i.test(r.name)).amount === '6 oz' && three.find((r) => /turkey/i.test(r.name)).amount === '18 oz', 'turkey 6 oz for 1, 18 oz for 3: ' + three.map((r) => r.amount));
+ok(/cooking for 3/.test(shoppingText(three, 1, 3)) && !/cooking for/.test(shoppingText(one, 1, 1)), 'shared text says who it is for');
+const srv = await serve(5478); const br = await chromium.launch(); const errs = [];
+for (const [dark, zoom] of [[false, 1], [true, 1.6]]) {
+  const p = await openApp(br, 5478, emptySeed(), { errs, dark });
+  if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
+  await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(400);
+  await p.locator('#meal-plan-open').tap(); await p.waitForTimeout(400);
+  ok(await p.getByRole('group', { name: 'Cooking for' }).count() === 1 && /one person/.test(await p.locator('.sheet').innerText()), 'the choice is on the week, starts at 1');
+  await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(300);
+  await p.locator('[data-pick="d10"]').tap(); await p.waitForTimeout(300);
+  await p.locator('#plan-list-open').tap(); await p.waitForTimeout(300);
+  const rows1 = await p.locator('#plan-list li').allInnerTexts(); await p.getByRole('button', { name: 'Back to this week' }).first().tap(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'Cooking for 2 people' }).tap(); await p.waitForTimeout(300);
+  ok(await p.getByRole('button', { name: 'Cooking for 2 people' }).getAttribute('aria-pressed') === 'true', 'tapping 2 selects it');
+  const small = await p.locator('.sheet button').evaluateAll((els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.height < 47.5 || r.width < 47.5); }).map((e) => e.getAttribute('aria-label') || e.textContent.trim()));
+  ok(small.length === 0, 'every button 48 px: ' + small.join('|'));
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
+  await p.screenshot({ path: `/tmp/s/kk12-week-${dark}.png` });
+  await p.locator('#plan-list-open').tap(); await p.waitForTimeout(300);
+  const rows2 = await p.locator('#plan-list li').allInnerTexts();
+  ok(rows1.length === rows2.length && rows1.join() !== rows2.join() && /2 people/.test(await p.locator('.sheet').innerText()), 'the list changed for 2 and says so');
+  await p.screenshot({ path: `/tmp/s/kk12-list-${dark}.png` });
+  await p.getByRole('button', { name: 'Back to this week' }).first().tap(); await p.waitForTimeout(300);
+  await p.locator('[data-planned="d10"] .plan-recipe').tap(); await p.locator('#recipe-view').waitFor({ timeout: 15000 }).catch(() => {});
+  ok(/Cooking for 2\? This recipe serves 2 people/.test(await p.locator('#recipe-cookfor').innerText().catch(() => '')), 'the recipe names the serving and says to adjust');
+  await p.getByRole('button', { name: 'Back to this week' }).first().tap(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'Add a meal for Tuesday' }).tap(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'Breakfast', exact: true }).tap(); await p.waitForTimeout(200);
+  await p.locator('[data-pick="b9"]').tap(); await p.waitForTimeout(300);
+  await p.locator('[data-planned="b9"] .plan-recipe').tap(); await p.locator('#recipe-view').waitFor({ timeout: 15000 }).catch(() => {});
+  ok(/multiply every amount by 2/.test(await p.locator('#recipe-cookfor').innerText().catch(() => '')), 'a one-portion recipe says to multiply by 2');
+  await p.screenshot({ path: `/tmp/s/kk12-recipe-${dark}.png` });
+  const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('unfold:v1')));
+  ok(saved.mealPlan.cook === 2 && !(saved.meals || saved.entries || []).length, 'saved as 2; nothing was logged to the diary');
+  await p.context().close();
+}
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await br.close(); srv.close?.(); console.log(bad ? 'kk12 FAIL ' + bad : 'kk12 OK'); process.exit(bad ? 1 : 0);

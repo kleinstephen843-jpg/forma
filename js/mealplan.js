@@ -3,6 +3,7 @@
 // The field may be missing or damaged; every reader here copes with that and never throws. Tested in tests/mealplan.mjs.
 export const PLAN_DAYS = [['mon', 'Monday'], ['tue', 'Tuesday'], ['wed', 'Wednesday'], ['thu', 'Thursday'], ['fri', 'Friday'], ['sat', 'Saturday'], ['sun', 'Sunday']];
 export const MAX_PER_DAY = 6;
+export const MAX_COOK = 4;
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 
 /** Which plan day a date falls on ('mon' ... 'sun'). */
@@ -17,7 +18,8 @@ export function readPlan(state, ideas = null) {
     const list = Array.isArray(raw[k]) ? raw[k] : [];
     days[k] = [...new Set(list.filter((id) => typeof id === 'string' && (!known || known.has(id))))].slice(0, MAX_PER_DAY);
   }
-  return { days };
+  const c = isObj(state) && isObj(state.mealPlan) ? Math.round(Number(state.mealPlan.cook)) : 1;
+  return { days, cook: c >= 1 && c <= MAX_COOK ? c : 1 };   // KK12: "Cooking for" 1-4 people; a missing or odd value means 1
 }
 export const planCount = (plan) => PLAN_DAYS.reduce((n, [k]) => n + ((plan && plan.days && plan.days[k]) || []).length, 0);
 
@@ -33,7 +35,14 @@ export function planRemove(st, day, id) {
   if (!plan.days[day] || !plan.days[day].includes(id)) return false;
   plan.days[day] = plan.days[day].filter((x) => x !== id); st.mealPlan = plan; return true;
 }
-export function planClear(st) { st.mealPlan = { days: {} }; return true; }
+export function planClear(st) { st.mealPlan = { days: {}, cook: readPlan(st).cook }; return true; }
+/** KK12: how many people she cooks for. The shopping list and recipe amounts scale; the food diary stays one portion. */
+export function planCook(st, n) {
+  const c = Math.round(Number(n));
+  if (!(c >= 1 && c <= MAX_COOK)) return false;
+  const plan = readPlan(st); if (plan.cook === c) return false;
+  plan.cook = c; st.mealPlan = plan; return true;
+}
 
 const FRAC = { 25: '¼', 50: '½', 75: '¾' };
 /** 1.5 -> "1½". Amounts are rounded to the nearest quarter, and never below a quarter. */
@@ -72,12 +81,13 @@ export function shopName(n) {
 export function shoppingList(plan, ideas) {
   const byId = new Map((ideas || []).map((m) => [m.id, m]));
   const sum = new Map();
+  const cook = plan && plan.cook >= 1 && plan.cook <= MAX_COOK ? Math.round(plan.cook) : 1;
   for (const [k] of PLAN_DAYS) for (const id of ((plan && plan.days && plan.days[k]) || [])) {
     const m = byId.get(id); if (!m) continue;
     for (const it of m.items || []) {
       const name = shopName(it.name), key = name + it.serving;
       const row = sum.get(key) || { name, serving: it.serving, qty: 0, meals: 0 };
-      row.qty += Number(it.qty) || 0; row.meals += 1; sum.set(key, row);
+      row.qty += (Number(it.qty) || 0) * cook; row.meals += 1; sum.set(key, row);
     }
   }
   return [...sum.values()].sort((a, b) => a.name.localeCompare(b.name)).map((r) => {
@@ -86,7 +96,7 @@ export function shoppingList(plan, ideas) {
 }
 
 /** The list as plain text, for sharing or copying. */
-export function shoppingText(list, meals) {
-  const head = 'Shopping list for this week\'s meals' + (meals ? ' (' + meals + (meals === 1 ? ' meal' : ' meals') + ')' : '');
+export function shoppingText(list, meals, cook = 1) {
+  const head = 'Shopping list for this week\'s meals' + (meals ? ' (' + meals + (meals === 1 ? ' meal' : ' meals') + (cook > 1 ? ', cooking for ' + cook : '') + ')' : '');
   return head + '\n\n' + (list || []).map((r) => '- ' + r.name + ': ' + r.amount).join('\n');
 }

@@ -5,7 +5,7 @@ import { Icon, Sheet, Notice, toast } from '../ui.js';
 import { filterIdeas, SLOTS } from '../mealideas.js';
 import { RecipeView } from './recipeview.js';
 import { RECIPE_TIME } from '../data/recipes-tags.js';
-import { PLAN_DAYS, MAX_PER_DAY, dayKey, readPlan, planCount, planAdd, planRemove, planClear, shoppingList, shoppingText } from '../mealplan.js';
+import { PLAN_DAYS, MAX_PER_DAY, dayKey, readPlan, planCount, planAdd, planRemove, planClear, planCook, MAX_COOK, shoppingList, shoppingText } from '../mealplan.js';
 
 const backBtn = (label, onClick) => html`<button class="icon-btn plain" aria-label=${label} onClick=${onClick}><${Icon} name="left" /></button>`;
 
@@ -46,14 +46,14 @@ export function MealPlanSheet({ ideas, onClose }) {
   if (view === 'recipe' && open) {
     // W36: a planned meal opens its recipe, so she can cook from the plan without hunting for the meal again.
     return html`<${Sheet} title=${open.name} onClose=${onClose} right=${backBtn('Back to this week', toWeek)}>
-      <${RecipeView} meal=${open} onOpen=${(id) => { const m = byId(id); if (m) setOpen(m); }} />
+      <${RecipeView} meal=${open} cookFor=${plan.cook} onOpen=${(id) => { const m = byId(id); if (m) setOpen(m); }} />
       <button class="u-mh48 btn ghost block mt16" id="plan-recipe-back" onClick=${toWeek}>Back to this week</button>
     </${Sheet}>`;
   }
 
   if (view === 'list') {
     const list = shoppingList(plan, ideas);
-    const text = shoppingText(list, count);
+    const text = shoppingText(list, count, plan.cook);
     const canShare = typeof navigator !== 'undefined' && !!navigator.share;
     async function copy() {
       try { await navigator.clipboard.writeText(text); setNote('Copied. Paste it into a message or your notes.'); }
@@ -67,7 +67,7 @@ export function MealPlanSheet({ ideas, onClose }) {
       <ul id="plan-list" class="card mt12" style="list-style:none;margin:0;padding:6px 18px;user-select:text;-webkit-user-select:text">
         ${list.map((r, i) => html`<li key=${r.name} style=${'padding:12px 0' + (i ? ';border-top:1px solid var(--line)' : '')}><b>${r.name}</b><div class="small">${r.amount}${r.meals > 1 ? ' · in ' + r.meals + ' meals' : ''}</div></li>`)}
       </ul>
-      <p class="tiny mt12">Amounts are for one person and are a guide. Meat and fish are listed as cooked weight, so buy a little more raw. Rice, pasta and other grains are listed cooked too: about half that much dry is plenty.</p>
+      <p class="tiny mt12">${plan.cook > 1 ? `Amounts are for ${plan.cook} people and are a guide.` : 'Amounts are for one person and are a guide.'} Meat and fish are listed as cooked weight, so buy a little more raw. Rice, pasta and other grains are listed cooked too: about half that much dry is plenty.</p>
       ${note && html`<${Notice} kind="info"><span role="status" id="plan-note">${note}</span></${Notice}>`}
       ${canShare
         ? html`<button class="u-mh48 btn block mt12" id="plan-share" onClick=${share}>Share list</button><button class="u-mh48 btn secondary block mt12" id="plan-copy" onClick=${copy}>Copy list</button>`
@@ -77,6 +77,9 @@ export function MealPlanSheet({ ideas, onClose }) {
 
   return html`<${Sheet} title="This week's meals" onClose=${onClose}>
     <p class="small u-mt0">Pick a few meals for the week. You will get one shopping list for all of them.</p>
+    <div class="card mt12" role="group" aria-label="Cooking for"><b>Cooking for</b>
+      <div class="chips mt8">${[1, 2, 3, 4].map((n) => html`<button class=${'chip' + (plan.cook === n ? ' on' : '')} style="min-height:48px;min-width:48px" aria-pressed=${plan.cook === n} aria-label=${n === 1 ? 'Cooking for 1 person' : `Cooking for ${n} people`} onClick=${() => store.update((st) => { planCook(st, n); })}>${n}</button>`)}</div>
+      <div class="tiny mt8">${plan.cook > 1 ? `The shopping list is for ${plan.cook} people, and recipes remind you to scale up. Your food diary still logs one portion.` : 'The shopping list is for one person. Pick more if you cook for others.'}</div></div>
     ${count > 0
       ? html`<button class="u-mh48 btn block mt12" id="plan-list-open" onClick=${() => { setNote(null); setView('list'); }}>Shopping list for ${count} ${count === 1 ? 'meal' : 'meals'}</button>`
       : html`<${Notice} kind="info"><span id="plan-empty">Nothing planned yet. Tap “Add a meal” under any day to begin.</span></${Notice}>`}
