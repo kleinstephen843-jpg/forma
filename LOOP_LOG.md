@@ -1668,3 +1668,4 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Persona walks 41-45 are done. KK6 (P7 re-score) says "next after persona 45", but it needs the owner side's go-ahead for new personas; not run this time, scores unchanged. Next: KK5a leftover (Ask Kindstart answers under hide-numbers), then personas 46+ if the owner side adds them (list ends at 45).
 - Owner items: none.
 - **KK6 P7 (after persona 45):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 41-45 found two small gaps (hide-numbers coverage, canceled Premium wording), both fixed; still no real stranger and no Mac. Wrote personas 46-50 in ROADMAP.md. (Correction to the line above: KK6 was due; done here.)
+- Persona 46 (cooks for two): first look only. The planner has no "for 2" choice; added KK12 under KK5 for next run. 45-minute mark reached, stopping here. Owner items: none.
