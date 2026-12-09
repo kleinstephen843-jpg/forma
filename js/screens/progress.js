@@ -220,7 +220,8 @@ function WeightListSheet({ units, onClose }) {
   return html`<${Sheet} title="Weight entries" onClose=${onClose}>
     <div class="card" style="padding:4px 16px">${list.slice(0, shown).map((w) => html`<div class="list-item">
       <span class="grow">${fmtDate(w.date)}</span><b>${weightOut(w.kg, units)} ${wUnit(units)}</b>
-      <button class="u-danger icon-btn plain" aria-label="Delete entry" onClick=${() => store.update((st) => { st.weights = st.weights.filter((x) => x.date !== w.date); })}><${Icon} name="trash" size=${18} /></button>
+      <button class="u-danger icon-btn plain" aria-label="Delete entry" onClick=${() => { store.update((st) => { st.weights = st.weights.filter((x) => x.date !== w.date); });
+        toast('Weight entry removed', 'ok', { action: 'Undo', ms: 6000, onAction: () => store.update((st) => { if (!st.weights.some((x) => x.date === w.date)) st.weights.push({ ...w }); }) }); }}><${Icon} name="trash" size=${18} /></button>
     </div>`)}</div>
     ${list.length > shown && html`<button class="btn secondary block mt12" id="wt-more" onClick=${() => setShown((n) => n + 40)}>Show more (${list.length - shown} older)</button>`}
   </${Sheet}>`;

@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 12:55 UTC (improver) — KK5 personas 74 and 75
+- **Persona 74 (friend link on a phone that already has her data):** 0 real problems. ?ref=, ?recipe=, #recipe/x, ?code=, ?src= all leave her profile and diary untouched and land on Home with no errors. Guard test `tests/persona74.mjs`.
+- **Persona 75 (weight entries):** one real problem fixed. The trash button in "Weight entries" deleted a reading instantly with no note and no way back. Now a "Weight entry removed" note with Undo (6 s) that puts back the same date and number. Logging a second weight on one day already replaces that day, left alone. Looked at the 390-wide screenshot: note and Undo button large and readable.
+- Verified: persona75, a11ymore, b8, kk9, size, smoke Chromium PASS; WebKit persona75 + kk9 ALL PASS. `tests/b8.mjs` cannot run in WebKit at all (it uses a Chromium-only CPU throttle), same before and after my change; it is Chromium-only by design. sw.js v307. No worker change.
+- Personas 71-75 are all walked. Next run: KK6 P7 re-score, write personas 76-80, then walk 76. Owner items: none.
+
 ## Run — 2026-12-09 12:35 UTC (improver) — KK5 persona 73 (switches program on day 3)
 - One real problem fixed: each program switch (A, B, back to A) saved a fresh copy of every week-1 workout, so My workouts filled with same-named "Plan: Steady A" entries. New `planRoutines` in `js/programs.js` reuses a saved plan workout that is identical (same name, moves, amounts); used by Programs and Get your 4-week plan. Nothing is ever removed; her own workouts and history untouched; scheduled days still point at real routines.
 - Verified: persona73 (fails without the fix: 4 -> 7 -> 10 routines), persona12, persona4, kk7, size, smoke Chromium PASS; WebKit persona73, persona12, persona4 ALL PASS. No screen change to look at (data only). sw.js v306. No worker change.
