@@ -3,7 +3,8 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 ## Run — 2026-12-09 16:00 UTC (improver) — KK5 personas 83, 84, 85
 - 83: fridge sheet has no typing, so no typo problem (0 real). 84: backup, erase, restore from the welcome screen brings back food, workouts, weights, plan, settings and the photo (0 real; guard test). 85: Bold + 200% text at 320 px split "Measurements" and "KINDSTART PREMIUM" mid-word and made Progress scroll 3 px sideways; fixed in css/app.css.
 - Verified: persona84, persona85, size, smoke, playersmall Chromium PASS; WebKit persona84 + persona85 ALL PASS (WebKit installed to /tmp/pwb). sw v311. No worker change.
-- Next: persona 86; KK6 P7 is due (after persona 85). Owner items: none.
+- KK6 P7 after persona 85: scores unchanged 8 / 7.5 / 8 / 8 / 9 (this round found one layout bug for big bold text and nothing structural).
+- Next: persona 86. Owner items: none.
 
 ## Run — 2026-12-09 15:00 UTC (improver) — KK5 persona 82 (edits a saved workout her plan uses)
 - One real problem fixed: she added a set to "Plan: Full Body A" in My workouts, but Home's plan card ("Start workout") started the plan's own unedited copy, so her change never showed. Saving a changed plan workout now marks it `edited`; Home's card and the player use her version (exercise count too). Untouched workouts behave as before; nothing removed.
