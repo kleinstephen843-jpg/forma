@@ -56,6 +56,7 @@ export function Player() {
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
   const [swap, setSwap] = useState(false);
+  const [oldOk, setOldOk] = useState(false); // she chose to keep going with a workout left from an earlier day
   const painTip = !s.settings.painTipSeen;
   useEffect(() => keepAwake(), []);
   // A phone call or a chat that leaves the app for a few minutes must not count as workout time (persona 58).
@@ -103,6 +104,8 @@ export function Player() {
       <div class="center"><div class="tiny">${a.name}</div><${Elapsed} since=${a.startedAt + (a.pausedMs || 0)} /></div>
       <button class="btn secondary sm" onClick=${() => (doneSets < totalSets ? setAsk(true) : finish())}>Finish</button>
     </div>
+    ${!oldOk && Date.now() - a.startedAt > 6 * 3600000 && html`<div class="notice info mt12" role="note"><${Icon} name="clock" size=${18} /><div class="u-f1">You started this on ${new Date(a.startedAt).toLocaleDateString(undefined, { weekday: 'long' })} and left it. Pick it up where you stopped, or save what you did.
+      <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="btn sm" style="min-height:48px" onClick=${() => setOldOk(true)}>Keep going</button><button class="btn secondary sm" style="min-height:48px" onClick=${() => setAsk(true)}>Save or discard</button></div></div></div>`}
     ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div class="u-f1">Go at your own pace. Stop if you feel sharp pain.
       <button class="link" style="display:block;min-height:48px" onClick=${() => store.update((st) => { st.settings.painTipSeen = true; })}>Got it</button></div></div>`}
     <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>

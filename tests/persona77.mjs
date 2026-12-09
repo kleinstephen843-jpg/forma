@@ -1,0 +1,23 @@
+// KK5 persona 77: she swiped the app away in the middle of a workout and opens it two days later. She is told plainly and can keep going, save, or discard; a workout from an hour ago shows no note.
+import { chromium, serve, richSeed, openApp, data, NOW } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const srv = await serve(5477); const b = await chromium.launch(); const errs = [];
+const mk = (ago) => { const seed = richSeed(); const t = NOW.getTime() - ago; seed.active = { id: 'a1', routineId: 'r1', name: 'Easy strength', startedAt: t, idx: 0, restUntil: null, restTotal: 0, leftAt: t + 600000, exercises: [{ exId: seed.routines[0].exercises[0].exId, name: 'Squat', rest: 60, unit: 'reps', sets: [{ reps: 10, weight: '', done: true }, { reps: 10, weight: '', done: false }] }] }; return seed; };
+const fresh = await openApp(b, 5477, mk(3600000), { errs });
+ok(await fresh.getByText(/and left it/).count() === 0, 'a workout from an hour ago shows no note');
+await fresh.context().close();
+const p = await openApp(b, 5477, mk(2 * 86400000), { errs });
+ok(await p.getByText(/You started this on \w+day and left it/).count() === 1, 'two days old: a plain note names the day');
+await p.screenshot({ path: '/tmp/s/p77.png' });
+await p.getByRole('button', { name: 'Keep going' }).tap(); await p.waitForTimeout(300);
+ok(await p.getByText(/and left it/).count() === 0, 'Keep going hides it');
+ok((await data(p)).active != null, 'the workout is still there');
+await p.context().close();
+const q = await openApp(b, 5477, mk(2 * 86400000), { errs });
+await q.getByRole('button', { name: 'Save or discard' }).tap(); await q.waitForTimeout(400);
+ok(await q.getByText('End workout?').count() > 0, 'Save or discard opens the usual sheet');
+await q.getByRole('button', { name: /^Save & finish/ }).tap(); await q.waitForTimeout(800);
+await q.getByRole('button', { name: /Save & close/ }).tap(); await q.waitForTimeout(600);
+ok((await data(q)).active == null && (await data(q)).history.length > 0, 'saved what she did');
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona77 ok'); process.exit(bad ? 1 : 0);

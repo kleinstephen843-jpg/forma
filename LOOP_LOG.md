@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 13:30 UTC (improver) — KK5 personas 76 and 77
+- **Persona 76 (comma decimals, 24-hour clock):** 0 real problems. Number boxes read "68,5" and "1,5" already (type=number, and the set box and servings box replace a comma), and the app shows no clock times. Nothing changed.
+- **Persona 77 (swipes the app away mid-workout):** one real problem fixed. Reopening two days later put her straight into the old workout, as if it were happening now, with no word. Now a calm note at the top: "You started this on Tuesday and left it. Pick it up where you stopped, or save what you did." with Keep going and Save or discard (the usual End workout sheet). Only when the workout is over 6 hours old; a workout from an hour ago looks exactly as before. Time away is still set aside (persona 58). Looked at the 390-wide screenshot: both buttons are 48 px tall and readable.
+- Verified: persona77, persona58, persona67, lb4player, playersmall, smoke Chromium PASS; WebKit persona77, persona58, playersmall ALL PASS. size.mjs JS cap 760 -> 765 KB. sw.js v308. No worker change.
+- Next: persona 78 (backs out of Add food halfway). Owner items: none.
+
 ## Run — 2026-12-09 13:00 UTC (improver) — KK6 P7 re-score after persona 75
 - Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8** (the full-phone photo save and the doubled servings are the kind of thing this score is about, both now fixed); 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 71-75 gave four small data-safety fixes and one clean walk. Wrote personas 76-80 in ROADMAP.md; KK6 is next due after persona 80.
 
