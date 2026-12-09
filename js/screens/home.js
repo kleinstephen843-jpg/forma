@@ -46,6 +46,7 @@ export function Home() {
   const t = currentTargets(s);
   const tot = dayTotals(s.diary[today]);
   const left = t.calories - tot.calories;
+  const hideN = !!s.settings.hideNumbers;
   const step = nextPlanStep(s);
   const rawRoutine = workoutForDate(s, today);
   // A scheduled plan workout (or the starter made at sign-up) is shown by the plan card instead, so a new person never sees two different Start buttons.
@@ -184,7 +185,7 @@ export function Home() {
     <!-- Calories -->
     <button id="home-nutrition" class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
       <div class="row between"><h3 aria-level="2">Today’s nutrition</h3><span class="link" style="white-space:nowrap">Diary ›</span></div>
-      <div class="row mt12" style="gap:12px 18px;flex-wrap:wrap;justify-content:center">
+      ${hideN ? html`<p id="nums-hidden-home" class="mt12" style="margin-bottom:0">${tot.calories > 0 ? 'You have logged food today. Well done.' : 'Nothing logged yet today. Add a meal when you are ready.'}</p>` : html`<div class="row mt12" style="gap:12px 18px;flex-wrap:wrap;justify-content:center">
         <${Ring} value=${tot.calories} max=${t.calories} size=${138} stroke=${13} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
           <div><div class="u-fs1875 big-num"><${CountUp} value=${Math.abs(r0(left))} /></div>
           <div class="tiny">${left < 0 ? 'calories past goal' : 'calories left'}</div></div>
@@ -194,7 +195,7 @@ export function Home() {
           <div class="row between" style="gap:12px"><span class="small">Target</span><b>${t.calories.toLocaleString()}</b></div>
           ${healthConnected(s) && html`<div class="divider" style="margin:2px 0"></div><${BurnedRow} />`}
         </div>
-      </div>
+      </div>`}
       <div class="row macro-row mt16" style="gap:14px;align-items:flex-start">
         <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
         <${MacroBar} label="Carbs" value=${tot.carbs} target=${t.carbs} color="var(--carbs)" />
@@ -213,7 +214,7 @@ export function Home() {
       </button>
       <button class="u-p16 card tint row" onClick=${() => nav.go('progress', { open: 'weight' })}>
         <span class="thumb" style="background:var(--thumb-bg)"><${Icon} name="scale" /></span>
-        <span class="u-tl col"><b>Log weight</b><span class="tiny">${lastW && !(s.settings.starterDefaults && s.weights.length === 1 && Math.abs(lastW.kg - lbToKg(150)) < 0.05) ? `${weightOut(lastW.kg, units)} ${wUnit(units)}` : 'Add today'}</span></span>
+        <span class="u-tl col"><b>Log weight</b><span class="tiny">${lastW && !(s.settings.starterDefaults && s.weights.length === 1 && Math.abs(lastW.kg - lbToKg(150)) < 0.05) ? (hideN ? 'Add when you like' : `${weightOut(lastW.kg, units)} ${wUnit(units)}`) : 'Add today'}</span></span>
       </button>
     </div>
 

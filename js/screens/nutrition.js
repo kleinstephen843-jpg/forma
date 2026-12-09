@@ -63,6 +63,7 @@ export function Nutrition({ params = {} }) {
   const day = s.diary[date] || emptyDay();
   const tot = dayTotals(day);
   const left = t.calories - tot.calories;
+  const hideN = !!s.settings.hideNumbers;
   const isToday = date === today;
   const logged = MEALS.some((m) => (day[m.id] || []).length > 0);
   const hint = isToday ? proteinHint(tot.protein, t.protein, new Date().getHours(), logged) : null;
@@ -93,7 +94,7 @@ export function Nutrition({ params = {} }) {
     </div>
 
     <div class="card mt12">
-      <div class="row u-wrap" style="gap:18px">
+      ${hideN ? html`<p id="nums-hidden-nutrition" style="margin:0">${tot.calories > 0 ? 'You have logged food today. Well done.' : 'Nothing logged yet today. Add a meal when you are ready.'}</p>` : html`<div class="row u-wrap" style="gap:18px">
         <${Ring} value=${tot.calories} max=${t.calories} size=${132} stroke=${12} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>
           <div><div class="u-fs175 big-num">${Math.abs(r0(left)).toLocaleString()}</div><div class="tiny">${left < 0 ? 'over' : 'remaining'}</div></div>
         </${Ring}>
@@ -102,16 +103,16 @@ export function Nutrition({ params = {} }) {
           <div class="row between"><span class="small">Eaten</span><b>${r0(tot.calories).toLocaleString()}</b></div>
           <div class="row between"><span class="small">${left < 0 ? 'Over' : 'Remaining'}</span><b style=${`color:${left < 0 ? 'var(--peach)' : 'var(--sage-d)'}`}>${Math.abs(r0(left)).toLocaleString()}</b></div>
         </div>
-      </div>
+      </div>`}
       <!-- calories by meal -->
-      <div class="mt16" style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--track)">
+      ${!hideN && html`<div class="mt16" style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--track)">
         ${MEALS.map((m) => {
           const c = sumItems(day[m.id]).calories;
           const w = Math.min(100, (c / Math.max(t.calories, tot.calories)) * 100);
           return w > 0 && html`<i style=${`width:${w}%;background:${mealColors[m.id]}`} title=${m.label}></i>`;
         })}
       </div>
-      <div class="legend mt8">${MEALS.map((m) => html`<span><i style=${`background:${mealColors[m.id]}`}></i>${m.label} ${r0(sumItems(day[m.id]).calories)}</span>`)}</div>
+      <div class="legend mt8">${MEALS.map((m) => html`<span><i style=${`background:${mealColors[m.id]}`}></i>${m.label} ${r0(sumItems(day[m.id]).calories)}</span>`)}</div>`}
       <div class="row between mt16"><span class="small">Protein, carbs and fat</span><${InfoTip} id="macros" /></div>
       <div class="row macro-row mt8" style="gap:14px">
         <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
@@ -164,8 +165,8 @@ export function Nutrition({ params = {} }) {
         onSave=${() => setSheet({ kind: 'savemeal', meal: m.id })} />`;
     })}
 
-    <div class="section-title"><h2>Last 7 days</h2><span class="small">The dashed line is your daily target</span></div>
-    <div class="card">${week.some((w) => w.value > 0) ? html`<${BarChart} unit=" kcal" bars=${week} target=${t.calories} />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>
+    ${!hideN && html`<div class="section-title"><h2>Last 7 days</h2><span class="small">The dashed line is your daily target</span></div>
+    <div class="card">${week.some((w) => w.value > 0) ? html`<${BarChart} unit=" kcal" bars=${week} target=${t.calories} />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>`}
 
     ${sheet?.kind === 'add' && html`<${AddFoodSheet} date=${date} meal=${sheet.meal} onClose=${() => setSheet(null)}
       onScan=${(mode) => setSheet({ kind: 'scan', meal: sheet.meal, mode: mode === 'text' ? 'text' : 'photo' })} />`}
@@ -227,6 +228,7 @@ function SaveMealSheet({ items, meal, onClose }) {
 }
 
 function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSave }) {
+  const hideN = !!useStore().settings.hideNumbers;
   const tot = sumItems(items);
   const prevTot = sumItems(prevItems);
   const [recipe, setRecipe] = useState(null);
@@ -237,7 +239,7 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
     <div class="row" style="flex-wrap:wrap;row-gap:8px">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
       <div class="grow" style="flex:1 1 7.5em;min-width:min(7.5em,100%)"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
-      <span class="row" style="flex:none;margin-left:auto;flex-wrap:nowrap"><span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>
+      <span class="row" style="flex:none;margin-left:auto;flex-wrap:nowrap">${!hideN && html`<span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>`}
       <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button></span>
     </div>
     ${items.length > 0 && html`<div class="mt8">${items.map((it) => html`
@@ -245,13 +247,13 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
         ${it.photoId ? html`<${PhotoThumb} id=${it.photoId} />` : null}
         <div class="grow"><div class="u-fw5 clamp2">${it.name}</div>
           <div class="tiny">${it.qty !== 1 ? `${it.qty} × ` : ''}${it.serving}${it.source === 'ai-photo' || it.source === 'ai-text' ? ' · ' : ''}${(it.source === 'ai-photo' || it.source === 'ai-text') && html`<span class="tag peach" style="font-size:10.5px;padding:1px 6px">AI estimate</span>`}</div></div>
-        <span style="font-weight:600">${r0(it.calories)}</span>
+        ${!hideN && html`<span style="font-weight:600">${r0(it.calories)}</span>`}
       </button>`)}</div>`}
     ${ideas.map((id) => html`<button class="u-mh48 btn secondary block mt8" aria-label=${'How to make ' + MEAL_IDEAS.find((m) => m.id === id).name} onClick=${() => setRecipe(id)}>👩‍🍳 How to make it</button>`)}
     ${recipe && html`<${RecipeSheet} ideaId=${recipe} onClose=${() => setRecipe(null)} />`}
     ${items.length > 0 && html`<button class="link mt8" onClick=${onSave}>☆ Save as a meal</button>`}
     ${!items.length && prevItems.length > 0 && html`<button class="btn secondary sm block mt12" onClick=${onCopyPrev}>
-      <${Icon} name="copy" size=${16} /> Same as yesterday (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}, ${r0(prevTot.calories)} kcal)</button>`}
+      <${Icon} name="copy" size=${16} /> Same as yesterday (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}${hideN ? '' : `, ${r0(prevTot.calories)} kcal`})</button>`}
   </div>`;
 }
 

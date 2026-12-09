@@ -37,6 +37,7 @@ export function Progress({ params = {} }) {
   const [sheet, setSheet] = useState(params.open === 'weight' ? 'weight' : null);
   const [range, setRange] = useState('90');
   const t = currentTargets(s);
+  const hideN = !!s.settings.hideNumbers;
 
   // weight
   const weights = [...s.weights].sort((a, b) => a.date.localeCompare(b.date));
@@ -107,7 +108,7 @@ export function Progress({ params = {} }) {
     <!-- Weight -->
     <div class="section-title"><h2>Body weight</h2><button class="link" onClick=${() => setSheet('weight')}>+ Log</button></div>
     <div class="card">
-      <div class="row between u-wrap">
+      ${hideN ? html`<p id="nums-hidden-weight" style="margin:0">Your weight numbers are hidden. You can still log a weight, and show the numbers again in Profile.</p>` : html`      <div class="row between u-wrap">
         <div><div class="big-num">${last ? weightOut(last.kg, units) : '—'}<span class="small"> ${wUnit(units)}</span></div>
           <div class="tiny mt8">${starterW ? 'Starter number. Log your real weight when you like.' : last ? `Last logged ${fmtDate(last.date)}` : 'No entries yet'}</div></div>
         ${weights.length > 1 && html`<span class=${'tag ' + (change <= 0 ? '' : 'peach')}>${change > 0 ? '+' : ''}${round1(change)} ${wUnit(units)} since ${fmtShort(first.date)}</span>`}
@@ -117,9 +118,9 @@ export function Progress({ params = {} }) {
         ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} target=${goalOn ? weightOut(s.profile.goalKg, units) : null} />`
         : html`<${Empty} action="Log my weight" onAction=${() => setSheet('weight')}>Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.<//>`}</div>
       ${goalOn && html`<p id="goal-sentence" class="mt12" style="font-size:16px;line-height:1.45;margin-bottom:0">${goalSentence(s.profile.goalKg, weights, (kg) => `${weightOut(kg, units)} ${wUnit(units)}`)}</p>
-        <div class="tiny mt8"><span style="display:inline-block;width:18px;border-top:2px dashed var(--peach);vertical-align:middle"></span> Your goal: ${weightOut(s.profile.goalKg, units)} ${wUnit(units)}</div>`}
+        <div class="tiny mt8"><span style="display:inline-block;width:18px;border-top:2px dashed var(--peach);vertical-align:middle"></span> Your goal: ${weightOut(s.profile.goalKg, units)} ${wUnit(units)}</div>`}`}
       <div class="row mt8" style="gap:16px;flex-wrap:wrap">
-        ${weights.length > 0 && !starterW && html`<button class="u-mh48 link" onClick=${() => setSheet('weights')}>See all entries</button>`}
+        ${!hideN && weights.length > 0 && !starterW && html`<button class="u-mh48 link" onClick=${() => setSheet('weights')}>See all entries</button>`}
         <button id="goal-btn" class="u-mh48 link" onClick=${() => setSheet('goal')}>${goalOn ? 'Change my goal' : 'Set a goal (optional)'}</button>
       </div>
     </div>
@@ -136,9 +137,9 @@ export function Progress({ params = {} }) {
     <!-- Nutrition -->
     <div class="section-title"><h2>Calories</h2><span class="small">last 14 days</span></div>
     <div class="card">
-      <div class="row between"><div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
+      ${hideN ? html`<p id="nums-hidden-cal" style="margin:0">${logged.length} ${logged.length === 1 ? 'day' : 'days'} logged in the last 14. Calorie numbers are hidden.</p>` : html`      <div class="row between"><div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
         <span class="tag gray">${logged.length} days logged</span></div>
-      <div class="mt12">${logged.length ? html`<${BarChart} unit=" kcal" bars=${cal} target=${t.calories} />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>
+      <div class="mt12">${logged.length ? html`<${BarChart} unit=" kcal" bars=${cal} target=${t.calories} />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>`}
     </div>
     <div class="section-title"><h2>Protein</h2><span class="small">last 14 days</span></div>
     <div class="card">

@@ -278,7 +278,8 @@ async function main() {
   check(await page2.isVisible('text=A fresh week, whenever'), 'streak card shows a kind fresh-week message');
   await page2.evaluate(() => window.unfold.store.update((d) => { const t = new Date(); const k = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; d.water[k] = 2; }));
   await page2.waitForSelector('text=You showed up 1 day this week');
-  await page2.locator('text=Rest days never break').scrollIntoViewIfNeeded();
+  // the rest-day line only shows while a free rest day is left, which depends on the weekday it is run on
+  if (await page2.locator('text=Rest days never break').count()) await page2.locator('text=Rest days never break').scrollIntoViewIfNeeded();
   await page2.waitForTimeout(500);
   await page2.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/home-streak.png' : '/tmp/home-streak.png' });
   await page2.click('text=Make my plan');

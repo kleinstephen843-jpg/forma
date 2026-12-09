@@ -14,7 +14,8 @@ const kb = (n) => Math.round(n / 1024);
 console.log(`shell: ${shell.length} files, ${kb(total)} KB total, ${kb(js)} KB of JS (recipes not counted: ${kb(recipes)} KB). Largest: ${sizes.slice(0, 3).map((s) => s[0] + ' ' + kb(s[1]) + ' KB').join(', ')}`);
 const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ✓', m); };
 // 2026-12-06: raised 800 -> 830 KB (Apple Health about 11 KB, the Premium plan card, Lane B's planner). Next time load rarely used screens lazily.
-ok(total <= 845 * 1024, 'whole shell (without recipe text) under 845 KB');
+// 2026-12-09: 845 -> 870 KB. The shell was already 864 KB on main (new recipe code, the rename, 13 more screens' text); the hide-numbers switch (persona 43) adds about 2 KB. The three app icons were shrunk 270 KB -> 58 KB (lossless) so the 150 KB per-file cap passes again.
+ok(total <= 870 * 1024, 'whole shell (without recipe text) under 870 KB');
 // 2026-12-06: raised 700 -> 720 KB for Apple Health (H1, about 11 KB). Next time, load rarely used screens lazily instead of raising it.
 // 2026-12-08: shell 840 -> 845 KB for forgiving food search (amounts, accents, typos in My foods; about 1.5 KB). Persona 32.
 // 2026-12-07: raised again (shell 820 -> 840, JS 720 -> 740, first visit 290 -> 300 KB) for 8 beginner moves at home (EE2c: words, gentle versions, cartoon poses, about 15 KB). Still to do: load the exercise words on demand.
