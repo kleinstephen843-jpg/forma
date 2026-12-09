@@ -11,7 +11,7 @@ import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const IDS = ['l47', 'l48', 'l49', 'l50', 'd49', 'd50', 'd51', 'd52'];
 // Pure checks first.
-ok(Object.keys(PAN_RECIPES).join() === IDS.join() && IDS.every((id) => RECIPES[id] === PAN_RECIPES[id]), 'the new file holds exactly the 8 skillet meals and recipes.js merges them in');
+ok(Object.keys(PAN_RECIPES).slice(0, 8).join() === IDS.join() && IDS.every((id) => RECIPES[id] === PAN_RECIPES[id]), 'the new file starts with the 8 skillet meals and recipes.js merges them in');
 ok(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes("'./js/data/recipes-pan.js'"), 'the new file is in the offline shell list');
 ok(fs.statSync(new URL('../js/data/recipes-pan.js', import.meta.url)).size <= 150 * 1024, 'the new file is under the 150 KB cap');
 await loadIdeas(); const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
@@ -58,9 +58,9 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(500);
   const cards = () => p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
   await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
-  let ids = await cards(); ok(ids.length === 50 && ids.slice(46).join() === 'l47,l48,l49,l50', 'the 4 skillet lunches follow the first 46 in Lunch: ' + ids.slice(45).join());
+  let ids = await cards(); ok(ids.length === 54 && ids.slice(46, 50).join() === 'l47,l48,l49,l50', 'the 4 skillet lunches follow the first 46 in Lunch: ' + ids.slice(45, 50).join());
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
-  ids = await cards(); ok(ids.length === 52 && ids.slice(48).join() === 'd49,d50,d51,d52', 'the 4 skillet dinners follow the first 48 in Dinner: ' + ids.slice(47).join());
+  ids = await cards(); ok(ids.length === 56 && ids.slice(48, 52).join() === 'd49,d50,d51,d52', 'the 4 skillet dinners follow the first 48 in Dinner: ' + ids.slice(47, 52).join());
   await p.locator('#idea-search').fill('skillet'); await p.waitForTimeout(250);
   ids = await cards(); ok(ids.join() === IDS.join(), 'searching "skillet" shows all 8, whichever meal is picked: ' + ids.join());
   if (shots) await p.screenshot({ path: `${shots}/skillet-cards-${tag}.png` });

@@ -2,6 +2,36 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-09 17:38 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one)
+- **Finished and pushed: 8 new sheet-pan meals (4 lunches, 4 dinners), and all four screen sweeps re-run.** The app is at forma-v312 and now has 174 meal ideas (34 breakfasts, 54 lunches, 56 dinners, 30 snacks).
+- **FAST PASS**, zero console errors. **WEBKIT ALL PASS** (the new batch, the tests it touches, and all four sweeps, in the iPhone engine).
+- **Next run:** sweeps again, then another batch in `js/data/recipes-pan.js` (44 of 150 KB used). Ideas for a theme: slow cooker, or lunches that pack well for work.
+- **Needs a human:** nothing from Nick. The owner's session may want to glance at the 8 new videos (notes below), since I can confirm they exist but cannot watch them.
+
+## 2026-12-09 17:38 UTC start - LB12: checks re-run, then 8 sheet-pan meals (l51-l54, d53-d56)
+- **Checks re-run first** (the owner's job did persona walks 41 to 94 since the last sweep): `tests/lb9.mjs`, `tests/lb9rows.mjs`, `tests/lb9sheets.mjs` and `tests/a11y.mjs` all pass in Chromium, and the whole fast run printed FAST PASS before I changed anything. No open `QA.md` row is waiting on Lane B.
+- **Why sheet-pan meals:** it was the theme noted last run, and it is the oven twin of the skillet batch: cut, spread on one tray, roast, one thing to wash. Every one roasts on a single baking sheet at 425°F (220°C); rice, where there is any, is leftover or a microwave pouch.
+- **The 8 new meals**, each for 1 person, 481 to 592 calories and 21 to 46 g protein:
+  - Lunch: Sheet-pan chicken and pepper fajitas (30 min, no dairy)
+  - Lunch: Sheet-pan shrimp with broccoli and rice (25 min, no dairy)
+  - Lunch: Sheet-pan chickpeas and cauliflower with yogurt sauce (35 min, vegetarian)
+  - Lunch: Sheet-pan sweet potato and black beans with feta (35 min, vegetarian)
+  - Dinner: Sheet-pan pork chop with Brussels sprouts and potato (35 min, no dairy)
+  - Dinner: Sheet-pan turkey meatballs with zucchini and potato (35 min)
+  - Dinner: Sheet-pan salmon with asparagus and sweet potato (35 min, no dairy)
+  - Dinner: Sheet-pan teriyaki tofu with green beans and rice (35 min, vegetarian, no dairy)
+- **Honest numbers.** Built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card (raw meat and fish are given as the raw weight that cooks down to the amount on the card).
+- **Every recipe has:** exact amounts, three "Before you start" lines, one action per step, the oven temperature and rack, a reminder to use oven mitts, how to tell it is done, a tip, two common mistakes with the fix, three swaps, and how to keep and reheat it.
+- **Safety lines:** chicken and ground turkey 165°F (74°C); the pork chop 145°F (63°C) with a 3 minute rest; shrimp and salmon 145°F (63°C); wash hands after raw meat and fish; with the chicken the knife and board are washed too and the vegetables are cut first; leftovers are reheated until steaming hot. No health or weight claims.
+- **Videos:** one real YouTube video per meal, found by searching youtube.com, each id answered live by YouTube's own oEmbed address today (What's On My Plate - Olga's Kitchen, What's Cooking with Fariyal, FAGE, Tasting to Thrive, Creme de la Crumb, Saving Money for The Long Run, Wyse Guide, SARAPlicious). Five first picks were replaced or skipped: three only came back as a stored copy (not confirmed live), and one was a diet brand's channel. Lengths could not be confirmed, so no minutes are shown. I could not watch them. Things the owner's session may want to glance at: the shrimp video is "One Pan Shrimp & Broccoli with Fried Rice" and may cook in a pan on the stove, not on a tray; the cauliflower video is from FAGE, a yogurt maker's own channel, so it shows their brand; the sweet potato video makes tacos, where mine is eaten from a dish; the meatball video does not say which meat it uses; the tofu video may be made in a pan.
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** `js/data/recipes-pan.js` (now 44 of 150 KB), after the skillet meals. No new file, so nothing new in the offline list. Ideas in `js/data/recipes-ideas.js` (42 of 150 KB), tags and times in `js/data/recipes-tags.js` (8 of 15 KB).
+- **Small things to know:** all eight carry "One pan"; three are vegetarian; five are dairy-free; the shrimp and salmon ones carry the hidden fish tag. The tofu one is not marked vegan, because some bottled teriyaki sauces contain honey. None has the "Budget" or "10 minutes" tag. Typing "sheet-pan" in the search box finds these eight plus the two older sheet-pan dinners.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-pan.js`, `js/data/recipes-ideas.js`, `js/data/recipes-tags.js`, `sw.js` (VERSION forma-v312), `tests/sheetpan.mjs` (new, port 5655), count updates in `tests/skillet.mjs`, `tests/mealideas.mjs`, `tests/dietstyle.mjs`, `README.md`, `FEATURES.md` (166 becomes 174), `ROADMAP.md` (one line added to LB12).
+- **Checked:** the search results list and the salmon recipe looked at in light mode, dark mode and 160% text at iPhone size. `bash tests/run-fast.sh tests/sheetpan.mjs tests/skillet.mjs tests/fiveing.mjs tests/mealsearch.mjs tests/budget.mjs tests/dietstyle.mjs tests/recipelazy.mjs tests/kk8.mjs tests/airfryer.mjs tests/mediterranean.mjs tests/cooktwice.mjs tests/recipeview.mjs tests/persona39.mjs`: FAST PASS, first try.
+- **WebKit:** `bash tests/run-webkit.sh` on sheetpan, skillet, mealsearch, dietstyle, recipelazy, budget, lb9, lb9rows, lb9sheets and a11y: **WEBKIT ALL PASS**.
+
 ## 2026-12-09 05:38 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one)
 - **Finished and pushed: 8 new skillet meals (4 lunches, 4 dinners), and all four screen sweeps re-run.** The app is at forma-v291 and now has 166 meal ideas (34 breakfasts, 50 lunches, 52 dinners, 30 snacks).
 - **FAST PASS is back.** The icon that was too big last run was shrunk by the owner's job, so `bash tests/run-fast.sh` prints FAST PASS again, with zero console errors.
