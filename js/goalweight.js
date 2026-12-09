@@ -14,6 +14,15 @@ export function fourWeekChange(weights = [], now = new Date()) {
   return { kg: +w[w.length - 1].kg - +w[0].kg, last: +w[w.length - 1].kg };
 }
 
+/** True when her weigh-ins started on one side of the goal and the latest one is clearly on the other side (more than 0.5 kg past it). */
+export function passedGoal(goalKg, weights = []) {
+  if (!validGoalKg(goalKg)) return false;
+  const w = [...weights].filter((x) => x.date && Number.isFinite(+x.kg)).sort((a, b) => a.date.localeCompare(b.date));
+  if (w.length < 2) return false;
+  const a = +w[0].kg - +goalKg, z = +w[w.length - 1].kg - +goalKg;
+  return Math.abs(z) > 0.5 && Math.abs(a) > 0.5 && (a < 0) !== (z < 0);
+}
+
 /**
  * One kind sentence, or null when she has no goal.
  * fmt(kg) turns kilograms into a short string such as "2.2 lb".
@@ -25,6 +34,7 @@ export function goalSentence(goalKg, weights = [], fmt = (kg) => kg.toFixed(1) +
   if (!last) return 'Log your weight when you like. We will show a gentle picture here.';
   const toGoal = +goalKg - +last.kg; // negative = goal is lower
   if (Math.abs(toGoal) <= 0.5) return 'You are right around your goal. Lovely. Keep doing what feels good.';
+  if (passedGoal(goalKg, weights)) return 'You have reached your goal and gone a little past it. Well done. There is no hurry to change anything; keeping your weight steady is a fine next step.';
   const c = fourWeekChange(weights, now);
   if (!c) return 'Log your weight about once a week and we will show a gentle 4-week picture here.';
   if (Math.abs(c.kg) < 0.3) return 'Your weight has been steady over the last 4 weeks. Steady is a fine place to be.';

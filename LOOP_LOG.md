@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 52 (reaches her goal weight)
+- Walked persona 52 (lost weight past the goal she set). One real problem: the Progress note said "your weight moved a little the other way" once she went past her goal. Fixed: `passedGoal()` in js/goalweight.js; the note now says she reached her goal and there is no hurry; a "Keep my weight steady" button (52px) sets the plan to maintain (nothing locked, nothing removed). Screenshot looked at, fine. No other rough edges found (the goal line and chart are fine); fewer than three, so I stopped at one.
+- Verified: `tests/persona52.mjs`, `tests/goalweight.mjs` plus the whole fast set pass in Chromium; WebKit (installed to /tmp/pwb, apt deps needed ~5 min) persona52 + goalweight ALL PASS. sw.js v293.
+- Next: persona 53 (phone light/dark flips while app is open). Owner items: none. No worker change.
+
 ## Run — 2026-12-09 (UTC, improver) — KK6 P7 re-score + KK5 persona 51 (same breakfast every day)
 - **KK6 P7 (after persona 50), honest, still no real stranger, no Mac, no live AI reading by me:** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. All unchanged: the persona 46-50 fixes were small clarity and data-safety items. Wrote personas 51-55 in ROADMAP.md; KK6 is next due after persona 55.
 - **Persona 51:** one real problem. "Recently logged" stored the food but not how many she ate, so 3 eggs came back as 1 serving every morning. Now the count is remembered (`lastQty`, only when it is not 1) and the serving sheet opens at it; a food never logged starts at 1. `js/screens/nutrition.js`, `tests/persona51.mjs`, sw v292. Saw the screenshot at 390 wide: fine.

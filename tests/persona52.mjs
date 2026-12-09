@@ -1,0 +1,22 @@
+// KK5 persona 52: reaches goal weight. Passing the goal gets a warm message (not "moved the other way") and a one-tap way to keep weight steady.
+import { chromium, serve, richSeed, openApp, data } from './lib/seed.mjs';
+import { goalSentence, passedGoal } from '../js/goalweight.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const d = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+const W = [{ date: d(40), kg: 74 }, { date: d(20), kg: 71 }, { date: d(2), kg: 68 }];
+ok(passedGoal(70, W), 'passed goal detected');
+ok(!passedGoal(70, [{ date: d(9), kg: 72 }, { date: d(1), kg: 70.3 }]), 'close to goal is not passed');
+ok(!passedGoal(65, W), 'not yet there');
+ok(/reached your goal/.test(goalSentence(70, W)) && !/other way/.test(goalSentence(70, W)), 'warm sentence');
+const srv = await serve(5452); const b = await chromium.launch(); const errs = [];
+const seed = richSeed(); seed.profile.goal = 'lose'; seed.profile.goalKg = 70; seed.weights = W;
+const p = await openApp(b, 5452, seed, { errs });
+await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(600);
+await p.locator('#goal-sentence').scrollIntoViewIfNeeded(); await p.screenshot({ path: '/tmp/s/p52.png' });
+ok(/reached your goal/.test(await p.locator('#goal-sentence').textContent()), 'screen says reached');
+const btn = p.locator('#keep-steady'); ok((await btn.boundingBox()).height >= 48, 'button 48px');
+await btn.tap(); await p.waitForTimeout(500);
+ok((await data(p)).profile.goal === 'maintain', 'plan now maintain');
+ok(await p.locator('#keep-steady').count() === 0, 'button gone');
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona52 ok'); process.exit(bad ? 1 : 0);

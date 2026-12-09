@@ -10,7 +10,7 @@ import {
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
   strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg,
 } from '../calc.js';
-import { goalSentence, validGoalKg } from '../goalweight.js';
+import { goalSentence, validGoalKg, passedGoal } from '../goalweight.js';
 // LB4 W9: the range buttons say "1 month", not "1M". The short form is kept only where the words cannot fit (very large text, or a narrow phone with large text).
 const rangeOptions = () => { let short = false; try { short = parseFloat(getComputedStyle(document.documentElement).fontSize) * 20 > innerWidth; } catch {}
   return [{ id: '30', label: short ? '1M' : '1 month' }, { id: '90', label: short ? '3M' : '3 months' }, { id: '365', label: short ? '1Y' : '1 year' }, { id: 'all', label: 'All' }]; };
@@ -118,6 +118,7 @@ export function Progress({ params = {} }) {
         ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} target=${goalOn ? weightOut(s.profile.goalKg, units) : null} />`
         : html`<${Empty} action="Log my weight" onAction=${() => setSheet('weight')}>Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.<//>`}</div>
       ${goalOn && html`<p id="goal-sentence" class="mt12" style="font-size:16px;line-height:1.45;margin-bottom:0">${goalSentence(s.profile.goalKg, weights, (kg) => `${weightOut(kg, units)} ${wUnit(units)}`)}</p>
+        ${passedGoal(s.profile.goalKg, weights) && s.profile.goal && s.profile.goal !== 'maintain' && html`<button id="keep-steady" class="btn secondary block mt8" style="min-height:52px" onClick=${() => { store.update((st) => { st.profile.goal = 'maintain'; }); toast('Plan set to keep your weight steady'); }}>Keep my weight steady</button>`}
         <div class="tiny mt8"><span style="display:inline-block;width:18px;border-top:2px dashed var(--peach);vertical-align:middle"></span> Your goal: ${weightOut(s.profile.goalKg, units)} ${wUnit(units)}</div>`}`}
       <div class="row mt8" style="gap:16px;flex-wrap:wrap">
         ${!hideN && weights.length > 0 && !starterW && html`<button class="u-mh48 link" onClick=${() => setSheet('weights')}>See all entries</button>`}
