@@ -1746,3 +1746,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - 63 (goal lose to maintain): recommended targets follow the goal; custom targets silently stayed, so she would keep eating the old deficit. Now a toast says "Your calorie goal is custom, so it stayed the same" with an Update button (switches to recommended). Toast buttons never wrap (nowrap). Screenshot looked at.
 - Verified: persona63 + fast set (size included) Chromium PASS; WebKit persona63 ALL PASS (installed to /tmp/pwb). sw.js v301. No worker change.
 - Next: persona 64 (VoiceOver names). Owner items: none.
+
+## Run — 2026-12-09 (UTC ~09:45, improver) — KK5 personas 64, 65 and KK6 P7 after persona 65
+- 64 (VoiceOver): audited Home, Nutrition, Workouts, Progress, Profile and Add food for controls with no name and images with no alt: none. Heading levels skip (noted in QA.md, left). 65 (deleted a logged workout): delete already shows a toast with Undo that restores it. Found nothing real in either; not inventing problems.
+- KK6 P7: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 61-65 gave one real fix (custom targets after a goal change). Still no real stranger, no Mac. Wrote personas 66-70 in ROADMAP.md. No code change this entry; sw.js stays v301. Owner items: none.
