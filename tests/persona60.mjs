@@ -1,0 +1,23 @@
+// KK5 persona 60: she dictates "two scrambled eggs and a slice of toast with butter" into Add food. A whole sentence used to find nothing; now each food in it is looked up.
+import { chromium, serve, richSeed, openApp } from './lib/seed.mjs';
+import { searchFoods } from '../js/data/foods.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const names = (q) => searchFoods(q).map((f) => f.name.toLowerCase());
+const a = names('two scrambled eggs and a slice of toast with butter');
+ok(a.some((n) => n.startsWith('egg')) && a.some((n) => n.startsWith('toast')) && a.some((n) => n === 'butter'), 'sentence finds egg, toast and butter: ' + a.join(' | '));
+const c = names('eggs, toast, coffee');
+ok(c.some((n) => n.startsWith('egg')) && c.some((n) => n.startsWith('toast')) && c.some((n) => n.startsWith('coffee')), 'commas split foods');
+ok(names('I had a banana')[0] === 'banana', 'filler words dropped: ' + names('I had a banana')[0]);
+ok(names('xyzzy qwerty').length === 0, 'nonsense still finds nothing');
+ok(searchFoods('egg')[0].name === searchFoods('egg', 30, false)[0].name && names('chicken and rice').length > 0, 'a normal word still searches as before');
+const srv = await serve(5460); const b = await chromium.launch(); const errs = [];
+const seed = richSeed(); seed.diary = {};
+const p = await openApp(b, 5460, seed, { errs });
+await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: /^Add food to Breakfast/ }).tap(); await p.waitForTimeout(500);
+await p.getByLabel('Search foods').fill('two scrambled eggs and a slice of toast with butter'); await p.waitForTimeout(500);
+const t = await p.evaluate(() => document.body.innerText);
+ok(/Toast/.test(t) && /Butter/.test(t) && !/No foods found|Nothing found/i.test(t), 'the Add food list shows the parts');
+await p.screenshot({ path: '/tmp/s/p60.png' });
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona60 ok'); process.exit(bad ? 1 : 0);

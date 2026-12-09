@@ -192,7 +192,15 @@ export function withoutAmount(qn) {
   const kept = w.filter((x) => !(/^\d+(\.\d+)?$/.test(x) || QTY_WORDS.has(x)));
   return kept.length ? kept.join(' ') : qn;
 }
-export function searchFoods(q, limit = 30) {
+// KK5 persona 60: dictation gives a whole sentence ("two scrambled eggs and a slice of toast with butter"). When the whole phrase matches nothing, look up each part on its own.
+const FILLER = new Set(['i', 'had', 'ate', 'have', 'just', 'my', 'the', 'about', 'slice', 'slices', 'piece', 'pieces', 'bowl', 'glass', 'for', 'breakfast', 'lunch', 'dinner', 'snack', 'today', 'this', 'morning', 'and', 'with', 'plus', 'then', 'also']);
+function searchParts(q, limit) {
+  const parts = String(q).toLowerCase().split(/[,;.]|\band\b|\bwith\b|\bplus\b|\bthen\b|\balso\b/).map((x) => norm(x).split(' ').filter((w) => w && !FILLER.has(w)).join(' ')).filter(Boolean);
+  const out = [], seen = new Set();
+  for (const part of parts.slice(0, 6)) for (const f of searchFoods(part, 2, true)) if (!seen.has(f)) { seen.add(f); out.push(f); }
+  return out.slice(0, limit);
+}
+export function searchFoods(q, limit = 30, noParts = false) {
   const qn = withoutAmount(norm(q || ''));
   if (!qn) return [];
   const qw = qn.split(' ').map(stem);
@@ -226,5 +234,6 @@ export function searchFoods(q, limit = 30) {
     out.push([score, f]);
   }
   out.sort((a, b) => b[0] - a[0]);
+  if (!out.length && !noParts) return searchParts(q, limit);
   return out.slice(0, limit).map(([, f]) => f);
 }

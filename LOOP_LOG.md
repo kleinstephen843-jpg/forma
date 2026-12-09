@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 08:55 UTC (improver) — KK5 persona 60 (voice dictation)
+- One real problem fixed: a whole dictated sentence found nothing in Add food search. If the whole phrase matches nothing, it is split on commas / "and" / "with" / "plus" and filler ("I had", "a slice of") dropped, and each food is looked up (top 2 each). Normal searches are untouched; nonsense still finds nothing.
+- Verified: persona60, persona32, mealsearch, fast set Chromium PASS; WebKit persona60 + persona32 ALL PASS. Looked at the screenshot at 390 wide: eggs, toast, butter rows with + buttons. sw.js v299. No worker change.
+- Next: KK6 (P7 re-score) is due now (personas 56-60 done), then persona 61 (next batch of personas needs writing in ROADMAP). Owner items: none.
+
 ## Run — 2026-12-09 08:55 UTC (improver) — KK5 persona 59 (travel week, no equipment)
 - One real problem fixed: someone who owns a gym or dumbbells had no way to swap to body-only moves while travelling. Swap this move now has "I have no equipment today" (hidden when she already has none); picks are body-only; saved equipment and saved workouts never change. Walked the rest (Just my body plans, 5-minute plan) and found nothing else.
 - Verified: persona59, persona58, swap/size/fast set Chromium PASS; WebKit persona59 + persona58 ALL PASS. Looked at the sheet screenshot (390 wide): button is full width, readable. sw.js v298. No worker change.
