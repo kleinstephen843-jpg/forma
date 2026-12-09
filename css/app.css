@@ -633,3 +633,6 @@ select.input { text-overflow: ellipsis; }
 /* A4: each chart also carries its numbers as a list only a screen reader meets (one line per bar or point). */
 .chart-wrap { position: relative; }
 .sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
+/* KK5 p85: Bold + Larger text at 320 px split "Measuremen/ts" and "KINDSTAR/T PREMIUM"; a heading or small caps label word stays whole (it wraps between words, or moves to its own line) */
+.section-title > h2, .eyebrow { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.section-title > h2 { font-size: min(1.375rem, 8vw); }  /* never wider than the screen, whatever the text size */
