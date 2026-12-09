@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 08:55 UTC (improver) — KK5 persona 59 (travel week, no equipment)
+- One real problem fixed: someone who owns a gym or dumbbells had no way to swap to body-only moves while travelling. Swap this move now has "I have no equipment today" (hidden when she already has none); picks are body-only; saved equipment and saved workouts never change. Walked the rest (Just my body plans, 5-minute plan) and found nothing else.
+- Verified: persona59, persona58, swap/size/fast set Chromium PASS; WebKit persona59 + persona58 ALL PASS. Looked at the sheet screenshot (390 wide): button is full width, readable. sw.js v298. No worker change.
+- Next: persona 60 (voice dictation food), then KK6 P7. Owner items: none.
+
 ## Run — 2026-12-09 08:30 UTC (improver) — KK5 persona 58 (phone call interrupts a workout)
 - One real problem fixed: ten minutes in a phone call counted as workout time (live clock, summary Time, weekly minutes) and the rest chime sounded late on return. Time away over 2 minutes is now set aside; short glances count normally; the late chime is skipped. Nothing lost (sets, weights).
 - Verified: persona58 + size + fast set Chromium PASS; WebKit persona58, lb4player, playersmall, size ALL PASS (WebKit installed from /tmp/pwb). sw.js v297. size.mjs JS cap 755 -> 760 KB. No worker change.
