@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK6 P7 re-score + KK5 persona 51 (same breakfast every day)
+- **KK6 P7 (after persona 50), honest, still no real stranger, no Mac, no live AI reading by me:** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. All unchanged: the persona 46-50 fixes were small clarity and data-safety items. Wrote personas 51-55 in ROADMAP.md; KK6 is next due after persona 55.
+- **Persona 51:** one real problem. "Recently logged" stored the food but not how many she ate, so 3 eggs came back as 1 serving every morning. Now the count is remembered (`lastQty`, only when it is not 1) and the serving sheet opens at it; a food never logged starts at 1. `js/screens/nutrition.js`, `tests/persona51.mjs`, sw v292. Saw the screenshot at 390 wide: fine.
+- Verified: Chromium persona51 + fast run (persona51 passes; fast run listing showed all ok except my first test version, fixed); WebKit persona51 ALL PASS (installed WebKit to /tmp/pwb). Zero console errors. Full suite not run. No worker change.
+- Next: persona 52 (reaches goal weight). Owner items: NEEDS MANUAL WORKER REDEPLOY from KK11 and the hide-numbers line still stands.
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 50 + KK5a Ask Kindstart
 - **Persona 50** (opens a friend's shared week card): looked at a fresh first open at 390 wide: Welcome, Get started, Skip setup, I have a backup file; no sign-in wall, no nagging, no console errors. The card is a picture with name, counts and the address only. 0 real problems, said honestly; no change.
 - **KK5a, Ask Kindstart:** with "Hide calorie and weight numbers" on, the app now sends `hideNumbers: true` in the coach context (`js/coach.js`) and the worker adds one line asking the coach to leave calorie and body-weight figures out (`server/worker.js`; only a real `true` counts; off by default; old worker ignores it). **NEEDS MANUAL WORKER REDEPLOY.** Tests: `tests/ask-server.mjs` (flag, no flag, junk flag), `tests/persona43.mjs`; sw v290.

@@ -40,7 +40,7 @@ function addItems(date, meal, items) {
     s.diary[date][meal].push(...items);
     for (const it of items) {
       if (it.source === 'ai-photo' || it.source === 'ai-text') continue;
-      s.recentFoods = [{ name: it.name, serving: it.serving, ...it.base }, ...s.recentFoods.filter((r) => r.name !== it.name)].slice(0, 15);
+      s.recentFoods = [{ name: it.name, serving: it.serving, ...it.base, ...(it.qty !== 1 ? { lastQty: it.qty } : {}) }, ...s.recentFoods.filter((r) => r.name !== it.name)].slice(0, 15);
     }
   });
 }
@@ -655,7 +655,7 @@ function LabelSheet({ onBack, onClose, onSave }) {
 
 function ServingSheet({ food, onBack, onSave, onClose }) {
   const hideN = !!useStore().settings.hideNumbers;
-  const [qty, setQty] = useState(1);
+  const [qty, setQty] = useState(food.source === 'recent' && food.lastQty >= 0.25 && food.lastQty <= 20 ? food.lastQty : 1);
   const v = scaleItem(food, qty);
   return html`<${Sheet} title=${food.name} onClose=${onClose} right=${html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`}>
     <div class="card">
