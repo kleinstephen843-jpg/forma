@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 54 (no notifications, wants reminders later)
+- Walked Profile, Calendar reminders sheet (screenshot looked at). 0 real problems: no permission prompt anywhere, the way back is one plain Profile row, steps are clear, buttons 48px+. Added `tests/persona54.mjs` guard. WebKit: persona53 and persona54 ALL PASS. No app change.
+- Next: persona 55 (copy yesterday's food to today), then KK6 P7 re-score is due. Owner items: none.
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 53 (light/dark flips while the app is open)
 - Walked all five tabs plus an open sheet, switching the phone from light to dark live, screenshots looked at (Home, Progress). 0 real problems: theming is pure CSS so everything flips at once, no unreadable text, data untouched, no console errors. Added `tests/persona53.mjs` as a guard. No app change, sw.js unchanged.
 - WebKit persona53: see below in the same run. Next: persona 54 (said no to notifications, wants reminders later).
