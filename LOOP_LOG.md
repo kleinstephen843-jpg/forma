@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK6 P7 re-score after persona 55
+- Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged. Personas 52 and 55 gave one small kindness fix and one real time-saver (copy a whole day); 53 and 54 found nothing. Premium stays at 7.5 until a real person pays or a real person says what is missing. Wrote personas 56-60 in ROADMAP.md; KK6 is next due after persona 60.
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 55 (copy yesterday's food)
 - Two real problems fixed: (1) copying a whole day took one tap per meal; Nutrition now shows "Copy all food from yesterday" (52px, right under the summary, only on an empty day when the day before has 2+ items; copies get new ids, the old day is untouched). (2) On an older day the per-meal button and toast said "yesterday" when they meant the day before the viewed date; now "the day before". `tests/a2.mjs` had the old wording baked in; updated. One more thing I saw and left alone: a meal that already has a food cannot be topped up from yesterday (fine, no data risk).
 - Verified: persona55, a2, copy in Chromium PASS; WebKit persona55 + a2 ALL PASS. sw.js v294. Screenshot looked at.
