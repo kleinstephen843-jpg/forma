@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 13:00 UTC (improver) — KK6 P7 re-score after persona 75
+- Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8** (the full-phone photo save and the doubled servings are the kind of thing this score is about, both now fixed); 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 71-75 gave four small data-safety fixes and one clean walk. Wrote personas 76-80 in ROADMAP.md; KK6 is next due after persona 80.
+
 ## Run — 2026-12-09 12:55 UTC (improver) — KK5 personas 74 and 75
 - **Persona 74 (friend link on a phone that already has her data):** 0 real problems. ?ref=, ?recipe=, #recipe/x, ?code=, ?src= all leave her profile and diary untouched and land on Home with no errors. Guard test `tests/persona74.mjs`.
 - **Persona 75 (weight entries):** one real problem fixed. The trash button in "Weight entries" deleted a reading instantly with no note and no way back. Now a "Weight entry removed" note with Undo (6 s) that puts back the same date and number. Logging a second weight on one day already replaces that day, left alone. Looked at the 390-wide screenshot: note and Undo button large and readable.
