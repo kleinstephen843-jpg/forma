@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 48 (own meal, log half)
+- Saved a six-food meal, tried to log half: only whole was possible. Added "Add just half" under each saved meal (Add food, Meals); every item halves, 48 px target; `tests/persona48.mjs`; sw v288. Looked at the screen. One real problem, said honestly.
+- Verified: run-fast persona48, recipesaved, recentfoods, a2 pass; WebKit persona48, recipesaved, recentfoods ALL PASS. Full suite not run. Next: persona 49 (free code ends), KK5a Ask Kindstart. Owner items: none. About 45 minutes reached, stopping.
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 47 (lb to kg, a year of history)
 - Walked the unit switch with 52 weigh-ins and two workouts: Progress, Profile, Plan. Nothing stored changes on a switch. One real problem: Fix this workout rewrote every untouched set from its one-decimal display (12.5 kg saved back as 12.47). Untouched sets now keep their exact kg; `tests/persona47.mjs`; sw v287. Looked at Progress in kg. Fewer than three problems, said honestly.
 - Verified: persona47 Chromium pass (fails without the fix); WebKit persona47 and fixworkout pass; run-fast ran, only my first test run failed before I fixed the test's button lookup. Full suite not run. Next: persona 48 (own recipe in My foods), KK5a Ask Kindstart. Owner items: none.

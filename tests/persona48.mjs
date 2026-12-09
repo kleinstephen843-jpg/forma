@@ -1,0 +1,21 @@
+// KK5 persona 48: a six-ingredient meal saved once and logged as half. Run: node tests/persona48.mjs (SHOTS=dir)
+import { chromium, serve, emptySeed, openApp, data, ymd, NOW } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const srv = await serve(5448); const b = await chromium.launch();
+const ing = [['Rice', 200, 4, 44, 1], ['Chicken', 180, 34, 0, 4], ['Broccoli', 55, 4, 11, 1], ['Olive oil', 120, 0, 0, 14], ['Onion', 40, 1, 9, 0], ['Beans', 120, 8, 22, 1]];
+const s = emptySeed(); s.savedMeals = [{ id: 'sm1', name: 'Chicken bowl', createdAt: 1, items: ing.map(([name, calories, protein, carbs, fat]) => ({ name, serving: '1 serving', qty: 1, base: { calories, protein, carbs, fat }, source: 'manual' })) }];
+const errs = []; const p = await openApp(b, 5448, s, { errs });
+await p.getByText('Nutrition', { exact: true }).last().click(); await p.waitForTimeout(400);
+await p.getByRole('button', { name: /Add food to/ }).first().click(); await p.waitForTimeout(400);
+await p.getByText('Meals', { exact: true }).first().click(); await p.waitForTimeout(300);
+if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/p48.png' });
+const btn = p.getByRole('button', { name: 'Add half of Chicken bowl' }); ok(await btn.count() === 1, 'there is an Add just half button');
+const bb = await btn.boundingBox(); ok(bb && bb.height >= 48, 'tap target is 48px or more');
+await btn.tap(); await p.waitForTimeout(500);
+const d = await data(p); const items = Object.values(d.diary).flatMap((x) => Object.values(x).flat());
+ok(items.length === 6, 'six items logged: ' + items.length);
+ok(items.every((i) => i.qty === 0.5), 'each at half a portion');
+const kcal = items.reduce((t, i) => t + i.calories, 0); ok(kcal === 357 || kcal === 358, 'half of 715 kcal is about 357: ' + kcal);
+await p.getByRole('button', { name: /Add food to/ }).first().tap().catch(() => {});
+ok(!errs.length, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? bad + ' FAILED' : 'persona48 ok'); process.exit(bad ? 1 : 0);
