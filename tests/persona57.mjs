@@ -1,0 +1,21 @@
+// KK5 persona 57: removes a saved meal by accident. Delete now has an Undo that puts it back in the same place.
+import { chromium, serve, richSeed, openApp, data } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const srv = await serve(5457); const b = await chromium.launch(); const errs = [];
+const seed = richSeed(); seed.diary = {};
+const mk = (id, name) => ({ id, name, createdAt: 1, items: [{ name: 'Egg', serving: '1', qty: 2, base: { calories: 72, protein: 6, carbs: 0, fat: 5 } }] });
+seed.savedMeals = [mk('a', 'Eggs on toast'), mk('b', 'Porridge'), mk('c', 'Soup')];
+const p = await openApp(b, 5457, seed, { errs });
+await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: /^Add food to Breakfast/ }).tap(); await p.waitForTimeout(500);
+await p.getByRole('tab', { name: 'Meals' }).tap(); await p.waitForTimeout(400);
+const del = p.getByRole('button', { name: 'Delete saved meal Porridge' });
+ok((await del.boundingBox()).height >= 44, 'delete button is big enough');
+await del.tap(); await p.waitForTimeout(400);
+ok((await data(p)).savedMeals.map((x) => x.id).join() === 'a,c', 'removed');
+await p.screenshot({ path: '/tmp/s/p57.png' });
+await p.getByRole('button', { name: 'Undo' }).tap(); await p.waitForTimeout(400);
+ok((await data(p)).savedMeals.map((x) => x.id).join() === 'a,b,c', 'Undo puts it back in the same place');
+ok(await p.getByText('Porridge').first().isVisible(), 'visible again');
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona57 ok'); process.exit(bad ? 1 : 0);

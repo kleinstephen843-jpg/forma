@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 57 (renames and deletes saved meals)
+- One real problem fixed: the trash button on a saved meal removed it instantly with no way back, right beside "Add". Now a toast "<name> removed" with Undo (6 s) restores it in the same position. Not done, only noted in ROADMAP: no rename for saved meals (workaround: save it again under a new name); not a loss risk, so left.
+- Verified: persona57, persona48, size + fast set Chromium PASS; WebKit persona57 + persona48 ALL PASS. sw.js v296. Stopping here at about 45 minutes; next: persona 58 (phone call interrupts a workout). Owner items: none; no worker change.
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 56 (restaurant meal, rough calories)
 - One real problem: adding a food by hand always saved it to My foods, so a one-off "Restaurant dinner 750" stayed in her list forever. Added a ticked-by-default "Keep in My foods for next time" box (24px box, 48px row) on the Manual tab of Add food; untick it and the food goes only in the diary. Default behaviour is unchanged. Screenshot looked at. The rest of the walk (only name and calories needed, macros optional) was fine.
 - Verified: persona56, a1, a11ymore, labelui, myfoods, persona33 + fast set in Chromium PASS; WebKit persona56, a1, myfoods, persona33 ALL PASS. `tests/size.mjs` shell budget 870 -> 875 KB (it sat exactly at the cap; about 2 KB of text from today's three fixes; logged in the test). sw.js v295.

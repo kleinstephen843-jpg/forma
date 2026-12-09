@@ -34,6 +34,13 @@ export function makeItem(base, qty = 1, meta = {}) {
   const safe = cleanMacros(base);
   return { id: uid(), name: cleanText(base.name, 80, 'Food'), serving: cleanText(base.serving, 60, '1 serving'), qty, base: safe, ...scaleItem(safe, qty), source: 'manual', createdAt: Date.now(), ...meta };
 }
+/** Removes a saved meal, with an Undo that puts it back in the same place. */
+function removeSaved(sm) {
+  let at = 0;
+  store.update((st) => { at = Math.max(0, (st.savedMeals || []).findIndex((x) => x.id === sm.id)); st.savedMeals = (st.savedMeals || []).filter((x) => x.id !== sm.id); });
+  toast(`${sm.name} removed`, 'ok', { action: 'Undo', ms: 6000, onAction: () => store.update((st) => { st.savedMeals ||= []; if (!st.savedMeals.some((x) => x.id === sm.id)) st.savedMeals.splice(Math.min(at, st.savedMeals.length), 0, sm); }) });
+}
+
 function addItems(date, meal, items) {
   store.update((s) => {
     s.diary[date] ||= emptyDay();
@@ -342,7 +349,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
         return html`<div class="list-item">
           <button class="u-tl grow" onClick=${() => addSaved(sm, 1)}>
             <div class="u-fw5">${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}${hideN ? '' : ` · ${r0(kcal)} kcal`}</div></button>
-          <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => store.update((st) => { st.savedMeals = st.savedMeals.filter((x) => x.id !== sm.id); })}><${Icon} name="trash" size=${18} /></button>
+          <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => removeSaved(sm)}><${Icon} name="trash" size=${18} /></button>
           <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => addSaved(sm, 1)}><${Icon} name="plus" size=${18} /></button>
         </div>
         <button class="u-mh48 link" aria-label=${'Add half of ' + sm.name} onClick=${() => addSaved(sm, 0.5)}>Add just half</button>
