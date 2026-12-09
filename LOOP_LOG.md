@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 11:35 UTC (improver) — KK6 P7 re-score after persona 70
+- Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 66-70 gave two small data-safety/entry fixes and three clean walks. Wrote personas 71-75 in ROADMAP.md; KK6 is next due after persona 75.
+
 ## Run — 2026-12-09 08:55 UTC (improver) — KK5 persona 60 (voice dictation)
 - One real problem fixed: a whole dictated sentence found nothing in Add food search. If the whole phrase matches nothing, it is split on commas / "and" / "with" / "plus" and filler ("I had", "a slice of") dropped, and each food is looked up (top 2 each). Normal searches are untouched; nonsense still finds nothing.
 - Verified: persona60, persona32, mealsearch, fast set Chromium PASS; WebKit persona60 + persona32 ALL PASS. Looked at the screenshot at 390 wide: eggs, toast, butter rows with + buttons. sw.js v299. No worker change.
