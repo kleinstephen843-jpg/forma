@@ -18,7 +18,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   let p = await open(null, dark, zoom);
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
   let ids = await cards(p);
-  ok(ids.length === 48 && ids[0] === 'd1' && ids.slice(20, 26).join() === 'd21,d22,d23,d24,d25,d26', 'no preference: usual order with the 6 R9 dinners after d20: ' + ids.join());
+  ok(ids.length === 52 && ids[0] === 'd1' && ids.slice(20, 26).join() === 'd21,d22,d23,d24,d25,d26', 'no preference: usual order with the 6 R9 dinners after d20: ' + ids.join());
   ok(await p.locator('#idea-diet-note').count() === 0, 'no note without an eating style');
   const chip = p.locator('#idea-filters [data-tag="df"]');
   ok((await chip.innerText()).trim() === 'Dairy-free', 'there is a Dairy-free chip');
@@ -30,7 +30,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('#idea-df-note').count() === 1, 'a plain line says to check labels');
   if (shots) await p.screenshot({ path: `${shots}/df-chip-${tag}.png` });
   await chip.tap(); await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
-  ids = await cards(p); ok(ids.length === 46 && ids.slice(20, 24).join() === 'l21,l22,l23,l24', '4 new lunches: ' + ids.join());
+  ids = await cards(p); ok(ids.length === 50 && ids.slice(20, 24).join() === 'l21,l22,l23,l24', '4 new lunches: ' + ids.join());
   await p.locator('#idea-search').fill('peanut noodles'); await p.waitForTimeout(200);
   await p.getByRole('button', { name: 'How to make Peanut noodles with edamame' }).tap(); await p.waitForTimeout(300);
   const vid = await p.locator('#recipe-video').innerText();
@@ -43,12 +43,12 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   p = await open(['Vegetarian'], dark, zoom);
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
   ids = await cards(p);
-  ok(ids.length === 48 && ids.slice(0, 14).join() === 'd7,d17,d19,d20,d21,d22,d23,d24,d29,d32,d36,d39,d44,d48' && ids[14] === 'd1', 'Vegetarian: the 14 vegetarian dinners first, then the rest: ' + ids.join());
+  ok(ids.length === 52 && ids.slice(0, 15).join() === 'd7,d17,d19,d20,d21,d22,d23,d24,d29,d32,d36,d39,d44,d48,d52' && ids[15] === 'd1', 'Vegetarian: the 15 vegetarian dinners first, then the rest: ' + ids.join());
   const note = await p.locator('#idea-diet-note').innerText();
   ok(/fit your eating style \(Vegetarian\) come first/.test(note), 'a plain note says why: ' + note);
   if (shots) await p.screenshot({ path: `${shots}/veg-first-${tag}.png` });
   await p.locator('#idea-filters [data-tag="veg"]').tap(); await p.waitForTimeout(200);
-  ok(await p.locator('#idea-diet-note').count() === 0 && (await cards(p)).length === 14, 'no note when every meal shown already fits');
+  ok(await p.locator('#idea-diet-note').count() === 0 && (await cards(p)).length === 15, 'no note when every meal shown already fits');
   await p.context().close();
 }
 // Dairy-free in setup, and a style we cannot judge.

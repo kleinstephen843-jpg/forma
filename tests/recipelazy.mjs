@@ -3,7 +3,7 @@
 import { chromium, serve, openApp, emptySeed, ds } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const PORT = 5493; const srv = await serve(PORT); const b = await chromium.launch(); const errs = [];
-const LONG = /\/js\/data\/recipes(-deep|-more|-med|-week)?\.js/;
+const LONG = /\/js\/data\/recipes(-deep|-more|-med|-week|-pan)?\.js/;
 try {
   // 1. The diary and the Meal ideas list do not need the long text; opening Meal ideas fetches it in the background.
   for (const mode of [{ dark: false }, { dark: true }]) {
@@ -12,7 +12,7 @@ try {
     await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(2500);
     ok(seen.length === 0, 'the food diary opens without the long recipe text: ' + seen.join(' '));
     await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(900);
-    ok(seen.length === 5, 'opening Meal ideas fetches the five recipe files, got ' + seen.length);
+    ok(seen.length === 6, 'opening Meal ideas fetches the six recipe files, got ' + seen.length);
     const btn = p.getByRole('button', { name: /^How to make / }).first();
     ok(/How to make it · \d+ min/.test(await btn.innerText()), 'the card still shows the time: ' + (await btn.innerText()));
     await btn.tap(); await p.waitForTimeout(500);

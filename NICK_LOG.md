@@ -2,6 +2,37 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-09 05:38 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one)
+- **Finished and pushed: 8 new skillet meals (4 lunches, 4 dinners), and all four screen sweeps re-run.** The app is at forma-v291 and now has 166 meal ideas (34 breakfasts, 50 lunches, 52 dinners, 30 snacks).
+- **FAST PASS is back.** The icon that was too big last run was shrunk by the owner's job, so `bash tests/run-fast.sh` prints FAST PASS again, with zero console errors.
+- **WEBKIT ALL PASS** (the new batch, the tests it touches, and all four sweeps, in the iPhone engine).
+- **Next run:** sweeps again, then another batch. The new recipe file `js/data/recipes-pan.js` has plenty of room (22 of 150 KB), so later batches go there. Ideas for a theme: sheet-pan dinners, slow cooker, or lunches that pack well for work.
+- **Needs a human:** nothing from Nick. The owner's session may want to glance at the 8 new videos (notes below), since I can confirm they exist but cannot watch them.
+
+## 2026-12-09 05:38 UTC start - LB12: checks re-run, then 8 skillet meals (l47-l50, d49-d52)
+- **Checks re-run first** (the owner's job changed several screens since the last sweep: cooking for 1-4, "Add just half", hide numbers, Ask Kindstart): `tests/lb9.mjs`, `tests/lb9rows.mjs`, `tests/lb9sheets.mjs` and `tests/a11y.mjs` all pass in Chromium and in WebKit. Nothing has drifted. No open `QA.md` row is waiting on Lane B.
+- **Why skillet meals:** lunches and dinners had not had a batch since the five-ingredient one, and "one pan to wash" is the thing a new cook asks for most. Every one cooks in a single frying pan on the stove, with no oven and no second pot (rice is leftover or a microwave pouch).
+- **The 8 new meals**, each for 1 person, 454 to 605 calories and 24 to 44 g protein:
+  - Lunch: Skillet turkey and zucchini rice (20 min)
+  - Lunch: Skillet shrimp and corn tacos (15 min, no dairy)
+  - Lunch: Skillet chickpeas with spinach and feta (15 min, vegetarian)
+  - Lunch: Skillet potato and egg hash (25 min, vegetarian)
+  - Dinner: Skillet lemon chicken with potatoes and green beans (30 min, no dairy)
+  - Dinner: Skillet beef taco rice (20 min)
+  - Dinner: Skillet salmon with white beans and spinach (20 min, no dairy)
+  - Dinner: Skillet lentils and mushrooms in tomato sauce (20 min, vegetarian)
+- **Honest numbers.** Built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card (raw meat and fish are given as the raw weight that cooks down to the amount on the card).
+- **Every recipe has:** exact amounts, two or three "Before you start" lines, one action per step, the heat level, how to tell it is done, a tip, two common mistakes with the fix, three swaps, and how to keep and reheat it.
+- **Safety lines:** ground turkey and chicken 165°F (74°C), ground beef 160°F (71°C), shrimp and salmon 145°F (63°C), eggs cooked until the yolks are firm; wash hands after raw meat, fish and eggs; with the chicken the knife and board are washed too and the vegetables are cut first; leftovers are reheated until steaming hot. No health or weight claims.
+- **Videos:** one real YouTube video per meal, found by searching youtube.com, each id answered by YouTube's own oEmbed address today (Cooking With Auntie Val, Brian Lagerstrom, Sarah Nevins, Sans Cuisine, Jessie Sostre, TENNESSEE NIKKI, Life with the Hunters, Canadian Food Focus). All eight first picks answered. Lengths could not be confirmed, so no minutes are shown. I could not watch them. Things the owner's session may want to glance at: the salmon video is called "Salmon with Creamy Spinach & Beans" and so very likely uses cream, where my recipe has no dairy; the chickpea video is called a stew; the turkey video title says "Rice Bowl" (the emoji at the end of that title is left out); the two channels Jessie Sostre and TENNESSEE NIKKI are small home-cooking channels, not big names.
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** a NEW file, `js/data/recipes-pan.js` (22 KB), because `js/data/recipes-week.js` is nearly full. It is joined in by `js/data/recipes.js`, added to the offline list in `sw.js`, and loads only when Meal ideas or a recipe is opened, like the other recipe files. Ideas in `js/data/recipes-ideas.js` (40 of 150 KB), tags and times in `js/data/recipes-tags.js` (8 of 15 KB). The shell is now 101 of 110 files.
+- **Small things to know:** all eight carry "One pan"; three are vegetarian; three are dairy-free; the shrimp and salmon ones carry the hidden fish tag (so they fit a pescatarian). None has the "Budget" or "10 minutes" tag. Typing "skillet" in the search box finds exactly these eight.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-pan.js` (new), `js/data/recipes.js`, `js/data/recipes-ideas.js`, `js/data/recipes-tags.js`, `sw.js` (VERSION forma-v291, one new SHELL file), `tests/skillet.mjs` (new, port 5654), count updates in `tests/mealideas.mjs`, `tests/dietstyle.mjs`, `tests/recipelazy.mjs` (six recipe files now), `README.md`, `FEATURES.md` (158 becomes 166), `ROADMAP.md` (one line added to LB12).
+- **Checked:** the search results list and the lemon chicken recipe looked at in light mode, dark mode and 160% text at iPhone size. `bash tests/run-fast.sh tests/skillet.mjs tests/fiveing.mjs tests/mealsearch.mjs tests/budget.mjs tests/dietstyle.mjs tests/recipelazy.mjs tests/kk8.mjs tests/airfryer.mjs tests/mediterranean.mjs tests/cooktwice.mjs tests/recipeview.mjs tests/snacks3.mjs`: FAST PASS. (The first try had two failures of my own making, a step that was too long and a test that did not know the new file's name; both fixed before anything was pushed.)
+- **WebKit:** `bash tests/run-webkit.sh` on skillet, fiveing, mealsearch, dietstyle, recipelazy, budget, lb9, lb9rows, lb9sheets and a11y: **WEBKIT ALL PASS**.
+
 ## 2026-12-09 03:50 UTC - WK2 confirmed on Nick's Windows computer; programs pitch written
 - **WK2: no code change needed.** An earlier Lane B run had already fixed it (commit 2ca9df1). Confirmed here on main at cdb5b68.
 - **WebKit result:** installed WebKit here. **`tests/lb9sheets.mjs` passes in WebKit** (the whole file), and the setup step 1 picture at 320 px and 160% text shows "Welcome to / Kindstart" with no split words.
