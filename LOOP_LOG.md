@@ -1661,3 +1661,9 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - With the switch on: Profile shows weight "Hidden" and no calorie row, Edit targets (Recommended) shows only protein/carbs/fat with a plain note, Meal ideas, the weekly planner, recipe chips, saved-meal sheet and scan item cards show no calories. Home recap and Share card were already number-free. Off brings everything back. `tests/persona43.mjs` extended; sw v283; size guard 750 -> 755 KB (was 751). Looked at the targets sheet screenshot.
 - Verified: persona43 Chromium pass; WebKit pass (installed WebKit into /tmp/pwb this run); fast suite all pass.
 - Next: Ask Kindstart answers under the switch (needs worker look), then persona 45.
+
+## Run — 2026-12-09 (UTC ~03:10, improver) — KK5 persona 45 (Premium canceled or lapsed)
+- Walked Home, Nutrition, Workouts, Progress, Profile and the Scan sheet as a canceled yearly member and a past-due one. One real problem: nothing said what she keeps. Profile's Premium card now says her food, workouts, weight and plan are still here and every free feature stays free. `tests/persona45.mjs` (both statuses, nothing lost, free way to log food offered). sw v284. Looked at the Profile screenshot.
+- Verified: Chromium pass; WebKit pass (persona45, premiumui, persona43); fast suite passes.
+- Persona walks 41-45 are done. KK6 (P7 re-score) says "next after persona 45", but it needs the owner side's go-ahead for new personas; not run this time, scores unchanged. Next: KK5a leftover (Ask Kindstart answers under hide-numbers), then personas 46+ if the owner side adds them (list ends at 45).
+- Owner items: none.
