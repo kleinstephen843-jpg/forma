@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 53 (light/dark flips while the app is open)
+- Walked all five tabs plus an open sheet, switching the phone from light to dark live, screenshots looked at (Home, Progress). 0 real problems: theming is pure CSS so everything flips at once, no unreadable text, data untouched, no console errors. Added `tests/persona53.mjs` as a guard. No app change, sw.js unchanged.
+- WebKit persona53: see below in the same run. Next: persona 54 (said no to notifications, wants reminders later).
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 52 (reaches her goal weight)
 - Walked persona 52 (lost weight past the goal she set). One real problem: the Progress note said "your weight moved a little the other way" once she went past her goal. Fixed: `passedGoal()` in js/goalweight.js; the note now says she reached her goal and there is no hurry; a "Keep my weight steady" button (52px) sets the plan to maintain (nothing locked, nothing removed). Screenshot looked at, fine. No other rough edges found (the goal line and chart are fine); fewer than three, so I stopped at one.
 - Verified: `tests/persona52.mjs`, `tests/goalweight.mjs` plus the whole fast set pass in Chromium; WebKit (installed to /tmp/pwb, apt deps needed ~5 min) persona52 + goalweight ALL PASS. sw.js v293.
