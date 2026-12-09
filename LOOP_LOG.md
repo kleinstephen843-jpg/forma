@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 56 (restaurant meal, rough calories)
+- One real problem: adding a food by hand always saved it to My foods, so a one-off "Restaurant dinner 750" stayed in her list forever. Added a ticked-by-default "Keep in My foods for next time" box (24px box, 48px row) on the Manual tab of Add food; untick it and the food goes only in the diary. Default behaviour is unchanged. Screenshot looked at. The rest of the walk (only name and calories needed, macros optional) was fine.
+- Verified: persona56, a1, a11ymore, labelui, myfoods, persona33 + fast set in Chromium PASS; WebKit persona56, a1, myfoods, persona33 ALL PASS. `tests/size.mjs` shell budget 870 -> 875 KB (it sat exactly at the cap; about 2 KB of text from today's three fixes; logged in the test). sw.js v295.
+- WebKit note for the next run: install needed `apt-get` deps (libgtk-4 etc.), took about 5 minutes via `npx playwright install-deps webkit`; browsers are in /tmp/pwb.
+- Next: persona 57 (renames and deletes saved meals). Owner items: none.
+
 ## Run — 2026-12-09 (UTC, improver) — KK6 P7 re-score after persona 55
 - Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged. Personas 52 and 55 gave one small kindness fix and one real time-saver (copy a whole day); 53 and 54 found nothing. Premium stays at 7.5 until a real person pays or a real person says what is missing. Wrote personas 56-60 in ROADMAP.md; KK6 is next due after persona 60.
 

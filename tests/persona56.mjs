@@ -1,0 +1,22 @@
+// KK5 persona 56: ate at a restaurant, only knows roughly the calories. A one-off can go in the diary without cluttering My foods; the default still keeps it.
+import { chromium, serve, richSeed, openApp, data } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const srv = await serve(5456); const b = await chromium.launch(); const errs = [];
+const seed = richSeed(); seed.diary = {}; seed.myFoods = [];
+const p = await openApp(b, 5456, seed, { errs });
+const open = async () => { await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(500); await p.getByRole('button', { name: /^Add food to Dinner/ }).tap(); await p.waitForTimeout(500); await p.getByRole('tab', { name: 'Manual' }).tap(); await p.waitForTimeout(300); };
+await open();
+await p.locator('.sheet input.input').first().fill('Restaurant dinner'); await p.locator('.sheet').getByLabel('Calories').fill('750');
+const cb = p.locator('#keep-myfood'); ok(await cb.isChecked(), 'keep box is ticked by default (nothing changes for people who like it)');
+ok((await cb.boundingBox()).height >= 20, 'box visible');
+await cb.uncheck(); await p.screenshot({ path: '/tmp/s/p56a.png' });
+await p.locator('.sheet').getByRole('button', { name: /^Add|Save/ }).last().tap(); await p.waitForTimeout(600);
+let d = await data(p); const day = Object.values(d.diary)[0];
+ok(day.dinner.length === 1 && day.dinner[0].calories === 750, 'logged 750 in the diary');
+ok((d.myFoods || []).length === 0, 'one-off NOT saved in My foods');
+await open();
+await p.locator('.sheet input.input').first().fill('Chili'); await p.locator('.sheet').getByLabel('Calories').fill('400');
+await p.locator('.sheet').getByRole('button', { name: /^Add|Save/ }).last().tap(); await p.waitForTimeout(600);
+d = await data(p); ok((d.myFoods || []).some((f) => f.name === 'Chili'), 'ticked box still keeps it in My foods');
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona56 ok'); process.exit(bad ? 1 : 0);

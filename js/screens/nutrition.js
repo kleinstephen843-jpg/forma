@@ -385,8 +385,8 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
         ${!hideN && html`<b>${r0(f.calories)}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
     </div>`}
 
-    ${mode === 'manual' && html`<${ManualForm} onSave=${(food) => { store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); }); addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(`Added to ${label}. Saved in My foods.`); onClose(); }} />
-      <p class="tiny center">Foods you add by hand are kept in My foods, so you only type them once.</p>`}
+    ${mode === 'manual' && html`<${ManualForm} askKeep=${true} onSave=${(food, keep) => { if (keep) store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); }); addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(keep ? `Added to ${label}. Saved in My foods.` : `Added to ${label}.`); onClose(); }} />
+      <p class="tiny center">Untick the box for a one-off, like a restaurant meal, and it only goes in the diary.</p>`}
     ${editMine && html`<${MyFoodSheet} food=${editMine} onClose=${() => setEditMine(null)} />`}
   </${Sheet}>`;
 }
@@ -680,7 +680,8 @@ function ServingSheet({ food, onBack, onSave, onClose }) {
   </${Sheet}>`;
 }
 
-function ManualForm({ onSave, initial }) {
+function ManualForm({ onSave, initial, askKeep }) {
+  const [keep, setKeep] = useState(true);
   const [f, setF] = useState(initial || { name: '', serving: '1 serving', calories: '', protein: '', carbs: '', fat: '' });
   const set = (k) => (v) => setF((s) => ({ ...s, [k]: v }));
   const fromMacros = Math.round((+f.protein || 0) * 4 + (+f.carbs || 0) * 4 + (+f.fat || 0) * 9);
@@ -694,7 +695,8 @@ function ManualForm({ onSave, initial }) {
       <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" placeholder="0" ariaLabel="Fat" /></label>
     </div>
     ${f.calories === '' && fromMacros > 0 && html`<button class="link" style="margin-bottom:12px" onClick=${() => set('calories')(fromMacros)}>Use ${fromMacros} calories (worked out from protein, carbs and fat)</button>`}
-    <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: calmName(cleanText(f.name, 80)), serving: cleanText(f.serving, 60, '1 serving'), ...cleanMacros(f) })}>Save food</button>
+    ${askKeep && html`<label class="row u-mh48" style="gap:12px;margin-bottom:8px"><input type="checkbox" id="keep-myfood" checked=${keep} onChange=${(e) => setKeep(e.target.checked)} style="width:24px;height:24px" /><span>Keep in My foods for next time</span></label>`}
+    <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: calmName(cleanText(f.name, 80)), serving: cleanText(f.serving, 60, '1 serving'), ...cleanMacros(f) }, keep)}>Save food</button>
   </div>`;
 }
 
