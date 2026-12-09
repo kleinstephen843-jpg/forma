@@ -1828,3 +1828,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Persona 68 (flaky signal while asking): found nothing real. Dropped connection, a 502 page and a third good try all behave: calm message, question kept in the box, no half-saved bubble, no raw server text. Added `tests/persona68.mjs` as a guard. Persona 70 (one thumb) is the same ground as persona 37; nothing new found. Said honestly, nothing invented.
 - Verified: persona68 + persona37 Chromium PASS; WebKit persona68 ALL PASS. No app code changed (sw.js stays v303). No worker change.
 - Next: personas 66-70 are all walked, so KK6 (P7 re-score) is due now, then write personas 71-75. Owner items: none.
+
+## Run — 2026-12-09 (improver) — KK5 persona 87
+- Persona 87 (food logging in airplane mode, then back online): 0 real problems, guard `tests/persona87.mjs`. No app code changed, sw v311 unchanged, no worker change.
+- Verified: Chromium PASS; WebKit ALL PASS (WebKit reinstalled to /tmp/pwb). Next: persona 89 (Start workout then Back, five times). Owner items: none.
