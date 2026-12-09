@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 13:55 UTC (improver) — KK5 personas 78, 79, 80 (all clean)
+- Honest result: 0 real problems in three walks. 78 (backs out of Add food halfway): back arrow, close and the dark area all leave nothing saved, and Add food opens with an empty search. 79 (water + too many times): stops at 16, minus steps back, never below 0. 80 (edits food two weeks ago): the old day gets the food, today does not move. Nothing invented or polished. Guard tests added: `tests/persona78.mjs`, `persona79.mjs`, `persona80.mjs`.
+- Verified: all three Chromium PASS (via run-fast), WebKit ALL PASS. Looked at the screenshot of the old-day diary at 390 wide: fine. No source change, sw.js stays v308. No worker change.
+- Personas 76-80 are all walked. Next run: KK6 P7 re-score, write personas 81-85, then walk 81. Owner items: none.
+
 ## Run — 2026-12-09 13:30 UTC (improver) — KK5 personas 76 and 77
 - **Persona 76 (comma decimals, 24-hour clock):** 0 real problems. Number boxes read "68,5" and "1,5" already (type=number, and the set box and servings box replace a comma), and the app shows no clock times. Nothing changed.
 - **Persona 77 (swipes the app away mid-workout):** one real problem fixed. Reopening two days later put her straight into the old workout, as if it were happening now, with no word. Now a calm note at the top: "You started this on Tuesday and left it. Pick it up where you stopped, or save what you did." with Keep going and Save or discard (the usual End workout sheet). Only when the workout is over 6 hours old; a workout from an hour ago looks exactly as before. Time away is still set aside (persona 58). Looked at the 390-wide screenshot: both buttons are 48 px tall and readable.
