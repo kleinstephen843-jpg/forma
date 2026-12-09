@@ -1656,3 +1656,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Verified: `run-fast` premiumsame, priceguard, planoffer, premiumui, preload, size, smoke FAST PASS; **WebKit persona30, planoffer, premiumui ALL PASS**. Full suite not run.
 - Next: KK6 P7 re-score after persona 30, then write personas 31-35 (owner items: none).
 - **KK6 P7 (after persona 30):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 26-30 found one small wording gap; still no real stranger and no Mac. Wrote personas 31-35 in ROADMAP.md.
+
+## Run — 2026-12-09 (UTC ~03:00, improver) — KK5a part 2 (hide numbers: Profile, Meal ideas, planner, recipe, scan)
+- With the switch on: Profile shows weight "Hidden" and no calorie row, Edit targets (Recommended) shows only protein/carbs/fat with a plain note, Meal ideas, the weekly planner, recipe chips, saved-meal sheet and scan item cards show no calories. Home recap and Share card were already number-free. Off brings everything back. `tests/persona43.mjs` extended; sw v283; size guard 750 -> 755 KB (was 751). Looked at the targets sheet screenshot.
+- Verified: persona43 Chromium pass; WebKit pass (installed WebKit into /tmp/pwb this run); fast suite all pass.
+- Next: Ask Kindstart answers under the switch (needs worker look), then persona 45.

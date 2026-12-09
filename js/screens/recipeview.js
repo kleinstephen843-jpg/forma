@@ -1,5 +1,6 @@
 // The "How to make it" view: ingredients, steps, tips, a Watch button, and Cook mode (one big step at a time).
 import { html, useState, useEffect, useRef } from '../lib.js';
+import { useStore } from '../store.js';
 import { Icon, Notice } from '../ui.js';
 // R12: recipe text loads on first use.
 let R = null, recipesPending = null;
@@ -87,6 +88,7 @@ export function RecipeView(props) {
     ${props.onBack && html`<button class="btn ghost block mt8" onClick=${props.onBack}>Back to meal ideas</button>`}`;
 }
 function RecipeBody({ meal, label, onAdd, onBack, onOpen }) {
+  const hideN = !!useStore().settings.hideNumbers;
   const r = R.RECIPES[meal.id]; const [cook, setCook] = useState(false); const [played, setPlayed] = useState(false);
   // A recipe always opens at its top, even when she tapped a card far down the Meal ideas list (the sheet keeps its scroll position otherwise).
   const topRef = useRef(null);
@@ -98,7 +100,7 @@ function RecipeBody({ meal, label, onAdd, onBack, onOpen }) {
   return html`<div ref=${topRef}>
     <div class="row" style="gap:12px;margin-bottom:12px" id="recipe-art"><${MealArt} kind=${mealKind(meal)} size=${64} /><span class="tag">${mealKindName(mealKind(meal))}</span></div>
     <div class="row" style="gap:8px;flex-wrap:wrap" id="recipe-view">
-      <span class="chip sm">⏱ ${r.time}</span>${r.serves && html`<span class="chip sm">Serves ${r.serves}</span>`}<span class="chip sm">${meal.protein} g protein</span><span class="chip sm">${meal.calories} calories</span>
+      <span class="chip sm">⏱ ${r.time}</span>${r.serves && html`<span class="chip sm">Serves ${r.serves}</span>`}<span class="chip sm">${meal.protein} g protein</span>${!hideN && html`<span class="chip sm">${meal.calories} calories</span>`}
     </div>
     ${r.before && r.before.length ? html`<${Notice} kind="info"><b>Before you start:</b> ${r.before.join(' ')}</${Notice}>` : null}
     <${TwiceNote} t=${r.twice} onOpen=${onOpen} />

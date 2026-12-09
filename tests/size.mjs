@@ -21,7 +21,8 @@ ok(total <= 870 * 1024, 'whole shell (without recipe text) under 870 KB');
 // 2026-12-07: raised again (shell 820 -> 840, JS 720 -> 740, first visit 290 -> 300 KB) for 8 beginner moves at home (EE2c: words, gentle versions, cartoon poses, about 15 KB). Still to do: load the exercise words on demand.
 // 2026-12-08: 740 -> 745 KB for the on-demand meal ideas loading (KK8, about 1.3 KB).
 // 2026-12-08: 745 -> 750 KB (the shell sat on the line; WK3 focus fix + persona walks).
-ok(js <= 750 * 1024, 'JavaScript in the shell (without recipe text) under 750 KB');
+// 2026-12-09: 750 -> 755 KB (hide-numbers now covers Profile, Meal ideas, planner, recipe and scan, KK5a).
+ok(js <= 755 * 1024, 'JavaScript in the shell (without recipe text) under 755 KB');
 // N2 (2026-12-06): the shell is the offline copy, saved quietly after the first screen. What a first visit really waits for is the modulepreload list in index.html; Premium, Apple Health and the two sheets now load only when needed.
 const pre = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
 const first = pre.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0);

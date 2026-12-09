@@ -206,6 +206,7 @@ function WaterCard({ date }) {
 
 // ---------- Saved meals ----------
 function SaveMealSheet({ items, meal, onClose }) {
+  const hideN = !!useStore().settings.hideNumbers;
   const label = MEALS.find((m) => m.id === meal).label;
   const [name, setName] = useState(items.length === 1 ? items[0].name : `My ${label.toLowerCase()}`);
   const tot = sumItems(items);
@@ -221,8 +222,8 @@ function SaveMealSheet({ items, meal, onClose }) {
   return html`<${Sheet} title="Save as a meal" onClose=${onClose}>
     <p class="u-mtn4 sub">Log all ${items.length} item${items.length > 1 ? 's' : ''} again with one tap next time.</p>
     <label class="field"><span>Meal name</span><input class="input" value=${name} onInput=${(e) => setName(e.target.value)} /></label>
-    <div class="card flat" style="padding:4px 14px">${items.map((it) => html`<div class="list-item"><span class="grow ellipsis">${it.name}</span><span class="small">${r0(it.calories)} kcal</span></div>`)}</div>
-    <div class="card tint mt12 row between"><span>Total</span><b>${r0(tot.calories)} kcal</b></div>
+    <div class="card flat" style="padding:4px 14px">${items.map((it) => html`<div class="list-item"><span class="grow ellipsis">${it.name}</span>${!hideN && html`<span class="small">${r0(it.calories)} kcal</span>`}</div>`)}</div>
+    ${!hideN && html`<div class="card tint mt12 row between"><span>Total</span><b>${r0(tot.calories)} kcal</b></div>`}
     <button class="btn block mt16" onClick=${save}>Save meal</button>
   </${Sheet}>`;
 }
@@ -417,6 +418,7 @@ function RecipeSheet({ ideaId, onClose }) {
   return html`<${Sheet} title=${m.name} onClose=${onClose}><${RecipeView} meal=${m} /></${Sheet}>`;
 }
 function MealIdeasSheet({ date, meal, onClose }) {
+  const hideN = !!useStore().settings.hideNumbers;
   const s = useStore();
   const [slot, setSlot] = useState(meal);
   const [open, setOpen] = useState(null);
@@ -469,7 +471,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
       <div class="row between" style="align-items:flex-start;gap:10px">
         <${MealArt} kind=${mealKind(m)} size=${48} />
         <span class="grow col" style="min-width:0"><b style="font-size:1.0625rem">${m.name}</b>
-          <span class="small idea-nums"><b style="color:var(--protein-text)">${m.protein} g protein</b> · ${m.calories} calories</span></span>
+          <span class="small idea-nums"><b style="color:var(--protein-text)">${m.protein} g protein</b> ${hideN ? '' : ` · ${m.calories} calories`}</span></span>
       </div>
       ${q.trim() && m.slot !== slot ? html`<div class="tiny mt8">A ${slotName(m.slot).toLowerCase()} idea</div>` : null}
       <div class="small mt8">${m.items.map((it) => it.name).join(' · ')}</div>
@@ -906,6 +908,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual, mode = 'photo' }) {
 }
 
 function ScanItem({ x, onChange, onRemove }) {
+  const hideN = !!useStore().settings.hideNumbers;
   const [open, setOpen] = useState(!!x.editing);
   const confN = { low: 1, medium: 2, high: 3 }[x.confidence] || 2;
   const rng = scanRange(x.calories, x.confidence, x.scale);
@@ -917,9 +920,9 @@ function ScanItem({ x, onChange, onRemove }) {
         <div class="tiny">${x.portion}${x.grams ? ` · ~${x.grams} g` : ''}</div>
         <div class="row mt8" style="gap:6px"><span class="conf" title=${x.confidence + ' confidence'}>${[1, 2, 3].map((i) => html`<i class=${i <= confN ? 'on' : ''}></i>`)}</span>
           <span class="small">${rng.label}</span></div>
-        <div class="small" style="color:var(--sage-d)">Probably ${rng.low}–${rng.high} kcal</div>
+        ${!hideN && html`<div class="small" style="color:var(--sage-d)">Probably ${rng.low}–${rng.high} kcal</div>`}
       </div>
-      <div style="text-align:right"><b style="font-size:1.125rem">≈${r0(x.calories * x.scale)}</b><div class="tiny">kcal</div></div>
+      ${!hideN && html`<div style="text-align:right"><b style="font-size:1.125rem">≈${r0(x.calories * x.scale)}</b><div class="tiny">kcal</div></div>`}
     </div>
     <div class="small mt12" style="margin-bottom:6px">Portion size</div>
     <div class="portion-grid">

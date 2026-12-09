@@ -42,14 +42,14 @@ export function Profile({ params = {} }) {
       <div class="grid3 mt16">
         <div><div class="small">Age</div><b>${p.age}</b></div>
         <div><div class="small">Height</div><b>${heightLabel(p.heightCm, p.units)}</b></div>
-        <div><div class="small">Weight</div><b>${weightOut(lp.weightKg, p.units)} ${wUnit(p.units)}</b></div>
+        <div><div class="small">Weight</div><b>${s.settings.hideNumbers ? 'Hidden' : weightOut(lp.weightKg, p.units) + ' ' + wUnit(p.units)}</b></div>
       </div>
     </div>
 
     <div class="section-title"><h2>Daily targets</h2><button class="link" onClick=${() => setSheet('targets')}>Adjust</button></div>
     <div class="card">
-      <div class="row between u-wrap"><span class="small">Calories</span><b class="u-fs125">${t.calories.toLocaleString()} kcal</b></div>
-      <div class="grid3 mt12 center">
+      ${s.settings.hideNumbers ? '' : html`<div class="row between u-wrap"><span class="small">Calories</span><b class="u-fs125">${t.calories.toLocaleString()} kcal</b></div>`}
+      <div class=${'grid3 center' + (s.settings.hideNumbers ? '' : ' mt12')}>
         <div><div class="tiny">Protein</div><b style="color:var(--protein-text)">${t.protein} g</b></div>
         <div><div class="tiny">Carbs</div><b style="color:var(--carbs-text)">${t.carbs} g</b></div>
         <div><div class="tiny">Fat</div><b style="color:var(--fat-text)">${t.fat} g</b></div>
@@ -209,12 +209,12 @@ function TargetsSheet({ onClose }) {
     <${Seg} value=${auto ? 'auto' : 'custom'} onChange=${(v) => { setAuto(v === 'auto'); if (v === 'auto') setF(sug); }}
       options=${[{ id: 'auto', label: 'Recommended' }, { id: 'custom', label: 'Custom' }]} />
     ${auto ? html`<div class="card mt12">
-        <div class="row between"><span>Calories <${InfoTip} id="calories" /></span><b>${sug.calories.toLocaleString()} kcal</b></div>
-        <div class="row between mt8"><span>Protein <${InfoTip} id="protein" /></span><b>${sug.protein} g</b></div>
+        ${s.settings.hideNumbers ? '' : html`<div class="row between"><span>Calories <${InfoTip} id="calories" /></span><b>${sug.calories.toLocaleString()} kcal</b></div>`}
+        <div class=${'row between' + (s.settings.hideNumbers ? '' : ' mt8')}><span>Protein <${InfoTip} id="protein" /></span><b>${sug.protein} g</b></div>
         <div class="row between mt8"><span>Carbs</span><b>${sug.carbs} g</b></div>
         <div class="row between mt8"><span>Fat</span><b>${sug.fat} g</b></div>
         <div class="divider"></div>
-        <div class="tiny">Your body uses about ${sug.bmr.toLocaleString()} calories at rest and about ${sug.tdee.toLocaleString()} calories on a typical day. These are estimates from your age, height, weight, activity and goal.</div>
+        <div class="tiny">${s.settings.hideNumbers ? 'Your numbers are hidden. Your calorie goal is still worked out for you and used quietly in the background. These are estimates from your age, height, weight, activity and goal.' : html`Your body uses about ${sug.bmr.toLocaleString()} calories at rest and about ${sug.tdee.toLocaleString()} calories on a typical day. These are estimates from your age, height, weight, activity and goal.`}</div>
       </div>`
       : html`<div class="mt12">
         <label class="field"><span>Calories</span><${NumInput} value=${f.calories} onChange=${set('calories')} unit="kcal" ariaLabel="Calories" /></label>
