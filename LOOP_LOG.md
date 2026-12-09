@@ -1762,3 +1762,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - One real problem fixed: servings moved in quarter steps only, so 85 g of a "100 g" serving (or 5 oz of a 4 oz one) could not be entered exactly. Servings that start with a number and g / oz / ml / cup now show "Or type how much you ate"; it sets the serving count (6 oz of "4 oz" = 1.5). Plain servings ("1 egg") unchanged.
 - Verified: persona66 + size + fast set Chromium PASS; WebKit persona66 + persona60 ALL PASS (installed WebKit to /tmp/pwb first). Looked at the 390-wide screenshot. sw.js v303. No worker change.
 - Next: persona 68 (flaky signal during Ask), then 70. Owner items: none.
+
+## Run — 2026-12-09 11:10 UTC (improver) — KK5 personas 68 and 70
+- Persona 68 (flaky signal while asking): found nothing real. Dropped connection, a 502 page and a third good try all behave: calm message, question kept in the box, no half-saved bubble, no raw server text. Added `tests/persona68.mjs` as a guard. Persona 70 (one thumb) is the same ground as persona 37; nothing new found. Said honestly, nothing invented.
+- Verified: persona68 + persona37 Chromium PASS; WebKit persona68 ALL PASS. No app code changed (sw.js stays v303). No worker change.
+- Next: personas 66-70 are all walked, so KK6 (P7 re-score) is due now, then write personas 71-75. Owner items: none.
