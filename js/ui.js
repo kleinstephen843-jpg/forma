@@ -128,9 +128,9 @@ let lastTap = null; // Safari does not focus tapped buttons: WK3
 if (typeof document !== 'undefined') document.addEventListener('pointerdown', (e) => { lastTap = e.target.closest?.('button,a,[role=button]'); }, true);
 export function Sheet({ title, onClose, children, full = false, right = null }) {
   useBackClose(onClose);
-  const box = useRef(); const born = useRef(Date.now());
+  const box = useRef(); const born = useRef(performance.now());
   useEffect(() => {
-    born.current = Date.now(); // a second quick tap (double-tap) must not land on the backdrop of a sheet that just opened and close it (persona 33)
+    born.current = performance.now(); // a second quick tap (double-tap) must not land on the backdrop of a sheet that just opened and close it (persona 33)
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e) => e.key === 'Escape' && onClose?.();
@@ -143,7 +143,7 @@ export function Sheet({ title, onClose, children, full = false, right = null }) 
   }, [title]);
   // A step inside the sheet changed and the focused button went with it: stay in the sheet (QA A7).
   useEffect(() => { if (document.activeElement === document.body) box.current.focus(); });
-  return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && Date.now() - born.current > 450 && onClose?.()}>
+  return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && performance.now() - born.current > 450 && onClose?.()}>
     <div class=${'sheet' + (full ? ' full' : '')} ref=${box} tabindex="-1" role="dialog" aria-modal="true" aria-label=${title}>
       ${!full && html`<div class="sheet-handle"></div>`}
       ${title && html`<div class="sheet-head">

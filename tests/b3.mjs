@@ -29,7 +29,7 @@ for (const [w, mk, label] of [[320, richSeed, 'rich'], [390, emptySeed, 'empty']
     const box = await p.locator('.sheet').first().boundingBox(); ok(box && box.x >= -1 && box.x + box.width <= w + 1, `${L} sheet "${r}": fits width`);
     if (w === 320 && label === 'rich') await shot(p, `b3-320-sheet-${sheets}`);
     const how = closers[ci++ % 3];
-    if (how === 'x') await p.getByRole('button', { name: 'Close' }).first().tap(); else if (how === 'escape') await p.keyboard.press('Escape'); else await p.mouse.click(w / 2, 12);
+    if (how === 'x') await p.getByRole('button', { name: 'Close' }).first().tap(); else if (how === 'escape') await p.keyboard.press('Escape'); else { await p.waitForTimeout(500); await p.mouse.click(w / 2, 12); }
     await p.waitForTimeout(350); ok(!(await sheetOpen(p)), `${L} sheet "${r}": closes by ${how}`);
     ok(errs.length === e0, `${L} sheet "${r}": console error ${errs.slice(e0).join('|')}`);
     if (!(await p.locator('nav.tabbar').count())) await p.reload(); await tab(p, 'Profile');

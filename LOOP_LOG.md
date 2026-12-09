@@ -1,5 +1,7 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — b3 fix + persona 46 start
+- Fixed the open `tests/b3.mjs` failure (QA.md 2026-12-09). The sheet's backdrop guard (a quick second tap must not close a just-opened sheet) timed itself with `Date.now()`, which a frozen test clock never moves; it now uses `performance.now()` (`js/ui.js`, real phones behave the same). The test also waits 500 ms before the backdrop tap, as a person would. sw v285. Verified: Chromium b3, persona33 + fast run pass; WebKit b3 and persona33 pass (WebKit installed into /tmp/pwb).
 ## Run — 2026-12-09 (UTC, improver) — KK5a part 1 (hide numbers: Add food and food details)
 - With "Hide calorie and weight numbers" on, the Add food rows (search, meals, recent, ideas, fresh) and the food details card show no calories (three columns: protein, carbs, fat); off brings them back. `tests/persona43.mjs` extended; sw v282. Looked at both sheets. Still open in KK5a: Home week recap and Share card, Profile targets and Edit targets, scan totals, Ask Kindstart, Meal ideas kcal.
 - Full-suite slices 1-4 of 12 run: 80 of 82 pass; the two failures are `tests/b3.mjs` (fails on main before my change too, logged in QA.md) and `tests/persona23.mjs` (load flake, passes alone). Slices 5-12 not run (due tomorrow).
