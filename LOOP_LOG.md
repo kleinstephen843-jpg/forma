@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 55 (copy yesterday's food)
+- Two real problems fixed: (1) copying a whole day took one tap per meal; Nutrition now shows "Copy all food from yesterday" (52px, right under the summary, only on an empty day when the day before has 2+ items; copies get new ids, the old day is untouched). (2) On an older day the per-meal button and toast said "yesterday" when they meant the day before the viewed date; now "the day before". `tests/a2.mjs` had the old wording baked in; updated. One more thing I saw and left alone: a meal that already has a food cannot be topped up from yesterday (fine, no data risk).
+- Verified: persona55, a2, copy in Chromium PASS; WebKit persona55 + a2 ALL PASS. sw.js v294. Screenshot looked at.
+- Next: KK6 P7 re-score is due (after persona 55), then personas 56-60 need writing. Owner items: none.
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 54 (no notifications, wants reminders later)
 - Walked Profile, Calendar reminders sheet (screenshot looked at). 0 real problems: no permission prompt anywhere, the way back is one plain Profile row, steps are clear, buttons 48px+. Added `tests/persona54.mjs` guard. WebKit: persona53 and persona54 ALL PASS. No app change.
 - Next: persona 55 (copy yesterday's food to today), then KK6 P7 re-score is due. Owner items: none.

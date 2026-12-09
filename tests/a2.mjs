@@ -77,7 +77,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   // 2 days ago has food and 3 days ago has food in seed; delete day-2 breakfast to test copy from day-3
   d = await data(p); const before = (d.diary[ds(2)].breakfast || []).length;
   await p.getByText('Oatmeal').first().tap(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Remove', exact: true }).tap(); await p.waitForTimeout(500);
-  const copy = p.getByRole('button', { name: /Same as yesterday/ }).first(); ok(await copy.count() >= 1, 'same-as-yesterday offered on empty meal'); await shot(p, 'a2-same-yesterday');
+  const copy = p.getByRole('button', { name: /Same as the day before/ }).first(); ok(await copy.count() >= 1, 'same-as-yesterday offered on empty meal'); await shot(p, 'a2-same-yesterday');
   await copy.tap(); await p.waitForTimeout(500);
   d = await data(p); ok((d.diary[ds(2)].breakfast || []).length === before && d.diary[ds(2)].breakfast[0].id !== d.diary[ds(3)].breakfast[0].id, 'copied with fresh ids');
   ok(!(await wide(p)), 'no sideways scroll');

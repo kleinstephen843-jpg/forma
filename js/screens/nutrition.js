@@ -66,6 +66,10 @@ export function Nutrition({ params = {} }) {
   const hideN = !!s.settings.hideNumbers;
   const isToday = date === today;
   const logged = MEALS.some((m) => (day[m.id] || []).length > 0);
+  const prevDay = s.diary[ymd(addDays(parseYmd(date), -1))] || emptyDay();
+  const prevCount = MEALS.reduce((n, m) => n + (prevDay[m.id] || []).length, 0);
+  const dayWord = isToday ? 'yesterday' : 'the day before';
+  const copyWholeDay = () => { for (const m of MEALS) { const pi = prevDay[m.id] || []; if (pi.length) addItems(date, m.id, pi.map((it) => ({ ...it, id: uid(), createdAt: Date.now() }))); } toast(`Copied the food from ${dayWord}`); };
   const hint = isToday ? proteinHint(tot.protein, t.protein, new Date().getHours(), logged) : null;
 
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -124,6 +128,9 @@ export function Nutrition({ params = {} }) {
     ${hint && html`<div class="card tint mt12"><div class="row" style="gap:12px;align-items:flex-start"><span class="u-fs15">🥚</span>
       <div class="grow"><div class="u-fw5">A gentle protein note</div><div class="u-mt4 small">${hint.text}</div>
       <button class="btn secondary sm mt8" onClick=${() => setSheet({ kind: 'ideas', meal: defaultMeal() })}>See protein ideas</button></div></div></div>`}
+    ${!logged && prevCount >= 2 && html`<button id="copy-whole-day" class="btn secondary block mt12" style="min-height:52px" onClick=${copyWholeDay}>
+      <${Icon} name="copy" size=${16} /> Copy all food from ${dayWord}</button>`}
+
     <button class="card row mt12" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'ideas', meal: defaultMeal() })}>
       <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🥚</span>
       <span class="grow col"><b>Protein ideas</b><span class="tiny">Easy foods that help you reach about ${t.protein} g</span></span>
@@ -161,7 +168,7 @@ export function Nutrition({ params = {} }) {
       return html`<${MealCard} meal=${m} items=${day[m.id]} prevItems=${prev}
         onAdd=${() => setSheet({ kind: 'add', meal: m.id })}
         onEdit=${(item) => setSheet({ kind: 'edit', meal: m.id, item })}
-        onCopyPrev=${() => { addItems(date, m.id, prev.map((it) => ({ ...it, id: uid(), createdAt: Date.now() }))); toast(`Copied yesterday’s ${m.label.toLowerCase()}`); }}
+        dayWord=${dayWord} onCopyPrev=${() => { addItems(date, m.id, prev.map((it) => ({ ...it, id: uid(), createdAt: Date.now() }))); toast(`Copied ${m.label.toLowerCase()} from ${dayWord}`); }}
         onSave=${() => setSheet({ kind: 'savemeal', meal: m.id })} />`;
     })}
 
@@ -228,7 +235,7 @@ function SaveMealSheet({ items, meal, onClose }) {
   </${Sheet}>`;
 }
 
-function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSave }) {
+function MealCard({ meal, items, prevItems = [], dayWord = 'yesterday', onAdd, onEdit, onCopyPrev, onSave }) {
   const hideN = !!useStore().settings.hideNumbers;
   const tot = sumItems(items);
   const prevTot = sumItems(prevItems);
@@ -254,7 +261,7 @@ function MealCard({ meal, items, prevItems = [], onAdd, onEdit, onCopyPrev, onSa
     ${recipe && html`<${RecipeSheet} ideaId=${recipe} onClose=${() => setRecipe(null)} />`}
     ${items.length > 0 && html`<button class="link mt8" onClick=${onSave}>☆ Save as a meal</button>`}
     ${!items.length && prevItems.length > 0 && html`<button class="btn secondary sm block mt12" onClick=${onCopyPrev}>
-      <${Icon} name="copy" size=${16} /> Same as yesterday (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}${hideN ? '' : `, ${r0(prevTot.calories)} kcal`})</button>`}
+      <${Icon} name="copy" size=${16} /> Same as ${dayWord} (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}${hideN ? '' : `, ${r0(prevTot.calories)} kcal`})</button>`}
   </div>`;
 }
 
