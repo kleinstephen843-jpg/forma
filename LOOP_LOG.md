@@ -1737,3 +1737,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Owner items: none.
 - **KK6 P7 (after persona 45):** 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 41-45 found two small gaps (hide-numbers coverage, canceled Premium wording), both fixed; still no real stranger and no Mac. Wrote personas 46-50 in ROADMAP.md. (Correction to the line above: KK6 was due; done here.)
 - Persona 46 (cooks for two): first look only. The planner has no "for 2" choice; added KK12 under KK5 for next run. 45-minute mark reached, stopping here. Owner items: none.
+
+## Run — 2026-12-09 (UTC ~09:35, improver) — KK6 P7 re-score after persona 60
+- Honest scores, still no real stranger, no Mac: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged. Personas 56-60 each found one real fix (quick-add keep box, undo on saved-meal delete, away-time in workouts, no-equipment swap, dictated phrases). Wrote personas 61-65 in ROADMAP.md.
