@@ -1832,3 +1832,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-09 (improver) — KK5 persona 87
 - Persona 87 (food logging in airplane mode, then back online): 0 real problems, guard `tests/persona87.mjs`. No app code changed, sw v311 unchanged, no worker change.
 - Verified: Chromium PASS; WebKit ALL PASS (WebKit reinstalled to /tmp/pwb). Next: persona 89 (Start workout then Back, five times). Owner items: none.
+
+## Run — 2026-12-09 (improver) — KK5 persona 89
+- Persona 89 (Start workout then Back, five times): 0 real problems, guard `tests/persona89.mjs`. No app code changed, sw v311 unchanged, no worker change.
+- Verified: Chromium PASS; WebKit ALL PASS. Next: persona 90 (Spanish phone language), then KK6 P7 after it. Owner items: none.
