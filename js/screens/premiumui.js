@@ -183,7 +183,7 @@ export function PremiumPanel() {
 
   if (!isPremium(s)) {
     return html`<div>
-      ${p && !p.active && html`<${Notice} kind="warn">Your Premium is ${p.status === 'canceled' ? 'canceled' : p.status === 'past_due' || p.status === 'unpaid' ? 'paused — the last payment didn’t go through' : 'not active'}. <span id="lapsed-keeps">Your food, workouts, weight and plan are all still here, and every free feature stays free.</span>
+      ${p && !p.active && html`<${Notice} kind="warn">${p.status === 'revoked' ? html`<span id="free-ended">Your free access has ended.</span>` : html`Your Premium is ${p.status === 'canceled' ? 'canceled' : p.status === 'past_due' || p.status === 'unpaid' ? 'paused — the last payment didn’t go through' : 'not active'}.`} <span id="lapsed-keeps">Your food, workouts, weight and plan are all still here, and every free feature stays free.</span>
         ${p.status !== 'revoked' && html`<button class="link" onClick=${async () => { setBusy(true); try { await openPortal(); } catch (e) { toast(e.message, 'error'); setBusy(false); } }}>Manage billing</button>`}</${Notice}>`}
       <${Paywall} />
     </div>`;

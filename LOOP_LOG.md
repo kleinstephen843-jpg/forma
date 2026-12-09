@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 49 (free code ends)
+- Walked a private free code that the server later ends (status revoked): Profile card said only "Your Premium is not active." Now "Your free access has ended." plus the existing line on what she keeps; no billing button for a code. Data untouched. `tests/persona49.mjs`; sw v289. Looked at the screen. One real problem, said honestly.
+- Verified: run-fast pass (persona49, persona45); WebKit persona49 pass (needed `npx playwright install-deps webkit` first). Full suite not run. Next: persona 50 (shared week card), KK5a Ask Kindstart. Owner items: none.
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 48 (own meal, log half)
 - Saved a six-food meal, tried to log half: only whole was possible. Added "Add just half" under each saved meal (Add food, Meals); every item halves, 48 px target; `tests/persona48.mjs`; sw v288. Looked at the screen. One real problem, said honestly.
 - Verified: run-fast persona48, recipesaved, recentfoods, a2 pass; WebKit persona48, recipesaved, recentfoods ALL PASS. Full suite not run. Next: persona 49 (free code ends), KK5a Ask Kindstart. Owner items: none. About 45 minutes reached, stopping.
