@@ -151,4 +151,12 @@ export const IDEAS = [
   ['s20', 'snacks', 'Popcorn, nut and chocolate mix', 'A big dish of crunch for a movie night.',[['Popcorn, air-popped', 1],['Peanuts, roasted', 0.5],['Almonds', 0.25],['Chocolate chips', 1]]],
   ['s21', 'snacks', 'Deviled eggs with yogurt', 'Creamy filled eggs with yogurt and mustard.',[['Egg, hard-boiled', 1],['Greek yogurt, plain nonfat', 0.25],['Mustard, yellow', 1]]],
   ['s22', 'snacks', 'Ricotta toast with strawberries and honey', 'Creamy, sweet and ready in five minutes.',[['Toast, whole wheat', 1],['Ricotta, part-skim', 0.5],['Strawberries', 0.5],['Honey', 0.33]]],
+  ['s23', 'snacks', 'Chia pudding with raspberries', 'Stir it in five minutes. The fridge does the rest.',[['Chia seeds', 2],['Milk, 2%', 0.5],['Greek yogurt, plain nonfat', 0.33],['Raspberries', 0.5],['Honey', 0.33]]],
+  ['s24', 'snacks', 'Smoked salmon cucumber rounds', 'Cool cucumber slices with cream cheese and smoked salmon.',[['Cucumber', 1],['Salmon, smoked', 1],['Cream cheese, light', 1]]],
+  ['s25', 'snacks', 'Black bean dip with tortilla chips', 'Mash, stir and dip. No stove needed.',[['Canned black beans, drained', 1],['Salsa', 1],['Greek yogurt, plain nonfat', 0.25],['Tortilla chips', 1]]],
+  ['s26', 'snacks', 'Tomato and mozzarella bites', 'Little bites of tomato, cheese and basil on toothpicks.',[['Mozzarella, part-skim string cheese', 2],['Cherry tomatoes', 1],['Olive oil', 0.33]]],
+  ['s27', 'snacks', 'Egg and cheese scramble in a mug', 'Warm, soft eggs from the microwave in two minutes.',[['Egg, large (boiled or poached)', 2],['Mozzarella, shredded', 1],['Bell pepper, raw', 0.25]]],
+  ['s28', 'snacks', 'Pear with cottage cheese and walnuts', 'Sweet, creamy and crunchy in one dish.',[['Pear', 1],['Cottage cheese, low-fat', 1],['Walnuts', 0.25],['Honey', 0.33]]],
+  ['s29', 'snacks', 'Turkey and avocado rice cakes', 'Crunchy rice cakes with creamy avocado and turkey.',[['Rice cakes, plain', 1],['Avocado', 0.5],['Deli turkey', 1]]],
+  ['s30', 'snacks', 'Mini pita pizza', 'A crisp little pizza from the oven in fifteen minutes.',[['Pita bread, whole wheat', 1],['Marinara / pasta sauce', 0.5],['Mozzarella, shredded', 1]]],
 ];

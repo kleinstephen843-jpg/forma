@@ -2,6 +2,39 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-08 23:38 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one)
+- **Finished and pushed: 8 new snacks, one small iPhone fix, and all four screen sweeps re-run.** The app is at forma-v279 and now has 158 meal ideas (34 breakfasts, 46 lunches, 48 dinners, 30 snacks).
+- **The fix:** on the smallest phone at the largest text, the first setup screen broke "Welcome" and "Kindstart" in the middle of the word in the iPhone engine (row WK2 from the last run). The heading now stops growing when the screen is too narrow for it. On ordinary phones it looks exactly as before. The other row from last run (WK3) was already fixed by the owner's job.
+- **WEBKIT ALL PASS**, including the three screen sweeps that failed in the iPhone engine last run.
+- **FAST PASS NOT POSSIBLE RIGHT NOW, AND NOT BECAUSE OF THIS RUN.** `bash tests/run-fast.sh` printed "1 FAILED": only `tests/size.mjs`. The cause is the new app icon from the owner's rename task (KK11): `icons/icon-512.png` went from 27 KB to 233 KB, which is over the 150 KB per-file limit and takes the whole offline bundle over its limit. I checked a clean copy of main without my change and it fails the same way. Lane B may not touch the icon or that test, so it is in `QA.md` for the owner's job (a smaller export of the same picture fixes it). Every other test in the fast run passes, with zero console errors.
+- **Next run:** sweeps again, then another batch. `js/data/recipes-week.js` is now 123 of 150 KB, so the next batch starts a new recipe file. Lunches or dinners with a theme (for example air fryer or 5-ingredient) are the idea.
+- **Needs a human:** nothing from Nick. The owner's session may want to glance at the 8 new videos (notes below), since I can confirm they exist but cannot watch them.
+
+## 2026-12-08 23:38 UTC start - LB12: checks re-run, WK2 fixed, then 8 more snacks (s23-s30)
+- **Checks re-run first** (the owner's job renamed the app and changed many files since the last sweep): `tests/lb9.mjs`, `tests/lb9rows.mjs`, `tests/lb9sheets.mjs` and `tests/a11y.mjs` all pass in Chromium.
+- **WK2 fixed:** `js/screens/onboarding.js`, the welcome heading is `min(2.5rem, 13vw)` instead of `2.5rem`. Looked at in the iPhone engine at 320 px with 160% text (two clean lines, "Welcome to" and "Kindstart") and at 390 px normal text (unchanged). `tests/lb9sheets.mjs` is the test: it failed in WebKit before and passes now. `QA.md` row WK2 marked fixed.
+- **Why snacks:** Snacks was the smallest group (22). It now has 30.
+- **The 8 new snacks**, 186 to 295 calories and 13 to 20 g protein:
+  - Chia pudding with raspberries (5 min, no cooking, ready after 2 hours in the fridge)
+  - Smoked salmon cucumber rounds (10 min, no cooking)
+  - Black bean dip with tortilla chips (5 min, no cooking)
+  - Tomato and mozzarella bites (10 min, no cooking; uses string cheese so the numbers are real)
+  - Egg and cheese scramble in a mug (5 min, microwave)
+  - Pear with cottage cheese and walnuts (5 min, no cooking)
+  - Turkey and avocado rice cakes (5 min, no cooking, no dairy)
+  - Mini pita pizza (15 min, oven)
+- **Honest numbers.** Built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card.
+- **Every recipe has:** exact amounts, two "Before you start" lines, one action per step, how to tell it is done when something is cooked, a tip, two common mistakes with the fix, three swaps, and how to keep it.
+- **Safety lines:** the mug eggs cook in short bursts until no runny egg is left; wash hands after cracking eggs and after touching the salmon; smoked salmon stays in the fridge, keeps 3 days once opened and is not left out more than 2 hours; the pizza gives the oven heat, uses oven mitts and reheats until steaming hot. No health or weight claims.
+- **Videos:** one real YouTube video per snack, found by searching youtube.com, each id answered by YouTube's own oEmbed address today (Beauty Bites, How to Mealz, JoyFoodSunshine, Prep My Recipe, The Protein Chef, Daisy Brand, In Amma's Kitchen, Sip Bite Go). All eight first picks answered. Lengths could not be confirmed, so no minutes are shown. I could not watch them. Things the owner's session may want to glance at: the pear video is from a cottage cheese maker's own channel (Daisy Brand), so it may feel like an advert; the rice cake video shows 12 toppings, not only turkey and avocado; the caprese video uses fresh mozzarella balls where my recipe uses string cheese; the chia video title is shortened to its main part ("How To Make Chia Pudding").
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** `js/data/recipes-week.js` (123 of 150 KB), ideas in `js/data/recipes-ideas.js` (37 of 150 KB), tags and times in `js/data/recipes-tags.js` (7 of 15 KB). No new app file. The ideas sit right after s22.
+- **Small things to know:** six are vegetarian, the salmon one carries the hidden fish tag (so it fits a pescatarian), one is dairy-free, six carry "No cooking". None has the "Budget" tag. The chia pudding counts as a "10 minutes" idea the same way overnight oats does (5 minutes of work).
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/screens/onboarding.js`, `js/data/recipes-week.js`, `js/data/recipes-ideas.js`, `js/data/recipes-tags.js`, `sw.js` (VERSION forma-v279), `tests/snacks3.mjs` (new, port 5653), count updates in `tests/mealideas.mjs`, `tests/snacks.mjs`, `tests/snacks2.mjs`, `README.md`, `FEATURES.md` (150 becomes 158), `QA.md`, `ROADMAP.md` (one line added to LB12).
+- **Checked:** the snack list and the pita pizza recipe looked at in light mode, dark mode and 160% text at iPhone size. `bash tests/run-fast.sh tests/snacks3.mjs tests/snacks2.mjs tests/snacks.mjs tests/mealsearch.mjs tests/rename.mjs tests/dynamictype.mjs`: everything passes except `tests/size.mjs` (the icon, see the summary above). An earlier fast run with budget, dietstyle, recipelazy, kk8 and mealart also passed those.
+- **WebKit:** `bash tests/run-webkit.sh` on snacks3, snacks2, snacks, mealsearch, budget, dietstyle, rename, lb9sheets, lb9 and a11y: **WEBKIT ALL PASS** (the three sweeps that failed in WebKit last run now all pass there).
+
 ## 2026-12-08 17:38 UTC start - LB12 follow-up, same run: the Lane B sweeps run in the iPhone engine for the first time
 - With WebKit now working here, I ran the four sweeps plus two recipe tests in it (`tests/lb9.mjs`, `lb9rows`, `lb9sheets`, `a11y`, `snacks2`, `recipeview`). **Three pass, three found something. WEBKIT: 3 FAILED (lb9, lb9sheets, a11y).** All pass in Chromium.
 - **One is real and I looked at it on screen:** on the smallest phone (320 px) at large text, the empty meal card on Nutrition squeezes its heading so "Breakfast" reads "Bre / akf / ast" in the iPhone engine. The owner's job changed that card today (KK9), so it is in `QA.md` as row WK1 for Lane A. Ordinary phone sizes are not affected.
