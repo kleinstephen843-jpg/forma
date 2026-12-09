@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 42 (a week offline)
+- 0 real problems: with the network off, a food logs and saves, no scary message, no sideways scroll; when the network returns nothing is lost or doubled, no console errors. `tests/persona42.mjs` added (WebKit ignores its own "Failed to load resource" line for requests that cannot leave while offline). No app change, no sw bump. Looked at Nutrition and Progress offline.
+- Verified: Chromium pass; WebKit pass (`PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb`). Real service-worker offline reload stays covered by the real-iPhone check in QA.md (Playwright limit). Full suite not run this run. Next: persona 43 (hides numbers). Owner items: NEEDS MANUAL WORKER REDEPLOY from KK11 still stands.
+
 ## Run — 2026-12-08 (UTC, improver) — KK5 persona 41 (iPad)
 - 0 real problems; app stays a centred phone column on an iPad (owner choice if a wider layout is ever wanted). `tests/persona41.mjs`: Chromium pass, WebKit see below. No app change, no sw bump. Next: persona 42 (a week offline, then back online).
 
