@@ -120,7 +120,7 @@ export function Onboarding() {
       key: 'welcome', valid: true, render: () => html`
         <div class="center" style="padding-top:8vh">
           <img src="icons/icon.svg" alt="" width="96" height="96" style="margin:0 auto 22px;border-radius:24px;box-shadow:var(--shadow)" />
-          <h1 style="font-size:2.5rem">Welcome to Kindstart</h1>
+          <h1 style="font-size:min(2.5rem,13vw)">Welcome to Kindstart</h1>
           <p class="sub" style="font-size:1.0625rem;max-width:320px;margin:14px auto 0">Your personal space for workouts, meals and progress. Let’s set it up together — it takes about 2 minutes, and you can skip anything.</p>
           <div class="u-tl notice info mt24"><${Icon} name="lock" size=${18} /><div>Everything you enter stays private on this phone.</div></div>
           <div class="u-tl notice info mt12"><${Icon} name="heart" size=${18} /><div>Please check with your doctor before starting a new exercise program.</div></div>
