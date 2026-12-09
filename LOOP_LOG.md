@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (improver) — KK5 persona 86, b3 re-check
+- Re-ran the open QA row `tests/b3.mjs`: passes (Chromium and WebKit), row closed in QA.md. Persona 86 (Safari Back/Forward): 0 real problems, guard `tests/persona86.mjs`. Wrote personas 86-90. No app code changed, sw v311 unchanged, no worker change.
+- Verified: persona86 + b3 Chromium PASS; WebKit persona86 + b3 ALL PASS (WebKit reinstalled to /tmp/pwb). Next: persona 87. Owner items: none.
+
 ## Run — 2026-12-09 16:00 UTC (improver) — KK5 personas 83, 84, 85
 - 83: fridge sheet has no typing, so no typo problem (0 real). 84: backup, erase, restore from the welcome screen brings back food, workouts, weights, plan, settings and the photo (0 real; guard test). 85: Bold + 200% text at 320 px split "Measurements" and "KINDSTART PREMIUM" mid-word and made Progress scroll 3 px sideways; fixed in css/app.css.
 - Verified: persona84, persona85, size, smoke, playersmall Chromium PASS; WebKit persona84 + persona85 ALL PASS (WebKit installed to /tmp/pwb). sw v311. No worker change.
