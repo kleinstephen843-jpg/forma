@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 44 (restore from backup, then sign in)
+- **Persona 44** (Safari data cleared; restores a backup file, then signs in): restore and sign-in themselves are sound. Same person on both sides combines quietly (food, workouts, weights all kept, nothing doubled); a different profile on the account gets the plain "Which data should we keep?" question. One real problem: the Profile account line read "Verified ✓ · Everything is backed up (not yet)" before the first sync or while she still has to choose. Now "Verified ✓ · Your data is not backed up yet". `tests/persona44.mjs`; sw v281. Looked at Profile (both cases).
+- Verified: Chromium persona44, accountsafetyui, persona43 + fast run; WebKit persona44 pass (installed WebKit into /tmp/pwb this run). Next: persona 45 (lets Premium lapse), then KK6 P7 re-score is due; KK5a still open. Owner items: NEEDS MANUAL WORKER REDEPLOY from KK11 still stands.
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 43 (hide numbers)
 - **Persona 43** (wants no calorie or weight figures): one real problem, no way to hide them. Added Profile switch "Hide calorie and weight numbers" (`settings.hideNumbers`, off by default, nothing removed); Home, Nutrition (ring, per-meal kcal, 7-day chart) and Progress (weight card, calorie card) show a warm line instead. `tests/persona43.mjs`; sw v280. Looked at Home and Progress. Rest of the screens listed as KK5a in ROADMAP.md.
 - Also fixed two failures already on main: `tests/size.mjs` (KK11's re-rendered icons were 233 KB; recompressed losslessly to 40 KB, shell cap 845 -> 870 KB with a note) and `tests/smoke.mjs` (weekday-dependent rest-day line).

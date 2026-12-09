@@ -233,6 +233,7 @@ function DevicesSheet({ onClose }) {
 export function accountStatus(a) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return a.dirty ? 'Offline: will back up when you’re online' : `Offline · last backed up ${ago(a.lastSync)}`;
   if (a.dirty) return 'Saving…';
+  if (!a.lastSync) return 'Verified ✓ · Your data is not backed up yet';   // never say "backed up (not yet)", e.g. while she is still choosing which copy to keep
   return `Verified ✓ · Everything is backed up (${ago(a.lastSync)})`;
 }
 
