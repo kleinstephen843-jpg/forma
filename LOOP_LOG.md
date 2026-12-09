@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 14:00 UTC (improver) — KK6 P7 re-score after persona 80
+- Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 76-80 gave one real fix (an old unfinished workout now says so) and four clean walks, which is itself a sign the walks are finding less. Wrote personas 81-85 in ROADMAP.md; KK6 is next due after persona 85.
+
 ## Run — 2026-12-09 13:55 UTC (improver) — KK5 personas 78, 79, 80 (all clean)
 - Honest result: 0 real problems in three walks. 78 (backs out of Add food halfway): back arrow, close and the dark area all leave nothing saved, and Add food opens with an empty search. 79 (water + too many times): stops at 16, minus steps back, never below 0. 80 (edits food two weeks ago): the old day gets the food, today does not move. Nothing invented or polished. Guard tests added: `tests/persona78.mjs`, `persona79.mjs`, `persona80.mjs`.
 - Verified: all three Chromium PASS (via run-fast), WebKit ALL PASS. Looked at the screenshot of the old-day diary at 390 wide: fine. No source change, sw.js stays v308. No worker change.
