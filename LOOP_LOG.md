@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 14:25 UTC (improver) — KK5 persona 81 (three-hour hike, zero-minute walk)
+- One small real problem fixed: typing 900 minutes for an activity was saved as 600 without a word (the same silent cut as the servings box, persona 71). Now a plain red note "That is more than 10 hours. Please check the minutes." and nothing saved. 180 saves normally; 0 was already refused.
+- Verified: persona81, activity, size, smoke Chromium PASS; WebKit persona81 + activity ALL PASS. Looked at the 390-wide screenshot: note readable above the sheet. sw.js v309. No worker change.
+- Next: persona 82 (edits a saved workout that her plan uses). Owner items: none.
+
 ## Run — 2026-12-09 14:00 UTC (improver) — KK6 P7 re-score after persona 80
 - Honest scores, still no real stranger, no Mac, no live AI reading by me: 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 76-80 gave one real fix (an old unfinished workout now says so) and four clean walks, which is itself a sign the walks are finding less. Wrote personas 81-85 in ROADMAP.md; KK6 is next due after persona 85.
 

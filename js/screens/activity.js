@@ -20,6 +20,7 @@ export function ActivitySheet({ onClose, editId = null }) {
 
   function load(a) { setId(a ? a.id : null); setType(a?.type || 'walk'); setMinutes(a ? String(a.minutes) : '20'); setFelt(a?.felt || ''); setDate(a?.date || today); setConfirmDel(false); }
   function save() {
+    if (Number(String(minutes).replace(',', '.')) > 600) { toast('That is more than 10 hours. Please check the minutes.', 'error'); return; }
     const c = cleanActivity({ id, type, minutes, felt, date, startedAt: cur?.startedAt });
     if (!c) { toast('Please enter how many minutes', 'error'); return; }
     store.update((d) => {
