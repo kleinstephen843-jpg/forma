@@ -2,6 +2,12 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-09 03:50 UTC - WK2 confirmed on Nick's Windows computer; programs pitch written
+- **WK2: no code change needed.** An earlier Lane B run had already fixed it (commit 2ca9df1). Confirmed here on main at cdb5b68.
+- **WebKit result:** installed WebKit here. **`tests/lb9sheets.mjs` passes in WebKit** (the whole file), and the setup step 1 picture at 320 px and 160% text shows "Welcome to / Kindstart" with no split words.
+  - It needed a sturdier test server. With the usual one it failed with tap timeouts on different screens each run: see the new row at the end of `QA.md` (tests only, not the app).
+- **Programs and retention pitch** (Strong at 50 plus one dinner a day): written as `PROGRAMS_PITCH.md` for Nick to read. Nothing built. **Not committed yet:** this repository is public, so Nick decides whether it goes in.
+
 ## 2026-12-08 23:38 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one)
 - **Finished and pushed: 8 new snacks, one small iPhone fix, and all four screen sweeps re-run.** The app is at forma-v279 and now has 158 meal ideas (34 breakfasts, 46 lunches, 48 dinners, 30 snacks).
 - **The fix:** on the smallest phone at the largest text, the first setup screen broke "Welcome" and "Kindstart" in the middle of the word in the iPhone engine (row WK2 from the last run). The heading now stops growing when the screen is too narrow for it. On ordinary phones it looks exactly as before. The other row from last run (WK3) was already fixed by the owner's job.
