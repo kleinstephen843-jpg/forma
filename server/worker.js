@@ -1318,7 +1318,8 @@ async function ask(env, { token, question, context, catalog }) {
   const c = context && typeof context === 'object' ? context : {};
   const ctx = { goal: cleanTxt(c.goal, 60), goEasy: cleanList(c.goEasy, 8, 40), equipment: cleanList(c.equipment, 8, 40), recentWorkouts: cleanList(c.recentWorkouts, 14, 60), proteinG: Math.max(0, Math.min(400, Number(c.proteinG) || 0)) };
   const ex = cleanItems(catalog?.exercises), rc = cleanItems(catalog?.recipes), pg = cleanItems(catalog?.programs);
-  const userMsg = `Question: ${q}\nAbout her (private, use lightly): ${JSON.stringify(ctx)}\nApp exercises you may link: ${JSON.stringify(ex)}\nApp recipes you may link: ${JSON.stringify(rc)}\nApp programs you may link: ${JSON.stringify(pg)}`;
+  const hideN = c.hideNumbers === true ? '\nShe has chosen to hide calorie and body-weight figures: do not mention calories, kcal, pounds, kilograms or any weight or calorie number in your answer.' : '';
+  const userMsg = `Question: ${q}${hideN}\nAbout her (private, use lightly): ${JSON.stringify(ctx)}\nApp exercises you may link: ${JSON.stringify(ex)}\nApp recipes you may link: ${JSON.stringify(rc)}\nApp programs you may link: ${JSON.stringify(pg)}`;
   let res;
   try {
     res = await fetch('https://api.anthropic.com/v1/messages', {

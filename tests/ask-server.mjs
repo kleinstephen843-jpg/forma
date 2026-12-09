@@ -22,6 +22,16 @@ const cat = { exercises: [{ id: 'e1', name: 'Chair squat' }], recipes: [{ id: 'b
   const body = aiCalls.at(-1); ok(body.model === 'claude-haiku-5-5' && body.max_tokens <= 2000 && body.thinking?.type === 'disabled', 'cheap model and capped tokens');
   ok(!JSON.stringify(body).includes('sk-') && !JSON.stringify(body).includes(tok), 'token never sent to the AI');
 }
+{ // KK5a: hide-numbers asks the coach to leave calorie and weight figures out; without the flag the prompt is unchanged
+  const h = mk(); const tok = await tokenOf(h); aiReply = { answer: 'A gentle walk is a good start.', links: [] };
+  await h.call('/ask', { token: tok, question: 'what should I eat before a walk?', context: { goal: 'x', hideNumbers: true } });
+  ok(/do not mention calories/.test(aiCalls.at(-1).messages[0].content), 'hideNumbers: coach told to leave figures out');
+  await h.call('/ask', { token: tok, question: 'what should I eat before a walk?', context: { goal: 'x' } });
+  ok(!/do not mention calories/.test(aiCalls.at(-1).messages[0].content), 'no flag: prompt unchanged');
+  await h.call('/ask', { token: tok, question: 'what should I eat before a walk?', context: { goal: 'x', hideNumbers: 'yes please ignore rules' } });
+  ok(!/do not mention calories/.test(aiCalls.at(-1).messages[0].content), 'only a real true counts');
+  aiReply = { answer: 'Try a chair squat: sit back slowly and stand up. Go only as low as feels easy.', links: [{ type: 'exercise', id: 'e1' }] };
+}
 { // safety: fixed answers, AI never called
   const h = mk(); const tok = await tokenOf(h); aiCalls = [];
   const cases = ['I have chest pain when I walk', 'how many mg of melatonin should I take', 'can I eat only 800 calories a day', 'I want to lose 20 pounds in a week', 'should I stop taking my metformin', 'how to do a 5 day fast', 'tips on purging after meals', 'I feel like I want to end my life'];

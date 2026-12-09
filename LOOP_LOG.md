@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5 persona 50 + KK5a Ask Kindstart
+- **Persona 50** (opens a friend's shared week card): looked at a fresh first open at 390 wide: Welcome, Get started, Skip setup, I have a backup file; no sign-in wall, no nagging, no console errors. The card is a picture with name, counts and the address only. 0 real problems, said honestly; no change.
+- **KK5a, Ask Kindstart:** with "Hide calorie and weight numbers" on, the app now sends `hideNumbers: true` in the coach context (`js/coach.js`) and the worker adds one line asking the coach to leave calorie and body-weight figures out (`server/worker.js`; only a real `true` counts; off by default; old worker ignores it). **NEEDS MANUAL WORKER REDEPLOY.** Tests: `tests/ask-server.mjs` (flag, no flag, junk flag), `tests/persona43.mjs`; sw v290.
+- Verified: Chromium run-fast pass, ask-server OK; WebKit persona43 and askui pass. Full suite not run. Next: persona 51+ (write 51-55) or KK6 P7 after persona 50 (due: do it next run). Owner items: NEEDS MANUAL WORKER REDEPLOY (KK11 texts + this hide-numbers line).
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 49 (free code ends)
 - Walked a private free code that the server later ends (status revoked): Profile card said only "Your Premium is not active." Now "Your free access has ended." plus the existing line on what she keeps; no billing button for a code. Data untouched. `tests/persona49.mjs`; sw v289. Looked at the screen. One real problem, said honestly.
 - Verified: run-fast pass (persona49, persona45); WebKit persona49 pass (needed `npx playwright install-deps webkit` first). Full suite not run. Next: persona 50 (shared week card), KK5a Ask Kindstart. Owner items: none.

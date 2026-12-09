@@ -43,7 +43,9 @@ export function buildContext(s, now = new Date()) {
   const recent = (s.history || []).filter((h) => histDay(h) >= from).slice(-14).map((h) => `${histDay(h)} ${h.name || 'Workout'}`);
   let sum = 0, n = 0;
   for (let i = 1; i <= 7; i++) { const t = dayTotals(s.diary?.[ymd(addDays(now, -i))]); if (t.calories > 0) { sum += t.protein; n++; } }
-  return { goal: p.focus || '', goEasy: p.trouble || [], equipment: p.equipment || [], recentWorkouts: recent, proteinG: n ? r0(sum / n) : 0 };
+  const ctx = { goal: p.focus || '', goEasy: p.trouble || [], equipment: p.equipment || [], recentWorkouts: recent, proteinG: n ? r0(sum / n) : 0 };
+  if (s.settings?.hideNumbers) ctx.hideNumbers = true;   // she asked not to see calorie or weight figures: the coach is told not to say any
+  return ctx;
 }
 
 // ---- the conversation: this phone only (never in the saved data, never backed up or synced) ----

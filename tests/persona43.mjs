@@ -63,5 +63,10 @@ ok(!/\d+ calories/i.test(sheet), 'recipe chips: no calories');
 await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
 await tab('Profile'); await p.locator('#hide-nums').tap(); await p.waitForTimeout(400);
 ok(/\d kcal/.test(await body()), 'turned off: Profile calories are back');
+// KK5a: Ask Kindstart is told (the switch is on again below, then off) so its answer leaves calorie and weight figures out
+const askCtx = () => p.evaluate(async () => { const { buildContext } = await import('/js/coach.js'); const { store } = await import('/js/store.js'); return buildContext(store.get()); });
+ok((await askCtx()).hideNumbers !== true, 'switch off: Ask context has no hide flag');
+await tab('Profile'); await p.locator('#hide-nums').tap(); await p.waitForTimeout(400);
+ok((await askCtx()).hideNumbers === true, 'switch on: Ask context carries the hide flag');
 ok(!errs.length, 'no console errors ' + errs.slice(0, 2).join('|'));
 await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona43 ok'); process.exit(bad ? 1 : 0);
