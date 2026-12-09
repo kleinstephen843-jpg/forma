@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 08:30 UTC (improver) — KK5 persona 58 (phone call interrupts a workout)
+- One real problem fixed: ten minutes in a phone call counted as workout time (live clock, summary Time, weekly minutes) and the rest chime sounded late on return. Time away over 2 minutes is now set aside; short glances count normally; the late chime is skipped. Nothing lost (sets, weights).
+- Verified: persona58 + size + fast set Chromium PASS; WebKit persona58, lb4player, playersmall, size ALL PASS (WebKit installed from /tmp/pwb). sw.js v297. size.mjs JS cap 755 -> 760 KB. No worker change.
+- Next: persona 59 (travel week, no equipment). Then KK6 P7 is due after persona 60. Owner items: none.
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 57 (renames and deletes saved meals)
 - One real problem fixed: the trash button on a saved meal removed it instantly with no way back, right beside "Add". Now a toast "<name> removed" with Undo (6 s) restores it in the same position. Not done, only noted in ROADMAP: no rename for saved meals (workaround: save it again under a new name); not a loss risk, so left.
 - Verified: persona57, persona48, size + fast set Chromium PASS; WebKit persona57 + persona48 ALL PASS. sw.js v296. Stopping here at about 45 minutes; next: persona 58 (phone call interrupts a workout). Owner items: none; no worker change.

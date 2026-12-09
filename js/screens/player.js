@@ -58,6 +58,13 @@ export function Player() {
   const [swap, setSwap] = useState(false);
   const painTip = !s.settings.painTipSeen;
   useEffect(() => keepAwake(), []);
+  // A phone call or a chat that leaves the app for a few minutes must not count as workout time (persona 58).
+  useEffect(() => {
+    const back = () => { if (!store.get().active?.leftAt) return; store.update((st) => { const x = st.active; if (!x?.leftAt) return; const g = Date.now() - x.leftAt; x.leftAt = null; if (g > 120000) x.pausedMs = (x.pausedMs || 0) + g; }); };
+    const on = () => { if (document.hidden) store.update((st) => { if (st.active && !st.active.leftAt) st.active.leftAt = Date.now(); }); else back(); };
+    back(); document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
   useEffect(() => { const f = () => unlockAudio(); document.addEventListener('pointerdown', f, true); return () => document.removeEventListener('pointerdown', f, true); }, []);
   // Note: no timer lives here on purpose. Ticking clocks are their own small components,
   // so the set inputs below never re-render (and lose typing) while she enters weight/reps.
@@ -93,7 +100,7 @@ export function Player() {
   return html`<div class="player">
     <div class="row between">
       <button class="icon-btn" aria-label="End workout" onClick=${() => setAsk(true)}><${Icon} name="x" /></button>
-      <div class="center"><div class="tiny">${a.name}</div><${Elapsed} since=${a.startedAt} /></div>
+      <div class="center"><div class="tiny">${a.name}</div><${Elapsed} since=${a.startedAt + (a.pausedMs || 0)} /></div>
       <button class="btn secondary sm" onClick=${() => (doneSets < totalSets ? setAsk(true) : finish())}>Finish</button>
     </div>
     ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div class="u-f1">Go at your own pace. Stop if you feel sharp pain.
@@ -265,7 +272,7 @@ function RestOverlay({ until, total, label, onAdd, onSkip }) {
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t); }, []);
   const over = now >= until;
   useEffect(() => {
-    if (over) { beep(); store.update((st) => { if (st.active) st.active.restUntil = null; }); }
+    if (over) { if (Date.now() - until < 4000) beep(); store.update((st) => { if (st.active) st.active.restUntil = null; }); }
   }, [over]);
   if (over) return null;
   return html`<div class="rest-overlay" role="timer" aria-live="polite">
@@ -320,7 +327,7 @@ function Summary({ a, units }) {
   const [effort, setEffort] = useState(null);
   const [note, setNote] = useState('');
   const before = personalRecords(s.history);
-  const duration = Math.round(((a.endedAt || Date.now()) - a.startedAt) / 1000);
+  const duration = Math.max(0, Math.round(((a.endedAt || Date.now()) - a.startedAt - (a.pausedMs || 0)) / 1000));
   const exercises = a.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, weight: x.weight === '' ? 0 : +x.weight })) }));
   const totalSets = exercises.reduce((t, e) => t + e.sets.filter((x) => x.done).length, 0);
   const movesDone = exercises.filter((e) => e.sets.some((x) => x.done)).length;
