@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (UTC, improver) — KK5a part 1 (hide numbers: Add food and food details)
+- With "Hide calorie and weight numbers" on, the Add food rows (search, meals, recent, ideas, fresh) and the food details card show no calories (three columns: protein, carbs, fat); off brings them back. `tests/persona43.mjs` extended; sw v282. Looked at both sheets. Still open in KK5a: Home week recap and Share card, Profile targets and Edit targets, scan totals, Ask Kindstart, Meal ideas kcal.
+- Full-suite slices 1-4 of 12 run: 80 of 82 pass; the two failures are `tests/b3.mjs` (fails on main before my change too, logged in QA.md) and `tests/persona23.mjs` (load flake, passes alone). Slices 5-12 not run (due tomorrow).
+
 ## Run — 2026-12-09 (UTC, improver) — KK5 persona 44 (restore from backup, then sign in)
 - **Persona 44** (Safari data cleared; restores a backup file, then signs in): restore and sign-in themselves are sound. Same person on both sides combines quietly (food, workouts, weights all kept, nothing doubled); a different profile on the account gets the plain "Which data should we keep?" question. One real problem: the Profile account line read "Verified ✓ · Everything is backed up (not yet)" before the first sync or while she still has to choose. Now "Verified ✓ · Your data is not backed up yet". `tests/persona44.mjs`; sw v281. Looked at Profile (both cases).
 - Verified: Chromium persona44, accountsafetyui, persona43 + fast run; WebKit persona44 pass (installed WebKit into /tmp/pwb this run). Next: persona 45 (lets Premium lapse), then KK6 P7 re-score is due; KK5a still open. Owner items: NEEDS MANUAL WORKER REDEPLOY from KK11 still stands.

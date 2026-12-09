@@ -23,5 +23,25 @@ await tab('Home'); ok(await p.locator('#nums-hidden-home').count() === 1, 'Home 
 await tab('Profile'); await p.locator('#hide-nums').tap(); await p.waitForTimeout(400);
 await tab('Nutrition'); ok(/kcal/.test(await body()), 'turned off: calories are back');
 await tab('Progress'); ok(await p.locator('#nums-hidden-weight').count() === 0, 'turned off: weight is back');
+// KK5a part 1: Add food rows and food details show no calories while the switch is on
+const addFoodText = async () => { await tab('Nutrition'); await p.getByRole('button', { name: /^Add food to Breakfast/ }).tap(); await p.waitForTimeout(600); await p.getByLabel('Search foods').fill('egg'); await p.waitForTimeout(600); };
+await tab('Profile'); await p.locator('#hide-nums').tap(); await p.waitForTimeout(400);
+await addFoodText();
+let sheet = await p.locator('.sheet').first().innerText();
+const rows = (x) => x.split('\n').filter((l) => /^\d{2,4}$/.test(l.trim()) || /kcal/i.test(l));
+ok(!rows(sheet).length && /egg/i.test(sheet), 'Add food rows: no calories while hidden ' + rows(sheet).join(','));
+await p.screenshot({ path: '/tmp/s/p43-addfood.png' });
+await p.locator('.sheet').getByText(/^Egg, /).first().tap(); await p.waitForTimeout(500);
+sheet = await p.locator('.sheet').first().innerText();
+ok(!/kcal/i.test(sheet) && /protein/i.test(sheet) && /Add to diary/.test(sheet), 'Food details: no calories, protein/carbs/fat and the Add button stay');
+await p.screenshot({ path: '/tmp/s/p43-fooddetails.png' });
+ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'food details: no sideways scroll');
+await p.getByRole('button', { name: 'Add to diary' }).tap(); await p.waitForTimeout(600);
+await tab('Profile'); await p.locator('#hide-nums').tap(); await p.waitForTimeout(400);
+await addFoodText(); sheet = await p.locator('.sheet').first().innerText();
+ok(rows(sheet).length > 0, 'turned off: Add food calories are back');
+await p.locator('.sheet').getByText(/^Egg, /).first().tap(); await p.waitForTimeout(500);
+ok(/kcal/i.test(await p.locator('.sheet').first().innerText()), 'turned off: food details calories are back');
+await p.keyboard.press('Escape'); await p.waitForTimeout(300);
 ok(!errs.length, 'no console errors ' + errs.slice(0, 2).join('|'));
 await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona43 ok'); process.exit(bad ? 1 : 0);
