@@ -1754,3 +1754,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-09 (UTC ~09:55, improver) — KK5 persona 67 (double-tap Save & close)
 - One real bug: two quick taps on "Save & close" on the workout summary saved the workout twice (same id, counted twice in the week and badges). The save now skips an id already in history and the toast shows once. Persona 66 skipped for now (order flexible), next: 66, then 68.
 - Verified: persona67 + fast set Chromium PASS; WebKit persona67 + lb4player ALL PASS. sw.js v302. No worker change. Owner items: none.
+
+## Run — 2026-12-09 (UTC ~10:00, improver) — KK5 persona 69 (week card in dark mode)
+- Looked at My week in dark mode at 390 wide: the card is its own light picture, readable, no weight/food/photos on it, Share button clear. Found nothing real (the confetti in the screenshot is the new-badge celebration from the test data). Personas 66, 68, 70 are still to walk next run. No code change. Owner items: none.
