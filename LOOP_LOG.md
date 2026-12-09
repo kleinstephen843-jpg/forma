@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 (improver) — KK5 persona 95
+- Persona 95 (child taps every button on Home): 0 real problems, guard `tests/persona95.mjs`. No app code changed, sw v311 unchanged, no worker change. WebKit reinstalled to /tmp/pwb; Chromium and WebKit both PASS. Next: KK6 P7 re-score is due after persona 95, then persona 96. Owner items: none.
+
 ## Run — 2026-12-09 (improver) — KK5 persona 86, b3 re-check
 - Re-ran the open QA row `tests/b3.mjs`: passes (Chromium and WebKit), row closed in QA.md. Persona 86 (Safari Back/Forward): 0 real problems, guard `tests/persona86.mjs`. Wrote personas 86-90. No app code changed, sw v311 unchanged, no worker change.
 - Verified: persona86 + b3 Chromium PASS; WebKit persona86 + b3 ALL PASS (WebKit reinstalled to /tmp/pwb). Then persona 88 (Privacy/About/Erase sheets at 200% text, 320 px): 0 real problems, `tests/persona88.mjs`, Chromium + WebKit ALL PASS. Next: persona 87, then 89. Owner items: none.
