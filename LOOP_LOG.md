@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-09 12:35 UTC (improver) — KK5 persona 73 (switches program on day 3)
+- One real problem fixed: each program switch (A, B, back to A) saved a fresh copy of every week-1 workout, so My workouts filled with same-named "Plan: Steady A" entries. New `planRoutines` in `js/programs.js` reuses a saved plan workout that is identical (same name, moves, amounts); used by Programs and Get your 4-week plan. Nothing is ever removed; her own workouts and history untouched; scheduled days still point at real routines.
+- Verified: persona73 (fails without the fix: 4 -> 7 -> 10 routines), persona12, persona4, kk7, size, smoke Chromium PASS; WebKit persona73, persona12, persona4 ALL PASS. No screen change to look at (data only). sw.js v306. No worker change.
+- Next: persona 74 (shared recipe link on a phone with her own data). Owner items: none.
+
 ## Run — 2026-12-09 12:10 UTC (improver) — KK5 persona 72 (phone full while saving a progress photo)
 - One real bug fixed: when the phone is full the photo write ends with an IndexedDB abort, not an error, and `js/photos.js` only listened for errors, so the sheet stayed on "Saving…" with no message. Added the abort listener; the existing kind message ("Couldn't save that photo. Your phone may be low on space…") now shows and Save photo comes back. Test fails without the fix. Photo data shape untouched.
 - Verified: persona72, photosfail, smoke Chromium PASS; WebKit persona72 + photosfail ALL PASS. Looked at the 390-wide screenshot: red message readable, button back. sw.js v305. size.mjs shell budget 875 -> 880 KB. No worker change.

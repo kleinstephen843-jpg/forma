@@ -5,6 +5,7 @@ import { store, uid } from '../store.js';
 import { Icon, Sheet, toast, confetti, Confirm } from '../ui.js';
 import { DOW } from '../calc.js';
 import { EXERCISES } from '../data/exercises.js';
+import { planRoutines } from '../programs.js';
 import { PROGRAMS, orderedPrograms, buildLibraryProgram, programMinutes } from '../library.js';
 
 const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
@@ -21,11 +22,7 @@ export function ProgramsSheet({ onClose }) {
   function add() {
     store.update((st) => {
       st.plan = { ...prog, startedAt: Date.now() };
-      const mk = prog.weeks[0].workouts.map((w) => ({
-        id: uid(), name: `Plan: ${w.name}`, note: 'From your 4-week plan',
-        exercises: w.exercises.map((x) => ({ uid: uid(), ...x })), createdAt: Date.now(), updatedAt: Date.now(),
-      }));
-      st.routines = [...st.routines, ...mk];
+      const mk = planRoutines(st, prog.weeks[0].workouts, uid);
       const weekly = { ...st.schedule.weekly };
       (st.profile?.workoutDays || []).slice().sort().forEach((d, i) => { if (mk[i]) weekly[d] = mk[i].id; });
       st.schedule = { ...st.schedule, weekly };

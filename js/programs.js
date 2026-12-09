@@ -99,3 +99,19 @@ export function buildProgram(profile = {}) {
   }));
   return { version: 1, level, daysPerWeek: days, minutes: Number(profile.minutes) || 30, focus: profile.focus || '', weeks };
 }
+
+/** Routines for week 1 of a plan being started. If an earlier plan already saved the very same workout (same name, same moves and amounts),
+ *  that one is reused, so switching plans back and forth never piles up copies in My workouts. Nothing is ever removed. */
+export function planRoutines(st, workouts, uid) {
+  const key = (name, ex) => name + '|' + JSON.stringify(ex.map(({ uid: _u, ...x }) => x));
+  const made = [];
+  const mk = workouts.map((w) => {
+    const k = key(`Plan: ${w.name}`, w.exercises);
+    const old = st.routines.find((r) => r.note === 'From your 4-week plan' && key(r.name, r.exercises || []) === k) || made.find((r) => key(r.name, r.exercises) === k);
+    if (old) return old;
+    const r = { id: uid(), name: `Plan: ${w.name}`, note: 'From your 4-week plan', exercises: w.exercises.map((x) => ({ uid: uid(), ...x })), createdAt: Date.now(), updatedAt: Date.now() };
+    made.push(r); return r;
+  });
+  st.routines = [...st.routines, ...made];
+  return mk;
+}

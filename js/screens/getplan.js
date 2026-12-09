@@ -5,7 +5,7 @@ import { store, uid } from '../store.js';
 import { Icon, Sheet, toast, confetti } from '../ui.js';
 import { DOW } from '../calc.js';
 import { EXERCISES } from '../data/exercises.js';
-import { buildProgram } from '../programs.js';
+import { buildProgram, planRoutines } from '../programs.js';
 import { FOCUS, TROUBLE, MINUTES } from './onboarding.js';
 
 const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
@@ -31,11 +31,7 @@ export function PlanSheet({ onClose }) {
     store.update((s) => {
       s.profile = { ...s.profile, focus: profile.focus, trouble: profile.trouble, minutes: profile.minutes };
       s.plan = { ...program, startedAt: Date.now() };
-      const mk = program.weeks[0].workouts.map((w) => ({
-        id: uid(), name: `Plan: ${w.name}`, note: 'From your 4-week plan',
-        exercises: w.exercises.map((x) => ({ uid: uid(), ...x })), createdAt: Date.now(), updatedAt: Date.now(),
-      }));
-      s.routines = [...s.routines, ...mk];
+      const mk = planRoutines(s, program.weeks[0].workouts, uid);
       // Put the plan on her workout days (or, if she said no, only on days with nothing scheduled).
       // Routines themselves are never changed or removed.
       const weekly = { ...s.schedule.weekly };
