@@ -1757,3 +1757,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-09 (UTC ~10:00, improver) — KK5 persona 69 (week card in dark mode)
 - Looked at My week in dark mode at 390 wide: the card is its own light picture, readable, no weight/food/photos on it, Share button clear. Found nothing real (the confetti in the screenshot is the new-badge celebration from the test data). Personas 66, 68, 70 are still to walk next run. No code change. Owner items: none.
+
+## Run — 2026-12-09 10:50 UTC (improver) — KK5 persona 66 (ounces / grams)
+- One real problem fixed: servings moved in quarter steps only, so 85 g of a "100 g" serving (or 5 oz of a 4 oz one) could not be entered exactly. Servings that start with a number and g / oz / ml / cup now show "Or type how much you ate"; it sets the serving count (6 oz of "4 oz" = 1.5). Plain servings ("1 egg") unchanged.
+- Verified: persona66 + size + fast set Chromium PASS; WebKit persona66 + persona60 ALL PASS (installed WebKit to /tmp/pwb first). Looked at the 390-wide screenshot. sw.js v303. No worker change.
+- Next: persona 68 (flaky signal during Ask), then 70. Owner items: none.

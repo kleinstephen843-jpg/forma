@@ -396,3 +396,4 @@ All 71 exercises read line by line: the one-line description, the steps, the tip
 - 2026-12-09 UTC (Lane A, KK5 persona 60: voice dictation): 1 real problem, fixed: dictated sentences found nothing in Add food. Each food in the sentence is now looked up. `tests/persona60.mjs`, Chromium + WebKit.
 
 - 2026-12-09 persona 64 (Lane A, low): heading levels skip on Home (h1, h3, h3, h2...) and Nutrition (h1 then h3). Every button, field and image has a spoken name. Not fixed: no one is blocked, and changing tags risks styling; fix only if a screen reader pass finds it confusing.
+- 2026-12-09 UTC (Lane A, KK5 persona 66: label in ounces/cups): servings only stepped by 0.25 so "6 oz" of a 4 oz serving was fine but 85 g of 100 g was not. Fixed: amount box on Add food serving sheet when the serving starts with a number and g/oz/ml/cup. Not changed: servings like "1 cup" in cooked-food entries without a number+unit start. Chromium + WebKit pass (`tests/persona66.mjs`).

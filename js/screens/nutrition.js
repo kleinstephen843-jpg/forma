@@ -11,7 +11,7 @@ import { labelToFood } from '../describe.js';
 import { lookupBarcode, startScanning, validCode, cleanCode } from '../barcode.js';
 import { isPremium, describeMeal, readLabel, freeScansNow, refreshFreeScans, onFreeScans } from '../premium.js';
 import { candidatesFor, itemsFromAnswer, MAX_TEXT } from '../describe.js';
-import { clampNum, cleanText, cleanMacros } from '../clean.js';
+import { clampNum, cleanText, cleanMacros, servingAmount } from '../clean.js';
 import { useToday } from '../today.js';
 import { Paywall } from './premiumui.js';
 import { putPhoto, getPhoto } from '../photos.js';
@@ -669,12 +669,15 @@ function LabelSheet({ onBack, onClose, onSave }) {
 
 function ServingSheet({ food, onBack, onSave, onClose }) {
   const hideN = !!useStore().settings.hideNumbers;
+  const amt = servingAmount(food.serving);
   const [qty, setQty] = useState(food.source === 'recent' && food.lastQty >= 0.25 && food.lastQty <= 20 ? food.lastQty : 1);
   const v = scaleItem(food, qty);
   return html`<${Sheet} title=${food.name} onClose=${onClose} right=${html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`}>
     <div class="card">
       <div class="row between"><div><div class="small">Serving</div><b>${food.serving}</b></div>
         <${Stepper} value=${qty} step=${0.25} min=${0.25} max=${20} onChange=${setQty} ariaLabel="servings" /></div>
+      ${amt && html`<label class="field mt12"><span>Or type how much you ate</span>
+        <${NumInput} value=${Math.round(qty * amt.n * 100) / 100} onChange=${(x) => { const q = Number(x) / amt.n; if (q >= 0.05 && q <= 20) setQty(Math.round(q * 100) / 100); }} unit=${amt.unit} ariaLabel=${'Amount eaten in ' + amt.unit} /></label>`}
       <div class="divider"></div>
       <div class="grid2" style="grid-template-columns:repeat(${hideN ? 3 : 4},1fr);text-align:center">
         ${!hideN && html`<div><div class="stat"><div class="n" style="font-size:1.375rem">${v.calories}</div><div class="l">kcal</div></div></div>`}

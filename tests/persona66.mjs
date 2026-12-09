@@ -1,0 +1,27 @@
+// KK5 persona 66: a label says "4 oz" and she ate 6 oz (or 85 g of a 100 g serving): she can type the amount instead of stepping in quarters.
+import { chromium, serve, richSeed, openApp, data } from './lib/seed.mjs';
+import { servingAmount } from '../js/clean.js';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+ok(JSON.stringify(servingAmount('4 oz (113 g)')) === '{"n":4,"unit":"oz"}', 'reads 4 oz');
+ok(servingAmount('100 g').unit === 'g' && servingAmount('250 ml').n === 250, 'reads g and ml');
+ok(servingAmount('1 egg') === null && servingAmount('1 slice') === null && servingAmount('') === null, 'plain servings have no amount box');
+const srv = await serve(5466); const b = await chromium.launch(); const errs = [];
+const seed = richSeed(); seed.diary = {};
+const p = await openApp(b, 5466, seed, { errs });
+await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(500);
+await p.getByRole('button', { name: /^Add food to Breakfast/ }).tap(); await p.waitForTimeout(500);
+await p.getByLabel('Search foods').fill('chicken breast, grilled'); await p.waitForTimeout(500);
+await p.getByText('Chicken breast, grilled').first().tap(); await p.waitForTimeout(400);
+const box = p.getByLabel('Amount eaten in oz');
+ok(await box.count() === 1, 'amount box shows for "4 oz"');
+const k1 = await p.evaluate(() => document.body.innerText.match(/(\d+)\s*\n?\s*kcal/)?.[1]);
+await box.fill('6'); await p.waitForTimeout(300);
+const qv = await p.getByRole('textbox', { name: 'servings' }).inputValue();
+ok(qv === '1.5', 'six ounces is 1.5 servings: ' + qv);
+await p.screenshot({ path: '/tmp/s/p66.png' });
+await p.getByRole('button', { name: /Add to diary/ }).tap(); await p.waitForTimeout(500);
+const d = await data(p); const it = Object.values(d.diary).flatMap((x) => Object.values(x.meals || x).flat()).find((i) => i && i.name && /Chicken breast/.test(i.name));
+ok(it && it.qty === 1.5, 'logged 1.5 servings: ' + (it && it.qty));
+ok(it && Math.abs(it.calories - Math.round(it.base.calories * 1.5)) <= 1, 'calories scale with it');
+ok(errs.length === 0, 'no console errors ' + errs.join('|'));
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'persona66 ok'); process.exit(bad ? 1 : 0);

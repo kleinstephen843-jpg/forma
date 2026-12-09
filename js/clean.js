@@ -16,3 +16,11 @@ export function cleanText(s, max = 80, fallback = '') {
 export function cleanMacros(f) {
   return { calories: Math.round(clampNum(f.calories, 0, 5000, 0)), protein: clampNum(f.protein, 0, 500), carbs: clampNum(f.carbs, 0, 1000), fat: clampNum(f.fat, 0, 500) };
 }
+
+// "4 oz (113 g)" -> { n: 4, unit: 'oz' }; "100 g" -> { n: 100, unit: 'g' }. Only plain weights and volumes (a serving she may weigh on a scale).
+export function servingAmount(serving) {
+  const m = /^\s*(\d+(?:\.\d+)?)\s*(g|grams?|oz|ml|fl oz|cups?)\b/i.exec(String(serving || ''));
+  if (!m || !(Number(m[1]) > 0)) return null;
+  const u = m[2].toLowerCase();
+  return { n: Number(m[1]), unit: /^gram/.test(u) ? 'g' : u === 'cups' ? 'cup' : u };
+}
