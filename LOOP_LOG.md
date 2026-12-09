@@ -1836,3 +1836,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-09 (improver) — KK5 persona 89
 - Persona 89 (Start workout then Back, five times): 0 real problems, guard `tests/persona89.mjs`. No app code changed, sw v311 unchanged, no worker change.
 - Verified: Chromium PASS; WebKit ALL PASS. Next: persona 90 (Spanish phone language), then KK6 P7 after it. Owner items: none.
+
+## Run — 2026-12-09 (improver) — KK5 persona 90 + KK6 P7
+- Persona 90 (Spanish phone language): 0 real problems, guard `tests/persona90.mjs`. No app code changed, sw v311 unchanged, no worker change.
+- KK6 P7 (honest, still no real stranger, no Mac, no live AI reading by me): 1 Mom would miss it **8**; 2 Premium worth $8 **7.5**; 3 Reliability **8**; 4 Looks **8**; 5 First two minutes **9**. Unchanged: personas 86-90 gave one real fix (heading words splitting at 320 px, persona 85) and four clean walks. Wrote personas 91-95 in ROADMAP.md.
+- Verified: Chromium PASS; WebKit ALL PASS. Next: persona 91. Owner items: none.
