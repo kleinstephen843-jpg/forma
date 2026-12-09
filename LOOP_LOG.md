@@ -1845,3 +1845,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-09 (improver) — KK5 persona 91
 - Persona 91 (nine time zones, breakfast the morning after): 0 real problems, guard `tests/persona91.mjs`. Local day is used everywhere. No app code changed, sw v311 unchanged, no worker change.
 - Verified: Chromium PASS; WebKit ALL PASS; looked at the screenshot. Next: persona 92 (phone turned sideways mid-workout). Owner items: none.
+
+## Run — 2026-12-09 (improver) — KK5 persona 92
+- Persona 92 (turn sideways mid-workout and with Add food open): 0 real problems, guard `tests/persona92.mjs`. No app code changed, sw v311 unchanged, no worker change.
+- Verified: Chromium PASS; WebKit ALL PASS; looked at the landscape screenshot. Next: persona 93 (Share my week, share sheet cancelled). Owner items: none.
