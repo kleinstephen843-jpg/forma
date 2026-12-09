@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+
+## Run — 2026-12-09 (improver) — LL2 full WebKit list
+- Ran all 277 tests/*.mjs (offline, swupdate skipped by design) in WebKit in 4 parallel batches. 9 failed first time: `a2`, `lb4`, `lb4player` passed alone (load flakes, not fixed); `b8` and `linkspeed` use a Chromium-only CDP session (`newCDPSession`), they pass in Chromium, so not a WebKit difference; `lunches`, `dinners`, `mealart`, `mealplan` fail on the LB12 batch 6 recipe counts (Lane B, already in QA.md). No app code changed, sw v311 unchanged, no worker change. LL2 checked. Owner items: none.
+
 ## Run — 2026-12-09 (improver) — KK5 persona 95
 - Persona 95 (child taps every button on Home): 0 real problems, guard `tests/persona95.mjs`. No app code changed, sw v311 unchanged, no worker change. WebKit reinstalled to /tmp/pwb; Chromium and WebKit both PASS. Next: KK6 P7 re-score is due after persona 95, then persona 96. Owner items: none.
 
