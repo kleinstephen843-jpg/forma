@@ -23,7 +23,7 @@ For the owner. Nothing here is live. Use it when you launch. All claims must sta
 3. "I hated counting calories, so I took a photo instead." Scan, then edit.
 4. "Three things I do instead of a gym." Sit-to-stand, band row, wall push-up.
 5. "My knees complain, so I picked easier versions." Show an easier version.
-6. "Rest days don't break my streak." Show the rest-days card.
+6. "Rest days never break my weeks in a row." Show the rest-days card. (Not "my streak": the daily streak does restart if a day is missed.)
 7. "What protein looks like in my day." Three simple meals.
 8. "The 10 minute workout for days I can't." One short routine.
 9. "My week, lit up." The share card.
@@ -41,11 +41,11 @@ Each one follows the honesty rules (no income, weight-loss or health guarantees)
 3. **Meals without the math.** Scan a meal for an estimate you can edit.
 4. **A 4-week start made for you.** Answer a few questions, get a plan.
 5. **Strength training, kindly.** Easier versions on every move.
-6. **No shame, no countdown.** Rest days never break your streak.
+6. **No shame, no countdown.** Rest days never break your weeks in a row.
 7. **Your progress stays on your phone.** Private by default.
 8. **Ten minutes still counts.** Short workouts for busy days.
 9. **Protein, simply.** Easy ideas and a goal you can actually hit.
-10. **Free to start, honest if you upgrade.** You see the price and trial end before you pay.
+10. **Free to start, honest if you upgrade.** You see the price before you pay.
 
 ## 4. Test plan ($20-50/day)
 - Budget: $20-50/day for 7 days per angle, one angle at a time. Total cap set by the owner before starting.
@@ -64,3 +64,14 @@ Send each creator their own link so you know what works. The app remembers the f
 | Paid test A | `https://kleinstephen843-jpg.github.io/forma/welcome.html?utm_source=meta&utm_medium=paid&utm_campaign=hookA` |
 
 Swap in the real domain at launch. Tags allow letters, numbers, `-` and `_` only.
+
+## 6. First message to a creator (copy, fill the brackets, send it yourself)
+> Hi [name], I liked your video about [one real thing from it]. I make Kindstart, a calm fitness and food app for people just starting out: gentle workouts with an easier version of every move, and simple meals. Would you try it for a week and, only if you like it, make one honest 20 to 45 second video? I pay $[amount] per video, and you would mark it as an ad. If it isn't for you, no hard feelings, and I'd love to hear why.
+
+Before sending: the app must be open to the public, their link must work (section 5), and `INFLUENCER_AGREEMENT.md` must have its blanks filled. Never ask for a positive opinion, only an honest one.
+
+| Creator | Link tag | Paid | Visits | Trials | Paying members |
+|---|---|---|---|---|---|
+| | creator1 | | | | |
+| | creator2 | | | | |
+| | creator3 | | | | |

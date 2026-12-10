@@ -44,7 +44,7 @@ If anything looks wrong, set `PURCHASES_ENABLED` to `false` in Cloudflare (insta
 ## G. Launch-day wiring (the growth pages; do after section E passes)
 Order matters. Do these in this order and test between steps.
 1. **Worker first.** Redeploy the Cloudflare Worker with any pending [REDEPLOY] items (free-scan allowance, `/event`, `/remind`), then check `/status` answers. The app tolerates an older worker, so the worker always goes before the app.
-2. **Cache the pages.** In `sw.js` add `./welcome.html` and `./guides/index.html` plus each file in `guides/` to `SHELL`, and bump `VERSION`. Keep `tests/size.mjs` passing (raise its limits only on purpose).
+2. **Nothing to do for offline.** (Changed 2026-12-10.) Do NOT add `welcome.html` or `guides/` to `SHELL`: the service worker already saves any page of this site a person visits, ten more files would break the 110-file limit, and everyone would download about 70 KB of pages most never open.
 3. **Link them.** Link `welcome.html` from the place you send new visitors (your ads, bio links, creator kit). Inside the app, add at most one quiet "Learn more" link in Profile pointing to `guides/index.html`. No sales prompts inside the app.
 4. **Open purchases** (section D), then run `tests/run-all.sh`. Everything must say ALL PASS.
 5. **Look on a phone.** Open the live site on your iPhone: welcome page, one guide, install to home screen, offline once.

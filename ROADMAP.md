@@ -305,7 +305,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 - [x] (done 2026-12-03, sw v73) Item 5: a gentle in-app "reminders" explainer on Profile that shows what iPhone needs (add to Home Screen, allow calendar alerts) in 3 plain steps; no sales copy.
 - [x] (done 2026-12-03, sw v70) Item 6: stop duplicating the strongest-lift row (it now shows in both "Since you started" and "Look how far you've come"); show the stronger list only once.
 - [x] (done 2026-12-03, sw v74) Item 8: add 'recently logged' foods to the top of Add food search so repeat meals take 2 taps; test it.
-- [ ] Item 9/10: when launch nears, wire welcome.html and guides/ into sw.js SHELL and re-run tests (launch prep, keep unlinked until then).
+- [x] (closed 2026-12-10 by the owner's side, not needed: `sw.js` already saves any same-site page a person visits; adding the 10 pages would take SHELL from 102 to 112 files, over the 110 limit. `server/GO_LIVE.md` G2 says so. Linking the pages is still launch day, G3) Item 9/10: when launch nears, wire welcome.html and guides/ into sw.js SHELL and re-run tests (launch prep, keep unlinked until then).
 
 ## Phase 12: From the third rescore (2026-12-03)
 - [x] (done 2026-12-03: added gap cases to tests/streaks.mjs and tests/recap.mjs, plain node tests; no app change needed, both pass) Item 5: add a Playwright test that fakes a week of app use (days with and without logs) and checks the streak forgives one missed day and the weekly recap reads kindly with a gap in it.
