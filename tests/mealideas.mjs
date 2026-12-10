@@ -2,7 +2,7 @@ import { loadIdeas, buildMealIdeas, ideasFor, mealTotals, SLOTS, FILTERS, HIDDEN
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 await loadIdeas(); const all = buildMealIdeas(FOODS);
-ok(all.length === 182, 'all 182 ideas resolve, got ' + all.length);
+ok(all.length === 190, 'all 190 ideas resolve, got ' + all.length);
 ok(new Set(all.map((m) => m.id)).size === all.length, 'unique ids');
 for (const [slot] of SLOTS) ok(ideasFor(all, slot).length >= 4, 'enough ' + slot);
 for (const m of all) {
@@ -32,7 +32,7 @@ for (const m of all) {
   if (m.tags.includes('veg')) ok(!/chicken|turkey|beef|pork|tuna|salmon|cod|shrimp|sausage|deli/i.test(m.items.map((i) => i.name).join(' ')), m.id + ' vegetarian has no meat or fish');
   if (m.tags.includes('nocook')) ok(!m.tags.includes('onepan'), m.id + ' no-cook is not one-pan');
 }
-ok(filterIdeas(all, { slot: 'breakfast' }).length === 34, '34 breakfasts (R9, LB12 batches 1 and 3)');
+ok(filterIdeas(all, { slot: 'breakfast' }).length === 42, '42 breakfasts (R9, LB12 batches 1, 3 and 8)');
 ok(filterIdeas(all, { slot: 'lunch' }).length === 62, '62 lunches (R5, R8, R9, R10, R13, R14, R15, R16, LB12 batches 5, 6 and 7)');
 ok(filterIdeas(all, { slot: 'dinner' }).length === 56, '56 dinners (R6, R8, R9, R10, R13, R14, R15, R16, LB12 batches 5 and 6)');
 ok(filterIdeas(all, { slot: 'snacks' }).length === 30, '30 snacks (R7, LB12 batches 2 and 4)');
