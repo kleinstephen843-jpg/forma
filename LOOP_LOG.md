@@ -1869,3 +1869,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - Ran the full suite in 12 slices: 274 of 279 tests passed. No app code changed (no sw bump).
 - Failures: lunches, dinners, mealart, mealplan (Lane B: new l51-l54/d53-d56 recipes; expected counts and pictures out of date) logged in QA.md for Lane B. persona23 failed once under load, passes alone (flake, not fixed).
 - Next run: LL2 (WebKit list). Owner items: none.
+
+## Run — 2026-12-10 (improver) — LL3 daily full suite
+- Ran all 12 slices (`run-all.sh N/12`). 11 slices ALL PASS; slice 4 had one failure, `tests/persona23.mjs` (13/26), which passes alone in Chromium (load flake, not fixed). No Lane B failures this time (LB12 count tests were updated by Lane B). No app code changed, sw v311 unchanged, no worker change. Owner items: none.
