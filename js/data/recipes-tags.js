@@ -35,6 +35,7 @@ export const TAGS = {
   s7: 'quick nocook veg', s8: 'quick nocook', s9: 'quick nocook fish', s10: 'veg onepan df vegan', s11: 'quick nocook veg', s12: 'quick nocook veg', s13: 'quick nocook veg', s14: 'quick veg onepan',
   s15: 'nocook veg', s16: 'veg onepan df', s17: 'quick nocook veg', s18: 'quick nocook veg', s19: 'quick nocook', s20: 'quick nocook veg', s21: 'veg onepan', s22: 'quick veg',
   s23: 'quick nocook veg', s24: 'quick nocook fish', s25: 'quick nocook veg', s26: 'quick nocook veg', s27: 'quick veg onepan', s28: 'quick nocook veg', s29: 'quick nocook df', s30: 'veg onepan',
+  s31: 'quick nocook veg', s32: 'quick veg onepan', s33: 'fish', s34: 'quick nocook', s35: 'quick nocook veg', s36: 'quick veg', s37: 'nocook df fish', s38: 'quick nocook veg',
 };
 
 // R12: recipe times, so a card can say "How to make it · 15 min" before the recipe text loads. A meal has a recipe exactly when it has a time here (tests/recipelazy.mjs).
@@ -62,4 +63,5 @@ export const RECIPE_TIME = {
   b35: '5 min, no cooking', b36: '5 min, no cooking', b37: '3 min, no cooking', b38: '5 min, no cooking', b39: '12 min', b40: '15 min', b41: '20 min', b42: '12 min',
   s15: '15 min, no cooking (makes 12)', s16: '15 min (5 with a ready-boiled egg)', s17: '5 min, no cooking', s18: '3 min, no cooking', s19: '5 min, no cooking', s20: '2 min, no cooking', s21: '25 min', s22: '5 min',
   s23: '5 min, no cooking (ready in 2 hours)', s24: '10 min, no cooking', s25: '5 min, no cooking', s26: '10 min, no cooking', s27: '5 min', s28: '5 min, no cooking', s29: '5 min, no cooking', s30: '15 min',
+  s31: '5 min, no cooking', s32: '10 min', s33: '12 min', s34: '10 min, no cooking', s35: '5 min, no cooking', s36: '5 min', s37: '15 min, no cooking', s38: '10 min, no cooking',
 };

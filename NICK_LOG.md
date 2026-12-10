@@ -2,6 +2,38 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-10 17:38 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one)
+- **Finished and pushed: 8 new snacks, and all four screen sweeps re-run.** The app is at forma-v315 and now has 198 meal ideas (42 breakfasts, 62 lunches, 56 dinners, 38 snacks).
+- **The promised first job found something.** Last run I promised to run `tests/a11y.mjs` and `tests/mealplan.mjs` three times each in WebKit (the iPhone engine) before changing anything. `a11y` passed all three times. `mealplan` went pass, FAIL, pass. So the meal planner test really does fail now and then in the iPhone engine, and I was wrong to close it as "not reproduced" last run. It is open again in `QA.md` as WK5. It passes in Chromium every time, and nobody has reported a problem on a real iPhone, so I cannot yet say whether this is the test tool or a real slow start after a reload.
+- **A mistake of mine in that check:** the failed round's error text was written over by the next round before I read it, so this run adds no new detail on where it fails. Next run copies each round's output away first.
+- **Fast check:** **FAST PASS**, zero console errors, with everything in place: the standing tests plus 13 named ones (snacks4, snacks3, snacks2, snacks, mealsearch, budget, dietstyle, mealart, the three screen sweeps, a11y, mealplan). One slip on the way: my first try at this run failed at once on every browser test because my own script pointed the tests at the wrong browser folder; nothing was wrong in the app, and the repeat with the right setting is the FAST PASS above.
+- **WebKit (the iPhone engine) on this batch: WEBKIT ALL PASS** for the 8 files it touches: snacks4, snacks3, snacks2, snacks, mealsearch and the three screen sweeps (lb9, lb9rows, lb9sheets).
+- **Next run:** first, loop the meal planner test in WebKit until it fails, keep the output, and find out whether it is the test or the app (WK5). Then sweeps again and another batch in `js/data/recipes-pan.js` (98 of 150 KB used). Theme idea: slow cooker dinners.
+- **Needs a human:** nothing from Nick. For the owner: if you have an iPhone handy, plan two meals in Nutrition, close the app fully, open it again and tap Nutrition. If the planner card shows "2 meals planned" straight away, WK5 is very likely only the test tool. The owner's session may also want to glance at the 8 new videos (notes below).
+
+## 2026-12-10 17:38 UTC start - LB12: checks re-run, then 8 more snacks (s31-s38)
+- **Checks re-run first:** `tests/lb9.mjs`, `tests/lb9rows.mjs`, `tests/lb9sheets.mjs`, `tests/a11y.mjs` and `tests/mealplan.mjs` with the whole fast run: FAST PASS. (Honest note, same as last run: I wrote the new snack data while the last three of those were still running. The same sweeps were run again at the end with everything in place.)
+- **Why snacks:** it was the smallest group (30), and it had no shake, no warm cheesy snack and only one fish snack that is not tuna on cucumber.
+- **The 8 new snacks**, each for 1 person, 154 to 318 calories and 17 to 30 g protein:
+  - Strawberry cheesecake yogurt cup (5 min, no cooking, vegetarian)
+  - Cheese quesadilla wedges with salsa (10 min, one pan, vegetarian)
+  - English muffin tuna melt (12 min, under the broiler)
+  - Chicken salad lettuce cups (10 min, no cooking; ready-cooked chicken, Greek yogurt in place of mayonnaise)
+  - Chocolate peanut butter protein shake (5 min, no cooking, vegetarian)
+  - Cottage cheese toast with tomatoes (5 min, vegetarian)
+  - Shrimp cocktail (15 min, no cooking, no dairy; shrimp bought already cooked)
+  - Yogurt ranch dip with veggies and pita (10 min, no cooking, vegetarian)
+- **Honest numbers.** Built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card (checked one by one against the serving sizes).
+- **Every recipe has:** exact amounts, two "Before you start" lines, one action per step, how to tell it is done (for the cooked ones), a tip, two common mistakes with the fix, three swaps, and how to keep it.
+- **Safety lines:** the tuna melt says to stay by the broiler, use oven mitts, wash hands after the tuna, and that the open tuna keeps 2 days in the fridge. The chicken salad uses ready-cooked chicken, says to wash hands and not to leave it out for more than 2 hours. The shrimp must say "cooked" on the label, are thawed in cold water only, eaten the same day, never left out more than 2 hours and never frozen again. No health or weight claims.
+- **Videos:** one real YouTube video per snack, found by searching youtube.com, each id answered live by YouTube's own oEmbed address today (Kevin Is Cooking, Melanie Cooks, Betty's Kitchen, CzechFlash, Just Joy "Being The Ballards", Molly Thompson, The Stay At Home Chef, Sanford fit Kids). All eight first picks answered. Lengths could not be confirmed, so no minutes are shown. I could not watch them. Things the owner's session may want to glance at: the cheesecake cups video is a no-bake dessert and likely uses whipped cream cheese and sugar, not yogurt; the quesadilla video may use butter or oil in the pan, where mine is dry; the tuna melt video likely uses mayonnaise; the chicken salad video may serve it on bread, not in lettuce; the shake video may use plain milk and cocoa or a different powder; the cottage cheese toast video may show other toppings; the shrimp video likely cooks raw shrimp, where mine starts from cooked; the ranch dip channel is a children's health program, so its tone may be aimed at kids.
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** `js/data/recipes-pan.js` (now 98 of 150 KB), after the breakfasts. No new file. Ideas in `js/data/recipes-ideas.js` (47 of 150 KB), tags and times in `js/data/recipes-tags.js` (8.8 of 15 KB).
+- **Small things to know:** six carry "10 minutes"; five carry "No cooking"; one carries "One pan"; five are vegetarian; the shrimp is the only dairy-free one. The tuna melt and the shrimp carry the hidden fish tag. None has the "Budget" tag.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-pan.js`, `js/data/recipes-ideas.js`, `js/data/recipes-tags.js`, `sw.js` (VERSION forma-v315), `tests/snacks4.mjs` (new, port 5658), count updates in `tests/snacks.mjs`, `tests/snacks2.mjs`, `tests/snacks3.mjs`, `tests/mealideas.mjs`, `README.md`, `FEATURES.md` (190 becomes 198), `ROADMAP.md` (one line added to LB12), `QA.md` (WK5 opened).
+- **Checked:** the snack cards and the tuna melt recipe looked at in light mode, dark mode and 160% text at iPhone size.
+
 ## 2026-12-10 05:38 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one)
 - **Finished and pushed: 8 new breakfasts, and all four screen sweeps re-run.** The app is at forma-v314 and now has 190 meal ideas (42 breakfasts, 62 lunches, 56 dinners, 30 snacks).
 - **The open item from last run (WK4) is closed.** `tests/mealplan.mjs`, which failed twice in WebKit (the iPhone engine) last run, passes there today, twice (once alone, once inside the list of 12). I changed nothing in the app or the test to get that. My honest reading: it was a slow moment on last run's machine, not a fault in the app. If it fails again in a later run I will dig into it instead of closing it a second time.

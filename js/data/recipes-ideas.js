@@ -191,4 +191,12 @@ export const IDEAS = [
   ['s28', 'snacks', 'Pear with cottage cheese and walnuts', 'Sweet, creamy and crunchy in one dish.',[['Pear', 1],['Cottage cheese, low-fat', 1],['Walnuts', 0.25],['Honey', 0.33]]],
   ['s29', 'snacks', 'Turkey and avocado rice cakes', 'Crunchy rice cakes with creamy avocado and turkey.',[['Rice cakes, plain', 1],['Avocado', 0.5],['Deli turkey', 1]]],
   ['s30', 'snacks', 'Mini pita pizza', 'A crisp little pizza from the oven in fifteen minutes.',[['Pita bread, whole wheat', 1],['Marinara / pasta sauce', 0.5],['Mozzarella, shredded', 1]]],
+  ['s31', 'snacks', 'Strawberry cheesecake yogurt cup', 'Tastes like dessert, with a graham cracker crunch on top.',[['Greek yogurt, plain nonfat', 1],['Cream cheese, light', 1],['Strawberries', 0.5],['Graham crackers', 0.5],['Honey', 0.33]]],
+  ['s32', 'snacks', 'Cheese quesadilla wedges with salsa', 'A crisp tortilla with melted cheese inside, cut into wedges for dipping.',[['Tortilla, flour (8")', 1],['Mozzarella, shredded', 2],['Salsa', 1]]],
+  ['s33', 'snacks', 'English muffin tuna melt', 'Warm tuna and melted cheddar on a toasted English muffin.',[['Tuna, canned in water', 0.5],['English muffin, whole wheat', 1],['Cheddar cheese', 1],['Greek yogurt, plain nonfat', 0.25]]],
+  ['s34', 'snacks', 'Chicken salad lettuce cups', 'Creamy chicken salad with grapes and celery, scooped into crisp lettuce leaves.',[['Chicken breast, rotisserie, no skin', 0.75],['Greek yogurt, plain nonfat', 0.25],['Celery', 0.5],['Grapes', 0.25],['Lettuce, romaine', 0.5]]],
+  ['s35', 'snacks', 'Chocolate peanut butter protein shake', 'Thick, cold and chocolatey, from the blender in five minutes.',[['Chocolate milk, low-fat', 1],['Protein powder, whey', 0.5],['Peanut butter', 0.25]]],
+  ['s36', 'snacks', 'Cottage cheese toast with tomatoes', 'Creamy cottage cheese and juicy tomatoes on crisp toast.',[['Toast, whole wheat', 1],['Cottage cheese, low-fat', 1],['Cherry tomatoes', 0.5],['Olive oil', 0.33]]],
+  ['s37', 'snacks', 'Shrimp cocktail', 'Cold shrimp with a quick tangy sauce for dipping.',[['Shrimp, cooked', 1],['Ketchup', 2],['Lemon juice', 0.25]]],
+  ['s38', 'snacks', 'Yogurt ranch dip with veggies and pita', 'A cool, creamy dip with crunchy vegetables and soft pita.',[['Greek yogurt, plain nonfat', 1],['Carrots', 0.5],['Bell pepper, raw', 0.5],['Cucumber', 0.5],['Pita bread, whole wheat', 0.5]]],
 ];
