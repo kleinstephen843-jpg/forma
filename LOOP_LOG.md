@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-10 (improver) — daily full suite
+- Full suite in 12 slices: 304 of 306 passed first time. `persona23` failed under load, passes alone (flake, not fixed). `premiummentions` was a real test bug: its "go pro" pattern matched "Green mango protein smoothie" (new Lane B recipe b36); now `\bgo pro\b`. Test-only change, no app code, sw unchanged, no worker change. Verified in Chromium and WebKit. Owner items: none.
+
+
 
 ## Run — 2026-12-09 (improver) — LL2 full WebKit list
 - Ran all 277 tests/*.mjs (offline, swupdate skipped by design) in WebKit in 4 parallel batches. 9 failed first time: `a2`, `lb4`, `lb4player` passed alone (load flakes, not fixed); `b8` and `linkspeed` use a Chromium-only CDP session (`newCDPSession`), they pass in Chromium, so not a WebKit difference; `lunches`, `dinners`, `mealart`, `mealplan` fail on the LB12 batch 6 recipe counts (Lane B, already in QA.md). No app code changed, sw v311 unchanged, no worker change. LL2 checked. Owner items: none.

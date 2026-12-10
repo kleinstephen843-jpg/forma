@@ -4,7 +4,7 @@ import { chromium, serve, richSeed, IOS_UA } from './lib/seed.mjs';
 const PORT = 5491, ORIGIN = `http://127.0.0.1:${PORT}`; const NOW = new Date(2026, 11, 9, 10);
 const srv = await serve(PORT); const b = await chromium.launch(); const errs = []; let bad = 0;
 const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
-const MENTION = /premium|✨|upgrade|subscribe|free month|free trial|unlock|go pro/i;
+const MENTION = /premium|✨|upgrade|subscribe|free month|free trial|unlock|\bgo pro\b/i;
 async function tour(seed, label, active = false) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: IOS_UA, serviceWorkers: 'block' });
   await ctx.clock.setFixedTime(NOW);
@@ -36,7 +36,7 @@ ok(free.filter((f) => f.where === 'scan screen').length <= 1, 'one gentle mentio
 const member = structuredClone(base); member.settings.premium = { token: 'UF1.a.b', active: true, status: 'free', checkedAt: Date.now() };
 const mem = await tour(member, 'member', true);
 // members see ✨ marks on the Premium things they own (that is a feature mark, not an upsell); they must never see a way to buy
-ok(!mem.some((f) => f.lines.some((l) => /upgrade|subscribe|free month|free trial|go pro|unlock/i.test(l))), 'a member never sees an upgrade or purchase line: ' + JSON.stringify(mem));
+ok(!mem.some((f) => f.lines.some((l) => /upgrade|subscribe|free month|free trial|\bgo pro\b|unlock/i.test(l))), 'a member never sees an upgrade or purchase line: ' + JSON.stringify(mem));
 console.log('member marks on: ' + (mem.map((f) => f.where).join(', ') || 'none')); console.log('free-user mentions found on: ' + (places.join(', ') || 'none'));
 await b.close(); srv.kill();
 ok(!errs.length, 'console errors: ' + errs.slice(0, 3).join(' | '));
