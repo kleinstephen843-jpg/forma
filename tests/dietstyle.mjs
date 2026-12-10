@@ -30,7 +30,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('#idea-df-note').count() === 1, 'a plain line says to check labels');
   if (shots) await p.screenshot({ path: `${shots}/df-chip-${tag}.png` });
   await chip.tap(); await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
-  ids = await cards(p); ok(ids.length === 54 && ids.slice(20, 24).join() === 'l21,l22,l23,l24', '4 new lunches: ' + ids.join());
+  ids = await cards(p); ok(ids.length === 62 && ids.slice(20, 24).join() === 'l21,l22,l23,l24', '4 new lunches: ' + ids.join());
   await p.locator('#idea-search').fill('peanut noodles'); await p.waitForTimeout(200);
   await p.getByRole('button', { name: 'How to make Peanut noodles with edamame' }).tap(); await p.waitForTimeout(300);
   const vid = await p.locator('#recipe-video').innerText();

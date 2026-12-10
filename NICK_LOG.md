@@ -2,6 +2,38 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-09 23:38 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one)
+- **Finished and pushed: 8 new lunchbox lunches, four older tests repaired, and all four screen sweeps re-run.** The app is at forma-v313 and now has 182 meal ideas (34 breakfasts, 62 lunches, 56 dinners, 30 snacks).
+- **A miss of mine, now fixed:** my last two batches (skillet and sheet-pan) left four older tests failing, because those tests hold a plain count of lunches and dinners that I did not update. The owner's job caught it in its full run and wrote it in `QA.md`. Nothing was wrong in the app. The four tests pass again, and they are now part of what I run with every batch.
+- **Fast check: every test passed except one, which I then fixed.** The full fast run (the standing tests plus 25 named ones, all four sweeps included) had zero console errors and one failure: `tests/skillet.mjs` expected a search for "skillet" to find exactly 8 meals, and the new lunchbox chicken (which really does cook in a skillet) made it 9. The test now expects 9 and passes on its own. I did not have time to repeat the whole 12-minute run after that one-line fix, so there is no single FAST PASS line this run.
+- **WebKit (the iPhone engine): 12 of 13 pass, NOT all.** `tests/mealplan.mjs` fails there, twice in a row: after the test reloads the page, the Nutrition tab does not appear within 30 seconds. It passes in Chromium. This part of the test comes after the count that was already failing, so it was hidden until the count was fixed; I do not believe the new lunches cause it, but I have not proved that. It is in `QA.md` as WK4 and is the first job of the next run. The other 12 pass: lunchbox, skillet, sheetpan, lunches, dinners, mealart, mealsearch, dietstyle and the four sweeps.
+- **Next run:** sweeps again, then another batch in `js/data/recipes-pan.js` (63 of 150 KB used). Ideas for a theme: slow cooker, or more breakfasts (34 is the smallest group).
+- **Needs a human:** nothing from Nick. The owner's session may want to glance at the 8 new videos (notes below), since I can confirm they exist but cannot watch them.
+
+## 2026-12-09 23:38 UTC start - LB12: four tests repaired, checks re-run, then 8 lunchbox lunches (l55-l62)
+- **Repaired first:** `tests/lunches.mjs`, `tests/dinners.mjs`, `tests/mealart.mjs` and `tests/mealplan.mjs` each held an old count (46 lunches, 48 dinners). They now expect 62 lunches and 56 dinners. The `QA.md` row from the owner's job is marked fixed.
+- **Why lunchbox lunches:** it was a theme noted last run, and every lunch so far assumed she is at home. These eight are made to travel: each one goes in a container with a lid, says it is packed cold, and says how to keep it cold (a fridge at work, or an insulated bag with an ice pack).
+- **The 8 new lunches**, each for 1 person, 456 to 559 calories and 21 to 43 g protein:
+  - Lunchbox turkey and hummus pinwheels (10 min, no cooking)
+  - Lunchbox chicken pasta salad (20 min; only the pasta is cooked, the chicken is ready-cooked)
+  - Lunchbox egg and cheese snack box (20 min, vegetarian)
+  - Lunchbox chickpea and quinoa salad jar (10 min, no cooking, vegetarian)
+  - Lunchbox black bean and corn wrap (10 min, no cooking, vegetarian)
+  - Lunchbox tuna salad cracker box (10 min, no cooking)
+  - Lunchbox cottage cheese and berry box (5 min, no cooking, vegetarian)
+  - Lunchbox chicken, rice and broccoli (25 min, one pan, no dairy; cooked the night before and reheated at work)
+- **Honest numbers.** Built from foods already in the food list. No new foods were needed. The amounts in each recipe match the card.
+- **Every recipe has:** exact amounts, three "Before you start" lines, one action per step, a tip, two common mistakes with the fix, three swaps, and how to keep it.
+- **Safety lines:** every cold lunch says to keep it in the fridge or next to an ice pack and, away from a fridge, to eat it within 4 hours with the ice pack. The chicken one names 165°F (74°C), washing hands, knife and board with hot soapy water, getting it into the fridge within 2 hours, and reheating until steaming hot. The eggs are boiled until the yolk is firm. Hands are washed after deli turkey, cooked chicken and tuna. No health or weight claims.
+- **Videos:** one real YouTube video per lunch, found by searching youtube.com, each id answered live by YouTube's own oEmbed address today (MOMables - Laura Fuentes twice, Courtney's Sweets, Create Cook Share, How To Cook Smarter, ADELAN LJ Official, Anjali Shah, Taylor Makes). Two first picks were replaced: one did not answer, one only came back as a stored copy. Lengths could not be confirmed, so no minutes are shown. I could not watch them. Things the owner's session may want to glance at: the pinwheel video is called "Crunchy Turkey Pinwheels" and may use other fillings than hummus and spinach; the egg video shows several packed lunch ideas, not one box; the black bean wrap video may warm its filling, where mine is cold; the tuna video is a snack on crackers, not a packed box; the chicken video is a classic meal prep and may use an oven and white rice. Two video titles had "Healthy" after a "|" and only the part before it is stored, as the tests require.
+- **Every word is my own.** Nothing was copied from a site or a video.
+- **Where it lives:** `js/data/recipes-pan.js` (now 63 of 150 KB), after the sheet-pan meals. No new file. Ideas in `js/data/recipes-ideas.js` (44 of 150 KB), tags and times in `js/data/recipes-tags.js` (8 of 15 KB).
+- **Small things to know:** five carry "10 minutes" and "No cooking"; three carry "One pan"; four are vegetarian; one is dairy-free; the tuna one carries the hidden fish tag. None has the "Budget" tag. Typing "lunchbox" in the search box finds these eight plus the older turkey pinwheel snack, whose description mentions a lunchbox.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/recipes-pan.js`, `js/data/recipes-ideas.js`, `js/data/recipes-tags.js`, `sw.js` (VERSION forma-v313), `tests/lunchbox.mjs` (new, port 5656), count updates in `tests/lunches.mjs`, `tests/dinners.mjs`, `tests/mealart.mjs`, `tests/mealplan.mjs`, `tests/sheetpan.mjs`, `tests/skillet.mjs`, `tests/mealideas.mjs`, `tests/dietstyle.mjs`, `README.md`, `FEATURES.md` (174 becomes 182), `ROADMAP.md` (one line added to LB12), `QA.md` (row marked fixed).
+- **Checked:** the search results list and the chicken, rice and broccoli recipe looked at in light mode, dark mode and 160% text at iPhone size. `bash tests/run-fast.sh` with lunchbox, sheetpan, skillet, lunches, dinners, mealart, mealplan, mealsearch, budget, dietstyle, recipelazy, kk8, fiveing, airfryer, mediterranean, cooktwice, recipeview, persona39, snacks, snacks2, snacks3, lb9, lb9rows, lb9sheets and a11y: all ok except skillet (fixed afterwards, see the summary above).
+- **WebKit:** `bash tests/run-webkit.sh` on lunchbox, skillet, sheetpan, lunches, dinners, mealart, mealplan, mealsearch, dietstyle, lb9, lb9rows, a11y and lb9sheets: 12 pass, `mealplan` fails (WK4 in `QA.md`).
+
 ## 2026-12-09 17:38 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one)
 - **Finished and pushed: 8 new sheet-pan meals (4 lunches, 4 dinners), and all four screen sweeps re-run.** The app is at forma-v312 and now has 174 meal ideas (34 breakfasts, 54 lunches, 56 dinners, 30 snacks).
 - **FAST PASS**, zero console errors. **WEBKIT ALL PASS** (the new batch, the tests it touches, and all four sweeps, in the iPhone engine).

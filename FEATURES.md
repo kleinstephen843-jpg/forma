@@ -8,7 +8,7 @@ Last checked against the app: 2026-12-07 (forma-v232).
 
 ## In one paragraph
 
-Kindstart is a calm, kind fitness and food app for women who want to get stronger at their own pace. It covers the whole day in one place: gentle workouts with a cartoon showing each move, a food diary with over 1,000 foods, 174 easy meal ideas with step-by-step recipes, and progress tracking that celebrates showing up. Nothing is shamed, nothing is hidden behind small print, and everything she enters stays on her phone unless she chooses otherwise.
+Kindstart is a calm, kind fitness and food app for women who want to get stronger at their own pace. It covers the whole day in one place: gentle workouts with a cartoon showing each move, a food diary with over 1,000 foods, 182 easy meal ideas with step-by-step recipes, and progress tracking that celebrates showing up. Nothing is shamed, nothing is hidden behind small print, and everything she enters stays on her phone unless she chooses otherwise.
 
 ## Who it is for
 
@@ -83,7 +83,7 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 
 | Feature | Where | What she sees |
 |---|---|---|
-| 174 meal ideas | Nutrition, Meal ideas | "Simple meals with plenty of protein." Breakfasts, lunches, dinners and snacks. Every meal is built from foods in the food list, so the calories and protein on each card are real. |
+| 182 meal ideas | Nutrition, Meal ideas | "Simple meals with plenty of protein." Breakfasts, lunches, dinners and snacks. Every meal is built from foods in the food list, so the calories and protein on each card are real. |
 | Show only | Meal ideas | 10 minutes, No cooking, Vegetarian, One pan, Budget, Dairy-free, and Cook once, eat twice. There is a search box too. |
 | How to make it | Any meal idea | A recipe written for a beginner: exact amounts, "Before you start", one action per step, safe cooking temperatures, swaps, "Common mistakes" and "Keeping leftovers". |
 | A video for each recipe | Recipe | A chosen YouTube video of someone cooking a dish like it. |
@@ -168,7 +168,7 @@ Everything above is free and stays free. Premium adds the things that need an AI
 - Gentle strength workouts with a cartoon for every move, and an easier version of each one.
 - 79 exercises and 11 step-by-step programs, from chair-only to dumbbells.
 - A food diary with over 1,000 foods and a barcode scanner.
-- 174 easy meal ideas with beginner recipes, Cook mode and one shopping list for the week.
+- 182 easy meal ideas with beginner recipes, Cook mode and one shopping list for the week.
 - Kind progress tracking: weight, measurements, photos, personal bests and badges.
 - Large text, big buttons, light and dark, and it works offline.
 - Your data stays on your phone. No adverts.

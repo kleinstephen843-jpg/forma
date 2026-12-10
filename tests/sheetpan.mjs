@@ -57,7 +57,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(500);
   const cards = () => p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
   await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
-  let ids = await cards(); ok(ids.length === 54 && ids.slice(50).join() === 'l51,l52,l53,l54', 'the 4 sheet-pan lunches follow the first 50 in Lunch: ' + ids.slice(49).join());
+  let ids = await cards(); ok(ids.length === 62 && ids.slice(50, 54).join() === 'l51,l52,l53,l54', 'the 4 sheet-pan lunches follow the first 50 in Lunch: ' + ids.slice(49, 54).join());
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
   ids = await cards(); ok(ids.length === 56 && ids.slice(52).join() === 'd53,d54,d55,d56', 'the 4 sheet-pan dinners follow the first 52 in Dinner: ' + ids.slice(51).join());
   await p.locator('#idea-search').fill('sheet-pan'); await p.waitForTimeout(250);
