@@ -200,20 +200,21 @@ function searchParts(q, limit) {
   for (const part of parts.slice(0, 6)) for (const f of searchFoods(part, 2, true)) if (!seen.has(f)) { seen.add(f); out.push(f); }
   return out.slice(0, limit);
 }
-export function searchFoods(q, limit = 30, noParts = false) {
+// near: no food has every word -> the 6 with the most words (.close is true).
+export function searchFoods(q, limit = 30, noParts = false, near = false) {
   const qn = withoutAmount(norm(q || ''));
   if (!qn) return [];
   const qw = qn.split(' ').map(stem);
-  const out = [];
+  const out = [], part = [];
   for (const f of FOODS) {
     if (f._twin) continue;
-    let total = 0, ok = true;
+    let total = 0, hit = 0;
     for (const w of qw) {
       const sc = wordScore(w, f._w);
-      if (!sc) { ok = false; break; }
-      total += sc;
+      if (!sc && !near) break;
+      if (sc) hit++, total += sc;
     }
-    if (!ok) continue;
+    if (hit < qw.length) { if (hit) part.push([hit * 9 + total + qw.filter((w) => f._nw.includes(w)).length * 2 - f._n.length / 100, f]); continue; }
     let score = total;
     // Words found in the food's own name count extra (category-only matches rank lower)
     for (const w of qw) if (f._nw.includes(w)) score += 1.5;
@@ -233,7 +234,13 @@ export function searchFoods(q, limit = 30, noParts = false) {
     if (f.category === 'Restaurants') score -= 0.5;
     out.push([score, f]);
   }
-  out.sort((a, b) => b[0] - a[0]);
-  if (!out.length && !noParts) return searchParts(q, limit);
-  return out.slice(0, limit).map(([, f]) => f);
+  const top = (l, n) => l.sort((a, b) => b[0] - a[0]).slice(0, n).map(([, f]) => f);
+  if (!out.length && !noParts) {
+    const p = searchParts(q, limit);
+    if (p.length || !near) return p;
+    const c = top(part, 6);
+    c.close = true;
+    return c;
+  }
+  return top(out, limit);
 }

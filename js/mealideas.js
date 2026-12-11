@@ -1,23 +1,23 @@
-// Simple meal ideas: about 80 easy, high-protein meals built from foods already in the database.
+// Simple meal ideas: easy, high-protein meals built from foods already in the database.
 // Pure helpers (no UI). Tested in tests/mealideas.mjs.
 import { TAGS } from './data/recipes-tags.js';
 import { editDist } from './data/foods.js';
 
-// The list of ideas (js/data/recipes-ideas.js, about 35 KB) loads the first time something needs it, not with the food diary (KK8).
+// The list of ideas (js/data/recipes-ideas.js) loads the first time something needs it (KK8).
 let LIST = null; let pending = null;
 export const loadIdeas = () => (pending ||= import('./data/recipes-ideas.js').then((m) => (LIST = m.IDEAS), (e) => { pending = null; throw e; }));
 export const ideasLoaded = () => !!LIST;
 
 // Browse filters for the Meal ideas sheet. quick: ready in 10 minutes or less of work (the first number in the recipe's time);
 // nocook: no stove, oven or microwave; veg: no meat or fish; onepan: all the cooking happens in one pan, pot, tray or bowl
-// (a toaster or a microwave rice pouch does not count as a second pan); budget: pantry and frozen staples; df: no dairy in the meal as written. tests/mealideas.mjs checks quick and nocook against the recipe times.
+// (a toaster or microwave rice pouch is not a second pan); budget: pantry and frozen staples; df: no dairy as written. tests/mealideas.mjs checks quick and nocook.
 export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan'], ['budget', 'Budget'], ['df', 'Dairy-free'], ['twice', 'Cook once, eat twice']];
 // Tags that are not chips: they only help put meals that fit her eating style first.
 export const HIDDEN_TAGS = ['vegan', 'fish'];
 
-// R9: the eating style from setup (profile.diet) puts matching meals first. Nothing is hidden. Styles we cannot judge honestly are left alone.
+// R9: the eating style from setup (profile.diet) puts matching meals first. Nothing is hidden.
 const DIET_FITS = { Vegetarian: (t) => t.includes('veg'), Vegan: (t) => t.includes('vegan'), Pescatarian: (t) => t.includes('veg') || t.includes('fish'), 'Dairy-free': (t) => t.includes('df') };
-/** { list, styles, count }: the same meals with those that fit every recognised style first (order otherwise unchanged). Never throws. */
+/** { list, styles, count }: meals that fit every recognised style first. Never throws. */
 export function sortForDiet(ideas, diet) {
   const list = ideas || []; const styles = [].concat(diet || []).filter((d) => DIET_FITS[d]);
   if (!styles.length) return { list, styles, count: 0 };
@@ -62,8 +62,8 @@ const stem = (w) => w.replace(/ies$/, 'y').replace(/oes$/, 'o').replace(/s$/, ''
 // Smart search (2026-12-11). Words that mean a filter, typed in the search box.
 const ALIAS = { quick: 'quick', fast: 'quick', vegetarian: 'veg', meatless: 'veg', vegan: 'vegan', budget: 'budget', cheap: 'budget', df: 'df', nocook: 'nocook', onepan: 'onepan', hp: 'hp' };
 const PHRASE = [[/dairy free/, 'df'], [/no cook(ing)?\b/, 'nocook'], [/one (pan|pot)\b/, 'onepan'], [/high protein/, 'hp'], [/10 min(ute)?s?\b/, 'quick']];
-/** The Meal ideas list. Each typed word must match a meal's name, foods, hint, a filter word ("quick", "vegetarian", "high protein": only meals with that tag), the meal time ("breakfast") or more(id), the recipe's list; "eggs" finds "egg".
- *  Best match first. If nothing matches exactly, small typos are forgiven, then the meals matching the most words are offered (the list's .close is true).
+/** The Meal ideas list. Each typed word must match the name, foods, hint, a filter word ("quick", "high protein"), the meal time or more(id), the recipe list.
+ *  Best match first. No exact match: typos are forgiven, then the meals with the most words (.close is true).
  *  No words: the chosen slot. Every picked filter must apply. Never throws. */
 export function filterIdeas(ideas, { slot, query = '', tags = [], more } = {}) {
   let qn = fold(query); for (const [r, t] of PHRASE) qn = qn.replace(r, t);

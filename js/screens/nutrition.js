@@ -293,7 +293,8 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
   const [recipeFor, setRecipeFor] = useState(null);
   const [showAllMine, setShowAllMine] = useState(false);
   const mine = q ? matchMyFoods(s.myFoods || [], q) : [];
-  const results = [...mine.map((f) => ({ ...f, source: 'my-food', mine: true })), ...searchFoods(q).filter((f) => !mine.some((m) => m.name === f.name && m.serving === f.serving))];
+  const found = searchFoods(q, 30, false, true);
+  const results = [...mine.map((f) => ({ ...f, source: 'my-food', mine: true })), ...(found.close && mine.length ? [] : found).filter((f) => !mine.some((m) => m.name === f.name && m.serving === f.serving))];
   const label = MEALS.find((m) => m.id === meal).label;
 
   if (barcode) {
@@ -378,6 +379,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
             <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}</div></div>
             ${!hideN && html`<b>${r0(f.calories)}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
         ${q && !results.length && html`<${Empty} action="Add it by hand" onAction=${() => setMode('manual')}>No match yet. Try fewer words, or add it yourself.<//>`}
+        ${found.close && !mine.length && results.length > 0 && html`<p class="small" id="food-close" role="status" style="margin:12px 0 4px">No exact match. These are the closest.</p>`}
         ${results.map((f) => html`<button class="u-wl list-item" onClick=${() => setPicked(f)}>
           <div class="grow"><div class="u-fw5">${f.name}${f.mine && html` <span class="tag" style="font-size:0.75rem">My food</span>`}</div><div class="tiny">${f.serving} · ${r0(f.protein)} g protein</div></div>
           ${!hideN && html`<b>${f.calories}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}

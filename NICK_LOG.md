@@ -2,6 +2,24 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-11 23:33 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one): PLAN STEP 2, SMART SEARCH, IS FINISHED. STEP 3 (APPEARANCE) STARTS NEXT RUN
+- **Which step:** step 2 of Nick's plan (smart search), part 2 of 2. Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`; I read it again at the start and again before pushing, it has not changed. The app stays at 201 meal ideas, and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
+- **Finished and pushed (forma-v318): closest options in Add food.** Before, typing two foods at once that no single food has (for example "chicken pineapple", or "banana" plus a word the app does not know) gave "No match yet". Now she sees up to 6 foods that have the most of her words, the plain food first (Pineapple, then the chicken foods), under the same line as in Meal ideas: "No exact match. These are the closest."
+  - Only real nonsense ("xqzv") still shows "No match yet" with its "Add it by hand" button.
+  - If one of her own saved foods (My foods) fits every word, she sees that and no "closest" list.
+  - Everything that worked before is unchanged, and a test proves the lists are the same: typos ("chiken brest"), part of a word ("ban"), amounts ("2 eggs"), a whole spoken sentence, and the best match first.
+  - "Describe a meal" and dictation use the same food search behind the scenes. I left them exactly as they were on purpose (a guess there would put a wrong food in her diary), and a test checks that too.
+- **With this, step 2 is done.** The app has three food search boxes (Meal ideas, the week planner's "pick a meal", Add food). All three now forgive small typos, match part of a word, put the best match first and show the closest options instead of an empty screen. "My foods" has no box of its own: it is searched by the Add food box.
+- **Size: fitted without raising any limit.** The shell limit was full, so I shortened seven code comments in `js/mealideas.js` (no behavior change) to make room. About 100 bytes are spare now. **For the owner / Lane A:** the note in `QA.md` is updated; the next addition by anyone needs room made first or a higher limit, which is the owner's call, not mine.
+- **Fast check: FAST PASS**, zero console errors: the standing tests plus 14 named ones (the new `tests/foodsearch.mjs`, smartsearch, mealsearch, persona32, persona60, myfoods, recentfoods, a2, b7, a11ymore, a11y, and the three screen sweeps lb9, lb9rows, lb9sheets), 10.5 minutes. No older test needed changing.**
+- **WebKit (the iPhone engine): WEBKIT ALL PASS** on 10 files: foodsearch, smartsearch, mealsearch, myfoods, recentfoods, persona32, persona60, b7 and the screen sweeps lb9rows and lb9sheets.**
+- **Looked at by eye:** "chicken pineapple" in Add food at iPhone size in light mode, dark mode, 160% text, and 320 px wide at 160% text. The line sits above the first food, nothing is cut off, every row is 48 px or taller (the test measures it).
+- **Seen for step 3 (not changed this run):** in Add food at 160% text the four tabs "Search, Meals, Recent, Manual" wrap so that "Manual" sits alone on a second row. It works, but it is the kind of thing step 3 is for.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `js/data/foods.js` (the search), `js/screens/nutrition.js` (the one new line), `js/mealideas.js` (comments shortened only), `sw.js` (VERSION forma-v318), `tests/foodsearch.mjs` (new, port 5661), `FEATURES.md` (one row), `QA.md` (size note), this log.
+- **Next run: step 3, appearance and polish inside the current design.** Start with the five main tabs at 320 px wide and at large text (the screen sweeps `lb9`, `lb9rows`, `lb9sheets` already run at 390 px; widen them to 320 px first and fix what they find), then the sheets. WebKit must pass. Any bigger look change goes in `QA.md` as a proposal for the owner.
+- **Needs a human:** Nick and the owner, the recipe question above. Nothing else.
+
 ## 2026-12-11 17:33 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one): PLAN STEP 2, SMART SEARCH, PART 1 OF 2 IS LIVE
 - **Which step:** step 2 of Nick's plan (smart search). Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`; I checked it again at the start of this run and again before pushing. The app stays at 201 meal ideas, and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
 - **Finished and pushed (forma-v317): smart search in Meal ideas and in the week planner's "pick a meal" list.** Both use the same search, so both got it at once. What is new for her:
