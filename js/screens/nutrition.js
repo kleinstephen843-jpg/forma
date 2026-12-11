@@ -447,7 +447,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
     ${ideasFailed ? html`<p class="u-mt0" id="ideas-load-err" role="alert">That did not load. Check your connection, then try again.</p><button class="u-mh48 btn block" onClick=${retryIdeas}>Try again</button>`
       : html`<p class="small u-mt0" role="status">Getting your meal ideas ready…</p>`}
   </${Sheet}>`;
-  const fit = sortForDiet(filterIdeas(MEAL_IDEAS, { slot, query: q, tags, more: recipeNeed }), s.profile && s.profile.diet); const list = fit.list;
+  const found = filterIdeas(MEAL_IDEAS, { slot, query: q, tags, more: recipeNeed }), fit = sortForDiet(found, s.profile && s.profile.diet); const list = fit.list;
   const label = MEALS.find((x) => x.id === slot).label;
   const toggleTag = (t) => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);
   const slotName = (id) => (SLOTS.find(([x]) => x === id) || [id, id])[1];
@@ -481,6 +481,7 @@ function MealIdeasSheet({ date, meal, onClose }) {
     ${tags.includes('df') && html`<p class="tiny mt8" id="idea-df-note">Bread, wraps and jarred sauces differ by brand. Check the label if you avoid dairy completely.</p>`}
     <div id="idea-list">
     ${fit.count > 0 && fit.count < list.length && html`<p class="tiny mt12" id="idea-diet-note" style="margin-bottom:0">Meals that fit your eating style (${fit.styles.join(', ')}) come first.</p>`}
+    ${found.close && html`<p class="small mt12" id="idea-close" role="status" style="margin-bottom:0">No exact match. These are the closest.</p>`}
     ${list.length === 0 && html`<div class="card flat mt12 center" id="idea-empty"><p style="margin:0 0 8px">No meal ideas match that yet.${q && ' Try one food, like chicken or eggs.'}</p>
       <button class="btn secondary block" onClick=${() => { setQ(''); setTags([]); }}>Show all ${label.toLowerCase()} ideas</button></div>`}
     ${list.map((m) => html`<div class="card mt12" key=${m.id} data-idea=${m.id}>

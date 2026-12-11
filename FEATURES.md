@@ -85,6 +85,7 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 |---|---|---|
 | 201 meal ideas | Nutrition, Meal ideas | "Simple meals with plenty of protein." Breakfasts, lunches, dinners and snacks. Every meal is built from foods in the food list, so the calories and protein on each card are real. |
 | Show only | Meal ideas | 10 minutes, No cooking, Vegetarian, One pan, Budget, Dairy-free, and Cook once, eat twice. There is a search box too. |
+| Search meals | Meal ideas, and the week planner's meal picker | Type a food, part of a word, or what you want: "quick", "vegetarian", "high protein", "dairy free", "no cook", "one pan", "cheap", or a meal time like "dinner". Small typos still work ("chiken"). The best match comes first. If nothing fits exactly, the closest meals are shown with the line "No exact match. These are the closest." |
 | How to make it | Any meal idea | A recipe written for a beginner: exact amounts, "Before you start", one action per step, safe cooking temperatures, swaps, "Common mistakes" and "Keeping leftovers". |
 | A video for each recipe | Recipe | A chosen YouTube video of someone cooking a dish like it. |
 | Cook mode | Recipe | "One big step at a time", with timers. "Your screen stays on while Cook mode is open." |

@@ -28,13 +28,14 @@ export function MealPlanSheet({ ideas, onClose }) {
   const toWeek = () => { setView('week'); setQ(''); setNote(null); const d = day; setTimeout(() => { try { document.querySelector('.sheet [data-day="' + d + '"]')?.scrollIntoView({ block: 'center' }); } catch {} }, 0); };
 
   if (view === 'pick') {
-    const list = filterIdeas(ideas, { slot, query: q }).filter((m) => !plan.days[day].includes(m.id));
+    const found = filterIdeas(ideas, { slot, query: q }), list = found.filter((m) => !plan.days[day].includes(m.id));
     const pick = (m) => { store.update((st) => { planAdd(st, day, m.id); }); toast(`${m.name} planned for ${dayName(day)}`); toWeek(); };
     return html`<${Sheet} title=${'A meal for ' + dayName(day)} onClose=${onClose} right=${backBtn('Back to this week', toWeek)}>
       <p class="small u-mt0">Tap a meal to plan it for ${dayName(day)}. Dinners show first; tap Breakfast, Lunch or Snacks to see those.</p>
       <div class="input-unit mt12"><input class="input" id="plan-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meals by name or food" placeholder="Search meals" value=${q} onInput=${(e) => setQ(e.target.value)} /><em><${Icon} name="search" size=${18} /></em></div>
       ${!q.trim() && html`<div class="u-mb8 chips mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
       <div id="plan-pick-list">
+      ${found.close && list.length > 0 && html`<p class="small mt12" id="plan-close" role="status" style="margin-bottom:0">No exact match. These are the closest.</p>`}
       ${list.length === 0 && html`<div class="card flat mt12 center"><p style="margin:0">No meals match that. Try another word.</p></div>`}
       ${list.map((m) => html`<button class="card row mt12 plan-pick" key=${m.id} data-pick=${m.id} style="width:100%;text-align:left;padding:14px 16px;gap:12px;min-height:56px" aria-label=${'Plan ' + m.name + ' for ' + dayName(day)} onClick=${() => pick(m)}>
         <span class="grow col" style="min-width:0"><b style="font-size:1.0625rem">${m.name}</b><span class="tiny">${m.protein} g protein${hideN ? '' : ` · ${m.calories} calories`}</span></span>

@@ -155,7 +155,7 @@ function stem(w) {
 }
 function words(t) { return norm(t).split(' ').filter(Boolean).map(stem); }
 
-function editDist(a, b, max) {
+export function editDist(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
