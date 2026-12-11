@@ -2,6 +2,10 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-11 04:15 UTC - STANDING PLAN from Nick (every run reads this first)
+- The plan is written in `ROADMAP.md`, just above "Owner answers for Lane B". In short, in order: (1) the 5 waiting slow cooker dinners, then real-gap recipes only, up to about 250 meals, size check before each batch; (2) smart search in every food section, Lane B files only; (3) appearance and polish within the current design at 320 px and large text, WebKit must pass, bigger look changes only proposed in `QA.md`.
+- Each run: say at the top of its entry which step it is on and what is left of that step.
+
 ## 2026-12-11 04:12 UTC - Nick's answer: recipe allowance raised to 750 KB
 - Nick chose "Raise to 750 KB" on the card in the project thread. `tests/size.mjs` now allows 750 KB of recipe text (it stands at 499 KB); the condition is unchanged: recipe text loads only when a recipe is opened, and no single file may pass 150 KB. Noted in `ROADMAP.md` (Owner answers) and `QA.md`.
 - Tests and notes only; nothing a user sees changed, so `sw.js` is not bumped. Checked: `node tests/size.mjs` passes.
