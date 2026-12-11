@@ -59,7 +59,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
   let ids = await cards(); ok(ids.length === 62 && ids.slice(50, 54).join() === 'l51,l52,l53,l54', 'the 4 sheet-pan lunches follow the first 50 in Lunch: ' + ids.slice(49, 54).join());
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
-  ids = await cards(); ok(ids.length === 59 && ids.slice(52, 56).join() === 'd53,d54,d55,d56', 'the 4 sheet-pan dinners follow the first 52 in Dinner: ' + ids.slice(51, 56).join());
+  ids = await cards(); ok(ids.length === 64 && ids.slice(52, 56).join() === 'd53,d54,d55,d56', 'the 4 sheet-pan dinners follow the first 52 in Dinner: ' + ids.slice(51, 56).join());
   await p.locator('#idea-search').fill('sheet-pan'); await p.waitForTimeout(250);
   ids = await cards(); ok(IDS.every((id) => ids.includes(id)) && ids.length === 10, 'searching "sheet-pan" shows all 8 (and the 2 older ones), whichever meal is picked: ' + ids.join());
   if (shots) await p.screenshot({ path: `${shots}/sheetpan-cards-${tag}.png` });

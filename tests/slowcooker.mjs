@@ -1,4 +1,4 @@
-// LB12 batch 10: the 3 slow cooker dinners (d57-d59) show in Meal ideas with honest numbers, open full recipes from
+// LB12 batch 10: the 8 slow cooker dinners (d57-d64) show in Meal ideas with honest numbers, open full recipes from
 // js/data/recipes-pan.js, each make 4 dinners and say so, name the safe temperature or the doneness sign, and carry a checked video.
 import fs from 'node:fs';
 import { chromium, serve, openApp, emptySeed } from './lib/seed.mjs';
@@ -9,13 +9,13 @@ import { TAGS, RECIPE_TIME } from '../js/data/recipes-tags.js';
 import { loadIdeas, buildMealIdeas, filterIdeas } from '../js/mealideas.js';
 import { FOODS } from '../js/data/foods.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
-const IDS = ['d57', 'd58', 'd59'];
-const MEAT = ['d57', 'd59'], VEG = ['d58'], DF = ['d57', 'd58', 'd59'];
+const IDS = ['d57', 'd58', 'd59', 'd60', 'd61', 'd62', 'd63', 'd64'];
+const MEAT = ['d57', 'd59', 'd60', 'd61', 'd62', 'd64'], VEG = ['d58', 'd63'], DF = ['d57', 'd58', 'd59', 'd60', 'd62', 'd64'];
 // Pure checks first.
-ok(Object.keys(PAN_RECIPES).slice(40, 43).join() === IDS.join() && IDS.every((id) => RECIPES[id] === PAN_RECIPES[id]), 'the 3 slow cooker dinners follow the snacks in recipes-pan.js and recipes.js merges them in');
+ok(Object.keys(PAN_RECIPES).slice(40, 48).join() === IDS.join() && IDS.every((id) => RECIPES[id] === PAN_RECIPES[id]), 'the 8 slow cooker dinners follow the snacks in recipes-pan.js and recipes.js merges them in');
 ok(fs.statSync(new URL('../js/data/recipes-pan.js', import.meta.url)).size <= 150 * 1024, 'the recipe file is under the 150 KB cap');
 await loadIdeas(); const all = buildMealIdeas(FOODS); const meals = all.filter((m) => IDS.includes(m.id));
-ok(meals.length === 3 && meals.every((m) => m.calories >= 350 && m.calories <= 650 && m.protein >= 20), 'all 3 resolve with sensible numbers: ' + meals.map((m) => `${m.id} ${m.calories}/${m.protein}`).join(', '));
+ok(meals.length === 8 && meals.every((m) => m.calories >= 350 && m.calories <= 650 && m.protein >= 20), 'all 8 resolve with sensible numbers: ' + meals.map((m) => `${m.id} ${m.calories}/${m.protein}`).join(', '));
 ok(meals.every((m) => /^Slow cooker /.test(m.name) && !/bowl|soup/i.test(m.name) && m.slot === 'dinner'), 'every one is a dinner whose name starts with "Slow cooker"');
 ok(meals.every((m) => /Makes four (dinners|sandwiches)\.$/.test(m.note || m.desc || m.blurb || IDEAS.find((i) => i[0] === m.id)[3])), 'every card says it makes four');
 const text = (id) => JSON.stringify(PAN_RECIPES[id]);
@@ -34,16 +34,20 @@ for (const id of IDS) {
   const list = r.amounts.join(' ').toLowerCase();
   ok(foods.every((f) => f.split(' ').some((w) => w.length >= 3 && list.includes(w))), id + ' recipe amounts name every food on the card: ' + foods.join(' | '));
 }
-ok(new Set(IDS.map((id) => PAN_RECIPES[id].video.id)).size === 3 && !Object.keys(PAN_RECIPES).slice(0, 40).some((k) => IDS.some((id) => PAN_RECIPES[id].video.id === PAN_RECIPES[k].video.id)), 'three different videos, none shared with earlier meals in the file');
+ok(new Set(IDS.map((id) => PAN_RECIPES[id].video.id)).size === 8 && !Object.keys(PAN_RECIPES).slice(0, 40).some((k) => IDS.some((id) => PAN_RECIPES[id].video.id === PAN_RECIPES[k].video.id)), 'eight different videos, none shared with earlier meals in the file');
 ok(MEAT.every((id) => /Wash your hands with soap/.test(text(id)) && /thaw it in the fridge overnight/.test(text(id))), 'raw meat: wash hands, and thaw frozen meat first');
 ok(/165°F \(74°C\) in the thickest part, with no pink inside/.test(text('d57')), 'the chicken dinner names 165°F');
 ok(/breaks apart when you press it/.test(text('d59')), 'the beef stew says how to tell the beef is tender');
-ok(filterIdeas(all, { tags: ['veg'] }).filter((m) => IDS.includes(m.id)).map((m) => m.id).join() === VEG.join(), 'one of them is vegetarian');
+ok(/165°F \(74°C\) in the thickest part, with no pink inside/.test(text('d62')), 'the chicken cacciatore names 165°F');
+ok(/145°F \(63°C\) on a food thermometer in the thickest part/.test(text('d64')) && /rest for 3 minutes/.test(text('d64')), 'the pork tenderloin names 145°F and a 3 minute rest');
+ok(/pulls apart easily with a fork/.test(text('d60')) && /falls apart as soon as you push a fork into it/.test(text('d61')), 'the pot roast and the pulled pork say how to tell the meat is tender');
+ok(/Dry beans need boiling first/.test(text('d63')), 'the bean chili says to use canned beans, not dry ones');
+ok(filterIdeas(all, { tags: ['veg'] }).filter((m) => IDS.includes(m.id)).map((m) => m.id).join() === VEG.join(), 'two of them are vegetarian');
 ok(VEG.every((id) => !/chicken|turkey|beef|pork|shrimp|salmon|bacon|\bham\b|tuna|cod\b|tilapia|meat/i.test(JSON.stringify([PAN_RECIPES[id].need, PAN_RECIPES[id].amounts, PAN_RECIPES[id].before, PAN_RECIPES[id].steps, PAN_RECIPES[id].swaps]))), 'the vegetarian ones name no meat or fish');
-ok(filterIdeas(all, { tags: ['df'] }).filter((m) => IDS.includes(m.id)).map((m) => m.id).join() === DF.join(), 'all three are dairy-free');
+ok(filterIdeas(all, { tags: ['df'] }).filter((m) => IDS.includes(m.id)).map((m) => m.id).join() === DF.join(), 'six of them are dairy-free');
 ok(DF.every((id) => !/\bbutter\b|cheese|milk|yogurt|cream|parmesan|feta|cheddar/i.test(JSON.stringify([PAN_RECIPES[id].need, PAN_RECIPES[id].amounts, PAN_RECIPES[id].steps, PAN_RECIPES[id].swaps]))), 'the dairy-free ones name no dairy (butternut squash is not butter)');
 ok(IDS.every((id) => !/\bfish\b/.test(TAGS[id])), 'none carries the hidden fish tag');
-ok(filterIdeas(all, { query: 'slow cooker' }).map((m) => m.id).join() === 'd12,' + IDS.join(), 'searching "slow cooker" finds these 3 and the older salsa chicken: ' + filterIdeas(all, { query: 'slow cooker' }).map((m) => m.id).join());
+ok(filterIdeas(all, { query: 'slow cooker' }).map((m) => m.id).join() === 'd12,' + IDS.join(), 'searching "slow cooker" finds these 8 and the older salsa chicken: ' + filterIdeas(all, { query: 'slow cooker' }).map((m) => m.id).join());
 ok(!/lose weight|burn fat|detox|cleanse|healthier|healthy|guilt/i.test(IDS.map(text).join(' ')), 'no health or weight claims');
 const srv = await serve(5659); const b = await chromium.launch(); const errs = [];
 const shots = process.env.SHOTS; // set SHOTS=/some/dir to save screenshots for a human look
@@ -55,9 +59,9 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByText('Meal ideas').first().tap(); await p.waitForTimeout(500);
   const cards = () => p.locator('[data-idea]').evaluateAll((els) => els.map((e) => e.dataset.idea));
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
-  let ids = await cards(); ok(ids.length === 59 && ids.slice(56).join() === IDS.join(), 'the 3 slow cooker dinners follow the first 56 in Dinner: ' + ids.slice(55).join());
+  let ids = await cards(); ok(ids.length === 64 && ids.slice(56).join() === IDS.join(), 'the 8 slow cooker dinners follow the first 56 in Dinner: ' + ids.slice(55).join());
   await p.locator('#idea-search').fill('slow cooker'); await p.waitForTimeout(250);
-  ids = await cards(); ok(IDS.every((id) => ids.includes(id)) && ids.length === 4, 'searching "slow cooker" shows all 3 and the older one: ' + ids.join());
+  ids = await cards(); ok(IDS.every((id) => ids.includes(id)) && ids.length === 9, 'searching "slow cooker" shows all 8 and the older one: ' + ids.join());
   if (shots) await p.screenshot({ path: `${shots}/slowcooker-cards-${tag}.png` });
   if (shots) await p.screenshot({ path: `${shots}/slowcooker-cardsfull-${tag}.png`, fullPage: true });
   await p.getByRole('button', { name: 'How to make Slow cooker teriyaki chicken with broccoli and rice' }).tap(); await p.waitForTimeout(400);

@@ -18,7 +18,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   let p = await open(null, dark, zoom);
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
   let ids = await cards(p);
-  ok(ids.length === 59 && ids[0] === 'd1' && ids.slice(20, 26).join() === 'd21,d22,d23,d24,d25,d26', 'no preference: usual order with the 6 R9 dinners after d20: ' + ids.join());
+  ok(ids.length === 64 && ids[0] === 'd1' && ids.slice(20, 26).join() === 'd21,d22,d23,d24,d25,d26', 'no preference: usual order with the 6 R9 dinners after d20: ' + ids.join());
   ok(await p.locator('#idea-diet-note').count() === 0, 'no note without an eating style');
   const chip = p.locator('#idea-filters [data-tag="df"]');
   ok((await chip.innerText()).trim() === 'Dairy-free', 'there is a Dairy-free chip');
@@ -43,12 +43,12 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   p = await open(['Vegetarian'], dark, zoom);
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
   ids = await cards(p);
-  ok(ids.length === 59 && ids.slice(0, 17).join() === 'd7,d17,d19,d20,d21,d22,d23,d24,d29,d32,d36,d39,d44,d48,d52,d56,d58' && ids[17] === 'd1', 'Vegetarian: the 17 vegetarian dinners first, then the rest: ' + ids.join());
+  ok(ids.length === 64 && ids.slice(0, 18).join() === 'd7,d17,d19,d20,d21,d22,d23,d24,d29,d32,d36,d39,d44,d48,d52,d56,d58,d63' && ids[18] === 'd1', 'Vegetarian: the 18 vegetarian dinners first, then the rest: ' + ids.join());
   const note = await p.locator('#idea-diet-note').innerText();
   ok(/fit your eating style \(Vegetarian\) come first/.test(note), 'a plain note says why: ' + note);
   if (shots) await p.screenshot({ path: `${shots}/veg-first-${tag}.png` });
   await p.locator('#idea-filters [data-tag="veg"]').tap(); await p.waitForTimeout(200);
-  ok(await p.locator('#idea-diet-note').count() === 0 && (await cards(p)).length === 17, 'no note when every meal shown already fits');
+  ok(await p.locator('#idea-diet-note').count() === 0 && (await cards(p)).length === 18, 'no note when every meal shown already fits');
   await p.context().close();
 }
 // Dairy-free in setup, and a style we cannot judge.

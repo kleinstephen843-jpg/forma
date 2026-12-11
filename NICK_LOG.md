@@ -6,6 +6,29 @@ Newest run at the top. Each entry: UTC time, task, what changed, how it was chec
 - The plan is written in `ROADMAP.md`, just above "Owner answers for Lane B". In short, in order: (1) the 5 waiting slow cooker dinners, then real-gap recipes only, up to about 250 meals, size check before each batch; (2) smart search in every food section, Lane B files only; (3) appearance and polish within the current design at 320 px and large text, WebKit must pass, bigger look changes only proposed in `QA.md`.
 - Each run: say at the top of its entry which step it is on and what is left of that step.
 
+## 2026-12-11 05:33 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one)
+- **Plan step: 1 (recipes, real gaps only, up to about 250 meals).** The first part of step 1 is done: the 5 waiting slow cooker dinners are in the app. What is left of step 1: about 44 more meals, only where the list is thin (see "Next run").
+- **Finished and pushed: 5 slow cooker dinners (d60-d64).** The app is at forma-v317 and has **206 meal ideas** (42 breakfasts, 62 lunches, 64 dinners, 38 snacks). There are now 9 slow cooker meals; typing "slow cooker" in Meal ideas shows all of them.
+- **Size check first, as promised:** `node tests/size.mjs` ran before anything was written (499 KB of 750 KB) and again after (514 KB of 750 KB). `js/data/recipes-pan.js` is now 119 KB of its 150 KB limit, so **the next batch must start a new recipe file**.
+- **One number to watch (not a problem yet):** the same size test also limits everything that is NOT recipe text: 878 KB used of 880 KB, and 761 KB of 765 KB for the JavaScript part. Recipes do not count toward it, but each batch adds a little to the small tags-and-times file, which does. The next run checks this first; if a batch would not fit, it will stop and ask rather than raise the limit.
+- **Fast check: FAST PASS**, zero console errors: the standing tests plus 19 named ones (slowcooker, mealplan, dinners, lunches, dietstyle, sheetpan, skillet, lunchbox, snacks4, breakfasts4, mealsearch, budget, mealart, recipelazy, deeprecipes, the three screen sweeps lb9, lb9rows, lb9sheets, and a11y). One run, 84 test files, nothing failed first time.
+- **WebKit (the iPhone engine): WEBKIT ALL PASS** on the 10 files this run touches: slowcooker, mealplan, dinners, dietstyle, sheetpan, skillet, mealsearch and the three screen sweeps (lb9, lb9rows, lb9sheets).
+- **Looked at with my own eyes:** three of the new recipes at iPhone size, in light mode, dark mode and 160% text. Titles wrap cleanly, the "20 min, then 4 hours in the slow cooker" pill wraps onto two lines at large text without being cut off, no sideways scroll.
+- **Next run:** step 1 continues. The thin spots, counted this run: only 6 of 42 breakfasts and 7 of 38 snacks are dairy-free (dinners: 45 of 64), and only 2 breakfasts and 3 snacks are vegan. So the next batch is 4 dairy-free breakfasts and 4 dairy-free snacks (some vegan), in a new recipe file, size check first. After that: vegetarian dinners (18 of 64).
+- **Needs a human:** nothing. The owner's session may want to glance at the 5 new videos (listed below).
+
+## 2026-12-11 05:33 UTC start - LB12 (plan step 1): the 5 waiting slow cooker dinners (d60-d64)
+- **The 5 new dinners.** Each makes 4 dinners and says so on the card and in the recipe; the numbers on the card are for one:
+  - d60 Slow cooker pot roast with potatoes and carrots (20 min, then 8 hours; 448 calories, 36 g protein; no dairy)
+  - d61 Slow cooker pulled pork sandwich with coleslaw (15 min, then 8 hours; 560 calories, 30 g protein)
+  - d62 Slow cooker chicken cacciatore with pasta (20 min, then 4 hours; 518 calories, 40 g protein; no dairy)
+  - d63 Slow cooker black bean and sweet potato chili (20 min, then 4 hours; 470 calories, 29 g protein; vegetarian)
+  - d64 Slow cooker pork tenderloin with apples and sweet potato (20 min, then 4 hours; 371 calories, 33 g protein; no dairy)
+- **Videos, each re-checked live with YouTube oEmbed this run (all 5 answered with the same title and channel as on 2026-12-10):** d60 `XLSTNb3pWEY` (Easy cooking with Gary), d61 `D1Vr6rSeLOo` (Lake Geneva Country Meats), d62 `FqHgs7FeT2g` (Allrecipes), d63 `x7zr7VhQKhQ` (BeatzNEatz), d64 `i0BohbfUGWY` (Family Cooking). Every step is in my own words; nothing copied from a video or site.
+- **Safety lines the test now demands:** chicken 165°F (74°C) with no pink; pork tenderloin 145°F (63°C) and a 3 minute rest; pot roast and pulled pork say how to tell the meat is tender; the bean chili says to use canned beans, never dry ones, in a slow cooker; every meat recipe says to wash hands and to thaw frozen meat first; all say how to keep and reheat leftovers.
+- **Files:** `js/data/recipes-pan.js` (recipes), `js/data/recipes-ideas.js` (cards), `js/data/recipes-tags.js` (tags and times), `sw.js` (v316 to v317, no new file). Tests: `tests/slowcooker.mjs` now covers all 8 slow cooker dinners of batch 10; counts updated in `tests/dietstyle.mjs` (18 vegetarian dinners), `dinners`, `mealplan`, `mealideas`, `sheetpan`, `skillet`. `README.md` and `FEATURES.md` say 206.
+- No new foods, nothing in Lane A's files, no saved-data change.
+
 ## 2026-12-11 04:12 UTC - Nick's answer: recipe allowance raised to 750 KB
 - Nick chose "Raise to 750 KB" on the card in the project thread. `tests/size.mjs` now allows 750 KB of recipe text (it stands at 499 KB); the condition is unchanged: recipe text loads only when a recipe is opened, and no single file may pass 150 KB. Noted in `ROADMAP.md` (Owner answers) and `QA.md`.
 - Tests and notes only; nothing a user sees changed, so `sw.js` is not bumped. Checked: `node tests/size.mjs` passes.
