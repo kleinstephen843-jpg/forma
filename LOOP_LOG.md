@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-11 (improver) — daily full suite
+- Full suite in 12 slices: 305 of 306 passed first time. `persona23` failed under load again, passes alone (flake, not fixed). No open Lane A rows needing a fix (N2b waits for the owner). No app code changed, sw unchanged, no worker change. Owner items: none.
+
 ## Run — 2026-12-10 (improver) — daily full suite
 - Full suite in 12 slices: 304 of 306 passed first time. `persona23` failed under load, passes alone (flake, not fixed). `premiummentions` was a real test bug: its "go pro" pattern matched "Green mango protein smoothie" (new Lane B recipe b36); now `\bgo pro\b`. Test-only change, no app code, sw unchanged, no worker change. Verified in Chromium and WebKit. Owner items: none.
 
