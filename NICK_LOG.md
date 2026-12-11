@@ -2,6 +2,11 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-11 04:12 UTC - Nick's answer: recipe allowance raised to 750 KB
+- Nick chose "Raise to 750 KB" on the card in the project thread. `tests/size.mjs` now allows 750 KB of recipe text (it stands at 499 KB); the condition is unchanged: recipe text loads only when a recipe is opened, and no single file may pass 150 KB. Noted in `ROADMAP.md` (Owner answers) and `QA.md`.
+- Tests and notes only; nothing a user sees changed, so `sw.js` is not bumped. Checked: `node tests/size.mjs` passes.
+- **Next run (12:30 AM Eastern):** add the 5 waiting slow cooker dinners from `forma-lane-b/batch10-parked-slow-cooker.md`, re-checking each video first. `js/data/recipes-pan.js` has room for them (106 of 150 KB); the batch after that needs a new recipe file.
+
 ## 2026-12-10 23:33 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one)
 - **NEEDS NICK: the recipe allowance is full.** On 2026-12-07 you said yes to 500 KB of recipe text. The app is now at 499 KB, so no more recipes fit. I did not raise the number myself. I wrote 8 slow cooker dinners this run, found only 3 fit, and shipped those 3. The other 5 are finished and waiting outside the app. I asked you in the project thread: raise it to 750 KB (my suggestion, room for about 80 more recipes), to 600 KB, or stop at 201 meals. Recipe text only loads when someone opens a recipe, so a higher number does not slow the first screen. **Until you answer, Lane B runs do the checks only and add no recipes.**
 - **Finished and pushed: 3 slow cooker dinners, and all four screen sweeps re-run.** The app is at forma-v316 and has 201 meal ideas (42 breakfasts, 62 lunches, 59 dinners, 38 snacks).

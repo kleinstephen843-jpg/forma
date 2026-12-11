@@ -44,7 +44,8 @@ for (const f of ['js/screens/nutrition.js', 'js/screens/fridgeui.js', 'js/screen
   ok(!/^\s*import[^\n]*from\s+'[^']*data\/recipes-ideas\.js'/m.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' does not import the meal ideas list up front');
 for (const f of ['js/screens/nutrition.js', 'js/screens/fridgeui.js', 'js/screens/askui.js', 'js/coach.js', 'js/mealideas.js', 'js/screens/home.js', 'js/app.js'])
   ok(!/from\s+'[^']*data\/recipes(-deep|-more|-med|-week)?\.js'/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' does not pull in the long recipe text up front');
-ok(recipes <= 500 * 1024, 'recipe text under 500 KB (loads on demand since R12; Nick said yes to 500 KB on 2026-12-07)');
+// 2026-12-11: 500 -> 750 KB with Nick's yes (decision card in the Lane B thread, 04:11 UTC), same condition: the long text loads only when a recipe is opened.
+ok(recipes <= 750 * 1024, 'recipe text under 750 KB (loads on demand since R12; Nick said yes to 750 KB on 2026-12-11)');
 ok(sizes.every(([, s]) => s <= 150 * 1024), 'no single shell file over 150 KB');
 // 2026-12-08 (owner): 100 to 110 so new recipe files have room; the 150 KB per-file cap above stays.
 ok(shell.length <= 110, 'no more than 110 files in the shell');
