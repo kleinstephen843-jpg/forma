@@ -51,7 +51,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('[data-day]').count() === 7 && await p.getByText('· Today').count() === 1, 'seven days, today marked in words');
   if (shots) await p.screenshot({ path: `${shots}/plan-empty-${tag}.png` });
   await p.getByRole('button', { name: 'Add a meal for Monday' }).tap(); await p.waitForTimeout(300);
-  ok((await p.locator('[data-pick]').count()) === 56 && /Dinners show first/.test(await p.locator('.sheet').last().innerText()), 'the picker opens on dinners and says so');
+  ok((await p.locator('[data-pick]').count()) === 59 && /Dinners show first/.test(await p.locator('.sheet').last().innerText()), 'the picker opens on dinners and says so');
   if (shots) await p.screenshot({ path: `${shots}/plan-pick-${tag}.png` });
   await p.locator('[data-pick="d10"]').tap(); await p.waitForTimeout(300);
   await p.getByRole('button', { name: 'Add a meal for Wednesday' }).tap(); await p.waitForTimeout(300);
@@ -91,7 +91,10 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('[data-day="mon"] [data-planned]').count() === 1, 'remove takes one meal off');
   // closing and reloading keeps the plan; the card now shows the count
   await p.getByRole('button', { name: 'Close' }).first().tap().catch(() => {}); await p.waitForTimeout(300);
-  await p.reload(); await p.waitForTimeout(800);
+  // WK5: in Playwright WebKit, reload() now and then leaves the tab on about:blank (no request for the app is ever made, and the
+  // seed script throws "The operation is insecure" there). That is the test tool, not the app, so open the same address again.
+  await p.reload().catch(() => {}); await p.waitForTimeout(800);
+  if (p.url() === 'about:blank') { console.log('NOTE reload left the tab on about:blank; opening the app again'); for (let i = errs.length - 1; i >= 0; i--) if (/operation is insecure/i.test(errs[i])) errs.splice(i, 1); await p.goto('http://127.0.0.1:5477/'); await p.waitForTimeout(800); }
   await p.getByRole('button', { name: /^Nutrition/ }).last().tap(); await p.waitForTimeout(400);
   ok(/2 meals planned/.test(await p.locator('#meal-plan-open').innerText()), 'the card shows 2 meals planned after a reload: ' + await p.locator('#meal-plan-open').innerText());
   await p.locator('#meal-plan-open').tap(); await p.waitForTimeout(300);

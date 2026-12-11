@@ -60,7 +60,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByRole('button', { name: 'Lunch', exact: true }).tap(); await p.waitForTimeout(200);
   let ids = await cards(); ok(ids.length === 62 && ids.slice(46, 50).join() === 'l47,l48,l49,l50', 'the 4 skillet lunches follow the first 46 in Lunch: ' + ids.slice(45, 50).join());
   await p.getByRole('button', { name: 'Dinner', exact: true }).tap(); await p.waitForTimeout(200);
-  ids = await cards(); ok(ids.length === 56 && ids.slice(48, 52).join() === 'd49,d50,d51,d52', 'the 4 skillet dinners follow the first 48 in Dinner: ' + ids.slice(47, 52).join());
+  ids = await cards(); ok(ids.length === 59 && ids.slice(48, 52).join() === 'd49,d50,d51,d52', 'the 4 skillet dinners follow the first 48 in Dinner: ' + ids.slice(47, 52).join());
   await p.locator('#idea-search').fill('skillet'); await p.waitForTimeout(250);
   ids = await cards(); ok(IDS.every((id) => ids.includes(id)) && ids.length === 9 && ids.includes('l62'), 'searching "skillet" shows all 8 (and the lunchbox chicken, which also cooks in a skillet), whichever meal is picked: ' + ids.join());
   if (shots) await p.screenshot({ path: `${shots}/skillet-cards-${tag}.png` });

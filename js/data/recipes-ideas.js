@@ -161,6 +161,10 @@ export const IDEAS = [
   ['d54', 'dinner', 'Sheet-pan turkey meatballs with zucchini and potato', 'Five parmesan turkey meatballs roasted next to zucchini and potato cubes.',[['Ground turkey, cooked', 1],['Zucchini, cooked', 1],['Potato, baked', 1],['Parmesan, grated', 1],['Olive oil', 0.5]]],
   ['d55', 'dinner', 'Sheet-pan salmon with asparagus and sweet potato', 'Salmon, asparagus and sweet potato cubes from one tray, finished with lemon.',[['Salmon, baked', 1],['Asparagus, cooked', 1.5],['Sweet potato, baked', 1.5],['Olive oil', 0.5],['Lemon juice', 0.5]]],
   ['d56', 'dinner', 'Sheet-pan teriyaki tofu with green beans and rice', 'Sticky teriyaki tofu and roasted green beans from one tray, over rice.',[['Tofu, firm', 1],['Green beans', 1.5],['White rice, cooked', 1],['Teriyaki sauce', 2],['Olive oil', 0.5]]],
+  // LB12 batch 10: 3 slow cooker dinners. Each recipe makes 4; the numbers here are for one.
+  ['d57', 'dinner', 'Slow cooker teriyaki chicken with broccoli and rice', 'Three things in the pot, then shredded sticky chicken over rice. Makes four dinners.',[['Chicken thigh, roasted', 1],['Teriyaki sauce', 2],['Broccoli, cooked', 1],['White rice, cooked', 1]]],
+  ['d58', 'dinner', 'Slow cooker lentil and sweet potato stew with rice', 'A thick, warming lentil stew with sweet potato and spinach, over rice. Makes four dinners.',[['Lentils, cooked', 2],['Sweet potato, baked', 1],['Spinach, raw', 1],['Onion, raw', 0.5],['Brown rice, cooked', 0.5],['Olive oil', 0.5]]],
+  ['d59', 'dinner', 'Slow cooker beef and barley stew', 'Tender beef, chewy barley, carrots and mushrooms in one pot. Makes four dinners.',[['Pot roast', 1],['Barley, cooked', 0.75],['Carrots', 0.5],['Mushrooms, raw', 1],['Onion, raw', 0.5]]],
   ['s1', 'snacks', 'Apple and peanut butter', 'The classic.',[['Apple slices with peanut butter', 1]]],
   ['s2', 'snacks', 'Cheese and whole grain crackers', 'A little cheese, a little crunch.',[['String cheese', 2],['Whole grain crackers', 1]]],
   ['s3', 'snacks', 'Greek yogurt and a handful of almonds', 'Cool, creamy and crunchy.',[['Greek yogurt, plain nonfat', 1],['Almonds', 0.5]]],

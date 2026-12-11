@@ -9,6 +9,10 @@ const RICE = 'The rice is already cooked: use leftover rice or a microwave rice 
 const SHEET = 'A large rimmed baking sheet (a flat metal oven tray with a low edge, about 18 by 13 inches), parchment paper or foil, a knife, a cutting board, oven mitts';
 const TRAY = 'Everything roasts on one baking sheet in the oven, so there is only one pan to wash.';
 const HOT = 'Turn the oven on before you start cutting. It needs about 10 minutes to get hot.';
+const SLOW = 'A slow cooker (4 to 6 quarts), a knife, a cutting board, a large spoon';
+const FOUR = 'This makes 4 dinners. The numbers on the card are for one of them.';
+const THAW = 'If the meat is frozen, thaw it in the fridge overnight first. Frozen meat warms up too slowly in a slow cooker.';
+const KEEP4 = 'Put leftovers in the fridge within 2 hours, in shallow containers, and use within 3 days, or freeze single portions for up to 3 months. Reheat in the microwave or a pot until steaming hot, 165°F (74°C), not in the slow cooker.';
 const BOX = 'A lunch container with a tight lid, an ice pack, an insulated lunch bag';
 const COLD = 'This lunch is packed cold. Keep it in a fridge at work, or in an insulated bag with an ice pack, until you eat.';
 const BLEND = 'A blender, a tall glass, measuring cups and spoons';
@@ -647,4 +651,56 @@ export const PAN_RECIPES = {
     mistakes: [{ wrong: 'The dip tastes sour.', fix: 'Plain yogurt is tangy. Add another pinch of salt and a little more garlic powder.' }, { wrong: 'The dip is too thick.', fix: 'Stir in 1 teaspoon of milk or water at a time until it is as loose as you like.' }],
     keep: 'The dip keeps in a closed container in the fridge for 3 days. Cut vegetables keep for 2 days in a closed container with a damp paper towel.',
     video: { id: 'cW-BlhfB5cg', title: 'Greek Yogurt Ranch Dip', channel: 'Sanford fit Kids' } },
+  // LB12 batch 10 (2026-12-10): 3 slow cooker dinners (d57-d59). Each one makes 4 dinners; the numbers on the card are for one of them.
+  // Only 3, not 8: the recipe text allowance (500 KB, tests/size.mjs) is nearly used up. Videos: found with a web search limited to
+  // youtube.com; all 3 ids answered YouTube's oEmbed live on 2026-12-10; lengths not confirmed, so none stored.
+  d57: { time: '15 min, then 4 hours in the slow cooker', serves: '4 people (the numbers are for one plate)',
+    need: ['Boneless, skinless chicken thighs', 'Teriyaki sauce from a bottle', 'Frozen broccoli florets', 'Cooked white rice', 'Water', SLOW + ', two forks'],
+    amounts: ['1½ lb boneless, skinless chicken thighs (about 6)', '½ cup teriyaki sauce from a bottle', '1 lb frozen broccoli florets (makes about 4 cups cooked)', '1 cup cooked white rice for each plate (4 cups in all)', '¼ cup water', SLOW + ', two forks'],
+    before: [FOUR, THAW, RICE],
+    steps: ['Lay the chicken thighs in the bottom of the slow cooker in one layer. Wash your hands with soap after touching the raw chicken.',
+      'Pour the teriyaki sauce and the water over the chicken.',
+      'Put the lid on. Cook on HIGH for 3 to 3½ hours, or on LOW for 6 hours. Leave the lid on while it cooks.',
+      'Check the chicken: it is done when it is 165°F (74°C) in the thickest part, with no pink inside.',
+      'Lift the chicken onto the cutting board and pull it into shreds with the two forks. Put it back in the pot and stir it into the sauce.',
+      'Tip the frozen broccoli on top of the chicken. Put the lid back on and cook on HIGH for 20 to 30 minutes, until the broccoli is hot all the way through and bright green.',
+      'Heat the rice. For one plate, put 1 cup of rice on the plate and top it with a quarter of the chicken, broccoli and sauce.'],
+    tip: 'The broccoli goes in at the end on purpose. Four hours in a slow cooker would turn it gray and soft.',
+    swaps: ['Chicken breasts work. Check them at 2½ hours on HIGH so they do not dry out.', 'Frozen stir-fry vegetables work in place of broccoli.', 'Brown rice works the same way.'],
+    mistakes: [{ wrong: 'The sauce is watery.', fix: 'The chicken gave off juice. Leave the lid off while the broccoli heats so some of it cooks away.' }, { wrong: 'It tastes very salty.', fix: 'Bottled teriyaki differs a lot. Next time buy one marked "less sodium", and serve with plain rice.' }],
+    keep: 'Keep the rice apart from the chicken. ' + KEEP4,
+    video: { id: 'zb6l0V1tJNw', title: 'Slow Cooker Teriyaki Chicken with Vegetables', channel: 'OnePotChefShow' } },
+  d58: { time: '20 min, then 4 hours in the slow cooker', serves: '4 people (the numbers are for one plate)',
+    need: ['Dry brown or green lentils', 'Sweet potatoes', 'Fresh spinach', 'Onion', 'Cooked brown rice', 'Olive oil', 'Vegetable broth', 'Ground cumin', 'Salt', SLOW + ', a strainer, a vegetable peeler'],
+    amounts: ['1½ cups dry brown or green lentils (makes about 4 cups cooked)', '4 medium sweet potatoes (about 1½ lb)', '8 cups fresh spinach (one 8 oz bag)', '1 cup chopped onion (1 medium onion)', '½ cup cooked brown rice for each plate (2 cups in all)', '2 tablespoons olive oil', '4 cups vegetable broth', '2 teaspoons ground cumin', '¾ teaspoon salt', SLOW + ', a strainer, a vegetable peeler'],
+    before: [FOUR, 'Use brown or green lentils. Red lentils fall apart, which is fine in a curry but not here.', RICE],
+    steps: ['Tip the lentils into the strainer and rinse them under cold water. Pick out any tiny stones.',
+      'Peel the sweet potatoes and cut them into cubes about 1 inch across. Peel and chop the onion.',
+      'Put the lentils, sweet potatoes, onion, olive oil, cumin and broth in the slow cooker. Stir once. Leave the salt out for now: salt early can keep lentils firm.',
+      'Put the lid on. Cook on HIGH for 4 hours, or on LOW for 7 to 8 hours. Leave the lid on while it cooks.',
+      'It is done when the lentils are soft all the way through when you bite one, and the sweet potato cubes mash easily against the side of the pot.',
+      'Stir in the salt. Add the spinach a few handfuls at a time and stir. It wilts into the stew in about 2 minutes.',
+      'Heat the rice. For one plate, put ½ cup of rice on the plate and ladle a quarter of the stew over it.'],
+    tip: 'A squeeze of lemon juice at the table wakes up the whole pot.',
+    swaps: ['Kale works in place of spinach. Add it 30 minutes before the end, since it takes longer to soften.', 'Butternut squash cubes work in place of sweet potato.', 'White rice works the same way, or eat the stew with a spoon and no rice.'],
+    mistakes: [{ wrong: 'The lentils are still firm.', fix: 'Old lentils take longer. Put the lid back on and give them another 30 to 45 minutes on HIGH.' }, { wrong: 'It is too thick.', fix: 'Lentils drink a lot. Stir in ½ cup hot water or broth at the end.' }],
+    keep: KEEP4,
+    video: { id: '3YeztZUa7HI', title: 'Vegan Slow Cooker Sweet Potato & Lentil Dahl', channel: 'Ali - We Made This Life' } },
+  d59: { time: '20 min, then 8 hours in the slow cooker', serves: '4 people (the numbers are for one serving)',
+    need: ['Beef stew meat (chuck)', 'Pearl barley', 'Carrots', 'Mushrooms', 'Onion', 'Beef broth', 'Dried thyme', 'Salt and black pepper', SLOW + ', a strainer'],
+    amounts: ['1½ lb beef stew meat (chuck roast cut into cubes)', '¾ cup dry pearl barley (makes about 3 cups cooked)', '2 cups sliced carrots (about 4 medium carrots)', '4 cups sliced mushrooms (about 10 oz)', '1 cup chopped onion (1 medium onion)', '4 cups beef broth', '1 teaspoon dried thyme', '¾ teaspoon salt and ¼ teaspoon black pepper', SLOW + ', a strainer'],
+    before: [FOUR, THAW, 'Buy pearl barley, not quick-cooking barley. Quick barley turns to mush over a long cook.'],
+    steps: ['Peel the carrots and cut them into slices about ½ inch thick. Peel and chop the onion. Wipe the mushrooms and slice them if they are whole.',
+      'Tip the barley into the strainer and rinse it under cold water.',
+      'Put the carrots, onion, mushrooms and barley in the slow cooker. Add the beef cubes on top. Wash your hands with soap after touching the raw meat.',
+      'Add the thyme, salt and pepper. Pour in the broth and stir once so the barley is under the liquid.',
+      'Put the lid on. Cook on LOW for 8 hours, or on HIGH for 4 to 5 hours. Leave the lid on while it cooks.',
+      'It is done when a cube of beef breaks apart when you press it with the spoon, and the barley is plump and soft with a little chew.',
+      'Stir well. If it is thicker than you like, stir in ½ cup hot water.',
+      'For one serving, ladle a quarter of the stew into a dish.'],
+    tip: 'Barley keeps drinking the broth as it sits. Leftovers will be thicker the next day; a splash of water when reheating loosens them.',
+    swaps: ['A chuck roast cut into 1 inch cubes is the same meat and often costs less.', 'Brown rice works in place of barley. Use ¾ cup and check it at 6 hours on LOW.', 'Celery slices work in place of mushrooms.'],
+    mistakes: [{ wrong: 'The beef is chewy.', fix: 'It needs more time. Put the lid back on for another hour.' }, { wrong: 'The barley soaked up all the broth.', fix: 'Stir in hot water or broth, ½ cup at a time, until it is a stew again.' }],
+    keep: KEEP4,
+    video: { id: 'wcxqbrXoIBw', title: 'This Slow Cooker Beef & Barley Stew Will Change Your Autumn Dinners', channel: "Tom'sFlavorFusion" } },
 };

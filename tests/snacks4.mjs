@@ -23,7 +23,7 @@ for (const id of IDS) {
 }
 ok(new Set(IDS.map((id) => PAN_RECIPES[id].video.id)).size === 8, 'eight different videos');
 const text = (id) => JSON.stringify(PAN_RECIPES[id]);
-ok(Object.keys(PAN_RECIPES).slice(-8).join() === IDS.join(), 'they are the last 8 recipes in recipes-pan.js');
+ok(Object.keys(PAN_RECIPES).slice(32, 40).join() === IDS.join(), 'they follow the breakfasts in recipes-pan.js');
 for (const id of IDS) ok(/quick/.test(TAGS[id]) === (parseInt(PAN_RECIPES[id].time, 10) <= 10), id + ' has the 10 minutes tag exactly when it takes 10 minutes or less');
 ok(/golden and crisp and the cheese is melted/.test(text('s32')) && /medium heat/.test(text('s32')) && /½ cup shredded mozzarella/.test(text('s32')), 'the quesadilla says the heat, the amount and how to tell it is done');
 ok(/broiler/.test(text('s33')) && /2 to 3 minutes/.test(text('s33')) && /oven mitts/.test(text('s33')) && /Wash your hands/.test(text('s33')) && /keeps for 2 days/.test(text('s33')), 'the tuna melt gives the broiler minutes, oven mitts, hand washing and how long open tuna keeps');
