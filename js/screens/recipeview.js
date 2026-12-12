@@ -48,7 +48,7 @@ function CookMode({ meal, onExit }) {
 const List = ({ title, items }) => items && items.length ? html`<h3 class="mt16" style="margin-bottom:8px">${title}</h3>
   <ul style="margin:0;padding-left:22px">${items.map((n) => html`<li style="margin:6px 0">${n}</li>`)}</ul>` : null;
 
-// R10: "Cook once, eat twice". A batch recipe points to tomorrow's meal; the leftovers meal points back to the batch.
+// R10: "Cook once, eat twice": batch and leftovers meals point to each other.
 function TwiceNote({ t, onOpen }) {
   if (!t || typeof t !== 'object' || !t.name) return null;
   const id = t.next || t.from; const where = t.slot ? ` You will find it under ${t.slot} in Meal ideas.` : '';
@@ -90,7 +90,7 @@ export function RecipeView(props) {
 function RecipeBody({ meal, label, onAdd, onBack, onOpen, cookFor }) {
   const hideN = !!useStore().settings.hideNumbers;
   const r = R.RECIPES[meal.id]; const [cook, setCook] = useState(false); const [played, setPlayed] = useState(false);
-  // A recipe always opens at its top, even when she tapped a card far down the Meal ideas list (the sheet keeps its scroll position otherwise).
+  // A recipe always opens at its top.
   const topRef = useRef(null);
   useEffect(() => { const sh = topRef.current && topRef.current.closest && topRef.current.closest('.sheet'); if (sh) sh.scrollTop = 0; }, [meal.id, cook]);
   if (!r) return null;
@@ -127,7 +127,7 @@ function RecipeBody({ meal, label, onAdd, onBack, onOpen, cookFor }) {
 }
 
 // ---------- Meal pictures ----------
-// LB2: a small, friendly picture for each kind of meal, drawn in code in the house style (DESIGN.md). No photos, no outside images.
+// LB2: a small picture for each kind of meal, drawn in code (DESIGN.md). No photos.
 // mealKind(idea) picks one of 8 kinds; MealArt draws it inside a round tile. Tested in tests/mealart.mjs.
 // It lives in this file because the service-worker shell is at its 90-file limit (tests/size.mjs).
 

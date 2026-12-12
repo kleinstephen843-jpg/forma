@@ -33,6 +33,39 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   await p.getByRole('tab', { name: 'Manual' }).tap(); await p.waitForTimeout(300);
   ok(await p.locator('.sheet .seg button.on').innerText() === 'Manual', `${tag}: the Manual tab still opens`);
   await p.context().close();
+  // Second pass (2026-12-12): (3) the diary's color key sits in even columns, (4) "5-minute" stays in one piece,
+  // (5) the planner's "Nothing planned yet" note keeps a gap under the card above, (6) a label that wraps keeps a gentle corner.
+  const q = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1 });
+  if (zoom !== 1) await q.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
+  const shot = async (n) => { if (process.env.SHOTS) await q.screenshot({ path: `${process.env.SHOTS}/${n}-${width}-${zoom}.png` }); };
+  await tab(q, 'Home');
+  const five = await q.evaluate(() => { const el = document.querySelector('#rest-stretch span span'); if (!el) return null; el.scrollIntoView({ block: 'center' }); const bb = el.closest('button').getBoundingClientRect();
+    return { lines: new Set([...el.getClientRects()].map((r) => Math.round(r.top))).size, text: el.closest('button').textContent.trim(), in: bb.left >= 0 && bb.right <= innerWidth && el.closest('button').scrollWidth <= el.closest('button').clientWidth + 1 && el.parentElement.getBoundingClientRect().right <= bb.right - 8, h: bb.height }; });
+  ok(five && five.lines === 1 && five.text === 'Try a 5-minute stretch', `${tag}: "5-minute" stays in one piece on the stretch button`);
+  ok(five && five.in && five.h >= 48, `${tag}: the stretch button shows all its words, is on the screen and 48 px or taller`);
+  await shot('home');
+  await tab(q, 'Nutrition');
+  const key = await q.evaluate(() => { const box = document.querySelector('.legend.g2'); if (!box) return null; box.scrollIntoView({ block: 'center' }); const it = [...box.children].map((x) => x.getBoundingClientRect()); const by = {};
+    for (const r of it) { const t = Math.round(r.top); by[t] = (by[t] || 0) + 1; }
+    return { n: it.length, rows: Object.values(by), lefts: new Set(it.map((r) => Math.round(r.left))).size, in: it.every((r) => r.left >= 0 && r.right <= innerWidth), fit: [...box.children].every((x) => x.scrollWidth <= x.clientWidth + 1) }; });
+  ok(key && key.n === 4, `${tag}: the diary key shows the four meals`);
+  ok(key && new Set(key.rows).size === 1 && key.lefts === key.rows[0], `${tag}: the diary key sits in even columns (${key && key.rows.join(' + ')})`);
+  ok(key && key.in && key.fit, `${tag}: every word of the diary key is on the screen`);
+  await shot('diary');
+  await q.locator('#meal-plan-open').tap(); await q.waitForTimeout(500);
+  const gap = await q.evaluate(() => { const n = document.querySelector('#plan-empty'); if (!n) return null; const note = n.closest('.notice'); return Math.round(note.getBoundingClientRect().top - note.previousElementSibling.getBoundingClientRect().bottom); });
+  ok(gap !== null && gap >= 10, `${tag}: "Nothing planned yet" keeps a gap under the card above it (${gap} px)`);
+  await shot('plan');
+  await q.getByRole('button', { name: 'Close' }).first().tap().catch(() => {}); await q.waitForTimeout(400);
+  await q.getByText('Meal ideas').first().tap(); await q.waitForTimeout(500);
+  await q.locator('#idea-search').fill('slow cooker teriyaki'); await q.waitForTimeout(300);
+  await q.getByRole('button', { name: 'How to make Slow cooker teriyaki chicken with broccoli and rice' }).tap(); await q.waitForTimeout(500);
+  const chips = await q.evaluate(() => [...document.querySelectorAll('.sheet .chip.sm')].map((x) => { const r = x.getBoundingClientRect(); return { t: x.textContent.trim().slice(0, 12), h: r.height, rad: parseFloat(getComputedStyle(x).borderTopLeftRadius), in: r.left >= 0 && r.right <= innerWidth }; }));
+  const serves = chips.find((x) => /^Serves/.test(x.t));
+  ok(serves && chips.every((x) => x.in && x.h >= 48), `${tag}: the recipe labels are on the screen and 48 px or taller`);
+  ok(chips.every((x) => x.rad <= 24 && x.rad >= 20), `${tag}: a recipe label keeps a gentle corner however many lines it has (${serves && Math.round(serves.h)} px tall)`);
+  await shot('recipe');
+  await q.context().close();
 }
 ok(errs.length === 0, 'zero console errors: ' + errs.slice(0, 2).join(' | '));
 await b.close(); srv.kill();

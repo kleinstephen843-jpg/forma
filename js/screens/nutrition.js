@@ -123,7 +123,7 @@ export function Nutrition({ params = {} }) {
           return w > 0 && html`<i style=${`width:${w}%;background:${mealColors[m.id]}`} title=${m.label}></i>`;
         })}
       </div>
-      <div class="legend mt8">${MEALS.map((m) => html`<span><i style=${`background:${mealColors[m.id]}`}></i>${m.label} ${r0(sumItems(day[m.id]).calories)}</span>`)}</div>`}
+      <div class="legend g2 mt8">${MEALS.map((m) => html`<span><i style=${`background:${mealColors[m.id]}`}></i>${m.label} ${r0(sumItems(day[m.id]).calories)}</span>`)}</div>`}
       <div class="row between mt16"><span class="small">Protein, carbs and fat</span><${InfoTip} id="macros" /></div>
       <div class="row macro-row mt8" style="gap:14px">
         <${MacroBar} label="Protein" value=${tot.protein} target=${t.protein} color="var(--protein)" />
