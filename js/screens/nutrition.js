@@ -85,7 +85,7 @@ export function Nutrition({ params = {} }) {
   });
   const mealColors = { breakfast: '#E2B357', lunch: '#E39A78', dinner: '#4F7F6E', snacks: '#8C86C9' };
 
-  // One-handed (persona 37): swipe sideways anywhere on the diary to change day, so the arrows at the top are not the only way.
+  // One-handed (persona 37): swipe sideways on the diary to change day.
   const swipe = useRef(null);
   const onTs = (e) => { const t = e.touches[0]; const sc = e.target.closest && e.target.closest('input,textarea,select,[data-noswipe]'); swipe.current = !sc && t.clientX > 28 && t.clientX < innerWidth - 28 ? { x: t.clientX, y: t.clientY } : null; };
   const onTe = (e) => { const a = swipe.current; swipe.current = null; if (!a) return; const t = e.changedTouches[0]; const dx = t.clientX - a.x, dy = t.clientY - a.y;
@@ -402,7 +402,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
 
 // ---------- This week's meals (LB3) ----------
 // The planner is fetched the first time it is opened, and quietly a moment after this screen appears.
-// It stays out of the service worker's shell list so the first load stays inside its size budget; once fetched it is kept for offline use.
+// It stays out of the shell list (first-load size budget); once fetched it is kept for offline use.
 let planMod = null;
 const loadPlan = () => (planMod ? Promise.resolve(planMod) : import('./mealplanui.js').then((m) => (planMod = m)));
 function MealPlanLazy({ onClose }) {
@@ -420,7 +420,7 @@ function MealPlanLazy({ onClose }) {
 }
 
 // ---------- Meal ideas ----------
-// The ideas list loads the first time it is needed (KK8). useIdeas() gives [list, failed, tryAgain]; the list is empty until it has arrived.
+// The ideas list loads on first need (KK8). useIdeas() gives [list, failed, tryAgain]; empty until it arrives.
 let MEAL_IDEAS = [];
 const ensureIdeas = () => loadIdeas().then(() => (MEAL_IDEAS.length ? MEAL_IDEAS : (MEAL_IDEAS = buildMealIdeas(FOODS))));
 function useIdeas(on = true) {

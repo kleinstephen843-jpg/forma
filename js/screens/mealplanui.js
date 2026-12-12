@@ -24,7 +24,7 @@ export function MealPlanSheet({ ideas, onClose }) {
   const today = dayKey();
   const byId = (id) => ideas.find((m) => m.id === id);
   const dayName = (k) => (PLAN_DAYS.find(([x]) => x === k) || [k, k])[1];
-  // Back on the week, show the day she was working on rather than wherever the last list was scrolled to.
+  // Back on the week, show the day she was on.
   const toWeek = () => { setView('week'); setQ(''); setNote(null); const d = day; setTimeout(() => { try { document.querySelector('.sheet [data-day="' + d + '"]')?.scrollIntoView({ block: 'center' }); } catch {} }, 0); };
 
   if (view === 'pick') {
@@ -45,7 +45,7 @@ export function MealPlanSheet({ ideas, onClose }) {
   }
 
   if (view === 'recipe' && open) {
-    // W36: a planned meal opens its recipe, so she can cook from the plan without hunting for the meal again.
+    // W36: a planned meal opens its recipe.
     return html`<${Sheet} title=${open.name} onClose=${onClose} right=${backBtn('Back to this week', toWeek)}>
       <${RecipeView} meal=${open} cookFor=${plan.cook} onOpen=${(id) => { const m = byId(id); if (m) setOpen(m); }} />
       <button class="u-mh48 btn ghost block mt16" id="plan-recipe-back" onClick=${toWeek}>Back to this week</button>

@@ -250,7 +250,7 @@ export function Stepper({ value, onChange, step = 1, min = 0, max = 999, ariaLab
 }
 
 export function Seg({ options, value, onChange }) {
-  return html`<div class="seg" role="tablist">
+  return html`<div class=${'seg' + (options.length > 3 ? ' seg4' : '')} role="tablist">
     ${options.map((o) => html`<button role="tab" aria-selected=${value === o.id} class=${value === o.id ? 'on' : ''}
       onClick=${() => onChange(o.id)}>${o.label}</button>`)}
   </div>`;
