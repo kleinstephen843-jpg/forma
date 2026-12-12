@@ -67,6 +67,29 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   const under = await q.evaluate(() => { const row = document.querySelector('#recipe-view'); let prev = row; const gaps = []; for (let n = row.nextElementSibling; n && n.classList.contains('notice'); n = n.nextElementSibling) { gaps.push(Math.round(n.getBoundingClientRect().top - prev.getBoundingClientRect().bottom)); prev = n; } return gaps; });
   ok(under.length >= 1 && under.every((g) => g >= 10), `${tag}: the note under the recipe labels keeps a gap (${under.join(' and ')} px)`);
   await shot('recipe');
+  // Third pass (2026-12-12): (7) Progress number tiles: a tile alone on its row fills the row, (8) the "days logged" label stays on one line and off the numbers,
+  // (9) Profile targets the same as (7), (10) "cool-down" stays in one piece.
+  await q.getByRole('button', { name: 'Close' }).first().tap().catch(() => {}); await q.waitForTimeout(400);
+  const tiles = () => q.evaluate(() => { const box = document.querySelector('.screen .f3'); if (!box) return null; const bw = box.getBoundingClientRect(); const it = [...box.children].map((x) => x.getBoundingClientRect()); const rows = {};
+    for (const r of it) (rows[Math.round(r.top)] = rows[Math.round(r.top)] || []).push(r);
+    return { n: it.length, rows: Object.values(rows).map((g) => g.length), full: Object.values(rows).every((g) => Math.abs(g[0].left - bw.left) < 2 && Math.abs(g[g.length - 1].right - bw.right) < 2 && new Set(g.map((r) => Math.round(r.width))).size === 1),
+      fit: [...box.querySelectorAll('.l, .tiny, b')].every((x) => x.scrollWidth <= x.clientWidth + 1 && x.getBoundingClientRect().right <= innerWidth) }; });
+  await tab(q, 'Progress'); await q.waitForTimeout(400);
+  const t3 = await tiles();
+  ok(t3 && t3.n === 3 && t3.full && t3.fit, `${tag}: Progress: the three number tiles fill their rows evenly, none left half wide (${t3 && t3.rows.join(' + ')})`);
+  ok(t3 && (width < 390 || zoom > 1 || t3.rows.length === 1), `${tag}: Progress: three tiles in one row when they fit`);
+  const dl = await q.evaluate(() => { const el = document.querySelector('.screen .tag.u-nw'); if (!el) return null; el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); const o = el.previousElementSibling.getBoundingClientRect(); const c = el.closest('.card').getBoundingClientRect();
+    return { text: el.textContent.trim(), lines: new Set([...el.getClientRects()].map((x) => Math.round(x.top))).size, h: r.height, in: r.left >= c.left && r.right <= c.right, clear: r.left >= o.right - 1 || r.top >= o.bottom - 1 }; });
+  ok(dl && /days logged$/.test(dl.text) && dl.lines === 1, `${tag}: Progress: "${dl && dl.text}" stays on one line`);
+  ok(dl && dl.in && dl.clear, `${tag}: Progress: the "days logged" label is inside its card and not on top of the numbers`);
+  await shot('progress');
+  await tab(q, 'Profile'); await q.waitForTimeout(400);
+  const m3 = await tiles();
+  ok(m3 && m3.n === 3 && m3.full && m3.fit, `${tag}: Profile: Protein, Carbs and Fat fill their rows evenly (${m3 && m3.rows.join(' + ')})`);
+  const cd = await q.evaluate(() => { const el = [...document.querySelectorAll('.screen b .u-nw')].find((x) => x.textContent === 'cool-down'); if (!el) return null; el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect();
+    return { lines: new Set([...el.getClientRects()].map((x) => Math.round(x.top))).size, in: r.left >= 0 && r.right <= el.closest('button').getBoundingClientRect().right, name: el.closest('button').textContent.trim() }; });
+  ok(cd && cd.lines === 1 && cd.in && /^Warm-up and cool-down/.test(cd.name), `${tag}: Profile: "cool-down" stays in one piece and inside its row`);
+  await shot('profile');
   await q.context().close();
 }
 ok(errs.length === 0, 'zero console errors: ' + errs.slice(0, 2).join(' | '));

@@ -2,6 +2,29 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-12 23:33 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one): PLAN STEP 3, APPEARANCE, THIRD PASS. PROGRESS AND PROFILE FLAWS FROM LAST RUN'S LIST ARE FIXED
+- **Which step:** step 3 of Nick's plan (appearance and polish inside the current design), third pass. Step 2 (smart search) is finished. Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`, which I read again at the start; the app stays at 201 meal ideas and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
+- **Fixed and pushed (forma-v322).** All of these showed on a small phone (320 px) or at large text; on a normal phone at normal text every one of these screens looks exactly as before (I compared the pictures).
+  - **Progress, the three number tiles at the top** (Workouts, Weeks in a row, Personal bests): when three do not fit in one row, the third tile used to sit alone, half wide, with an empty space beside it. It now fills its row.
+  - **Profile, Daily targets:** the same for Protein, Carbs and Fat. "Fat" used to sit alone on the left under Protein; it is now centered on its own row.
+  - **Progress, Calories card:** the "5 days logged" label used to wrap to two lines, turn egg-shaped and squeeze the "540 / 1,800 kcal" line beside it. It now stays on one line and, when there is no room beside the numbers, moves under them.
+  - **Profile, Settings:** "Warm-up and cool-down" no longer breaks after "cool-"; "cool-down" stays in one piece.
+- **Checked and found fine, no change needed:**
+  - Profile goal card: "157.9 lb" is not cut off (last run's picture only had confetti over it).
+  - Progress, Personal bests: the missing exercise name was only in the test's made-up data (its pretend workouts have no exercise names). Real workouts saved by the app carry the name, so a real user sees it. No app change.
+- **Size: fitted without raising any limit.** The shell limit is full, so I shortened two code comments in `js/screens/progress.js` (no behavior change).
+- **Test:** `tests/polish320.mjs` now also checks these at 320 px 100%, 320 px 160%, 375 px 130%, 390 px 100% and 430 px 160%: the Progress tiles and the Profile targets fill their rows evenly with no tile left half wide, three tiles sit in one row on a normal phone, the "days logged" label is on one line, inside its card and not on top of the numbers, and "cool-down" is in one piece. Without the fix the new checks fail at every size.
+- **Fast check: FAST PASS**, zero console errors: the standing tests plus 11 named ones (polish320, the three screen sweeps lb9, lb9rows, lb9sheets, a11y, a1, a2, progressday1, profileorder, progressstep, b7), 77 files, 10 minutes. No older test needed changing.
+- **WebKit (the iPhone engine): WEBKIT ALL PASS** on 8 files: polish320, the screen sweeps lb9 and lb9rows, a11y, a1, progressday1, profileorder and b7. (The long sheet sweep lb9sheets ran in Chromium only.)
+- **Looked at by eye:** the top of Progress, the Calories card, Daily targets and Settings at 320 px with 160% text and at 390 px with normal text, before and after.
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `css/app.css` (one line), `js/screens/progress.js` (two words, two comments shortened), `js/screens/profile.js` (two words), `sw.js` (VERSION forma-v322), `tests/polish320.mjs`, this log.
+- **Seen for the next run (not changed yet), at 320 px and 160% text:**
+  - Progress, Body weight chart: the lowest number on the left scale ("157.1") sits on top of the first date under the chart ("Oct 22").
+  - Progress and Profile: the "3 new badges" pop-up covers the page title for a few seconds when the tab opens (it goes away by itself; only check it never covers a button).
+- **Next run:** the weight chart labels, then the workout player and the remaining sheets by eye at 320 px and 160% text the same way. WebKit must pass. Any bigger look change goes in `QA.md` as a proposal for the owner.
+- **Needs a human:** Nick and the owner, the recipe question above. Nothing else.
+
 ## 2026-12-12 17:33 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one): PLAN STEP 3, APPEARANCE, SECOND PASS. THE FOUR FLAWS SEEN LAST RUN ARE FIXED
 - **Which step:** step 3 of Nick's plan (appearance and polish inside the current design), second pass. Step 2 (smart search) is finished. Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`, which I read again at the start; the app stays at 201 meal ideas and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
 - **Fixed and pushed (forma-v320), all four flaws from last run's list.** They showed on a small phone (320 px) at large text; on a normal phone at normal text three of the four look exactly as before.

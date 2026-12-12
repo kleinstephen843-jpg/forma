@@ -11,7 +11,7 @@ import {
   strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg,
 } from '../calc.js';
 import { goalSentence, validGoalKg, passedGoal } from '../goalweight.js';
-// LB4 W9: the range buttons say "1 month", not "1M". The short form is kept only where the words cannot fit (very large text, or a narrow phone with large text).
+// LB4 W9: range buttons say "1 month"; "1M" only where the words cannot fit.
 const rangeOptions = () => { let short = false; try { short = parseFloat(getComputedStyle(document.documentElement).fontSize) * 20 > innerWidth; } catch {}
   return [{ id: '30', label: short ? '1M' : '1 month' }, { id: '90', label: short ? '3M' : '3 months' }, { id: '365', label: short ? '1Y' : '1 year' }, { id: 'all', label: 'All' }]; };
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
@@ -23,7 +23,7 @@ import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
-// The saved data is a new object after every change, so work that only depends on it is done once per change.
+// Saved data is a new object after every change: work on it is done once per change.
 const memo = new WeakMap();
 function memoFor(state, key, make) {
   let m = memo.get(state);
@@ -85,7 +85,7 @@ export function Progress({ params = {} }) {
     <div class="topbar"><div><div class="eyebrow">Progress</div><h1>Your progress</h1></div>
       <span class="tag gray" style="margin-top:8px"><${Icon} name="lock" size=${13} /> Private</span></div>
 
-    <div class="grid3">
+    <div class="grid3 f3">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Weeks in a row</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${prs.length}</div><div class="l">Personal bests</div></div></div>
@@ -138,8 +138,8 @@ export function Progress({ params = {} }) {
     <!-- Nutrition -->
     <div class="section-title"><h2>Calories</h2><span class="small">last 14 days</span></div>
     <div class="card">
-      ${hideN ? html`<p id="nums-hidden-cal" style="margin:0">${logged.length} ${logged.length === 1 ? 'day' : 'days'} logged in the last 14. Calorie numbers are hidden.</p>` : html`      <div class="row between"><div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
-        <span class="tag gray">${logged.length} days logged</span></div>
+      ${hideN ? html`<p id="nums-hidden-cal" style="margin:0">${logged.length} ${logged.length === 1 ? 'day' : 'days'} logged in the last 14. Calorie numbers are hidden.</p>` : html`      <div class="row between u-wrap"><div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgCal ? avgCal.toLocaleString() : '—'}</b><span class="small"> / ${t.calories.toLocaleString()} kcal</span></div>
+        <span class="tag gray u-nw">${logged.length} days logged</span></div>
       <div class="mt12">${logged.length ? html`<${BarChart} unit=" kcal" bars=${cal} target=${t.calories} />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>`}
     </div>
     <div class="section-title"><h2>Protein</h2><span class="small">last 14 days</span></div>

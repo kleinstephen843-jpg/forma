@@ -49,7 +49,7 @@ export function Profile({ params = {} }) {
     <div class="section-title"><h2>Daily targets</h2><button class="link" onClick=${() => setSheet('targets')}>Adjust</button></div>
     <div class="card">
       ${s.settings.hideNumbers ? '' : html`<div class="row between u-wrap"><span class="small">Calories</span><b class="u-fs125">${t.calories.toLocaleString()} kcal</b></div>`}
-      <div class=${'grid3 center' + (s.settings.hideNumbers ? '' : ' mt12')}>
+      <div class=${'grid3 f3 center' + (s.settings.hideNumbers ? '' : ' mt12')}>
         <div><div class="tiny">Protein</div><b style="color:var(--protein-text)">${t.protein} g</b></div>
         <div><div class="tiny">Carbs</div><b style="color:var(--carbs-text)">${t.carbs} g</b></div>
         <div><div class="tiny">Fat</div><b style="color:var(--fat-text)">${t.fat} g</b></div>
@@ -70,7 +70,7 @@ export function Profile({ params = {} }) {
       </button>
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!s.settings.noWarmup}
         onClick=${() => store.update((st) => { st.settings.noWarmup = !st.settings.noWarmup; })}>
-        <span class="grow"><b>Warm-up and cool-down</b><div class="small">A few easy stretches before and after workouts</div></span>
+        <span class="grow"><b>Warm-up and <span class="u-nw">cool-down</span></b><div class="small">A few easy stretches before and after workouts</div></span>
         <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noWarmup ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (!s.settings.noWarmup ? '25px' : '3px')}></span></span>
       </button>
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!s.settings.noSounds}

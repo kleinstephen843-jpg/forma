@@ -628,6 +628,7 @@ select.input { text-overflow: ellipsis; }
 /* LB9 last rows (L21, W35): a logged food's name may take two lines before it is cut; a number stays with its unit. */
 .clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .u-nw { white-space: nowrap; }
+.f3 { display: flex; flex-wrap: wrap; } .f3 > * { flex: 1 1 max(88px, 3.9em); min-width: 0; } /* a tile alone on its row fills it */
 #idea-search::placeholder, #plan-search::placeholder { font-size: min(1em, 6.2vw); } /* L28: the hint fits a 320 px phone at the largest text */
 .sheet:focus { outline: 0; }
 /* LB10: planned and done differ by shape, not only colour: a ring is planned, a filled dot is done. */
