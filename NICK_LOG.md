@@ -10,14 +10,22 @@ Newest run at the top. Each entry: UTC time, task, what changed, how it was chec
   - **Food diary:** the colored key under the calorie bar (Breakfast, Lunch, Dinner, Snacks) now sits in even columns: two by two on a normal phone (this one IS a small visible change at normal size: before it was three and one), one under the other on a small phone at large text.
   - **Home, rest day:** "Try a 5-minute stretch" no longer breaks after "5-"; "5-minute" stays in one piece.
 - **One more, found while looking at the pictures:** on a small phone at large text the little play arrow on that stretch button was squeezed to a dot. Icons inside buttons now keep their size everywhere.
-- **Size: fitted without raising any limit.** The shell limit was full again, so I shortened three code comments in `js/screens/recipeview.js` (no behavior change).
+- **A second small push this run (forma-v321): a gap under the recipe labels.** In every recipe that has a "Before you start" note, the note touched the row of labels above it (time, serves, protein, calories) with no gap, at every phone size. It now has the same 12 px gap as elsewhere. `tests/polish320.mjs` checks it (without the fix it fails at all five sizes). Checked again: **FAST PASS**, zero console errors (the standing tests plus polish320, lb9sheets, a11y, slowcooker, mealplan, cooktwice, skillet; 73 files, 6.5 minutes) and **WEBKIT ALL PASS** on polish320, slowcooker and cooktwice. Looked at by eye at 320 px with 160% text.
+- **Size: fitted without raising any limit.** The shell limit was full again, so I shortened four code comments in `js/screens/recipeview.js` (no behavior change).
 - **Test:** `tests/polish320.mjs` now also checks these four at 320 px 100%, 320 px 160%, 375 px 130%, 390 px 100% and 430 px 160%: the diary key in even columns with every word on the screen, "5-minute" on one line with the whole button label inside the button, a gap of 10 px or more above the "Nothing planned yet" note, and recipe labels on the screen, 48 px or taller, with the gentle corner.
 - **Fast check: FAST PASS**, zero console errors: the standing tests plus 16 named ones (polish320, the three screen sweeps lb9, lb9rows, lb9sheets, a11y, reststretch, mealplan, slowcooker, b7, wk3, playersmall, interrupted, lazytabs, awake, persona32, mealart), 82 files, 9 minutes. No older test needed changing.
 - **WebKit (the iPhone engine): WEBKIT ALL PASS** on 9 files: polish320, the screen sweeps lb9 and lb9rows, a11y, reststretch, mealplan, slowcooker, b7 and wk3. (The long sheet sweep lb9sheets ran in Chromium only.)
 - **Looked at by eye:** Home, the Food diary, "This week's meals" and the slow cooker teriyaki recipe at 320 px with 160% text and at 390 px with normal text, plus Home at all five sizes. Also the Food diary and the recipe in dark mode at iPhone size. Nothing cut off or overlapping.
 - **Stored data:** untouched. Nothing new is saved.
-- **Files:** `css/app.css` (four short lines), `js/screens/home.js` (the stretch button's words), `js/screens/nutrition.js` (one word), `js/screens/recipeview.js` (comments shortened only), `sw.js` (VERSION forma-v320), `tests/polish320.mjs`, this log.
-- **Next run:** go through the Progress and Profile tabs and the workout player by eye at 320 px and 160% text the same way, fix what is found, then the remaining sheets. WebKit must pass. Any bigger look change goes in `QA.md` as a proposal for the owner.
+- **Files:** `css/app.css` (four short lines), `js/screens/home.js` (the stretch button's words), `js/screens/nutrition.js` (one word), `js/screens/recipeview.js` (comments shortened only), `sw.js` (VERSION forma-v320, then forma-v321), `tests/polish320.mjs`, this log.
+- **Seen for the next run (not changed yet), on Progress and Profile at 320 px and 160% text:**
+  - Progress: of the three number tiles at the top (Workouts, Weeks in a row, Personal bests) the third sits alone, half wide, on a second row.
+  - Progress, Calories card: the "5 days logged" label wraps to two lines, turns egg-shaped and squeezes the "540 / 1,800 kcal" line beside it.
+  - Progress, Personal bests: check the row shows the exercise name beside the date; in my picture only "Wed, Dec 2" and the "4.4 lb x 10" label showed.
+  - Profile, Settings: "Warm-up and cool-down" breaks after "cool-" (the same kind of break as "5-minute").
+  - Profile, goal card: check that "157.9 lb" is not cut at the right edge (confetti covered it in my picture).
+  - The Premium card on Profile is Lane A's; I did not judge it.
+- **Next run:** fix those, then look at the workout player and the remaining sheets by eye at 320 px and 160% text the same way. WebKit must pass. Any bigger look change goes in `QA.md` as a proposal for the owner.
 - **Needs a human:** Nick and the owner, the recipe question above. Nothing else.
 
 ## 2026-12-12 05:33 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one): PLAN STEP 3, APPEARANCE, HAS STARTED. TWO SMALL-PHONE FLAWS FIXED

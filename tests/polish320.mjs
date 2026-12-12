@@ -64,6 +64,8 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   const serves = chips.find((x) => /^Serves/.test(x.t));
   ok(serves && chips.every((x) => x.in && x.h >= 48), `${tag}: the recipe labels are on the screen and 48 px or taller`);
   ok(chips.every((x) => x.rad <= 24 && x.rad >= 20), `${tag}: a recipe label keeps a gentle corner however many lines it has (${serves && Math.round(serves.h)} px tall)`);
+  const under = await q.evaluate(() => { const row = document.querySelector('#recipe-view'); let prev = row; const gaps = []; for (let n = row.nextElementSibling; n && n.classList.contains('notice'); n = n.nextElementSibling) { gaps.push(Math.round(n.getBoundingClientRect().top - prev.getBoundingClientRect().bottom)); prev = n; } return gaps; });
+  ok(under.length >= 1 && under.every((g) => g >= 10), `${tag}: the note under the recipe labels keeps a gap (${under.join(' and ')} px)`);
   await shot('recipe');
   await q.context().close();
 }

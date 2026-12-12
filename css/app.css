@@ -308,7 +308,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .notice.info { background: var(--sage-soft); color: var(--sage-d); }
 .notice.err { background: var(--danger-soft); color: #8E3127; }
 .notice svg { flex: none; margin-top: 1px; }
-.card + .notice { margin-top: 12px; }
+.card + .notice, #recipe-view ~ .notice { margin-top: 12px; }
 .btn svg { flex: none; }
 .legend.g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 6px 14px; }
 

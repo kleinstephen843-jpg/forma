@@ -1,4 +1,4 @@
-// The "How to make it" view: ingredients, steps, tips, a Watch button, and Cook mode (one big step at a time).
+// The "How to make it" view, with Cook mode (one big step at a time).
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore } from '../store.js';
 import { Icon, Notice } from '../ui.js';
