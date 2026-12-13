@@ -82,6 +82,16 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
     return { text: el.textContent.trim(), lines: new Set([...el.getClientRects()].map((x) => Math.round(x.top))).size, h: r.height, in: r.left >= c.left && r.right <= c.right, clear: r.left >= o.right - 1 || r.top >= o.bottom - 1 }; });
   ok(dl && /days logged$/.test(dl.text) && dl.lines === 1, `${tag}: Progress: "${dl && dl.text}" stays on one line`);
   ok(dl && dl.in && dl.clear, `${tag}: Progress: the "days logged" label is inside its card and not on top of the numbers`);
+  // Fourth pass (2026-12-13): (11) the weight chart's labels never sit on each other and stay inside the card, (12) a one-line label is still a full pill.
+  const wc = await q.evaluate(() => { const svg = document.querySelector('.screen svg.chart'); if (!svg) return null; svg.scrollIntoView({ block: 'center' }); const c = svg.closest('.card').getBoundingClientRect();
+    const t = [...svg.querySelectorAll('text')].filter((x) => x.textContent).map((x) => { const r = x.getBoundingClientRect(); return { t: x.textContent, l: r.left, r: r.right, top: r.top, b: r.bottom }; });
+    const hit = []; for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) { const a = t[i], b = t[j]; if (a.l < b.r - 1 && b.l < a.r - 1 && a.top < b.b - 1 && b.top < a.b - 1) hit.push(a.t + ' on ' + b.t); }
+    const tg = svg.closest('.card').querySelector('.tag'); const tr = tg && tg.getBoundingClientRect();
+    return { n: t.length, hit, out: t.filter((x) => x.l < c.left + 2 || x.r > c.right - 2).map((x) => x.t), x: t.filter((x) => /^[A-Z]/.test(x.t)).map((x) => x.t), pill: tg && (new Set([...tg.getClientRects()].map((r) => Math.round(r.top))).size > 1 || parseFloat(getComputedStyle(tg).borderTopLeftRadius) >= tr.height / 2 - 0.5) }; });
+  ok(wc && wc.n >= 7 && wc.hit.length === 0, `${tag}: Progress: no weight chart label sits on another (${wc && wc.hit.join(', ')})`);
+  ok(wc && wc.out.length === 0, `${tag}: Progress: every weight chart label is inside the card (${wc && wc.out.join(', ')})`);
+  ok(wc && wc.x[0] === 'Oct 22' && wc.x[wc.x.length - 1] === 'Dec 3' && (zoom > 1 || wc.x.length === 4), `${tag}: Progress: the chart shows the first and the latest date (${wc && wc.x.join(', ')})`);
+  ok(wc && wc.pill, `${tag}: Progress: the "since" label on one line is a full pill`);
   await shot('progress');
   await tab(q, 'Profile'); await q.waitForTimeout(400);
   const m3 = await tiles();

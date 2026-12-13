@@ -1,5 +1,4 @@
-// Simple meal ideas: easy, high-protein meals built from foods already in the database.
-// Pure helpers (no UI). Tested in tests/mealideas.mjs.
+// Meal ideas built from foods in the database. Pure helpers, tests/mealideas.mjs.
 import { TAGS } from './data/recipes-tags.js';
 import { editDist } from './data/foods.js';
 
@@ -8,9 +7,8 @@ let LIST = null; let pending = null;
 export const loadIdeas = () => (pending ||= import('./data/recipes-ideas.js').then((m) => (LIST = m.IDEAS), (e) => { pending = null; throw e; }));
 export const ideasLoaded = () => !!LIST;
 
-// Browse filters for the Meal ideas sheet. quick: ready in 10 minutes or less of work (the first number in the recipe's time);
-// nocook: no stove, oven or microwave; veg: no meat or fish; onepan: all the cooking happens in one pan, pot, tray or bowl
-// (a toaster or microwave rice pouch is not a second pan); budget: pantry and frozen staples; df: no dairy as written. tests/mealideas.mjs checks quick and nocook.
+// Filters. quick: 10 minutes of work or less; nocook: no stove, oven or microwave; veg: no meat or fish;
+// onepan: one pan, pot or tray; budget: pantry and frozen staples; df: no dairy as written.
 export const FILTERS = [['quick', '10 minutes'], ['nocook', 'No cooking'], ['veg', 'Vegetarian'], ['onepan', 'One pan'], ['budget', 'Budget'], ['df', 'Dairy-free'], ['twice', 'Cook once, eat twice']];
 // Tags that are not chips: they only help put meals that fit her eating style first.
 export const HIDDEN_TAGS = ['vegan', 'fish'];

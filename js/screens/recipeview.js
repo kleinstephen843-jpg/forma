@@ -128,8 +128,7 @@ function RecipeBody({ meal, label, onAdd, onBack, onOpen, cookFor }) {
 
 // ---------- Meal pictures ----------
 // LB2: a small picture for each kind of meal, drawn in code (DESIGN.md). No photos.
-// mealKind(idea) picks one of 8 kinds; MealArt draws it inside a round tile. Tested in tests/mealart.mjs.
-// It lives in this file because the service-worker shell is at its 90-file limit (tests/size.mjs).
+// mealKind(idea) picks one of 8 kinds; MealArt draws it in a round tile. tests/mealart.mjs.
 
 export const MEAL_KINDS = ['breakfast', 'lunch', 'dinner', 'snack', 'soup', 'bowl', 'sheetpan', 'nocook'];
 const NAMES = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', soup: 'Soup', bowl: 'Bowl', sheetpan: 'Oven tray meal', nocook: 'Salad or cold plate' };

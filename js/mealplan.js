@@ -1,6 +1,5 @@
-// "This week's meals" (LB3): she picks a few meal ideas for the week, sees them by day, and gets one combined shopping list.
-// Pure helpers, no UI. Stored in the optional `mealPlan` field: { days: { mon: [ideaId, ...], ... } }.
-// The field may be missing or damaged; every reader here copes with that and never throws. Tested in tests/mealplan.mjs.
+// "This week's meals" (LB3). Pure helpers. Optional `mealPlan` field: { days: { mon: [ideaId, ...], ... } }.
+// The field may be missing or damaged; every reader copes and never throws. tests/mealplan.mjs.
 export const PLAN_DAYS = [['mon', 'Monday'], ['tue', 'Tuesday'], ['wed', 'Wednesday'], ['thu', 'Thursday'], ['fri', 'Friday'], ['sat', 'Saturday'], ['sun', 'Sunday']];
 export const MAX_PER_DAY = 6;
 export const MAX_COOK = 4;
