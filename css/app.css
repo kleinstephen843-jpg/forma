@@ -351,7 +351,8 @@ textarea.input { min-height: 90px; resize: vertical; }
 .b-row { background: var(--surface); border-radius: var(--radius-md); padding: 14px; box-shadow: var(--shadow); }
 .b-row + .b-row { margin-top: 10px; }
 .b-row .num { width: 28px; height: 28px; border-radius: 9px; background: var(--sage-soft); color: var(--sage-d); font-weight: 700; display: grid; place-items: center; font-size: 0.875rem; flex: none; }
-.b-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.b-row > .row { flex-wrap: wrap; justify-content: flex-end; } .b-row .grow { flex-basis: calc(100% - 40px); }
+.b-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .b-controls > * { flex: 1 1 max(76px, calc(63px + 1.9em)); min-width: 0; }
 .b-controls .lbl { font-size: 0.875rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; text-align: center; }
 .b-controls .stepper { width: 100%; min-width: 0; justify-content: space-between; }
 .b-controls .stepper input { width: 0; flex: 1; min-width: 0; font-size: 1rem; }
@@ -604,7 +605,7 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 /* X2b: on a very small screen (320 px) at big text a long word like "Experienced" cannot fit beside the picture and tick, so it may break there instead of pushing the page sideways (WebKit) */
 @media (max-width: 340px) { .option b { overflow-wrap: anywhere; } .option .col { min-width: 0; } }
 
-/* LB9 part 2 (rows L11, L13, L15-L20, W37, N5): on the smallest phone at the largest text a short word or a number never splits in the middle; the row wraps on to a second line instead. */
+/* LB9 part 2: at 320 px and large text a word or number never splits; the row wraps instead. */
 .seg { flex-wrap: wrap; }
 .seg4 button { flex-basis: clamp(0px, (12rem + 100px - 100%) * 999, 50% - 2px); }
 .u-wrap { flex-wrap: wrap !important; }
@@ -625,7 +626,7 @@ select.input { text-overflow: ellipsis; }
 .h1fit { font-size: min(2rem, 11vw); }
 #stored-counts b { white-space: nowrap; flex: none; } /* the count on the Privacy sheet split as "1 / 4" */
 
-/* LB9 last rows (L21, W35): a logged food's name may take two lines before it is cut; a number stays with its unit. */
+/* LB9: a logged food's name may take two lines; a number stays with its unit. */
 .clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .u-nw { white-space: nowrap; } .u-b7 { flex-basis: 7rem; }
 .f3 { display: flex; flex-wrap: wrap; } .f3 > * { flex: 1 1 max(88px, 3.9em); min-width: 0; }

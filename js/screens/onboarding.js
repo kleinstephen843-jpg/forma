@@ -218,7 +218,7 @@ export function Onboarding() {
           <div class="small">Your body uses about ${t.tdee.toLocaleString()} calories on a typical day.
             ${f.goal === 'lose' ? ' Your goal is a little lower, so the change stays gentle.' : f.goal === 'muscle' ? ' Your goal is a little higher, to help build muscle.' : ''}</div>
         </div>
-        <div class="grid3 mt12">
+        <div class="grid3 f3 mt12">
           ${[['Protein', t.protein, 'var(--protein)'], ['Carbs', t.carbs, 'var(--carbs)'], ['Fat', t.fat, 'var(--fat)']].map(([l, v, c]) => html`
             <div class="card center" style="padding:14px 8px"><div class="small">${l}</div>
               <div class="stat"><span class="n" style=${`color:${c}`}>${v}</span><span class="small">g</span></div></div>`)}

@@ -360,7 +360,7 @@ function Summary({ a, units }) {
       <h1 style="font-size:2.25rem">Well done!</h1>
       <p class="sub">You finished <b>${a.name}</b></p>
     </div>
-    <div class="grid3 mt24">
+    <div class="grid3 f3 mt24">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${totalSets}</div><div class="l">Sets</div></div></div>
       ${volume > 0 && Math.round(weightOut(volume, units)) > 0

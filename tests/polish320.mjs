@@ -125,6 +125,49 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   ok(sr && sr.box.w >= 47.5 && sr.box.h >= 47.5 && sr.box.off <= 1, `${tag}: player: the Done box is 48 px and centered under its heading`);
   await shot('player');
   await q.context().close();
+  // Sixth pass (2026-12-13): (15) Edit workout: an exercise's name has the row to itself (it was squeezed to one letter per line by the four
+  // buttons), and each number box shows its whole number; (16) Plan: the weekly routine's day names stay whole; (17) three-tile rows fill their rows.
+  const r = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1 });
+  if (zoom !== 1) await r.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
+  const shot2 = async (n) => { if (process.env.SHOTS) await r.screenshot({ path: `${process.env.SHOTS}/${n}-${width}-${zoom}.png` }); };
+  const fill = (sel) => r.evaluate((sel) => { const g = document.querySelector(sel); if (!g) return null; g.scrollIntoView({ block: 'center' }); const gr = g.getBoundingClientRect(); const rows = {};
+    for (const c of g.children) { const x = c.getBoundingClientRect(); const k = Math.round(x.top); (rows[k] = rows[k] || []).push(x); }
+    const split = [...g.querySelectorAll('.n, .l')].some((el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const re = /\S+/g; let m; while ((m = re.exec(n.textContent))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); if (new Set([...rg.getClientRects()].map((q) => Math.round(q.top))).size > 1) return true; } } return false; });
+    return { n: g.children.length, full: Object.values(rows).every((xs) => Math.abs(Math.min(...xs.map((x) => x.left)) - gr.left) < 1.5 && Math.abs(Math.max(...xs.map((x) => x.right)) - gr.right) < 1.5), rows: Object.values(rows).map((xs) => xs.length), split }; }, sel);
+  await tab(r, 'Home');
+  const h3 = await fill('.screen .grid3');
+  ok(h3 && h3.n === 3 && h3.full && !h3.split, `${tag}: Home: the three number tiles fill their rows and no word is split (${h3 && h3.rows.join(' + ')})`);
+  await tab(r, 'Workouts'); await r.getByRole('tab', { name: 'Plan' }).tap(); await r.waitForTimeout(600);
+  const wk = await r.evaluate(() => { const h = [...document.querySelectorAll('.screen h2')].find((x) => x.textContent === 'Weekly routine'); if (!h) return null; const card = h.closest('.section-title').nextElementSibling;
+    return [...card.querySelectorAll('.list-item > b')].map((el) => ({ t: el.textContent, lines: new Set([...el.firstChild.parentElement.getClientRects()].map((x) => Math.round(x.top))).size, h: el.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(el).lineHeight) || 0, next: el.nextElementSibling.getBoundingClientRect().left - el.getBoundingClientRect().left })); });
+  ok(wk && wk.length === 7 && wk.every((x) => x.h < x.lh * 1.5), `${tag}: Plan: each day name of the weekly routine is on one line (${wk && wk.filter((x) => !(x.h < x.lh * 1.5)).map((x) => x.t).join(', ')})`);
+  ok(wk && new Set(wk.map((x) => Math.round(x.next))).size === 1, `${tag}: Plan: the workout names of the weekly routine line up under each other`);
+  await shot2('plan');
+  await r.getByRole('tab', { name: 'My workouts' }).tap(); await r.waitForTimeout(500); await r.getByRole('button', { name: /^Edit/ }).first().tap(); await r.waitForTimeout(700);
+  const ed = await r.evaluate(() => [...document.querySelectorAll('.sheet .b-row')].map((row) => { const c = row.getBoundingClientRect(); const nm = row.querySelector('.grow b'); const rg = document.createRange(); rg.selectNodeContents(nm);
+    const bs = [...row.querySelectorAll('.row > button')].map((x) => x.getBoundingClientRect()); const cells = [...row.querySelectorAll('.b-controls > div')].map((x) => x.getBoundingClientRect()); const ctl = row.querySelector('.b-controls').getBoundingClientRect(); const byRow = {}; for (const x of cells) (byRow[Math.round(x.top)] = byRow[Math.round(x.top)] || []).push(x);
+    const cv = document.createElement('canvas').getContext('2d');
+    return { name: nm.textContent, nameLines: rg.getClientRects().length, nameW: nm.parentElement.getBoundingClientRect().width, btn: bs.length === 4 && bs.every((x) => x.width >= 47.5 && x.height >= 47.5 && x.left >= c.left && x.right <= c.right), oneRow: new Set(bs.map((x) => Math.round(x.top))).size === 1,
+      nums: [...row.querySelectorAll('.stepper input')].map((i) => { const cs = getComputedStyle(i); cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return { v: i.value, need: cv.measureText(i.value).width, has: i.clientWidth }; }),
+      lbl: [...row.querySelectorAll('.b-controls .lbl')].map((l) => ({ t: l.textContent, split: l.scrollWidth > l.clientWidth + 1 })),
+      full: Object.values(byRow).every((xs) => Math.abs(Math.min(...xs.map((x) => x.left)) - ctl.left) < 1.5 && Math.abs(Math.max(...xs.map((x) => x.right)) - ctl.right) < 1.5), per: Object.values(byRow).map((xs) => xs.length) }; }));
+  ok(ed.length >= 3, `${tag}: Edit workout: the exercises are listed (${ed.length})`);
+  for (const x of ed) {
+    ok(x.nameLines === 1 && x.nameW >= 150, `${tag}: Edit workout: "${x.name}" is on one line with room (${x.nameLines} lines, ${Math.round(x.nameW)} px wide)`);
+    ok(x.btn && x.oneRow, `${tag}: Edit workout: Swap, Move up, Move down and Remove for "${x.name}" are 48 px, in one row, inside the card`);
+    ok(x.nums.length === 3 && x.nums.every((n) => n.need <= n.has), `${tag}: Edit workout: every number of "${x.name}" shows whole (${x.nums.filter((n) => !(n.need <= n.has)).map((n) => `${n.v} needs ${Math.round(n.need)} has ${n.has}`).join(', ')})`);
+    ok(x.full && x.lbl.every((l) => !l.split), `${tag}: Edit workout: Sets, Reps and Rest of "${x.name}" fill their rows (${x.per.join(' + ')})`);
+    if (width >= 375 && zoom === 1) ok(x.per.length === 1 && x.per[0] === 3, `${tag}: Edit workout: on a normal phone Sets, Reps and Rest sit in one row as before`);
+  }
+  await shot2('editworkout');
+  await r.getByRole('button', { name: 'Close' }).last().tap().catch(() => {}); await r.waitForTimeout(400);
+  { const d = r.getByRole('button', { name: /^Discard/ }); if (await d.count()) await d.last().tap().catch(() => {}); } await r.waitForTimeout(300);
+  await r.getByRole('tab', { name: 'Body map' }).tap(); await r.waitForTimeout(400);
+  await r.getByRole('button', { name: /Arms|Legs|Core|Back|Chest|Shoulders/ }).first().tap(); await r.waitForTimeout(500); await r.locator('.sheet .ex-card').first().tap(); await r.waitForTimeout(600);
+  const e3 = await fill('.sheet .grid3');
+  ok(e3 && e3.n === 3 && e3.full && !e3.split, `${tag}: exercise sheet: sets, reps and rest tiles fill their rows (${e3 && e3.rows.join(' + ')})`);
+  await shot2('exercise');
+  await r.context().close();
 }
 ok(errs.length === 0, 'zero console errors: ' + errs.slice(0, 2).join(' | '));
 await b.close(); srv.kill();

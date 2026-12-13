@@ -251,7 +251,7 @@ export function Home() {
           ${DOW[d.getDay()][0]}<b>${d.getDate()}</b><i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
       })}
     </div>
-    <div class="grid3 mt12">
+    <div class="grid3 f3 mt12">
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Weeks in a row</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days of food logged</div></div></div>

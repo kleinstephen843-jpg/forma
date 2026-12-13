@@ -86,7 +86,7 @@ export function Planner({ date: initial, highlight = [] }) {
     <div class="card" style="padding:6px 16px">
       ${[1, 2, 3, 4, 5, 6, 0].map((k) => {
         const r = s.routines.find((x) => x.id === s.schedule.weekly[k]);
-        return html`<div class="list-item"><b style="width:44px">${DOW[k]}</b><span class=${'grow ' + (r ? '' : 'small')}>${r ? r.name : 'Rest'}</span></div>`;
+        return html`<div class="list-item"><b style="min-width:2.6em">${DOW[k]}</b><span class=${'grow ' + (r ? '' : 'small')}>${r ? r.name : 'Rest'}</span></div>`;
       })}
     </div>
 
