@@ -390,11 +390,11 @@ textarea.input { min-height: 90px; resize: vertical; }
 .player .progress-dots i { flex: 1; height: 5px; border-radius: 3px; background: #E2DDD4; }
 .player .progress-dots i.done { background: var(--sage); }
 .player .progress-dots i.cur { background: var(--peach); }
-.set-row { display: grid; grid-template-columns: 34px 1fr 1fr 48px; gap: 8px; align-items: center; padding: 8px 0; }
+.set-row { display: grid; grid-template-columns: max(34px, 1.4em) 1fr 1fr max(48px, 2.2em); gap: 8px; align-items: center; padding: 8px 0; }
 .set-row + .set-row { border-top: 1px solid var(--line); }
 .set-row .n { font-weight: 700; color: var(--muted); text-align: center; }
 .set-row .input { min-height: 46px; padding: 8px 10px; text-align: center; font-weight: 600; }
-.set-check { width: 48px; height: 48px; border-radius: var(--radius-sm); border: 2px solid var(--line); display: grid; place-items: center; color: transparent; background: var(--surface); }
+.set-check { width: 48px; height: 48px; border-radius: var(--radius-sm); border: 2px solid var(--line); display: grid; place-items: center; color: transparent; background: var(--surface); justify-self: center; }
 .set-check.on { background: var(--sage); border-color: var(--sage); color: #fff; }
 .set-row.active { background: #FFF8F3; margin: 0 -10px; padding: 8px 10px; border-radius: var(--radius-sm); border-top-color: transparent; }
 .rest-overlay { position: fixed; inset: 0; z-index: 60; background: #3B6556; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; animation: fadeIn .25s; }
@@ -627,8 +627,8 @@ select.input { text-overflow: ellipsis; }
 
 /* LB9 last rows (L21, W35): a logged food's name may take two lines before it is cut; a number stays with its unit. */
 .clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
-.u-nw { white-space: nowrap; }
-.f3 { display: flex; flex-wrap: wrap; } .f3 > * { flex: 1 1 max(88px, 3.9em); min-width: 0; } /* a tile alone on its row fills it */
+.u-nw { white-space: nowrap; } .u-b7 { flex-basis: 7rem; }
+.f3 { display: flex; flex-wrap: wrap; } .f3 > * { flex: 1 1 max(88px, 3.9em); min-width: 0; }
 #idea-search::placeholder, #plan-search::placeholder { font-size: min(1em, 6.2vw); } /* L28: the hint fits a 320 px phone at the largest text */
 .sheet:focus { outline: 0; }
 /* LB10: planned and done differ by shape, not only colour: a ring is planned, a filled dot is done. */

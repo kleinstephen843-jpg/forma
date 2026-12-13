@@ -100,6 +100,30 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
     return { lines: new Set([...el.getClientRects()].map((x) => Math.round(x.top))).size, in: r.left >= 0 && r.right <= el.closest('button').getBoundingClientRect().right, name: el.closest('button').textContent.trim() }; });
   ok(cd && cd.lines === 1 && cd.in && /^Warm-up and cool-down/.test(cd.name), `${tag}: Profile: "cool-down" stays in one piece and inside its row`);
   await shot('profile');
+  // Fifth pass (2026-12-13): (13) My workouts: a saved workout's name and its Start button keep their whole words, (14) the player's "Done" heading stays over its own column.
+  await tab(q, 'Workouts'); await q.getByRole('tab', { name: 'My workouts' }).tap(); await q.waitForTimeout(500);
+  const rc = await q.evaluate(() => { const card = [...document.querySelectorAll('.screen .card')].find((x) => x.querySelector('h3')?.textContent === 'Easy strength'); if (!card) return null; card.scrollIntoView({ block: 'center' });
+    const c = card.getBoundingClientRect(); const h = card.querySelector('h3'); const lines = (el) => new Set([...el.getClientRects()].map((r) => Math.round(r.top))).size; const rg = document.createRange(); rg.selectNodeContents(h);
+    const tg = card.querySelector('.row.top .tag'); const tr = tg.getBoundingClientRect(); const hr = h.getBoundingClientRect();
+    const bs = [...card.querySelectorAll('.row.mt16 button')].map((x) => { const r = x.getBoundingClientRect(); const q = document.createRange(); q.selectNodeContents(x); const t = q.getBoundingClientRect();
+      return { t: x.textContent.trim() || x.getAttribute('aria-label'), h: r.height, w: r.width, in: r.left >= c.left && r.right <= c.right + 0.5, fit: t.left >= r.left + 4 && t.right <= r.right - 4, top: Math.round(r.top) }; });
+    return { nameLines: rg.getClientRects().length, tagLines: lines(tg), tagIn: tr.left >= c.left && tr.right <= c.right, beside: Math.abs(tr.top - hr.top) < 12, bs }; });
+  ok(rc && rc.nameLines === 1, `${tag}: My workouts: the name "Easy strength" is on one line, not broken inside a word (${rc && rc.nameLines} lines)`);
+  ok(rc && rc.tagLines === 1 && rc.tagIn, `${tag}: My workouts: the days label is on one line inside the card`);
+  ok(rc && (width < 390 || zoom > 1 || (rc.beside && new Set(rc.bs.map((x) => x.top)).size === 1)), `${tag}: My workouts: on a normal phone the days sit beside the name and the four buttons in one row`);
+  ok(rc && rc.bs.length === 4 && rc.bs.every((x) => x.h >= 47.5 && x.w >= 47.5 && x.in && x.fit), `${tag}: My workouts: Start, Edit, Duplicate and Delete are 48 px or more and show their whole label (${rc && rc.bs.filter((x) => !(x.h >= 47.5 && x.w >= 47.5 && x.in && x.fit)).map((x) => x.t).join(', ')})`);
+  await shot('myworkouts');
+  await q.getByRole('button', { name: /^Start/ }).first().tap(); await q.waitForTimeout(900);
+  { const g = q.getByText('Got it', { exact: true }); if (await g.count()) await g.first().tap().catch(() => {}); } await q.waitForTimeout(300);
+  await q.getByRole('button', { name: 'Skip warm-up' }).last().tap(); await q.waitForTimeout(800);
+  const sr = await q.evaluate(() => { const rows = [...document.querySelectorAll('.set-row')]; if (rows.length < 2) return null; rows[0].scrollIntoView({ block: 'center' }); const card = rows[0].closest('.card').getBoundingClientRect();
+    const heads = [...rows[0].children].map((x) => { const r = document.createRange(); r.selectNodeContents(x); const t = r.getBoundingClientRect(); const c = x.getBoundingClientRect(); return { t: x.textContent, over: Math.max(c.left - t.left, t.right - c.right), right: t.right }; });
+    const box = rows[1].lastElementChild.getBoundingClientRect(); const col = rows[0].lastElementChild.getBoundingClientRect();
+    return { heads, room: card.right - Math.max(...heads.map((x) => x.right)), box: { w: box.width, h: box.height, off: Math.abs((box.left + box.right) / 2 - (col.left + col.right) / 2) } }; });
+  ok(sr && sr.heads.length === 4 && sr.heads.every((x) => x.over <= 1), `${tag}: player: each heading of the sets table stays over its own column (${sr && sr.heads.filter((x) => x.over > 1).map((x) => x.t).join(', ')})`);
+  ok(sr && sr.room >= 8, `${tag}: player: "Done" keeps room from the card's edge (${sr && Math.round(sr.room)} px)`);
+  ok(sr && sr.box.w >= 47.5 && sr.box.h >= 47.5 && sr.box.off <= 1, `${tag}: player: the Done box is 48 px and centered under its heading`);
+  await shot('player');
   await q.context().close();
 }
 ok(errs.length === 0, 'zero console errors: ' + errs.slice(0, 2).join(' | '));

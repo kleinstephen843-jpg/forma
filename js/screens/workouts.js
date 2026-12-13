@@ -1,4 +1,4 @@
-// WORKOUTS: interactive body map → exercises → build, save and start workouts.
+// WORKOUTS: body map, exercises, build/save/start.
 import { html, useState } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { Icon, Empty, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } from '../ui.js';
@@ -26,7 +26,7 @@ const lastTab = () => { try { const t = localStorage.getItem('forma:workouts-tab
 
 export function Workouts({ params = {} }) {
   const s = useStore();
-  // KK5 persona 31: the Workouts tab opens on the part she used last (a small per-phone memory, never her data).
+  // KK5: opens on the part used last (per-phone memory).
   const [tab, setTabNow] = useState(() => params.tab || lastTab());
   const setTab = (t) => { setTabNow(t); try { localStorage.setItem('forma:workouts-tab', t); } catch (e) { /* private window: fine */ } };
   const [builder, setBuilder] = useState(false);
@@ -309,14 +309,14 @@ function MineTab({ onEdit, onBrowse }) {
     ${s.routines.map((r) => {
       const days = daysFor(r.id);
       return html`<div class="card mt12">
-        <div class="row top">
-          <div class="grow"><h3>${r.name}</h3>
+        <div class="row top u-wrap">
+          <div class="grow u-b7"><h3>${r.name}</h3>
             <div class="small">${r.exercises.length} exercises · about ${estMinutes(r)} min</div>
             ${r.note && html`<div class="tiny">${r.note}</div>`}</div>
           ${days.length > 0 && html`<span class="tag">${days.map((k) => DOW[k]).join(' ')}</span>`}
         </div>
         <div class="chips mt12">${r.exercises.map((x) => html`<span class="tag gray">${byId[x.exId]?.name}</span>`)}</div>
-        <div class="row mt16 gap8">
+        <div class="row mt16 gap8 u-wrap">
           <button class="btn sm grow" onClick=${() => startWorkout(r)}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
           <button class="btn secondary sm" onClick=${() => edit(r)}><${Icon} name="edit" size=${16} /> Edit</button>
           <button class="btn secondary sm" aria-label="Duplicate" onClick=${() => { store.update((st) => { st.routines.push({ ...structuredClone(r), id: uid(), name: r.name + ' (copy)', createdAt: Date.now() }); }); toast('Duplicated'); }}><${Icon} name="copy" size=${16} /></button>
