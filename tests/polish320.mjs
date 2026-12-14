@@ -120,7 +120,7 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
     const heads = [...rows[0].children].map((x) => { const r = document.createRange(); r.selectNodeContents(x); const t = r.getBoundingClientRect(); const c = x.getBoundingClientRect(); return { t: x.textContent, over: Math.max(c.left - t.left, t.right - c.right), right: t.right }; });
     const box = rows[1].lastElementChild.getBoundingClientRect(); const col = rows[0].lastElementChild.getBoundingClientRect();
     return { heads, room: card.right - Math.max(...heads.map((x) => x.right)), box: { w: box.width, h: box.height, off: Math.abs((box.left + box.right) / 2 - (col.left + col.right) / 2) } }; });
-  ok(sr && sr.heads.length === 4 && sr.heads.every((x) => x.over <= 1), `${tag}: player: each heading of the sets table stays over its own column (${sr && sr.heads.filter((x) => x.over > 1).map((x) => x.t).join(', ')})`);
+  ok(sr && (sr.heads.length === 4 || sr.heads.length === 3) && sr.heads.every((x) => x.over <= 1), `${tag}: player: each heading of the sets table stays over its own column (${sr && sr.heads.filter((x) => x.over > 1).map((x) => x.t).join(', ')})`);
   ok(sr && sr.room >= 8, `${tag}: player: "Done" keeps room from the card's edge (${sr && Math.round(sr.room)} px)`);
   ok(sr && sr.box.w >= 47.5 && sr.box.h >= 47.5 && sr.box.off <= 1, `${tag}: player: the Done box is 48 px and centered under its heading`);
   await shot('player');

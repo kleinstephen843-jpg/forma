@@ -23,7 +23,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByRole('button', { name: 'Skip warm-up' }).first().tap(); await p.waitForTimeout(600);
   let t = await p.evaluate(() => document.body.innerText);
   ok(/Exercise 1 of 6 · 0 of 12 sets done/.test(t) && !/\d\/\d+ sets/.test(t), 'W25 the player counts sets in words: ' + (t.match(/Exercise.*done/) || [''])[0]);
-  ok(/Weight is optional\. Leave it blank for moves with no weights\./.test(t) && !/—\s*leave|bodyweight/.test(t), 'W26 the weight hint is plain');
+  ok((/Weight is optional\. Leave it blank for moves with no weights\./.test(t) || /\+ Add weight/.test(t)) && !/—\s*leave|bodyweight/.test(t), 'W26 the weight hint is plain');
   ok(await fits(), 'the set screen has no sideways scroll (' + tag + ')');
   if (shots) await p.screenshot({ path: `${shots}/player-${tag}.png`, fullPage: true });
   await p.getByRole('button', { name: /How to do it/ }).tap(); await p.waitForTimeout(600);

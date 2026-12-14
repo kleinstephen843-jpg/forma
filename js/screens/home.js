@@ -5,7 +5,7 @@ import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
 import { Icon, Ring, CountUp, MacroBar, InfoTip, toast } from '../ui.js';
 import {
-  ymd, greeting, currentTargets, dayTotals, workoutForDate, completedOn, startOfWeek, addDays, histDay,
+  ymd, greeting, currentTargets, dayTotals, workoutForDate, joinDay, completedOn, startOfWeek, addDays, histDay,
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap, lbToKg,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
@@ -20,7 +20,7 @@ import { isPremium, premium, weekNoteCall } from '../premium.js';
 import { tweakOptions, weekPayload, applyTweak } from '../weeknote.js';
 import { bump } from '../premiumuse.js';
 import { planAdaptations, applyAdaptations, undoAdaptations } from '../adapt.js';
-import { nextPlanStep, routineForEdited } from '../planprogress.js';
+import { nextPlanStep, routineForEdited, planNameForDate } from '../planprogress.js';
 import { uid } from '../store.js';
 import { todayNudge, eveningCheckin } from '../reminders.js';
 import { firstWeek } from '../firstweek.js';
@@ -65,7 +65,10 @@ export function Home() {
   const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
   const wk = startOfWeek(new Date());
   const weekDone = s.history.filter((h) => histDay(h) >= ymd(wk)).length + (s.activities || []).filter((x) => x.date >= ymd(wk)).length;
-  const weekPlanned = [0, 1, 2, 3, 4, 5, 6].filter((i) => workoutForDate(s, ymd(addDays(wk, i)))).length;
+  const joined = joinDay(s);   // days before she started are never planned or missed
+  const plannedOn = (ds) => !(joined && ds < joined) && !!workoutForDate(s, ds);
+  const weekPlanned = [0, 1, 2, 3, 4, 5, 6].filter((i) => plannedOn(ymd(addDays(wk, i)))).length;
+  const joinedMidWeek = !!joined && joined > ymd(wk);
 
   return html`<div class="screen">
     <div class="topbar">
@@ -162,7 +165,7 @@ export function Home() {
 
     ${(() => {
       if (welcomeBack(s, { doneToday: doneToday.length > 0 })) return null;
-      const ev = eveningCheckin(s, { today, hour: new Date().getHours(), doneToday: doneToday.length > 0, tomorrow: workoutForDate(s, ymd(addDays(new Date(), 1)))?.name || null });
+      const ev = eveningCheckin(s, { today, hour: new Date().getHours(), doneToday: doneToday.length > 0, tomorrow: (step && !step.finished ? planNameForDate(s, ymd(addDays(new Date(), 1)), today) : workoutForDate(s, ymd(addDays(new Date(), 1)))?.name) || null });
       return ev && html`<div class="u-p14 card tint mt16" role="status">
         <div class="u-aifs row"><span class="u-fs15" aria-hidden="true">🌙</span>
           <div class="grow"><b>${ev.title}</b><div class="small">${ev.text}</div></div></div>
@@ -242,11 +245,11 @@ export function Home() {
             <button class="u-mh48 btn secondary block mt8" id="log-activity-home" onClick=${() => setActOpen(true)}>🚶 Log a walk or other activity</button></div>`}
 
     <!-- This week -->
-    <div class="section-title"><h2>This week</h2><span class="small" id="week-count">${weekPlanned ? `${weekDone} of ${weekPlanned} done` : `${weekDone} ${weekDone === 1 ? 'workout' : 'workouts'} done`}</span></div>
+    <div class="section-title"><h2>This week</h2><span class="small" id="week-count">${weekPlanned ? `${weekDone} of ${weekPlanned} done` : joinedMidWeek && !weekDone ? 'Your first week starts now' : `${weekDone} ${weekDone === 1 ? 'workout' : 'workouts'} done`}</span></div>
     <div class="week-strip">
       ${[0, 1, 2, 3, 4, 5, 6].map((i) => {
         const d = addDays(wk, i), ds = ymd(d);
-        const done = completedOn(s, ds).length > 0, plan = !!workoutForDate(s, ds);
+        const done = completedOn(s, ds).length > 0, plan = plannedOn(ds);
         return html`<button class=${'day-pill' + (ds === today ? ' today' : '')} aria-label=${DOW[d.getDay()] + ' ' + d.getDate() + (done ? ', workout done' : plan ? ', workout planned' : '')} onClick=${() => nav.go('workouts', { tab: 'plan', date: ds })}>
           ${DOW[d.getDay()][0]}<b>${d.getDate()}</b><i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
       })}
@@ -256,7 +259,7 @@ export function Home() {
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${activeWeeksStreak(s)}</div><div class="l">Weeks in a row</div></div></div>
       <div class="card center" style="padding:14px 6px"><div class="stat"><div class="n">${loggedDays(s)}</div><div class="l">Days of food logged</div></div></div>
     </div>
-    <${ShowedUp} s=${s} wk=${wk} />
+    <${ShowedUp} s=${s} wk=${wk} joinedMidWeek=${joinedMidWeek} />
     <${AskCard} />
     ${needsBackup(s) && html`<div class="u-p14 card peach mt16 row" style="flex-wrap:wrap">
       <span class="u-fs15">💾</span>
@@ -280,14 +283,14 @@ function needsBackup(s) {
 const loggedDays = (s) => Object.values(s.diary).filter((d) => dayTotals(d).calories > 0).length;
 
 /** Kind streak card: counts any workout, food log or water. Missed days are "rest passes", never failures. */
-function ShowedUp({ s, wk }) {
+function ShowedUp({ s, wk, joinedMidWeek }) {
   const up = showedUpDates(s), { passesLeft } = showedUpStreak(s);
   const thisWeek = [0, 1, 2, 3, 4, 5, 6].filter((i) => up.has(ymd(addDays(wk, i)))).length;
   return html`<div class="card mt12" style="padding:14px 16px">
     <div class="row"><span class="u-fs15" aria-hidden="true">🌿</span>
       <div class="grow"><b>${thisWeek ? `You showed up ${thisWeek} ${thisWeek === 1 ? 'day' : 'days'} this week` : 'A fresh week, whenever you’re ready'}</b>
         <div class="small">A workout, a meal or a glass of water all count.</div></div></div>
-    ${passesLeft > 0 && html`<div><div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
+    ${passesLeft > 0 && !joinedMidWeek && html`<div><div class="mt8" style="color:var(--sage-d);font-weight:600">🍃 ${passesLeft === 1 ? '1 rest day' : `${passesLeft} rest days`} free this week</div>
     <div class="small">Rest days never break your weeks in a row.</div></div>`}
   </div>`;
 }

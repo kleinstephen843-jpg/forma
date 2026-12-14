@@ -56,6 +56,7 @@ export function Player() {
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
   const [swap, setSwap] = useState(false);
+  const [addW, setAddW] = useState({}); // exIds where she tapped "+ Add weight"
   const [oldOk, setOldOk] = useState(false); // she chose to keep going with a workout left from an earlier day
   const painTip = !s.settings.painTipSeen;
   useEffect(() => keepAwake(), []);
@@ -75,6 +76,11 @@ export function Player() {
 
   const ex = a.exercises[a.idx];
   const meta = byId[ex.exId];
+  // Just my body + a move that needs no kit + never a weight entered for it: no empty "lb" column (a link brings it back).
+  const bodyOnly = (s.profile?.equipment || ['none']).every((e) => e === 'none');
+  const noKit = (meta?.equipment || []).every((e) => e === 'none' || e === 'mat');
+  const hadWeight = ex.sets.some((x) => +x.weight > 0) || (s.history || []).some((h) => (h.exercises || []).some((e) => e.exId === ex.exId && (e.sets || []).some((x) => +x.weight > 0)));
+  const hideW = bodyOnly && noKit && !hadWeight && !addW[ex.exId];
   const next = a.exercises[a.idx + 1];
   const allDone = ex.sets.every((x) => x.done);
   const activeSet = ex.sets.findIndex((x) => !x.done);
@@ -139,12 +145,12 @@ export function Player() {
     })()}
 
     <div class="card mt16" style="padding:10px 14px">
-      <div class="set-row" style="padding-top:2px"><span class="tiny center">Set</span><span class="tiny center">${wUnit(units)}</span><span class="tiny center">${ex.unit === 'sec' ? 'Sec' : 'Reps'}</span><span class="tiny center">Done</span></div>
-      ${ex.sets.map((st, i) => html`<div class=${'set-row' + (i === activeSet ? ' active' : '')}>
+      <div class=${'set-row' + (hideW ? ' no-w' : '')} style="padding-top:2px"><span class="tiny center">Set</span>${!hideW && html`<span class="tiny center">${wUnit(units)}</span>`}<span class="tiny center">${ex.unit === 'sec' ? 'Sec' : 'Reps'}</span><span class="tiny center">Done</span></div>
+      ${ex.sets.map((st, i) => html`<div class=${'set-row' + (hideW ? ' no-w' : '') + (i === activeSet ? ' active' : '')}>
         <span class="n">${i + 1}</span>
-        <${SetField} key=${`w${a.idx}-${i}`} mode="decimal" label=${`Set ${i + 1} weight in ${wUnit(units)}`} placeholder="—"
+        ${!hideW && html`<${SetField} key=${`w${a.idx}-${i}`} mode="decimal" label=${`Set ${i + 1} weight in ${wUnit(units)}`} placeholder="—"
           value=${st.weight === '' ? '' : String(weightOut(st.weight, units))}
-          onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].weight = v === '' ? '' : weightIn(v, units); })} />
+          onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].weight = v === '' ? '' : weightIn(v, units); })} />`}
         <${SetField} key=${`r${a.idx}-${i}`} mode="numeric" label=${`Set ${i + 1} ${ex.unit === 'sec' ? 'seconds' : 'reps'}`} placeholder="0"
           value=${String(st.reps)}
           onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].reps = v === '' ? 0 : Math.round(v); })} />
@@ -155,7 +161,9 @@ export function Player() {
         ${ex.sets.length > 1 && html`<button class="link" style="color:var(--muted)" onClick=${() => upd((x) => { x.exercises[x.idx].sets.pop(); })}>Remove last set</button>`}
       </div>
     </div>
-    <p class="tiny center mt8">Weight is optional. Leave it blank for moves with no weights.</p>
+    ${hideW
+      ? html`<div class="center mt8"><button class="u-mh48 link" id="add-weight" onClick=${() => setAddW((o) => ({ ...o, [ex.exId]: true }))}>+ Add weight</button></div>`
+      : html`<p class="tiny center mt8">Weight is optional. Leave it blank for moves with no weights.</p>`}
 
     <div class="u-f1"></div>
     ${next

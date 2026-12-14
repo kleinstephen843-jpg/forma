@@ -131,6 +131,19 @@ export function workoutForDate(state, dateStr) {
   const id = o || state.schedule.weekly?.[parseYmd(dateStr).getDay()];
   return state.routines.find((r) => r.id === id) || null;
 }
+/** First day she has any data (YYYY-MM-DD), or '' when unknown: earliest of the sign-up day, the streak start and any logged day. Days before it are never "planned" or "missed". */
+export function joinDay(state) {
+  const c = [];
+  const ca = state.profile?.createdAt;
+  if (typeof ca === 'number' && ca > 0) c.push(ymd(new Date(ca)));
+  if (/^\d{4}-\d{2}-\d{2}$/.test(state.streak?.startedOn || '')) c.push(state.streak.startedOn);
+  for (const h of state.history || []) { const d = histDay(h); if (d) c.push(d); }
+  for (const a of state.activities || []) if (a.date) c.push(a.date);
+  for (const d of Object.keys(state.diary || {})) c.push(d);
+  for (const d of Object.keys(state.water || {})) c.push(d);
+  for (const w of state.weights || []) if (w.date) c.push(w.date);
+  return c.sort()[0] || '';
+}
 export function completedOn(state, dateStr) {
   return state.history.filter((h) => h.date === dateStr);
 }

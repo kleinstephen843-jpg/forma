@@ -4,7 +4,7 @@ import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
 import { Icon, Sheet, Empty, toast } from '../ui.js';
 import {
-  ymd, parseYmd, addDays, DOW, DOW_LONG, MONTHS, fmtDate, workoutForDate, completedOn, fmtDuration, weightOut, weightIn, wUnit,
+  ymd, parseYmd, addDays, DOW, DOW_LONG, MONTHS, fmtDate, workoutForDate, joinDay, completedOn, fmtDuration, weightOut, weightIn, wUnit,
 } from '../calc.js';
 import { startWorkout } from './player.js';
 import { editWorkout, deleteWorkout, restoreWorkout } from '../historyedit.js';
@@ -13,6 +13,7 @@ import { cleanNote, NOTE_MAX } from '../notes.js';
 import { ActivitySheet } from './activity.js';
 import { typeOf, activitiesOn } from '../activities.js';
 import { importedActivities, workoutLine } from '../healthcalc.js';
+import { planNameForDate } from '../planprogress.js';
 
 export function Planner({ date: initial, highlight = [] }) {
   const s = useStore();
@@ -27,6 +28,7 @@ export function Planner({ date: initial, highlight = [] }) {
   const offset = (first.getDay() + 6) % 7; // Monday start
   const cells = Array.from({ length: 42 }, (_, i) => addDays(first, i - offset)).filter((d, i, a) => i < 28 || a[i - i % 7].getMonth() === first.getMonth()); // no row made only of next month (W45)
   const selRoutine = workoutForDate(s, sel);
+  const planName = (d) => planNameForDate(s, d, today);
   const selDone = completedOn(s, sel);
   const override = s.schedule.dates[sel];
   const upcoming = Array.from({ length: 14 }, (_, i) => ymd(addDays(new Date(), i)))
@@ -53,7 +55,7 @@ export function Planner({ date: initial, highlight = [] }) {
       <div class="month-grid mt8">
         ${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => html`<div class="h">${d}</div>`)}
         ${cells.map((d) => {
-          const ds = ymd(d), done = completedOn(s, ds).length > 0, plan = !!workoutForDate(s, ds);
+          const ds = ymd(d), done = completedOn(s, ds).length > 0, plan = !!workoutForDate(s, ds) && !(joinDay(s) && ds < joinDay(s));
           const cls = ['c', highlight.includes(ds) && !done && !plan ? 'open' : '', d.getMonth() !== month.getMonth() ? 'out' : '', ds === today ? 'today' : '', ds === sel ? 'sel' : ''].join(' ');
           return html`<button class=${cls} onClick=${() => setSel(ds)} aria-label=${fmtDate(ds) + (done ? ', workout done' : plan ? ', workout planned' : '')}>${d.getDate()}<i class=${'dot ' + (done ? 'done' : plan ? 'plan' : '')}></i></button>`;
         })}
@@ -72,7 +74,7 @@ export function Planner({ date: initial, highlight = [] }) {
       ${importedActivities(s).filter((w) => w.date === sel).map((w) => html`<div class="u-wl list-item act-row">
         <span class="u-fs125 thumb peach">${({ run: '🏃', walk: '🚶', bike: '🚴', swim: '🏊', yoga: '🧘', dance: '💃' })[w.kind] || '✨'}</span>
         <div class="grow"><b>${workoutLine(w, s.profile.units)}</b><div class="tiny">From Apple Health</div></div></div>`)}
-      ${!selDone.length && html`<h3 class="mt8">${selRoutine ? selRoutine.name : 'Rest day'}</h3>
+      ${!selDone.length && html`<h3 class="mt8">${selRoutine ? (planName(sel) || selRoutine.name) : 'Rest day'}</h3>
         <div class="small">${selRoutine ? `${selRoutine.exercises.length} exercises${override ? ' · just this day' : ' · weekly'}` : 'No workout planned'}</div>`}
       <label class="u-mb0 field mt12"><span>Plan for this day</span>
         <select class="input" value=${override || (s.schedule.weekly[parseYmd(sel).getDay()] ?? 'rest')} onChange=${(e) => assign(e.target.value)}>
@@ -95,7 +97,7 @@ export function Planner({ date: initial, highlight = [] }) {
       ${!upcoming.length && html`<${Empty} emoji="🗓️" action="Plan my week" onAction=${() => setWeekly(true)}>Nothing planned in the next two weeks.<//>`}
       ${upcoming.map((u) => html`<button class="u-wl list-item" onClick=${() => { setSel(u.d); setMonth(new Date(parseYmd(u.d).getFullYear(), parseYmd(u.d).getMonth(), 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
         <span class="thumb peach"><${Icon} name="calendar" size=${20} /></span>
-        <div class="grow"><b>${u.r.name}</b><div class="tiny">${u.d === today ? 'Today' : fmtDate(u.d)}</div></div><${Icon} name="right" size=${18} /></button>`)}
+        <div class="grow"><b>${planName(u.d) || u.r.name}</b><div class="tiny">${u.d === today ? 'Today' : fmtDate(u.d)}</div></div><${Icon} name="right" size=${18} /></button>`)}
     </div>
 
     <div class="section-title" id="past-workouts"><h2>Past workouts</h2><span class="small">${s.history.length} workouts${(s.activities || []).length ? ` · ${s.activities.length} activit${s.activities.length === 1 ? "y" : "ies"}` : ""}</span></div>
