@@ -31,6 +31,11 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   ok(seg.rows.length === rows && seg.rows.every((n) => n === 4 / rows), `${tag}: the tabs sit ${rows === 1 ? 'in one row' : 'two by two'} (${seg.rows.join(' + ')})`);
   ok(seg.h >= 48 && seg.in && seg.same, `${tag}: every tab is 48 px tall or more, shows its whole word and is the same width`);
   await p.getByRole('tab', { name: 'Manual' }).tap(); await p.waitForTimeout(300);
+  // Eighth pass (2026-12-14): (22) the four meal buttons (Breakfast, Lunch, Dinner, Snacks) sit in one row or two by two, never three and one.
+  const mc = await p.evaluate(() => { const bs = [...document.querySelectorAll('.sheet .m4 button')]; const by = {}; for (const x of bs) { const t = Math.round(x.getBoundingClientRect().top); by[t] = (by[t] || 0) + 1; }
+    return { t: bs.map((x) => x.textContent.trim()).join(' '), rows: Object.values(by), ok: bs.every((x) => { const r = x.getBoundingClientRect(); return r.height >= 48 && r.left >= 0 && r.right <= innerWidth && x.scrollWidth <= x.clientWidth + 1; }) }; });
+  ok(mc.t === 'Breakfast Lunch Dinner Snacks' && mc.ok, `${tag}: Add food: the four meal buttons are there, 48 px tall or more, with their whole word`);
+  ok(mc.rows.join('+') === (width === 390 ? '4' : '2+2'), `${tag}: Add food: the meal buttons sit ${width === 390 ? 'in one row' : 'two by two'} (${mc.rows.join(' + ')})`);
   ok(await p.locator('.sheet .seg button.on').innerText() === 'Manual', `${tag}: the Manual tab still opens`);
   await p.context().close();
   // Second pass (2026-12-12): (3) the diary's color key sits in even columns, (4) "5-minute" stays in one piece,
@@ -106,6 +111,14 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   const cd = await q.evaluate(() => { const el = [...document.querySelectorAll('.screen b .u-nw')].find((x) => x.textContent === 'cool-down'); if (!el) return null; el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect();
     return { lines: new Set([...el.getClientRects()].map((x) => Math.round(x.top))).size, in: r.left >= 0 && r.right <= el.closest('button').getBoundingClientRect().right, name: el.closest('button').textContent.trim() }; });
   ok(cd && cd.lines === 1 && cd.in && /^Warm-up and cool-down/.test(cd.name), `${tag}: Profile: "cool-down" stays in one piece and inside its row`);
+  // Eighth pass (2026-12-14): (23) Daily targets: "1,800 kcal" stays in one piece and inside its card; the number goes under "Calories" when both do not fit.
+  await q.getByRole('button', { name: 'Adjust' }).first().tap(); await q.waitForTimeout(500);
+  const dt = await q.evaluate(() => { const b = [...document.querySelectorAll('.sheet .card b')].find((x) => /kcal$/.test(x.textContent)); if (!b) return null; const c = b.closest('.card').getBoundingClientRect(); const r = b.getBoundingClientRect(); const sp = b.previousElementSibling; const g = document.createRange(); g.selectNodeContents(sp);
+    return { t: b.textContent, lines: new Set([...b.getClientRects()].map((x) => Math.round(x.top))).size, in: r.left >= c.left && r.right <= c.right, right: Math.round(c.right - r.right), lab: new Set([...g.getClientRects()].map((x) => Math.round(x.top / 12))).size, clash: sp.getBoundingClientRect().right > r.left && Math.abs(sp.getBoundingClientRect().top - r.top) < 8 }; });
+  ok(dt && /^[\d,]+ kcal$/.test(dt.t) && dt.lines === 1 && dt.in && !dt.clash, `${tag}: Daily targets: the calorie number is on one line, inside its card and clear of the word Calories (${dt && dt.t})`);
+  ok(dt && dt.right <= 24, `${tag}: Daily targets: the calorie number keeps to the right like the other numbers (${dt && dt.right} px from the edge)`);
+  await shot('targets');
+  await q.getByRole('button', { name: 'Close' }).first().tap(); await q.waitForTimeout(400);
   await shot('profile');
   // Fifth pass (2026-12-13): (13) My workouts: a saved workout's name and its Start button keep their whole words, (14) the player's "Done" heading stays over its own column.
   await tab(q, 'Workouts'); await q.getByRole('tab', { name: 'My workouts' }).tap(); await q.waitForTimeout(500);
@@ -119,6 +132,9 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   ok(rc && rc.tagLines === 1 && rc.tagIn, `${tag}: My workouts: the days label is on one line inside the card`);
   ok(rc && (width < 390 || zoom > 1 || (rc.beside && new Set(rc.bs.map((x) => x.top)).size === 1)), `${tag}: My workouts: on a normal phone the days sit beside the name and the four buttons in one row`);
   ok(rc && rc.bs.length === 4 && rc.bs.every((x) => x.h >= 47.5 && x.w >= 47.5 && x.in && x.fit), `${tag}: My workouts: Start, Edit, Duplicate and Delete are 48 px or more and show their whole label (${rc && rc.bs.filter((x) => !(x.h >= 47.5 && x.w >= 47.5 && x.in && x.fit)).map((x) => x.t).join(', ')})`);
+  // Eighth pass (2026-12-14): (21) no button is left alone under the others: one row of four, or Start across the card with Edit, Duplicate, Delete under it.
+  const tops = rc ? [...new Set(rc.bs.map((x) => x.top))].map((t) => rc.bs.filter((x) => x.top === t)) : [];
+  ok(rc && (tops.length === 1 || (tops.length === 2 && tops[0].length === 1 && /Start/.test(tops[0][0].t) && tops[1].length === 3 && tops[0][0].w > tops[1][0].w + 96 && Math.abs(tops[0][0].w - tops[1].reduce((n, x) => n + x.w, 16)) < 2)), `${tag}: My workouts: the buttons are one row, or Start across the card and the other three filling the row under it (${tops.map((r) => r.length).join(' + ')})`);
   await shot('myworkouts');
   await q.getByRole('button', { name: /^Start/ }).first().tap(); await q.waitForTimeout(900);
   { const g = q.getByText('Got it', { exact: true }); if (await g.count()) await g.first().tap().catch(() => {}); } await q.waitForTimeout(300);

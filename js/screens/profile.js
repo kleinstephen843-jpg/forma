@@ -212,7 +212,7 @@ function TargetsSheet({ onClose }) {
     <${Seg} value=${auto ? 'auto' : 'custom'} onChange=${(v) => { setAuto(v === 'auto'); if (v === 'auto') setF(sug); }}
       options=${[{ id: 'auto', label: 'Recommended' }, { id: 'custom', label: 'Custom' }]} />
     ${auto ? html`<div class="card mt12">
-        ${s.settings.hideNumbers ? '' : html`<div class="row between"><span>Calories <${InfoTip} id="calories" /></span><b>${sug.calories.toLocaleString()} kcal</b></div>`}
+        ${s.settings.hideNumbers ? '' : html`<div class="row between u-wrap"><span>Calories <${InfoTip} id="calories" /></span><b class="u-nw" style="margin-left:auto">${sug.calories.toLocaleString()} kcal</b></div>`}
         <div class=${'row between' + (s.settings.hideNumbers ? '' : ' mt8')}><span>Protein <${InfoTip} id="protein" /></span><b>${sug.protein} g</b></div>
         <div class="row between mt8"><span>Carbs</span><b>${sug.carbs} g</b></div>
         <div class="row between mt8"><span>Fat</span><b>${sug.fat} g</b></div>

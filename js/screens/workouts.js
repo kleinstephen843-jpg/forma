@@ -316,8 +316,8 @@ function MineTab({ onEdit, onBrowse }) {
           ${days.length > 0 && html`<span class="tag">${days.map((k) => DOW[k]).join(' ')}</span>`}
         </div>
         <div class="chips mt12">${r.exercises.map((x) => html`<span class="tag gray">${byId[x.exId]?.name}</span>`)}</div>
-        <div class="row mt16 gap8 u-wrap">
-          <button class="btn sm grow" onClick=${() => startWorkout(r)}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
+        <div class="row mt16 gap8 u-wrap rb">
+          <button class="btn sm" onClick=${() => startWorkout(r)}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
           <button class="btn secondary sm" onClick=${() => edit(r)}><${Icon} name="edit" size=${16} /> Edit</button>
           <button class="btn secondary sm" aria-label="Duplicate" onClick=${() => { store.update((st) => { st.routines.push({ ...structuredClone(r), id: uid(), name: r.name + ' (copy)', createdAt: Date.now() }); }); toast('Duplicated'); }}><${Icon} name="copy" size=${16} /></button>
           <button class="btn danger sm" aria-label="Delete" onClick=${() => setConfirm(r)}><${Icon} name="trash" size=${16} /></button>

@@ -611,6 +611,9 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 .seg4 button { flex-basis: clamp(0px, (12rem + 100px - 100%) * 999, 50% - 2px); }
 .u-wrap { flex-wrap: wrap !important; }
 .u-wrap > .btn.grow { flex-basis: auto; }
+.m4 > * { min-width: clamp(0px, (12.3rem + 142px - 100%) * 999, 50% - 4px); }
+.rb > :first-child { flex: 999 1 clamp(0px, (4rem + 233px - 100%) * 999, 100%); }
+.rb > :nth-child(2) { flex-grow: 1; }
 .macro .l, .big-num, .pr-badge, .cal-side .small, .hero-card h2, .list-item > .small { overflow-wrap: normal; word-break: normal; }
 .big-num, .pr-badge { white-space: nowrap; }
 .cal-side { flex-basis: 7.5rem; }
