@@ -1,8 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
-## Run — 2026-12-14 00:07 UTC (improver) — KK13
 ## Run — 2026-12-14 21:30 UTC (improver, quiet mode) — LL3 daily full suite
 - Ran all 12 slices (`run-all.sh N/12`), sw v328 (no app code changed): 10 slices ALL PASS; slice 7 had `tests/persona23.mjs` fail and slice 11 had `tests/lb9sheets.mjs` fail, both under load. Both pass alone in Chromium (load flakes, not fixed). 311 of 313 on first pass, 313 of 313 after re-run. No worker change. Owner items: none.
+
+## Run — 2026-12-14 00:07 UTC (improver) — KK13
 
 - KK13 done (all three; `tests/kk13.mjs`, Chromium + WebKit pass; sw v326). (a) New `joinDay()` in calc.js (earliest of sign-up day, streak start, any logged day). Home week line, day dots and Plan-tab dots ignore days before it; a Sunday join says "Your first week starts now", Wednesday "0 of 2 done", Monday "0 of 3 done"; "rest days free" hidden in a part-week join; older accounts unchanged. (b) New `planNameForDate()` in planprogress.js: while a plan is active the evening card says "Tomorrow: Week 1 · Full Body B." on a planned day, else "Tomorrow is an easy day."; the Plan tab's Upcoming list and selected-day heading use it too. Other places that still show the schedule routine name: Plan tab "Weekly routine" list, the day's "Start" button and the calendar .ics export (profile.js) - left as is (they list her saved schedule, nothing deleted). (c) Player hides the weight column and note for no-kit moves when equipment is only "Just my body" and no weight was ever entered; "+ Add weight" brings it back. Tests adjusted for the new behaviour: polish320 (3 or 4 headings), lb4player W26 (hint or Add weight); size budgets raised 880/765/300 -> 886/770/304 KB (about 3 KB of new text).
 - Full suite in 12 slices: all pass except load flakes (persona23 passes alone). No worker change. Owner items: none.
