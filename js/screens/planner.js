@@ -168,7 +168,7 @@ function HistorySheet({ h: h0, onClose }) {
     ${h.exercises.map((e) => html`<div class="u-p14 card mt12">
       <b>${e.name}</b>
       ${e.sets.map((x, i) => html`<div class="row between small" style="padding:3px 0;color:${x.done ? 'var(--ink-2)' : 'var(--muted)'}">
-        <span>Set ${i + 1}</span><span>${x.weight ? `${weightOut(x.weight, units)} ${wUnit(units)} × ` : ''}${x.reps} ${e.unit === 'sec' ? 'sec' : 'reps'} ${x.done ? '✓' : '(skipped)'}</span></div>`)}
+        <span class="u-nw">Set ${i + 1}</span><span style="text-align:right">${x.weight ? `${weightOut(x.weight, units)} ${wUnit(units)} × ` : ''}${x.reps} ${e.unit === 'sec' ? 'sec' : 'reps'} ${x.done ? '✓' : '(skipped)'}</span></div>`)}
     </div>`)}
     <button class="u-mh48 btn secondary block mt16" id="fix-workout" onClick=${() => setEditing(true)}>Fix this workout</button>
   </${Sheet}>`;
@@ -177,10 +177,10 @@ function HistorySheet({ h: h0, onClose }) {
     <label class="field"><span>Day</span><input class="input" id="fix-date" type="date" max=${ymd()} value=${date} onInput=${(e) => e.target.value && setDate(e.target.value)} /></label>
     ${h.exercises.map((e, i) => html`<div class="u-p14 card mt12">
       <b>${e.name}</b>
-      ${e.sets.map((x, j) => html`<div class="row mt8" style="gap:8px;align-items:center">
-        <span class="small" style="width:44px">Set ${j + 1}</span>
-        ${e.unit !== 'sec' && html`<input class="input fix-w" aria-label=${`Set ${j + 1} weight in ${wUnit(units)}`} type="number" inputmode="decimal" placeholder=${wUnit(units)} style="width:84px;min-height:48px" value=${rows[i][j].weight} onInput=${(ev) => setRow(i, j, { weight: ev.target.value })} />`}
-        <input class="input fix-r" aria-label=${`Set ${j + 1} ${e.unit === 'sec' ? 'seconds' : 'reps'}`} type="number" inputmode="numeric" placeholder=${e.unit === 'sec' ? 'sec' : 'reps'} style="width:84px;min-height:48px" value=${rows[i][j].reps} onInput=${(ev) => setRow(i, j, { reps: ev.target.value })} />
+      ${e.sets.map((x, j) => html`<div class="row u-wrap mt8" style="gap:8px;align-items:center">
+        <span class="small u-nw" style="min-width:2.6em">Set ${j + 1}</span>
+        ${e.unit !== 'sec' && html`<input class="input fix-w" aria-label=${`Set ${j + 1} weight in ${wUnit(units)}`} type="number" inputmode="decimal" placeholder=${wUnit(units)} style="flex:1 1 64px;min-width:64px;max-width:84px;min-height:48px" value=${rows[i][j].weight} onInput=${(ev) => setRow(i, j, { weight: ev.target.value })} />`}
+        <input class="input fix-r" aria-label=${`Set ${j + 1} ${e.unit === 'sec' ? 'seconds' : 'reps'}`} type="number" inputmode="numeric" placeholder=${e.unit === 'sec' ? 'sec' : 'reps'} style="flex:1 1 64px;min-width:64px;max-width:84px;min-height:48px" value=${rows[i][j].reps} onInput=${(ev) => setRow(i, j, { reps: ev.target.value })} />
         <button class="u-mh48" class=${'chip sm' + (rows[i][j].done ? ' on' : '')} aria-pressed=${rows[i][j].done} onClick=${() => setRow(i, j, { done: !rows[i][j].done })}>${rows[i][j].done ? 'Done' : 'Skipped'}</button>
       </div>`)}
     </div>`)}

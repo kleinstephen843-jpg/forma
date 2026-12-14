@@ -56,7 +56,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await m.getByRole('button', { name: /^Nutrition/ }).last().tap(); await m.waitForTimeout(400);
   const mi = m.getByRole('button', { name: /Meal ideas/ }); await mi.scrollIntoViewIfNeeded(); await mi.tap(); await m.waitForTimeout(800);
   const sheet = await m.locator('.sheet').last().innerText();
-  ok(!/foods in your list/.test(sheet) && /Simple meals with plenty of protein\. Tap How to make it/.test(sheet), 'W34 the Meal ideas intro does not mention "your list"');
+  ok(!/foods in your list/.test(sheet) && /Simple meals with plenty of protein\.\s*Kindstart does not check/.test(sheet), 'W34 the Meal ideas intro does not mention "your list"');
   const nums = await m.locator('[data-idea] .idea-nums').allInnerTexts();
   ok(nums.length > 5 && nums.every((x) => /^\d+ g protein · \d+ calories$/.test(x.trim())), 'W33 every meal idea card labels its numbers: ' + nums[0]);
   ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Meal ideas has no sideways scroll (' + tag + ')');

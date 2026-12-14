@@ -58,6 +58,13 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   await shot('plan');
   await q.getByRole('button', { name: 'Close' }).first().tap().catch(() => {}); await q.waitForTimeout(400);
   await q.getByText('Meal ideas').first().tap(); await q.waitForTimeout(500);
+  // Seventh pass (2026-12-14, owner's note): a short intro so a meal shows when Meal ideas opens; the allergy line stays in view above the search box.
+  const mi = await q.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); const a = sh.querySelector('#ideas-allergy-note').getBoundingClientRect(); const c = sh.querySelector('#idea-list .card'); const cr = c.getBoundingClientRect();
+    return { intro: sh.querySelector('p.small').textContent.trim(), aTop: a.top, aBot: a.bottom, sTop: sh.querySelector('#idea-search').getBoundingClientRect().top, cTop: cr.top, items: c.querySelector('.small.mt8').getBoundingClientRect().bottom, ih: innerHeight }; });
+  ok(mi.intro === 'Simple meals with plenty of protein.', `${tag}: the Meal ideas intro is one short line`);
+  ok(mi.aTop > 0 && mi.aBot <= mi.sTop && mi.aBot < mi.ih, `${tag}: the allergy line shows above the search box when Meal ideas opens`);
+  if (zoom === 1 && width >= 375) ok(mi.cTop < mi.ih * 0.72 && mi.items <= mi.ih, `${tag}: the first meal (name, numbers and foods) shows when Meal ideas opens (starts at ${Math.round(mi.cTop)} of ${mi.ih})`);
+  await shot('ideas');
   await q.locator('#idea-search').fill('slow cooker teriyaki'); await q.waitForTimeout(300);
   await q.getByRole('button', { name: 'How to make Slow cooker teriyaki chicken with broccoli and rice' }).tap(); await q.waitForTimeout(500);
   const chips = await q.evaluate(() => [...document.querySelectorAll('.sheet .chip.sm')].map((x) => { const r = x.getBoundingClientRect(); return { t: x.textContent.trim().slice(0, 12), h: r.height, rad: parseFloat(getComputedStyle(x).borderTopLeftRadius), in: r.left >= 0 && r.right <= innerWidth }; }));
@@ -168,6 +175,25 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   ok(e3 && e3.n === 3 && e3.full && !e3.split, `${tag}: exercise sheet: sets, reps and rest tiles fill their rows (${e3 && e3.rows.join(' + ')})`);
   await shot2('exercise');
   await r.context().close();
+  // Seventh pass (2026-12-14): a past workout and its "Fix this workout" sheet keep "Set 1" in one piece, every number box wide enough, the Done button whole.
+  const h = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1 });
+  if (zoom !== 1) await h.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
+  await tab(h, 'Workouts'); await h.locator('#quick-past').tap(); await h.waitForTimeout(500);
+  await h.locator('#past-workouts + .card button').first().tap(); await h.waitForTimeout(500);
+  const lines = (sel) => h.evaluate((sel) => [...document.querySelectorAll(sel)].filter((x) => /^Set \d+$/.test(x.textContent.trim())).map((x) => { const q = document.createRange(); q.selectNodeContents(x); return new Set([...q.getClientRects()].map((c) => Math.round(c.top))).size; }), sel);
+  const v = await lines('.sheet .card .row span');
+  ok(v.length >= 3 && v.every((n) => n === 1), `${tag}: in a past workout every "Set 1" label is on one line (${v.join(',')})`);
+  await h.locator('#fix-workout').tap(); await h.waitForTimeout(400);
+  const f = await lines('.sheet .card .row span');
+  ok(f.length >= 3 && f.every((n) => n === 1), `${tag}: in Fix this workout every "Set 1" label is on one line (${f.join(',')})`);
+  const fx = await h.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); const card = (x) => x.closest('.card').getBoundingClientRect();
+    const ins = [...sh.querySelectorAll('.fix-w, .fix-r')].map((x) => { const c = x.getBoundingClientRect(); const k = card(x); return { w: c.width, h: c.height, in: c.left >= k.left && c.right <= k.right }; });
+    const bs = [...sh.querySelectorAll('.card .chip')].map((x) => { const c = x.getBoundingClientRect(); const k = card(x); return { h: c.height, in: c.left >= k.left && c.right <= k.right - 8 && c.right <= innerWidth, fit: x.scrollWidth <= x.clientWidth + 1 }; });
+    return { ins, bs }; });
+  ok(fx.ins.length >= 4 && fx.ins.every((x) => x.w >= 60 && x.h >= 48 && x.in), `${tag}: Fix this workout: every number box is 60 px wide or more and inside its card (${fx.ins.map((x) => Math.round(x.w)).join(',')})`);
+  ok(fx.bs.length >= 3 && fx.bs.every((x) => x.h >= 48 && x.in && x.fit), `${tag}: Fix this workout: every Done button is whole, inside its card and 48 px tall`);
+  if (process.env.SHOTS) await h.screenshot({ path: `${process.env.SHOTS}/fix-${width}-${zoom}.png` });
+  await h.context().close();
 }
 ok(errs.length === 0, 'zero console errors: ' + errs.slice(0, 2).join(' | '));
 await b.close(); srv.kill();
