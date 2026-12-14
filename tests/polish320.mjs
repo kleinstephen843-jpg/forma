@@ -210,6 +210,38 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   ok(fx.bs.length >= 3 && fx.bs.every((x) => x.h >= 48 && x.in && x.fit), `${tag}: Fix this workout: every Done button is whole, inside its card and 48 px tall`);
   if (process.env.SHOTS) await h.screenshot({ path: `${process.env.SHOTS}/fix-${width}-${zoom}.png` });
   await h.context().close();
+  // Ninth pass (2026-12-14): (26) Edit food and (27) the serving sheet keep their labels and numbers whole at large text, (28) the measurement boxes line up.
+  const n = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1 });
+  if (zoom !== 1) await n.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
+  const look = () => n.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); const one = (x) => x.getBoundingClientRect().height < 2 * parseFloat(getComputedStyle(x).fontSize);
+    const st = sh.querySelector('.stepper'); const sr = st.getBoundingClientRect(); const k = st.closest('.card').getBoundingClientRect(); const lab = st.parentElement.querySelector('.small');
+    const tiles = [...sh.querySelectorAll('.f4 > div')].map((x) => { const r = x.getBoundingClientRect(); return { top: Math.round(r.top), n: one(x.querySelector('.n')), l: one(x.querySelector('.l')), fit: x.scrollWidth <= x.clientWidth + 1 && r.left >= k.left && r.right <= k.right }; });
+    const tot = [...sh.querySelectorAll('.card.tint span')].find((x) => x.textContent === 'Total'); const tb = tot && tot.nextElementSibling.getBoundingClientRect(); const tk = tot && tot.closest('.card').getBoundingClientRect();
+    return { lab: lab.textContent, labOne: one(lab), stIn: sr.left >= k.left + 8 && sr.right <= k.right - 8, stH: Math.min(...[...st.querySelectorAll('button')].map((x) => x.getBoundingClientRect().height)), tiles, tot: tot ? { one: one(tot), in: tb.left >= tk.left + 8 && tb.right <= tk.right - 8 } : null }; });
+  await tab(n, 'Nutrition');
+  await n.getByText('Chicken salad').first().tap(); await n.waitForTimeout(500);
+  const ef = await look();
+  ok(ef.lab === 'Servings of' && ef.labOne, `${tag}: Edit food: "Servings of" is on one line`);
+  ok(ef.stIn && ef.stH >= 48, `${tag}: Edit food: the minus and plus buttons are inside the card and 48 px tall`);
+  ok(ef.tot && ef.tot.one && ef.tot.in, `${tag}: Edit food: the word Total is whole and the total stays inside its card`);
+  if (process.env.SHOTS) await n.screenshot({ path: `${process.env.SHOTS}/editfood-${width}-${zoom}.png` });
+  await n.getByRole('button', { name: 'Close' }).first().tap(); await n.waitForTimeout(400);
+  await n.getByRole('button', { name: /Add food to/ }).first().click(); await n.waitForTimeout(500);
+  await n.locator('.sheet input').first().fill('chicken breast'); await n.waitForTimeout(700);
+  await n.locator('.sheet .list-item').first().tap(); await n.waitForTimeout(500);
+  const sv = await look(); const tr = {}; for (const x of sv.tiles) tr[x.top] = (tr[x.top] || 0) + 1; const shape = Object.values(tr).join('+');
+  ok(sv.lab === 'Serving' && sv.labOne, `${tag}: serving sheet: the word Serving is on one line`);
+  ok(sv.stIn && sv.stH >= 48, `${tag}: serving sheet: the minus and plus buttons are inside the card and 48 px tall`);
+  ok(sv.tiles.length === 4 && sv.tiles.every((x) => x.n && x.l && x.fit), `${tag}: serving sheet: calories, protein, carbs and fat each show a whole number and a whole word`);
+  ok(shape === (zoom === 1 || width === 375 ? '4' : '2+2'), `${tag}: serving sheet: the four numbers sit ${zoom === 1 ? 'in one row' : 'in one row or two by two'} (${shape})`);
+  if (process.env.SHOTS) await n.screenshot({ path: `${process.env.SHOTS}/serving-${width}-${zoom}.png` });
+  await n.getByRole('button', { name: 'Close' }).first().tap(); await n.waitForTimeout(400);
+  await tab(n, 'Progress');
+  await n.getByRole('button', { name: '+ Add' }).first().tap(); await n.waitForTimeout(500);
+  const ms = await n.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); const t = [...sh.querySelectorAll('.grid2 input')].map((x) => Math.round(x.getBoundingClientRect().top)); return { n: t.length, even: t[0] === t[1] && t[2] === t[3] }; });
+  ok(ms.n === 5 && ms.even, `${tag}: Add measurements: the boxes in each row line up`);
+  if (process.env.SHOTS) await n.screenshot({ path: `${process.env.SHOTS}/measure-${width}-${zoom}.png` });
+  await n.context().close();
 }
 ok(errs.length === 0, 'zero console errors: ' + errs.slice(0, 2).join(' | '));
 await b.close(); srv.kill();

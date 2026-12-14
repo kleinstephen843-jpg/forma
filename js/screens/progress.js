@@ -256,7 +256,7 @@ function MeasureSheet({ units, onClose }) {
   }
   return html`<${Sheet} title="Add measurements" onClose=${onClose}>
     <p class="u-mtn4 sub">Fill in any you like. Measure at the widest point, tape snug but not tight.</p>
-    <div class="grid2">${MEASURES.map(([k, l]) => html`<label class="field"><span>${l}</span>
+    <div class="grid2" style="align-items:end">${MEASURES.map(([k, l]) => html`<label class="field"><span>${l}</span>
       <${NumInput} value=${f[k] ?? ''} onChange=${(v) => setF((s) => ({ ...s, [k]: v }))} unit=${lUnit(units)} ariaLabel=${l} /></label>`)}</div>
     <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
     <button class="btn block" disabled=${!date || !MEASURES.some(([k]) => okLen(f[k]))} onClick=${save}>Save</button>

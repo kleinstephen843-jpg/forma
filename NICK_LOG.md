@@ -2,6 +2,25 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-14 23:33 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one): PLAN STEP 3, APPEARANCE, NINTH PASS. THE "HOW MUCH DID YOU EAT" SHEET AND EDIT FOOD NO LONGER BREAK WORDS AND NUMBERS AT LARGE TEXT
+- **Which step:** step 3 of Nick's plan (appearance and polish inside the current design), ninth pass. Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`, read again at the start; the app stays at 201 meal ideas and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
+- **How I looked:** pictures by eye at 320 px with normal and 160% text of: Edit food (tap a food in the diary), the serving sheet (Add food > search > tap a food), and on Progress: Log weight, My goal weight, Weight entries, Add measurements, Progress photo.
+- **Fixed and pushed (forma-v329). All three only showed at large text; at normal text every phone looks exactly as before:**
+  - **Nutrition > Add food > tap a food (the serving sheet).** At large text on a small phone the four numbers were squeezed into four thin columns, so they broke apart: "187" as "18 / 7", "35 g" on two lines, "prot / ein", "carb / s". The word "Serving" also broke as "Servin / g" next to the minus and plus buttons. Now, when the four numbers do not fit in one row, they sit two by two (calories and protein, then carbs and fat), each number and word whole. And when the serving and the minus and plus buttons do not fit side by side, the buttons go under the serving.
+  - **Nutrition > tap a food in the diary (Edit food).** At large text "Servings of" broke as "Serving / s of" and the word "Total" broke as "To / tal". Now the minus and plus buttons go under "Servings of 1 bowl" when they do not fit beside it, and the total goes under the word Total when the two do not fit on one line.
+  - **Progress > Measurements > + Add.** At large text the label "Chest / bust" takes two lines, which pushed its box lower than the "Upper arm" box beside it. The two boxes now line up.
+- **Checked by eye and found fine, no change:** Log weight, My goal weight, Weight entries (the list with the delete buttons), Progress photo, the Add food sheet's top, at 320 px with normal and 160% text.
+- **Size:** fits, no limit raised (shell 884 of 886 KB).
+- **Test:** `tests/polish320.mjs` now also checks, at 320 px 100%, 320 px 160%, 375 px 130%, 390 px 100% and 430 px 160%: in Edit food "Servings of" and "Total" are each on one line, the minus and plus buttons are inside the card and 48 px tall, the total is inside its card; in the serving sheet "Serving" is on one line, each of the four numbers and its word is whole and inside the card, and the four sit in one row or two by two (never three and one); in Add measurements the boxes in each row line up.
+- **Fast check:** **FAST PASS**, zero console errors: the standing tests plus 3 named ones (polish320, the sheet sweep lb9sheets, a11y), 69 files, 7.5 minutes.
+- **WebKit (the iPhone engine):** **WEBKIT ALL PASS** on 3 files: polish320 (with all the new checks), a11y and wk3 (the Add food sheet).
+- **Stored data:** untouched. Nothing new is saved.
+- **Files:** `css/app.css` (one new line, one changed), `js/screens/nutrition.js` (four class names), `js/screens/progress.js` (one style), `sw.js` (VERSION forma-v329), `tests/polish320.mjs`, this log.
+- **Not looked at this run:** edit one of My foods, and the barcode and photo scan result sheets (they need a scan to open; the next run opens them with a made-up scan in the test).
+- **Still open from earlier runs (small, nothing cut):** "<1 min" on two lines on the finish screen at 320 px and 160%; the "3 new badges" pop-up and its confetti over the top of the page for a few seconds.
+- **Next run:** edit My food, the barcode result and the scan result by eye at 320 px with normal and 160% text, then the two open items above, then the setup quiz screens. WebKit must pass. Any bigger look change goes in `QA.md` as a proposal for the owner.
+- **Needs a human:** Nick and the owner, the recipe question above. Nothing else.
+
 ## 2026-12-14 17:33 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one): PLAN STEP 3, APPEARANCE, EIGHTH PASS. NO BUTTON LEFT ALONE ON A ROW IN ADD FOOD AND MY WORKOUTS, AND THE CALORIE TARGET STAYS IN ONE PIECE
 - **Which step:** step 3 of Nick's plan (appearance and polish inside the current design), eighth pass. Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`, read again at the start; the app stays at 201 meal ideas and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
 - **Fixed and pushed (forma-v328):**

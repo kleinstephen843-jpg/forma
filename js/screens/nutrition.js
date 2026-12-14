@@ -677,12 +677,12 @@ function ServingSheet({ food, onBack, onSave, onClose }) {
   const v = scaleItem(food, qty);
   return html`<${Sheet} title=${food.name} onClose=${onClose} right=${html`<button class="icon-btn plain" aria-label="Back" onClick=${onBack}><${Icon} name="left" /></button>`}>
     <div class="card">
-      <div class="row between"><div><div class="small">Serving</div><b>${food.serving}</b></div>
+      <div class="row between u-wrap"><div><div class="small">Serving</div><b>${food.serving}</b></div>
         <${Stepper} value=${qty} step=${0.25} min=${0.25} max=${20} onChange=${setQty} ariaLabel="servings" /></div>
       ${amt && html`<label class="field mt12"><span>Or type how much you ate</span>
         <${NumInput} value=${Math.round(qty * amt.n * 100) / 100} onChange=${(x) => { const q = Number(x) / amt.n; if (q >= 0.05 && q <= 20) setQty(Math.round(q * 100) / 100); }} unit=${amt.unit} ariaLabel=${'Amount eaten in ' + amt.unit} /></label>`}
       <div class="divider"></div>
-      <div class="grid2" style="grid-template-columns:repeat(${hideN ? 3 : 4},1fr);text-align:center">
+      <div class="f4">
         ${!hideN && html`<div><div class="stat"><div class="n" style="font-size:1.375rem">${v.calories}</div><div class="l">kcal</div></div></div>`}
         <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--protein-text)">${r0(v.protein)}<span style="font-size:0.875rem"> g</span></div><div class="l">protein</div></div></div>
         <div><div class="stat"><div class="n" style="font-size:1.375rem;color:var(--carbs-text)">${r0(v.carbs)}<span style="font-size:0.875rem"> g</span></div><div class="l">carbs</div></div></div>
@@ -763,7 +763,7 @@ function EditItemSheet({ date, meal, item, onClose }) {
   return html`<${Sheet} title="Edit food" onClose=${onClose}>
     ${(item.source === 'ai-photo' || item.source === 'ai-text') && html`<${Notice} kind="warn">This was estimated from ${item.source === 'ai-text' ? 'your words' : 'a photo'}${item.portion ? ` (${item.portion})` : ''}. Adjust the numbers if you know better.</${Notice}>`}
     <label class="field mt12"><span>Name</span><input class="input" value=${name} onInput=${(e) => setName(e.target.value)} /></label>
-    <div class="row between card flat" style="padding:12px 14px;margin-bottom:14px">
+    <div class="row between card flat u-wrap" style="padding:12px 14px;margin-bottom:14px">
       <div><div class="small">Servings of</div><b>${item.serving}</b></div>
       <${Stepper} value=${qty} step=${0.25} min=${0.25} max=${20} onChange=${setQty} ariaLabel="servings" />
     </div>
@@ -776,7 +776,7 @@ function EditItemSheet({ date, meal, item, onClose }) {
     </div>
     <div class="small" style="margin:0 2px 6px;font-weight:600">Meal</div>
     <div class="chips m4">${MEALS.map((m) => html`<button class=${'chip sm' + (toMeal === m.id ? ' on' : '')} onClick=${() => setToMeal(m.id)}>${m.label}</button>`)}</div>
-    <div class="card tint mt16 row between"><span>Total</span><b>${v.calories} calories · ${r0(v.protein)}g protein</b></div>
+    <div class="card tint mt16 row between u-wrap"><span>Total</span><b>${v.calories} calories · ${r0(v.protein)}g protein</b></div>
     ${(() => { const f = { ...itemToFood(item), name, calories: base.calories, protein: base.protein, carbs: base.carbs, fat: base.fat }; const have = hasMyFood(s0.myFoods, f);
       return html`<button class="u-mh48 btn secondary block mt12" disabled=${have} onClick=${() => { store.update((st) => { st.myFoods = addMyFood(st.myFoods, f, uid); }); toast('Saved in My foods'); }}>${have ? '✓ In My foods' : '☆ Make this a My food'}</button>`; })()}
     <div class="grid2 mt16"><button class="btn danger" onClick=${remove}><${Icon} name="trash" size=${18} /> Remove</button><button class="btn" onClick=${save}>Save</button></div>
