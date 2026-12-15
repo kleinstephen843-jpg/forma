@@ -307,7 +307,7 @@ export function Onboarding() {
       ${!cur.sub && !WHY[cur.key] && cur.title && html`<div style="height:14px"></div>`}
       ${cur.render()}
     </div>
-    <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)">
+    <div style="position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 16px calc(20px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 24px)">
       ${cur.skip && html`<button class="u-mb8 btn ghost block" onClick=${() => setStep(step + 1)}>Skip this one</button>`}
       <button class="btn block" disabled=${!cur.valid} onClick=${() => (last ? finish() : setStep(step + 1))}>
         ${step === 0 ? 'Get started' : last ? 'Start using Kindstart' : 'Continue'} <${Icon} name="right" size=${18} /></button>

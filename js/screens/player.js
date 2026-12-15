@@ -369,7 +369,7 @@ function Summary({ a, units }) {
       <p class="sub">You finished <b>${a.name}</b></p>
     </div>
     <div class="grid3 f3 mt24">
-      <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>
+      <div class="card center" style="padding:14px 4px;min-width:min-content"><div class="stat"><div class="n u-nw" style="font-size:1.5rem">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${totalSets}</div><div class="l">Sets</div></div></div>
       ${volume > 0 && Math.round(weightOut(volume, units)) > 0
         ? html`<div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>`
