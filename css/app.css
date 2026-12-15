@@ -102,7 +102,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
   padding: 18px;
   box-shadow: var(--shadow);
 }
-.card + .card { margin-top: 12px; }
+.card + .card, .hero-card + .card { margin-top: 12px; }
 .grid2 > .card, .grid3 > .card { margin-top: 0; }
 .card.tint { background: var(--sage-soft); box-shadow: none; }
 .card.peach { background: var(--peach-soft); box-shadow: none; }
@@ -132,7 +132,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 /* ===== Buttons ===== */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 52px; padding: 0 22px; border-radius: 16px;
+  min-height: 52px; padding: 4px 22px; border-radius: 16px;
   font-weight: 600; font-size: 1rem; text-decoration: none;
   background: var(--sage); color: #fff;
   transition: transform var(--t-press) ease, background .2s ease, opacity .2s;
@@ -147,7 +147,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .btn.white { background: #fff; color: var(--sage-d); }
 .btn.peach { background: var(--peach); color: #fff; }
 .btn.danger { background: var(--danger-soft); color: var(--danger-text); }
-.btn.sm { min-height: 48px; padding: 0 16px; font-size: 0.9375rem; border-radius: 12px; }
+.btn.sm { min-height: 48px; padding: 4px 16px; font-size: 0.9375rem; border-radius: 12px; }
 .icon-btn {
   width: 48px; height: 48px; border-radius: var(--radius-sm); display: grid; place-items: center;
   background: var(--surface); box-shadow: var(--shadow); color: var(--ink-2); flex: none;
