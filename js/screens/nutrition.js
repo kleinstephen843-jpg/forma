@@ -920,7 +920,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual, mode = 'photo' }) {
         <${Icon} name="plus" size=${18} /> Add a missing item</button>
 
       <div class="card tint mt16">
-        <div class="row between"><b>Estimated total</b><b class="u-fs125">≈ ${r0(totals.calories)} kcal</b></div>
+        <div class="row between u-wrap"><b>Estimated total</b><b class="u-fs125 u-nw">≈ ${r0(totals.calories)} kcal</b></div>
         <div class="small mt8" style="color:var(--sage-d)">${r0(totals.protein)}g protein · ${r0(totals.carbs)}g carbs · ${r0(totals.fat)}g fat</div>
       </div>
       <div class="small mt16" style="font-weight:600;margin-bottom:6px">Add to</div>

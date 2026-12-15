@@ -190,6 +190,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .input-unit { position: relative; }
 .input-unit .input { padding-right: 52px; }
 .input-unit em { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); font-size: 0.9375rem; }
+.grid3 .input-unit .input { padding-left: 12px; padding-right: calc(.9rem + 16px); } .grid3 .input-unit em { right: 12px; }
 
 .stepper { display: inline-flex; align-items: center; background: var(--surface-2); border: 1.5px solid var(--line); border-radius: var(--radius-sm); }
 .stepper button { width: 48px; height: 48px; font-size: 1.375rem; color: var(--sage-d); font-weight: 500; }
@@ -422,7 +423,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .glass span { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #7FB6D6; transition: height .25s ease; }
 .glass.on { border-color: #7FB6D6; }
 .glass.on span { height: 78%; }
-.portion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.9rem, 1fr)); gap: 5px; }
+.portion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(2.9rem, (17.4rem + 25px - 100%) * 999, 33.3% - 4px), 1fr)); gap: 5px; }
 .portion-grid .chip { min-height: 48px; padding: 12px 0; text-align: center; font-size: 0.9375rem; }
 .conf { display: inline-flex; gap: 2px; }
 .conf i { width: 6px; height: 12px; border-radius: 2px; background: #E2DDD4; }
