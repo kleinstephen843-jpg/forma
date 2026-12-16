@@ -33,12 +33,12 @@ export function MealPlanSheet({ ideas, onClose }) {
     return html`<${Sheet} title=${'A meal for ' + dayName(day)} onClose=${onClose} right=${backBtn('Back to this week', toWeek)}>
       <p class="small u-mt0">Tap a meal to plan it for ${dayName(day)}. Dinners show first; tap Breakfast, Lunch or Snacks to see those.</p>
       <div class="input-unit mt12"><input class="input" id="plan-search" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search meals by name or food" placeholder="Search meals" value=${q} onInput=${(e) => setQ(e.target.value)} /><em><${Icon} name="search" size=${18} /></em></div>
-      ${!q.trim() && html`<div class="u-mb8 chips mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
+      ${!q.trim() && html`<div class="u-mb8 chips m4 mt12" role="group" aria-label="Which meal">${SLOTS.map(([id, l]) => html`<button class=${'chip sm' + (slot === id ? ' on' : '')} aria-pressed=${slot === id} onClick=${() => setSlot(id)}>${l}</button>`)}</div>`}
       <div id="plan-pick-list">
       ${found.close && list.length > 0 && html`<p class="small mt12" id="plan-close" role="status" style="margin-bottom:0">No exact match. These are the closest.</p>`}
       ${list.length === 0 && html`<div class="card flat mt12 center"><p style="margin:0">No meals match that. Try another word.</p></div>`}
       ${list.map((m) => html`<button class="card row mt12 plan-pick" key=${m.id} data-pick=${m.id} style="width:100%;text-align:left;padding:14px 16px;gap:12px;min-height:56px" aria-label=${'Plan ' + m.name + ' for ' + dayName(day)} onClick=${() => pick(m)}>
-        <span class="grow col" style="min-width:0"><b style="font-size:1.0625rem">${m.name}</b><span class="tiny">${m.protein} g protein${hideN ? '' : ` · ${m.calories} calories`}</span></span>
+        <span class="grow col" style="min-width:0"><b style="font-size:1.0625rem">${m.name}</b><span class="tiny">${m.protein} g protein${hideN ? '' : ` · ${m.calories} calories`}</span></span>
         <${Icon} name="plus" size=${20} /></button>`)}
       </div>
     </${Sheet}>`;
@@ -89,8 +89,8 @@ export function MealPlanSheet({ ideas, onClose }) {
       ${plan.days[k].length === 0 && html`<div class="tiny">Nothing planned</div>`}
       ${plan.days[k].map((id) => { const m = byId(id); return html`<div class="row between plan-meal" key=${id} data-planned=${id} style="gap:8px;padding:6px 0;align-items:center">
         ${RECIPE_TIME[id]
-          ? html`<button class="grow col plan-recipe" style="min-width:0;min-height:48px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;justify-content:center" aria-label=${'How to make ' + m.name} onClick=${() => { setDay(k); setOpen(m); setView('recipe'); }}><b>${m.name}</b><span class="tiny">${m.protein} g protein${hideN ? '' : ` · ${m.calories} calories`}</span><span class="tiny" style="color:var(--sage-d);font-weight:600">See the recipe ›</span></button>`
-          : html`<span class="grow col" style="min-width:0"><b>${m.name}</b><span class="tiny">${m.protein} g protein${hideN ? '' : ` · ${m.calories} calories`}</span></span>`}
+          ? html`<button class="grow col plan-recipe" style="min-width:0;min-height:48px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;justify-content:center" aria-label=${'How to make ' + m.name} onClick=${() => { setDay(k); setOpen(m); setView('recipe'); }}><b>${m.name}</b><span class="tiny">${m.protein} g protein${hideN ? '' : ` · ${m.calories} calories`}</span><span class="tiny" style="color:var(--sage-d);font-weight:600">See the recipe ›</span></button>`
+          : html`<span class="grow col" style="min-width:0"><b>${m.name}</b><span class="tiny">${m.protein} g protein${hideN ? '' : ` · ${m.calories} calories`}</span></span>`}
         <button class="icon-btn plain" style="min-width:48px;min-height:48px" aria-label=${'Remove ' + m.name + ' from ' + name} onClick=${() => store.update((st) => { planRemove(st, k, id); })}><${Icon} name="x" size=${20} /></button></div>`; })}
       ${plan.days[k].length < MAX_PER_DAY && html`<button class="u-mh48 btn secondary block mt8 plan-add" aria-label=${'Add a meal for ' + name} onClick=${() => { setDay(k); setSure(false); setView('pick'); }}>＋ Add a meal</button>`}
     </section>`)}
