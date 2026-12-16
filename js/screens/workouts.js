@@ -118,7 +118,7 @@ function MuscleSheet({ group, muscle: m0, onClose }) {
 
   if (detail) return html`<${ExerciseSheet} ex=${detail} onBack=${() => setDetail(null)} onClose=${onClose} />`;
   return html`<${Sheet} title=${muscle ? MUSCLES[muscle].name : g.name} onClose=${onClose}>
-    <p class="sub" style="margin:-6px 0 12px">${muscle ? MUSCLES[muscle].about : g.muscles.map((x) => MUSCLES[x].name).join(' · ')}</p>
+    <p class="sub" style="margin:-6px 0 12px">${muscle ? MUSCLES[muscle].about : g.muscles.map((x) => MUSCLES[x].name).join(' · ')}</p>
     ${g.muscles.length > 1 && html`<div class="chips" style="margin-bottom:12px">
       <button class=${'chip sm' + (!muscle ? ' on' : '')} onClick=${() => setMuscle(null)}>All ${g.name.toLowerCase()}</button>
       ${g.muscles.map((x) => html`<button class=${'chip sm' + (muscle === x ? ' on' : '')} onClick=${() => setMuscle(x)}>${MUSCLES[x].name}</button>`)}
@@ -140,7 +140,7 @@ function ExCard({ ex, onOpen }) {
     <span class="ex-art"><${MiniBody} primary=${ex.primary} secondary=${ex.secondary} /></span>
     <span class="grow col" style="gap:3px">
       <b>${ex.name}</b>
-      <span class="tiny">${ex.primary.map((m) => MUSCLES[m].name).join(', ')} · ${ex.equipment.map((q) => EQUIPMENT[q]).join(', ')}</span>
+      <span class="tiny">${ex.primary.map((m) => MUSCLES[m].name).join(', ')} · ${ex.equipment.map((q) => EQUIPMENT[q]).join(', ')}</span>
       <span class="row gap8"><span class=${'tag ' + LEVEL_TAG[ex.level]}>${ex.level}</span>${added && html`<span class="tag">✓ Added</span>`}</span>
     </span>
     <${Icon} name="right" size=${18} />
@@ -311,7 +311,7 @@ function MineTab({ onEdit, onBrowse }) {
       return html`<div class="card mt12">
         <div class="row top u-wrap">
           <div class="grow u-b7"><h3>${r.name}</h3>
-            <div class="small">${r.exercises.length} exercises · about ${estMinutes(r)} min</div>
+            <div class="small">${r.exercises.length} exercises · about ${estMinutes(r)} min</div>
             ${r.note && html`<div class="tiny">${r.note}</div>`}</div>
           ${days.length > 0 && html`<span class="tag">${days.map((k) => DOW[k]).join(' ')}</span>`}
         </div>
@@ -327,7 +327,7 @@ function MineTab({ onEdit, onBrowse }) {
     <div class="section-title"><h2>Gentle 10-minute resets</h2></div>
     ${RESETS.map((r) => html`<div class="card mt12">
       <div class="row"><span class="u-fs175" aria-hidden="true">${r.emoji}</span>
-        <div class="grow"><h3>${r.name}</h3><div class="small">${r.blurb}</div><div class="tiny">${r.exercises.length} gentle moves · about 10 min · every move has an easier version</div></div></div>
+        <div class="grow"><h3>${r.name}</h3><div class="small">${r.blurb}</div><div class="tiny">${r.exercises.length} gentle moves · about 10 min · every move has an easier version</div></div></div>
       <button class="u-mh48 btn secondary block mt12" onClick=${() => startWorkout(resetRoutine(r, uid))}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
     </div>`)}
     ${s.routines.length > 0 && html`<p class="tiny center mt16">Your workout history is kept even if you delete a workout.</p>`}

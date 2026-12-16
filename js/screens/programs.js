@@ -37,7 +37,7 @@ export function ProgramsSheet({ onClose }) {
     ${orderedPrograms(profile).map((p) => html`<button class="card mt8" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:72px;display:flex;gap:14px;align-items:center" onClick=${() => setPick(p.id)}>
       <span style="font-size:1.9rem">${p.emoji}</span>
       <span class="grow"><b style="font-size:1.0625rem">${p.name}</b>
-        <div class="small">${p.weeks} weeks · ${p.days} days a week · ${p.tag}</div></span>
+        <div class="small">${p.weeks} weeks · ${p.days} days a week · ${p.tag}</div></span>
       <${Icon} name="right" size=${18} /></button>`)}
   </${Sheet}>`;
 
@@ -51,7 +51,7 @@ export function ProgramsSheet({ onClose }) {
     </div>
     <h3 style="margin:18px 0 6px">Week 1 · about ${programMinutes(prog)} minutes each</h3>
     ${prog.weeks[0].workouts.map((w, i) => html`<div class="card mt8"><b>${w.name}</b>
-      <div class="u-mt4 small">${w.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
+      <div class="u-mt4 small">${w.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
       ${days[i] != null && html`<div class="tiny" style="margin-top:6px">${DOW[days[i]]}</div>`}</div>`)}
     ${days.length > 0 && days.length !== meta.days && html`<p class="small mt12">This program has ${meta.days} workout days a week. We’ll use the first ${Math.min(days.length, meta.days)} of your days.</p>`}
     <div class="mt16">
