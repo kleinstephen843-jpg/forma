@@ -68,6 +68,7 @@ Method: seeded 6-week profile (`tests/lib/seed.mjs`: 55-year-old beginner, 14 wo
 - Barcode camera scanning and the live AI meal scan.
 
 ## Ideas for the owner
+- 2026-12-17 (Lane B, plan step 3, proposal, a wording change so not made): in Add food the search box's grey hint is `Search foods, e.g. “chicken”`. On a 320 px phone it is cut at the box edge ("e.g. “chicker"), and at large text only "Search foods, e" shows. Proposal: shorten the hint to "Search foods" (the box is already named "Search foods" for screen readers). One line in `js/screens/nutrition.js`; say yes here and Lane B makes it.
 - A "Restore from a backup" link on the first Welcome screen (new phone / after erase). Needs your OK: it is a new control, and the freeze says bug fixes only.
 - A side-by-side "compare two photos" view in Progress.
 - After the first workout, the "Your first week" card sits above the next plan step; the plan card is still on Home, just lower.

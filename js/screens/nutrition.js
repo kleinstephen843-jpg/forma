@@ -350,10 +350,10 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
         return html`<div class="list-item">
           <button class="u-tl grow" onClick=${() => addSaved(sm, 1)}>
             <div class="u-fw5">${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}${hideN ? '' : ` · ${r0(kcal)} kcal`}</div></button>
-          <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => removeSaved(sm)}><${Icon} name="trash" size=${18} /></button>
-          <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => addSaved(sm, 1)}><${Icon} name="plus" size=${18} /></button>
+          <span class="row"><button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => removeSaved(sm)}><${Icon} name="trash" size=${18} /></button>
+          <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => addSaved(sm, 1)}><${Icon} name="plus" size=${18} /></button></span>
         </div>
-        <button class="u-mh48 link" aria-label=${'Add half of ' + sm.name} onClick=${() => addSaved(sm, 0.5)}>Add just half</button>
+        <button class="u-mh48 link" style="margin-right:16px" aria-label=${'Add half of ' + sm.name} onClick=${() => addSaved(sm, 0.5)}>Add just half</button>
         ${sm.ideaId && RECIPE_TIME[sm.ideaId] && html`<button class="u-mh48 link" aria-label=${'How to make ' + sm.name} onClick=${() => setRecipeFor(sm.ideaId)}>👩‍🍳 How to make it</button>`}`;
       })}
     </div>`}
@@ -366,8 +366,8 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
           ${(showAllMine ? s.myFoods : s.myFoods.slice(0, 5)).map((f) => html`<div class="list-item" key=${idOf(f)}>
             <button class="grow" style="text-align:left;min-height:48px" aria-label=${'Add ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}>
               <div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${hideN ? '' : ` · ${r0(f.calories)} kcal`}</div></button>
-            <button class="icon-btn plain" aria-label=${'Edit ' + f.name} onClick=${() => setEditMine(f)}><${Icon} name="edit" size=${18} /></button>
-            <button class="fab-add" aria-label=${'Log ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}><${Icon} name="plus" size=${18} /></button></div>`)}
+            <span class="row"><button class="icon-btn plain" aria-label=${'Edit ' + f.name} onClick=${() => setEditMine(f)}><${Icon} name="edit" size=${18} /></button>
+            <button class="fab-add" aria-label=${'Log ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}><${Icon} name="plus" size=${18} /></button></span></div>`)}
           ${s.myFoods.length > 5 && html`<button class="u-mh48 link" onClick=${() => setShowAllMine(!showAllMine)}>${showAllMine ? 'Show fewer' : `Show all ${s.myFoods.length}`}</button>`}`}
         ${!q && (s.savedMeals || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="saved-title">Your saved meals</div>
           ${s.savedMeals.slice(0, 3).map((sm) => html`<button class="u-wl list-item" aria-label=${'Add saved meal ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion, ...(sm.ideaId ? { ideaId: sm.ideaId } : {}) }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
@@ -708,7 +708,7 @@ function ManualForm({ onSave, initial, askKeep }) {
       <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" placeholder="0" ariaLabel="Fat" /></label>
     </div>
     ${f.calories === '' && fromMacros > 0 && html`<button class="link" style="margin-bottom:12px" onClick=${() => set('calories')(fromMacros)}>Use ${fromMacros} calories (worked out from protein, carbs and fat)</button>`}
-    ${askKeep && html`<label class="row u-mh48" style="gap:12px;margin-bottom:8px"><input type="checkbox" id="keep-myfood" checked=${keep} onChange=${(e) => setKeep(e.target.checked)} style="width:24px;height:24px" /><span>Keep in My foods for next time</span></label>`}
+    ${askKeep && html`<label class="row u-mh48" style="gap:12px;margin-bottom:8px"><input type="checkbox" id="keep-myfood" checked=${keep} onChange=${(e) => setKeep(e.target.checked)} style="width:24px;height:24px;flex:none" /><span>Keep in My foods for next time</span></label>`}
     <button class="btn block" disabled=${!f.name.trim() || f.calories === ''} onClick=${() => onSave({ ...f, name: calmName(cleanText(f.name, 80)), serving: cleanText(f.serving, 60, '1 serving'), ...cleanMacros(f) }, keep)}>Save food</button>
   </div>`;
 }
