@@ -253,7 +253,7 @@ function MealCard({ meal, items, prevItems = [], dayWord = 'yesterday', onAdd, o
   return html`<div class="card mt12">
     <div class="row" style="flex-wrap:wrap;row-gap:8px">
       <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${meal.icon} size=${20} /></span>
-      <div class="grow" style="flex:1 1 7.5em;min-width:min(7.5em,100%)"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
+      <div class="grow" style="flex:1 1 7.5em;min-width:min(7.5em,100%)"><h3 aria-level="2">${meal.label}</h3><div class="tiny">${items.length ? `${r0(tot.protein)}g protein · ${r0(tot.carbs)}g carbs · ${r0(tot.fat)}g fat` : 'Nothing logged yet'}</div></div>
       <span class="row" style="flex:none;margin-left:auto;flex-wrap:nowrap">${!hideN && html`<span class="u-nw"><b>${r0(tot.calories)}</b> <span class="tiny">kcal</span></span>`}
       <button class="fab-add" aria-label=${'Add food to ' + meal.label} onClick=${onAdd}><${Icon} name="plus" size=${20} /></button></span>
     </div>
@@ -349,7 +349,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
         const kcal = sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0);
         return html`<div class="list-item">
           <button class="u-tl grow" onClick=${() => addSaved(sm, 1)}>
-            <div class="u-fw5">${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}${hideN ? '' : ` · ${r0(kcal)} kcal`}</div></button>
+            <div class="u-fw5">${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}${hideN ? '' : ` · ${r0(kcal)} kcal`}</div></button>
           <button class="icon-btn plain" aria-label=${'Delete saved meal ' + sm.name} style="color:var(--muted)" onClick=${() => removeSaved(sm)}><${Icon} name="trash" size=${18} /></button>
           <button class="fab-add" aria-label=${'Add ' + sm.name} onClick=${() => addSaved(sm, 1)}><${Icon} name="plus" size=${18} /></button>
         </div>
@@ -365,24 +365,24 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
         ${!q && (s.myFoods || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="myfoods-title">My foods</div>
           ${(showAllMine ? s.myFoods : s.myFoods.slice(0, 5)).map((f) => html`<div class="list-item" key=${idOf(f)}>
             <button class="grow" style="text-align:left;min-height:48px" aria-label=${'Add ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}>
-              <div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${hideN ? '' : ` · ${r0(f.calories)} kcal`}</div></button>
+              <div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${hideN ? '' : ` · ${r0(f.calories)} kcal`}</div></button>
             <button class="icon-btn plain" aria-label=${'Edit ' + f.name} onClick=${() => setEditMine(f)}><${Icon} name="edit" size=${18} /></button>
             <button class="fab-add" aria-label=${'Log ' + f.name} onClick=${() => setPicked({ ...f, source: 'my-food' })}><${Icon} name="plus" size=${18} /></button></div>`)}
           ${s.myFoods.length > 5 && html`<button class="u-mh48 link" onClick=${() => setShowAllMine(!showAllMine)}>${showAllMine ? 'Show fewer' : `Show all ${s.myFoods.length}`}</button>`}`}
         ${!q && (s.savedMeals || []).length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="saved-title">Your saved meals</div>
           ${s.savedMeals.slice(0, 3).map((sm) => html`<button class="u-wl list-item" aria-label=${'Add saved meal ' + sm.name} onClick=${() => { addItems(date, meal, sm.items.map((it) => makeItem({ ...it.base, name: it.name, serving: it.serving }, it.qty, { source: 'saved-meal', estimated: it.estimated, portion: it.portion, ...(sm.ideaId ? { ideaId: sm.ideaId } : {}) }))); toast(`${sm.name} added to ${label}`); onClose(); }}>
             <div class="grow"><div class="u-fw5">⭐ ${sm.name}</div><div class="tiny">${sm.items.length} item${sm.items.length > 1 ? 's' : ''}</div></div>
-            ${!hideN && html`<b>${r0(sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0))}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
+            <span class="row">${!hideN && html`<b>${r0(sm.items.reduce((t, it) => t + it.base.calories * it.qty, 0))}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></span></button>`)}`}
         ${!q && !s.recentFoods.length && html`<${Empty} art="bowl">Type to search over 1,000 foods.<//>`}
         ${!q && s.recentFoods.length > 0 && html`<div class="eyebrow" style="padding:12px 0 2px" id="recent-title">Recently logged</div>
           ${s.recentFoods.slice(0, 6).map((f) => html`<button class="u-wl list-item" onClick=${() => setPicked({ ...f, source: 'recent' })}>
             <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}</div></div>
-            ${!hideN && html`<b>${r0(f.calories)}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}`}
+            <span class="row">${!hideN && html`<b>${r0(f.calories)}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></span></button>`)}`}
         ${q && !results.length && html`<${Empty} action="Add it by hand" onAction=${() => setMode('manual')}>No match yet. Try fewer words, or add it yourself.<//>`}
         ${found.close && !mine.length && results.length > 0 && html`<p class="small" id="food-close" role="status" style="margin:12px 0 4px">No exact match. These are the closest.</p>`}
         ${results.map((f) => html`<button class="u-wl list-item" onClick=${() => setPicked(f)}>
-          <div class="grow"><div class="u-fw5">${f.name}${f.mine && html` <span class="tag" style="font-size:0.75rem">My food</span>`}</div><div class="tiny">${f.serving} · ${r0(f.protein)} g protein</div></div>
-          ${!hideN && html`<b>${f.calories}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
+          <div class="grow"><div class="u-fw5">${f.name}${f.mine && html` <span class="tag" style="font-size:0.75rem">My food</span>`}</div><div class="tiny">${f.serving} · ${r0(f.protein)} g protein</div></div>
+          <span class="row">${!hideN && html`<b>${f.calories}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></span></button>`)}
       </div>
       <p class="tiny mt8">Values are typical averages; brands vary.</p>
     </div>`}
@@ -391,7 +391,7 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       ${!s.recentFoods.length && html`<${Empty} emoji="🕘" action="Search for a food" onAction=${() => setMode('search')}>Foods you add will show up here for quick logging.<//>`}
       ${s.recentFoods.map((f) => html`<button class="u-wl list-item" onClick=${() => setPicked({ ...f, source: 'recent' })}>
         <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}</div></div>
-        ${!hideN && html`<b>${r0(f.calories)}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
+        <span class="row">${!hideN && html`<b>${r0(f.calories)}</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></span></button>`)}
     </div>`}
 
     ${mode === 'manual' && html`<${ManualForm} askKeep=${true} onSave=${(food, keep) => { if (keep) store.update((st) => { st.myFoods = addMyFood(st.myFoods, food, uid); }); addItems(date, meal, [makeItem(food, 1, { source: 'manual' })]); toast(keep ? `Added to ${label}. Saved in My foods.` : `Added to ${label}.`); onClose(); }} />
@@ -527,7 +527,7 @@ function FreshSheet({ date, meal, onClose, lowSalt }) {
     <div class="card mt8" style="padding:4px 14px">
       ${list.map((f) => html`<button class="list-item" style="width:100%;text-align:left;min-height:56px" onClick=${() => setPicked(f)}>
         <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${logged.has(f.name) ? html` · <span class="logged-tick" data-logged="1" style="color:var(--accent-text,inherit)">✓ Already logged</span>` : ''}</div></div>
-        ${!hideN && html`<b>${f.calories} kcal</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
+        <span class="row">${!hideN && html`<b>${f.calories} kcal</b>`}<span class="fab-add"><${Icon} name="plus" size=${18} /></span></span></button>`)}
     </div>
     <p class="tiny mt8">Values are typical averages; brands vary.</p>
   </${Sheet}>`;
@@ -553,8 +553,8 @@ function IdeasSheet({ date, meal, target, onClose }) {
     <div class="u-mb8 chips m4">${MEALS.map((x) => html`<button class=${'chip sm' + (m === x.id ? ' on' : '')} onClick=${() => setM(x.id)}>${x.label}</button>`)}</div>
     <div class="card mt8" style="padding:4px 14px">
       ${list.map((f) => html`<button class="list-item" style="width:100%;text-align:left;min-height:56px" onClick=${() => setPicked(f)}>
-        <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${hideN ? '' : ` · ${f.calories} kcal`}</div></div>
-        <b style="color:var(--protein-text)">${r0(f.protein)} g</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></button>`)}
+        <div class="grow"><div class="u-fw5">${f.name}</div><div class="tiny">${f.serving}${hideN ? '' : ` · ${f.calories} kcal`}</div></div>
+        <span class="row"><b style="color:var(--protein-text)">${r0(f.protein)} g</b><span class="fab-add"><${Icon} name="plus" size=${18} /></span></span></button>`)}
     </div>
     <p class="tiny mt8">Values are typical averages; brands vary.</p>
   </${Sheet}>`;

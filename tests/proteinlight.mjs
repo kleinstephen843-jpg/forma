@@ -19,7 +19,7 @@ else {
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
   const cals = await p.locator('.sheet .list-item .tiny').allInnerTexts();
   if (cals.length < 5) bad.push('too few light ideas ' + cals.length);
-  for (const t of cals) { const n = Number((t.match(/(\d+) kcal/) || [])[1]); if (!(n <= 200)) bad.push('over 200: ' + t); }
+  for (const t of cals) { const n = Number((t.match(/(\d+)\skcal/) || [])[1]); if (!(n <= 200)) bad.push('over 200: ' + t); }
 }
 errs.forEach((e) => bad.push('console ' + e)); bad.forEach((x) => console.log('FAIL', x));
 await b.close(); srv.kill(); console.log(bad.length ? 'FAILED' : 'proteinlight ok'); process.exit(bad.length ? 1 : 0);

@@ -620,7 +620,7 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 .big-num, .pr-badge { white-space: nowrap; }
 .cal-side { flex-basis: 7.5rem; }
 .list-item { flex-wrap: wrap; }
-.list-item > .grow { flex-basis: 5.5rem; }
+.list-item > .grow { flex-basis: 5.5rem; overflow-wrap: break-word; min-width: min-content; max-width: 100%; }
 .list-item > :last-child:not(.grow) { margin-left: auto; }
 select.input { text-overflow: ellipsis; }
 
