@@ -959,7 +959,7 @@ function ScanItem({ x, onChange, onRemove }) {
     ${open && html`<div class="mt12">
       <label class="field"><span>Food</span><input class="input" value=${x.name} onInput=${(e) => onChange({ name: e.target.value })} /></label>
       <label class="field"><span>Portion</span><input class="input" value=${x.portion} onInput=${(e) => onChange({ portion: e.target.value })} /></label>
-      <div class="grid2">
+      <div class="grid2 fit7">
         <label class="field"><span>Calories (1×)</span><${NumInput} value=${x.calories} onChange=${num('calories')} unit="kcal" ariaLabel="Calories" /></label>
         <label class="field"><span>Protein</span><${NumInput} value=${x.protein} onChange=${num('protein')} unit="g" ariaLabel="Protein" /></label>
         <label class="field"><span>Carbs</span><${NumInput} value=${x.carbs} onChange=${num('carbs')} unit="g" ariaLabel="Carbs" /></label>
