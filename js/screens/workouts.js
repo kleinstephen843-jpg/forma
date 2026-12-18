@@ -42,8 +42,8 @@ export function Workouts({ params = {} }) {
     <${Seg} value=${tab} onChange=${setTab} options=${[{ id: 'body', label: 'Body map' }, { id: 'mine', label: 'My workouts' }, { id: 'plan', label: 'Plan' }]} />
     <div class="mt16">
       ${tab === 'body' && html`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-        <button class="btn secondary" id="quick-walk" style="flex:1 1 150px;min-height:48px;padding:6px 8px;font-size:.9375rem;min-width:0" onClick=${() => setActSheet(true)}>🚶 Log a walk</button>
-        <button class="btn secondary" id="quick-past" style="flex:1 1 150px;min-height:48px;padding:6px 8px;font-size:.9375rem;min-width:0" onClick=${() => { setTab('plan'); setTimeout(() => document.getElementById('past-workouts')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }}>📖 Past workouts</button>
+        <button class="btn secondary" id="quick-walk" style="flex:1 1 10em;min-height:48px;padding:6px 8px;font-size:.9375rem;min-width:0" onClick=${() => setActSheet(true)}>🚶 Log a walk</button>
+        <button class="btn secondary" id="quick-past" style="flex:1 1 10em;min-height:48px;padding:6px 8px;font-size:.9375rem;min-width:0" onClick=${() => { setTab('plan'); setTimeout(() => document.getElementById('past-workouts')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }}>📖 Past workouts</button>
       </div><${BodyTab} />`}
       ${tab === 'mine' && html`<${MineTab} onEdit=${() => setBuilder(true)} onBrowse=${() => setTab('body')} />`}
       ${tab === 'plan' && html`<button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setProgs(true)}>
@@ -301,7 +301,7 @@ function MineTab({ onEdit, onBrowse }) {
   }
 
   return html`<div>
-    <div class="grid2">
+    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))">
       <button class="btn" onClick=${newWorkout}><${Icon} name="plus" size=${18} /> New workout</button>
       <button class="btn secondary" onClick=${suggest}><${Icon} name="sparkle" size=${18} /> Suggest one</button>
     </div>
@@ -311,7 +311,7 @@ function MineTab({ onEdit, onBrowse }) {
       return html`<div class="card mt12">
         <div class="row top u-wrap">
           <div class="grow u-b7"><h3>${r.name}</h3>
-            <div class="small">${r.exercises.length} exercises · about ${estMinutes(r)} min</div>
+            <div class="small">${r.exercises.length} exercises · about ${estMinutes(r)} min</div>
             ${r.note && html`<div class="tiny">${r.note}</div>`}</div>
           ${days.length > 0 && html`<span class="tag">${days.map((k) => DOW[k]).join(' ')}</span>`}
         </div>
@@ -327,7 +327,7 @@ function MineTab({ onEdit, onBrowse }) {
     <div class="section-title"><h2>Gentle 10-minute resets</h2></div>
     ${RESETS.map((r) => html`<div class="card mt12">
       <div class="row"><span class="u-fs175" aria-hidden="true">${r.emoji}</span>
-        <div class="grow"><h3>${r.name}</h3><div class="small">${r.blurb}</div><div class="tiny">${r.exercises.length} gentle moves · about 10 min · every move has an easier version</div></div></div>
+        <div class="grow"><h3>${r.name}</h3><div class="small">${r.blurb}</div><div class="tiny">${r.exercises.length} gentle moves · about 10 min · every move has an easier version</div></div></div>
       <button class="u-mh48 btn secondary block mt12" onClick=${() => startWorkout(resetRoutine(r, uid))}><${Icon} name="play" size=${16} fill="currentColor" /> Start</button>
     </div>`)}
     ${s.routines.length > 0 && html`<p class="tiny center mt16">Your workout history is kept even if you delete a workout.</p>`}

@@ -242,7 +242,7 @@ export function Onboarding() {
           <h2 style="margin:22px 0 8px">This week</h2>
           ${w1.workouts.map((wk, i) => html`<div class="card mt8"><b>${wk.name}</b>
             <div class="u-mt4 small">${wk.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
-            <div class="tiny" style="margin-top:6px">${wk.exercises.length} moves · about ${prog.minutes} min${f.workoutDays[i] != null ? ' · ' + DOW[[...f.workoutDays].sort()[i]] : ''}</div></div>`)}
+            <div class="tiny" style="margin-top:6px">${wk.exercises.length} moves · about ${prog.minutes} min${f.workoutDays[i] != null ? ' · ' + DOW[[...f.workoutDays].sort()[i]] : ''}</div></div>`)}
           ${accountsOn && html`<div class="card tint mt12" id="setup-account"><b>Keep your progress safe</b>
             <div class="small u-mt4">${signedIn() ? 'Your free account is ready. ✓' : 'Create your free account so your information is always there, even on a new phone.'}</div>
             ${!signedIn() && html`<button class="btn secondary block mt8 u-mh48" onClick=${() => setSignIn(true)}>Create my free account</button>

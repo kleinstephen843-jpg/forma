@@ -176,7 +176,7 @@ export function Home() {
     ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
       <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · ' + (s.plan?.name || 'your 4-week plan') : 'Next up · ' + (s.plan?.name || 'your 4-week plan')}</div>
         <h2 style="color:#fff;margin-top:4px">Week ${step.item.week} · ${step.item.name}</h2>
-        <div class="small mt8">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
+        <div class="small mt8">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
         <span style="font-size:2.125rem">🗓️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
       <button class="btn white block mt16" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
@@ -229,7 +229,7 @@ export function Home() {
       : routine
         ? html`<div class="hero-card">
             <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#fff;margin-top:4px">${routine.name}</h2>
-              <div class="small mt8">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
+              <div class="small mt8">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
               <span style="font-size:2.125rem">💪</span></div>
             <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">${byId[x.exId]?.name}</span>`)}
               ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">+${routine.exercises.length - 4}</span>`}</div>
