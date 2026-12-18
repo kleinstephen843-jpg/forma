@@ -10,7 +10,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   await p.getByRole('button', { name: /Add food to/ }).first().tap(); await p.waitForTimeout(500);
   const inp = p.getByPlaceholder(/Search foods/); await inp.fill('egg'); await p.waitForTimeout(600);
   const t = await p.locator('.sheet').last().innerText();
-  ok(/\d+ g protein/.test(t) && !/\d+P \d+C \d+F/.test(t), 'food rows read "N g protein", not 13P 2C 15F (' + tag + ')');
+  ok(/\d+\sg\sprotein/.test(t) && !/\d+P \d+C \d+F/.test(t), 'food rows read "N g protein", not 13P 2C 15F (' + tag + ')');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll in food search (' + tag + ')');
   if (shots) await p.screenshot({ path: `${shots}/food-${tag}.png` });
   await p.context().close();
