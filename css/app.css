@@ -244,7 +244,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .sheet-handle { width: 40px; height: 5px; border-radius: 3px; background: #D6D0C6; margin: 2px auto 12px; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -16px 14px; position: sticky; top: -10px; background: var(--bg); padding: 6px 16px; z-index: 2; }
 /* QA row 16: at large text sizes a long sheet title must not grow into a 4-line header. It is still the biggest text on the sheet. */
-.sheet-head h2 { font-size: min(1.375rem, 26px); min-width: 0; overflow-wrap: anywhere; }
+.sheet-head h2 { font-size: min(1.375rem, 26px, 7.5vw); min-width: 0; overflow-wrap: anywhere; }
 
 /* Meal pictures (js/screens/recipeview.js): art in a round tile, like the emoji tiles. */
 .meal-art { flex: none; display: inline-grid; place-items: center; border-radius: 50%; background: var(--sage-soft); }
@@ -281,7 +281,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .macro .l { font-size: 0.875rem; color: var(--muted); margin-bottom: 6px; }
 .ring-wrap { position: relative; display: grid; place-items: center; }
 .ring-wrap .ring-label { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
-/* QA row 7: the ring is a fixed size, so the words inside it stop growing once they would touch it. The same numbers are beside the ring at full size. */
+/* QA row 7: the ring is a fixed size, so the words inside it stop growing; the same numbers are beside it. */
 .ring-wrap .ring-label .big-num.u-fs175 { font-size: min(1.75rem, calc(var(--ring, 132px) * .235)) !important; }
 .ring-wrap .ring-label .big-num.u-fs1875 { font-size: min(1.875rem, calc(var(--ring, 138px) * .235)) !important; }
 .ring-wrap .ring-label .tiny { font-size: min(0.875rem, calc(var(--ring, 132px) * .115)); }
@@ -342,6 +342,8 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* ===== Exercise ===== */
 .ex-card { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow); width: 100%; text-align: left; }
 .ex-card + .ex-card { margin-top: 10px; }
+.ex-card b { font-size: min(1em, 6.5vw); }
+.lv button { flex-basis: calc((15.45em + 44px - 100%) * 999); }
 .ex-art { width: 64px; height: 64px; border-radius: 16px; background: var(--art-bg); display: grid; place-items: center; flex: none; overflow: hidden; }
 .ex-art svg { width: 56px; height: 56px; }
 .steps { padding-left: 0; list-style: none; counter-reset: s; margin: 0; }
@@ -605,7 +607,7 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root { --line: #8C857A; --muted: var(--ink); --ink-2: var(--ink); --track: #5A544B; }
 }
-/* X2b: on a very small screen (320 px) at big text a long word like "Experienced" cannot fit beside the picture and tick, so it may break there instead of pushing the page sideways (WebKit) */
+/* X2b: at 320 px and big text a long word ("Experienced") may break beside the picture and tick (WebKit) */
 @media (max-width: 340px) { .option b { overflow-wrap: anywhere; } .option .col { min-width: 0; } }
 
 /* LB9 part 2: at 320 px and large text a word or number never splits; the row wraps instead. */
@@ -647,6 +649,6 @@ select.input { text-overflow: ellipsis; }
 /* A4: each chart also carries its numbers as a list only a screen reader meets (one line per bar or point). */
 .chart-wrap { position: relative; }
 .sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
-/* KK5 p85: Bold + Larger text at 320 px split "Measuremen/ts" and "KINDSTAR/T PREMIUM"; a heading or small caps label word stays whole (it wraps between words, or moves to its own line) */
+/* KK5 p85: a heading or small caps label word stays whole at 320 px, Bold + Larger text */
 .section-title > h2, .eyebrow { overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .section-title > h2 { font-size: min(1.375rem, 8vw); }  /* never wider than the screen, whatever the text size */

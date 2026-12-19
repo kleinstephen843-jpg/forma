@@ -93,7 +93,7 @@ function BodyTab() {
         <span class="tag gray">${view === 'front' ? 'Front' : 'Back'} view</span>
         <button class="btn secondary sm" onClick=${() => setView(view === 'front' ? 'back' : 'front')}><${Icon} name="flip" size=${18} /> ${view === 'front' ? 'Show back' : 'Show front'}</button>
       </div>
-      ${!muscle && html`<p class="small center" id="map-hint" style="margin:8px 0 0">Tap a muscle to see exercises for it</p>`}
+      ${!muscle && html`<p class="small center" id="map-hint" style="margin:8px 0 0">Tap a muscle to see exercises for it</p>`}
       <div class="body-stage" key=${view} style="animation:fadeUp .35s">
         <${BodyMap} view=${view} selected=${muscle} onSelect=${pick} hint=${[...inDraft]} />
       </div>
@@ -182,7 +182,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) 
     <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>
 
     <h3 class="mt16" style="margin-bottom:10px">Your level</h3>
-    <${Seg} value=${level} onChange=${setLevel} options=${LEVELS} />
+    <div class="lv"><${Seg} value=${level} onChange=${setLevel} options=${LEVELS} /></div>
     <div class="row between mt12"><span class="small">${today ? 'A usual amount for this move. Your workout today may ask for a little more or less.' : 'A good amount for your level'}</span><${InfoTip} id="reps" label="sets and reps" /></div>
     <div class="grid3 f3 mt8">
       <div class="card center" style="padding:12px 4px"><div class="stat"><div class="n">${dose.sets}</div><div class="l">set${dose.sets === 1 ? '' : 's'}</div></div></div>
