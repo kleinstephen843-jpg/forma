@@ -122,8 +122,8 @@ export function Player() {
       ${hasDemo(ex.exId)
         ? html`<div style="width:140px;flex:none"><${ExerciseDemo} exId=${ex.exId} key=${ex.exId} small=${true} /></div>`
         : html`<div style="width:86px;flex:none;background:var(--art-bg);border-radius:18px;padding:6px"><${MiniBody} primary=${meta.primary} secondary=${meta.secondary} /></div>`}
-      <div class="grow" style="flex:1 1 9.5rem;min-width:0">
-        <h1 class="u-fs175" style="overflow-wrap:break-word">${ex.name}</h1>
+      <div class="grow" style="flex:1 1 9.5rem;min-width:min-content;max-width:100%">
+        <h1 style="overflow-wrap:break-word;font-size:min(1.75rem,11.5vw)">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} ${ex.sets.length === 1 ? 'set' : 'sets'} × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         ${(s.settings.gentle || (s.profile?.trouble || []).some((x) => x !== 'none')) && meta.gentle && html`<div class="u-ink2 small mt8" id="gentle-line"><b>${s.settings.gentle ? 'Gentle' : 'Easier on you'}:</b> ${meta.gentle.how}</div>`}
@@ -167,7 +167,7 @@ export function Player() {
 
     <div class="u-f1"></div>
     ${next
-      ? html`<div class="card flat mt16 row" style="flex-wrap:wrap"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
+      ? html`<div class="card flat mt16 row" style="flex-wrap:wrap"><span class="tiny" style="font-weight:700">NEXT</span><b class="grow" style="min-width:min-content">${next.name}</b><span class="tiny">${next.sets.length} × ${next.sets[0]?.reps}</span></div>`
       : html`<div class="card flat mt16 row"><span class="u-fs125">🏁</span><b class="grow">Last exercise — almost there!</b></div>`}
     <div class="row mt12 gap8">
       <button class="icon-btn" aria-label="Previous exercise" disabled=${a.idx === 0} style=${a.idx === 0 ? 'opacity:.35' : ''} onClick=${() => go(a.idx - 1)}><${Icon} name="left" /></button>
@@ -369,7 +369,7 @@ function Summary({ a, units }) {
       <p class="sub">You finished <b>${a.name}</b></p>
     </div>
     <div class="grid3 f3 mt24">
-      <div class="card center" style="padding:14px 4px;min-width:min-content"><div class="stat"><div class="n u-nw" style="font-size:1.5rem">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>
+      <div class="card center" style="padding:14px 10px;min-width:min-content"><div class="stat"><div class="n u-nw" style="font-size:1.5rem;line-height:1.192">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${totalSets}</div><div class="l">Sets</div></div></div>
       ${volume > 0 && Math.round(weightOut(volume, units)) > 0
         ? html`<div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${Math.round(weightOut(volume, units)).toLocaleString()}</div><div class="l">${wUnit(units)} lifted</div></div></div>`
@@ -383,8 +383,8 @@ function Summary({ a, units }) {
       <h3 aria-level="2">Muscles worked</h3>
       <div class="chips mt8">${muscles.map((m) => html`<span class="tag peach">${MUSCLES[m].name}</span>`)}</div>
       <div class="divider"></div>
-      ${exercises.map((e) => html`<div class="row between" style="padding:4px 0"><span class="u-ink2 small">${e.name}</span>
-        <span class="small" style="white-space:nowrap">${e.sets.filter((x) => x.done).length} of ${e.sets.length} sets</span></div>`)}
+      ${exercises.map((e) => html`<div class="row between u-wrap" style="padding:4px 0"><span class="u-ink2 small">${e.name}</span>
+        <span class="small" style="white-space:nowrap;margin-left:auto">${e.sets.filter((x) => x.done).length} of ${e.sets.length} sets</span></div>`)}
     </div>
     <div class="card mt12" role="group" aria-label="How hard did that feel?">
       <h3 aria-level="2">How hard did that feel?</h3>
