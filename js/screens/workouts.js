@@ -89,9 +89,9 @@ function BodyTab() {
   return html`<div>
     <div class="muscle-pills">${GROUPS.map((g) => html`<button class=${'chip sm' + (muscle && MUSCLES[muscle].group === g.id ? ' on' : '')} onClick=${() => pickGroup(g.id)}>${g.name}</button>`)}</div>
     <div class="card" style="padding:12px 12px 16px;position:relative">
-      <div class="row between">
-        <span class="tag gray">${view === 'front' ? 'Front' : 'Back'} view</span>
-        <button class="btn secondary sm" onClick=${() => setView(view === 'front' ? 'back' : 'front')}><${Icon} name="flip" size=${18} /> ${view === 'front' ? 'Show back' : 'Show front'}</button>
+      <div class="row between u-wrap">
+        <span class="tag gray u-nw">${view === 'front' ? 'Front' : 'Back'} view</span>
+        <button class="btn secondary sm u-nw" style="margin-left:auto" onClick=${() => setView(view === 'front' ? 'back' : 'front')}><${Icon} name="flip" size=${18} /> ${view === 'front' ? 'Show back' : 'Show front'}</button>
       </div>
       ${!muscle && html`<p class="small center" id="map-hint" style="margin:8px 0 0">Tap a muscle to see exercises for it</p>`}
       <div class="body-stage" key=${view} style="animation:fadeUp .35s">

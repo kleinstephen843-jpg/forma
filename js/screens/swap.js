@@ -12,14 +12,14 @@ export function SwapSheet({ ex, profile, taken, allowAlways = false, onPick, onC
   // Away from home (a hotel room): show moves that need nothing, for today only. Her saved equipment never changes.
   const opts = swapOptions(ex.id, bodyOnly ? { ...profile, equipment: ['none'] } : profile, taken);
   return html`<${Sheet} title="Swap this move" onClose=${onClose}>
-    <p class="u-mtn4 sub">Other moves for the same muscles: <b>${ex.primary.map((m) => MUSCLES[m].name.toLowerCase()).join(', ')}</b>. They fit your equipment and go-easy spots.</p>
+    <p class="u-mtn4 sub">Other moves for the same muscles: <b>${ex.primary.map((m) => MUSCLES[m].name.toLowerCase()).join(', ')}</b>. They fit your equipment and <span class="u-nw">go-easy</span> spots.</p>
     ${hasGear && html`<button class=${'btn block ' + (bodyOnly ? '' : 'secondary')} aria-pressed=${bodyOnly} onClick=${() => setBodyOnly(!bodyOnly)}>${bodyOnly ? 'Showing moves with no equipment' : 'I have no equipment today'}</button>`}
     ${!opts.length && html`<div class="card flat">We could not find another one that fits right now. This one is a good choice.</div>`}
-    ${allowAlways && opts.length > 0 && html`<p class="tiny" style="margin:0">“Just today” changes this workout once. “Always” keeps the new move in your saved workout.</p>`}
+    ${allowAlways && opts.length > 0 && html`<p class="tiny" style="margin:12px 0 0">“Just today” changes this workout once. “Always” keeps the new move in your saved workout.</p>`}
     ${opts.map((o) => html`<div class="u-p14 card mt12">
       <b>${o.name}</b>
       <div class="tiny">${o.primary.map((m) => MUSCLES[m].name).join(', ')}${o.level ? ' · ' + o.level : ''}</div>
-      <div class=${allowAlways ? 'grid2 mt12' : 'mt12'}>
+      <div class=${allowAlways ? 'grid2 fit7 mt12' : 'mt12'}>
         <button class="u-mh48 btn secondary" onClick=${() => onPick(o.id, false)}>${allowAlways ? 'Just today' : 'Use this one'}</button>
         ${allowAlways && html`<button class="u-mh48 btn" onClick=${() => onPick(o.id, true)}>Always</button>`}
       </div>
