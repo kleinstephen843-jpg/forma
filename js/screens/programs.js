@@ -37,7 +37,7 @@ export function ProgramsSheet({ onClose }) {
     ${orderedPrograms(profile).map((p) => html`<button class="card mt8" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:72px;display:flex;gap:14px;align-items:center" onClick=${() => setPick(p.id)}>
       <span style="font-size:1.9rem">${p.emoji}</span>
       <span class="grow"><b style="font-size:1.0625rem">${p.name}</b>
-        <div class="small">${p.weeks} weeks · ${p.days} days a week · ${p.tag}</div></span>
+        <div class="small">${p.weeks} weeks · <span style="display:inline-block">${p.days} days a week ·</span> ${p.tag}</div></span>
       <${Icon} name="right" size=${18} /></button>`)}
   </${Sheet}>`;
 
