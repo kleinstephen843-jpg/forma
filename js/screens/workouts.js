@@ -202,7 +202,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) 
     <p class="tiny">Stop if you feel sharp pain. Mild muscle effort is normal; joint pain is not.</p>
 
     ${!readOnly && html`<div style="position:sticky;bottom:-24px;padding:14px 0 6px;background:linear-gradient(transparent,var(--bg) 25%)">
-      <button class="btn block" style=${added ? 'background:var(--sage-d)' : ''} onClick=${add}>
+      <button class="btn block tc" style=${added ? 'background:var(--sage-d)' : ''} onClick=${add}>
         <${Icon} name=${added ? 'check' : 'plus'} size=${20} /> ${added ? 'Added — add again?' : 'ADD TO WORKOUT'}</button>
     </div>`}
   </${Sheet}>`;
