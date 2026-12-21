@@ -357,7 +357,7 @@ function PhotoSheet({ onClose }) {
     <input ref=${lib} type="file" accept="image/*" hidden onChange=${pick} />
     <${Notice} kind="info">Saved only on this phone. Same spot, same light and similar clothes make comparisons easier.</${Notice}>
     ${img ? html`<div class="mt12" style="border-radius:18px;overflow:hidden;max-height:50vh"><img src=${img} alt="Preview" style="width:100%;object-fit:cover" /></div>`
-      : html`<div class="grid2 mt12"><button class="btn" onClick=${() => cam.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
+      : html`<div class="grid2 bw mt12"><button class="btn" onClick=${() => cam.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
           <button class="btn secondary" onClick=${() => lib.current.click()}><${Icon} name="image" size=${20} /> Photos</button></div>`}
     ${img && html`<label class="field mt12"><span>Note (optional)</span><input class="input" value=${note} onInput=${(e) => setNote(e.target.value)} placeholder="How are you feeling?" /></label>
       <button class="btn block" disabled=${busy} onClick=${save}>${busy ? 'Saving…' : 'Save photo'}</button>`}

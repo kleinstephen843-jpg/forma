@@ -133,7 +133,7 @@ export function Home() {
       <div class="u-aifs row"><span class="u-fs175">🗓️</span>
         <div class="grow"><h3 aria-level="2">Get your 4-week plan</h3>
           <div class="u-mt4 small">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
-      <div class="grid2 mt12">
+      <div class="grid2 bw mt12">
         <button class="btn" onClick=${() => setPlanOpen(true)}>Make my plan</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.planCardHidden = true; })}>Not now</button>
       </div>
