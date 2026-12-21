@@ -67,7 +67,7 @@ export function Planner({ date: initial, highlight = [] }) {
       <div class="eyebrow">${sel === today ? 'Today' : fmtDate(sel)}</div>
       ${selDone.map((h) => html`<button class="u-wl list-item" onClick=${() => setHist(h)}>
         <span class="thumb"><${Icon} name="check" stroke=${2.5} /></span>
-        <div class="grow"><b>${h.name}</b><div class="tiny">Completed · ${fmtDuration(h.durationSec)} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div></div><${Icon} name="right" size=${18} /></button>`)}
+        <div class="grow"><b>${h.name}</b><div class="tiny">Completed · ${fmtDuration(h.durationSec).replace(' ',' ')} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div></div><${Icon} name="right" size=${18} /></button>`)}
       ${activitiesOn(s, sel).map((a) => html`<button class="u-wl list-item act-row" onClick=${() => setActEdit(a.id)}>
         <span class="u-fs125 thumb peach">${typeOf(a.type).emoji}</span>
         <div class="grow"><b>${typeOf(a.type).label}</b><div class="tiny">${a.minutes} min${a.felt ? ' · ' + ({ easy: 'felt easy', good: 'felt just right', tough: 'felt tough' })[a.felt] : ''}</div></div><${Icon} name="right" size=${18} /></button>`)}
@@ -161,14 +161,14 @@ function HistorySheet({ h: h0, onClose }) {
     toast('Workout deleted', 'ok', { action: 'Undo', ms: 6000, onAction: () => { store.update((st) => restoreWorkout(st, removed)); toast('Workout is back'); } });
   }
   if (!editing) return html`<${Sheet} title=${h.name} onClose=${onClose}>
-    <div class="small" style="margin-top:-8px">${fmtDate(h.date)} · ${fmtDuration(h.durationSec)} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div>
+    <div class="small" style="margin-top:-8px">${fmtDate(h.date)} · ${fmtDuration(h.durationSec).replace(' ',' ')} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div>
     ${h.prs?.length > 0 && html`<div class="chips mt12">${h.prs.map((p) => html`<span class="pr-badge">🏆 ${p.name} ${weightOut(p.weight, units)} ${wUnit(units)}</span>`)}</div>`}
     <label class="field mt12"><span>Note</span><input class="input" id="history-note" maxlength=${NOTE_MAX} placeholder="Add a note, e.g. knee felt off" defaultValue=${h.note || ''}
       onBlur=${(e) => { const v = cleanNote(e.target.value); if (v !== (h.note || '')) { store.update((st) => { const x = st.history.find((q) => q.id === h.id); if (x) { if (v) x.note = v; else delete x.note; } }); toast('Note saved'); } }} /></label>
     ${h.exercises.map((e) => html`<div class="u-p14 card mt12">
       <b>${e.name}</b>
       ${e.sets.map((x, i) => html`<div class="row between small" style="padding:3px 0;color:${x.done ? 'var(--ink-2)' : 'var(--muted)'}">
-        <span class="u-nw">Set ${i + 1}</span><span style="text-align:right">${x.weight ? `${weightOut(x.weight, units)} ${wUnit(units)} × ` : ''}${x.reps} ${e.unit === 'sec' ? 'sec' : 'reps'} ${x.done ? '✓' : '(skipped)'}</span></div>`)}
+        <span class="u-nw">Set ${i + 1}</span><span style="text-align:right">${x.weight ? `${weightOut(x.weight, units)} ${wUnit(units)} × ` : ''}${x.reps} ${e.unit === 'sec' ? 'sec' : 'reps'}${x.done ? ' ✓' : ' (skipped)'}</span></div>`)}
     </div>`)}
     <button class="u-mh48 btn secondary block mt16" id="fix-workout" onClick=${() => setEditing(true)}>Fix this workout</button>
   </${Sheet}>`;
