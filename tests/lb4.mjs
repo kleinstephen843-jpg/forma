@@ -105,7 +105,7 @@ for (const zoom of [1, 1.6]) {
   ok(/14 workouts · 1 activity/.test(past), 'W41 past workouts counts "1 activity", not "1 other": ' + past);
   if (zoom === 1) ok(await p.locator('#past-workouts').evaluate((el) => { const h = el.querySelector('h2'); const r = document.createRange(); r.selectNodeContents(h); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size === 1; }), 'W41 "Past workouts" stays on one line');
   await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(500);
-  const ax = await p.locator('svg text').evaluateAll((els) => els.map((e) => (e.textContent || '').trim()));
+  const ax = await p.locator('svg text').evaluateAll((els) => els.map((e) => (e.textContent || '').replace(/\u00a0/g, ' ').trim()));
   { const a4 = await p.locator('.chart-wrap').evaluateAll((ws) => ws.map((w) => { const u = w.querySelector('ul.sr'), r = u && u.getBoundingClientRect(); return { n: u ? u.children.length : 0, marks: w.querySelectorAll('.hit').length, t: u ? u.children[u.children.length - 1].textContent : '', w: r ? r.width : 99, vis: u ? getComputedStyle(u).display !== 'none' && getComputedStyle(u).visibility !== 'hidden' : false }; }));
     ok(a4.length >= 1 && a4.every((c) => c.n > 0 && c.n === c.marks && c.w <= 1 && c.vis && /\S: [\d.,]+ \S/.test(c.t)), 'A4 Progress: every chart reads out each bar or point as a line of text, off screen: ' + JSON.stringify(a4)); }
   if (zoom === 1) ok(ax.includes('Oct 19') && !ax.some((t) => /^\d+\/\d+$/.test(t)), 'W43 the weekly chart names the month: ' + ax.join(' '));

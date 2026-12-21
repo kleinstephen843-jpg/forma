@@ -1,4 +1,4 @@
-// PROGRESS: weight, consistency, calories & protein, personal records, measurements, photos.
+// PROGRESS screen.
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { nav } from '../nav.js';
@@ -6,10 +6,12 @@ import { InfoTip, Empty, Art, Skeleton, Icon, Sheet, NumInput, toast, Seg, Confi
 import { cleanText } from '../clean.js';
 import { LineChart, BarChart, bigText } from '../charts.js';
 import {
-  ymd, parseYmd, addDays, histDay, fmtShort, fmtDate, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
+  ymd, parseYmd, addDays, histDay, fmtShort as fS, fmtDate as fD, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
   strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg,
 } from '../calc.js';
+// A date keeps its day number on the line of its month.
+const nb = (f) => (x) => f(x).replace(/ (?=\d+$)/, '\u00a0'), fmtShort = nb(fS), fmtDate = nb(fD);
 import { goalSentence, validGoalKg, passedGoal } from '../goalweight.js';
 // LB4 W9: range buttons say "1 month"; "1M" only where the words cannot fit.
 const rangeOptions = () => { let short = false; try { short = parseFloat(getComputedStyle(document.documentElement).fontSize) * 20 > innerWidth; } catch {}
@@ -23,7 +25,7 @@ import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
-// Saved data is a new object after every change: work on it is done once per change.
+// Saved data is a new object after each change.
 const memo = new WeakMap();
 function memoFor(state, key, make) {
   let m = memo.get(state);
@@ -285,7 +287,7 @@ function SinceStarted({ units }) {
 function HowFar({ units }) {
   const s = useStore();
   const pair = photoPair(s.photos);
-  // The 'Since you started' card already shows her biggest lift gain, so don't list it twice.
+  // 'Since you started' already shows her biggest lift gain.
   const wins = strengthHighlights(s.history, 4).slice(sinceStarted(s)?.best ? 1 : 0);
   if (!pair && !wins.length) return null;
   return html`<div class="section-title"><h2>Look how far you've come</h2></div>
