@@ -122,7 +122,7 @@ export function Home() {
         <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🗓️</span>
           <div class="grow"><h3 aria-level="2">Plan your week</h3>
             <div class="u-mt4 small">Sunday is a nice time to look ahead. ${sp.openDays.length === 1 ? '1 day' : sp.openDays.length + ' days'} next week ${sp.openDays.length === 1 ? 'is' : 'are'} still open. Plan as little or as much as you like.</div></div></div>
-        <div class="grid2 mt12">
+        <div class="grid2 bw mt12">
           <button class="u-mh48 btn" onClick=${() => nav.go('workouts', { tab: 'plan', date: sp.openDays[0], highlight: sp.openDays })}>Open planner</button>
           <button class="u-mh48 btn ghost" onClick=${() => store.update((d) => { d.settings.sundayPlanDismissed = ymd(); })}>Not today</button>
         </div>

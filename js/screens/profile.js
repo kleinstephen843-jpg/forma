@@ -278,7 +278,7 @@ function BackupSheet({ onClose }) {
     ${photoCount > 0 && html`<label class="row" style="min-height:48px;gap:10px">
       <input type="checkbox" checked=${withPhotos} onChange=${(e) => setWithPhotos(e.target.checked)} style="width:22px;height:22px;accent-color:var(--sage,#4F7F6E)" />
       <span class="grow">Include my ${photoCount} progress ${photoCount === 1 ? 'photo' : 'photos'}${mb >= 1 ? html` <span class="small">(about ${mb} MB, a bigger file)</span>` : ''}</span></label>`}
-    <button class="btn block mt8" disabled=${busy} onClick=${() => exportData(canShare)}><${Icon} name="download" size=${18} /> ${canShare ? 'Save my backup (Files, Notes or email)' : 'Download my backup'}</button>
+    <button class="btn block tc mt8" disabled=${busy} onClick=${() => exportData(canShare)}><${Icon} name="download" size=${18} /> ${canShare ? 'Save my backup (Files, Notes or email)' : 'Download my backup'}</button>
     ${canShare && html`<button class="btn secondary block mt8" disabled=${busy} onClick=${() => exportData(false)}>Download as a file instead</button>`}
     <h3 class="mt12" style="margin-bottom:4px">Getting it back</h3>
     <ol class="small" style="margin:0 0 8px 18px;padding:0;line-height:1.5">
@@ -287,7 +287,7 @@ function BackupSheet({ onClose }) {
       <li>Pick your <b>forma-backup</b> file from Files, iCloud Drive or wherever you saved it.</li>
     </ol>
     <input ref=${fileRef} type="file" accept="application/json,.json" hidden onChange=${importData} />
-    <button class="btn secondary block" onClick=${() => fileRef.current.click()}><${Icon} name="upload" size=${18} /> Restore from a backup</button>
+    <button class="btn secondary block tc" onClick=${() => fileRef.current.click()}><${Icon} name="upload" size=${18} /> Restore from a backup</button>
     ${err && html`<div class="mt12"><${Notice} kind="err">${err}</${Notice}></div>`}
     <p class="tiny mt12">Restoring replaces what’s currently in the app, so only do it on a new phone or if something went missing.</p>
   </${Sheet}>`;
