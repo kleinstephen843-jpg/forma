@@ -731,7 +731,7 @@ function MyFoodSheet({ food, onClose }) {
     <p class="tiny">Changing a My food does not change meals you already logged.</p>
     <button class="btn block" disabled=${!String(f.name).trim()} onClick=${() => { store.update((st) => { st.myFoods = updateMyFood(st.myFoods, id, f); }); toast('Saved'); onClose(); }}>Save changes</button>
     ${!ask && html`<button class="u-danger btn ghost block mt8" onClick=${() => setAsk(true)}>Delete from My foods</button>`}
-    ${ask && html`<div class="grid2 mt8"><button class="btn secondary" onClick=${() => setAsk(false)}>Keep it</button><button class="btn danger" onClick=${() => { store.update((st) => { st.myFoods = removeMyFood(st.myFoods, id); }); toast('Deleted'); onClose(); }}>Yes, delete</button></div>`}
+    ${ask && html`<div class="grid2 bw mt8"><button class="btn secondary" onClick=${() => setAsk(false)}>Keep it</button><button class="btn danger" onClick=${() => { store.update((st) => { st.myFoods = removeMyFood(st.myFoods, id); }); toast('Deleted'); onClose(); }}>Yes, delete</button></div>`}
   </${Sheet}>`;
 }
 
@@ -779,7 +779,7 @@ function EditItemSheet({ date, meal, item, onClose }) {
     <div class="card tint mt16 row between u-wrap"><span>Total</span><b>${v.calories} calories · ${r0(v.protein)}g protein</b></div>
     ${(() => { const f = { ...itemToFood(item), name, calories: base.calories, protein: base.protein, carbs: base.carbs, fat: base.fat }; const have = hasMyFood(s0.myFoods, f);
       return html`<button class="u-mh48 btn secondary block mt12" disabled=${have} onClick=${() => { store.update((st) => { st.myFoods = addMyFood(st.myFoods, f, uid); }); toast('Saved in My foods'); }}>${have ? '✓ In My foods' : '☆ Make this a My food'}</button>`; })()}
-    <div class="grid2 mt16"><button class="btn danger" onClick=${remove}><${Icon} name="trash" size=${18} /> Remove</button><button class="btn" onClick=${save}>Save</button></div>
+    <div class="grid2 bw mt16"><button class="btn danger" onClick=${remove}><${Icon} name="trash" size=${18} /> Remove</button><button class="btn" onClick=${save}>Save</button></div>
   </${Sheet}>`;
 }
 
