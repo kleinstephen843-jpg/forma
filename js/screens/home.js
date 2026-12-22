@@ -94,7 +94,7 @@ export function Home() {
       <div class="u-aifs row"><span class="u-fs175">🌿</span>
         <div class="grow"><h3 aria-level="2">Using starter settings</h3>
           <div class="u-mt4 small">Make them yours in Profile whenever you like.</div></div></div>
-      <div class="grid2 mt12">
+      <div class="grid2 bw mt12">
         <button class="btn" onClick=${() => { store.update((d) => { d.settings.starterHintHidden = true; }); nav.go('profile'); }}>Personalise</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.starterHintHidden = true; })}>Not now</button>
       </div>
@@ -103,7 +103,7 @@ export function Home() {
       <div class="u-aifs row"><span class="u-fs175">🍽️</span>
         <div class="grow"><h3 aria-level="2">Log your first meal</h3>
           <div class="u-mt4 small">Tap the button and pick something you ate today. It takes about a minute.</div></div></div>
-      <div class="grid2 mt12">
+      <div class="grid2 bw mt12">
         <button class="btn" onClick=${() => nav.go('nutrition')}>Log a meal</button>
         <button class="btn ghost" onClick=${() => store.update((d) => { d.settings.firstMealHintHidden = true; })}>Not now</button>
       </div>

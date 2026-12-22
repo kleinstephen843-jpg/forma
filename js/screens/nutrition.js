@@ -664,7 +664,7 @@ function LabelSheet({ onBack, onClose, onSave }) {
       <button class="btn ghost block mt8" onClick=${() => setPhoto(null)}>Choose a different photo</button>`}
     ${phase === 'reading' && html`<div class="card mt16 row"><div class="spinner dark"></div><div><b>Reading the label…</b><div class="small">This usually takes a few seconds.</div></div></div>`}
     ${phase === 'problem' && html`<div class="mt16"><${Notice} kind="err">${why}</${Notice}>
-      <div class="grid2 mt12"><button class="btn secondary" onClick=${() => { setPhoto(null); setPhase('pick'); }}>New photo</button>
+      <div class="grid2 bw mt12"><button class="btn secondary" onClick=${() => { setPhoto(null); setPhase('pick'); }}>New photo</button>
         ${photo ? html`<button class="btn" onClick=${read}>Try again</button>` : html`<button class="btn" onClick=${onBack}>Back</button>`}</div>
       <button class="btn ghost block mt8" onClick=${onBack}>Type the numbers in by hand</button></div>`}
   </${Sheet}>`;
@@ -901,7 +901,7 @@ function ScanSheet({ date, meal: meal0, onClose, onManual, mode = 'photo' }) {
 
     ${phase === 'error' && html`<div class="mt16">
       <${Notice} kind="err">${error}</${Notice}>
-      <div class="grid2 mt12">
+      <div class="grid2 bw mt12">
         ${isText ? html`<button class="btn secondary" onClick=${() => setPhase('pick')}>Change my words</button>` : html`<button class="btn secondary" onClick=${() => { setPhoto(null); setPhase('pick'); }}>New photo</button>`}
         ${isText ? html`<button class="btn" onClick=${describeIt}>Try again</button>` : photo && keyOk ? html`<button class="btn" onClick=${analyze}>Try again</button>` : html`<button class="btn" onClick=${onClose}>Close</button>`}
       </div>
