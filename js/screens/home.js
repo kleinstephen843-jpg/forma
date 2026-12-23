@@ -312,7 +312,7 @@ function WeekNote({ s, r }) {
   return html`<div class="mt12" id="week-note" style="border-top:1px solid var(--line,#0001);padding-top:12px">
     <b><span aria-hidden="true">✨</span> Your week, in words</b>
     <p class="mt8" style="margin:8px 0 0">${note.text}</p>
-    ${canDo && html`<div class="mt12" style="font-weight:600">${note.label}?</div><div class="grid2 mt8"><button class="btn sm" id="week-do" style="min-height:48px" onClick=${() => {
+    ${canDo && html`<div class="mt12" style="font-weight:600">${note.label}?</div><div class="grid2 bw mt8"><button class="btn sm" id="week-do" style="min-height:48px" onClick=${() => {
       let res = null; store.update((d) => { res = applyTweak(d, note.tweak); d.settings.weekNote = { ...d.settings.weekNote, done: true }; });
       toast(res ? 'Done. You can change it any time in your plan.' : 'That day is already planned, so I left it alone.'); }}>Yes, do it</button>
       <button class="btn secondary sm" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.weekNote = { ...d.settings.weekNote, done: true }; })}>Not now</button></div>
@@ -334,7 +334,7 @@ function AdaptCard() {
   return html`<div class="card tint mt12 u-p16" id="adapt-note" role="group" aria-label="Your plan, adjusted">
     <b><span aria-hidden="true">✨</span> Your plan, adjusted</b>
     ${rec.lines.map((l) => html`<p class="mt8" style="margin:8px 0 0">${l}</p>`)}
-    <div class="grid2 mt12"><button class="btn sm" id="adapt-ok" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.adapt = { ...d.settings.adapt, seen: true }; })}>Sounds good</button>
+    <div class="grid2 bw mt12"><button class="btn sm" id="adapt-ok" style="min-height:48px" onClick=${() => store.update((d) => { d.settings.adapt = { ...d.settings.adapt, seen: true }; })}>Sounds good</button>
       <button class="btn secondary sm" id="adapt-undo" style="min-height:48px" onClick=${() => { let n = 0; store.update((d) => { n = undoAdaptations(d, d.settings.adapt); d.settings.adapt = { ...d.settings.adapt, seen: true }; }); toast(n ? 'Put back the way it was.' : 'You already changed that yourself, so I left it.'); }}>Undo</button></div>
   </div>`;
 }
