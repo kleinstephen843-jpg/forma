@@ -135,7 +135,7 @@ export function Nutrition({ params = {} }) {
     ${hint && html`<div class="card tint mt12"><div class="row" style="gap:12px;align-items:flex-start"><span class="u-fs15">🥚</span>
       <div class="grow"><div class="u-fw5">A gentle protein note</div><div class="u-mt4 small">${hint.text}</div>
       <button class="btn secondary sm mt8" onClick=${() => setSheet({ kind: 'ideas', meal: defaultMeal() })}>See protein ideas</button></div></div></div>`}
-    ${!logged && prevCount >= 2 && html`<button id="copy-whole-day" class="btn secondary block mt12" style="min-height:52px" onClick=${copyWholeDay}>
+    ${!logged && prevCount >= 2 && html`<button id="copy-whole-day" class="btn secondary block tc mt12" style="min-height:52px" onClick=${copyWholeDay}>
       <${Icon} name="copy" size=${16} /> Copy all food from ${dayWord}</button>`}
 
     <button class="card row mt12" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'ideas', meal: defaultMeal() })}>
@@ -267,8 +267,8 @@ function MealCard({ meal, items, prevItems = [], dayWord = 'yesterday', onAdd, o
     ${ideas.map((id) => html`<button class="u-mh48 btn secondary block mt8" aria-label=${'How to make ' + MEAL_IDEAS.find((m) => m.id === id).name} onClick=${() => setRecipe(id)}>👩‍🍳 How to make it</button>`)}
     ${recipe && html`<${RecipeSheet} ideaId=${recipe} onClose=${() => setRecipe(null)} />`}
     ${items.length > 0 && html`<button class="link mt8" onClick=${onSave}>☆ Save as a meal</button>`}
-    ${!items.length && prevItems.length > 0 && html`<button class="btn secondary sm block mt12" onClick=${onCopyPrev}>
-      <${Icon} name="copy" size=${16} /> Same as ${dayWord} (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}${hideN ? '' : `, ${r0(prevTot.calories)} kcal`})</button>`}
+    ${!items.length && prevItems.length > 0 && html`<button class="btn secondary sm block tc mt12" onClick=${onCopyPrev}>
+      <${Icon} name="copy" size=${16} /> Same as ${dayWord} (${prevItems.length} item${prevItems.length > 1 ? 's' : ''}${hideN ? '' : `, ${r0(prevTot.calories)} kcal`})</button>`}
   </div>`;
 }
 

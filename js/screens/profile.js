@@ -324,7 +324,7 @@ function CalendarSheet({ onClose }) {
         <div class="chips mt8" role="group" aria-label="Reminder time">${PICKS.map(([n, i]) => html`<button class="u-mh48" class=${'chip' + (t === i ? ' on' : '')} aria-pressed=${t === i} onClick=${() => pick(i)}>${n} · ${timeLabel(TIMES[i])}</button>`)}</div>
         <label class="field mt12"><span>Or pick another time</span>
           <select class="input" value=${t} onChange=${(e) => pick(Number(e.target.value))}>${TIMES.map((x, i) => html`<option value=${i}>${timeLabel(x)}</option>`)}</select></label>
-        <button class="btn block" onClick=${add}><${Icon} name="calendar" size=${18} /> Add to my calendar</button>
+        <button class="btn block tc" onClick=${add}><${Icon} name="calendar" size=${18} /> Add to my calendar</button>
         <h3 class="u-mb8 mt16">Getting reminders on iPhone</h3>
         <ol class="small" style="padding-left:22px;margin:0;line-height:1.6">
           <li>Keep Kindstart handy: in Safari tap Share, then <b>Add to Home Screen</b>.</li>
