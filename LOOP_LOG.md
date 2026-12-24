@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-24 UTC (improver, quiet mode) — LL3 daily full suite
+- Ran all 12 slices (`run-all.sh N/12`), no app code changed (sw stays v357): 11 slices ALL PASS; slice 7 had `tests/persona23.mjs` fail under load, it passes alone in Chromium (known load flake, not fixed). No open Lane A QA rows. No worker change. Owner items: none.
+
 ## Run — 2026-12-23 UTC (improver, quiet mode) — LL3: QA row fix + daily full suite
 - Fixed the open Lane A QA row from Lane B (2026-12-22): "Sounds good" (`#adapt-ok`) and `#week-do` buttons on the two Premium Home cards wrapped; added class `bw` to their `grid2` rows in `js/screens/home.js` (they stay side by side if each fits on one line, else stack). New `tests/premiumpairs.mjs` (320/360/430 px, 100-160% text). sw v354. Verified: premiumpairs, adaptui, weeknoteui, trialcodeui in Chromium; premiumpairs and adaptui in WebKit.
 - Full suite, all 12 slices: all pass except `tests/trialcodeui.mjs` and `tests/persona23.mjs` under load; trialcodeui passes alone, persona23 is the known load flake (not fixed). Slices 9 and 11 were interrupted by a worker restart and re-run: ALL PASS. No worker change. Owner items: none.
