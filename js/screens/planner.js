@@ -81,7 +81,7 @@ export function Planner({ date: initial, highlight = [] }) {
           <option value="rest">Rest day</option>
           ${s.routines.map((r) => html`<option value=${r.id}>${r.name}</option>`)}
         </select></label>
-      ${selRoutine && !selDone.length && sel <= today && html`<button class="btn block tc mt12" onClick=${() => startWorkout(selRoutine)}><${Icon} name="play" size=${16} fill="currentColor" /> Start ${selRoutine.name}</button>`}
+      ${selRoutine && !selDone.length && sel <= today && html`<button class="btn block tc mt12" onClick=${() => startWorkout(selRoutine)}><${Icon} name="play" size=${16} fill="currentColor" /> Start ${selRoutine.name.replace(/ (?=.$)/, " ")}</button>`}
     </div>
 
     <div class="section-title"><h2>Weekly routine</h2><button class="link" onClick=${() => setWeekly(true)}>Edit</button></div>

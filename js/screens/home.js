@@ -228,7 +228,7 @@ export function Home() {
           <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
       : routine
         ? html`<div class="hero-card">
-            <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#fff;margin-top:4px">${routine.name}</h2>
+            <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#fff;margin-top:4px">${routine.name.replace(/ (?=.$)/, " ")}</h2>
               <div class="small mt8">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
               <span style="font-size:2.125rem">💪</span></div>
             <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">${byId[x.exId]?.name}</span>`)}
