@@ -175,7 +175,7 @@ export function Home() {
 
     ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
       <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · ' + (s.plan?.name || 'your 4-week plan') : 'Next up · ' + (s.plan?.name || 'your 4-week plan')}</div>
-        <h2 style="color:#fff;margin-top:4px">Week ${step.item.week} · ${step.item.name}</h2>
+        <h2 style="color:#fff;margin-top:4px">Week ${step.item.week} · ${step.item.name.replace(/ (?=.$)/, " ")}</h2>
         <div class="small mt8">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
         <span style="font-size:2.125rem">🗓️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
@@ -237,7 +237,7 @@ export function Home() {
           </div>`
         : html`<div class="card"><div class="row"><span class="u-fs1875">🌿</span>
             <div class="grow"><h3>Rest day</h3><div class="small" id="rest-note">${step && !step.finished && !doneToday.length ? 'Today is a rest day. Your next workout is at the top of this page for when you feel ready. A walk or stretch is always a good idea.' : 'Nothing scheduled. A walk or stretch is always a good idea.'}</div></div></div>
-            <button class="btn block mt16" id="rest-stretch" onClick=${() => startWorkout(restDayStretchRoutine(uid), { noWarmup: true })}><${Icon} name="play" size=${18} fill="currentColor" /><span>Try a <span style="white-space:nowrap">5-minute</span> stretch</span></button>
+            <button class="btn block tc mt16" id="rest-stretch" onClick=${() => startWorkout(restDayStretchRoutine(uid), { noWarmup: true })}><${Icon} name="play" size=${18} fill="currentColor" /><span>Try a <span style="white-space:nowrap">5-minute</span> stretch</span></button>
             <div class="grid2 fit2 mt16">
               <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>
               <button class="btn secondary sm" onClick=${() => nav.go('workouts', { tab: 'mine' })}>My workouts</button>
