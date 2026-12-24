@@ -366,7 +366,7 @@ function Summary({ a, units }) {
     <div class="center" style="padding-top:6vh">
       <div class="finish-pop" style="font-size:4rem">🎉</div>
       <h1 style="font-size:2.25rem">Well done!</h1>
-      <p class="sub">You finished <b>${a.name}</b></p>
+      <p class="sub">You finished <b>${a.name.replace(/ (?=.$)/, " ")}</b></p>
     </div>
     <div class="grid3 f3 mt24">
       <div class="card center" style="padding:14px 10px;min-width:min-content"><div class="stat"><div class="n u-nw" style="font-size:1.5rem;line-height:1.192">${fmtDuration(duration)}</div><div class="l">Time</div></div></div>

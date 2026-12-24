@@ -641,7 +641,7 @@ select.input { text-overflow: ellipsis; }
 /* LB9: a logged food's name may take two lines; a number stays with its unit. */
 .clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .u-nw { white-space: nowrap; } .u-b7 { flex-basis: 7rem; }
-.f3, .f4 { display: flex; flex-wrap: wrap; } .f3 > * { flex: 1 1 max(88px, 3.9em); min-width: 0; }
+.f3, .f4 { display: flex; flex-wrap: wrap; } .f3 > * { flex: 1 1 max(88px, 3.9em); min-width: 0; } .f3 > .card { min-width: min-content; } .f3 .l { overflow-wrap: normal; }
 .f4 { text-align: center; row-gap: 8px; } .f4 > * { flex: 1 1 0; min-width: clamp(0px, (13.6rem - 100%) * 999, 50%); }
 #idea-search::placeholder, #plan-search::placeholder { font-size: min(1em, 6.2vw); } /* L28: hint fits 320 px */
 .sheet:focus { outline: 0; }
