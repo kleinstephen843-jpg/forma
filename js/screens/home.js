@@ -131,7 +131,7 @@ export function Home() {
     })()}
     ${showGetPlan && html`<div class="u-p16 card tint mt16">
       <div class="u-aifs row"><span class="u-fs175">🗓️</span>
-        <div class="grow"><h3 aria-level="2">Get your 4-week plan</h3>
+        <div class="grow"><h3 aria-level="2">Get your <span class="u-nw">4-week</span> plan</h3>
           <div class="u-mt4 small">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
       <div class="grid2 bw mt12">
         <button class="btn" onClick=${() => setPlanOpen(true)}>Make my plan</button>
@@ -182,8 +182,8 @@ export function Home() {
       <button class="btn white block tc mt16" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
     </div>`}
     ${step?.finished && html`<div class="card tint mt16"><div class="row"><span class="u-fs1875">🌟</span>
-      <div class="grow"><h3 aria-level="2">You finished ${s.plan?.name || 'your 4-week plan'}!</h3><div class="small">Wonderful work. Ready for more? Make a fresh 4-week plan, or keep going with your own workouts in Workouts.</div></div></div>
-      <button id="next-plan" class="btn block u-mh48 mt12" onClick=${() => setPlanOpen(true)}>Make my next 4-week plan</button></div>`}
+      <div class="grow"><h3 aria-level="2">You finished ${(s.plan?.name || 'your 4-week plan').split(/(4-week)/).map((x, i) => i % 2 ? html`<span class="u-nw">${x}</span>` : x)}!</h3><div class="small">Wonderful work. Ready for more? Make a fresh 4-week plan, or keep going with your own workouts in Workouts.</div></div></div>
+      <button id="next-plan" class="btn block tc u-mh48 mt12" onClick=${() => setPlanOpen(true)}>Make my next <span class="u-nw">4-week</span> plan</button></div>`}
 
     <!-- Calories -->
     <button id="home-nutrition" class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
