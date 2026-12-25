@@ -2,6 +2,17 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-25 23:33 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one): PLAN STEP 3, APPEARANCE, FORTY-SECOND PASS. PROFILE SHEETS, PROGRESS SHEETS AND THE WORKOUT PLAYER SEARCHED AT SMALL SIZES AND IN DARK MODE: NOTHING BROKEN FOUND, NO APP CHANGE
+- **Which step:** step 3 of Nick's plan (appearance and polish inside the current design), forty-second pass. Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`, read again at the start; the app stays at 201 meal ideas and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
+- **Checks re-run first:** the four standing sweeps (`lb9`, `lb9sheets`, `lb9rows`, `a11y`) with the standing tests: **FAST PASS**, zero console errors (70 files, 6 minutes).
+- **How I looked:** the same measuring script as the last runs (it searches every piece of text for a word broken in two, a word broken at a number and hyphen, a single letter left alone on a last line, or anything wider than the screen), at four sizes (320 px at 100%, 130% and 160% text; 390 px at 130%), then again in dark mode at 320 px (100% and 160%), with pictures that I looked at. Screens: the Profile tab and every sheet a button on it opens (Edit profile, Daily targets, Units, Calendar reminders, Back up & restore, About, Privacy, Billing questions, Tell us what to improve, Erase everything); the Progress tab and every sheet a button on it opens (My week, Add measurements, Progress photo, Log weight, Weight entries, My goal weight, What is a personal best); the workout player with a dumbbell workout (warm-up, the sets screen for three moves, "End workout?").
+- **Found:** nothing broken. No split word, no lone letter, nothing off the screen, nothing overlapping; dark mode reads clearly on all of them. **Nothing was changed in the app this run** (it stays at forma-v362), so there is no new test and WebKit had nothing new to check.
+- **Not reached this run:** the player's rest clock and finish screen in this search (my script did not step that far; both were looked at by eye in passes 23, 38 and 39), and the Premium-only screens.
+- **Stored data:** untouched.
+- **Files:** this log only.
+- **Next run:** the same search on the Premium-only screens ("Describe your meal", "Read a nutrition label", "What can I make?"; flaws in Premium's own cards go to Lane A in `QA.md`), the player's rest clock and finish screen, then Home, Workouts and Nutrition in dark mode at 320 px. If those are clean too, step 3 has covered every screen and the log should say so plainly, so Nick and the owner can decide what Lane B does next.
+- **Needs a human:** only the recipes question above.
+
 ## PUSH FAILED ONCE, THEN WORKED (2026-12-25, the 12:30 PM Eastern run)
 - The same thing as on the run before: the first `git push origin HEAD:main` of the run below was stopped by the cloud tool's own safety check before it reached GitHub (not a GitHub refusal, not a rebase problem). The commit was kept safe on the branch `claude/project-thread-enukt3`. A few minutes later, after `git pull --rebase origin main` (nothing new), the same push went through. Nothing was lost and nothing was pushed twice. Nobody needs to do anything. It has now happened on two runs in a row, so the next runs should expect it.
 
