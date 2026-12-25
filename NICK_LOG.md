@@ -2,6 +2,9 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## PUSH FAILED ONCE, THEN WORKED (2026-12-25, the 12:30 PM Eastern run)
+- The same thing as on the run before: the first `git push origin HEAD:main` of the run below was stopped by the cloud tool's own safety check before it reached GitHub (not a GitHub refusal, not a rebase problem). The commit was kept safe on the branch `claude/project-thread-enukt3`. A few minutes later, after `git pull --rebase origin main` (nothing new), the same push went through. Nothing was lost and nothing was pushed twice. Nobody needs to do anything. It has now happened on two runs in a row, so the next runs should expect it.
+
 ## 2026-12-25 17:33 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one): PLAN STEP 3, APPEARANCE, FORTY-FIRST PASS. IN THE "YOUR 4-WEEK PLAN" SHEET, THE ANSWER "SHOULDERS" NO LONGER BREAKS AS "SHOULDER" / "S" ON A SMALL PHONE WITH LARGER TEXT
 - **Which step:** step 3 of Nick's plan (appearance and polish inside the current design), forty-first pass. Step 1 (recipes) is still on hold by the owner's line in `ROADMAP.md`, read again at the start; the app stays at 201 meal ideas and the 5 finished slow cooker dinners still wait on the side branch `claude/project-thread-9pj2mu`. **Still needs Nick and the owner: agree on recipes (stay at 201, or go on to about 250).**
 - **Checks re-run first:** the four standing sweeps (`lb9`, `lb9sheets`, `lb9rows`, `a11y`) with the standing tests: FAST PASS, zero console errors (70 files, 6 minutes), finished before any app file was changed.
