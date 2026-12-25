@@ -53,7 +53,7 @@ export function PlanSheet({ onClose }) {
     ${step === 0 && html`<h3>What do you want most?</h3><p class="small" style="margin:4px 0 12px">Pick one. We’ll shape your plan around it.</p>
       ${FOCUS.map((g) => opt(f.focus === g.id, () => setF({ ...f, focus: g.id }), g.emoji, g.label, g.sub))}`}
     ${step === 1 && html`<h3>Anything we should go easy on?</h3><p class="small" style="margin:4px 0 12px">Choose any that bother you. We’ll lean on gentler moves.</p>
-      <div class="grid2">${TROUBLE.map((g) => html`<button class=${'option' + ((g.id === 'none' ? !f.trouble.length : f.trouble.includes(g.id)) ? ' on' : '')}
+      <div class="grid2 fit2">${TROUBLE.map((g) => html`<button class=${'option' + ((g.id === 'none' ? !f.trouble.length : f.trouble.includes(g.id)) ? ' on' : '')}
         style="flex-direction:column;align-items:flex-start;margin:0" onClick=${() => toggleT(g.id)}>
         <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`}
     ${step === 2 && html`<h3>How long each time?</h3><p class="small" style="margin:4px 0 12px">So your plan fits the time you really have.</p>
