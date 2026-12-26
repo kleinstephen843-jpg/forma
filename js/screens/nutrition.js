@@ -942,8 +942,8 @@ function ScanItem({ x, onChange, onRemove }) {
       <div class="grow">
         <div style="font-weight:600">${x.name}</div>
         <div class="tiny">${x.portion}${x.grams ? ` · ~${x.grams} g` : ''}</div>
-        <div class="row mt8" style="gap:6px"><span class="conf" title=${x.confidence + ' confidence'}>${[1, 2, 3].map((i) => html`<i class=${i <= confN ? 'on' : ''}></i>`)}</span>
-          <span class="small">${rng.label}</span></div>
+        <div class="row mt8 u-wrap" style="gap:6px"><span class="conf" title=${x.confidence + ' confidence'}>${[1, 2, 3].map((i) => html`<i class=${i <= confN ? 'on' : ''}></i>`)}</span>
+          <span class="small" style="flex:1 1 min-content;overflow-wrap:normal">${rng.label}</span></div>
         ${!hideN && html`<div class="small" style="color:var(--sage-d)">Probably ${rng.low}–${rng.high} kcal</div>`}
       </div>
       ${!hideN && html`<div style="text-align:right"><b style="font-size:1.125rem">≈${r0(x.calories * x.scale)}</b><div class="tiny">kcal</div></div>`}
