@@ -236,7 +236,7 @@ function SaveMealSheet({ items, meal, onClose }) {
   return html`<${Sheet} title="Save as a meal" onClose=${onClose}>
     <p class="u-mtn4 sub">Log all ${items.length} item${items.length > 1 ? 's' : ''} again with one tap next time.</p>
     <label class="field"><span>Meal name</span><input class="input" value=${name} onInput=${(e) => setName(e.target.value)} /></label>
-    <div class="card flat" style="padding:4px 14px">${items.map((it) => html`<div class="list-item"><span class="grow ellipsis">${it.name}</span>${!hideN && html`<span class="small">${r0(it.calories)} kcal</span>`}</div>`)}</div>
+    <div class="card flat" style="padding:4px 14px">${items.map((it) => html`<div class="list-item"><span class="grow">${it.name}</span>${!hideN && html`<span class="small">${r0(it.calories)} kcal</span>`}</div>`)}</div>
     ${!hideN && html`<div class="card tint mt12 row between"><span>Total</span><b>${r0(tot.calories)} kcal</b></div>`}
     <button class="btn block mt16" onClick=${save}>Save meal</button>
   </${Sheet}>`;
