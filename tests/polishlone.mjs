@@ -39,7 +39,8 @@ for (const [width, zoom] of [[320, 1], [320, 1.3], [320, 1.6], [360, 1.3], [360,
   ok(await p.locator('button', { hasText: 'Finish' }).count() >= 1, `${tag}: the player is open with its Finish button`);
   await ctx.close();
 }
-for (const k of Object.keys(wrapped)) ok(wrapped[k] >= 1, `${k}: the name takes two lines at some size, so the check means something (${wrapped[k]})`);
+// Since 2026-12-26 the player's small name shrinks on narrow phones, so "Full Body A" fits one line there; a wrapped player name is checked in tests/polishbar.mjs.
+for (const k of ['home', 'plan']) ok(wrapped[k] >= 1, `${k}: the name takes two lines at some size, so the check means something (${wrapped[k]})`);
 ok(errs.length === 0, 'no console errors: ' + errs.join(' | '));
 await b.close(); srv.kill();
 console.log(bad ? `polishlone: ${bad} FAILED` : 'polishlone: all passed'); process.exit(bad ? 1 : 0);

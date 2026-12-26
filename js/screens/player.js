@@ -68,8 +68,7 @@ export function Player() {
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
   useEffect(() => { const f = () => unlockAudio(); document.addEventListener('pointerdown', f, true); return () => document.removeEventListener('pointerdown', f, true); }, []);
-  // Note: no timer lives here on purpose. Ticking clocks are their own small components,
-  // so the set inputs below never re-render (and lose typing) while she enters weight/reps.
+  // No timer here on purpose: clocks are their own components, so typing in the set boxes is never lost.
 
   if (a.finished) return html`<${Summary} a=${a} units=${units} />`;
   if (a.stage === 'warmup' || a.stage === 'cooldown') return html`<${Stretch} a=${a} gentle=${!!s.settings.gentle} />`;
@@ -107,7 +106,7 @@ export function Player() {
   return html`<div class="player">
     <div class="row between">
       <button class="icon-btn" aria-label="End workout" onClick=${() => setAsk(true)}><${Icon} name="x" /></button>
-      <div class="center"><div class="tiny">${a.name.replace(/ (?=.$)/, " ")}</div><${Elapsed} since=${a.startedAt + (a.pausedMs || 0)} /></div>
+      <div class="center"><div class="tiny" style="font-size:min(.875rem,5.5vw);overflow-wrap:anywhere">${a.name.replace(/ (?=.$)/, " ")}</div><${Elapsed} since=${a.startedAt + (a.pausedMs || 0)} /></div>
       <button class="btn secondary sm" onClick=${() => (doneSets < totalSets ? setAsk(true) : finish())}>Finish</button>
     </div>
     ${!oldOk && Date.now() - a.startedAt > 6 * 3600000 && html`<div class="notice info mt12" role="note"><${Icon} name="clock" size=${18} /><div class="u-f1">You started this on ${new Date(a.startedAt).toLocaleDateString(undefined, { weekday: 'long' })} and left it. Pick it up where you stopped, or save what you did.
