@@ -492,8 +492,8 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 .compare .cap { text-align: center; font-size: 1rem; margin-top: 6px; line-height: 1.3; }
 
 /* ===== Dark mode: follows the phone's setting. Warm, soft tones (never pure black). ===== */
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dark theme: js/theme.js sets html[data-theme] from Profile → Appearance (or the phone setting). */
+  html[data-theme="dark"] {
     --bg: #0F0F0F;
     --surface: #1A1A1A;
     --surface-2: #222222;
@@ -522,43 +522,43 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
     --art-bg: linear-gradient(160deg, #262626, #1C1C1C);
     color-scheme: dark;
   }
-  body { background: var(--bg); }
-  .btn, .chip.on, .option.on .check, .set-check.on, .day-pill.sel, .month-grid .c.sel { color: #1B1B1B; }
-  .btn.peach { color: #1C1C1C; }
-  .btn.white { color: #575757; }
-  .day-pill.sel, .day-pill.sel b { color: #1B1B1B; }
-  .day-pill.sel .dot.done, .day-pill.sel .dot.plan { background: #1B1B1B; }
-  .tag.peach, .thumb.peach { color: #F0BB8C; }
-  .tag.gold, .pr-badge { background: #333333; color: #E9C87A; }
-  .tag.gray { background: #343434; }
-  .tag.lav { background: #313131; color: #C0C0C0; }
-  .seg { background: #1D1D1D; }
-  .option.on { background: #303030; }
-  .tabbar { background: rgba(26, 26, 26, .92); }
-  .sheet-handle { background: #454545; }
-  .bar, .conf i, .player .progress-dots i { background: #383838; }
-  .notice.warn { background: #333333; color: #E9C87A; }
-  .notice.err { background: var(--danger-soft); color: #F2C59E; }
-  .month-grid .c.out { color: var(--muted); }
-  .set-row.active { background: #2E2E2E; }
-  .scan-photo, .photo-grid .ph, .compare .ph { background: #303030; }
-  .drop { border-color: #454545; }
-  .glass { background: #2D2D2D; border-color: #515151; }
-  .badge { background: var(--surface); }
-  /* body map keeps readable contrast on dark */
+  :where(html[data-theme="dark"]) body { background: var(--bg); }
+  :where(html[data-theme="dark"]) .btn, :where(html[data-theme="dark"]) .chip.on, :where(html[data-theme="dark"]) .option.on .check, :where(html[data-theme="dark"]) .set-check.on, :where(html[data-theme="dark"]) .day-pill.sel, :where(html[data-theme="dark"]) .month-grid .c.sel { color: #1B1B1B; }
+  :where(html[data-theme="dark"]) .btn.peach { color: #1C1C1C; }
+  :where(html[data-theme="dark"]) .btn.white { color: #575757; }
+  :where(html[data-theme="dark"]) .day-pill.sel, :where(html[data-theme="dark"]) .day-pill.sel b { color: #1B1B1B; }
+  :where(html[data-theme="dark"]) .day-pill.sel .dot.done, :where(html[data-theme="dark"]) .day-pill.sel .dot.plan { background: #1B1B1B; }
+  :where(html[data-theme="dark"]) .tag.peach, :where(html[data-theme="dark"]) .thumb.peach { color: #F0BB8C; }
+  :where(html[data-theme="dark"]) .tag.gold, :where(html[data-theme="dark"]) .pr-badge { background: #333333; color: #E9C87A; }
+  :where(html[data-theme="dark"]) .tag.gray { background: #343434; }
+  :where(html[data-theme="dark"]) .tag.lav { background: #313131; color: #C0C0C0; }
+  :where(html[data-theme="dark"]) .seg { background: #1D1D1D; }
+  :where(html[data-theme="dark"]) .option.on { background: #303030; }
+  :where(html[data-theme="dark"]) .tabbar { background: rgba(26, 26, 26, .92); }
+  :where(html[data-theme="dark"]) .sheet-handle { background: #454545; }
+  :where(html[data-theme="dark"]) .bar, :where(html[data-theme="dark"]) .conf i, :where(html[data-theme="dark"]) .player .progress-dots i { background: #383838; }
+  :where(html[data-theme="dark"]) .notice.warn { background: #333333; color: #E9C87A; }
+  :where(html[data-theme="dark"]) .notice.err { background: var(--danger-soft); color: #F2C59E; }
+  :where(html[data-theme="dark"]) .month-grid .c.out { color: var(--muted); }
+  :where(html[data-theme="dark"]) .set-row.active { background: #2E2E2E; }
+  :where(html[data-theme="dark"]) .scan-photo, :where(html[data-theme="dark"]) .photo-grid .ph, :where(html[data-theme="dark"]) .compare .ph { background: #303030; }
+  :where(html[data-theme="dark"]) .drop { border-color: #454545; }
+  :where(html[data-theme="dark"]) .glass { background: #2D2D2D; border-color: #515151; }
+  :where(html[data-theme="dark"]) .badge { background: var(--surface); }
+  :where(html[data-theme="dark"]) /* body map keeps readable contrast on dark */
   .body-svg .skin { fill: #343434; stroke: #4B4B4B; }
-  .body-svg .muscle { fill: #4A4A4A; stroke: #242424; }
-  .body-svg .muscle:hover, .body-svg .muscle:focus-visible { fill: #696969; }
-  .body-svg .muscle.hint { fill: #696969; }
-  .body-svg .muscle.sel { stroke: #F4C59B; }
-  .body-svg .detail { stroke: rgba(244, 213, 186, .22); }
-  .body-svg .face { stroke: #606060; }
-  .mini-body .muscle { fill: #424242; stroke: #242424; }
-  .mini-body .muscle.sec { fill: #5F5F5F; }
-  .mini-body .skin { fill: #343434; stroke: #4B4B4B; }
-  .toast, .workout-bar { background: #EDEDED; color: #1A1A1A; }
-  .toast *, .workout-bar * { color: inherit; }
-}
+  :where(html[data-theme="dark"]) .body-svg .muscle { fill: #4A4A4A; stroke: #242424; }
+  :where(html[data-theme="dark"]) .body-svg .muscle:hover, :where(html[data-theme="dark"]) .body-svg .muscle:focus-visible { fill: #696969; }
+  :where(html[data-theme="dark"]) .body-svg .muscle.hint { fill: #696969; }
+  :where(html[data-theme="dark"]) .body-svg .muscle.sel { stroke: #F4C59B; }
+  :where(html[data-theme="dark"]) .body-svg .detail { stroke: rgba(244, 213, 186, .22); }
+  :where(html[data-theme="dark"]) .body-svg .face { stroke: #606060; }
+  :where(html[data-theme="dark"]) .mini-body .muscle { fill: #424242; stroke: #242424; }
+  :where(html[data-theme="dark"]) .mini-body .muscle.sec { fill: #5F5F5F; }
+  :where(html[data-theme="dark"]) .mini-body .skin { fill: #343434; stroke: #4B4B4B; }
+  :where(html[data-theme="dark"]) .toast, :where(html[data-theme="dark"]) .workout-bar { background: #EDEDED; color: #1A1A1A; }
+  :where(html[data-theme="dark"]) .toast *, :where(html[data-theme="dark"]) .workout-bar * { color: inherit; }
+
 
 /* Home quick actions: stack on very narrow phones so the text never wraps one word per line. */
 @media (max-width: 359px) { .grid2.quick2 { grid-template-columns: minmax(0, 1fr); } }
@@ -607,8 +607,8 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
   .card, .input, .chip, .option, .btn.secondary { border: 1.5px solid var(--line); }
   .hero-card .sub, .hero-card .small { color: #FFFFFF; }
 }
-@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  :root { --line: #868686; --muted: var(--ink); --ink-2: var(--ink); --track: #555555; }
+@media (prefers-contrast: more) {
+  html[data-theme="dark"] { --line: #868686; --muted: var(--ink); --ink-2: var(--ink); --track: #555555; }
 }
 /* X2b: at 320 px and big text a long word ("Experienced") may break beside the picture and tick (WebKit) */
 @media (max-width: 340px) { .option b { overflow-wrap: anywhere; } .option .col { min-width: 0; } }

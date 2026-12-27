@@ -123,7 +123,7 @@ Someone who has never used a fitness app. The text is large, the buttons are big
 | About Kindstart | Profile | Why it exists, how the food scanner works, and where her data lives. |
 | Privacy | Profile | In short plain sentences, with a count of what is saved on the phone. |
 | Erase all data | Profile | Removes everything from the phone, after asking. |
-| Light and dark | Follows the phone | Both are fully supported, and so is the phone's larger text setting. |
+| Light and dark | Profile, Appearance | "Match my phone", "Light" or "Dark". The choice is saved on this phone. The phone's larger text setting is supported too. |
 | Works offline | Everywhere | Once opened, everything except the Premium features below works with no connection. |
 
 ## Premium

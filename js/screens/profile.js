@@ -22,10 +22,14 @@ import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 const Row = ({ icon, label, value, onClick }) => html`<button class="u-wl list-item" onClick=${onClick}>
   <span class="thumb" style="width:40px;height:40px;border-radius:12px"><${Icon} name=${icon} size=${20} /></span>
   <span class="grow"><b>${label}</b>${value && html`<div class="tiny">${value}</div>`}</span><${Icon} name="right" size=${18} /></button>`;
+const THEME_LABEL = { auto: 'Match my phone', light: 'Light', dark: 'Dark' };
+
 export function Profile({ params = {} }) {
   const s = useStore();
   const p = s.profile;
   const [sheet, setSheet] = useState(params.open === 'backup' ? 'backup' : null);
+  const [theme, setThemeState] = useState(() => (window.KindstartTheme ? window.KindstartTheme.get() : 'auto'));
+  const setTheme = (v) => { if (window.KindstartTheme) window.KindstartTheme.set(v); setThemeState(v); };
   useEffect(() => {
     if (params.open === 'premium') document.getElementById('premium')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
@@ -63,6 +67,7 @@ export function Profile({ params = {} }) {
     <div class="section-title"><h2>Settings</h2></div>
     <div class="card" style="padding:4px 16px">
       <${Row} icon="ruler" label="Units" value=${p.units === 'metric' ? 'Kilograms & centimeters' : 'Pounds & feet/inches'} onClick=${() => setSheet('units')} />
+      <${Row} icon=${theme === 'dark' ? 'moon' : 'sun'} label="Appearance" value=${THEME_LABEL[theme] || THEME_LABEL.auto} onClick=${() => setSheet('theme')} />
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!!s.settings.gentle}
         onClick=${() => store.update((st) => { st.settings.gentle = !st.settings.gentle; })}>
         <span class="grow"><b>Gentle mode</b><div class="small">Show easier chair or wall versions first</div></span>
@@ -110,6 +115,10 @@ export function Profile({ params = {} }) {
     ${sheet === 'units' && html`<${Sheet} title="Units" onClose=${() => setSheet(null)}>
       <${Seg} value=${p.units} onChange=${(v) => store.update((st) => { st.profile.units = v; })} options=${[{ id: 'imperial', label: 'lb / ft / in' }, { id: 'metric', label: 'kg / cm' }]} />
       <p class="tiny mt12">Your data is stored precisely, so switching back and forth loses nothing.</p>
+      <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
+    ${sheet === 'theme' && html`<${Sheet} title="Appearance" onClose=${() => setSheet(null)}>
+      <${Seg} value=${theme} onChange=${setTheme} options=${[{ id: 'auto', label: 'Match my phone' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }]} />
+      <p class="tiny mt12">${theme === 'auto' ? 'Kindstart follows your phone: light by day or dark when your phone is dark.' : theme === 'dark' ? 'Kindstart stays dark, whatever your phone is set to.' : 'Kindstart stays light, whatever your phone is set to.'} This choice is saved on this phone.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'calendar' && html`<${CalendarSheet} onClose=${() => setSheet(null)} />`}
     ${sheet === 'feedback' && html`<${FeedbackSheet} onClose=${() => setSheet(null)} />`}
