@@ -41,10 +41,10 @@ Making one screen perfect for a teen bulker and a nervous beginner at the same t
 
 | Track | For | Voice | Look |
 |---|---|---|---|
-| **Gentle** (today's app) | Mom, beginners, joints, 45+ | Calm, kind, "it all counts" | Today's soft green |
-| **Lock In** | Inconsistent people who want a habit | Short, upbeat, "show up today" | Brighter, energetic |
-| **Lift** | Muscle and strength, gym regulars, teens (with guardrails) | Direct, numbers-first, PRs | Dark, bold, high contrast |
-| **Prep** | Competitors and coached athletes | Precise, no fluff | Clean, data-dense |
+| **Gentle** (today's app) | Mom, beginners, joints, 45+ | Calm, kind, "it all counts" | Light grey and white, orange buttons |
+| **Lock In** | Inconsistent people who want a habit | Short, upbeat, "show up today" | Orange-forward |
+| **Lift** | Muscle and strength, gym regulars, teens (with guardrails) | Direct, numbers-first, PRs | Black and gold |
+| **Prep** | Competitors and coached athletes | Precise, no fluff | Clean grey, data-dense |
 
 Tracks can be switched any time in Profile. Nothing a person logged is ever lost when they switch.
 
@@ -124,7 +124,7 @@ Tracks can be switched any time in Profile. Nothing a person logged is ever lost
 
 ## Phase E7: Look and voice per track
 
-- [ ] E7.1 A colour theme per track (Gentle soft green, Lock In bright, Lift dark and bold, Prep clean), all passing contrast and big-text checks.
+- [ ] E7.1 A look per track using ONLY the owner palette (black, grey, white, gold, orange): e.g. Gentle light and airy, Lock In orange-forward, Lift black and gold, Prep clean grey. All pass contrast, big-text and `tests/palette.mjs` checks.
 - [ ] E7.2 A copy deck per track in COPY.md; every screen pulls words from the track's voice.
 - [ ] E7.3 Program names that fit the track (no "Strong at 50" on Lift; no "PPL" jargon on Gentle without an ⓘ).
 

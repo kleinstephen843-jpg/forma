@@ -110,14 +110,14 @@ function RecipeBody({ meal, label, onAdd, onBack, onOpen, cookFor }) {
     <button class="btn secondary block mt16" id="cook-start" style="min-height:56px" onClick=${() => setCook(true)}>👩‍🍳 Cook mode: one step at a time</button>
     <h3 class="mt16" style="margin-bottom:8px">Step by step</h3>
     <ol style="margin:0;padding-left:0;list-style:none">${r.steps.map((st, i) => html`<li class="row" style="align-items:flex-start;gap:12px;margin:0 0 14px">
-      <span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:700">${i + 1}</span>
+      <span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--sage);color:#FFFFFF;display:grid;place-items:center;font-weight:700">${i + 1}</span>
       <span style="font-size:1.0625rem;line-height:1.5;padding-top:3px">${st}</span></li>`)}</ol>
     ${r.tip && html`<${Notice} kind="info">${r.tip}</${Notice}>`}
     ${r.mistakes && r.mistakes.length ? html`<h3 class="mt16" style="margin-bottom:8px">Common mistakes</h3><ul style="margin:0;padding-left:22px">${r.mistakes.map((m) => html`<li style="margin:6px 0"><b>${m.wrong}</b> ${m.fix}</li>`)}</ul>` : null}
     <${List} title="Easy swaps" items=${r.swaps} />
     ${r.keep && html`<h3 class="mt16" style="margin-bottom:8px">Keeping leftovers</h3><p style="margin:0">${r.keep}</p>`}
     ${v.kind === 'file'
-      ? html`<video id="recipe-file" class="mt16" style="width:100%;border-radius:14px;background:#000" controls playsinline preload="none" poster=${v.poster || null} src=${v.url} aria-label=${'Video: how to make ' + meal.name}></video>`
+      ? html`<video id="recipe-file" class="mt16" style="width:100%;border-radius:14px;background:#000000" controls playsinline preload="none" poster=${v.poster || null} src=${v.url} aria-label=${'Video: how to make ' + meal.name}></video>`
       : html`<a class="btn secondary block mt16" id="recipe-video" href=${v.url} target="_blank" rel="noopener" style="min-height:56px;height:auto;white-space:normal;text-align:center"><span style="flex:none;display:inline-flex;margin-right:8px"><${Icon} name="video" size=${20} /></span><span>${v.label}</span></a>
         <p class="tiny center" style="margin-top:6px">${v.note}</p>`}
     <p class="tiny mt12" id="allergy-note">Kindstart does not check recipes for allergies. If you have one, please read every ingredient yourself.</p>
@@ -148,7 +148,7 @@ export function mealKind(m) {
 export const mealKindName = (kind) => NAMES[kind] || 'Meal';
 
 // Art colours are fixed (DESIGN.md allows hex inside art). They read on both the light and the dark tile.
-const C = { cream: '#FFFDF8', line: '#D9D2C5', sage: '#4F7F6E', leaf: '#7FB092', peach: '#E39A78', tomato: '#DB7559', gold: '#F2B94B', bread: '#E8BE8E', crust: '#C9935F', steel: '#C4CBCD', steelIn: '#E6E9EA' };
+const C = { cream: '#FDFDFD', line: '#F2DDAC', sage: '#6F6F6F', leaf: '#E2934D', peach: '#E8AA73', tomato: '#E39551', gold: '#F2C04B', bread: '#ECB88A', crust: '#E18F47', steel: '#C9C9C9', steelIn: '#E8E8E8' };
 const ART = {
   // toast with a fried egg
   breakfast: html`<rect x="10" y="14" width="34" height="36" rx="9" fill=${C.crust} /><rect x="13" y="17" width="28" height="30" rx="7" fill=${C.bread} />

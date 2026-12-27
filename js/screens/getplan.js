@@ -71,7 +71,7 @@ export function PlanSheet({ onClose }) {
         <span class="grow"><b>Use the plan on my workout days</b>
           <div class="small">${useDays ? 'Your current workouts stay saved in My workouts.' : 'Your days stay as they are. The plan’s workouts are saved in My workouts.'}</div></span>
         <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (useDays ? 'var(--sage)' : 'var(--line)')}>
-          <span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;left:' + (useDays ? '25px' : '3px')}></span></span>
+          <span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;left:' + (useDays ? '25px' : '3px')}></span></span>
       </button>`}`}
     <div class="mt16">
       ${step < 3

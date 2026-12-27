@@ -74,7 +74,7 @@ export function toast(msg, kind = 'ok', opts = null) {
 export function confetti() {
   const host = document.createElement('div');
   host.className = 'confetti';
-  const colors = ['#4F7F6E', '#E39A78', '#E2B357', '#8C86C9', '#A9CDBF'];
+  const colors = ['#6F6F6F', '#E8AA73', '#E3B956', '#8F8F8F', '#ECB88A'];
   for (let i = 0; i < 60; i++) {
     const p = document.createElement('i');
     p.style.left = Math.random() * 100 + '%';
@@ -260,23 +260,23 @@ export function Seg({ options, value, onChange }) {
 // `art` picks the picture; the old emoji prop still works and is mapped to the matching drawing.
 const ART_FOR = { '⭐': 'star', '🥗': 'bowl', '🕘': 'clock', '🗓️': 'calendar', '📖': 'book', '🏆': 'cup', '📏': 'tape', '🖼️': 'photo', '🔎': 'search', '💪': 'weight', '🏋️‍♀️': 'weight' };
 const ART = {
-  star: '<path d="M40 22l5.4 11 12.1 1.7-8.8 8.5 2.1 12L40 49.4 29.2 55.2l2.1-12-8.8-8.5 12.1-1.7z" fill="#E39A78" stroke="#4F7F6E" stroke-width="2.5" stroke-linejoin="round"/>',
-  bowl: '<path d="M20 40h40a20 18 0 0 1-40 0z" fill="#4F7F6E"/><circle cx="32" cy="36" r="6" fill="#E39A78"/><circle cx="44" cy="34" r="7" fill="#8DB3A4"/><circle cx="52" cy="38" r="4.5" fill="#E39A78"/>',
-  clock: '<circle cx="40" cy="40" r="19" fill="#FBF9F5" stroke="#4F7F6E" stroke-width="3"/><path d="M40 29v12l8 5" fill="none" stroke="#E39A78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
-  calendar: '<rect x="22" y="26" width="36" height="32" rx="7" fill="#FBF9F5" stroke="#4F7F6E" stroke-width="3"/><path d="M22 36h36" stroke="#4F7F6E" stroke-width="3"/><path d="M32 22v8M48 22v8" stroke="#4F7F6E" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="46" r="3" fill="#E39A78"/><circle cx="47" cy="46" r="3" fill="#8DB3A4"/>',
-  book: '<path d="M40 30c-6-4-13-4-19-2v26c6-2 13-2 19 2 6-4 13-4 19-2V28c-6-2-13-2-19 2z" fill="#FBF9F5" stroke="#4F7F6E" stroke-width="3" stroke-linejoin="round"/><path d="M40 30v26" stroke="#4F7F6E" stroke-width="3"/><path d="M27 37h8M27 44h8M45 37h8" stroke="#E39A78" stroke-width="3" stroke-linecap="round"/>',
-  cup: '<path d="M30 24h20v14a10 10 0 0 1-20 0z" fill="#E39A78" stroke="#4F7F6E" stroke-width="3" stroke-linejoin="round"/><path d="M30 28h-6v4a7 7 0 0 0 7 7M50 28h6v4a7 7 0 0 1-7 7" fill="none" stroke="#4F7F6E" stroke-width="3" stroke-linecap="round"/><path d="M40 48v7M32 57h16" stroke="#4F7F6E" stroke-width="3.5" stroke-linecap="round"/>',
-  tape: '<rect x="18" y="32" width="44" height="16" rx="5" fill="#E39A78" stroke="#4F7F6E" stroke-width="3"/><path d="M28 32v7M36 32v5M44 32v7M52 32v5" stroke="#4F7F6E" stroke-width="2.5" stroke-linecap="round"/>',
-  photo: '<rect x="20" y="24" width="40" height="32" rx="7" fill="#FBF9F5" stroke="#4F7F6E" stroke-width="3"/><circle cx="48" cy="34" r="4" fill="#E39A78"/><path d="M22 52l12-11 9 8 6-5 9 8" fill="#8DB3A4" stroke="#4F7F6E" stroke-width="2.5" stroke-linejoin="round"/>',
-  search: '<circle cx="37" cy="37" r="13" fill="#FBF9F5" stroke="#4F7F6E" stroke-width="3.5"/><path d="M47 47l11 11" stroke="#E39A78" stroke-width="5" stroke-linecap="round"/>',
-  weight: '<path d="M25 40h30" stroke="#4F7F6E" stroke-width="4" stroke-linecap="round"/><rect x="20" y="31" width="7" height="18" rx="3" fill="#E39A78" stroke="#4F7F6E" stroke-width="2.5"/><rect x="53" y="31" width="7" height="18" rx="3" fill="#E39A78" stroke="#4F7F6E" stroke-width="2.5"/>',
-  chart: '<path d="M22 56V26M22 56h38" stroke="#4F7F6E" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M28 48l10-9 8 4 12-14" fill="none" stroke="#E39A78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
-  warn: '<path d="M40 24l17 30H23z" fill="#FBF9F5" stroke="#4F7F6E" stroke-width="3" stroke-linejoin="round"/><path d="M40 35v8" stroke="#E39A78" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="48.5" r="2.2" fill="#E39A78"/>',
+  star: '<path d="M40 22l5.4 11 12.1 1.7-8.8 8.5 2.1 12L40 49.4 29.2 55.2l2.1-12-8.8-8.5 12.1-1.7z" fill="#E8AA73" stroke="#6F6F6F" stroke-width="2.5" stroke-linejoin="round"/>',
+  bowl: '<path d="M20 40h40a20 18 0 0 1-40 0z" fill="#6F6F6F"/><circle cx="32" cy="36" r="6" fill="#E8AA73"/><circle cx="44" cy="34" r="7" fill="#E49B5C"/><circle cx="52" cy="38" r="4.5" fill="#E8AA73"/>',
+  clock: '<circle cx="40" cy="40" r="19" fill="#F9F9F9" stroke="#6F6F6F" stroke-width="3"/><path d="M40 29v12l8 5" fill="none" stroke="#E8AA73" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  calendar: '<rect x="22" y="26" width="36" height="32" rx="7" fill="#F9F9F9" stroke="#6F6F6F" stroke-width="3"/><path d="M22 36h36" stroke="#6F6F6F" stroke-width="3"/><path d="M32 22v8M48 22v8" stroke="#6F6F6F" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="46" r="3" fill="#E8AA73"/><circle cx="47" cy="46" r="3" fill="#E49B5C"/>',
+  book: '<path d="M40 30c-6-4-13-4-19-2v26c6-2 13-2 19 2 6-4 13-4 19-2V28c-6-2-13-2-19 2z" fill="#F9F9F9" stroke="#6F6F6F" stroke-width="3" stroke-linejoin="round"/><path d="M40 30v26" stroke="#6F6F6F" stroke-width="3"/><path d="M27 37h8M27 44h8M45 37h8" stroke="#E8AA73" stroke-width="3" stroke-linecap="round"/>',
+  cup: '<path d="M30 24h20v14a10 10 0 0 1-20 0z" fill="#E8AA73" stroke="#6F6F6F" stroke-width="3" stroke-linejoin="round"/><path d="M30 28h-6v4a7 7 0 0 0 7 7M50 28h6v4a7 7 0 0 1-7 7" fill="none" stroke="#6F6F6F" stroke-width="3" stroke-linecap="round"/><path d="M40 48v7M32 57h16" stroke="#6F6F6F" stroke-width="3.5" stroke-linecap="round"/>',
+  tape: '<rect x="18" y="32" width="44" height="16" rx="5" fill="#E8AA73" stroke="#6F6F6F" stroke-width="3"/><path d="M28 32v7M36 32v5M44 32v7M52 32v5" stroke="#6F6F6F" stroke-width="2.5" stroke-linecap="round"/>',
+  photo: '<rect x="20" y="24" width="40" height="32" rx="7" fill="#F9F9F9" stroke="#6F6F6F" stroke-width="3"/><circle cx="48" cy="34" r="4" fill="#E8AA73"/><path d="M22 52l12-11 9 8 6-5 9 8" fill="#E49B5C" stroke="#6F6F6F" stroke-width="2.5" stroke-linejoin="round"/>',
+  search: '<circle cx="37" cy="37" r="13" fill="#F9F9F9" stroke="#6F6F6F" stroke-width="3.5"/><path d="M47 47l11 11" stroke="#E8AA73" stroke-width="5" stroke-linecap="round"/>',
+  weight: '<path d="M25 40h30" stroke="#6F6F6F" stroke-width="4" stroke-linecap="round"/><rect x="20" y="31" width="7" height="18" rx="3" fill="#E8AA73" stroke="#6F6F6F" stroke-width="2.5"/><rect x="53" y="31" width="7" height="18" rx="3" fill="#E8AA73" stroke="#6F6F6F" stroke-width="2.5"/>',
+  chart: '<path d="M22 56V26M22 56h38" stroke="#6F6F6F" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M28 48l10-9 8 4 12-14" fill="none" stroke="#E8AA73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  warn: '<path d="M40 24l17 30H23z" fill="#F9F9F9" stroke="#6F6F6F" stroke-width="3" stroke-linejoin="round"/><path d="M40 35v8" stroke="#E8AA73" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="48.5" r="2.2" fill="#E8AA73"/>',
 };
 export function Art({ name, size = 72 }) {
   const inner = ART[name] || ART.star;
   return html`<svg class="art" width=${size} height=${size} viewBox="0 0 80 80" aria-hidden="true" focusable="false"
-    dangerouslySetInnerHTML=${{ __html: '<circle cx="40" cy="40" r="36" fill="#4F7F6E" fill-opacity=".12"/>' + inner }}></svg>`;
+    dangerouslySetInnerHTML=${{ __html: '<circle cx="40" cy="40" r="36" fill="#6F6F6F" fill-opacity=".12"/>' + inner }}></svg>`;
 }
 export function Empty({ emoji, art, children, action, onAction, card = false }) {
   const pic = art || ART_FOR[emoji] || (emoji ? 'star' : 'chart');

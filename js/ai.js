@@ -21,7 +21,7 @@ export async function shrinkImage(file, max = 1280, quality = 0.85) {
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);   // PNGs with transparency become white, not black
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);   // PNGs with transparency become white, not black
     ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL('image/jpeg', quality);
   } finally {

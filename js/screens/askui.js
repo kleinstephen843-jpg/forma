@@ -74,7 +74,7 @@ export function AskSheet({ onClose }) {
         <div class="col" style="gap:8px">${STARTERS.map((t) => html`<button class="btn secondary block ask-starter" style="min-height:52px;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.3" onClick=${() => send(t)}>${t}</button>`)}</div>`}
       ${chat.map((m, i) => m.role === 'me'
         ? html`<div key=${i} class="ask-me" style="margin:12px 0 0 auto;max-width:85%;background:var(--sage-soft);padding:10px 14px;border-radius:16px;font-size:1rem;white-space:pre-wrap">${m.text}</div>`
-        : html`<div key=${i} class="ask-coach card" style="margin:12px auto 0 0;max-width:95%;padding:12px 14px;box-shadow:none;border:1px solid var(--line, #0001)">
+        : html`<div key=${i} class="ask-coach card" style="margin:12px auto 0 0;max-width:95%;padding:12px 14px;box-shadow:none;border:1px solid var(--line, #00000011)">
             <div style="font-size:1rem;line-height:1.5;white-space:pre-wrap">${m.text}</div>
             <${LinkChips} links=${m.links} onOpen=${openLink} /></div>`)}
       ${busy && html`<div class="small mt12" role="status">Kindstart is thinking…</div>`}

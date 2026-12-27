@@ -286,9 +286,9 @@ function RestOverlay({ until, total, label, onAdd, onSkip }) {
   }, [over]);
   if (over) return null;
   return html`<div class="rest-overlay" role="timer" aria-live="polite">
-    <div class="eyebrow" style="color:rgba(255,255,255,.75)">Rest <${InfoTip} id="rest" /></div>
+    <div class="eyebrow" style="color:rgba(255, 255, 255, .75)">Rest <${InfoTip} id="rest" /></div>
     <${RestRing} left=${(until - now) / 1000} total=${total} />
-    <div class="center" style="color:rgba(255,255,255,.85)">${label}</div>
+    <div class="center" style="color:rgba(255, 255, 255, .85)">${label}</div>
     <div class="row gap8">
       <button class="btn white sm" onClick=${onAdd}>+15s</button>
       <button class="btn white sm" onClick=${onSkip}>Skip rest</button>
@@ -324,8 +324,8 @@ function RestRing({ left, total }) {
   const pct = total > 0 ? Math.max(0, left / total) : 0;
   return html`<div class="ring-wrap" style=${`width:${size}px;height:${size}px`}>
     <svg width=${size} height=${size} style="transform:rotate(-90deg)">
-      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="rgba(255,255,255,.18)" stroke-width=${stroke} />
-      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="#fff" stroke-width=${stroke} stroke-linecap="round"
+      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="rgba(255, 255, 255, .18)" stroke-width=${stroke} />
+      <circle cx=${size / 2} cy=${size / 2} r=${r} fill="none" stroke="#FFFFFF" stroke-width=${stroke} stroke-linecap="round"
         stroke-dasharray=${c} stroke-dashoffset=${c * (1 - pct)} style="transition:stroke-dashoffset .5s linear" />
     </svg>
     <div class="ring-label"><div style="font-family:var(--serif);font-size:min(4rem,${Math.round(size * 0.3)}px);font-variant-numeric:tabular-nums">${fmtClock(Math.min(total, Math.ceil(left)))}</div></div>

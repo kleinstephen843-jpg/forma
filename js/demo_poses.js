@@ -2,8 +2,8 @@
 // Angles: 0 = down, 90 = right, 180 = up, 270 = left. Floor is y = 112; hands/feet rest at y = 109.
 // "foot"/"hand" targets use inverse kinematics; "S" is the shoulder target. Every demo loops seamlessly.
 
-const mat = (a, b) => `<rect x="${a}" y="110" width="${b - a}" height="4" rx="2" fill="#CFE0D8"/>`;
-const bench = (a, b, y = 96) => `<rect x="${a}" y="${y}" width="${b - a}" height="8" rx="4" fill="#B9AFA4"/><line x1="${a + 8}" x2="${a + 8}" y1="${y + 8}" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="${b - 8}" x2="${b - 8}" y1="${y + 8}" y2="112" stroke="#7A6F66" stroke-width="3"/>`;
+const mat = (a, b) => `<rect x="${a}" y="110" width="${b - a}" height="4" rx="2" fill="#F4D6BB"/>`;
+const bench = (a, b, y = 96) => `<rect x="${a}" y="${y}" width="${b - a}" height="8" rx="4" fill="#E8AB75"/><line x1="${a + 8}" x2="${a + 8}" y1="${y + 8}" y2="112" stroke="#717171" stroke-width="3"/><line x1="${b - 8}" x2="${b - 8}" y1="${y + 8}" y2="112" stroke="#717171" stroke-width="3"/>`;
 const bodyLine = (S, F) => { const d = Math.hypot(F[0] - S[0], F[1] - S[1]); return [S[0] + (F[0] - S[0]) / d * 36, S[1] + (F[1] - S[1]) / d * 36]; };
 
 /** Go base -> to (hold a moment) -> base. */
@@ -100,12 +100,12 @@ export const DEMOS = {
   },
   'incline-press': {
     name: 'Incline press', cue: 'Press up and slightly back, then lower slowly.', dur: 3800, db: 'end',
-    scene: `<rect x="108" y="97" width="30" height="8" rx="4" fill="#B9AFA4"/><line x1="112" y1="100" x2="76" y2="62" stroke="#B9AFA4" stroke-width="10" stroke-linecap="round"/><line x1="118" y1="105" x2="118" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="82" y1="68" x2="102" y2="112" stroke="#7A6F66" stroke-width="3"/>`,
+    scene: `<rect x="108" y="97" width="30" height="8" rx="4" fill="#E8AB75"/><line x1="112" y1="100" x2="76" y2="62" stroke="#E8AB75" stroke-width="10" stroke-linecap="round"/><line x1="118" y1="105" x2="118" y2="112" stroke="#717171" stroke-width="3"/><line x1="82" y1="68" x2="102" y2="112" stroke="#717171" stroke-width="3"/>`,
     frames: pingpong({ h: [116, 90], t: 225, foot: [140, 109], foot2: [144, 109], ft: 90, ua: 70, fa: 200 }, { ua: 185, fa: 185 }),
   },
   'machine-chest-press': {
     name: 'Machine chest press', cue: 'Push the handles straight out, then return slowly.', dur: 3800, link: [76, 66],
-    scene: `<rect x="82" y="30" width="9" height="58" rx="4" fill="#B9AFA4"/><rect x="82" y="94" width="38" height="8" rx="4" fill="#B9AFA4"/><line x1="100" y1="102" x2="100" y2="112" stroke="#7A6F66" stroke-width="3"/><circle cx="76" cy="66" r="4" fill="#7A6F66"/>`,
+    scene: `<rect x="82" y="30" width="9" height="58" rx="4" fill="#E8AB75"/><rect x="82" y="94" width="38" height="8" rx="4" fill="#E8AB75"/><line x1="100" y1="102" x2="100" y2="112" stroke="#717171" stroke-width="3"/><circle cx="76" cy="66" r="4" fill="#717171"/>`,
     frames: pingpong({ h: [104, 88], t: 180, S: [100, 52], tb: -1, foot: [128, 109], foot2: [132, 109], ft: 90, hand: [118, 66], eb: -1 }, { hand: [134, 66] }),
   },
   // ---------- SHOULDERS ----------
@@ -139,7 +139,7 @@ export const DEMOS = {
   },
     'face-pull': {
     name: 'Face pull', cue: 'Pull the rope toward your face, elbows high and wide.', dur: 3800, link: [178, 30],
-    scene: '<circle cx="178" cy="30" r="5" fill="#B9AFA4"/><line x1="178" y1="35" x2="178" y2="112" stroke="#CFC6BB" stroke-width="4"/>',
+    scene: '<circle cx="178" cy="30" r="5" fill="#E8AB75"/><line x1="178" y1="35" x2="178" y2="112" stroke="#EFC29B" stroke-width="4"/>',
     frames: pingpong({ ...stand, hand: [128, 32], hand2: [130, 33], eb: -1 }, { hand: [110, 24], hand2: [112, 25], eb: -1 }),
   },
   shrug: {
@@ -168,7 +168,7 @@ export const DEMOS = {
   },
   'tricep-pushdown': {
     name: 'Triceps pushdown', cue: 'Elbows pinned to your sides. Push down until straight.', dur: 3400, link: [118, 6],
-    scene: '<circle cx="118" cy="6" r="5" fill="#B9AFA4"/><rect x="170" y="2" width="8" height="110" rx="4" fill="#E7E0D6"/><line x1="118" y1="6" x2="174" y2="6" stroke="#CFC6BB" stroke-width="4"/>',
+    scene: '<circle cx="118" cy="6" r="5" fill="#E8AB75"/><rect x="170" y="2" width="8" height="110" rx="4" fill="#E1E1E1"/><line x1="118" y1="6" x2="174" y2="6" stroke="#EFC29B" stroke-width="4"/>',
     frames: pingpong({ ...stand, ua: 4, fa: 105 }, { ua: 4, fa: 2 }),
   },
   'bench-dip': {
@@ -197,12 +197,12 @@ export const DEMOS = {
   // ---------- BACK ----------
   'lat-pulldown': {
     name: 'Lat pulldown', cue: 'Pull the bar down to your upper chest. Squeeze your back.', dur: 3800, link: [114, 4],
-    scene: bench(70, 110, 92) + '<rect x="108" y="78" width="22" height="7" rx="3" fill="#7A6F66"/><circle cx="114" cy="4" r="4" fill="#B9AFA4"/><rect x="154" y="2" width="8" height="110" rx="4" fill="#E7E0D6"/><line x1="114" y1="4" x2="158" y2="4" stroke="#CFC6BB" stroke-width="4"/>',
+    scene: bench(70, 110, 92) + '<rect x="108" y="78" width="22" height="7" rx="3" fill="#717171"/><circle cx="114" cy="4" r="4" fill="#E8AB75"/><rect x="154" y="2" width="8" height="110" rx="4" fill="#E1E1E1"/><line x1="114" y1="4" x2="158" y2="4" stroke="#EFC29B" stroke-width="4"/>',
     frames: pingpong({ ...sit, hand: [112, 18], hand2: [114, 19], eb: -1 }, { hand: [116, 52], hand2: [118, 53], eb: -1 }),
   },
   'seated-row': {
     name: 'Seated row', cue: 'Pull the handle to your belly, elbows back. Sit tall.', dur: 3800, link: [182, 66],
-    scene: bench(55, 100, 96) + '<rect x="146" y="84" width="6" height="26" rx="3" fill="#B9AFA4"/><circle cx="182" cy="66" r="4" fill="#B9AFA4"/><line x1="182" y1="70" x2="182" y2="112" stroke="#CFC6BB" stroke-width="4"/>',
+    scene: bench(55, 100, 96) + '<rect x="146" y="84" width="6" height="26" rx="3" fill="#E8AB75"/><circle cx="182" cy="66" r="4" fill="#E8AB75"/><line x1="182" y1="70" x2="182" y2="112" stroke="#EFC29B" stroke-width="4"/>',
     frames: pingpong({ h: [80, 88], t: 188, foot: [140, 102], foot2: [143, 102], ft: 90, hand: [114, 62], hand2: [116, 63], eb: -1 }, { h: [80, 88], t: 176, hand: [100, 72], hand2: [102, 73], eb: -1 }),
   },
   'db-row': {
@@ -213,7 +213,7 @@ export const DEMOS = {
   },
   'assisted-pullup': {
     name: 'Assisted pull-up', cue: 'Pull your chin up to the bar. Lower slowly.', dur: 4200, vb: '0 -22 200 152',
-    scene: '<rect x="150" y="-14" width="8" height="126" rx="4" fill="#E7E0D6"/><line x1="104" y1="-2" x2="154" y2="-2" stroke="#CFC6BB" stroke-width="4"/><circle cx="104" cy="-2" r="3.5" fill="#7A6F66"/><rect x="80" y="98" width="40" height="8" rx="4" fill="#B9AFA4"/><line x1="100" y1="106" x2="100" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    scene: '<rect x="150" y="-14" width="8" height="126" rx="4" fill="#E1E1E1"/><line x1="104" y1="-2" x2="154" y2="-2" stroke="#EFC29B" stroke-width="4"/><circle cx="104" cy="-2" r="3.5" fill="#717171"/><rect x="80" y="98" width="40" height="8" rx="4" fill="#E8AB75"/><line x1="100" y1="106" x2="100" y2="112" stroke="#717171" stroke-width="3"/>',
     frames: pingpong({ h: [100, 72], t: 180, th: 20, sn: 280, th2: 20, sn2: 280, ft: 90, hand: [104, -2], hand2: [106, -2], eb: 1 }, { h: [100, 46] }),
   },
   superman: {
@@ -222,7 +222,7 @@ export const DEMOS = {
   },
   'back-extension': {
     name: 'Back extension', cue: 'Reach forward and lift until your body is in a line. Do not arch past that.', dur: 4000,
-    scene: '<rect x="90" y="78" width="26" height="9" rx="4" fill="#B9AFA4"/><line x1="96" y1="87" x2="86" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="112" y1="87" x2="122" y2="112" stroke="#7A6F66" stroke-width="3"/><rect x="38" y="100" width="22" height="7" rx="3" fill="#B9AFA4"/>',
+    scene: '<rect x="90" y="78" width="26" height="9" rx="4" fill="#E8AB75"/><line x1="96" y1="87" x2="86" y2="112" stroke="#717171" stroke-width="3"/><line x1="112" y1="87" x2="122" y2="112" stroke="#717171" stroke-width="3"/><rect x="38" y="100" width="22" height="7" rx="3" fill="#E8AB75"/>',
     frames: pingpong({ h: [100, 74], t: 82, tu: 62, foot: [48, 99], ft: 160, kb: -1, ua: 62, fa: 62 }, { t: 95, tu: 100, ua: 100, fa: 100 }),
   },
 
@@ -259,7 +259,7 @@ export const DEMOS = {
   },
   'leg-press': {
     name: 'Leg press', cue: 'Push the plate away with your whole foot. Do not lock your knees.', dur: 3800,
-    scene: '<line x1="40" y1="108" x2="150" y2="46" stroke="#B9AFA4" stroke-width="8" stroke-linecap="round"/><rect x="150" y="30" width="8" height="34" rx="4" transform="rotate(-30 154 47)" fill="#7A6F66"/>',
+    scene: '<line x1="40" y1="108" x2="150" y2="46" stroke="#E8AB75" stroke-width="8" stroke-linecap="round"/><rect x="150" y="30" width="8" height="34" rx="4" transform="rotate(-30 154 47)" fill="#717171"/>',
     frames: pingpong({ h: [70, 90], S: [48, 76], tb: 1, foot: [128, 55], foot2: [131, 56], ft: 60, kb: 1, hand: [66, 82], hand2: [66, 82] }, { foot: [146, 46], foot2: [149, 47], hand: [66, 82] }),
   },
   rdl: {
@@ -268,23 +268,23 @@ export const DEMOS = {
   },
   'step-up': {
     name: 'Step-up', cue: 'Press through your heel to stand on the step. Step down slowly.', dur: 4200, vb: '0 -22 200 152',
-    scene: '<rect x="108" y="88" width="46" height="24" rx="5" fill="#B9AFA4"/>',
+    scene: '<rect x="108" y="88" width="46" height="24" rx="5" fill="#E8AB75"/>',
     frames: seq({ ...stand, h: [92, 60], foot: [112, 87], foot2: [78, 109], ft: 90, ft2: 90, ua: 0, fa: 0 }, [
       [0, {}], [0.1, {}], [0.5, { h: [120, 42], foot: [128, 87], foot2: [124, 80], kb: 1, kb2: 1 }], [0.6, { h: [120, 42], foot: [128, 87], foot2: [124, 80] }], [1, {}]]),
   },
   'leg-extension': {
     name: 'Leg extension', cue: 'Straighten your knees to lift the pad. Lower slowly.', dur: 3600,
-    scene: bench(60, 108, 88) + '<rect x="58" y="50" width="6" height="40" rx="3" fill="#B9AFA4"/><rect x="120" y="86" width="10" height="6" rx="3" fill="#E39A78"/>',
+    scene: bench(60, 108, 88) + '<rect x="58" y="50" width="6" height="40" rx="3" fill="#E8AB75"/><rect x="120" y="86" width="10" height="6" rx="3" fill="#E8AA73"/>',
     frames: pingpong({ h: [90, 86], t: 188, th: 90, sn: 180, th2: 90, sn2: 180, ft: 90, ft2: 90, ua: 90, fa: 90 }, { sn: 90, sn2: 90, ft: 140, ft2: 140 }),
   },
   'leg-curl': {
     name: 'Leg curl', cue: 'Curl your heels toward your glutes. Lower slowly.', dur: 3600,
-    scene: bench(30, 130, 98) + '<rect x="148" y="94" width="10" height="6" rx="3" fill="#E39A78"/>',
+    scene: bench(30, 130, 98) + '<rect x="148" y="94" width="10" height="6" rx="3" fill="#E8AA73"/>',
     frames: pingpong({ h: [100, 88], t: 270, tu: 268, ua: 0, fa: 90, th: 90, sn: 90, th2: 90, sn2: 90, ft: 90, ft2: 90 }, { sn: 200, sn2: 200, ft: 240, ft2: 240 }),
   },
   'wall-sit': {
     name: 'Wall sit', cue: 'Back flat on the wall, knees at 90°. Hold and breathe.', dur: 3600,
-    scene: '<rect x="60" y="0" width="8" height="112" rx="3" fill="#E7E0D6"/>',
+    scene: '<rect x="60" y="0" width="8" height="112" rx="3" fill="#E1E1E1"/>',
     frames: pingpong({ h: [74, 88], t: 180, foot: [112, 109], foot2: [116, 109], ft: 90, ua: 60, fa: 100 }, { h: [74, 87.5] }),
   },
   'calf-raise': {
@@ -322,7 +322,7 @@ export const DEMOS = {
   },
   'hamstring-stretch': {
     name: 'Seated hamstring stretch', cue: 'One leg straight, heel down. Hinge forward with a long back.', dur: 5200, vb: '0 0 200 130',
-    scene: '<rect x="64" y="92" width="38" height="7" rx="3" fill="#B9AFA4"/><line x1="68" y1="99" x2="68" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="98" y1="99" x2="98" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    scene: '<rect x="64" y="92" width="38" height="7" rx="3" fill="#E8AB75"/><line x1="68" y1="99" x2="68" y2="112" stroke="#717171" stroke-width="3"/><line x1="98" y1="99" x2="98" y2="112" stroke="#717171" stroke-width="3"/>',
     frames: pingpong({ h: [86, 86], t: 180, foot: [134, 108], foot2: [112, 109], ft: 150, ft2: 90, ua: 60, fa: 80 }, { t: 135, tu: 125, ua: 115, fa: 115, hn: 10 }),
   },
   'single-leg-balance': {
@@ -340,7 +340,7 @@ export const DEMOS = {
   },
   'sit-to-stand': {
     name: 'Sit to stand', cue: 'Lean forward, press through your feet, stand tall. Sit back slowly.', dur: 5000,
-    scene: '<rect x="60" y="94" width="40" height="7" rx="3" fill="#B9AFA4"/><rect x="60" y="62" width="6" height="39" rx="3" fill="#B9AFA4"/><line x1="64" y1="101" x2="64" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="96" y1="101" x2="96" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    scene: '<rect x="60" y="94" width="40" height="7" rx="3" fill="#E8AB75"/><rect x="60" y="62" width="6" height="39" rx="3" fill="#E8AB75"/><line x1="64" y1="101" x2="64" y2="112" stroke="#717171" stroke-width="3"/><line x1="96" y1="101" x2="96" y2="112" stroke="#717171" stroke-width="3"/>',
     frames: seq({ ua: 90, fa: 90, ft: 90 }, [
       [0, { h: [86, 88], t: 180, tu: 180, foot: [116, 109], foot2: [122, 109] }], [0.1, { h: [86, 88], t: 180, tu: 180, foot: [116, 109], foot2: [122, 109] }],
       [0.28, { h: [94, 84], t: 148, tu: 140, foot: [116, 109], foot2: [122, 109] }],
@@ -350,12 +350,12 @@ export const DEMOS = {
   },
   'wall-angels': {
     name: 'Wall angels', cue: 'Back and arms against the wall. Slide your arms up and down like a snow angel.', dur: 4600,
-    scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
+    scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E1E1E1"/>',
     frames: pingpong({ h: [96, 58], t: 180, foot: [100, 109], foot2: [104, 109], ft: 90, hand: [91, 78], eb: 1 }, { hand: [91, 8] }),
   },
   'ankle-circles': {
     name: 'Ankle circles', cue: 'Lift one foot and draw slow circles with your toes. Switch directions.', dur: 4800,
-    scene: '<rect x="64" y="92" width="38" height="7" rx="3" fill="#B9AFA4"/><line x1="68" y1="99" x2="68" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="98" y1="99" x2="98" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    scene: '<rect x="64" y="92" width="38" height="7" rx="3" fill="#E8AB75"/><line x1="68" y1="99" x2="68" y2="112" stroke="#717171" stroke-width="3"/><line x1="98" y1="99" x2="98" y2="112" stroke="#717171" stroke-width="3"/>',
     frames: seq({ h: [86, 86], t: 180, foot2: [112, 109], ft2: 90, ua: 55, fa: 100, th: 92, ft: 90 }, [
       [0, { sn: 90, ft: 140 }], [0.25, { sn: 98, ft: 90 }], [0.5, { sn: 90, ft: 40 }], [0.75, { sn: 82, ft: 90 }], [1, { sn: 90, ft: 140 }]]),
   },
@@ -398,13 +398,13 @@ export const DEMOS = {
   },
   'wall-stand': {
     name: 'Wall posture stand', cue: 'Bottom, shoulders and head lightly on the wall. Stand tall and breathe.', dur: 4600,
-    scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
+    scene: '<rect x="82" y="-12" width="7" height="124" rx="3" fill="#E1E1E1"/>',
     frames: pingpong({ h: [100, 58], t: 180, foot: [104, 109], foot2: [108, 109], ft: 90, ua: 5, fa: 0 }, { tu: 183, hn: -6 }),
   },
   // ---------- BEGINNER MOVES FOR HOME ----------
   'wall-pushup': {
     name: 'Wall push-up', cue: 'Lean your chest toward the wall, then push away.', dur: 3400,
-    scene: '<rect x="143" y="-12" width="7" height="124" rx="3" fill="#E7E0D6"/>',
+    scene: '<rect x="143" y="-12" width="7" height="124" rx="3" fill="#E1E1E1"/>',
     frames: (() => {
       const base = { hand: [141, 42], foot: [66, 109], ft: 90, tb: -1, eb: -1 };
       const m = (S) => ({ ...base, S, h: bodyLine(S, base.foot) });
@@ -413,7 +413,7 @@ export const DEMOS = {
   },
   'counter-pushup': {
     name: 'Counter push-up', cue: 'Lower your chest toward the counter, then push up.', dur: 3400,
-    scene: '<rect x="112" y="80" width="46" height="7" rx="3" fill="#B9AFA4"/><line x1="118" y1="87" x2="118" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="152" y1="87" x2="152" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    scene: '<rect x="112" y="80" width="46" height="7" rx="3" fill="#E8AB75"/><line x1="118" y1="87" x2="118" y2="112" stroke="#717171" stroke-width="3"/><line x1="152" y1="87" x2="152" y2="112" stroke="#717171" stroke-width="3"/>',
     frames: (() => {
       const base = { hand: [122, 79], foot: [48, 108], ft: 30, tb: -1, eb: -1 };
       const m = (S) => ({ ...base, S, h: bodyLine(S, base.foot) });
@@ -434,7 +434,7 @@ export const DEMOS = {
   },
   'chair-dip': {
     name: 'Chair dip', cue: 'Bend your elbows straight back, lower a few inches, then press up.', dur: 3400,
-    scene: '<rect x="56" y="86" width="34" height="7" rx="3" fill="#B9AFA4"/><rect x="56" y="48" width="7" height="40" rx="3" fill="#B9AFA4"/><line x1="60" y1="93" x2="60" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="86" y1="93" x2="86" y2="112" stroke="#7A6F66" stroke-width="3"/>',
+    scene: '<rect x="56" y="86" width="34" height="7" rx="3" fill="#E8AB75"/><rect x="56" y="48" width="7" height="40" rx="3" fill="#E8AB75"/><line x1="60" y1="93" x2="60" y2="112" stroke="#717171" stroke-width="3"/><line x1="86" y1="93" x2="86" y2="112" stroke="#717171" stroke-width="3"/>',
     frames: pingpong(
       { h: [98, 84], t: 180, hand: [84, 85], eb: 1, foot: [128, 109], foot2: [133, 109], ft: 90, kb: 1 },
       { h: [98, 97] }),
@@ -453,7 +453,7 @@ export const DEMOS = {
   },
   'towel-curl': {
     name: 'Towel curl', cue: 'Press your foot into the towel and curl your hands up.', dur: 4000,
-    scene: '<rect x="56" y="86" width="40" height="7" rx="3" fill="#B9AFA4"/><line x1="60" y1="93" x2="60" y2="112" stroke="#7A6F66" stroke-width="3"/><line x1="92" y1="93" x2="92" y2="112" stroke="#7A6F66" stroke-width="3"/><rect x="56" y="52" width="6" height="36" rx="3" fill="#B9AFA4"/>',
+    scene: '<rect x="56" y="86" width="40" height="7" rx="3" fill="#E8AB75"/><line x1="60" y1="93" x2="60" y2="112" stroke="#717171" stroke-width="3"/><line x1="92" y1="93" x2="92" y2="112" stroke="#717171" stroke-width="3"/><rect x="56" y="52" width="6" height="36" rx="3" fill="#E8AB75"/>',
     band: (j) => { const h = j.near.arm[2], f = [124, 108]; const sag = Math.max(0, 34 - Math.hypot(h[0] - f[0], h[1] - f[1])); return [h, [(h[0] * 2 + f[0]) / 3 + sag * 0.3, (h[1] * 2 + f[1]) / 3 + sag * 0.5], [(h[0] + f[0] * 2) / 3 + sag * 0.3, (h[1] + f[1] * 2) / 3 + sag * 0.5], f]; },
     frames: pingpong({ ...sit, h: [92, 86], foot: [124, 109], foot2: [130, 109], ua: 15, fa: 40 }, { ua: 8, fa: 150 }),
   },

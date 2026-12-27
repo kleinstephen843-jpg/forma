@@ -5,7 +5,7 @@ import { DEMOS } from './demo_poses.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const L = { torso: 18, arm1: 19, arm2: 17, leg1: 26, leg2: 26, foot: 8, head: 8 };
-const COL = { limb: '#4F7F6E', far: '#9DBBB0', shirt: '#E39A78', head: '#F6D3BE', ink: '#3B6556', gear: '#7A6F66', gearD: '#4A433D' };
+const COL = { limb: '#6F6F6F', far: '#E8A870', shirt: '#E8AA73', head: '#F6D8BE', ink: '#575757', gear: '#717171', gearD: '#444444' };
 
 const dir = (deg) => { const r = deg * Math.PI / 180; return [Math.sin(r), Math.cos(r)]; };
 const add = (p, d, len) => [p[0] + d[0] * len, p[1] + d[1] * len];
@@ -96,21 +96,21 @@ function taperD(P, W) {
 export function buildRig(svg, demo) {
   svg.innerHTML = '';
   const g = el('g', {}, svg);
-  const shadow = el('ellipse', { cx: 100, cy: 113, rx: 22, ry: 3.2, fill: '#3B3128', opacity: 0.12 }, g);
-  el('line', { x1: 8, x2: 192, y1: 112, y2: 112, stroke: '#D9D0C4', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
+  const shadow = el('ellipse', { cx: 100, cy: 113, rx: 22, ry: 3.2, fill: '#333333', opacity: 0.12 }, g);
+  el('line', { x1: 8, x2: 192, y1: 112, y2: 112, stroke: '#F1CCAC', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
   const scene = el('g', {}, g);
   scene.innerHTML = demo.scene || '';
   const link = demo.link ? el('line', { stroke: COL.gear, 'stroke-width': 4, 'stroke-linecap': 'round' }, g) : null;
   const shape = (fill) => el('path', { fill, 'fill-rule': 'nonzero' }, g);
-  const farLegP = shape(COL.far), farShoe = shape('#8C9A94');
-  const farArmP = shape(COL.far), farHand = el('circle', { r: 3, fill: '#D9B9A4' }, g);
+  const farLegP = shape(COL.far), farShoe = shape('#959595');
+  const farArmP = shape(COL.far), farHand = el('circle', { r: 3, fill: '#EDBB90' }, g);
   const farDb = el('g', {}, g);
   const torso = shape(COL.shirt);
   const nearLegP = shape(COL.limb), nearShoe = shape(COL.ink);
-  const neck = el('line', { stroke: '#E8BFA6', 'stroke-width': 4.4, 'stroke-linecap': 'round' }, g);
-  const hair = el('circle', { r: L.head + 0.9, fill: '#6B4F3F' }, g);
+  const neck = el('line', { stroke: '#EFC49F', 'stroke-width': 4.4, 'stroke-linecap': 'round' }, g);
+  const hair = el('circle', { r: L.head + 0.9, fill: '#565656' }, g);
   const head = el('circle', { r: L.head, fill: COL.head }, g);
-  const nearArmP = shape(COL.limb), nearHand = el('circle', { r: 3.2, fill: COL.head, stroke: '#E8BFA6', 'stroke-width': 0.8 }, g);
+  const nearArmP = shape(COL.limb), nearHand = el('circle', { r: 3.2, fill: COL.head, stroke: '#EFC49F', 'stroke-width': 0.8 }, g);
   const nearDb = el('g', {}, g);
   const dbEls = (grp) => {
     grp.innerHTML = '';
@@ -181,7 +181,7 @@ export function ExerciseDemo({ exId, small = false }) {
   if (!demo) return null;
   const vb = demo.vb || '0 0 200 130';
   const still = reduced();
-  const box = 'background:linear-gradient(160deg,#FBF6F1,#F2E8DE);border-radius:16px;display:block;width:100%;height:auto';
+  const box = 'background:linear-gradient(160deg,#F7F7F7,#EAEAEA);border-radius:16px;display:block;width:100%;height:auto';
   return html`<div class="demo" role="img" aria-label=${'Animated demo of ' + (demo.name || 'the exercise') + '. ' + (demo.cue || '')}>
     ${still
       ? html`<div style="display:flex;gap:6px"><div style="flex:1"><svg ref=${ref} viewBox=${vb} style=${box}></svg><div class="tiny center">Start</div></div><div style="flex:1"><svg ref=${ref2} viewBox=${vb} style=${box}></svg><div class="tiny center">Finish</div></div></div>`

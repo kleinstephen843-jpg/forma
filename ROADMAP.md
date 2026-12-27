@@ -115,6 +115,7 @@ Score the app honestly against this whenever a phase finishes, and write the sco
 ---
 
 ## 🧱 Hard rules (never break these)
+- **COLOURS: ONLY black, grey, white, gold and orange (owner, 2026-12-27; never break this, both lanes).** No green, blue, purple, red, pink, brown, beige or any other colour, in CSS, SVG, drawings, charts, icons, splash screens or new screens. Pick colours from the tokens in `css/app.css` or map new ones with `node tools/palette.mjs`. `tests/palette.mjs` (runs in every fast check) fails on anything else. Emoji are shown in grey by `js/monoemoji.js`. In light mode, text is black or grey; orange and gold are for buttons (with black text), bars, highlights and drawings. Tracks (Phase 50 and `ROADMAP-EVERYONE.md` E7) may change layout and wording, never the palette.
 - **Mom has real data.** Never rename or reshape the localStorage key `'unfold:v1'` or the IndexedDB `'unfold-photos'`. New fields must be optional, with safe defaults (`store.js` merges defaults). Never wipe or migrate data destructively.
 - **Purchases stay paused.** `PURCHASES_OPEN=false` in `js/config.js`, and the worker refuses `/checkout` unless `PURCHASES_ENABLED`. Build anything purchase-related behind those flags. Never flip them.
 - **Prices are fixed** (see above). Don't change them, don't suggest new ones in the UI, and don't write anything about why they were chosen.

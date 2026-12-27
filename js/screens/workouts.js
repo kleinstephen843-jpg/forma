@@ -59,7 +59,7 @@ export function Workouts({ params = {} }) {
     </div>
     ${draft && tab !== 'plan' && html`<div class="workout-bar">
       <span class="count">${draft.exercises.length}</span>
-      <div class="grow"><b>${draft.id ? 'Editing: ' + draft.name : 'New workout'}</b><div class="tiny" style="color:rgba(255,255,255,.7)">${draft.exercises.length ? 'Tap a muscle to add more' : 'Tap a muscle to add exercises'}</div></div>
+      <div class="grow"><b>${draft.id ? 'Editing: ' + draft.name : 'New workout'}</b><div class="tiny" style="color:rgba(255, 255, 255, .7)">${draft.exercises.length ? 'Tap a muscle to add more' : 'Tap a muscle to add exercises'}</div></div>
       <button class="btn white sm" onClick=${() => setBuilder(true)}>Review</button>
     </div>`}
     ${builder && draft && html`<${BuilderSheet} onClose=${() => setBuilder(false)} onAddMore=${() => { setBuilder(false); setTab('body'); }} onSaved=${() => { setBuilder(false); setTab('mine'); }} />`}
@@ -98,7 +98,7 @@ function BodyTab() {
         <${BodyMap} view=${view} selected=${muscle} onSelect=${pick} hint=${[...inDraft]} />
       </div>
       ${muscle && html`<p class="body-label" aria-live="polite">${MUSCLES[muscle].name}</p>`}
-      ${inDraft.size > 0 && html`<div class="legend center mt8" style="justify-content:center"><span><i style="background:#F0C3AE"></i>In your new workout</span></div>`}
+      ${inDraft.size > 0 && html`<div class="legend center mt8" style="justify-content:center"><span><i style="background:#F2CDAC"></i>In your new workout</span></div>`}
     </div>
     ${sheet && html`<${MuscleSheet} group=${sheet.group} muscle=${sheet.muscle} onClose=${() => setSheet(null)} />`}
   </div>`;

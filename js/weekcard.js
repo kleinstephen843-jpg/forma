@@ -32,13 +32,13 @@ const W = 1080, H = 1350;
 function figure(ctx, view, ox, oy, scale, sum) {
   const { outline, muscles } = bodyShapes(view);
   ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale); ctx.translate(-22, -6);
-  ctx.fillStyle = '#F3E6DC'; ctx.beginPath(); ctx.ellipse(100, 30, 17, 21, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#E9E9E9'; ctx.beginPath(); ctx.ellipse(100, 30, 17, 21, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fill(new Path2D(outline));
   for (const m of VIEW_MUSCLES[view]) {
     const lvl = sum.primary.includes(m) ? 2 : sum.secondary.includes(m) ? 1 : 0;
-    ctx.fillStyle = lvl === 2 ? '#E3865E' : lvl === 1 ? '#F1B79C' : '#E8DCD3';
-    ctx.strokeStyle = '#FBF6F1'; ctx.lineWidth = 1.4;
-    ctx.shadowColor = lvl === 2 ? 'rgba(227,134,94,.7)' : 'transparent'; ctx.shadowBlur = lvl === 2 ? 14 : 0;
+    ctx.fillStyle = lvl === 2 ? '#E59C5C' : lvl === 1 ? '#F1C49C' : '#DFDFDF';
+    ctx.strokeStyle = '#F7F7F7'; ctx.lineWidth = 1.4;
+    ctx.shadowColor = lvl === 2 ? 'rgba(229, 156, 92, .7)' : 'transparent'; ctx.shadowBlur = lvl === 2 ? 14 : 0;
     for (const d of muscles[m]) { const p = new Path2D(d); ctx.fill(p); ctx.stroke(p); }
   }
   ctx.restore();
@@ -47,11 +47,11 @@ function figure(ctx, view, ox, oy, scale, sum) {
 export function drawWeekCard(canvas, sum) {
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F6EFE7'); g.addColorStop(1, '#DCE8DD');
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F0F0F0'); g.addColorStop(1, '#E3E3E3');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.textAlign = 'center'; ctx.fillStyle = '#2F4A3F';
+  ctx.textAlign = 'center'; ctx.fillStyle = '#414141';
   ctx.font = '700 64px Georgia, serif'; ctx.fillText('My week', W / 2, 110);
-  ctx.font = '400 34px system-ui, sans-serif'; ctx.fillStyle = '#5F7A6E';
+  ctx.font = '400 34px system-ui, sans-serif'; ctx.fillStyle = '#BB671E';
   ctx.fillText(sum.workouts || sum.activities ? 'Getting stronger, my way' : 'A fresh week, at my own pace', W / 2, 160);
   const sc = 2.05;
   figure(ctx, 'front', 150, 215, sc, sum); figure(ctx, 'back', 560, 215, sc, sum);
@@ -63,11 +63,11 @@ export function drawWeekCard(canvas, sum) {
   const gap = W / (stats.length + 1);
   stats.forEach(([n, l], i) => {
     const x = gap * (i + 1);
-    ctx.fillStyle = '#2F4A3F'; ctx.font = '700 84px Georgia, serif'; ctx.fillText(String(n), x, 1130);
-    ctx.fillStyle = '#5F7A6E'; ctx.font = '400 32px system-ui, sans-serif'; ctx.fillText(l, x, 1175);
+    ctx.fillStyle = '#414141'; ctx.font = '700 84px Georgia, serif'; ctx.fillText(String(n), x, 1130);
+    ctx.fillStyle = '#BB671E'; ctx.font = '400 32px system-ui, sans-serif'; ctx.fillText(l, x, 1175);
   });
-  ctx.fillStyle = '#2F4A3F'; ctx.font = '700 42px Georgia, serif'; ctx.fillText('Kindstart', W / 2, 1275);
-  ctx.fillStyle = '#5F7A6E'; ctx.font = '400 28px system-ui, sans-serif'; ctx.fillText('kleinstephen843-jpg.github.io/forma', W / 2, 1315);
+  ctx.fillStyle = '#414141'; ctx.font = '700 42px Georgia, serif'; ctx.fillText('Kindstart', W / 2, 1275);
+  ctx.fillStyle = '#BB671E'; ctx.font = '400 28px system-ui, sans-serif'; ctx.fillText('kleinstephen843-jpg.github.io/forma', W / 2, 1315);
   return canvas;
 }
 

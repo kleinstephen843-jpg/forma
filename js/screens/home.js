@@ -145,11 +145,11 @@ export function Home() {
     ${(() => {
       const wb = welcomeBack(s, { doneToday: doneToday.length > 0 });
       return wb && html`<div class="hero-card mt16" role="status">
-        <div class="row between top"><div><h2 style="color:#fff">Welcome back!</h2>
+        <div class="row between top"><div><h2 style="color:#FFFFFF">Welcome back!</h2>
           <div class="small mt8">Here’s an easy 10-minute workout to restart. No pressure, just a gentle start.</div></div>
           <span style="font-size:2.125rem" aria-hidden="true">🌿</span></div>
         <button class="btn white block mt16" onClick=${() => startWorkout(easyRestartRoutine(uid, s.profile))}><${Icon} name="play" size=${18} fill="currentColor" /> Start easy workout</button>
-        <button class="btn ghost block mt8" style="min-height:48px;color:#fff" onClick=${() => store.update((d) => { d.settings.welcomeSeen = today; })}>Not today</button>
+        <button class="btn ghost block mt8" style="min-height:48px;color:#FFFFFF" onClick=${() => store.update((d) => { d.settings.welcomeSeen = today; })}>Not today</button>
       </div>`;
     })()}
 
@@ -175,7 +175,7 @@ export function Home() {
 
     ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
       <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · ' + (s.plan?.name || 'your 4-week plan') : 'Next up · ' + (s.plan?.name || 'your 4-week plan')}</div>
-        <h2 style="color:#fff;margin-top:4px">Week ${step.item.week} · ${step.item.name.replace(/ (?=.$)/, " ")}</h2>
+        <h2 style="color:#FFFFFF;margin-top:4px">Week ${step.item.week} · ${step.item.name.replace(/ (?=.$)/, " ")}</h2>
         <div class="small mt8">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
         <span style="font-size:2.125rem">🗓️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
@@ -228,11 +228,11 @@ export function Home() {
           <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
       : routine
         ? html`<div class="hero-card">
-            <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#fff;margin-top:4px">${routine.name.replace(/ (?=.$)/, " ")}</h2>
+            <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#FFFFFF;margin-top:4px">${routine.name.replace(/ (?=.$)/, " ")}</h2>
               <div class="small mt8">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
               <span style="font-size:2.125rem">💪</span></div>
-            <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">${byId[x.exId]?.name}</span>`)}
-              ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255,255,255,.16);color:#fff">+${routine.exercises.length - 4}</span>`}</div>
+            <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255, 255, 255, .16);color:#FFFFFF">${byId[x.exId]?.name}</span>`)}
+              ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255, 255, 255, .16);color:#FFFFFF">+${routine.exercises.length - 4}</span>`}</div>
             <button class="btn white block mt16" onClick=${() => startWorkout(routine)}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
           </div>`
         : html`<div class="card"><div class="row"><span class="u-fs1875">🌿</span>
@@ -309,7 +309,7 @@ function WeekNote({ s, r }) {
   }, [member, have, r.weekStart]);
   if (!member || !have) return null;
   const canDo = note.tweak && note.label && !note.done;
-  return html`<div class="mt12" id="week-note" style="border-top:1px solid var(--line,#0001);padding-top:12px">
+  return html`<div class="mt12" id="week-note" style="border-top:1px solid var(--line,#00000011);padding-top:12px">
     <b><span aria-hidden="true">✨</span> Your week, in words</b>
     <p class="mt8" style="margin:8px 0 0">${note.text}</p>
     ${canDo && html`<div class="mt12" style="font-weight:600">${note.label}?</div><div class="grid2 bw mt8"><button class="btn sm" id="week-do" style="min-height:48px" onClick=${() => {

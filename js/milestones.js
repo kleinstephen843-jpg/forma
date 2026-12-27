@@ -4,19 +4,19 @@ import { healthDay, stepGoal } from './healthcalc.js';
 import { showedUpDates, dayTotals, parseYmd, calDays } from './calc.js';
 
 export const MILESTONES = [
-  { id: 'first-workout', title: 'First workout', hint: 'Finish any workout.', color: '#4F7F6E' },
-  { id: 'ten-workouts', title: '10 workouts', hint: 'Finish 10 workouts.', color: '#E39A78' },
-  { id: 'first-pr', title: 'First personal best', hint: 'Lift a little more than before.', color: '#E2B357' },
-  { id: 'food-week', title: '7 days of food logging', hint: 'Log food on 7 different days.', color: '#8C86C9' },
-  { id: 'thirty-days', title: '30 days with Kindstart', hint: 'Be here for 30 days.', color: '#5E9C88' },
-  ...STREAK_DAYS.map((n, i) => ({ id: 'streak-' + n, title: n + '-day streak', hint: 'Open Kindstart ' + n + ' days in a row.', color: ['#E3865E', '#E39A78', '#E2B357', '#D9884A', '#C9703E', '#B85F36', '#9E4F2E'][i] })),
+  { id: 'first-workout', title: 'First workout', hint: 'Finish any workout.', color: '#6F6F6F' },
+  { id: 'ten-workouts', title: '10 workouts', hint: 'Finish 10 workouts.', color: '#E8AA73' },
+  { id: 'first-pr', title: 'First personal best', hint: 'Lift a little more than before.', color: '#E3B956' },
+  { id: 'food-week', title: '7 days of food logging', hint: 'Log food on 7 different days.', color: '#8F8F8F' },
+  { id: 'thirty-days', title: '30 days with Kindstart', hint: 'Be here for 30 days.', color: '#D77723' },
+  ...STREAK_DAYS.map((n, i) => ({ id: 'streak-' + n, title: n + '-day streak', hint: 'Open Kindstart ' + n + ' days in a row.', color: ['#E59C5C', '#E8AA73', '#E3B956', '#E08C43', '#DC7E2B', '#CD7121', '#636363'][i] })),
 ];
 
 // Only shown once she has connected Apple Health (iPhone app), so the web app's "x of y" is unchanged.
 export const HEALTH_MILESTONES = [
-  { id: 'steps-5000', title: 'A 5,000-step day', hint: 'Walk 5,000 steps in a day.', color: '#5E9C88' },
-  { id: 'steps-10000', title: 'A 10,000-step day', hint: 'Walk 10,000 steps in a day.', color: '#4F7F6E' },
-  { id: 'steps-goal-week', title: 'A week at your step goal', hint: 'Reach your step goal 7 days in a row.', color: '#E2B357' },
+  { id: 'steps-5000', title: 'A 5,000-step day', hint: 'Walk 5,000 steps in a day.', color: '#D77723' },
+  { id: 'steps-10000', title: 'A 10,000-step day', hint: 'Walk 10,000 steps in a day.', color: '#6F6F6F' },
+  { id: 'steps-goal-week', title: 'A week at your step goal', hint: 'Reach your step goal 7 days in a row.', color: '#E3B956' },
 ];
 export const milestonesFor = (state) => (state.health?.on ? [...MILESTONES, ...HEALTH_MILESTONES] : MILESTONES);
 

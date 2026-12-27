@@ -83,7 +83,7 @@ export function Nutrition({ params = {} }) {
     const d = addDays(parseYmd(date), i - 6);
     return { label: DOW[d.getDay()][0], full: fmtDate(ymd(d)), value: dayTotals(s.diary[ymd(d)]).calories, color: ymd(d) === date ? null : undefined, dim: false };
   });
-  const mealColors = { breakfast: '#E2B357', lunch: '#E39A78', dinner: '#4F7F6E', snacks: '#8C86C9' };
+  const mealColors = { breakfast: '#E3B956', lunch: '#E8AA73', dinner: '#6F6F6F', snacks: '#8F8F8F' };
 
   // One-handed (persona 37): swipe sideways on the diary to change day.
   const swipe = useRef(null);
@@ -139,31 +139,31 @@ export function Nutrition({ params = {} }) {
       <${Icon} name="copy" size=${16} /> Copy all food from ${dayWord}</button>`}
 
     <button class="card row mt12" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'ideas', meal: defaultMeal() })}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🥚</span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9);font-size:1.25rem">🥚</span>
       <span class="grow col"><b>Protein ideas</b><span class="tiny">Easy foods that help you reach about ${t.protein} g</span></span>
       <${Icon} name="right" size=${18} />
     </button>
 
     <button class="card row mt12" id="water-rich-open" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'fresh', meal: defaultMeal() })}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🍓</span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9);font-size:1.25rem">🍓</span>
       <span class="grow col"><b>Fresh, light snacks</b><span class="tiny">Fruit and vegetables that fill you up gently</span></span>
       <${Icon} name="right" size=${18} />
     </button>
 
     <button class="card row mt12" id="lower-salt-open" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'lowsalt', meal: defaultMeal() })}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🥣</span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9);font-size:1.25rem">🥣</span>
       <span class="grow col"><b>Lower-salt picks</b><span class="tiny">Plain, simple foods you cook or prepare yourself</span></span>
       <${Icon} name="right" size=${18} />
     </button>
 
     <button class="card row mt12" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'mealideas', meal: defaultMeal() })}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🍽️</span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9);font-size:1.25rem">🍽️</span>
       <span class="grow col"><b>Meal ideas</b><span class="tiny">Easy, filling meals. One tap adds the whole meal.</span></span>
       <${Icon} name="right" size=${18} />
     </button>
 
     <button class="card row mt12" id="meal-plan-open" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'mealplan' })}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8);font-size:1.25rem">🗓️</span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9);font-size:1.25rem">🗓️</span>
       <span class="grow col"><b>This week's meals</b><span class="tiny">${planned ? planned + (planned === 1 ? ' meal' : ' meals') + ' planned. See your shopping list.' : 'Plan a few meals and get one shopping list'}</span></span>
       <${Icon} name="right" size=${18} />
     </button>
@@ -324,17 +324,17 @@ function AddFoodSheet({ date, meal: meal0, onClose, onScan }) {
       <${Icon} name="right" size=${18} />
     </button>
     ${isPremium(s) && html`<button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => onScan('text')}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="sparkle" /></span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9)"><${Icon} name="sparkle" /></span>
       <span class="grow col"><b>Describe your meal</b><span class="tiny">Type or say what you ate. You check it before it’s saved.</span></span>
       <${Icon} name="right" size=${18} />
     </button>`}
     ${isPremium(s) && html`<button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => setLabelOpen(true)}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="camera" /></span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9)"><${Icon} name="camera" /></span>
       <span class="grow col"><b>Read a nutrition label</b><span class="tiny">Take a photo of the label. The exact numbers are saved in My foods.</span></span>
       <${Icon} name="right" size=${18} />
     </button>`}
     <button class="card row" style="width:100%;text-align:left;padding:16px;margin-top:10px" onClick=${() => setBarcode(true)}>
-      <span class="thumb" style="background:var(--sage-soft,#E3EDE8)"><${Icon} name="search" /></span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9)"><${Icon} name="search" /></span>
       <span class="grow col"><b>Scan a barcode</b><span class="tiny">For packaged foods. You can check the numbers before saving.</span></span>
       <${Icon} name="right" size=${18} />
     </button>
@@ -604,9 +604,9 @@ function BarcodeSheet({ onBack, onClose, onSave }) {
     </${Sheet}>`;
   }
   return html`<${Sheet} title="Scan a barcode" onClose=${onClose} right=${back}>
-    <div style=${'border-radius:18px;overflow:hidden;background:#222;aspect-ratio:4/3;position:relative;' + (cam === 'off' ? 'display:none' : '')}>
+    <div style=${'border-radius:18px;overflow:hidden;background:#222222;aspect-ratio:4/3;position:relative;' + (cam === 'off' ? 'display:none' : '')}>
       <video ref=${vid} muted playsinline style="width:100%;height:100%;object-fit:cover"></video>
-      <div style="position:absolute;left:12%;right:12%;top:38%;bottom:38%;border:3px solid #fff;border-radius:12px;opacity:.85"></div>
+      <div style="position:absolute;left:12%;right:12%;top:38%;bottom:38%;border:3px solid #FFFFFF;border-radius:12px;opacity:.85"></div>
     </div>
     ${cam === 'off' && html`<div class="card"><p style="margin:0">The camera isn’t available, so type the number printed under the barcode instead.</p></div>`}
     ${cam === 'on' && html`<p class="small center mt8">Hold the barcode inside the box.</p>`}

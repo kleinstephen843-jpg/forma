@@ -37,7 +37,7 @@ export function Profile({ params = {} }) {
     <div class="topbar"><div><div class="eyebrow">Profile</div><h1>${p.name}</h1></div></div>
 
     <div class="hero-card">
-      <div class="row between u-wrap" style="align-items:flex-start;gap:12px"><div style="min-width:0"><div class="small">Goal</div><h2 style="color:#fff">${goal?.emoji} ${goal?.label}</h2></div>
+      <div class="row between u-wrap" style="align-items:flex-start;gap:12px"><div style="min-width:0"><div class="small">Goal</div><h2 style="color:#FFFFFF">${goal?.emoji} ${goal?.label}</h2></div>
         <button class="btn white sm" style="flex:none;white-space:nowrap" onClick=${() => setSheet('edit')}>Edit</button></div>
       <div class="grid3 mt16">
         <div><div class="small">Age</div><b>${p.age}</b></div>
@@ -66,22 +66,22 @@ export function Profile({ params = {} }) {
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!!s.settings.gentle}
         onClick=${() => store.update((st) => { st.settings.gentle = !st.settings.gentle; })}>
         <span class="grow"><b>Gentle mode</b><div class="small">Show easier chair or wall versions first</div></span>
-        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (s.settings.gentle ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (s.settings.gentle ? '25px' : '3px')}></span></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (s.settings.gentle ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .15s;left:' + (s.settings.gentle ? '25px' : '3px')}></span></span>
       </button>
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!s.settings.noWarmup}
         onClick=${() => store.update((st) => { st.settings.noWarmup = !st.settings.noWarmup; })}>
         <span class="grow"><b>Warm-up and <span class="u-nw">cool-down</span></b><div class="small">A few easy stretches before and after workouts</div></span>
-        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noWarmup ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (!s.settings.noWarmup ? '25px' : '3px')}></span></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noWarmup ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .15s;left:' + (!s.settings.noWarmup ? '25px' : '3px')}></span></span>
       </button>
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!s.settings.noSounds}
         onClick=${() => store.update((st) => { st.settings.noSounds = !st.settings.noSounds; })}>
         <span class="grow"><b>Sounds</b><div class="small">A soft chime when a rest is over</div></span>
-        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noSounds ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (!s.settings.noSounds ? '25px' : '3px')}></span></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noSounds ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .15s;left:' + (!s.settings.noSounds ? '25px' : '3px')}></span></span>
       </button>
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" id="hide-nums" role="switch" aria-checked=${!!s.settings.hideNumbers}
         onClick=${() => store.update((st) => { st.settings.hideNumbers = !st.settings.hideNumbers; })}>
         <span class="grow"><b>Hide calorie and weight numbers</b><div class="small">Meals and progress without the figures</div></span>
-        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!!s.settings.hideNumbers ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;left:' + (!!s.settings.hideNumbers ? '25px' : '3px')}></span></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!!s.settings.hideNumbers ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .15s;left:' + (!!s.settings.hideNumbers ? '25px' : '3px')}></span></span>
       </button>
       <${HealthProfile} Row=${Row} />
       <${Row} icon="calendar" label="Calendar reminders" value="Add your workout days to your phone’s calendar" onClick=${() => setSheet('calendar')} />
@@ -276,7 +276,7 @@ function BackupSheet({ onClose }) {
   return html`<${Sheet} title="Back up & restore" onClose=${onClose}>
     <p class="u-mtn4">Save a copy of your profile, diary, workouts and progress, so a lost or new phone never means starting over. Your Premium access stays on this phone.</p>
     ${photoCount > 0 && html`<label class="row" style="min-height:48px;gap:10px">
-      <input type="checkbox" checked=${withPhotos} onChange=${(e) => setWithPhotos(e.target.checked)} style="width:22px;height:22px;accent-color:var(--sage,#4F7F6E)" />
+      <input type="checkbox" checked=${withPhotos} onChange=${(e) => setWithPhotos(e.target.checked)} style="width:22px;height:22px;accent-color:var(--sage,#6F6F6F)" />
       <span class="grow">Include my ${photoCount} progress ${photoCount === 1 ? 'photo' : 'photos'}${mb >= 1 ? html` <span class="small">(about ${mb} MB, a bigger file)</span>` : ''}</span></label>`}
     <button class="btn block tc mt8" disabled=${busy} onClick=${() => exportData(canShare)}><${Icon} name="download" size=${18} /> ${canShare ? 'Save my backup (Files, Notes or email)' : 'Download my backup'}</button>
     ${canShare && html`<button class="btn secondary block mt8" disabled=${busy} onClick=${() => exportData(false)}>Download as a file instead</button>`}
