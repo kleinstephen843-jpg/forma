@@ -94,7 +94,7 @@ export function Onboarding() {
     ft: '', inch: '', cm: '', weight: '',
     experience: 'beginner', goals: [], activity: 'light',
     equipment: ['none'], workoutDays: [1, 3, 5], diet: ['No preference'],
-    focuses: [], trouble: [], minutes: 30, feeling: '',
+    focuses: [], trouble: [], minutes: 30, feelings: [],
   });
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
   const toggle = (k, v, single = null) => setF((s) => {
@@ -108,13 +108,14 @@ export function Onboarding() {
   const pick = (k, v) => setF((s) => ({ ...s, [k]: s[k].includes(v) ? s[k].filter((x) => x !== v) : [...s[k], v] }));
   f.goal = f.goals[0] || '';
   f.focus = f.focuses[0] || '';
+  f.feeling = f.feelings[0] || '';
   const heightCm = f.units === 'metric' ? Number(f.cm) : (Number(f.ft) * 12 + Number(f.inch || 0)) * CM_PER_IN;
   const weightKg = f.units === 'metric' ? Number(f.weight) : lbToKg(Number(f.weight));
   const profile = {
     name: cleanText(f.name, 40), sex: f.sex, age: Number(f.age), heightCm, weightKg, units: f.units,
     experience: f.experience, goal: f.goal || 'health', goals: f.goals.length ? [...f.goals] : ['health'], activity: f.activity,
     equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet,
-    focus: f.focus || undefined, focuses: f.focuses.length ? [...f.focuses] : undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined,
+    focus: f.focus || undefined, focuses: f.focuses.length ? [...f.focuses] : undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined, feelings: f.feelings.length ? [...f.feelings] : undefined,
   };
   const profileNow = profile;
   const t = suggestTargets(profile);
@@ -167,8 +168,8 @@ export function Onboarding() {
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
     {
-      key: 'feeling', valid: true, skip: true, title: 'How do you feel about exercise right now?', sub: 'There’s no wrong answer.',
-      render: () => FEELINGS.map((g) => html`<button class=${'option' + (f.feeling === g.id ? ' on' : '')} onClick=${() => set('feeling', g.id)}>
+      key: 'feeling', valid: true, skip: true, title: 'How do you feel about exercise right now?', sub: 'Pick any that fit. There’s no wrong answer.',
+      render: () => FEELINGS.map((g) => html`<button class=${'option' + (f.feelings.includes(g.id) ? ' on' : '')} aria-pressed=${f.feelings.includes(g.id) ? 'true' : 'false'} onClick=${() => pick('feelings', g.id)}>
         <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },

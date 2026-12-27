@@ -49,7 +49,7 @@ export function avoidSet(profile) {
 }
 
 /** A new or nervous starter gets the gentlest version of a slot first (Wall Push-ups before floor Push-ups). */
-export function easyStart(profile = {}) { return (profile.experience || 'beginner') === 'beginner' || profile.feeling === 'nervous'; }
+export function easyStart(profile = {}) { return (profile.experience || 'beginner') === 'beginner' || profile.feeling === 'nervous' || (profile.feelings || []).includes('nervous'); }
 
 export function pickFor(slot, owned, avoid, used, focus, easyFirst = false) {
   let ids = Array.isArray(slot) ? slot : SLOTS[slot];
