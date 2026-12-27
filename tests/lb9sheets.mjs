@@ -80,7 +80,7 @@ for (const [width, zoom, dark] of sizes) {
       await here(); await p.getByPlaceholder('Your first name').fill('Test'); await cont();
       await here(); await p.getByLabel('Age').fill('52'); await cont();
       await here(); await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('5'); await p.getByLabel('Weight').fill('150'); await cont();
-      await here(); await cont();
+      await here(); await p.getByRole('button', { name: /Feel healthier/ }).tap(); await p.getByRole('button', { name: /Lose weight/ }).tap(); await p.waitForTimeout(200); await here(); await cont(); // goals: nothing is picked at the start since 2026-12-27; two picked shows the "Main goal" line
       await here(); await p.getByRole('button', { name: /Joints and balance/ }).tap(); await cont();
       await here(); await skip();
       await here(); await p.getByRole('button', { name: /Knees/ }).tap(); await cont();
