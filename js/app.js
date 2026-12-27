@@ -12,7 +12,6 @@ import { Home } from './screens/home.js';
 import { onDemandScreen, whenIdle } from './ondemand.js';
 import { ErrorBoundary } from './errors.js';
 import './account.js';
-import './monoemoji.js';
 import { ConflictWatcher } from './screens/accountui.js';
 
 // Nutrition (the food and recipe lists) is fetched the first time it is opened, and quietly when the phone is idle.

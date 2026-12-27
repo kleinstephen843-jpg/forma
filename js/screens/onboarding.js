@@ -92,9 +92,9 @@ export function Onboarding() {
   const [f, setF] = useState({
     name: '', sex: 'female', age: '', units: 'imperial',
     ft: '', inch: '', cm: '', weight: '',
-    experience: 'beginner', goal: 'health', activity: 'light',
+    experience: 'beginner', goals: [], activity: 'light',
     equipment: ['none'], workoutDays: [1, 3, 5], diet: ['No preference'],
-    focus: '', trouble: [], minutes: 30, feeling: '',
+    focuses: [], trouble: [], minutes: 30, feeling: '',
   });
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
   const toggle = (k, v, single = null) => setF((s) => {
@@ -104,13 +104,17 @@ export function Onboarding() {
     return { ...s, [k]: arr };
   });
 
+  // Several goals and focuses can be picked; the first one picked leads (calorie target, plan shape).
+  const pick = (k, v) => setF((s) => ({ ...s, [k]: s[k].includes(v) ? s[k].filter((x) => x !== v) : [...s[k], v] }));
+  f.goal = f.goals[0] || '';
+  f.focus = f.focuses[0] || '';
   const heightCm = f.units === 'metric' ? Number(f.cm) : (Number(f.ft) * 12 + Number(f.inch || 0)) * CM_PER_IN;
   const weightKg = f.units === 'metric' ? Number(f.weight) : lbToKg(Number(f.weight));
   const profile = {
     name: cleanText(f.name, 40), sex: f.sex, age: Number(f.age), heightCm, weightKg, units: f.units,
-    experience: f.experience, goal: f.goal, activity: f.activity,
+    experience: f.experience, goal: f.goal || 'health', goals: f.goals.length ? [...f.goals] : ['health'], activity: f.activity,
     equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet,
-    focus: f.focus || undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined,
+    focus: f.focus || undefined, focuses: f.focuses.length ? [...f.focuses] : undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined,
   };
   const profileNow = profile;
   const t = suggestTargets(profile);
@@ -151,14 +155,14 @@ export function Onboarding() {
           placeholder=${f.units === 'metric' ? '68' : '150'} unit=${f.units === 'metric' ? 'kg' : 'lb'} ariaLabel="Weight" /></label>`,
     },
     {
-      key: 'goal', valid: !!f.goal, title: 'What’s your main goal?', sub: 'Pick what matters most right now — you can change it later.',
-      render: () => GOALS.map((g) => html`<button class=${'option' + (f.goal === g.id ? ' on' : '')} onClick=${() => set('goal', g.id)}>
-        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+      key: 'goal', valid: f.goals.length > 0, title: 'What are your goals?', sub: 'Pick all that fit. The first one you pick sets your calorie target. You can change it later.',
+      render: () => GOALS.map((g) => html`<button class=${'option' + (f.goals.includes(g.id) ? ' on' : '')} aria-pressed=${f.goals.includes(g.id) ? 'true' : 'false'} onClick=${() => pick('goals', g.id)}>
+        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}${f.goals.length > 1 && f.goals[0] === g.id ? ' · Main goal' : ''}</span></span>
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
     {
-      key: 'focus', valid: true, skip: true, title: 'What do you want most?', sub: 'Pick one. We’ll shape your plan around it.',
-      render: () => FOCUS.map((g) => html`<button class=${'option' + (f.focus === g.id ? ' on' : '')} onClick=${() => set('focus', g.id)}>
+      key: 'focus', valid: true, skip: true, title: 'What do you want most?', sub: 'Pick as many as you like. We’ll shape your plan around them.',
+      render: () => FOCUS.map((g) => html`<button class=${'option' + (f.focuses.includes(g.id) ? ' on' : '')} aria-pressed=${f.focuses.includes(g.id) ? 'true' : 'false'} onClick=${() => pick('focuses', g.id)}>
         <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
@@ -229,7 +233,7 @@ export function Onboarding() {
     },
     {
       key: 'plan', valid: true, title: `Your plan is ready, ${f.name.trim() || 'friend'}`,
-      sub: `A gentle 4-week start${f.focus ? ': ' + (FOCUS.find((x) => x.id === f.focus) || {}).label.toLowerCase() : ''}.`,
+      sub: `A gentle 4-week start${f.focuses.length ? ': ' + f.focuses.map((id) => ((FOCUS.find((x) => x.id === id) || {}).label || '').toLowerCase()).filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' and ') : ''}.`,
       render: () => {
         const prog = buildProgram(profile);
         const w1 = prog.weeks[0];

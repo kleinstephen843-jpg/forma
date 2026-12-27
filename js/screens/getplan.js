@@ -13,12 +13,13 @@ const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
 export function PlanSheet({ onClose }) {
   const p0 = store.get().profile || {};
   const [step, setStep] = useState(0);
-  const [f, setF] = useState({ focus: p0.focus || '', trouble: p0.trouble || [], minutes: p0.minutes || 30 });
+  const [f, setF] = useState({ focuses: p0.focuses || (p0.focus ? [p0.focus] : []), trouble: p0.trouble || [], minutes: p0.minutes || 30 });
+  const toggleF = (id) => setF((s) => ({ ...s, focuses: s.focuses.includes(id) ? s.focuses.filter((x) => x !== id) : [...s.focuses, id] }));
   const toggleT = (id) => setF((s) => {
     if (id === 'none') return { ...s, trouble: [] };
     return { ...s, trouble: s.trouble.includes(id) ? s.trouble.filter((x) => x !== id) : [...s.trouble, id] };
   });
-  const profile = { ...p0, focus: f.focus || undefined, trouble: f.trouble, minutes: f.minutes };
+  const profile = { ...p0, focus: f.focuses[0] || undefined, focuses: f.focuses.length ? [...f.focuses] : undefined, trouble: f.trouble, minutes: f.minutes };
   const prog = step === 3 ? buildProgram(profile) : null;
   const days = [...(p0.workoutDays || [])].sort();
   // Her workout days usually already point at her current routine, so by default the plan takes
@@ -29,7 +30,7 @@ export function PlanSheet({ onClose }) {
   function add() {
     const program = buildProgram(profile);
     store.update((s) => {
-      s.profile = { ...s.profile, focus: profile.focus, trouble: profile.trouble, minutes: profile.minutes };
+      s.profile = { ...s.profile, focus: profile.focus, focuses: profile.focuses, trouble: profile.trouble, minutes: profile.minutes };
       s.plan = { ...program, startedAt: Date.now() };
       const mk = planRoutines(s, program.weeks[0].workouts, uid);
       // Put the plan on her workout days (or, if she said no, only on days with nothing scheduled).
@@ -50,8 +51,8 @@ export function PlanSheet({ onClose }) {
     <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`;
 
   return html`<${Sheet} title="Your 4-week plan" onClose=${onClose}>
-    ${step === 0 && html`<h3>What do you want most?</h3><p class="small" style="margin:4px 0 12px">Pick one. We’ll shape your plan around it.</p>
-      ${FOCUS.map((g) => opt(f.focus === g.id, () => setF({ ...f, focus: g.id }), g.emoji, g.label, g.sub))}`}
+    ${step === 0 && html`<h3>What do you want most?</h3><p class="small" style="margin:4px 0 12px">Pick as many as you like. We’ll shape your plan around them.</p>
+      ${FOCUS.map((g) => opt(f.focuses.includes(g.id), () => toggleF(g.id), g.emoji, g.label, g.sub))}`}
     ${step === 1 && html`<h3>Anything we should go easy on?</h3><p class="small" style="margin:4px 0 12px">Choose any that bother you. We’ll lean on gentler moves.</p>
       <div class="grid2 fit2">${TROUBLE.map((g) => html`<button class=${'option' + ((g.id === 'none' ? !f.trouble.length : f.trouble.includes(g.id)) ? ' on' : '')}
         style="flex-direction:column;align-items:flex-start;margin:0" onClick=${() => toggleT(g.id)}>

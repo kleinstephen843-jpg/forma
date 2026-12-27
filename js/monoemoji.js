@@ -1,55 +1,50 @@
 // Owner rule (2026-12-27): Kindstart uses ONLY black, grey, white, gold and orange.
-// Emoji are colour pictures drawn by the phone, so every emoji on screen is wrapped in <span class="emo">,
-// which css/app.css shows in grey. Text, form fields and drawings are left alone.
+// Emoji are colour pictures drawn by the phone, so js/lib.js puts every emoji the screens render inside
+// <span class="emo">, which css/app.css shows in grey. This happens while the screen is built (in the
+// virtual DOM), so Preact keeps control of the page and nothing is duplicated on re-render.
 const EMOJI = /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\uFE0F|\u20E3|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
-const SKIP = 'script,style,textarea,input,select,option,svg,canvas,[contenteditable],.emo';
+const SKIP = new Set(['textarea', 'option', 'title', 'style', 'script', 'text', 'tspan', 'svg']);
+const DONE = Symbol('emo');
 
-/** Split one text node so each emoji sits in its own grey span. Returns true when it changed something. */
-export function wrapText(node) {
-  const text = node.nodeValue;
-  if (!text) return false;
+export function hasEmoji(s) { EMOJI.lastIndex = 0; return typeof s === 'string' && EMOJI.test(s); }
+
+/** "Lose 🍃 weight" → ["Lose ", <span class="emo">🍃</span>, " weight"] (built with the given h). */
+export function splitEmoji(s, h) {
+  const out = []; let last = 0, m;
   EMOJI.lastIndex = 0;
-  if (!EMOJI.test(text)) return false;
-  const parent = node.parentElement;
-  if (!parent || parent.closest(SKIP)) return false;
-  EMOJI.lastIndex = 0;
-  const frag = document.createDocumentFragment();
-  let last = 0, m;
-  while ((m = EMOJI.exec(text))) {
-    if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
-    const s = document.createElement('span');
-    s.className = 'emo';
-    s.textContent = m[0];
-    frag.appendChild(s);
+  while ((m = EMOJI.exec(s))) {
+    if (m.index > last) out.push(s.slice(last, m.index));
+    out.push(h('span', { class: 'emo' }, m[0]));
     last = m.index + m[0].length;
   }
-  if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
-  parent.replaceChild(frag, node);
-  return true;
+  if (last < s.length) out.push(s.slice(last));
+  return out;
 }
 
-export function wrapAll(root) {
-  if (!root) return;
-  if (root.nodeType === 3) { wrapText(root); return; }
-  if (root.nodeType !== 1 || (root.closest && root.closest(SKIP))) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
-  nodes.forEach(wrapText);
-}
-
-export function installMonoEmoji(doc = typeof document !== 'undefined' ? document : null) {
-  if (!doc || !doc.body || typeof MutationObserver === 'undefined') return;
-  wrapAll(doc.body);
-  new MutationObserver((records) => {
-    for (const r of records) {
-      if (r.type === 'characterData') wrapText(r.target);
-      else r.addedNodes.forEach(wrapAll);
+function fixChildren(children, h) {
+  if (typeof children === 'string') return hasEmoji(children) ? splitEmoji(children, h) : children;
+  if (Array.isArray(children)) {
+    let changed = false;
+    const out = [];
+    for (const c of children) {
+      if (typeof c === 'string' && hasEmoji(c)) { out.push(...splitEmoji(c, h)); changed = true; }
+      else { const f = fixTree(c, h); if (f !== c) changed = true; out.push(f); }
     }
-  }).observe(doc.body, { childList: true, subtree: true, characterData: true });
+    return changed ? out : children;
+  }
+  return fixTree(children, h);
 }
 
-if (typeof document !== 'undefined') {
-  if (document.body) installMonoEmoji();
-  else document.addEventListener('DOMContentLoaded', () => installMonoEmoji(), { once: true });
+/** Walk a vnode tree once and wrap emoji in string children. Vnodes already walked are skipped. */
+export function fixTree(node, h) {
+  if (!node || typeof node !== 'object') return node;
+  if (Array.isArray(node)) return fixChildren(node, h);
+  if (node[DONE] || !node.props) return node;
+  try { node[DONE] = true; } catch (e) { return node; }
+  if (typeof node.type === 'string' && SKIP.has(node.type)) return node;
+  if ('children' in node.props) {
+    const c = fixChildren(node.props.children, h);
+    if (c !== node.props.children) node.props.children = c;
+  }
+  return node;
 }
