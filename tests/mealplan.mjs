@@ -78,7 +78,7 @@ for (const [dark, zoom] of [[false, 1], [true, 1], [false, 1.6]]) {
   ok(await p.locator('[data-day="mon"] [data-planned]').count() === 2 && await p.locator('#recipe-view').count() === 0, 'Back to this week returns to the plan, nothing lost');
   await p.locator('#plan-list-open').tap(); await p.waitForTimeout(300);
   const rows = await p.locator('#plan-list li').allInnerTexts();
-  ok(rows.length >= 12 && rows.some((r) => /Cooked ground turkey/.test(r) && /6 oz/.test(r) && /in 2 meals/.test(r)), 'the shopping list adds the two turkey meals together: ' + rows.length);
+  ok(rows.length >= 12 && rows.some((r) => /Cooked ground turkey/.test(r) && /6 oz/.test(r) && /in\s2\smeals/.test(r)), 'the shopping list adds the two turkey meals together: ' + rows.length);
   ok(/Rice, pasta and other grains are listed cooked too/.test(await p.locator('.sheet').last().innerText()), 'the list says grains are listed cooked (W38)');
   ok(await p.locator('#plan-share').count() === 0, 'no Share button when the phone cannot share');
   await p.locator('#plan-copy').tap(); await p.waitForTimeout(200);

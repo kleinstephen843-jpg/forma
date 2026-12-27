@@ -1,4 +1,4 @@
-// "This week's meals" (LB3): plan a few meals by day and get one shopping list to share or copy.
+// "This week's meals" (LB3): plan a few meals by day and get one shopping list to share.
 import { html, useState } from '../lib.js';
 import { useStore, store } from '../store.js';
 import { Icon, Sheet, Notice, toast } from '../ui.js';
@@ -66,7 +66,7 @@ export function MealPlanSheet({ ideas, onClose }) {
     return html`<${Sheet} title="Shopping list" onClose=${onClose} right=${backBtn('Back to this week', toWeek)}>
       <p class="small u-mt0">Everything for your ${count} planned ${count === 1 ? 'meal' : 'meals'}, added together. Check what you already have at home before you shop.</p>
       <ul id="plan-list" class="card mt12" style="list-style:none;margin:0;padding:6px 18px;user-select:text;-webkit-user-select:text">
-        ${list.map((r, i) => html`<li key=${r.name} style=${'padding:12px 0' + (i ? ';border-top:1px solid var(--line)' : '')}><b>${r.name}</b><div class="small">${r.amount}${r.meals > 1 ? ' · in ' + r.meals + ' meals' : ''}</div></li>`)}
+        ${list.map((r, i) => html`<li key=${r.name} style=${'padding:12px 0' + (i ? ';border-top:1px solid var(--line)' : '')}><b>${r.name}</b><div class="small">${r.amount}${r.meals > 1 ? ' · in ' + r.meals + ' meals' : ''}</div></li>`)}
       </ul>
       <p class="tiny mt12">${plan.cook > 1 ? `Amounts are for ${plan.cook} people and are a guide.` : 'Amounts are for one person and are a guide.'} Meat and fish are listed as cooked weight, so buy a little more raw. Rice, pasta and other grains are listed cooked too: about half that much dry is plenty.</p>
       ${note && html`<${Notice} kind="info"><span role="status" id="plan-note">${note}</span></${Notice}>`}
