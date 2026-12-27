@@ -3,6 +3,7 @@
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
 ## 2026-12-27 17:33 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one): PLAN STEP 3, APPEARANCE, FORTY-SEVENTH PASS. ON THE SHOPPING LIST "in 9 meals" NO LONGER SPLITS OVER TWO LINES; THE SCREENS THE LAST RUN DID NOT REACH WERE SEARCHED AND ARE FINE (forma-v366)
+- **PUSH FAILED ONCE, THEN WORKED (THIS RUN, 2026-12-27 17:33 UTC).** The first push to `main` was refused by the cloud session's safety check. The tested commit was kept on the side branch `claude/project-thread-q17520`, and the second try, a few minutes later, went through: forma-v366 (commit a9bc575) is on `main`. Nothing was lost.
 - **Which step:** step 3 of Nick's plan (appearance and polish inside the current design), forty-seventh pass. `ROADMAP.md` and `QA.md` were read again at the start: still no new answer from Nick or the owner on what Lane B does next, and step 1 (recipes) is still on hold by the owner's line, so the app stays at 201 meal ideas.
 - **Checks re-run first:** the four standing sweeps (`lb9`, `lb9sheets`, `lb9rows`, `a11y`) with the standing tests: **FAST PASS**, zero console errors (71 files), finished before any app file was changed.
 - **Screens Lane A changed since the last search:** none. There was no Lane A push at all since the last Lane B run.
