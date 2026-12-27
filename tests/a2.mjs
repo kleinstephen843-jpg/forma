@@ -181,7 +181,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   await p.getByPlaceholder('Your first name').fill('Linda'); await cont();
   await p.getByLabel('Age').fill('55'); await cont();
   await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('4'); await p.getByLabel('Weight').fill('160'); await cont();
-  await cont();                                              // goal
+  await p.getByRole('button', { name: /Feel healthier/ }).first().tap(); await cont();   // goal
   await p.getByRole('button', { name: /Stronger/ }).first().tap().catch(() => {}); await cont(); // what she wants most
   await p.getByRole('button', { name: /Skip this one/ }).tap();                                    // feeling
   await p.getByRole('button', { name: /Knees/ }).tap(); await cont();

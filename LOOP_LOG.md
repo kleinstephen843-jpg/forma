@@ -1,5 +1,12 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-27 23:30 UTC (improver, Phase 50) — E0.1 track field
+- E0.1 done: new `js/track.js` (`trackOf`, `suggestTrack`, `TRACKS`); `profile.track` = gentle | lockin | lift | prep, missing = gentle (old profiles, backups and merges carry it as plain profile data). Setup suggests it from goal / experience / feeling with no new screen; "You're all set" shows "Your track: X. Change" (Change cycles Gentle / Lock In / Lift; Prep is Profile only, never auto-picked); Skip setup = gentle. Profile has a "Track" row and sheet with the four options and one sentence each; switching changes nothing logged. sw v371, `track.js` in SHELL and preloaded in index.html.
+- Verified: `tests/e0_1.mjs` (mapping table of 12 cases, old-profile default, backup round trip, setup as lifter / lock-in / beginner, Profile switching keeps history) in Chromium and WebKit; fast check run.
+- Also fixed (pre-existing since the multi-select goals commit): `tests/smoke.mjs` and `tests/a2.mjs` did not pick a goal in setup, so Continue stayed disabled; both now pick "Feel healthier" and pass (a2 and smoke also pass in WebKit).
+- OWNER ITEM: `tests/size.mjs` was already failing before this run (shell 894 KB vs 886 KB budget, JS 774 vs 770 KB, first-visit 304 KB vs 304 KB) after the owner-side setup commits; `track.js` adds about 3 KB. I did not change the budgets. Decide whether to raise them or trim.
+- Not done this run: E0.2 to E0.6 (next run). No worker change.
+
 ## Run — 2026-12-27 00:29 UTC (improver, quiet mode) — LL3 daily full suite
 - Ran all 12 slices (`run-all.sh N/12`), no app code changed (sw stays v365): 11 slices ALL PASS; slice 7 had `tests/persona23.mjs` fail under load, it passes alone in Chromium (known load flake, not fixed). No open Lane A QA rows. No worker change. Owner items: none.
 

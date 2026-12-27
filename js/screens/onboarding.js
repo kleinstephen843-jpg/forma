@@ -12,6 +12,7 @@ import { onDemandScreen } from '../ondemand.js';
 import { PURCHASES_OPEN } from '../config.js';
 const PlanOffer = onDemandScreen(() => import('./premiumui.js'), (m) => m.PlanOffer, '');
 import { nav } from '../nav.js';
+import { TRACKS, suggestTrack, trackLabel } from '../track.js';
 
 export const EQUIP_OPTIONS = [
   { id: 'none', label: 'Just my body', emoji: '🧘' },
@@ -94,7 +95,7 @@ export function Onboarding() {
     ft: '', inch: '', cm: '', weight: '',
     experience: 'beginner', goals: [], activity: 'light',
     equipment: ['none'], workoutDays: [1, 3, 5], diet: ['No preference'],
-    focuses: [], trouble: [], minutes: 30, feelings: [],
+    focuses: [], trouble: [], minutes: 30, feelings: [], track: null,
   });
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
   const toggle = (k, v, single = null) => setF((s) => {
@@ -117,6 +118,7 @@ export function Onboarding() {
     equipment: f.equipment.length ? f.equipment : ['none'], workoutDays: [...f.workoutDays].sort(), diet: f.diet,
     focus: f.focus || undefined, focuses: f.focuses.length ? [...f.focuses] : undefined, trouble: f.trouble.filter((x) => x !== 'none'), minutes: Number(f.minutes) || 30, feeling: f.feeling || undefined, feelings: f.feelings.length ? [...f.feelings] : undefined,
   };
+  profile.track = f.track || suggestTrack(f);
   const profileNow = profile;
   const t = suggestTargets(profile);
 
@@ -230,6 +232,9 @@ export function Onboarding() {
         </div>
         <div class="card tint mt12"><div class="row"><span class="u-fs15">🗓️</span>
           <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${f.workoutDays.map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
+        <div class="card mt12" id="setup-track"><div class="row between"><div class="small">Your track: <b>${trackLabel(profile.track)}</b></div>
+          <button class="link" id="track-change" onClick=${() => set('track', TRACKS[(TRACKS.findIndex((x) => x.id === profile.track) + 1) % 3].id)}>Change</button></div>
+          <div class="tiny u-mt4">${(TRACKS.find((x) => x.id === profile.track) || TRACKS[0]).sub}</div></div>
         <p class="tiny mt16">Targets use the Mifflin-St Jeor formula and your activity level. They’re a starting point, not medical advice — check with your doctor if you have health conditions.</p>`,
     },
     {
@@ -267,7 +272,7 @@ export function Onboarding() {
     const hcm = (5 * 12 + 4) * CM_PER_IN, wkg = lbToKg(150);
     const pr = {
       name: d.name, sex: d.sex, age: 55, heightCm: hcm, weightKg: wkg, units: 'imperial',
-      experience: 'beginner', goal: 'health', activity: 'light', equipment: ['none'], workoutDays: [1, 3, 5],
+      experience: 'beginner', track: 'gentle', goal: 'health', activity: 'light', equipment: ['none'], workoutDays: [1, 3, 5],
       diet: ['No preference'], trouble: [], minutes: 20, focus: 'stronger',
     };
     finish(pr);

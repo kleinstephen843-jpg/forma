@@ -10,6 +10,7 @@ import { nav } from '../nav.js';
 import { storedCounts } from '../calc.js';
 import { buildBackup, parseBackup, photoSizeMB } from '../backup.js';
 import { allPhotos, putPhoto } from '../photos.js';
+import { TRACKS, trackOf, trackLabel } from '../track.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import { clampNum, cleanText } from '../clean.js';
 import {
@@ -100,6 +101,7 @@ export function Profile({ params = {} }) {
       <div class="list-item"><span class="grow small">Equipment</span><span class="small" style="color:var(--ink-2);text-align:right">${(p.equipment || []).map((e) => EQUIP_OPTIONS.find((o) => o.id === e)?.label).join(', ')}</span></div>
       <div class="list-item"><span class="grow small">Workout days</span><span class="u-ink2 small">${(p.workoutDays || []).map((d) => DOW[d]).join(', ')}</span></div>
       <div class="list-item"><span class="grow small">Eating style</span><span class="small" style="color:var(--ink-2);text-align:right">${[].concat(p.diet || []).join(', ')}</span></div>
+      <button class="list-item" id="track-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('track')}><span class="grow small">Track</span><span class="u-ink2 small">${trackLabel(trackOf(p))}</span></button>
       <div class="list-item"><span class="grow small">Experience</span><span class="u-ink2 small">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
     </div>
 
@@ -115,6 +117,11 @@ export function Profile({ params = {} }) {
     ${sheet === 'units' && html`<${Sheet} title="Units" onClose=${() => setSheet(null)}>
       <${Seg} value=${p.units} onChange=${(v) => store.update((st) => { st.profile.units = v; })} options=${[{ id: 'imperial', label: 'lb / ft / in' }, { id: 'metric', label: 'kg / cm' }]} />
       <p class="tiny mt12">Your data is stored precisely, so switching back and forth loses nothing.</p>
+      <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
+    ${sheet === 'track' && html`<${Sheet} title="Your track" onClose=${() => setSheet(null)}>
+      ${TRACKS.map((t) => html`<button class=${'option' + (trackOf(p) === t.id ? ' on' : '')} aria-pressed=${trackOf(p) === t.id ? 'true' : 'false'} data-track=${t.id} onClick=${() => store.update((st) => { st.profile.track = t.id; })}>
+        <span class="col"><b>${t.label}</b><span class="small">${t.sub}</span></span><span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`)}
+      <p class="tiny mt12">Switching never changes anything you have logged.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
     ${sheet === 'theme' && html`<${Sheet} title="Appearance" onClose=${() => setSheet(null)}>
       <${Seg} value=${theme} onChange=${setTheme} options=${[{ id: 'auto', label: 'Match my phone' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }]} />

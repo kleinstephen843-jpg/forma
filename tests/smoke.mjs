@@ -43,7 +43,7 @@ async function main() {
   await page.getByLabel('Inches').fill('5');
   await page.getByLabel('Weight').fill('150');
   await cont();
-  await cont(); // goal
+  await page.getByRole('button', { name: /Feel healthier/ }).first().click(); await cont(); // goal (a pick is required since goals became multi-select)
   await page.getByText('What do you want most?').waitFor();
   await page.getByRole('button', { name: /Joints and balance/ }).click();
   await shot('quiz-focus');
