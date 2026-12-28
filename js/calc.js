@@ -114,7 +114,7 @@ export function currentTargets(state) {
 export function latestProfile(state) {
   const p = state.profile;
   if (!p) return null;
-  const w = [...state.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
+  const w = [...(state.weights || [])].sort((a, b) => a.date.localeCompare(b.date)).pop();
   return w ? { ...p, weightKg: w.kg } : p;
 }
 
