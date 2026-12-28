@@ -1,6 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
 
+## Run — 2026-12-28 20:45 UTC (improver, Phase 50) — E2.1 the 10-minute "bad day" workout
+- E2.1 done: Home's workout cards (scheduled and 4-week plan) get "Short on time? Do the 10-minute version"; the player shows the same link before the first set. The short version is the first 2-3 moves at no more than 2 sets (`shortMoves`/`shortRoutine` in `js/progression.js`; a superset flag survives only when both partners are kept), no warm-up. It keeps the plan index, so finishing counts for the plan, streak and weeks in a row; history saves `short: true` and the lists say "(short)". Gentle's 5-minute rest-day stretch is untouched.
+- Verified: `tests/e2_1.mjs` (cut-down maths, Home button, player note, full finish through the screen, history mark) plus fast batch with e1_4, e1_5, e0_2 in Chromium; WebKit pass for e2_1 (installed WebKit to /tmp/pwb). sw v387. `tests/size.mjs` JS budget 870 -> 880 KB.
+- Owner items: none. Next run: E2.2.
+
 ## Run — 2026-12-28 18:45 UTC (improver, Phase 50) — E1.7 plate calculator and estimated 1RM
 - E1.7 done: new `js/lifts.js` (`plateLoad`, `epley`, `e1rmHistory`). On the Lift track, barbell moves in the player get a "Plates" button: a sheet shows what goes on each side for the active set's weight (bar 45/35 lb or 20/15 kg, saved as `settings.barWeight`; plates 45/35/25/10/5/2.5 lb or 25/20/15/10/5/2.5/1.25 kg; says so if the plates cannot make it exactly or it is lighter than the bar). Progress personal bests get an "Estimated 1-rep max" link on Lift: per-session Epley estimate from sets of 1 to 10 reps, best one marked "Personal best". Gentle and Lock In unchanged.
 - Verified: `tests/e1_7.mjs` (plate maths lb and kg, Epley, history, player and Progress flows, Gentle shows nothing) plus the fast batch with e1_4 and e1_6 in Chromium; WebKit pass for e1_7 and e1_4. sw v385.

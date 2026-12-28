@@ -96,3 +96,14 @@ export function dropSet(last, units = 'imperial') {
   const shown = Math.max(step, Math.round(((imp ? w * 2.2046226 : w) * 0.8) / step) * step);
   return { reps: last.reps, weight: imp ? shown / 2.2046226 : shown, done: false, drop: true };
 }
+
+/** E2.1: the "bad day" cut-down. The first 2-3 moves at no more than 2 sets each (about 10-15 minutes). Supersets are kept only when both partners are kept. */
+export function shortMoves(moves) {
+  const keep = moves.slice(0, moves.length > 3 ? 3 : Math.max(1, Math.min(moves.length, 2)));
+  return keep.map((m, i) => {
+    const o = { ...m, sets: Math.max(1, Math.min(2, m.sets | 0 || 1)) };
+    if (o.ss && i === keep.length - 1) delete o.ss;
+    return o;
+  });
+}
+export function shortRoutine(routine) { return { ...routine, exercises: shortMoves(routine.exercises || []) }; }

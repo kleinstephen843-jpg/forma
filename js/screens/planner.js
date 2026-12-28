@@ -67,7 +67,7 @@ export function Planner({ date: initial, highlight = [] }) {
       <div class="eyebrow">${sel === today ? 'Today' : fmtDate(sel)}</div>
       ${selDone.map((h) => html`<button class="u-wl list-item" onClick=${() => setHist(h)}>
         <span class="thumb"><${Icon} name="check" stroke=${2.5} /></span>
-        <div class="grow"><b>${h.name}</b><div class="tiny">Completed · ${fmtDuration(h.durationSec).replace(' ',' ')} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div></div><${Icon} name="right" size=${18} /></button>`)}
+        <div class="grow"><b>${h.name}</b><div class="tiny">Completed${h.short ? ' (short)' : ''} · ${fmtDuration(h.durationSec).replace(' ',' ')} · ${h.totalSets ?? (h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div></div><${Icon} name="right" size=${18} /></button>`)}
       ${activitiesOn(s, sel).map((a) => html`<button class="u-wl list-item act-row" onClick=${() => setActEdit(a.id)}>
         <span class="u-fs125 thumb peach">${typeOf(a.type).emoji}</span>
         <div class="grow"><b>${typeOf(a.type).label}</b><div class="tiny">${a.minutes} min${a.felt ? ' · ' + ({ easy: 'felt easy', good: 'felt just right', tough: 'felt tough' })[a.felt] : ''}</div></div><${Icon} name="right" size=${18} /></button>`)}
@@ -110,7 +110,7 @@ export function Planner({ date: initial, highlight = [] }) {
             <div class="grow"><b>${typeOf(it.a.type).label}</b><div class="tiny">${fmtDate(it.a.date)} · ${it.a.minutes} min</div></div><${Icon} name="right" size=${18} /></button>`
         : html`<button class="u-wl list-item" onClick=${() => setHist(it.h)}>
             <span class="thumb"><${Icon} name="dumbbell" size=${20} /></span>
-            <div class="grow"><b>${it.h.name}</b><div class="tiny">${fmtDate(it.h.date)} · ${fmtDuration(it.h.durationSec).replace(' ',' ')} · ${it.h.totalSets ?? (it.h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div>${it.h.note && html`<div class="tiny" style="font-style:italic">“${it.h.note}”</div>`}</div>
+            <div class="grow"><b>${it.h.name}</b><div class="tiny">${fmtDate(it.h.date)}${it.h.short ? ' · Short' : ''} · ${fmtDuration(it.h.durationSec).replace(' ',' ')} · ${it.h.totalSets ?? (it.h.exercises || []).reduce((n, e) => n + (e.sets || []).filter((x) => x.done).length, 0)} sets</div>${it.h.note && html`<div class="tiny" style="font-style:italic">“${it.h.note}”</div>`}</div>
             ${it.h.prs?.length > 0 && html`<span class="tag gold">🏆 ${it.h.prs.length}</span>`}</button>`)}
     </div>
 

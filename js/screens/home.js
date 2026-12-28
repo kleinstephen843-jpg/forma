@@ -185,6 +185,7 @@ export function Home() {
         <span style="font-size:2.125rem">🗓️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
       <button class="btn white block tc mt16" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
+            <button class="btn ghost block mt8 short-btn" style="color:#FFFFFF" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx, short: true })}>Short on time? Do the 10-minute version</button>
     </div>`}
     ${step?.finished && html`<div class="card tint mt16"><div class="row"><span class="u-fs1875">🌟</span>
       <div class="grow"><h3 aria-level="2">You finished ${(s.plan?.name || 'your 4-week plan').split(/(4-week)/).map((x, i) => i % 2 ? html`<span class="u-nw">${x}</span>` : x)}!</h3><div class="small">Wonderful work. Ready for more? Make a fresh 4-week plan, or keep going with your own workouts in Workouts.</div></div></div>
@@ -239,6 +240,7 @@ export function Home() {
             <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255, 255, 255, .16);color:#FFFFFF">${byId[x.exId]?.name}</span>`)}
               ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255, 255, 255, .16);color:#FFFFFF">+${routine.exercises.length - 4}</span>`}</div>
             <button class="btn white block mt16" onClick=${() => startWorkout(routine)}><${Icon} name="play" size=${18} fill="currentColor" /> Start workout</button>
+            <button class="btn ghost block mt8 short-btn" style="color:#FFFFFF" onClick=${() => startWorkout(routine, { short: true })}>Short on time? Do the 10-minute version</button>
           </div>`
         : html`<div class="card"><div class="row"><span class="u-fs1875">🌿</span>
             <div class="grow"><h3>Rest day</h3><div class="small" id="rest-note">${step && !step.finished && !doneToday.length ? 'Today is a rest day. Your next workout is at the top of this page for when you feel ready. A walk or stretch is always a good idea.' : 'Nothing scheduled. A walk or stretch is always a good idea.'}</div></div></div>

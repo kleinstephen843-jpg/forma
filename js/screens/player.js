@@ -7,7 +7,7 @@ import { ExerciseDemo, hasDemo } from '../demos.js';
 import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
-import { suggestNext, warmupSets, afterSet, dropSet } from '../progression.js';
+import { suggestNext, warmupSets, afterSet, dropSet, shortMoves, shortRoutine } from '../progression.js';
 import { cleanNote, lastNoteFor, NOTE_MAX } from '../notes.js';
 import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
@@ -33,6 +33,7 @@ export function stretchPlan(exIds, track = 'gentle') {
 export const WARM_SEC = 45, COOL_SEC = 40;
 
 export function startWorkout(routine, meta = {}) {
+  if (meta.short) routine = shortRoutine(routine); // E2.1
   const s = store.get();
   const last = {};
   for (const h of s.history) for (const e of h.exercises) {
@@ -44,7 +45,7 @@ export function startWorkout(routine, meta = {}) {
   store.update((st) => {
     st.active = {
       ...(plan ? { stage: 'warmup', si: 0, warm: plan.warm, cool: plan.cool, track: trackOf(s.profile) } : {}),
-      id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), ...(typeof meta.planIdx === 'number' ? { planIdx: meta.planIdx } : {}), idx: 0, restUntil: null, restTotal: 0,
+      id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), ...(meta.short ? { short: true } : {}), ...(typeof meta.planIdx === 'number' ? { planIdx: meta.planIdx } : {}), idx: 0, restUntil: null, restTotal: 0,
       exercises: routine.exercises.filter((x) => byId[x.exId]).map((x) => ({
         exId: x.exId, name: byId[x.exId].name, rest: x.rest, unit: byId[x.exId].unit, ...(x.ss ? { ss: true } : {}),
         sets: Array.from({ length: x.sets }, () => ({ reps: x.reps, weight: last[x.exId] ?? '', done: false })),
@@ -127,6 +128,8 @@ export function Player() {
       <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="btn sm" style="min-height:48px" onClick=${() => setOldOk(true)}>Keep going</button><button class="btn secondary sm" style="min-height:48px" onClick=${() => setAsk(true)}>Save or discard</button></div></div></div>`}
     ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div class="u-f1">Go at your own pace. Stop if you feel sharp pain.
       <button class="link" style="display:block;min-height:48px" onClick=${() => store.update((st) => { st.settings.painTipSeen = true; })}>Got it</button></div></div>`}
+    ${!a.short && doneSets === 0 && a.exercises.length > 1 && html`<button id="make-short" class="link u-mh48" onClick=${() => store.update((st) => { const x = st.active; const m = shortMoves(x.exercises.map((e) => ({ ...e, sets: e.sets.length }))); const old = x.exercises; x.exercises = m.map((e, i) => { const o = { ...old[i], sets: old[i].sets.slice(0, e.sets) }; if (!e.ss) delete o.ss; return o; }); x.idx = 0; x.short = true; })}>Short on time? Switch to the 10-minute version</button>`}
+    ${a.short && html`<div class="tiny mt8" id="short-note">10-minute version. It counts as today's workout.</div>`}
     <div class="progress-dots mt16">${a.exercises.map((e, i) => html`<i class=${e.sets.every((x) => x.done) ? 'done' : i === a.idx ? 'cur' : ''}></i>`)}</div>
     ${(() => { const ln = lastNoteFor(s.history, a.routineId, a.name); return ln && html`<div class="u-ink2 small mt8" id="last-note">Last time you wrote: “${ln.text}”</div>`; })()}
     <div class="tiny mt8">Exercise ${a.idx + 1} of ${a.exercises.length} · ${doneSets} of ${totalSets} sets done</div>
@@ -397,7 +400,7 @@ function Summary({ a, units }) {
       if (st.history.some((h) => h.id === a.id)) { st.active = null; return; } // a second quick tap must not save it twice
       st.history.push({
         id: a.id, routineId: a.routineId, name: a.name, date: ymd(new Date(a.startedAt)),
-        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}), ...(cleanNote(note) ? { note: cleanNote(note) } : {}), ...(typeof a.planIdx === 'number' ? { planIdx: a.planIdx } : {}),
+        startedAt: a.startedAt, endedAt: a.endedAt, durationSec: duration, totalSets, volume, exercises, ...(effort ? { effort } : {}), ...(cleanNote(note) ? { note: cleanNote(note) } : {}), ...(typeof a.planIdx === 'number' ? { planIdx: a.planIdx } : {}), ...(a.short ? { short: true } : {}),
         prs: prs.map((p) => ({ exId: p.exId, name: p.name, weight: p.weight, reps: p.reps })),
       });
       st.active = null;
