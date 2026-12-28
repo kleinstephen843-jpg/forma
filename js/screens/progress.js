@@ -24,7 +24,8 @@ import { StepsWeek } from './healthui.js';
 import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { trackOf } from '../track.js';
-import { e1rmHistory } from '../lifts.js';
+import { e1rmHistory, weeklyHardSets, SET_TARGET } from '../lifts.js';
+import { GROUPS, byId as exById } from '../data/exercises.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
 // Saved data is a new object after each change.
@@ -152,6 +153,8 @@ export function Progress({ params = {} }) {
       <div><div class="tiny">Average on logged days</div><b class="u-fs125">${avgProt || '—'}</b><span class="small"> / ${t.protein} g</span></div>
       <div class="mt12">${logged.length ? html`<${BarChart} unit=" g" bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>
     </div>
+
+    ${trackOf(s.profile) === 'lift' && html`<${TrainingWeek} history=${s.history} />`}
 
     <!-- PRs -->
     <div class="section-title"><h2>Personal bests <${InfoTip} id="pr" /></h2></div>
@@ -414,4 +417,20 @@ function LiftHistorySheet({ exId, history, units, onClose }) {
       ${rows.slice().reverse().map((r) => html`<div class="list-item"><div class="grow"><b>${weightOut(r.kg, units)} ${wUnit(units)}</b><div class="tiny">${fmtDate(r.date)} · ${weightOut(r.weight, units)} ${wUnit(units)} × ${r.reps}</div></div>${r.best && html`<span class="pr-badge" data-best="1">Personal best</span>`}</div>`)}
     </div>
   </${Sheet}>`;
+}
+
+/** E1.8: hard sets per muscle group this week (Mon to today) against a 10 to 20 set target. */
+function TrainingWeek({ history }) {
+  const mon = startOfWeek(new Date());
+  const rows = weeklyHardSets(history, ymd(mon), ymd(), GROUPS, exById);
+  const word = { none: 'None yet', under: 'Under', on: 'On target', over: 'Over' };
+  return html`<div id="training-week">
+    <div class="section-title"><h2>This week’s training</h2><span class="small">hard sets</span></div>
+    <div class="card">
+      <p class="small" style="margin:0 0 8px">Finished sets this week for each muscle group. About ${SET_TARGET.low} to ${SET_TARGET.high} a week is a good range for most people.</p>
+      ${rows.map((r) => html`<div class="mt8" data-mg=${r.id} data-status=${r.status}><div class="row between"><b>${r.name}</b><span class="tiny">${r.sets} · ${word[r.status]}</span></div>
+        <div style="height:8px;background:var(--line);border-radius:4px;position:relative;overflow:hidden" role="img" aria-label=${`${r.name}: ${r.sets} hard sets, ${word[r.status]}`}>
+          <div style=${`height:100%;width:${Math.min(100, Math.round(r.sets / (SET_TARGET.high * 1.25) * 100))}%;background:${r.status === 'on' ? 'var(--gold)' : r.status === 'over' ? 'var(--peach)' : 'var(--muted)'}`}></div></div></div>`)}
+    </div>
+  </div>`;
 }

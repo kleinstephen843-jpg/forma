@@ -45,3 +45,33 @@ export function e1rmHistory(history, exId) {
   return rows;
 }
 export const kgToShown = (kg, units) => (units === 'metric' ? kg : kg * LB);
+
+/** E1.8: last session's finished sets for this lift, in order (weights in kg). Empty when there is none. `before` (a YYYY-MM-DD) skips today's own entry. */
+export function lastSets(history, exId, before) {
+  for (let i = (history || []).length - 1; i >= 0; i--) {
+    const h = history[i];
+    if (before && h.date && h.date >= before) continue;
+    const e = (h.exercises || []).find((x) => x.exId === exId);
+    const done = (e?.sets || []).filter((x) => x.done && +x.reps > 0);
+    if (done.length) return done.map((x) => ({ weight: +x.weight || 0, reps: Math.round(+x.reps) }));
+  }
+  return [];
+}
+
+export const SET_TARGET = { low: 10, high: 20 };
+/** Hard sets per muscle group between two dates (inclusive YYYY-MM-DD). `groups` is [{id,name,muscles}], `byId` maps exId to a move with `primary`.
+ *  A hard set is a finished set with reps, not marked 4+ reps in reserve. Each set counts once, for its first primary muscle's group. */
+export function weeklyHardSets(history, from, to, groups, byId) {
+  const of = {};
+  for (const g of groups) for (const m of g.muscles) of[m] = g.id;
+  const out = groups.map((g) => ({ id: g.id, name: g.name, sets: 0 }));
+  for (const h of history || []) {
+    const d = h.date; if (!d || d < from || d > to) continue;
+    for (const e of h.exercises || []) {
+      const gid = of[(byId[e.exId]?.primary || [])[0]]; if (!gid) continue;
+      const n = (e.sets || []).filter((s) => s.done && +s.reps > 0 && !(s.rir >= 4)).length;
+      out.find((x) => x.id === gid).sets += n;
+    }
+  }
+  return out.map((x) => ({ ...x, status: x.sets === 0 ? 'none' : x.sets < SET_TARGET.low ? 'under' : x.sets <= SET_TARGET.high ? 'on' : 'over' }));
+}

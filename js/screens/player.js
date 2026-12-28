@@ -13,7 +13,7 @@ import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
 import { chime, unlockAudio, keepAwake } from '../awake.js';
 import { trackOf } from '../track.js';
-import { plateLoad, DEFAULT_BAR, PLATES } from '../lifts.js';
+import { plateLoad, DEFAULT_BAR, PLATES, lastSets } from '../lifts.js';
 
 // Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
 const LOWER = new Set(['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']);
@@ -84,6 +84,7 @@ export function Player() {
 
   const ex = a.exercises[a.idx];
   const meta = byId[ex.exId];
+  const liftLast = trackOf(s.profile) === 'lift' ? lastSets(s.history, ex.exId, ymd()) : []; // E1.8: last session, set by set
   // Just my body + a move that needs no kit + never a weight entered for it: no empty "lb" column (a link brings it back).
   const bodyOnly = (s.profile?.equipment || ['none']).every((e) => e === 'none');
   const noKit = (meta?.equipment || []).every((e) => e === 'none' || e === 'mat');
@@ -182,7 +183,7 @@ export function Player() {
           value=${String(st.reps)}
           onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].reps = v === '' ? 0 : Math.round(v); })} />
         <button class=${'set-check' + (st.done ? ' on' : '')} aria-label=${st.done ? 'Mark set not done' : 'Complete set'} onClick=${() => toggleSet(i)}><${Icon} name="check" size=${22} stroke=${3} /></button>
-      </div>${effortOn && st.done && ex.unit !== 'sec' && html`<div class="row gap8 rir-row" role="group" aria-label=${`Set ${i + 1}: reps left in the tank`} style="flex-wrap:wrap;padding:2px 0 8px"><span class="tiny">Reps left</span>
+      </div>${liftLast[i] && html`<div class="tiny last-set" data-last=${i} style="padding:0 0 4px 4px;color:var(--muted)">Last: ${liftLast[i].weight ? `${weightOut(liftLast[i].weight, units)} ${wUnit(units)} × ` : ''}${liftLast[i].reps}${ex.unit === 'sec' ? ' sec' : ''}</div>`}${effortOn && st.done && ex.unit !== 'sec' && html`<div class="row gap8 rir-row" role="group" aria-label=${`Set ${i + 1}: reps left in the tank`} style="flex-wrap:wrap;padding:2px 0 8px"><span class="tiny">Reps left</span>
         ${[0, 1, 2, 3, 4].map((n) => html`<button class=${'chip' + (st.rir === n ? ' on' : '')} data-rir=${n} aria-pressed=${st.rir === n ? 'true' : 'false'} style="min-height:36px;min-width:36px" onClick=${() => upd((x) => { const t = x.exercises[x.idx].sets[i]; if (t.rir === n) delete t.rir; else t.rir = n; })}>${n === 4 ? '4+' : n}</button>`)}</div>`}`)}
       <div class="row between mt8 u-wrap" style="row-gap:0">
         <span class="row gap8 u-wrap" style="row-gap:0"><button class="link u-nw" onClick=${() => upd((x) => { const e = x.exercises[x.idx]; const l = e.sets[e.sets.length - 1]; const { drop: _d, ...rest } = l; e.sets.push({ ...rest, done: false }); })}>+ Add set</button>

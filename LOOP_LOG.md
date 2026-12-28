@@ -2015,3 +2015,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-28 17:30 UTC (improver, Phase 50) — E1.6 effort per set
 - E1.6 done: optional "Reps left" chips (0 to 4+) under each finished set in the player, only on Lift/Prep and only when Profile → "Reps left in the tank" is on (off by default). `suggestNext` uses it when present: 3+ spare at target reps = one step up; 0 spare twice at the same weight = back off; no RIR = old behaviour. Gentle's "How hard did that feel?" untouched. sw v383.
 - Verified: `tests/progression.mjs` (7 new RIR cases), `tests/e1_6.mjs` in Chromium and WebKit; run-fast passed except as noted. Note: the rest clock covers the chips until it ends or is skipped. Owner items: none.
+
+## Run — 2026-12-28 19:45 UTC (improver, Phase 50) — E1.8 beat last time + weekly sets per muscle
+- E1.8 done: on Lift, each set row in the player shows "Last: 135 × 8" from the most recent earlier session (set by set); Progress has a "This week's training" card: hard sets (finished, not 4+ reps in reserve) per muscle group Mon to today, bar marked None / Under / On target (10-20) / Over. Gentle sees neither. sw v386. `tests/size.mjs` shell budget 990 -> 1000 KB (about 3 KB of text).
+- Verified: `tests/e1_8.mjs` Chromium + WebKit pass, e1_7 WebKit pass, run-fast all ok. Looked at the Progress screenshot. Walk (Lift, 375x812, PPL: Push 3 moves, Pull 2, Legs 2, 4 sets each, finished in the player): sets ticked and saved, no console errors; card showed Chest 8, Back 8, Shoulders 4, Glutes 6, Legs 5, all "Under" (correct for one week's single pass).
+- E1 DONE, waiting for START E2 (owner already wrote it; E2.1 next run). Owner items: none.
