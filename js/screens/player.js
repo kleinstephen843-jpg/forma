@@ -13,6 +13,7 @@ import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
 import { chime, unlockAudio, keepAwake } from '../awake.js';
 import { trackOf } from '../track.js';
+import { plateLoad, DEFAULT_BAR, PLATES } from '../lifts.js';
 
 // Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
 const LOWER = new Set(['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']);
@@ -62,6 +63,7 @@ export function Player() {
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
   const [swap, setSwap] = useState(false);
+  const [platesOpen, setPlatesOpen] = useState(false); // E1.7
   const [addW, setAddW] = useState({}); // exIds where she tapped "+ Add weight"
   const [oldOk, setOldOk] = useState(false); // she chose to keep going with a workout left from an earlier day
   const painTip = !s.settings.painTipSeen;
@@ -139,7 +141,8 @@ export function Player() {
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         ${(s.settings.gentle || (s.profile?.trouble || []).some((x) => x !== 'none')) && meta.gentle && html`<div class="u-ink2 small mt8" id="gentle-line"><b>${s.settings.gentle ? 'Gentle' : 'Easier on you'}:</b> ${meta.gentle.how}</div>`}
         <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="u-mh48 link" onClick=${() => setInfo(meta)}>How to do it ›</button>
-          ${!ex.sets.some((x) => x.done) && html`<button class="u-mh48 link" onClick=${() => setSwap(true)}>Swap this move ⇄</button>`}</div>
+          ${!ex.sets.some((x) => x.done) && html`<button class="u-mh48 link" onClick=${() => setSwap(true)}>Swap this move ⇄</button>`}
+          ${trackOf(s.profile) === 'lift' && (meta.equipment || []).includes('barbell') && html`<button class="u-mh48 link" id="plates-btn" onClick=${() => setPlatesOpen(true)}>Plates</button>`}</div>
       </div>
     </div>
     ${(() => {
@@ -207,6 +210,7 @@ export function Player() {
       onAdd=${() => upd((x) => { x.restUntil += 15000; x.restTotal += 15; })}
       onSkip=${() => upd((x) => { x.restUntil = null; if (allDone && next) x.idx += 1; })} />`}
 
+    ${platesOpen && html`<${PlatesSheet} units=${units} weightKg=${+(ex.sets[activeSet >= 0 ? activeSet : ex.sets.length - 1]?.weight) || 0} bar=${s.settings.barWeight} onClose=${() => setPlatesOpen(false)} />`}
     ${swap && html`<${SwapSheet} ex=${meta} profile=${s.profile} taken=${a.exercises.map((e) => e.exId)} allowAlways=${!!a.routineId && s.routines.some((r) => r.id === a.routineId)} onClose=${() => setSwap(false)}
       onPick=${(id, always) => {
         const oldId = ex.origId || ex.exId;
@@ -436,4 +440,27 @@ function Summary({ a, units }) {
     <div class="u-f1"></div>
     <button class="btn block mt24" onClick=${done}>Save & close</button>
   </div>`;
+}
+
+/** E1.7: what goes on each side of the bar for the weight in the active set. The bar weight is changeable and remembered. */
+function PlatesSheet({ units, weightKg, bar, onClose }) {
+  const u = units === 'metric' ? 'metric' : 'imperial';
+  const barShown = bar > 0 ? bar : DEFAULT_BAR[u];
+  const shown = weightKg > 0 ? weightOut(weightKg, units) : 0;
+  const r = plateLoad(shown, units, barShown);
+  const bars = u === 'metric' ? [15, 20] : [35, 45];
+  return html`<${Sheet} title="Plates" onClose=${onClose}>
+    <div id="plates-sheet">
+      ${shown > 0 ? html`
+        <p class="small">For ${shown} ${wUnit(units)} with a ${barShown} ${wUnit(units)} bar, put this on <b>each side</b>:</p>
+        ${r.belowBar ? html`<p class="u-ink2 mt8">That is lighter than the bar. Use a lighter bar or add weight.</p>`
+          : r.perSide.length ? html`<div class="card flat mt8" style="padding:10px 14px" id="plates-list">${r.perSide.map((x) => html`<div class="row between"><b>${x.plate} ${wUnit(units)}</b><span>× ${x.count}</span></div>`)}</div>`
+          : html`<p class="u-ink2 mt8">Just the bar.</p>`}
+        ${r.left > 0 && html`<p class="tiny mt8">The plates you usually have cannot make this exactly: ${r.left} ${wUnit(units)} per side is left over.</p>`}`
+        : html`<p class="small">Type a weight for this set and the plates will show here.</p>`}
+      <div class="tiny mt16">Bar weight</div>
+      <div class="row gap8 mt8" style="flex-wrap:wrap" role="group" aria-label="Bar weight">${bars.map((n) => html`<button class=${'chip' + (barShown === n ? ' on' : '')} data-bar=${n} aria-pressed=${barShown === n ? 'true' : 'false'} style="min-height:44px" onClick=${() => store.update((st) => { st.settings.barWeight = n; })}>${n} ${wUnit(units)}</button>`)}</div>
+      <p class="tiny mt12">Plates: ${PLATES[u].join(', ')} ${wUnit(units)}.</p>
+    </div>
+  </${Sheet}>`;
 }

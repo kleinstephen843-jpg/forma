@@ -1,6 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
 
+## Run — 2026-12-28 18:45 UTC (improver, Phase 50) — E1.7 plate calculator and estimated 1RM
+- E1.7 done: new `js/lifts.js` (`plateLoad`, `epley`, `e1rmHistory`). On the Lift track, barbell moves in the player get a "Plates" button: a sheet shows what goes on each side for the active set's weight (bar 45/35 lb or 20/15 kg, saved as `settings.barWeight`; plates 45/35/25/10/5/2.5 lb or 25/20/15/10/5/2.5/1.25 kg; says so if the plates cannot make it exactly or it is lighter than the bar). Progress personal bests get an "Estimated 1-rep max" link on Lift: per-session Epley estimate from sets of 1 to 10 reps, best one marked "Personal best". Gentle and Lock In unchanged.
+- Verified: `tests/e1_7.mjs` (plate maths lb and kg, Epley, history, player and Progress flows, Gentle shows nothing) plus the fast batch with e1_4 and e1_6 in Chromium; WebKit pass for e1_7 and e1_4. sw v385.
+- Owner items: none. Next run: E1.8.
+
 ## Run — 2026-12-28 16:30 UTC (improver, Phase 50) — E1.5 supersets and drop sets
 - E1.5 done: in Build a workout each move (except the last) has a "Superset with the next move" tick (pairs only; moving or removing moves clears links). The player alternates the pair (set of A, then B with no rest, then one rest, back to A) and shows a "Superset with ..." line. "+ Drop set" adds a lighter set (about 80%, rounded to 5 lb / 2.5 kg) marked D, with no rest before it. Stored as optional `ss` on routine and active moves and `drop` on sets, so old workouts, history and backups read as normal sets. Helpers `normalizeSS`, `afterSet`, `dropSet` in `js/progression.js`.
 - Verified: `tests/e1_5.mjs` (logic, builder, player flow, backup round trip), full fast batch plus e1_4, polishbuilder, b2, e0_2 in Chromium; WebKit pass for e1_5, e1_4, polishbuilder (one load flake when run three at once, passed alone twice). sw v382.

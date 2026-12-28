@@ -23,6 +23,8 @@ import { shrinkImage } from '../ai.js';
 import { StepsWeek } from './healthui.js';
 import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
+import { trackOf } from '../track.js';
+import { e1rmHistory } from '../lifts.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
 // Saved data is a new object after each change.
@@ -37,6 +39,7 @@ export function Progress({ params = {} }) {
   const s = useStore();
   const units = s.profile.units;
   const [sheet, setSheet] = useState(params.open === 'weight' ? 'weight' : null);
+  const [liftHist, setLiftHist] = useState(null); // E1.7: exId whose estimated 1RM history is open
   const [range, setRange] = useState('90');
   const t = currentTargets(s);
   const hideN = !!s.settings.hideNumbers;
@@ -155,7 +158,7 @@ export function Progress({ params = {} }) {
     <div class="card" style="padding:6px 16px">
       ${!prs.length && html`<${Empty} emoji="🏆" action="Go to Workouts" onAction=${() => nav.go('workouts')}>Enter the weight you use during workouts and your best lifts will show up here.<//>`}
       ${prs.map((p) => html`<div class="list-item"><span class="thumb" style="background:var(--gold-soft);color:var(--gold-text)"><${Icon} name="trophy" size=${20} /></span>
-        <div class="grow"><b>${p.name}</b><div class="tiny">${fmtDate(p.date)}</div></div>
+        <div class="grow"><b>${p.name}</b><div class="tiny">${fmtDate(p.date)}</div>${trackOf(s.profile) === 'lift' && e1rmHistory(s.history, p.exId).length > 0 && html`<button class="u-mh48 link" data-e1rm=${p.exId} onClick=${() => setLiftHist(p.exId)}>Estimated 1-rep max</button>`}</div>
         <span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>
 
@@ -167,6 +170,7 @@ export function Progress({ params = {} }) {
     <div class="section-title"><h2>Progress photos</h2><button class="link" onClick=${() => setSheet('photo')}>+ Add</button></div>
     <${Photos} onAdd=${() => setSheet('photo')} />
 
+    ${liftHist && html`<${LiftHistorySheet} exId=${liftHist} history=${s.history} units=${units} onClose=${() => setLiftHist(null)} />`}
     ${sheet === 'weight' && html`<${WeightSheet} units=${units} onClose=${() => setSheet(null)} />`}
     ${sheet === 'goal' && html`<${GoalSheet} units=${units} onClose=${() => setSheet(null)} />`}
     ${sheet === 'weights' && html`<${WeightListSheet} units=${units} onClose=${() => setSheet(null)} />`}
@@ -396,5 +400,18 @@ function WeekCardSheet({ s, onClose }) {
     <canvas ref=${ref} aria-label="Your week picture" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:16px"></canvas>
     <p class="small center mt8">Only your counts and the muscles you trained. No weight, food or photos.</p>
     <button class="btn block mt12" style="min-height:52px" onClick=${go}>Share</button>
+  </${Sheet}>`;
+}
+
+/** E1.7: estimated 1-rep max per session (Epley, sets of 1 to 10 reps); the best one is the personal best. */
+function LiftHistorySheet({ exId, history, units, onClose }) {
+  const rows = e1rmHistory(history, exId);
+  const name = history.flatMap((h) => h.exercises).find((e) => e.exId === exId)?.name || 'This lift';
+  return html`<${Sheet} title=${name} onClose=${onClose}>
+    <div id="e1rm-sheet">
+      <p class="small">Estimated 1-rep max for each session, worked out from your best set of 1 to 10 reps. It is an estimate, not a test.</p>
+      ${rows.length === 0 && html`<p class="u-ink2 mt8">Log a set of 1 to 10 reps with a weight and it will show here.</p>`}
+      ${rows.slice().reverse().map((r) => html`<div class="list-item"><div class="grow"><b>${weightOut(r.kg, units)} ${wUnit(units)}</b><div class="tiny">${fmtDate(r.date)} · ${weightOut(r.weight, units)} ${wUnit(units)} × ${r.reps}</div></div>${r.best && html`<span class="pr-badge" data-best="1">Personal best</span>`}</div>`)}
+    </div>
   </${Sheet}>`;
 }
