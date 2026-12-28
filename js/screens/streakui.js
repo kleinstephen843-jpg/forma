@@ -11,6 +11,7 @@ export const Flame = ({ size = 22, on = true }) => html`<svg width=${size} heigh
 /** The line under the chip on the day it changed. Never shames. */
 export function momentText(ev, hasHistory = false) {
   if (!ev) return '';
+  if (ev.event === 'saved') return 'A freeze kept your streak safe' + (ev.saved?.length ? ' on ' + dayName(ev.saved[0]) : '') + '.';
   if (ev.event === 'restart') return ev.best > 1 ? `New streak, day 1. Your best is ${ev.best} days.` : 'New streak, day 1.';
   if (ev.event === 'start' && hasHistory) return 'Day 1 of your streak. Good to see you again.';
   if (ev.event === 'start') return 'Day 1. Welcome, and see you tomorrow.';
@@ -18,6 +19,7 @@ export function momentText(ev, hasHistory = false) {
   return `Day ${ev.current}. Nice to see you again.`;
 }
 
+const dayName = (d) => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(d + 'T12:00:00').getDay()];
 export function StreakChip({ s, today }) {
   const [ev, setEv] = useState(() => takeEvent());
   // The app can stay open across midnight (iPhone resumes it): pick up the new day's moment instead of keeping yesterday's line.
@@ -48,7 +50,9 @@ export function StreakChip({ s, today }) {
       <div class="streak-dots" role="img" aria-label=${`Last 14 days: ${v.dots.filter((d) => d.on).length} days opened`}>
         ${v.dots.map((d) => html`<div class="streak-dot-col"><span class=${'streak-dot' + (d.on ? ' on' : '')}></span><span class="tiny">${DAYS[new Date(d.day + 'T12:00:00').getDay()]}</span></div>`)}
       </div>
-      <p style="margin:16px 0 0">Open Kindstart each day to keep it going. Miss a day and it starts again.</p>
+      ${(s.profile?.track || 'gentle') !== 'gentle' && html`<p class="small" id="streak-freezes" style="margin:12px 0 0">${v.freezes ? `You have ${v.freezes} streak ${v.freezes === 1 ? 'freeze' : 'freezes'}. A freeze keeps your streak safe on a day you miss.` : 'Streak freezes: finish a week with 3 or more days and you earn one. It keeps your streak safe on a day you miss.'}</p>`}
+      ${v.frozen.length > 0 && (s.profile?.track || 'gentle') !== 'gentle' && html`<p class="small" id="streak-used" style="margin:6px 0 0">A freeze kept your streak safe on ${v.frozen.slice(-3).map(dayName).join(', ')}.</p>`}
+      <p style="margin:16px 0 0">Open Kindstart each day to keep it going. ${v.freezes && (s.profile?.track || 'gentle') !== 'gentle' ? 'A freeze covers a day you miss.' : 'Miss a day and it starts again.'}</p>
       ${v.ended && html`<p class="small" style="margin:8px 0 0">New streak, day 1 the next time you open the app. Your best is ${v.best} days.</p>`}
     </${Sheet}>`}
   </div>`;
