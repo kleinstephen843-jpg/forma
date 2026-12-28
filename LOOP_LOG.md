@@ -1944,3 +1944,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-10 (improver) — LL3 daily full suite
 - Ran all 12 slices (`run-all.sh N/12`). 11 slices ALL PASS; slice 4 had one failure, `tests/persona23.mjs` (13/26), which passes alone in Chromium (load flake, not fixed). No Lane B failures this time (LB12 count tests were updated by Lane B). No app code changed, sw v311 unchanged, no worker change. Owner items: none.
+
+## Run — 2026-12-28 01:50 UTC (improver, Phase 50) — E0.3 emoji follow the person
+- E0.3 done: new `pe(emoji, sex)` in calc.js strips the ♀ form unless sex is Female; used in setup (pain zones, activity options), Programs list and detail, Posture sheet. Female output unchanged. sw v373.
+- Verified: `tests/e0_3.mjs` (unit + setup walk as Male shows no ♀, Female keeps it) in Chromium and WebKit; e0_2 WebKit still passes; `tests/size.mjs` still the known owner item. Note: `tests/e0_1.mjs` picks Male via a button/select fallback, but Seg uses role=tab, so its "male" cases may not really select Male (not changed; Lane A, harmless to results).

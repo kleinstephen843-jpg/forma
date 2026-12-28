@@ -3,7 +3,7 @@ import { html, useState, useRef } from '../lib.js';
 import { store, uid } from '../store.js';
 import { Icon, NumInput, Seg } from '../ui.js';
 import { cleanText } from '../clean.js';
-import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
+import { pe, GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
 import { buildProgram, easyStart, planHeading } from '../programs.js';
 import { SignInSheet, useAccountsEnabled } from './accountui.js';
@@ -181,7 +181,7 @@ export function Onboarding() {
       render: () => html`<div class="grid2 fit2">${TROUBLE.map((g) => html`
         <button class=${'option' + (f.trouble.includes(g.id) ? ' on' : '')} style="flex-direction:column;align-items:flex-start;margin:0"
           onClick=${() => toggle('trouble', g.id, 'none')}>
-          <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`,
+          <span class="emoji">${pe(g.emoji, f.sex)}</span><b>${g.label}</b></button>`)}</div>`,
     },
     {
       key: 'level', skip: true, valid: true, title: 'A bit more about you', sub: 'Two quick ones. Skip if you like.',
@@ -193,7 +193,7 @@ export function Onboarding() {
         <h2 style="margin:22px 0 4px">How active is a normal day?</h2>
         <div class="u-mb8 small">Not counting workouts.</div>
         ${ACTIVITY.map((g, i) => html`<button class=${'option' + (f.activity === g.id ? ' on' : '')} onClick=${() => set('activity', g.id)}>
-          <span class="emoji">${['🛋️', '🚶‍♀️', '🧺', '🏃‍♀️'][i]}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
+          <span class="emoji">${pe(["🛋️", "🚶‍♀️", "🧺", "🏃‍♀️"][i], f.sex)}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}</span></span>
           <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`)}`,
     },
     {

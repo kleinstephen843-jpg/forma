@@ -322,3 +322,9 @@ export function bestWeek(state, now = new Date()) {
   const [weekStart, workouts] = Object.entries(cnt).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0];
   return workouts >= 2 ? { workouts, weekStart } : null;
 }
+
+// Person emoji follow the person: the neutral form unless she chose Female.
+export function pe(emoji, sex) {
+  if (sex === 'female' || typeof emoji !== 'string') return emoji;
+  return emoji.replace(/\u200d\u2640\ufe0f?/g, '');
+}
