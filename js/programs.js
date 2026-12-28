@@ -2,6 +2,7 @@
 // buildProgram(profile) -> { weeks: [{ week, workouts: [{ name, exercises: [{exId, sets, reps, rest}] }] }], daysPerWeek, ... }
 import { EXERCISES, byId, hasEquipment } from './data/exercises.js';
 import { trackOf } from './track.js';
+import { buildLiftProgram, liftProgramForDays, canLift } from './liftprograms.js';
 
 // Moves to leave out when a trouble spot is chosen (gentler picks fill in).
 export const AVOID = {
@@ -84,6 +85,7 @@ export function buildProgram(profile = {}) {
   let level = ['beginner', 'intermediate', 'advanced'].includes(profile.experience) ? profile.experience : 'beginner';
   if (track === 'lockin' && level === 'beginner') level = 'intermediate';   // Lock In: intermediate dose
   const owned = profile.equipment && profile.equipment.length ? profile.equipment : ['none'];
+  if (track === 'lift' && canLift(profile)) return liftPlan(profile);   // E1.3: the first four weeks of a real Lift program
   const days = clampDays((profile.workoutDays || []).length || 3);
   const avoid = avoidSet(profile);
   const count = movesFor(profile.minutes, track);
@@ -109,6 +111,15 @@ export function buildProgram(profile = {}) {
     })),
   }));
   return { version: 1, ...(track !== 'gentle' ? { track } : {}), level, daysPerWeek: days, minutes: Number(profile.minutes) || 30, focus: profile.focus || '', weeks };
+}
+
+/** E1.3: Lift track with a barbell or gym: the first four weeks (three loading weeks and a deload) of the program that fits her days. */
+function liftPlan(profile) {
+  const n = (profile.workoutDays || []).length || 3;
+  const full = buildLiftProgram(liftProgramForDays(n), profile);
+  const count = movesFor(profile.minutes, 'lift');
+  const weeks = full.weeks.slice(0, 4).map((w) => ({ ...w, workouts: w.workouts.map((x) => ({ ...x, exercises: x.exercises.slice(0, count) })) }));
+  return { version: 1, track: 'lift', program: full.id, level: full.level, daysPerWeek: full.daysPerWeek, minutes: Number(profile.minutes) || 30, focus: profile.focus || '', weeks };
 }
 
 /** Routines for week 1 of a plan being started. If an earlier plan already saved the very same workout (same name, same moves and amounts),

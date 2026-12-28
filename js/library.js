@@ -3,6 +3,8 @@
 // buildProgram() ({weeks:[{week,note,workouts:[{name,letter,exercises}]}], ...}) so the plan follow-through works unchanged.
 import { EXERCISES } from './data/exercises.js';
 import { pickFor, avoidSet, easyStart } from './programs.js';
+import { trackOf } from './track.js';
+import { LIFT_PROGRAMS, liftProgramById, buildLiftProgram, canLift } from './liftprograms.js';
 
 const L = (...ids) => ids; // a slot written as a list of move ids, best first
 
@@ -97,6 +99,7 @@ function weekNote(w, n) {
 
 /** Build the whole program for her (equipment, trouble spots and experience respected). */
 export function buildLibraryProgram(id, profile = {}) {
+  if (liftProgramById[id]) return buildLiftProgram(id, profile);
   const prog = programById[id];
   if (!prog) return null;
   const owned = profile.equipment && profile.equipment.length ? profile.equipment : ['none'];
@@ -137,6 +140,13 @@ export function programMinutes(p) {
 
 /** Programs in the order to show them: the dumbbell program goes first for someone who wants muscle and owns dumbbells. */
 export function orderedPrograms(profile = {}) {
+  if (trackOf(profile) === 'lift' && canLift(profile)) return [...LIFT_PROGRAMS, ...orderedGentle(profile)];   // E1.3: Lift programs for the Lift track only
+  return orderedGentle(profile);
+}
+function orderedGentle(profile) {
   const first = profile.goal === 'muscle' && (profile.equipment || []).includes('dumbbells');
   return first ? [...PROGRAMS].sort((a, b) => (b.id === 'dbstrength') - (a.id === 'dbstrength')) : PROGRAMS;
 }
+
+/** Any program (library or Lift) by id, for the picker. */
+export const anyProgram = (id) => programById[id] || liftProgramById[id];

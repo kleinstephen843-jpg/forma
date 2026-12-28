@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 15:10 UTC (improver, Phase 50) — E1.3 Lift programs
+- E1.3 done: seven programs (Full Body 3×, Upper/Lower 4×, PPL 6×, PHUL 4×, Classic 5-day split, Beginner Linear 5×5, Glute-focused 4×), 8 or 12 weeks, a deload every 4th week (so the last week too), built from the E1 moves with equipment fallbacks and trouble-spot rules; hypertrophy days carry a rep range (`repsHi`). They show in the Programs list only for the Lift track with a barbell or gym; the 4-week plan builder uses the first four weeks (ending in a deload) of the program that fits her days. Gentle list and plan snapshot unchanged.
+- Verified: `tests/e1_3.mjs`, library, programs, e0_2, e1_1, e1_2, preload, size via run-fast; Programs/plan browser tests (b2, kk7, polishplan, e0_1, e0_3) in Chromium; WebKit run for b2, kk7, polishplan, e0_1 below. `tests/size.mjs` budgets raised (shell 990, JS 870, first visit 375 KB). sw v380.
+- Owner items: none. Next run: E1.4.
+
 ## Run — 2026-12-28 13:45 UTC (improver, Phase 50) — E1.2 machines, cables and the rest
 - E1.2 done: 58 new lift-tagged moves in `js/data/exercises-lift2.js` (every move named in the task, plus variations; face pull not duplicated), library now 152. Full fields, dose, gentle version (from the easier text). Cartoons reuse the motion of a close existing demo with each move's own name and cue (not new drawings); said so in ROADMAP.
 - Verified: `tests/e1_2.mjs`, e1_1 (count check loosened), gentle, exercisecopy, featuresdoc, size via run-fast (pass); WebKit pass. `tests/size.mjs` budgets raised (shell 965, JS 845, first visit 358 KB). sw v379. README/FEATURES counts now 152.

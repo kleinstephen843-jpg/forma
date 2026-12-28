@@ -6,7 +6,7 @@ import { Icon, Sheet, toast, confetti, Confirm } from '../ui.js';
 import { DOW, pe } from '../calc.js';
 import { EXERCISES } from '../data/exercises.js';
 import { planRoutines } from '../programs.js';
-import { PROGRAMS, orderedPrograms, buildLibraryProgram, programMinutes } from '../library.js';
+import { anyProgram, orderedPrograms, buildLibraryProgram, programMinutes } from '../library.js';
 
 const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
 
@@ -15,7 +15,7 @@ export function ProgramsSheet({ onClose }) {
   const [ask, setAsk] = useState(false);
   const s = store.get();
   const profile = s.profile || {};
-  const meta = pick && PROGRAMS.find((p) => p.id === pick);
+  const meta = pick && anyProgram(pick);
   const prog = pick ? buildLibraryProgram(pick, profile) : null;
   const days = [...(profile.workoutDays || [])].sort();
 
