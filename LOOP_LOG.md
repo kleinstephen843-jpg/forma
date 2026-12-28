@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 12:40 UTC (improver, Phase 50) — E1.1 barbell basics
+- E1.1 done: 15 barbell moves in new `js/data/exercises-lift.js` (tagged `lift: true`, all fields, dose, gentle version, a cartoon each in `demo_poses.js`; plate at the hand stands for the bar; looked at a contact sheet of all 15 and fixed the dips). New `liftVisible()`: they show in swap suggestions and the muscle lists ("my equipment") only on the Lift track with a barbell or full gym; the AI catalog skips them; Gentle can still find them with "my equipment" off. Plan builder untouched, so Gentle plans are unchanged. sw v378, preload and sw SHELL list updated, FEATURES/README counts 79 -> 94.
+- Verified: `tests/e1_1.mjs` (counts, fields, demos, visibility rules, gentle snapshot), exercisecopy, gentle, preload, swap, e0_2, smoke via run-fast; WebKit pass. `tests/size.mjs` budgets raised (shell 935, JS 815, first visit 332 KB) for the new data.
+- Owner items: none. Next run: E1.2.
+
 ## Run — 2026-12-28 11:30 UTC (improver, Phase 50) — E0.6 closed
 - `tests/size.mjs` budgets raised (shell 886 -> 910 KB, JS 770 -> 790 KB, first visit 304 -> 316 KB) for the E0.1-E0.5 text, same as earlier Lane A raises. Test-only; no app change, sw stays v377.
 - Verified: `node tests/size.mjs` passes; the run-fast batch before it had only size failing. The three setup walks and full-suite slices were logged in the 05:12 UTC entry; the stale tests were fixed since.

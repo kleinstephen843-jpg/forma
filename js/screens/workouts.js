@@ -4,7 +4,7 @@ import { useStore, store, uid } from '../store.js';
 import { Icon, Empty, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import { ExerciseDemo, hasDemo } from '../demos.js';
 import { BodyMap, MiniBody, VIEW_MUSCLES } from '../anatomy.js';
-import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, youtubeUrl } from '../data/exercises.js';
+import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, liftVisible, youtubeUrl } from '../data/exercises.js';
 import { WHY } from '../data/why.js';
 import { RESETS, resetRoutine } from '../data/resets.js';
 import { DOW } from '../calc.js';
@@ -113,7 +113,7 @@ function MuscleSheet({ group, muscle: m0, onClose }) {
   const owned = s.profile.equipment;
   const list = (muscle ? [muscle] : g.muscles).flatMap(exercisesForMuscle);
   const uniq = [...new Map(list.map((e) => [e.id, e])).values()];
-  const shown = mine ? uniq.filter((e) => hasEquipment(e, owned)) : uniq;
+  const shown = mine ? uniq.filter((e) => hasEquipment(e, owned) && liftVisible(e, s.profile)) : uniq;
   const hidden = uniq.length - shown.length;
 
   if (detail) return html`<${ExerciseSheet} ex=${detail} onBack=${() => setDetail(null)} onClose=${onClose} />`;

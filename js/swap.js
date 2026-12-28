@@ -1,6 +1,6 @@
 // "Swap this move": alternatives that train the same main muscle, fit her equipment and avoid her go-easy spots.
 // Pure helpers: no DOM, no storage.
-import { EXERCISES, byId, hasEquipment } from './data/exercises.js';
+import { EXERCISES, byId, hasEquipment, liftVisible } from './data/exercises.js';
 import { avoidSet } from './programs.js';
 
 /** Up to `limit` alternatives for exId. `taken` = move ids already in this workout. */
@@ -21,7 +21,7 @@ export function swapOptions(exId, profile = {}, taken = [], limit = 4) {
     return n;
   };
   return EXERCISES
-    .filter((c) => !skip.has(c.id) && !c.mobility && c.primary.includes(main) && !avoid.has(c.id) && hasEquipment(c, owned))
+    .filter((c) => !skip.has(c.id) && !c.mobility && c.primary.includes(main) && !avoid.has(c.id) && hasEquipment(c, owned) && liftVisible(c, profile))
     .map((c) => ({ c, s: score(c) })).sort((a, b) => b.s - a.s || a.c.name.localeCompare(b.c.name))
     .slice(0, limit).map((x) => x.c);
 }

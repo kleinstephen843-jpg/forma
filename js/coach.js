@@ -27,7 +27,7 @@ export function pickCatalog(question) {
   const w = words(question);
   const score = (name, extra = '') => { const t = (name + ' ' + extra).toLowerCase(); return w.reduce((n, x) => n + (t.includes(x) ? 1 : 0), 0); };
   const top = (list, key, n) => list.map((x) => [score(x.name, key(x)), x]).sort((a, b) => b[0] - a[0]).slice(0, n).map(([, x]) => x);
-  const ex = top(EXERCISES, (e) => [e.kind, ...(e.primary || [])].join(' '), 30);
+  const ex = top(EXERCISES.filter((e) => !e.lift), (e) => [e.kind, ...(e.primary || [])].join(' '), 30);
   for (const id of STAPLE) { const e = EXERCISES.find((x) => x.id === id); if (e && !ex.includes(e) && ex.length < 36) ex.push(e); }
   return {
     exercises: ex.map((e) => ({ id: e.id, name: e.name })),

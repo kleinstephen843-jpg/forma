@@ -463,4 +463,69 @@ export const DEMOS = {
       { h: [78, 105], t: 90, th: 270, sn: 270, th2: 270, sn2: 270, ft: 180, ua: 93, fa: 95, ua2: 93, fa2: 95, hn: 0 },
       { tu: 101, ua: 118, fa: 122, ua2: 118, fa2: 122, hn: -8 }),
   },
+  // ---------- E1.1: barbell basics (Lift track). A plate at the hand stands for the bar. ----------
+  'barbell-back-squat': {
+    name: 'Barbell back squat', cue: 'Bar on your upper back. Sit hips back and down, chest up. Drive up.', dur: 4200, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...stand, ua: 300, fa: 120 }, { h: [78, 84], t: 142, tu: 150 }),
+  },
+  'front-squat': {
+    name: 'Front squat', cue: 'Bar on the front of your shoulders, elbows high. Squat tall.', dur: 4200, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...stand, ua: 60, fa: 235 }, { h: [78, 84], t: 160, tu: 164 }),
+  },
+  'bench-press': {
+    name: 'Bench press', cue: 'Lower the bar to mid chest, then press it straight up.', dur: 3800, db: 'end', dbNear: true, scene: bench(55, 135),
+    frames: pingpong({ h: [112, 91], t: 270, foot: [140, 109], foot2: [144, 109], ft: 90, ua: 48, fa: 180 }, { ua: 180, fa: 180 }),
+  },
+  'incline-bench-press': {
+    name: 'Incline bench press', cue: 'Lower to your upper chest, press up and slightly back.', dur: 3800, db: 'end', dbNear: true,
+    scene: `<rect x="108" y="97" width="30" height="8" rx="4" fill="#E8AB75"/><line x1="112" y1="100" x2="76" y2="62" stroke="#E8AB75" stroke-width="10" stroke-linecap="round"/><line x1="118" y1="105" x2="118" y2="112" stroke="#717171" stroke-width="3"/><line x1="82" y1="68" x2="102" y2="112" stroke="#717171" stroke-width="3"/>`,
+    frames: pingpong({ h: [116, 90], t: 225, foot: [140, 109], foot2: [144, 109], ft: 90, ua: 70, fa: 200 }, { ua: 185, fa: 185 }),
+  },
+  deadlift: {
+    name: 'Deadlift', cue: 'Back flat, bar close. Push the floor away and stand tall.', dur: 4400, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { h: [70, 78], t: 100, tu: 100, ua: 0, fa: 0 }),
+  },
+  'sumo-deadlift': {
+    name: 'Sumo deadlift', cue: 'Wide feet, hands inside your knees. Push the floor apart and stand.', dur: 4400, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...stand, foot: [92, 109], foot2: [112, 109], ua: 0, fa: 0 }, { h: [100, 82], t: 108, tu: 108, ua: 0, fa: 0 }),
+  },
+  'overhead-press': {
+    name: 'Overhead press', cue: 'Bar at your collarbone. Press straight up, lower with control.', dur: 3800, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...stand, ua: 35, fa: 178 }, { ua: 168, fa: 172 }),
+  },
+  'barbell-row': {
+    name: 'Barbell row', cue: 'Flat back. Pull the bar to your belly, elbows back. Lower slowly.', dur: 3800, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...hinge, ua: 0, fa: 0 }, { ua: 250, fa: 8 }),
+  },
+  'pull-up': {
+    name: 'Pull-up', cue: 'Start from a full hang. Pull your chin over the bar. Lower slowly.', dur: 4200, vb: '0 -22 200 152',
+    scene: '<rect x="150" y="-14" width="8" height="126" rx="4" fill="#E1E1E1"/><line x1="104" y1="-2" x2="154" y2="-2" stroke="#EFC29B" stroke-width="4"/><circle cx="104" cy="-2" r="3.5" fill="#717171"/>',
+    frames: pingpong({ h: [100, 74], t: 180, th: 20, sn: 280, th2: 20, sn2: 280, ft: 90, hand: [104, -2], hand2: [106, -2], eb: 1 }, { h: [100, 44] }),
+  },
+  'chin-up': {
+    name: 'Chin-up', cue: 'Palms toward you. Pull your chest to the bar, lower slowly.', dur: 4200, vb: '0 -22 200 152',
+    scene: '<rect x="150" y="-14" width="8" height="126" rx="4" fill="#E1E1E1"/><line x1="104" y1="-2" x2="154" y2="-2" stroke="#EFC29B" stroke-width="4"/><circle cx="104" cy="-2" r="3.5" fill="#717171"/>',
+    frames: pingpong({ h: [100, 74], t: 180, th: 20, sn: 280, th2: 20, sn2: 280, ft: 90, hand: [104, -2], hand2: [104, -2], eb: 1 }, { h: [100, 44] }),
+  },
+  'parallel-bar-dips': {
+    name: 'Parallel-bar dips', cue: 'Arms straight, lower until upper arms are level, press back up.', dur: 3800,
+    scene: '<line x1="96" y1="30" x2="130" y2="30" stroke="#717171" stroke-width="4" stroke-linecap="round"/><line x1="130" y1="30" x2="130" y2="112" stroke="#717171" stroke-width="3"/><line x1="96" y1="30" x2="96" y2="112" stroke="#717171" stroke-width="3"/>',
+    frames: pingpong({ h: [112, 66], t: 180, hand: [112, 30], eb: 1, th: 20, sn: 280, th2: 20, sn2: 280, ft: 270 }, { h: [112, 82], hand: [112, 30] }),
+  },
+  'barbell-hip-thrust': {
+    name: 'Barbell hip thrust', cue: 'Shoulders on the bench. Drive your hips up, squeeze, lower.', dur: 3800, db: 'end', dbNear: true, scene: bench(28, 66, 96),
+    frames: pingpong({ S: [58, 88], h: [92, 101], tb: 1, ua: 82, fa: 85, foot: [118, 109], foot2: [122, 109], ft: 90 }, { h: [94, 86] }),
+  },
+  'ez-bar-curl': {
+    name: 'EZ-bar curl', cue: 'Elbows at your sides. Curl up, lower slowly.', dur: 3600, db: 'end', dbNear: true, scene: '',
+    frames: pingpong({ ...stand, ua: 0, fa: 0 }, { ua: 4, fa: 158 }),
+  },
+  'skull-crushers': {
+    name: 'Skull crushers', cue: 'Upper arms still. Bend your elbows to lower the bar, then straighten.', dur: 3800, db: 'end', dbNear: true, scene: bench(55, 135),
+    frames: pingpong({ h: [112, 91], t: 270, foot: [140, 109], foot2: [144, 109], ft: 90, ua: 180, fa: 180 }, { ua: 180, fa: 245 }),
+  },
+  'close-grip-bench-press': {
+    name: 'Close-grip bench press', cue: 'Hands shoulder-width, elbows tucked. Lower to lower chest, press up.', dur: 3800, db: 'end', dbNear: true, scene: bench(55, 135),
+    frames: pingpong({ h: [112, 91], t: 270, foot: [140, 109], foot2: [144, 109], ft: 90, ua: 48, fa: 180 }, { ua: 180, fa: 180 }),
+  },
 };

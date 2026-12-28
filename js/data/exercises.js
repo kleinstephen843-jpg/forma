@@ -55,6 +55,7 @@ function ex(id, name, kind, primary, secondary, equipment, level, about, steps, 
 }
 
 import { GENTLE } from './gentle.js';
+import { liftBasics } from './exercises-lift.js';
 
 /** A mobility / balance move: same shape as ex(), flagged so warm-ups and cool-downs can find it. */
 const mob = (id, name, kind, primary, secondary, equipment, ...rest) => ({ ...ex(id, name, kind, primary, secondary, equipment, 'beginner', ...rest), mobility: true });
@@ -472,6 +473,7 @@ export const EXERCISES = [
     ['Lie face down on a mat with your forehead resting on a folded towel. Reach your arms overhead in a wide “Y”, thumbs up.', 'Gently lift your arms a few inches off the floor, squeezing your shoulder blades.', 'Hold for a slow breath.', 'Lower with control and rest.'],
     ['Small lifts are plenty. Keep your neck long.', 'Keep your legs relaxed on the floor.', 'If your lower back feels pinched, rest your forehead and lift only your arms a little.'],
     'Keep your arms on the floor and just slide them out and in.', 'Hold the lift for three breaths.'),
+  ...liftBasics(ex),
 ];
 
 export const byId = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
@@ -489,6 +491,13 @@ export function hasEquipment(ex, owned) {
 }
 
 for (const e of EXERCISES) { const g = GENTLE[e.id]; if (g) e.gentle = { how: g[0], cue: g[1] }; }
+
+/** E1.1: lift-tagged moves show in lists and suggestions only on the Lift track with a barbell or a full gym. */
+export function liftVisible(e, profile) {
+  if (!e.lift) return true;
+  const own = (profile && profile.equipment) || [];
+  return !!profile && profile.track === 'lift' && (own.includes('gym') || own.includes('barbell'));
+}
 
 export function youtubeUrl(ex) {
   return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.name + ' exercise proper form');
