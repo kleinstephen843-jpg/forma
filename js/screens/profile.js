@@ -17,6 +17,8 @@ import {
   GOALS, goalLabel, isMinor, calorieFloor, MINOR_FLOOR_NOTE, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
 } from '../calc.js';
 import { buildIcs, workoutDays } from '../reminders.js';
+import { asksNudge, nudgePlan, NUDGE_HOURS, canOfferPush, enablePush, disablePush, syncPush } from '../push.js';
+import { PUSH_OPEN, PREMIUM_API, NO_LIVE_CALLS } from '../config.js';
 import { HealthProfile } from './healthui.js';
 import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 
@@ -319,6 +321,38 @@ function BackupSheet({ onClose }) {
 const TIMES = [[7, 0], [8, 0], [9, 0], [10, 0], [12, 0], [15, 0], [17, 0], [18, 0], [19, 0]];
 const timeLabel = ([h, m]) => `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 
+/** E2.3: "When should we nudge you?" (Lock In, Lift, Prep). A time, or no reminders. Real push only when PUSH_OPEN is on. */
+function NudgeBlock() {
+  const s = useStore();
+  const plan = nudgePlan(s.settings);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const api = NO_LIVE_CALLS ? '' : PREMIUM_API;
+  const setHour = (h) => { store.update((st) => { st.settings.nudgeOff = false; st.settings.reminderHour = h; }); syncPush(store.get().settings, { hour: h, open: PUSH_OPEN, api }); };
+  const setOff = async () => { store.update((st) => { st.settings.nudgeOff = true; }); if (s.settings.pushOn) { await disablePush(s.settings, { api }); store.update((st) => { st.settings.pushOn = false; }); } };
+  async function turnOn() {
+    setBusy(true); setMsg('');
+    const r = await enablePush(s.settings, { open: PUSH_OPEN, api, today: undefined });
+    setBusy(false);
+    if (r.ok) { store.update((st) => { st.settings.pushOn = true; st.settings.pushId = r.id; st.settings.nudgeOff = false; }); toast('Reminders are on'); }
+    else setMsg(r.reason === 'denied' ? 'No problem. You can turn reminders on later in your phone’s settings.' : 'Reminders could not be turned on right now. Your calendar reminder still works.');
+  }
+  async function turnOff() { await disablePush(s.settings, { api }); store.update((st) => { st.settings.pushOn = false; }); toast('Reminders are off'); }
+  const hl = (h) => timeLabel([h, 0]);
+  return html`<div id="nudge-block" class="mb12">
+    <b>When should we nudge you?</b>
+    <div class="chips mt8" role="group" aria-label="Nudge time">
+      <button class=${'chip u-mh48' + (plan.off ? ' on' : '')} aria-pressed=${plan.off} onClick=${setOff}>No reminders</button>
+      ${NUDGE_HOURS.map((h) => html`<button class=${'chip u-mh48' + (!plan.off && plan.hour === h ? ' on' : '')} aria-pressed=${!plan.off && plan.hour === h} onClick=${() => setHour(h)}>${hl(h)}</button>`)}</div>
+    ${canOfferPush(PUSH_OPEN) && !plan.off && html`<div class="mt12">
+      ${s.settings.pushOn
+        ? html`<div class="row between"><span class="small">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none" onClick=${turnOff}>Turn off</button></div>`
+        : html`<button class="btn block tc" disabled=${busy} onClick=${turnOn}><${Icon} name="sparkle" size=${18} /> Turn on reminders</button>`}
+      ${msg && html`<p class="tiny mt8" role="status">${msg}</p>`}</div>`}
+    <p class="tiny mt8">Until reminders are on, the calendar below does the reminding.</p>
+  </div>`;
+}
+
 /** Gives her a calendar file with repeating workout-day reminders. Her phone's Calendar does the reminding. */
 function CalendarSheet({ onClose }) {
   const s = useStore();
@@ -340,6 +374,7 @@ function CalendarSheet({ onClose }) {
     toast('Calendar file saved. Open it to add the reminders.');
   }
   return html`<${Sheet} title="Calendar reminders" onClose=${onClose}>
+    ${asksNudge(trackOf(s.profile)) && html`<${NudgeBlock} />`}
     ${days.length
       ? html`<p>Your phone’s Calendar can remind you on your workout days. This adds a repeating event for each one, with a nudge 10 minutes before.</p>
         <div class="chips">${days.map((d) => html`<span class="tag">${DOW[d.dow]}</span>`)}</div>

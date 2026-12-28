@@ -78,6 +78,7 @@ async function trialCheck(env, req, { code }) {
 const MAX_IMAGE_BYTES = 4_000_000;
 
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(pushSweep(env)); },
   async fetch(req, env) {
     const origin = new URL(env.APP_URL).origin;
     const cors = {
@@ -130,6 +131,10 @@ export default {
         case '/fridgephoto': return json(await fridgePhoto(env, body));
         case '/appstore/config': return json(appstoreConfig(env));
         case '/appstore/verify': return json(await appstoreVerify(env, req, body));
+        case '/push/config': return json({ key: pushReady(env) ? env.VAPID_PUBLIC : '' });
+        case '/push/subscribe': return json(await pushSubscribe(env, body));
+        case '/push/state': return json(await pushState(env, body));
+        case '/push/unsubscribe': return json(await pushUnsubscribe(env, body));
         case '/event': return json(await recordEvent(env, req, body));
         case '/referral/create': return json(await referralCreate(env, body));
         case '/referral/use': return json(await referralUse(env, body));
@@ -1612,4 +1617,77 @@ async function weekNote(env, { token, week, tweaks, minor }) {
   const result = { note: text, tweak: tweak ? tweak.id : '', model: out.model || WEEK_MODEL };
   await env.FORMA_KV.put(cacheKey, JSON.stringify(result), { expirationTtl: 45 * 86400 });
   return { ...result, cached: false };
+}
+
+
+// ---- E2.3: web push reminders (needs the secrets VAPID_PUBLIC and VAPID_PRIVATE; see server/PUSH_NOTES.md). NEEDS MANUAL WORKER REDEPLOY.
+// Stored per device under push:<id> = { sub, hour, tz, trained, last }. No name, no email. The message has no body: the app's service worker shows the fixed text.
+// Add a Cron Trigger every 15 minutes (*/15 * * * *) to the worker. At most one message a day, never on a day she trained.
+const pushReady = (env) => !!(env.VAPID_PUBLIC && env.VAPID_PRIVATE && env.FORMA_KV);
+const pushId = (id) => (/^[a-f0-9]{32}$/.test(String(id || '')) ? String(id) : null);
+const goodTz = (tz) => { try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); return String(tz); } catch { return 'UTC'; } };
+const ymdOk = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? String(d) : null);
+const pushB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const pushUnb64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (t.length % 4)) % 4)), (c) => c.charCodeAt(0));
+
+async function pushSubscribe(env, { id, sub, hour, tz, trained }) {
+  if (!pushReady(env)) return { ok: false, error: 'not_ready' };
+  const k = pushId(id);
+  const ep = sub && typeof sub.endpoint === 'string' && sub.endpoint.startsWith('https://') && sub.endpoint.length < 600 ? sub.endpoint : null;
+  const keys = sub && sub.keys && typeof sub.keys === 'object' ? { p256dh: String(sub.keys.p256dh || '').slice(0, 200), auth: String(sub.keys.auth || '').slice(0, 100) } : {};
+  if (!k || !ep) return { ok: false, error: 'bad_request' };
+  const h = Number(hour);
+  await env.FORMA_KV.put('push:' + k, JSON.stringify({ sub: { endpoint: ep, keys }, hour: Number.isInteger(h) && h >= 0 && h <= 23 ? h : 18, tz: goodTz(tz), trained: ymdOk(trained), last: null }), { expirationTtl: 60 * 60 * 24 * 400 });
+  return { ok: true };
+}
+async function pushState(env, { id, hour, trained, tz }) {
+  const k = pushId(id); if (!k || !env.FORMA_KV) return { ok: false };
+  const raw = await env.FORMA_KV.get('push:' + k); if (!raw) return { ok: false };
+  const r = JSON.parse(raw);
+  const h = Number(hour);
+  if (hour != null && Number.isInteger(h) && h >= 0 && h <= 23) r.hour = h;
+  if (ymdOk(trained)) r.trained = ymdOk(trained);
+  if (tz) r.tz = goodTz(tz);
+  await env.FORMA_KV.put('push:' + k, JSON.stringify(r), { expirationTtl: 60 * 60 * 24 * 400 });
+  return { ok: true };
+}
+async function pushUnsubscribe(env, { id }) {
+  const k = pushId(id); if (k && env.FORMA_KV) await env.FORMA_KV.delete('push:' + k);
+  return { ok: true };
+}
+/** Same rule as shouldRemind in js/push.js. */
+function pushDue(r, now) {
+  const f = new Intl.DateTimeFormat('en-CA', { timeZone: r.tz || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+  const g = (t) => f.find((p) => p.type === t).value;
+  const localDate = `${g('year')}-${g('month')}-${g('day')}`;
+  if (Number(g('hour')) !== r.hour) return null;
+  if (r.last === localDate || r.trained === localDate) return null;
+  return localDate;
+}
+async function vapidHeader(env, endpoint) {
+  const pub = pushUnb64(env.VAPID_PUBLIC); // 65 bytes: 0x04 || x || y
+  const jwk = { kty: 'EC', crv: 'P-256', x: pushB64(pub.slice(1, 33)), y: pushB64(pub.slice(33, 65)), d: env.VAPID_PRIVATE, ext: true };
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const enc = (o) => pushB64(new TextEncoder().encode(JSON.stringify(o)));
+  const head = enc({ typ: 'JWT', alg: 'ES256' }) + '.' + enc({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:' + (env.VAPID_CONTACT || 'owner@example.com') });
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(head));
+  return `vapid t=${head}.${pushB64(sig)}, k=${env.VAPID_PUBLIC}`;
+}
+async function pushSweep(env, now = new Date()) {
+  if (!pushReady(env)) return;
+  let cursor;
+  do {
+    const page = await env.FORMA_KV.list({ prefix: 'push:', cursor, limit: 200 });
+    for (const { name } of page.keys) {
+      const raw = await env.FORMA_KV.get(name); if (!raw) continue;
+      const r = JSON.parse(raw);
+      const day = pushDue(r, now); if (!day) continue;
+      try {
+        const res = await fetch(r.sub.endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(env, r.sub.endpoint), TTL: '14400', Urgency: 'low' } });
+        if (res.status === 404 || res.status === 410) { await env.FORMA_KV.delete(name); continue; }
+        if (res.ok) { r.last = day; await env.FORMA_KV.put(name, JSON.stringify(r), { expirationTtl: 60 * 60 * 24 * 400 }); }
+      } catch { /* try again at the next sweep, same hour */ }
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
 }

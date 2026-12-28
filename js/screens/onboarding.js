@@ -12,6 +12,7 @@ import { onDemandScreen } from '../ondemand.js';
 import { PURCHASES_OPEN } from '../config.js';
 const PlanOffer = onDemandScreen(() => import('./premiumui.js'), (m) => m.PlanOffer, '');
 import { nav } from '../nav.js';
+import { asksNudge, NUDGE_HOURS } from '../push.js';
 import { TRACKS, suggestTrack, trackLabel, minutesForTrack } from '../track.js';
 
 export const EQUIP_OPTIONS = [
@@ -96,7 +97,7 @@ export function Onboarding() {
     ft: '', inch: '', cm: '', weight: '',
     experience: 'beginner', goals: [], activity: 'light',
     equipment: ['none'], workoutDays: [1, 3, 5], diet: ['No preference'],
-    focuses: [], trouble: [], minutes: 30, feelings: [], track: null,
+    focuses: [], trouble: [], minutes: 30, feelings: [], track: null, nudge: 18,
   });
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
   const toggle = (k, v, single = null) => setF((s) => {
@@ -237,6 +238,11 @@ export function Onboarding() {
         <div class="card mt12" id="setup-track"><div class="row between"><div class="small">Your track: <b>${trackLabel(profile.track)}</b></div>
           <button class="link" id="track-change" style="flex:none" onClick=${() => set('track', TRACKS[(TRACKS.findIndex((x) => x.id === profile.track) + 1) % 3].id)}>Change</button></div>
           <div class="tiny u-mt4">${(TRACKS.find((x) => x.id === profile.track) || TRACKS[0]).sub}</div></div>
+        ${asksNudge(profile.track) && html`<div class="card mt12" id="setup-nudge"><b>When should we nudge you?</b>
+          <div class="chips mt8" role="group" aria-label="Nudge time">
+            <button class=${'chip' + (f.nudge === 'off' ? ' on' : '')} style="min-height:48px" aria-pressed=${f.nudge === 'off'} onClick=${() => set('nudge', 'off')}>No reminders</button>
+            ${NUDGE_HOURS.map((h) => html`<button class=${'chip' + (f.nudge === h ? ' on' : '')} style="min-height:48px" aria-pressed=${f.nudge === h} onClick=${() => set('nudge', h)}>${((h + 11) % 12) + 1}:00 ${h < 12 ? 'AM' : 'PM'}</button>`)}</div>
+          <div class="tiny mt8">You can change this any time in Profile.</div></div>`}
         <p class="tiny mt16">Targets use the Mifflin-St Jeor formula and your activity level. They’re a starting point, not medical advice — check with your doctor if you have health conditions.</p>`,
     },
     {
@@ -304,6 +310,9 @@ export function Onboarding() {
       s.routines = [routine];
       s.plan = { ...buildProgram(profile), startedAt: Date.now() };
       s.schedule = { weekly: Object.fromEntries(profile.workoutDays.map((d) => [d, routine.id])), dates: {} };
+      if (!over && asksNudge(profile.track)) { // E2.3: Lock In / Lift choose their nudge time (or none); Gentle is untouched
+        if (f.nudge === 'off') s.settings.nudgeOff = true; else if (Number.isInteger(f.nudge)) s.settings.reminderHour = f.nudge;
+      }
     });
   }
 
