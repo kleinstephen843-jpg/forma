@@ -12,10 +12,16 @@ import { cleanNote, lastNoteFor, NOTE_MAX } from '../notes.js';
 import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
 import { chime, unlockAudio, keepAwake } from '../awake.js';
+import { trackOf } from '../track.js';
 
 // Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
 const LOWER = new Set(['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']);
-export function stretchPlan(exIds) {
+export function stretchPlan(exIds, track = 'gentle') {
+  // E0.2: Lift and Lock In use a short dynamic warm-up (march, arm circles, bodyweight squats). Gentle is unchanged.
+  if (track === 'lift' || track === 'lockin') return {
+    warm: ['standing-march', 'arm-circles', 'squat'].filter((id) => byId[id]),
+    cool: ['childs-pose', 'hamstring-stretch', 'thread-the-needle'].filter((id) => byId[id]),
+  };
   const prim = exIds.flatMap((id) => byId[id]?.primary || []);
   const lower = prim.filter((m) => LOWER.has(m)).length >= prim.length / 2;
   return {
@@ -33,10 +39,10 @@ export function startWorkout(routine, meta = {}) {
     if (w.length) last[e.exId] = w[w.length - 1];
   }
   const ids = routine.exercises.filter((x) => byId[x.exId]).map((x) => x.exId);
-  const plan = s.settings.noWarmup || meta.noWarmup || !ids.length ? null : stretchPlan(ids);
+  const plan = s.settings.noWarmup || meta.noWarmup || !ids.length ? null : stretchPlan(ids, trackOf(s.profile));
   store.update((st) => {
     st.active = {
-      ...(plan ? { stage: 'warmup', si: 0, warm: plan.warm, cool: plan.cool } : {}),
+      ...(plan ? { stage: 'warmup', si: 0, warm: plan.warm, cool: plan.cool, track: trackOf(s.profile) } : {}),
       id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), ...(typeof meta.planIdx === 'number' ? { planIdx: meta.planIdx } : {}), idx: 0, restUntil: null, restTotal: 0,
       exercises: routine.exercises.filter((x) => byId[x.exId]).map((x) => ({
         exId: x.exId, name: byId[x.exId].name, rest: x.rest, unit: byId[x.exId].unit,
@@ -200,6 +206,18 @@ export function Player() {
   </div>`;
 }
 
+const WARM_WORDS = {
+  lift: { line: 'dynamic warm-up, get loose', steps: {
+    'standing-march': ['Stand tall and march in place, driving your knees up.', 'Swing your arms and build the pace.', 'Breathe steadily and get warm.'],
+    'arm-circles': ['Stand tall, arms out to the sides.', 'Make big circles, 10 forward, then 10 back.', 'Keep your shoulders down and relaxed.'],
+    'squat': ['Stand with feet shoulder-width apart.', 'Sit your hips back and down, chest up.', 'Drive through your feet to stand. Do 10 smooth reps.'] } },
+  lockin: { line: 'short and upbeat', steps: {
+    'standing-march': ['March in place, nice and bouncy.', 'Swing your arms.', 'Keep it quick and light.'],
+    'arm-circles': ['Arms out wide.', 'Big circles forward, then back.', 'Easy shoulders.'],
+    'squat': ['Feet shoulder-width apart.', 'Sit back and down, then stand tall.', 'Ten easy reps. You are warm.'] } },
+};
+const warmWords = (t) => WARM_WORDS[t] || { line: 'nice and easy, no rushing', steps: {} };
+
 /** One timed warm-up / cool-down move at a time. Skippable at any point. */
 function Stretch({ a, gentle }) {
   const warm = a.stage === 'warmup';
@@ -222,7 +240,7 @@ function Stretch({ a, gentle }) {
       <span style="width:48px"></span>
     </div>
     <div class="progress-dots mt16">${list.map((_, k) => html`<i class=${k < i ? 'done' : k === i ? 'cur' : ''}></i>`)}</div>
-    <div class="tiny mt8">Move ${i + 1} of ${list.length} · nice and easy, no rushing</div>
+    <div class="tiny mt8">Move ${i + 1} of ${list.length} · ${warmWords(a.track).line}</div>
     <div class="center mt16" key=${list[i]}>
       ${hasDemo(meta.id)
         ? html`<div style="width:200px;margin:0 auto"><${ExerciseDemo} exId=${meta.id} key=${meta.id} small=${true} /></div>`
@@ -232,7 +250,7 @@ function Stretch({ a, gentle }) {
     <div class="card mt16">
       ${gentle && meta.gentle
         ? html`<div><b>Gentle:</b> ${meta.gentle.how}</div>`
-        : html`<ol style="margin:0;padding-left:1.2em">${meta.steps.slice(0, 3).map((t) => html`<li style="margin:4px 0">${t}</li>`)}</ol>`}
+        : html`<ol style="margin:0;padding-left:1.2em">${(warm && warmWords(a.track).steps[meta.id] || meta.steps).slice(0, 3).map((t) => html`<li style="margin:4px 0">${t}</li>`)}</ol>`}
       <p class="u-mb0 tiny mt8">Stop if you feel sharp pain.</p>
     </div>
     <${StretchClock} key=${list[i] + i + a.stage} secs=${secs} />

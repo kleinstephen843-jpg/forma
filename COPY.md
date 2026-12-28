@@ -33,3 +33,11 @@ Anything a newcomer might not know gets a small ⓘ that opens a short plain exp
 
 ## Accessibility
 Body text 17px or larger, tap targets 48px or larger, no meaning by color alone.
+
+## Tracks
+Strings the plan and warm-up use for each track (E0.2). Gentle keeps today's words exactly.
+- **Plan heading:** Gentle "Your 4-week plan" · Lift "Your 4-week plan: build strength" · Lock In "Your 4-week plan: show up and build the habit".
+- **Warm-up line under the dots:** Gentle "nice and easy, no rushing" · Lift "dynamic warm-up, get loose" · Lock In "short and upbeat".
+- **Lift warm-up:** march, arm circles, bodyweight squats. "Stand tall and march in place, driving your knees up." / "Make big circles, 10 forward, then 10 back." / "Sit your hips back and down, chest up."
+- **Lock In warm-up:** same three moves, shorter and upbeat. "March in place, nice and bouncy." / "Big circles forward, then back." / "Ten easy reps. You are warm."
+- **Time choices:** Lift adds 60 and 75 minutes. Lift plans have at most 6 moves and rest 90 to 120 s on compound moves.

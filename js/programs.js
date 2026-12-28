@@ -1,6 +1,7 @@
 // 4-week program generator. Pure functions: no DOM, no storage.
 // buildProgram(profile) -> { weeks: [{ week, workouts: [{ name, exercises: [{exId, sets, reps, rest}] }] }], daysPerWeek, ... }
 import { EXERCISES, byId, hasEquipment } from './data/exercises.js';
+import { trackOf } from './track.js';
 
 // Moves to leave out when a trouble spot is chosen (gentler picks fill in).
 export const AVOID = {
@@ -69,14 +70,23 @@ export function pickFor(slot, owned, avoid, used, focus, easyFirst = false) {
 }
 
 /** How many moves fit in her minutes: roughly one every 6 minutes, 3-7. */
-export function movesFor(minutes) { return Math.max(3, Math.min(7, Math.round((Number(minutes) || 30) / 6))); }
+export function movesFor(minutes, track = 'gentle') { return Math.max(3, Math.min(track === 'lift' ? 6 : 7, Math.round((Number(minutes) || 30) / 6))); }
+
+/** E0.2: the plan heading for each track. Gentle keeps today's words exactly. */
+export function planHeading(track = 'gentle') {
+  if (track === 'lift') return 'Your 4-week plan: build strength';
+  if (track === 'lockin') return 'Your 4-week plan: show up and build the habit';
+  return 'Your 4-week plan';
+}
 
 export function buildProgram(profile = {}) {
-  const level = ['beginner', 'intermediate', 'advanced'].includes(profile.experience) ? profile.experience : 'beginner';
+  const track = trackOf(profile);
+  let level = ['beginner', 'intermediate', 'advanced'].includes(profile.experience) ? profile.experience : 'beginner';
+  if (track === 'lockin' && level === 'beginner') level = 'intermediate';   // Lock In: intermediate dose
   const owned = profile.equipment && profile.equipment.length ? profile.equipment : ['none'];
   const days = clampDays((profile.workoutDays || []).length || 3);
   const avoid = avoidSet(profile);
-  const count = movesFor(profile.minutes);
+  const count = movesFor(profile.minutes, track);
   const easy = easyStart(profile);
   const used = new Set();
   const plan = TEMPLATES[days].map(([name, slots], i) => {
@@ -93,11 +103,12 @@ export function buildProgram(profile = {}) {
         const d = e.dose[level];
         const isHold = e.unit === 'sec';
         const reps = Math.max(isHold ? 15 : 6, d.reps + (isHold ? p.reps * 2.5 : p.reps));
-        return { exId: id, sets: Math.min(4, d.sets + p.sets), reps: Math.round(reps), rest: d.rest };
+        const rest = track === 'lift' && e.kind === 'compound' ? Math.max(90, Math.min(120, d.rest)) : d.rest;   // Lift: 90-120 s on compound moves
+        return { exId: id, sets: Math.min(4, d.sets + p.sets), reps: Math.round(reps), rest };
       }),
     })),
   }));
-  return { version: 1, level, daysPerWeek: days, minutes: Number(profile.minutes) || 30, focus: profile.focus || '', weeks };
+  return { version: 1, ...(track !== 'gentle' ? { track } : {}), level, daysPerWeek: days, minutes: Number(profile.minutes) || 30, focus: profile.focus || '', weeks };
 }
 
 /** Routines for week 1 of a plan being started. If an earlier plan already saved the very same workout (same name, same moves and amounts),

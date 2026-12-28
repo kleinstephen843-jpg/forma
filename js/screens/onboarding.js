@@ -5,14 +5,14 @@ import { Icon, NumInput, Seg } from '../ui.js';
 import { cleanText } from '../clean.js';
 import { GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
-import { buildProgram, easyStart } from '../programs.js';
+import { buildProgram, easyStart, planHeading } from '../programs.js';
 import { SignInSheet, useAccountsEnabled } from './accountui.js';
 import { signedIn } from '../account.js';
 import { onDemandScreen } from '../ondemand.js';
 import { PURCHASES_OPEN } from '../config.js';
 const PlanOffer = onDemandScreen(() => import('./premiumui.js'), (m) => m.PlanOffer, '');
 import { nav } from '../nav.js';
-import { TRACKS, suggestTrack, trackLabel } from '../track.js';
+import { TRACKS, suggestTrack, trackLabel, minutesForTrack } from '../track.js';
 
 export const EQUIP_OPTIONS = [
   { id: 'none', label: 'Just my body', emoji: '🧘' },
@@ -39,6 +39,7 @@ export const TROUBLE = [
   { id: 'none', label: 'None of these', emoji: '👍' },
 ];
 export const MINUTES = [10, 20, 30, 45];
+export const minutesFor = (track) => minutesForTrack(track, MINUTES);
 export const FEELINGS = [
   { id: 'nervous', label: 'A bit nervous', sub: 'I’d like to start slowly', emoji: '🌤️' },
   { id: 'curious', label: 'Curious', sub: 'Not sure where to begin', emoji: '🙂' },
@@ -207,7 +208,7 @@ export function Onboarding() {
       render: () => html`<div class="chips">${[1, 2, 3, 4, 5, 6, 0].map((d) => html`
         <button class=${'chip' + (f.workoutDays.includes(d) ? ' on' : '')} style="min-width:64px;min-height:48px" onClick=${() => toggle('workoutDays', d)}>${DOW[d]}</button>`)}</div>
         <h2 style="margin:26px 0 6px">How long each time?</h2>
-        <div class="chips">${MINUTES.map((m) => html`
+        <div class="chips">${minutesFor(profile.track).map((m) => html`
           <button class=${'chip' + (f.minutes === m ? ' on' : '')} style="min-width:76px;min-height:48px" onClick=${() => set('minutes', m)}>${m} min</button>`)}</div>`,
     },
     {
@@ -239,7 +240,7 @@ export function Onboarding() {
     },
     {
       key: 'plan', valid: true, title: `Your plan is ready, ${f.name.trim() || 'friend'}`,
-      sub: `A gentle 4-week start${f.focuses.length ? ': ' + f.focuses.map((id) => ((FOCUS.find((x) => x.id === id) || {}).label || '').toLowerCase()).filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' and ') : ''}.`,
+      sub: profile.track === 'lift' || profile.track === 'lockin' ? planHeading(profile.track) + '.' : `A gentle 4-week start${f.focuses.length ? ': ' + f.focuses.map((id) => ((FOCUS.find((x) => x.id === id) || {}).label || '').toLowerCase()).filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' and ') : ''}.`,
       render: () => {
         const prog = buildProgram(profile);
         const w1 = prog.weeks[0];

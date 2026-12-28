@@ -4,9 +4,10 @@ import { html, useState } from '../lib.js';
 import { store, uid } from '../store.js';
 import { Icon, Sheet, toast, confetti } from '../ui.js';
 import { DOW } from '../calc.js';
+import { trackOf } from '../track.js';
 import { EXERCISES } from '../data/exercises.js';
-import { buildProgram, planRoutines } from '../programs.js';
-import { FOCUS, TROUBLE, MINUTES } from './onboarding.js';
+import { buildProgram, planRoutines, planHeading } from '../programs.js';
+import { FOCUS, TROUBLE, minutesFor } from './onboarding.js';
 
 const nm = (id) => (EXERCISES.find((e) => e.id === id) || {}).name || id;
 
@@ -50,7 +51,7 @@ export function PlanSheet({ onClose }) {
     <span class="emoji">${emoji}</span><span class="col"><b>${label}</b>${sub && html`<span class="small">${sub}</span>`}</span>
     <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`;
 
-  return html`<${Sheet} title="Your 4-week plan" onClose=${onClose}>
+  return html`<${Sheet} title=${planHeading(trackOf(p0))} onClose=${onClose}>
     ${step === 0 && html`<h3>What do you want most?</h3><p class="small" style="margin:4px 0 12px">Pick as many as you like. We’ll shape your plan around them.</p>
       ${FOCUS.map((g) => opt(f.focuses.includes(g.id), () => toggleF(g.id), g.emoji, g.label, g.sub))}`}
     ${step === 1 && html`<h3>Anything we should go easy on?</h3><p class="small" style="margin:4px 0 12px">Choose any that bother you. We’ll lean on gentler moves.</p>
@@ -58,9 +59,9 @@ export function PlanSheet({ onClose }) {
         style="flex-direction:column;align-items:flex-start;margin:0" onClick=${() => toggleT(g.id)}>
         <span class="emoji">${g.emoji}</span><b>${g.label}</b></button>`)}</div>`}
     ${step === 2 && html`<h3>How long each time?</h3><p class="small" style="margin:4px 0 12px">So your plan fits the time you really have.</p>
-      <div class="chips">${MINUTES.map((m) => html`<button class=${'chip' + (f.minutes === m ? ' on' : '')} style="min-width:76px;min-height:48px"
+      <div class="chips">${minutesFor(trackOf(p0)).map((m) => html`<button class=${'chip' + (f.minutes === m ? ' on' : '')} style="min-width:76px;min-height:48px"
         onClick=${() => setF({ ...f, minutes: m })}>${m} min</button>`)}</div>`}
-    ${step === 3 && html`<p class="small" style="margin:0 0 12px">A gentle 4-week start, shaped around your answers.</p>
+    ${step === 3 && html`<p class="small" style="margin:0 0 12px">${trackOf(p0) === 'gentle' ? 'A gentle 4-week start, shaped around your answers.' : 'Shaped around your answers.'}</p>
       <div class="u-g8 grid2">${prog.weeks.map((w) => html`<div class=${'card' + (w.week === 1 ? ' tint' : '')} style="padding:12px;margin:0">
         <div class="small"><b>Week ${w.week}</b></div><div class="u-mt4 small">${w.note}</div></div>`)}</div>
       <h3 style="margin:18px 0 6px">This week</h3>
