@@ -46,3 +46,6 @@ Strings the plan and warm-up use for each track (E0.2). Gentle keeps today's wor
 - Goal label for ages 13 to 17: "Lose weight (talk to a parent or doctor first)"
 - Home card (one time): "Growing bodies need plenty of food and sleep. Big changes to how you eat are best planned with a parent or doctor."
 - Daily targets note: "For under 18s, calories can’t go below your maintenance minus 10%."
+
+## Levels and points (E2.4)
+Lock In and Lift only. Profile has "Show levels and points" to hide them. Points: workout 10, short workout 5, a day with food logged 3, protein goal hit 2, a personal best 5. Levels: Starter, Regular (30), Committed (100), Locked In (250), Unstoppable (500), Legend (1000). Level-up screen: "Level up", the name, "You keep showing up, and it shows.", button "Keep going".

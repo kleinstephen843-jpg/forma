@@ -11,6 +11,7 @@ import {
 import { byId } from '../data/exercises.js';
 import { AskCard } from './askcard.js';
 import { StreakChip } from './streakui.js';
+import { LevelChip, LevelUp } from './levelui.js';
 import { onDemandScreen } from '../ondemand.js';
 import { trialNote } from '../premiumuse.js';
 // The workout player is fetched when she taps Start (and quietly when idle), so the first screen does not download it.
@@ -79,6 +80,8 @@ export function Home() {
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
     <${StreakChip} s=${s} today=${today} />
+    <${LevelChip} s=${s} />
+    <${LevelUp} s=${s} />
     <${AdaptCard} />
     ${trialNote(premium(s), PRICES) && html`<${TrialNote} />`}
     ${s.settings.premiumTourPending && !s.settings.premiumTourSeen && isPremium(s) && html`<${PremiumTour} />`}

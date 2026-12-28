@@ -26,6 +26,7 @@ import { confetti } from '../ui.js';
 import { trackOf } from '../track.js';
 import { e1rmHistory, weeklyHardSets, SET_TARGET } from '../lifts.js';
 import { GROUPS, byId as exById } from '../data/exercises.js';
+import { LevelCard } from './levelui.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
 // Saved data is a new object after each change.
@@ -154,6 +155,7 @@ export function Progress({ params = {} }) {
       <div class="mt12">${logged.length ? html`<${BarChart} unit=" g" bars=${prot} target=${t.protein} color="var(--protein)" overColor="var(--protein)" />` : html`<p class="small first-week-line" style="margin:4px 0">Your first week will show here.</p>`}</div>
     </div>
 
+    <${LevelCard} s=${s} />
     ${trackOf(s.profile) === 'lift' && html`<${TrainingWeek} history=${s.history} />`}
 
     <!-- PRs -->

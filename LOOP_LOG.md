@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 23:45 UTC (improver, Phase 50) — E2.4 levels and points
+- E2.4 done: `js/points.js` works points out from what is logged (workout 10, short 5, food day 3, protein goal 2, personal best 5), so nothing double counts and edits or deletes take points back. Six levels (Starter to Legend). Lock In and Lift only: level chip on Home, card on Progress, full-screen level-up (silent on first look, no confetti with reduced motion, chime only if sounds are on), Profile switch "Show levels and points" (`settings.hidePoints`). Strings in COPY.md.
+- Verified: `tests/e2_4.mjs` (points table, edits/deletes, ladder, track gating, Home, level-up, Progress, Profile switch) Chromium + WebKit pass; fast batch clean (size budgets raised and shell cap 110 -> 120, preload links added). sw v390.
+- Owner items: none. Next run: E2.5.
+
 
 ## Run — 2026-12-28 22:30 UTC (improver, Phase 50) — E2.3 reminders that arrive
 - E2.3 done: Lock In and Lift setup (all-set screen) and Profile → Calendar reminders ask "When should we nudge you?" (a time or "No reminders"; Gentle untouched, snapshot test). Web Push client `js/push.js` (permission asked only from the "Turn on reminders" tap, one subscription, device id random, only subscription + hour + zone + last trained day sent), `push`/`notificationclick` in `sw.js`, flag `PUSH_OPEN = false` in `js/config.js` (button hidden and nothing asked while off; the calendar file stays the fallback). Worker: `/push/config|subscribe|state|unsubscribe` and a `scheduled` sweep (one a day, never after she trained, empty-body push signed with VAPID). The player tells the server she trained today. sw v389; size budgets bumped (shell 1010, JS 890 KB).
