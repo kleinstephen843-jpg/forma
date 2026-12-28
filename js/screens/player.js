@@ -65,6 +65,7 @@ export function Player() {
   const [addW, setAddW] = useState({}); // exIds where she tapped "+ Add weight"
   const [oldOk, setOldOk] = useState(false); // she chose to keep going with a workout left from an earlier day
   const painTip = !s.settings.painTipSeen;
+  const effortOn = !!s.settings.effortSets && ['lift', 'prep'].includes(trackOf(s.profile)); // E1.6
   useEffect(() => keepAwake(), []);
   // A phone call or a chat that leaves the app for a few minutes must not count as workout time (persona 58).
   useEffect(() => {
@@ -178,7 +179,8 @@ export function Player() {
           value=${String(st.reps)}
           onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].reps = v === '' ? 0 : Math.round(v); })} />
         <button class=${'set-check' + (st.done ? ' on' : '')} aria-label=${st.done ? 'Mark set not done' : 'Complete set'} onClick=${() => toggleSet(i)}><${Icon} name="check" size=${22} stroke=${3} /></button>
-      </div>`)}
+      </div>${effortOn && st.done && ex.unit !== 'sec' && html`<div class="row gap8 rir-row" role="group" aria-label=${`Set ${i + 1}: reps left in the tank`} style="flex-wrap:wrap;padding:2px 0 8px"><span class="tiny">Reps left</span>
+        ${[0, 1, 2, 3, 4].map((n) => html`<button class=${'chip' + (st.rir === n ? ' on' : '')} data-rir=${n} aria-pressed=${st.rir === n ? 'true' : 'false'} style="min-height:36px;min-width:36px" onClick=${() => upd((x) => { const t = x.exercises[x.idx].sets[i]; if (t.rir === n) delete t.rir; else t.rir = n; })}>${n === 4 ? '4+' : n}</button>`)}</div>`}`)}
       <div class="row between mt8">
         <span class="row gap8"><button class="link" onClick=${() => upd((x) => { const e = x.exercises[x.idx]; const l = e.sets[e.sets.length - 1]; const { drop: _d, ...rest } = l; e.sets.push({ ...rest, done: false }); })}>+ Add set</button>
         ${ex.unit !== 'sec' && !hideW && html`<button class="link" id="add-drop" onClick=${() => upd((x) => { const e = x.exercises[x.idx]; e.sets.push(dropSet(e.sets[e.sets.length - 1], units)); })}>+ Drop set</button>`}</span>

@@ -13,7 +13,8 @@ function recent(history, exId, n = 3) {
     const done = e?.sets?.filter((x) => x.done) || [];
     if (!done.length) continue;
     const weights = done.map((x) => +x.weight || 0);
-    out.push({ effort: history[i].effort || null, weight: Math.max(...weights), reps: done.map((x) => +x.reps || 0), sets: done.length });
+    const rirs = done.map((x) => x.rir).filter((v) => Number.isFinite(+v) && v !== null && v !== '').map(Number);
+    out.push({ effort: history[i].effort || null, weight: Math.max(...weights), reps: done.map((x) => +x.reps || 0), sets: done.length, rir: rirs.length ? rirs[rirs.length - 1] : null });
   }
   return out;
 }
@@ -33,7 +34,11 @@ export function suggestNext(history, exId, { units = 'imperial', unit = 'reps', 
   const sameBefore = r[1] && Math.abs(r[1].weight - last.weight) < 0.01;
   const toughTwice = last.effort === 'tough' && r[1]?.effort === 'tough' && sameBefore;
   let kind = 'same', shown = shownLast;
-  if (toughTwice) { kind = 'down'; shown = Math.max(step, roundTo(shownLast - step, step)); }
+  // E1.6: reps in reserve, when she logged it (Lift/Prep). 3+ spare at the target reps = one step up; 0 spare twice at the same weight = back off.
+  if (last.rir !== null) {
+    if (last.rir === 0 && r[1] && r[1].rir === 0 && sameBefore) { kind = 'down'; shown = Math.max(step, roundTo(shownLast - step, step)); }
+    else if (last.rir >= 3 && metTarget) { kind = 'up'; shown = roundTo(shownLast + step, step); }
+  } else if (toughTwice) { kind = 'down'; shown = Math.max(step, roundTo(shownLast - step, step)); }
   else if (last.effort === 'easy' && metTarget) { kind = 'up'; shown = roundTo(shownLast + step, step); }
   else if (last.effort === 'just-right' && metTarget && sameBefore && r[1].effort !== 'tough') { kind = 'up'; shown = roundTo(shownLast + step, step); }
   if (kind === 'same') return { kg: last.weight, shown: shownLast, kind, text: 'Same weight again, and let it feel smooth.' };

@@ -2006,3 +2006,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-28 01:50 UTC (improver, Phase 50) — E0.3 emoji follow the person
 - E0.3 done: new `pe(emoji, sex)` in calc.js strips the ♀ form unless sex is Female; used in setup (pain zones, activity options), Programs list and detail, Posture sheet. Female output unchanged. sw v373.
 - Verified: `tests/e0_3.mjs` (unit + setup walk as Male shows no ♀, Female keeps it) in Chromium and WebKit; e0_2 WebKit still passes; `tests/size.mjs` still the known owner item. Note: `tests/e0_1.mjs` picks Male via a button/select fallback, but Seg uses role=tab, so its "male" cases may not really select Male (not changed; Lane A, harmless to results).
+
+## Run — 2026-12-28 17:30 UTC (improver, Phase 50) — E1.6 effort per set
+- E1.6 done: optional "Reps left" chips (0 to 4+) under each finished set in the player, only on Lift/Prep and only when Profile → "Reps left in the tank" is on (off by default). `suggestNext` uses it when present: 3+ spare at target reps = one step up; 0 spare twice at the same weight = back off; no RIR = old behaviour. Gentle's "How hard did that feel?" untouched. sw v383.
+- Verified: `tests/progression.mjs` (7 new RIR cases), `tests/e1_6.mjs` in Chromium and WebKit; run-fast passed except as noted. Note: the rest clock covers the chips until it ends or is skipped. Owner items: none.

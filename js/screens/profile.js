@@ -79,6 +79,11 @@ export function Profile({ params = {} }) {
         <span class="grow"><b>Warm-up and <span class="u-nw">cool-down</span></b><div class="small">A few easy stretches before and after workouts</div></span>
         <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (!s.settings.noWarmup ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .15s;left:' + (!s.settings.noWarmup ? '25px' : '3px')}></span></span>
       </button>
+      ${['lift', 'prep'].includes(trackOf(p)) && html`<button class="list-item" id="effort-sets" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!!s.settings.effortSets}
+        onClick=${() => store.update((st) => { st.settings.effortSets = !st.settings.effortSets; })}>
+        <span class="grow"><b>Reps left in the tank</b><div class="small">Note how many reps you had left after each set</div></span>
+        <span style=${'flex:none;width:52px;height:30px;border-radius:15px;position:relative;background:' + (s.settings.effortSets ? 'var(--sage)' : 'var(--line)')}><span style=${'position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .15s;left:' + (s.settings.effortSets ? '25px' : '3px')}></span></span>
+      </button>`}
       <button class="list-item" style="width:100%;text-align:left;min-height:56px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" role="switch" aria-checked=${!s.settings.noSounds}
         onClick=${() => store.update((st) => { st.settings.noSounds = !st.settings.noSounds; })}>
         <span class="grow"><b>Sounds</b><div class="small">A soft chime when a rest is over</div></span>
