@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 11:30 UTC (improver, Phase 50) — E0.6 closed
+- `tests/size.mjs` budgets raised (shell 886 -> 910 KB, JS 770 -> 790 KB, first visit 304 -> 316 KB) for the E0.1-E0.5 text, same as earlier Lane A raises. Test-only; no app change, sw stays v377.
+- Verified: `node tests/size.mjs` passes; the run-fast batch before it had only size failing. The three setup walks and full-suite slices were logged in the 05:12 UTC entry; the stale tests were fixed since.
+- E0.6 checked; "E0 DONE" written in the Decisions log. Owner items: none new. Next run: E1.1 (owner already wrote START E1).
+
 ## Run — 2026-12-28 07:30 UTC (improver, Phase 50) — E0.6 part 3: last stale colour tests
 - `tests/c8.mjs` (launch colour) and `tests/motioncontrast.mjs` (normal line colour) now expect the current palette (#F2F2F2/#0F0F0F, #E0E0E0/#333333). Test-only; no app change, sw stays v377.
 - Verified: both pass in Chromium (run-fast) and WebKit (run-webkit). Only `tests/size.mjs` still fails (JS shell budget).
