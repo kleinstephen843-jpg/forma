@@ -56,6 +56,7 @@ function ex(id, name, kind, primary, secondary, equipment, level, about, steps, 
 
 import { GENTLE } from './gentle.js';
 import { liftBasics } from './exercises-lift.js';
+import { liftMore } from './exercises-lift2.js';
 
 /** A mobility / balance move: same shape as ex(), flagged so warm-ups and cool-downs can find it. */
 const mob = (id, name, kind, primary, secondary, equipment, ...rest) => ({ ...ex(id, name, kind, primary, secondary, equipment, 'beginner', ...rest), mobility: true });
@@ -474,6 +475,7 @@ export const EXERCISES = [
     ['Small lifts are plenty. Keep your neck long.', 'Keep your legs relaxed on the floor.', 'If your lower back feels pinched, rest your forehead and lift only your arms a little.'],
     'Keep your arms on the floor and just slide them out and in.', 'Hold the lift for three breaths.'),
   ...liftBasics(ex),
+  ...liftMore(ex),
 ];
 
 export const byId = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));

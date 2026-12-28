@@ -529,3 +529,7 @@ export const DEMOS = {
     frames: pingpong({ h: [112, 91], t: 270, foot: [140, 109], foot2: [144, 109], ft: 90, ua: 48, fa: 180 }, { ua: 180, fa: 180 }),
   },
 };
+
+// E1.2: moves that share the motion of an existing cartoon get their own name and cue (rows in data/exercises-lift2.js).
+import { LIFT2_ROWS } from './data/exercises-lift2.js';
+for (const r of LIFT2_ROWS) { const d = DEMOS[r[12]]; if (d && !DEMOS[r[0]]) DEMOS[r[0]] = { ...d, name: r[1], cue: r[13] }; }

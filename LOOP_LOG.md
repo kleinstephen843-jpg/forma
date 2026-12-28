@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 13:45 UTC (improver, Phase 50) — E1.2 machines, cables and the rest
+- E1.2 done: 58 new lift-tagged moves in `js/data/exercises-lift2.js` (every move named in the task, plus variations; face pull not duplicated), library now 152. Full fields, dose, gentle version (from the easier text). Cartoons reuse the motion of a close existing demo with each move's own name and cue (not new drawings); said so in ROADMAP.
+- Verified: `tests/e1_2.mjs`, e1_1 (count check loosened), gentle, exercisecopy, featuresdoc, size via run-fast (pass); WebKit pass. `tests/size.mjs` budgets raised (shell 965, JS 845, first visit 358 KB). sw v379. README/FEATURES counts now 152.
+- Owner items: none. Next run: E1.3.
+
 ## Run — 2026-12-28 12:40 UTC (improver, Phase 50) — E1.1 barbell basics
 - E1.1 done: 15 barbell moves in new `js/data/exercises-lift.js` (tagged `lift: true`, all fields, dose, gentle version, a cartoon each in `demo_poses.js`; plate at the hand stands for the bar; looked at a contact sheet of all 15 and fixed the dips). New `liftVisible()`: they show in swap suggestions and the muscle lists ("my equipment") only on the Lift track with a barbell or full gym; the AI catalog skips them; Gentle can still find them with "my equipment" off. Plan builder untouched, so Gentle plans are unchanged. sw v378, preload and sw SHELL list updated, FEATURES/README counts 79 -> 94.
 - Verified: `tests/e1_1.mjs` (counts, fields, demos, visibility rules, gentle snapshot), exercisecopy, gentle, preload, swap, e0_2, smoke via run-fast; WebKit pass. `tests/size.mjs` budgets raised (shell 935, JS 815, first visit 332 KB) for the new data.
