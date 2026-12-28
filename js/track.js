@@ -20,5 +20,5 @@ export function suggestTrack(a = {}) {
   return 'gentle';
 }
 
-/** E0.2: the time choices for a track. Lift adds 60 and 75; the others keep the usual list. */
-export function minutesForTrack(track, base = [10, 20, 30, 45]) { return track === 'lift' ? [...base, 60, 75] : base; }
+/** E0.2: the time choices for a track. Lift adds 60, 75 and 90 (E1.4); the others keep the usual list. */
+export function minutesForTrack(track, base = [10, 20, 30, 45]) { return track === 'lift' ? [...base, 60, 75, 90] : base; }

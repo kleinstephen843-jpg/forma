@@ -71,7 +71,12 @@ export function pickFor(slot, owned, avoid, used, focus, easyFirst = false) {
 }
 
 /** How many moves fit in her minutes: roughly one every 6 minutes, 3-7. */
-export function movesFor(minutes, track = 'gentle') { return Math.max(3, Math.min(track === 'lift' ? 6 : 7, Math.round((Number(minutes) || 30) / 6))); }
+export function movesFor(minutes, track = 'gentle') {
+  const m = Number(minutes) || 30;
+  // E1.4: Lift sessions run up to 90 minutes and 8 moves; up to 45 minutes it is unchanged (cap 6).
+  if (track === 'lift') return Math.max(3, Math.min(8, Math.round(m / (m >= 45 ? 7.5 : 6))));
+  return Math.max(3, Math.min(7, Math.round(m / 6)));
+}
 
 /** E0.2: the plan heading for each track. Gentle keeps today's words exactly. */
 export function planHeading(track = 'gentle') {

@@ -43,3 +43,22 @@ export function suggestNext(history, exId, { units = 'imperial', unit = 'reps', 
     text: kind === 'up' ? 'That felt good last time. A tiny step up is optional.' : 'No rush. A little lighter can feel better today.',
   };
 }
+
+/** E1.4: warm-up sets from the working weight (kg inside): about 50% x 8, 70% x 5, 85% x 2, rounded to the plate step
+ *  (5 lb or 2.5 kg) in the unit she sees. Sets that would round to the empty bar or to the working weight itself are dropped.
+ *  Returns [] when there is no working weight. */
+export function warmupSets(workingKg, units = 'imperial', barKg = 0) {
+  const w = +workingKg; if (!(w > 0)) return [];
+  const imp = units !== 'metric';
+  const shownWork = imp ? w * 2.2046226 : w;
+  const step = imp ? 5 : 2.5;
+  const bar = barKg > 0 ? (imp ? barKg * 2.2046226 : barKg) : 0;
+  const out = [];
+  for (const [pct, reps] of [[0.5, 8], [0.7, 5], [0.85, 2]]) {
+    const shown = Math.round((shownWork * pct) / step) * step;
+    if (shown < step || shown <= bar || shown >= Math.round(shownWork / step) * step) continue;
+    if (out.length && out[out.length - 1].shown === shown) continue;
+    out.push({ pct, reps, shown, kg: imp ? shown / 2.2046226 : shown });
+  }
+  return out;
+}

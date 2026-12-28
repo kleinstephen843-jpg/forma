@@ -7,7 +7,7 @@ import { ExerciseDemo, hasDemo } from '../demos.js';
 import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
-import { suggestNext } from '../progression.js';
+import { suggestNext, warmupSets } from '../progression.js';
 import { cleanNote, lastNoteFor, NOTE_MAX } from '../notes.js';
 import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
@@ -146,6 +146,19 @@ export function Player() {
         <div class="u-ink2 small">${sg.text}</div>
         ${applied ? html`<div class="tiny mt8">Added to your sets. You can change it anytime.</div>`
           : html`<button class="u-mh48 btn secondary mt8" onClick=${() => upd((x) => { x.exercises[x.idx].sets.forEach((t) => { if (!t.done) t.weight = sg.kg; }); })}>Use ${sg.shown} ${wUnit(units)}</button>`}
+      </div>`;
+    })()}
+
+    ${(() => {
+      // E1.4: Lift only. Before the first heavy compound move, offer warm-up sets worked out from the working weight; one tap skips.
+      if (trackOf(s.profile) !== 'lift' || meta?.kind !== 'compound' || ex.sets.some((x) => x.done) || a.warmSkip) return null;
+      if (a.exercises.findIndex((e) => byId[e.exId]?.kind === 'compound' && e.sets.some((x) => +x.weight > 0)) !== a.idx) return null;
+      const ws = warmupSets(Math.max(...ex.sets.map((x) => +x.weight || 0)), units);
+      if (!ws.length) return null;
+      return html`<div class="card flat mt16" id="warmup-sets" style="padding:10px 12px">
+        <div style="font-weight:700">Warm-up sets first</div>
+        <div class="u-ink2 small">${ws.map((x) => `${x.shown} ${wUnit(units)} × ${x.reps}`).join(' · ')}</div>
+        <button class="u-mh48 link" id="skip-warmup" onClick=${() => upd((x) => { x.warmSkip = true; })}>Skip warm-up sets</button>
       </div>`;
     })()}
 

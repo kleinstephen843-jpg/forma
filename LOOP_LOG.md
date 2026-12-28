@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 16:00 UTC (improver, Phase 50) — E1.4 longer sessions and warm-up sets
+- E1.4 done: Lift time choices now 60, 75, 90; `movesFor` lets Lift reach 8 moves (same as before up to 45 min). New `warmupSets` in `js/progression.js` (about 50% x 8, 70% x 5, 85% x 2, rounded to 5 lb / 2.5 kg, sets at the bar or the working weight dropped). The player shows a "Warm-up sets first" card on the first heavy compound move (Lift only, before any set is done) with a "Skip warm-up sets" button. Saved sets and history unchanged.
+- Verified: `tests/e1_4.mjs` (lb and kg maths, skip, Gentle shows nothing), e0_2 (limits updated to E1.4), programs, e1_3 via run-fast; full fast batch passes; WebKit pass for e1_4, e0_2, b2. sw v381.
+- Owner items: none. Next run: E1.5.
+
 ## Run — 2026-12-28 15:10 UTC (improver, Phase 50) — E1.3 Lift programs
 - E1.3 done: seven programs (Full Body 3×, Upper/Lower 4×, PPL 6×, PHUL 4×, Classic 5-day split, Beginner Linear 5×5, Glute-focused 4×), 8 or 12 weeks, a deload every 4th week (so the last week too), built from the E1 moves with equipment fallbacks and trouble-spot rules; hypertrophy days carry a rep range (`repsHi`). They show in the Programs list only for the Lift track with a barbell or gym; the 4-week plan builder uses the first four weeks (ending in a deload) of the program that fits her days. Gentle list and plan snapshot unchanged.
 - Verified: `tests/e1_3.mjs`, library, programs, e0_2, e1_1, e1_2, preload, size via run-fast; Programs/plan browser tests (b2, kk7, polishplan, e0_1, e0_3) in Chromium; WebKit run for b2, kk7, polishplan, e0_1 below. `tests/size.mjs` budgets raised (shell 990, JS 870, first visit 375 KB). sw v380.
