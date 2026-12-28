@@ -163,7 +163,7 @@ export function Progress({ params = {} }) {
     <div class="card" style="padding:6px 16px">
       ${!prs.length && html`<${Empty} emoji="🏆" action="Go to Workouts" onAction=${() => nav.go('workouts')}>Enter the weight you use during workouts and your best lifts will show up here.<//>`}
       ${prs.map((p) => html`<div class="list-item"><span class="thumb" style="background:var(--gold-soft);color:var(--gold-text)"><${Icon} name="trophy" size=${20} /></span>
-        <div class="grow"><b>${p.name}</b><div class="tiny">${fmtDate(p.date)}</div>${trackOf(s.profile) === 'lift' && e1rmHistory(s.history, p.exId).length > 0 && html`<button class="u-mh48 link" data-e1rm=${p.exId} onClick=${() => setLiftHist(p.exId)}>Estimated 1-rep max</button>`}</div>
+        <div class="grow"><b>${p.name}</b><div class="tiny">${fmtDate(p.date)}</div>${trackOf(s.profile) === 'lift' && e1rmHistory(s.history, p.exId).length > 0 && html`<button class="u-mh48 link" style="text-align:left" data-e1rm=${p.exId} onClick=${() => setLiftHist(p.exId)}>Estimated 1-rep max</button>`}</div>
         <span class="pr-badge">${weightOut(p.weight, units)} ${wUnit(units)} × ${p.reps}</span></div>`)}
     </div>
 
@@ -430,7 +430,7 @@ function TrainingWeek({ history }) {
     <div class="section-title"><h2>This week’s training</h2><span class="small">hard sets</span></div>
     <div class="card">
       <p class="small" style="margin:0 0 8px">Finished sets this week for each muscle group. About ${SET_TARGET.low} to ${SET_TARGET.high} a week is a good range for most people.</p>
-      ${rows.map((r) => html`<div class="mt8" data-mg=${r.id} data-status=${r.status}><div class="row between"><b>${r.name}</b><span class="tiny">${r.sets} · ${word[r.status]}</span></div>
+      ${rows.map((r) => html`<div class="mt8" data-mg=${r.id} data-status=${r.status}><div class="row between u-wrap"><b style="overflow-wrap:normal">${r.name}</b><span class="tiny u-nw" style="margin-left:auto">${r.sets} · ${word[r.status]}</span></div>
         <div style="height:8px;background:var(--line);border-radius:4px;position:relative;overflow:hidden" role="img" aria-label=${`${r.name}: ${r.sets} hard sets, ${word[r.status]}`}>
           <div style=${`height:100%;width:${Math.min(100, Math.round(r.sets / (SET_TARGET.high * 1.25) * 100))}%;background:${r.status === 'on' ? 'var(--gold)' : r.status === 'over' ? 'var(--peach)' : 'var(--muted)'}`}></div></div></div>`)}
     </div>
