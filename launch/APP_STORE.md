@@ -131,6 +131,8 @@ Not collected: ads data, tracking identifiers, location, contacts, browsing hist
 ## Age rating (the questionnaire answers to give; not confirmed against Apple's current form)
 Source: https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings (**not read this run**). Likely answers: no violence, no sexual content, no profanity, no gambling, no horror, no contests, no unrestricted web access, no user-generated content shared with others, no medical or treatment information (Kindstart gives general information, not advice), health and wellness topics: yes, in a general way (check the exact wording of that new question). Expected rating: 4+ (**not confirmed**; Apple computes it).
 
+**Minimum age in the app (E0.5).** Setup refuses an age under 13 ("Kindstart is for people 13 and older. Ask a parent about apps made for kids your age.") and saves nothing; ages 13 to 17 get the under-18 guardrails. If the rating questionnaire or Apple's kids rules ask, say the app is not made for children under 13. Choosing the age band in App Store Connect is the owner's step (**not confirmed**).
+
 ## Notes for the reviewer (paste into "App Review Information")
 ```
 Kindstart works without an account. Open the app and tap through the short sign-up questions; nothing needs a password.

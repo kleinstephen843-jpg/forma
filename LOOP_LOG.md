@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 03:45 UTC (improver, Phase 50) — E0.5 under 13
+- E0.5 done: age 1–12 on the setup "about" step shows "Kindstart is for people 13 and older. Ask a parent about apps made for kids your age." and Continue stays disabled; nothing saved (profile is only written at finish). 13+ unchanged. privacy.html and launch/APP_STORE.md updated. sw v375.
+- Verified: `tests/e0_5.mjs` Chromium + WebKit pass. run-fast: b5 and healthcalc failed in the batch but pass alone (load flakes). `tests/size.mjs` FAILS on the base commit too (shell 886 KB / JS 770 KB / preload 304 KB budgets exceeded by the E0.1–E0.4 additions): owner item, not touched.
+- Owner items: size budget decision (raise budgets or trim).
+
 ## Run — 2026-12-28 03:15 UTC (improver, Phase 50) — E0.4 under-18 guardrails
 - E0.4 done: `isMinor`, `goalLabel`, `calorieFloor` in calc.js; ages 13-17 get lose = maintenance -10% at most, muscle = +7%, custom/restored calories clamp to the floor inside `currentTargets` (so a restored backup or Profile → Adjust cannot go lower; Adjust shows the reason line); goal label nudge in setup and Profile; one-time Home card (`settings.minorNoteSeen`); premium.js sends `minor:true` and worker.js appends an under-18 rule to the scan, describe, ask and week prompts (thinking settings untouched). Share my week card never touches photos (tested). NEEDS MANUAL WORKER REDEPLOY.
 - Verified: `tests/e0_4.mjs` Chromium + WebKit pass; e0_1..e0_3 pass. run-fast: `tests/size.mjs` fails with and without my change (shell size, already failing before; Lane B/QA); b5 and healthcalc failed once under load, pass alone (load flake, not fixed). Full-suite slices not run this run.

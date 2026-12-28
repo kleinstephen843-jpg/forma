@@ -143,7 +143,8 @@ export function Onboarding() {
       render: () => html`
         <label class="field"><span>Age</span><${NumInput} value=${f.age} onChange=${(v) => set('age', v)} placeholder="e.g. 48" unit="years" ariaLabel="Age" /></label>
         <label class="field"><span>Sex (for the calorie estimate)</span>
-          <${Seg} value=${f.sex} onChange=${(v) => set('sex', v)} options=${[{ id: 'female', label: 'Female' }, { id: 'male', label: 'Male' }]} /></label>`,
+          <${Seg} value=${f.sex} onChange=${(v) => set('sex', v)} options=${[{ id: 'female', label: 'Female' }, { id: 'male', label: 'Male' }]} /></label>
+        ${Number(f.age) >= 1 && Number(f.age) < 13 && html`<p id="under13" role="alert" class="small" style="margin:8px 0 0">Kindstart is for people 13 and older. Ask a parent about apps made for kids your age.</p>`}`,
     },
     {
       key: 'body', valid: heightCm > 120 && heightCm < 230 && weightKg > 30 && weightKg < 300, title: 'Height & weight',

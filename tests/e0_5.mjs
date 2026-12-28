@@ -1,0 +1,21 @@
+// E0.5: under 13 setup stops kindly; 13 and up continues; nothing saved.
+import fs from 'node:fs';
+import { chromium, serve } from './lib/seed.mjs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const srv = await serve(5498); const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' }); const p = await ctx.newPage(); p.setDefaultTimeout(8000);
+await p.goto('http://127.0.0.1:5498/'); await p.waitForTimeout(800);
+await p.getByRole('button', { name: /Get started/ }).click(); await p.waitForTimeout(250);
+await p.getByPlaceholder('Your first name').fill('Sam'); await p.getByRole('button', { name: /Continue/ }).click(); await p.waitForTimeout(250);
+const msg = /Kindstart is for people 13 and older\. Ask a parent about apps made for kids your age\./;
+await p.getByLabel('Age').fill('12'); await p.waitForTimeout(200);
+ok(msg.test(await p.locator('body').innerText()), 'age 12 shows the kind message');
+ok(await p.getByRole('button', { name: /Continue/ }).isDisabled(), 'Continue stays disabled at 12');
+ok(!(await p.evaluate(() => localStorage.getItem('unfold:v1') || '')).includes('"profile":{'), 'nothing saved');
+await p.getByLabel('Age').fill('13'); await p.waitForTimeout(200);
+ok(!msg.test(await p.locator('body').innerText()), '13 shows no message');
+ok(await p.getByRole('button', { name: /Continue/ }).isEnabled(), '13 continues');
+await p.getByLabel('Age').fill('30'); await p.waitForTimeout(200);
+ok(await p.getByRole('button', { name: /Continue/ }).isEnabled(), '30 continues');
+ok(/under 13/.test(fs.readFileSync('privacy.html', 'utf8')) && /E0\.5/.test(fs.readFileSync('launch/APP_STORE.md', 'utf8')), 'privacy and launch notes mention it');
+await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'e0_5 ok'); process.exit(bad ? 1 : 0);
