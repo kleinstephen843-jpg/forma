@@ -235,7 +235,7 @@ export function Onboarding() {
         <div class="card tint mt12"><div class="row"><span class="u-fs15">🗓️</span>
           <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${f.workoutDays.map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
         <div class="card mt12" id="setup-track"><div class="row between"><div class="small">Your track: <b>${trackLabel(profile.track)}</b></div>
-          <button class="link" id="track-change" onClick=${() => set('track', TRACKS[(TRACKS.findIndex((x) => x.id === profile.track) + 1) % 3].id)}>Change</button></div>
+          <button class="link" id="track-change" style="flex:none" onClick=${() => set('track', TRACKS[(TRACKS.findIndex((x) => x.id === profile.track) + 1) % 3].id)}>Change</button></div>
           <div class="tiny u-mt4">${(TRACKS.find((x) => x.id === profile.track) || TRACKS[0]).sub}</div></div>
         <p class="tiny mt16">Targets use the Mifflin-St Jeor formula and your activity level. They’re a starting point, not medical advice — check with your doctor if you have health conditions.</p>`,
     },

@@ -35,7 +35,7 @@ for (const [W, H, scale] of [[320, 568, 1], [320, 568, 1.6], [390, 844, 1]]) {
   await p.goto(`http://127.0.0.1:${PORT}/`); await p.getByText(/check with your doctor/i).waitFor(); await p.addStyleTag({ content: `html{font-size:${scale * 100}%}` });
   await p.getByRole('button', { name: /Get started/ }).click(); await p.getByPlaceholder('Your first name').fill('Anna'); await cont();
   await p.getByLabel('Age').fill('55'); await cont();
-  await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('5'); await p.getByLabel('Weight').fill('150'); await cont(); await cont();
+  await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('5'); await p.getByLabel('Weight').fill('150'); await cont(); await p.getByRole('button', { name: /Feel healthier/ }).click(); await cont(); // goals start empty since 2026-12-27: pick one
   await p.getByText('What do you want most?').waitFor(); await p.getByRole('button', { name: /Joints and balance/ }).click(); await cont();
   const skip = p.getByRole('button', { name: 'Skip this one' }); await skip.waitFor(); await p.evaluate(() => scrollTo(0, 120)); await p.waitForTimeout(200);
   const f = await p.evaluate(() => { const s = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Skip this one'); const foot = s.parentElement; const r = document.createRange(); r.selectNodeContents(s);
