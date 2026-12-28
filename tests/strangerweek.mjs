@@ -27,7 +27,7 @@ await ctx.clock.setFixedTime(at(DAYS[0]));
 await p.goto(ORIGIN + '/'); await p.getByText(/check with your doctor/i).waitFor();
 const cont = () => p.getByRole('button', { name: /Continue/ }).click();
 await p.getByRole('button', { name: /Get started/ }).click(); await p.getByPlaceholder('Your first name').fill('Joan'); await cont();
-await p.getByLabel('Age').fill('57'); await cont(); await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('4'); await p.getByLabel('Weight').fill('160'); await cont(); await cont();
+await p.getByLabel('Age').fill('57'); await cont(); await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('4'); await p.getByLabel('Weight').fill('160'); await cont(); await p.getByRole('button', { name: /Feel healthier/ }).first().click(); await cont();
 await p.getByText('What do you want most?').waitFor(); await p.getByRole('button', { name: /Stronger/ }).first().click().catch(() => {}); await cont();
 await p.getByRole('button', { name: /Skip this one/ }).click(); await p.getByText('Anything we should go easy on?').waitFor(); await cont();
 await p.getByText('Your fitness experience').waitFor(); await p.getByRole('button', { name: /Skip this one/ }).click(); await p.getByRole('button', { name: /Skip this one/ }).click();

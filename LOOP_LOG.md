@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 06:30 UTC (improver, Phase 50) — E0.6 part 2: stale setup-walk tests
+- Diagnosed the 8 failing setup-walk tests: the app is fine; the multi-goal setup (v369) made a goal pick required, and these tests never picked one, so Continue stayed disabled. Test-only fix (pick "Feel healthier"): b3, bigtext3, firstminutes, planoffer, polishfinish, quizsmall, strangerweek. No app change, sw stays v376.
+- Verified: each passes alone in Chromium via run-fast (only `tests/size.mjs` fails in the batch, the known owner item). WebKit not re-run for these (test-only).
+- E0.6 stays UNCHECKED: `c8` and `motioncontrast` still expect pre-v367 colours, `size` budgets. Owner items: decide those two (update the tests to the new colours? raise size budgets?).
+
 ## Run — 2026-12-28 05:12 UTC (improver, Phase 50) — E0.6 part 1: full suite + walks
 - Fixed a real E0.4 bug I caused: `latestProfile` threw when a state had no `weights` (reached through `currentTargets` on custom targets). Now `state.weights || []`. healthcalc and b5 pass again, e0_1/e0_4 still pass. sw v376.
 - Full suite in 12 slices (5 ran 4 at a time): slices 5, 11, 12 all pass; the rest had load timeouts plus the stale tests below.

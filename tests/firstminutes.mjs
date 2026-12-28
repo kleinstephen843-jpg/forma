@@ -16,6 +16,7 @@ await tap(btn(/Get started/));
 await p.getByPlaceholder('Your first name').fill('Test'); await tap(btn(/Continue/));
 await p.getByLabel('Age').fill('58'); await tap(btn(/Continue/));
 await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('4'); await p.getByLabel('Weight').fill('150'); await tap(btn(/Continue/));
+await p.getByRole('button', { name: /Feel healthier/ }).first().click();
 for (let i = 0; i < 40; i++) {
   if (await p.getByText(/Your plan is ready/).count()) break;
   const skip = p.getByRole('button', { name: /Skip this one/ });

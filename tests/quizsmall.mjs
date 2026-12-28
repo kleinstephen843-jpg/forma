@@ -24,7 +24,7 @@ for (const [W, H] of [[375, 667], [320, 568]]) for (const scale of [1, 1.6]) for
   await p.getByRole('button', { name: /Get started/ }).click(); await p.getByPlaceholder('Your first name').fill('Anna'); await look('name'); await cont();
   await p.getByLabel('Age').fill('55'); await look('age'); await cont();
   await p.getByLabel('Feet').fill('5'); await p.getByLabel('Inches').fill('5'); await p.getByLabel('Weight').fill('150'); await look('body'); await cont();
-  await look('step 4'); await cont();
+  await look('step 4'); await p.getByRole('button', { name: /Feel healthier/ }).first().click(); await cont();
   await p.getByText('What do you want most?').waitFor(); await p.getByRole('button', { name: /Joints and balance/ }).click(); await look('goal'); await cont();
   await look('step 6'); await p.getByRole('button', { name: /Skip this one/ }).click();
   await p.getByText('Anything we should go easy on?').waitFor(); await look('easy'); await cont();
