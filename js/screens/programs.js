@@ -36,7 +36,7 @@ export function ProgramsSheet({ onClose }) {
     <p class="small" style="margin:0 0 12px">Pick one that sounds like you. Each is a gentle, step-by-step program. You can change your mind any time.</p>
     ${orderedPrograms(profile).map((p) => html`<button class="card mt8" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:72px;display:flex;gap:14px;align-items:center" onClick=${() => setPick(p.id)}>
       <span style="font-size:1.9rem">${pe(p.emoji, profile.sex)}</span>
-      <span class="grow"><b style="font-size:1.0625rem">${p.name}</b>
+      <span class="grow"><b style="font-size:1.0625rem">${p.name.replace(/ (?=\d×$)/, " ")}</b>
         <div class="small">${p.weeks} weeks · <span style="display:inline-block">${p.days} days a week ·</span> ${p.tag}</div></span>
       <${Icon} name="right" size=${18} /></button>`)}
   </${Sheet}>`;

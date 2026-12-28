@@ -258,7 +258,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
           <div><div class="lbl">${ex.unit === 'sec' ? 'Seconds' : 'Reps'}</div><${Stepper} value=${x.reps} min=${1} max=${ex.unit === 'sec' ? 300 : 100} step=${ex.unit === 'sec' ? 5 : 1} onChange=${(v) => upd((dr) => { dr.exercises[i].reps = v; })} ariaLabel="reps" /></div>
           <div><div class="lbl">Rest (s)</div><${Stepper} value=${x.rest} min=${0} max=${300} step=${15} onChange=${(v) => upd((dr) => { dr.exercises[i].rest = v; })} ariaLabel="rest seconds" /></div>
         </div>
-        ${i < d.exercises.length - 1 && html`<label class="row gap8 mt8 small" style="min-height:44px"><input type="checkbox" class="ss-box" aria-label=${'Superset ' + ex.name + ' with the next move'} checked=${!!x.ss} onChange=${(e) => upd((dr) => { if (e.target.checked) dr.exercises[i].ss = true; else delete dr.exercises[i].ss; normalizeSS(dr.exercises); })} /> Superset with the next move (one rest after the pair)</label>`}
+        ${i < d.exercises.length - 1 && html`<label class="gap8 mt8 small" style="display:flex;align-items:center;min-height:48px"><input type="checkbox" class="ss-box" style="width:22px;height:22px;flex:none;accent-color:var(--sage)" aria-label=${'Superset ' + ex.name + ' with the next move'} checked=${!!x.ss} onChange=${(e) => upd((dr) => { if (e.target.checked) dr.exercises[i].ss = true; else delete dr.exercises[i].ss; normalizeSS(dr.exercises); })} /><span>Superset with the next move (one rest after the pair)</span></label>`}
       </div>`;
     })}
 

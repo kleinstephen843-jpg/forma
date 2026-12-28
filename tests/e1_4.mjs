@@ -29,7 +29,7 @@ for (const track of ['lift', 'gentle']) {
   await p.waitForTimeout(500);
   const has = await p.locator('#warmup-sets').count();
   if (track === 'lift') {
-    ok(has === 1 && /115 lb × 8/.test(await p.locator('#warmup-sets').innerText()), 'lift: warm-up card with 115 lb x 8');
+    ok(has === 1 && /115\slb\s×\s8/.test(await p.locator('#warmup-sets').innerText()), 'lift: warm-up card with 115 lb x 8');
     await p.locator('#skip-warmup').click(); await p.waitForTimeout(300);
     ok(await p.locator('#warmup-sets').count() === 0, 'lift: skip hides the card');
   } else ok(has === 0, 'gentle: no warm-up card');
