@@ -62,3 +62,32 @@ export function warmupSets(workingKg, units = 'imperial', barKg = 0) {
   }
   return out;
 }
+
+/** E1.5: supersets and drop sets. A row with `ss: true` is linked to the move right after it (pairs only; the last row never is).
+ *  Missing `ss` / `drop` = normal sets, so old workouts, history and backups read unchanged. */
+export function normalizeSS(list) {
+  let prev = false;
+  list.forEach((x, i) => {
+    const on = !!x.ss && !prev && i < list.length - 1;
+    if (on) x.ss = true; else delete x.ss;
+    prev = on;
+  });
+  return list;
+}
+/** The move to show after finishing a set, and whether to rest. Linked pair A+B: A's set -> B with no rest; B's set -> rest, back to A while A has sets left. */
+export function afterSet(exs, idx, setIdx) {
+  const ex = exs[idx];
+  const nextSet = ex.sets[setIdx + 1];
+  if (nextSet?.drop) return { idx, rest: false };                       // a drop set follows straight away
+  if (ex.ss && exs[idx + 1]) return { idx: idx + 1, rest: false };        // first of the pair: swap to the partner
+  if (idx > 0 && exs[idx - 1].ss && exs[idx - 1].sets.some((x) => !x.done)) return { idx: idx - 1, rest: true }; // partner done: rest, then back
+  return { idx, rest: true };
+}
+/** A lighter set about 20% below the last one (kg inside), rounded to the plate step in the unit she sees. */
+export function dropSet(last, units = 'imperial') {
+  const w = +last.weight || 0;
+  if (!(w > 0)) return { reps: last.reps, weight: last.weight ?? '', done: false, drop: true };
+  const imp = units !== 'metric', step = imp ? 5 : 2.5;
+  const shown = Math.max(step, Math.round(((imp ? w * 2.2046226 : w) * 0.8) / step) * step);
+  return { reps: last.reps, weight: imp ? shown / 2.2046226 : shown, done: false, drop: true };
+}

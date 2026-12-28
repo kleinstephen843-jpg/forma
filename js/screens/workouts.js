@@ -8,6 +8,7 @@ import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, lif
 import { WHY } from '../data/why.js';
 import { RESETS, resetRoutine } from '../data/resets.js';
 import { DOW } from '../calc.js';
+import { normalizeSS } from '../progression.js';
 import { starterRoutine } from './onboarding.js';
 import { startWorkout } from './player.js';
 import { SwapSheet } from './swap.js';
@@ -218,7 +219,7 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
   const [swapIdx, setSwapIdx] = useState(null);
 
   function move(i, dir) {
-    upd((dr) => { const j = i + dir; if (j < 0 || j >= dr.exercises.length) return; [dr.exercises[i], dr.exercises[j]] = [dr.exercises[j], dr.exercises[i]]; });
+    upd((dr) => { const j = i + dir; if (j < 0 || j >= dr.exercises.length) return; [dr.exercises[i], dr.exercises[j]] = [dr.exercises[j], dr.exercises[i]]; dr.exercises.forEach((r) => { delete r.ss; }); });
   }
   function save() {
     if (!d.exercises.length) return;
@@ -250,13 +251,14 @@ function BuilderSheet({ onClose, onAddMore, onSaved }) {
           <button class="icon-btn plain" aria-label=${'Swap ' + ex.name} onClick=${() => setSwapIdx(i)}><${Icon} name="flip" size=${19} /></button>
           <button class="icon-btn plain" aria-label="Move up" disabled=${i === 0} style=${i === 0 ? 'opacity:.25' : ''} onClick=${() => move(i, -1)}><${Icon} name="up" size=${20} /></button>
           <button class="icon-btn plain" aria-label="Move down" disabled=${i === d.exercises.length - 1} style=${i === d.exercises.length - 1 ? 'opacity:.25' : ''} onClick=${() => move(i, 1)}><${Icon} name="down" size=${20} /></button>
-          <button class="u-danger icon-btn plain" aria-label="Remove" onClick=${() => upd((dr) => { dr.exercises.splice(i, 1); })}><${Icon} name="trash" size=${19} /></button>
+          <button class="u-danger icon-btn plain" aria-label="Remove" onClick=${() => upd((dr) => { dr.exercises.splice(i, 1); normalizeSS(dr.exercises); })}><${Icon} name="trash" size=${19} /></button>
         </div>
         <div class="b-controls">
           <div><div class="lbl">Sets</div><${Stepper} value=${x.sets} min=${1} max=${10} onChange=${(v) => upd((dr) => { dr.exercises[i].sets = v; })} ariaLabel="sets" /></div>
           <div><div class="lbl">${ex.unit === 'sec' ? 'Seconds' : 'Reps'}</div><${Stepper} value=${x.reps} min=${1} max=${ex.unit === 'sec' ? 300 : 100} step=${ex.unit === 'sec' ? 5 : 1} onChange=${(v) => upd((dr) => { dr.exercises[i].reps = v; })} ariaLabel="reps" /></div>
           <div><div class="lbl">Rest (s)</div><${Stepper} value=${x.rest} min=${0} max=${300} step=${15} onChange=${(v) => upd((dr) => { dr.exercises[i].rest = v; })} ariaLabel="rest seconds" /></div>
         </div>
+        ${i < d.exercises.length - 1 && html`<label class="row gap8 mt8 small" style="min-height:44px"><input type="checkbox" class="ss-box" aria-label=${'Superset ' + ex.name + ' with the next move'} checked=${!!x.ss} onChange=${(e) => upd((dr) => { if (e.target.checked) dr.exercises[i].ss = true; else delete dr.exercises[i].ss; normalizeSS(dr.exercises); })} /> Superset with the next move (one rest after the pair)</label>`}
       </div>`;
     })}
 

@@ -7,7 +7,7 @@ import { ExerciseDemo, hasDemo } from '../demos.js';
 import { byId, MUSCLES } from '../data/exercises.js';
 import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit } from '../calc.js';
 import { ExerciseSheet } from './workouts.js';
-import { suggestNext, warmupSets } from '../progression.js';
+import { suggestNext, warmupSets, afterSet, dropSet } from '../progression.js';
 import { cleanNote, lastNoteFor, NOTE_MAX } from '../notes.js';
 import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
@@ -45,7 +45,7 @@ export function startWorkout(routine, meta = {}) {
       ...(plan ? { stage: 'warmup', si: 0, warm: plan.warm, cool: plan.cool, track: trackOf(s.profile) } : {}),
       id: uid(), routineId: routine.id, name: routine.name, startedAt: Date.now(), ...(typeof meta.planIdx === 'number' ? { planIdx: meta.planIdx } : {}), idx: 0, restUntil: null, restTotal: 0,
       exercises: routine.exercises.filter((x) => byId[x.exId]).map((x) => ({
-        exId: x.exId, name: byId[x.exId].name, rest: x.rest, unit: byId[x.exId].unit,
+        exId: x.exId, name: byId[x.exId].name, rest: x.rest, unit: byId[x.exId].unit, ...(x.ss ? { ss: true } : {}),
         sets: Array.from({ length: x.sets }, () => ({ reps: x.reps, weight: last[x.exId] ?? '', done: false })),
       })),
     };
@@ -98,7 +98,11 @@ export function Player() {
     upd((st) => {
       st.exercises[st.idx].sets[i].done = !wasDone;
       const lastSetOfWorkout = !wasDone && st.idx === st.exercises.length - 1 && st.exercises[st.idx].sets.every((x) => x.done);
-      if (!wasDone && ex.rest > 0 && !lastSetOfWorkout) { st.restUntil = Date.now() + ex.rest * 1000; st.restTotal = ex.rest; }
+      if (wasDone) return;
+      const nx = afterSet(st.exercises, st.idx, i); // E1.5: superset partner / drop set follow with no rest
+      const restS = ex.ss && nx.idx !== st.idx ? 0 : ex.rest;
+      if (nx.idx !== st.idx) st.idx = nx.idx;
+      if (nx.rest && restS > 0 && !lastSetOfWorkout) { st.restUntil = Date.now() + ex.rest * 1000; st.restTotal = ex.rest; }
     });
   }
   const go = (i) => upd((st) => { st.idx = i; st.restUntil = null; });
@@ -130,6 +134,7 @@ export function Player() {
       <div class="grow" style="flex:1 1 9.5rem;min-width:min-content;max-width:100%">
         <h1 style="overflow-wrap:break-word;font-size:min(1.75rem,11.5vw)">${ex.name}</h1>
         <div class="small mt8">${ex.sets.length} ${ex.sets.length === 1 ? 'set' : 'sets'} × ${ex.sets[0]?.reps} ${ex.unit === 'sec' ? 'seconds' : 'reps'} · ${ex.rest}s rest ${ex.unit !== 'sec' && html`<${InfoTip} id="reps" label="sets and reps" />`}</div>
+        ${(ex.ss || a.exercises[a.idx - 1]?.ss) && html`<div class="tiny mt8" id="ss-line"><b>Superset</b> with ${ex.ss ? a.exercises[a.idx + 1].name : a.exercises[a.idx - 1].name}. Do one set of each, then rest.</div>`}
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         ${(s.settings.gentle || (s.profile?.trouble || []).some((x) => x !== 'none')) && meta.gentle && html`<div class="u-ink2 small mt8" id="gentle-line"><b>${s.settings.gentle ? 'Gentle' : 'Easier on you'}:</b> ${meta.gentle.how}</div>`}
         <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="u-mh48 link" onClick=${() => setInfo(meta)}>How to do it ›</button>
@@ -165,7 +170,7 @@ export function Player() {
     <div class="card mt16" style="padding:10px 14px">
       <div class=${'set-row' + (hideW ? ' no-w' : '')} style="padding-top:2px"><span class="tiny center">Set</span>${!hideW && html`<span class="tiny center">${wUnit(units)}</span>`}<span class="tiny center">${ex.unit === 'sec' ? 'Sec' : 'Reps'}</span><span class="tiny center">Done</span></div>
       ${ex.sets.map((st, i) => html`<div class=${'set-row' + (hideW ? ' no-w' : '') + (i === activeSet ? ' active' : '')}>
-        <span class="n">${i + 1}</span>
+        <span class="n" title=${st.drop ? 'Drop set' : ''}>${st.drop ? 'D' : i + 1}</span>
         ${!hideW && html`<${SetField} key=${`w${a.idx}-${i}`} mode="decimal" label=${`Set ${i + 1} weight in ${wUnit(units)}`} placeholder="—"
           value=${st.weight === '' ? '' : String(weightOut(st.weight, units))}
           onCommit=${(v) => upd((x) => { x.exercises[x.idx].sets[i].weight = v === '' ? '' : weightIn(v, units); })} />`}
@@ -175,7 +180,8 @@ export function Player() {
         <button class=${'set-check' + (st.done ? ' on' : '')} aria-label=${st.done ? 'Mark set not done' : 'Complete set'} onClick=${() => toggleSet(i)}><${Icon} name="check" size=${22} stroke=${3} /></button>
       </div>`)}
       <div class="row between mt8">
-        <button class="link" onClick=${() => upd((x) => { const e = x.exercises[x.idx]; const l = e.sets[e.sets.length - 1]; e.sets.push({ ...l, done: false }); })}>+ Add set</button>
+        <span class="row gap8"><button class="link" onClick=${() => upd((x) => { const e = x.exercises[x.idx]; const l = e.sets[e.sets.length - 1]; const { drop: _d, ...rest } = l; e.sets.push({ ...rest, done: false }); })}>+ Add set</button>
+        ${ex.unit !== 'sec' && !hideW && html`<button class="link" id="add-drop" onClick=${() => upd((x) => { const e = x.exercises[x.idx]; e.sets.push(dropSet(e.sets[e.sets.length - 1], units)); })}>+ Drop set</button>`}</span>
         ${ex.sets.length > 1 && html`<button class="link" style="color:var(--muted)" onClick=${() => upd((x) => { x.exercises[x.idx].sets.pop(); })}>Remove last set</button>`}
       </div>
     </div>

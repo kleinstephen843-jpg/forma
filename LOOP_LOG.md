@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+
+## Run — 2026-12-28 16:30 UTC (improver, Phase 50) — E1.5 supersets and drop sets
+- E1.5 done: in Build a workout each move (except the last) has a "Superset with the next move" tick (pairs only; moving or removing moves clears links). The player alternates the pair (set of A, then B with no rest, then one rest, back to A) and shows a "Superset with ..." line. "+ Drop set" adds a lighter set (about 80%, rounded to 5 lb / 2.5 kg) marked D, with no rest before it. Stored as optional `ss` on routine and active moves and `drop` on sets, so old workouts, history and backups read as normal sets. Helpers `normalizeSS`, `afterSet`, `dropSet` in `js/progression.js`.
+- Verified: `tests/e1_5.mjs` (logic, builder, player flow, backup round trip), full fast batch plus e1_4, polishbuilder, b2, e0_2 in Chromium; WebKit pass for e1_5, e1_4, polishbuilder (one load flake when run three at once, passed alone twice). sw v382.
+- Owner items: none. Next run: E1.6.
+
 ## Run — 2026-12-28 16:00 UTC (improver, Phase 50) — E1.4 longer sessions and warm-up sets
 - E1.4 done: Lift time choices now 60, 75, 90; `movesFor` lets Lift reach 8 moves (same as before up to 45 min). New `warmupSets` in `js/progression.js` (about 50% x 8, 70% x 5, 85% x 2, rounded to 5 lb / 2.5 kg, sets at the bar or the working weight dropped). The player shows a "Warm-up sets first" card on the first heavy compound move (Lift only, before any set is done) with a "Skip warm-up sets" button. Saved sets and history unchanged.
 - Verified: `tests/e1_4.mjs` (lb and kg maths, skip, Gentle shows nothing), e0_2 (limits updated to E1.4), programs, e1_3 via run-fast; full fast batch passes; WebKit pass for e1_4, e0_2, b2. sw v381.
