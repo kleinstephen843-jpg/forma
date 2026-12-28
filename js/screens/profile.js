@@ -14,7 +14,7 @@ import { TRACKS, trackOf, trackLabel } from '../track.js';
 import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import { clampNum, cleanText } from '../clean.js';
 import {
-  GOALS, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
+  GOALS, goalLabel, isMinor, calorieFloor, MINOR_FLOOR_NOTE, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
 } from '../calc.js';
 import { buildIcs, workoutDays } from '../reminders.js';
 import { HealthProfile } from './healthui.js';
@@ -42,7 +42,7 @@ export function Profile({ params = {} }) {
     <div class="topbar"><div><div class="eyebrow">Profile</div><h1>${p.name}</h1></div></div>
 
     <div class="hero-card">
-      <div class="row between u-wrap" style="align-items:flex-start;gap:12px"><div style="min-width:0"><div class="small">Goal</div><h2 style="color:#FFFFFF">${goal?.emoji} ${goal?.label}</h2></div>
+      <div class="row between u-wrap" style="align-items:flex-start;gap:12px"><div style="min-width:0"><div class="small">Goal</div><h2 style="color:#FFFFFF">${goal?.emoji} ${goal && goalLabel(goal, p)}</h2></div>
         <button class="btn white sm" style="flex:none;white-space:nowrap" onClick=${() => setSheet('edit')}>Edit</button></div>
       <div class="grid3 mt16">
         <div><div class="small">Age</div><b>${p.age}</b></div>
@@ -199,7 +199,7 @@ function EditProfileSheet({ onClose }) {
       ? html`<label class="field"><span>Height</span><div class="grid2"><${NumInput} value=${f.ft} onChange=${(v) => set('ft', v)} unit="ft" ariaLabel="Feet" /><${NumInput} value=${f.inch} onChange=${(v) => set('inch', v)} unit="in" ariaLabel="Inches" /></div></label>`
       : html`<label class="field"><span>Height</span><${NumInput} value=${f.cm} onChange=${(v) => set('cm', v)} unit="cm" ariaLabel="Height" /></label>`}
     <button class="btn secondary block u-mb8" id="edit-weight" onClick=${() => { save(); nav.go('progress', { open: 'weight' }); }}>Update my weight</button>
-    <label class="field"><span>Goal</span><select class="input" value=${f.goal} onChange=${(e) => set('goal', e.target.value)}>${GOALS.map((g) => html`<option value=${g.id}>${g.label}</option>`)}</select></label>
+    <label class="field"><span>Goal</span><select class="input" value=${f.goal} onChange=${(e) => set('goal', e.target.value)}>${GOALS.map((g) => html`<option value=${g.id}>${goalLabel(g, { age: f.age })}</option>`)}</select></label>
     <label class="field"><span>Daily activity</span><select class="input" value=${f.activity} onChange=${(e) => set('activity', e.target.value)}>${ACTIVITY.map((g) => html`<option value=${g.id}>${g.label}</option>`)}</select></label>
     <label class="field"><span>Experience</span><select class="input" value=${f.experience} onChange=${(e) => set('experience', e.target.value)}>${EXPERIENCE.map((g) => html`<option value=${g.id}>${g.label}</option>`)}</select></label>
     <div class="field"><span class="small u-fl">Equipment</span>
@@ -220,8 +220,9 @@ function TargetsSheet({ onClose }) {
   const [f, setF] = useState(auto ? sug : s.targets);
   const set = (k) => (v) => setF((x) => ({ ...x, [k]: v === '' ? '' : Math.round(v) }));
   const macroCal = (+f.protein || 0) * 4 + (+f.carbs || 0) * 4 + (+f.fat || 0) * 9;
+  const floor = calorieFloor(latestProfile(s));
   function save() {
-    store.update((st) => { st.targets = auto ? { auto: true, ...sug } : { auto: false, calories: Math.round(clampNum(f.calories, 500, 6000, 0, 2000)), protein: Math.round(clampNum(f.protein, 0, 500, 0)), carbs: Math.round(clampNum(f.carbs, 0, 1000, 0)), fat: Math.round(clampNum(f.fat, 0, 500, 0)) }; });
+    store.update((st) => { st.targets = auto ? { auto: true, ...sug } : { auto: false, calories: Math.max(floor, Math.round(clampNum(f.calories, 500, 6000, 0, 2000))), protein: Math.round(clampNum(f.protein, 0, 500, 0)), carbs: Math.round(clampNum(f.carbs, 0, 1000, 0)), fat: Math.round(clampNum(f.fat, 0, 500, 0)) }; });
     toast('Targets saved'); onClose();
   }
   return html`<${Sheet} title="Daily targets" onClose=${onClose}>
@@ -242,6 +243,7 @@ function TargetsSheet({ onClose }) {
           <label class="field"><span>Carbs</span><${NumInput} value=${f.carbs} onChange=${set('carbs')} unit="g" ariaLabel="Carbs" /></label>
           <label class="field"><span>Fat</span><${NumInput} value=${f.fat} onChange=${set('fat')} unit="g" ariaLabel="Fat" /></label>
         </div>
+        ${floor > 0 && html`<p class="tiny" id="minor-floor">${MINOR_FLOOR_NOTE} Lowest allowed for you: ${floor.toLocaleString()} kcal.</p>`}
         <p class="tiny">Protein, carbs and fat add up to ${Math.round(macroCal)} calories${Math.abs(macroCal - f.calories) > 50 ? `, which is ${Math.round(macroCal - f.calories) > 0 ? 'more' : 'less'} than your calorie goal` : ', right on your goal ✓'}.</p>
       </div>`}
     <button class="btn block mt12" disabled=${!auto && !(f.calories >= 500 && f.calories <= 6000)} onClick=${save}>Save</button>

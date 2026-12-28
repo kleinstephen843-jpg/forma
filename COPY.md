@@ -41,3 +41,8 @@ Strings the plan and warm-up use for each track (E0.2). Gentle keeps today's wor
 - **Lift warm-up:** march, arm circles, bodyweight squats. "Stand tall and march in place, driving your knees up." / "Make big circles, 10 forward, then 10 back." / "Sit your hips back and down, chest up."
 - **Lock In warm-up:** same three moves, shorter and upbeat. "March in place, nice and bouncy." / "Big circles forward, then back." / "Ten easy reps. You are warm."
 - **Time choices:** Lift adds 60 and 75 minutes. Lift plans have at most 6 moves and rest 90 to 120 s on compound moves.
+
+## Under 18
+- Goal label for ages 13 to 17: "Lose weight (talk to a parent or doctor first)"
+- Home card (one time): "Growing bodies need plenty of food and sleep. Big changes to how you eat are best planned with a parent or doctor."
+- Daily targets note: "For under 18s, calories can’t go below your maintenance minus 10%."

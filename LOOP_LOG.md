@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 03:15 UTC (improver, Phase 50) — E0.4 under-18 guardrails
+- E0.4 done: `isMinor`, `goalLabel`, `calorieFloor` in calc.js; ages 13-17 get lose = maintenance -10% at most, muscle = +7%, custom/restored calories clamp to the floor inside `currentTargets` (so a restored backup or Profile → Adjust cannot go lower; Adjust shows the reason line); goal label nudge in setup and Profile; one-time Home card (`settings.minorNoteSeen`); premium.js sends `minor:true` and worker.js appends an under-18 rule to the scan, describe, ask and week prompts (thinking settings untouched). Share my week card never touches photos (tested). NEEDS MANUAL WORKER REDEPLOY.
+- Verified: `tests/e0_4.mjs` Chromium + WebKit pass; e0_1..e0_3 pass. run-fast: `tests/size.mjs` fails with and without my change (shell size, already failing before; Lane B/QA); b5 and healthcalc failed once under load, pass alone (load flake, not fixed). Full-suite slices not run this run.
+- Owner items: redeploy the worker. Next: E0.5.
+
 ## Run — 2026-12-28 00:30 UTC (improver, Phase 50) — E0.2 the track shapes the plan and the words
 - E0.2 done: `buildProgram` reads `profile.track` (new `planHeading`, `movesFor(min, track)`, `minutesForTrack` in track.js). Lift: heading "Your 4-week plan: build strength", at most 6 moves, 60 and 75 min time choices (setup and Get your plan), compound rest 90 to 120 s, dynamic warm-up (march, arm circles, bodyweight squats) with no "counter nearby" or "nice and easy" wording. Lock In: heading "Your 4-week plan: show up and build the habit", same moves as Gentle at the intermediate dose, short upbeat warm-up. Gentle: output byte-for-byte unchanged against a snapshot (`tests/fixtures/gentle-programs.json`, made before the change). Strings are in COPY.md under "Tracks". sw v372.
 - Verified: `tests/e0_2.mjs` and `tests/e0_1.mjs` in Chromium and WebKit; fast check run (programs, a2, smoke ok). Only `tests/size.mjs` fails, still the owner item from the last run (budgets not changed).

@@ -3,7 +3,7 @@ import { html, useState, useRef } from '../lib.js';
 import { store, uid } from '../store.js';
 import { Icon, NumInput, Seg } from '../ui.js';
 import { cleanText } from '../clean.js';
-import { pe, GOALS, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
+import { pe, GOALS, goalLabel, ACTIVITY, suggestTargets, lbToKg, CM_PER_IN, ymd, DOW } from '../calc.js';
 import { EXERCISES, hasEquipment } from '../data/exercises.js';
 import { buildProgram, easyStart, planHeading } from '../programs.js';
 import { SignInSheet, useAccountsEnabled } from './accountui.js';
@@ -161,7 +161,7 @@ export function Onboarding() {
     {
       key: 'goal', valid: f.goals.length > 0, title: 'What are your goals?', sub: 'Pick all that fit. The first one you pick sets your calorie target. You can change it later.',
       render: () => GOALS.map((g) => html`<button class=${'option' + (f.goals.includes(g.id) ? ' on' : '')} aria-pressed=${f.goals.includes(g.id) ? 'true' : 'false'} onClick=${() => pick('goals', g.id)}>
-        <span class="emoji">${g.emoji}</span><span class="col"><b>${g.label}</b><span class="small">${g.sub}${f.goals.length > 1 && f.goals[0] === g.id ? ' · Main goal' : ''}</span></span>
+        <span class="emoji">${g.emoji}</span><span class="col"><b>${goalLabel(g, { age: f.age })}</b><span class="small">${g.sub}${f.goals.length > 1 && f.goals[0] === g.id ? ' · Main goal' : ''}</span></span>
         <span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`),
     },
     {

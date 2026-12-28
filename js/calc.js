@@ -59,6 +59,18 @@ export const GOALS = [
   { id: 'muscle', label: 'Build muscle & strength', sub: 'Tone up and get stronger', emoji: '💪' },
 ];
 
+/** E0.4: people aged 13 to 17 get gentler rules. Pure. */
+export const isMinor = (p) => { const a = Number(p?.age); return a >= 13 && a < 18; };
+/** "Lose weight" is shown with a nudge to talk to a parent or doctor for 13 to 17. */
+export const goalLabel = (g, p) => (g.id === 'lose' && isMinor(p) ? g.label + ' (talk to a parent or doctor first)' : g.label);
+export const MINOR_FLOOR_NOTE = 'For under 18s, calories can’t go below your maintenance minus 10%.';
+/** Lowest daily calories allowed: maintenance minus 10% for 13 to 17, else 0 (the usual floors apply elsewhere). */
+export function calorieFloor(p) {
+  if (!isMinor(p) || !p.weightKg || !p.heightCm) return 0;
+  const act = ACTIVITY.find((a) => a.id === p.activity) || ACTIVITY[1];
+  return Math.ceil((bmr(p) * act.factor * 0.9) / 10) * 10;
+}
+
 /** Mifflin–St Jeor resting energy, kcal/day. */
 export function bmr({ sex, weightKg, heightCm, age }) {
   const base = 10 * weightKg + 6.25 * heightCm - 5 * age;
@@ -78,10 +90,12 @@ export function suggestTargets(p) {
   const rest = bmr(p);
   const tdee = rest * act.factor;
   let cal = tdee;
-  if (p.goal === 'lose') cal = tdee * 0.85;
-  if (p.goal === 'muscle') cal = tdee * 1.08;
+  const minor = isMinor(p);
+  if (p.goal === 'lose') cal = tdee * (minor ? 0.9 : 0.85);
+  if (p.goal === 'muscle') cal = tdee * (minor ? 1.07 : 1.08);
   const floor = p.sex === 'male' ? 1500 : 1200;
   cal = Math.max(floor, Math.round(cal / 10) * 10);
+  if (minor) cal = Math.max(cal, calorieFloor(p));
   const perKg = p.goal === 'lose' ? 1.6 : p.goal === 'muscle' ? 1.8 : 1.2;
   const protein = Math.round(p.weightKg * perKg);
   const fat = Math.round((cal * 0.3) / 9);
@@ -91,7 +105,9 @@ export function suggestTargets(p) {
 
 export function currentTargets(state) {
   if (state.targets?.auto !== false) return suggestTargets(latestProfile(state));
-  return state.targets;
+  // E0.4: a custom or restored calorie goal can never sit below the under-18 floor
+  const fl = calorieFloor(latestProfile(state));
+  return fl && (+state.targets.calories || 0) < fl ? { ...state.targets, calories: fl } : state.targets;
 }
 
 /** Profile with the most recent logged weight, so targets follow her progress. */

@@ -5,7 +5,7 @@ import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
 import { Icon, Ring, CountUp, MacroBar, InfoTip, toast } from '../ui.js';
 import {
-  ymd, greeting, currentTargets, dayTotals, workoutForDate, joinDay, completedOn, startOfWeek, addDays, histDay,
+  ymd, greeting, isMinor, currentTargets, dayTotals, workoutForDate, joinDay, completedOn, startOfWeek, addDays, histDay,
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap, lbToKg,
 } from '../calc.js';
 import { byId } from '../data/exercises.js';
@@ -84,6 +84,11 @@ export function Home() {
     ${s.settings.premiumTourPending && !s.settings.premiumTourSeen && isPremium(s) && html`<${PremiumTour} />`}
     <${Recap} s=${s} />
 
+    ${isMinor(s.profile) && !s.settings.minorNoteSeen && html`<div class="u-p16 card tint mt16" role="status" id="minor-note">
+      <div class="u-aifs row"><span class="u-fs175">🌱</span>
+        <div class="grow"><div class="small">Growing bodies need plenty of food and sleep. Big changes to how you eat are best planned with a parent or doctor.</div></div></div>
+      <button class="btn block mt12" onClick=${() => store.update((d) => { d.settings.minorNoteSeen = true; })}>OK</button>
+    </div>`}
     ${s.profile && s.settings.nameSeen !== 'Kindstart' && html`<div class="u-p16 card tint mt16" role="status" id="rename-note">
       <div class="u-aifs row"><span class="u-fs175">👋</span>
         <div class="grow"><h3 aria-level="2">We have a new name</h3>

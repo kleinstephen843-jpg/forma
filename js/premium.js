@@ -17,6 +17,9 @@ export const isPremium = (s = store.get()) => !!premium(s)?.active;
 async function call(path, body, { timeout = 30000 } = {}) {
   if (!PREMIUM_API) throw new PremiumError('setup', 'Kindstart Premium isn’t available yet.');
   if (!navigator.onLine) throw new PremiumError('offline', 'You’re offline. Connect to the internet and try again.');
+  // E0.4: the server is told when the person is 13 to 17 so the AI never comments on body shape, weight-loss pace or cutting
+  const pa = Number(store.get().profile?.age);
+  if (pa >= 13 && pa < 18 && body && typeof body === 'object') body = { ...body, minor: true };
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeout);
   let res;
