@@ -21,7 +21,7 @@ try {
     await p.waitForTimeout(600);
     const t = await p.title(); if (t !== 'Kindstart') fail('title ' + t);
     const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    if (bg !== (dark ? 'rgb(28, 26, 23)' : 'rgb(246, 243, 238)')) fail('launch colour ' + bg + ' dark=' + dark);
+    if (bg !== (dark ? 'rgb(15, 15, 15)' : 'rgb(242, 242, 242)')) fail('launch colour ' + bg + ' dark=' + dark);
     if (process.env.SHOTS) {
       for (const tab of ['Home', 'Workouts', 'Nutrition', 'Progress', 'Profile']) { await p.locator('.tab', { hasText: tab }).click(); await p.waitForTimeout(600); await p.screenshot({ path: `${process.env.SHOTS}/gal-${tab}-${dark ? 'dark' : 'light'}.png` }); }
     }

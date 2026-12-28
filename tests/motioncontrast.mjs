@@ -30,7 +30,7 @@ for (const scheme of ['light', 'dark']) {
   }
   { // normal settings are untouched
     const { ctx, p } = await mk({}); const line = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--line').trim());
-    ok(line === (scheme === 'dark' ? '#3C3730' : '#E8E3DB'), `${scheme}: normal line colour unchanged (${line})`); await ctx.close();
+    ok(line === (scheme === 'dark' ? '#333333' : '#E0E0E0'), `${scheme}: normal line colour unchanged (${line})`); await ctx.close();
   }
 }
 ok(errs.length === 0, 'no console errors: ' + errs.slice(0, 3).join(' | '));

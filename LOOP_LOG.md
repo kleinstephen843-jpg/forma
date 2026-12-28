@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-28 07:30 UTC (improver, Phase 50) — E0.6 part 3: last stale colour tests
+- `tests/c8.mjs` (launch colour) and `tests/motioncontrast.mjs` (normal line colour) now expect the current palette (#F2F2F2/#0F0F0F, #E0E0E0/#333333). Test-only; no app change, sw stays v377.
+- Verified: both pass in Chromium (run-fast) and WebKit (run-webkit). Only `tests/size.mjs` still fails (JS shell budget).
+- E0.6 stays UNCHECKED. Owner item: raise the `size.mjs` budget (or trim the shell), then E0.6 can be checked and "E0 DONE" written.
+
 ## Run — 2026-12-28 06:30 UTC (improver, Phase 50) — E0.6 part 2: stale setup-walk tests
 - Diagnosed the 8 failing setup-walk tests: the app is fine; the multi-goal setup (v369) made a goal pick required, and these tests never picked one, so Continue stayed disabled. Test-only fix (pick "Feel healthier"): b3, bigtext3, firstminutes, planoffer, quizsmall, strangerweek (polishfinish was fixed meanwhile by Lane B). No app change, sw stays v377.
 - Verified: each passes alone in Chromium via run-fast (only `tests/size.mjs` fails in the batch, the known owner item). WebKit not re-run for these (test-only).
