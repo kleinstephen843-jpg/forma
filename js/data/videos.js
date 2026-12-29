@@ -3,8 +3,11 @@
 // A missing entry means the exercise keeps the "Watch a real-person video" search link.
 // Add an entry only after the video was opened and confirmed public and embeddable; write "not confirmed"
 // rather than guess. Run `node tools/check-exercise-videos.mjs` to re-check every id.
-// No video ids confirmed yet (2026-12-29): every exercise still uses the search fallback.
-export const VIDEOS = {};
+// Confirmed so far (oEmbed 200 and title/channel read back 2026-12-29); every other exercise keeps the search fallback.
+export const VIDEOS = {
+  'plank': { id: 'vX6xSyxdsRo', channel: 'Margaret Martin, Physical Therapist', checked: '2026-12-29' },
+  'goblet-squat': { id: 'nfX7IFK9UNI', channel: 'National Academy of Sports Medicine (NASM)', checked: '2026-12-29' },
+};
 
 export function videoFor(ex) {
   const v = ex && VIDEOS[ex.id];

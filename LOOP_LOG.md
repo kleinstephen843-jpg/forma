@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 23:00 UTC (improver, Phase 50) — E5.1 first two videos (E5.1 stays UNCHECKED)
+- Added 2 confirmed videos to `js/data/videos.js`: Plank (Margaret Martin, Physical Therapist, id vX6xSyxdsRo; five levels from wall to floor) and Goblet Squat (NASM, id nfX7IFK9UNI). Found by web search 2026-12-29, then title and channel read back and embeddability checked with the oEmbed checker. Other candidates (e.g. glute bridge) skipped: not confirmed. 61 main moves still use the search fallback.
+- Verified: `tools/check-exercise-videos.mjs` 0 problems; `tests/e5_1.mjs` Chromium + WebKit pass. sw v421.
+- Owner items: I cannot watch videos, so a human glance at these two (calm, clear) is welcome; owner picks would speed up the remaining 61.
+
 ## Run — 2026-12-29 21:40 UTC (improver, Phase 50) — E5.4 weekly capable check-in (built; E5.4 stays UNCHECKED)
 - Added `js/capable.js`, `js/screens/capableui.js`: Home card "How capable do you feel this week?" (5 drawn faces, "Not this week", no reminders) and a Progress trend ("How capable you feel") with a kind sentence. Opt-in: new Gentle setups get it, others via Profile row; existing profiles (Mom) see nothing until they switch it on. Optional top-level `capable` (old data and backups load). Strings in COPY.md. Size budget: files 135 -> 137 on purpose.
 - Verified: `tests/e5_4.mjs` Chromium + WebKit pass; fast batch otherwise clean (size and preload fixed). sw v420.
