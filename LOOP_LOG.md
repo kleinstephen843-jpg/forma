@@ -3,6 +3,7 @@ STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 ## Run — 2026-12-29 09:30 UTC (improver, Phase 50) — E4.1 Prep show date and phases
 - E4.1 done: Profile → Track → Prep adds a "Show date and phase" row: optional show date, free-text division, and phase (Off-season, Prep, Peak week, Show day, Reverse). Stored in `profile.prep` (optional; backups and old data unaffected); each phase change is logged with its date and shown as history. Home shows "12 weeks 3 days to show" plus phase and division for Prep only. Prep is hidden from the Track list under 18 with a kind line (full E4.9 safety notes still to come). `js/prep.js`, `js/screens/prepui.js`, sw v401.
 - Verified: `tests/e4_1.mjs` Chromium + WebKit pass (countdown maths incl. clock change, phase log, Home card, under-18, Gentle sees nothing); e3_6, palette, e0_1 WebKit pass; fast batch clean. Size budgets raised (shell 1060, JS 940, first visit 420 KB, 130 files).
+- Also fixed a stale test (not an app bug): `tests/e0_1.mjs` looked for "Lock In" with a normal space but the all-set screen deliberately uses a non-breaking space; the regex now accepts either.
 - Owner items: none. Next run: E4.2.
 
 ## Run — 2026-12-29 09:00 UTC (improver, Phase 50) — E3.6 sleep and recovery, E3 done

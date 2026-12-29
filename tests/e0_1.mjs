@@ -47,7 +47,7 @@ for (const [label, args, want, wantText] of [
 ]) {
   const p = await setup(args);
   const t = await p.locator('#setup-track').innerText();
-  ok(new RegExp(`Your track: ${wantText}`).test(t), `${label}: all-set screen says "Your track: ${wantText}"`);
+  ok(new RegExp(`Your track: ${wantText.replace(' ', '\\s')}`).test(t), `${label}: all-set screen says "Your track: ${wantText}"`);
   if (label === 'lifter') { await p.locator('#track-change').click(); ok(/Your track: Gentle/.test(await p.locator('#setup-track').innerText()), 'Change moves to the next track'); await p.locator('#track-change').click(); await p.locator('#track-change').click(); }
   await p.getByRole('button', { name: /Continue/ }).click(); await p.waitForTimeout(300);
   await p.getByRole('button', { name: /Start using Kindstart/ }).click(); await p.waitForSelector('nav.tabbar'); await p.waitForTimeout(400);
