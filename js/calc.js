@@ -316,6 +316,25 @@ export function lastOfPose(photos, pose) {
   (photos || []).forEach((p, i) => { if (p && p.pose === pose && (!best || p.date >= best.date)) { best = p; bi = i; } });
   return best;
 }
+/** Photos of one pose, oldest first (ties keep entry order). Pure. */
+export function posePhotos(photos, pose) {
+  return (photos || []).map((p, i) => ({ p, i })).filter((x) => x.p && x.p.pose === pose && x.p.date)
+    .sort((a, b) => a.p.date.localeCompare(b.p.date) || a.i - b.i).map((x) => x.p);
+}
+/** "4 weeks ago vs today" for one pose: the newest photo, and the earlier one closest to 28 days before it (at least 21 days earlier), else null. Pure. */
+export function fourWeekPair(photos, pose) {
+  const list = posePhotos(photos, pose);
+  if (list.length < 2) return null;
+  const now = list[list.length - 1], target = addDays(parseYmd(now.date), -28).getTime();
+  let then = null, bd = Infinity;
+  for (const p of list.slice(0, -1)) {
+    const t = parseYmd(p.date).getTime();
+    if (t > addDays(parseYmd(now.date), -21).getTime()) continue;
+    const d = Math.abs(t - target);
+    if (d <= bd) { bd = d; then = p; }
+  }
+  return then ? { then, now } : null;
+}
 /** "Since you started": shown once her first workout is 30+ days old. Pure. Returns null before that. */
 export function sinceStarted(state, now = new Date()) {
   const hist = (state.history || []).filter((h) => h.startedAt);

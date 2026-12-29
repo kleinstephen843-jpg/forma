@@ -8,7 +8,7 @@ import { LineChart, BarChart, bigText } from '../charts.js';
 import {
   ymd, parseYmd, addDays, histDay, fmtShort as fS, fmtDate as fD, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
-  strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg, POSES, poseName, lastOfPose,
+  strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg, POSES, poseName, lastOfPose, posePhotos, fourWeekPair,
 } from '../calc.js';
 // A date keeps its day number on the line of its month.
 const nb = (f) => (x) => f(x).replace(/ (?=\d+$)/, '\u00a0'), fmtShort = nb(fS), fmtDate = nb(fD);
@@ -176,6 +176,7 @@ export function Progress({ params = {} }) {
     <!-- Photos -->
     <div class="section-title"><h2>Progress photos</h2><button class="link" onClick=${() => setSheet('photo')}>+ Add</button></div>
     <${Photos} onAdd=${() => setSheet('photo')} />
+    <${PhotoCompare} />
 
     ${liftHist && html`<${LiftHistorySheet} exId=${liftHist} history=${s.history} units=${units} onClose=${() => setLiftHist(null)} />`}
     ${sheet === 'weight' && html`<${WeightSheet} units=${units} onClose=${() => setSheet(null)} />`}
@@ -323,6 +324,44 @@ function Photos({ onAdd }) {
   return html`<div class="photo-grid">
     ${[...s.photos].reverse().map((p) => html`<button class="ph" onClick=${() => setView(p)}><${PhotoImg} id=${p.id} /><span>${fmtShort(p.date)}</span></button>`)}
     ${view && html`<${PhotoView} p=${view} onClose=${() => setView(null)} />`}
+  </div>`;
+}
+function PhotoCompare() {
+  const photos = useStore().photos;
+  const poses = POSES.filter((k) => posePhotos(photos, k).length >= 2);
+  const [pose, setPose] = useState(null);
+  const [mode, setMode] = useState('side');
+  const [sel, setSel] = useState(null); // { thenId, nowId } or null = shortcut
+  const [pos, setPos] = useState(50);
+  const [open, setOpen] = useState(false);
+  if (!poses.length) return null;
+  const k = poses.includes(pose) ? pose : poses[0];
+  const list = posePhotos(photos, k);
+  const fw = fourWeekPair(photos, k);
+  const byId = (id) => list.find((p) => p.id === id);
+  const now = (sel && byId(sel.nowId)) || (fw ? fw.now : list[list.length - 1]);
+  const then = (sel && byId(sel.thenId)) || (fw ? fw.then : list[0]);
+  if (!open) return html`<button class="btn secondary block mt12" onClick=${() => setOpen(true)}>Compare two photos</button>`;
+  const opt = (p) => html`<option value=${p.id}>${fmtShort(p.date)}</option>`;
+  return html`<div class="card mt12" data-testid="photo-compare">
+    <b>Then vs now</b>
+    <div class="chips mt8" role="group" aria-label="Pose">${poses.map((x) => html`<button class=${'chip' + (x === k ? ' on' : '')} aria-pressed=${x === k} onClick=${() => { setPose(x); setSel(null); }}>${poseName(x)}</button>`)}</div>
+    <div class="grid2 mt8">
+      <label class="small">Then<select class="input" value=${then.id} onChange=${(e) => setSel({ thenId: e.target.value, nowId: now.id })}>${list.map(opt)}</select></label>
+      <label class="small">Now<select class="input" value=${now.id} onChange=${(e) => setSel({ thenId: then.id, nowId: e.target.value })}>${list.map(opt)}</select></label>
+    </div>
+    ${fw && html`<button class="link mt8" onClick=${() => setSel(null)}>4 weeks ago vs today</button>`}
+    <div class="chips mt8" role="group" aria-label="View">
+      <button class=${'chip' + (mode === 'side' ? ' on' : '')} aria-pressed=${mode === 'side'} onClick=${() => setMode('side')}>Side by side</button>
+      <button class=${'chip' + (mode === 'slide' ? ' on' : '')} aria-pressed=${mode === 'slide'} onClick=${() => setMode('slide')}>Slider</button></div>
+    ${mode === 'side' ? html`<div class="compare mt8">${[['Then', then], ['Now', now]].map(([l, p]) => html`<div><div class="ph"><${PhotoImg} id=${p.id} /></div><div class="cap"><b>${l}</b><br />${fmtDate(p.date)}</div></div>`)}</div>`
+      : html`<div class="slide-cmp mt8"><div class="ph"><${PhotoImg} id=${now.id} /></div>
+        <div class="slide-top" style=${'clip-path:inset(0 ' + (100 - pos) + '% 0 0)'}><${PhotoImg} id=${then.id} /></div>
+        <div class="slide-bar" style=${'left:' + pos + '%'} aria-hidden="true"></div></div>
+        <input type="range" min="0" max="100" value=${pos} aria-label="Slide between then and now" style="width:100%" onInput=${(e) => setPos(+e.target.value)} />
+        <div class="small" style="display:flex;justify-content:space-between"><span>Then · ${fmtShort(then.date)}</span><span>Now · ${fmtShort(now.date)}</span></div>`}
+    <p class="tiny" style="margin:8px 0 0"><${Icon} name="lock" size=${13} /> Only on this phone. Never uploaded or shared.</p>
+    <button class="link mt8" onClick=${() => setOpen(false)}>Close</button>
   </div>`;
 }
 function PhotoImg({ id }) {

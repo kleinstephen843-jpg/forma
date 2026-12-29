@@ -667,3 +667,7 @@ select.input { text-overflow: ellipsis; }
 .pose-ref { display: flex; gap: 12px; align-items: center; }
 .pose-ref .ph { width: 84px; flex: none; aspect-ratio: 3 / 4; border-radius: var(--radius-sm); overflow: hidden; background: #E4E4E4; }
 .pose-ref .ph img { width: 100%; height: 100%; object-fit: cover; }
+.slide-cmp { position: relative; aspect-ratio: 3 / 4; border-radius: var(--radius-sm); overflow: hidden; background: #E4E4E4; }
+.slide-cmp .ph, .slide-top { position: absolute; inset: 0; }
+.slide-cmp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-bar { position: absolute; top: 0; bottom: 0; width: 2px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0, 0, 0, .4); }
