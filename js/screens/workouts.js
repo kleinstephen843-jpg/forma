@@ -50,7 +50,7 @@ export function Workouts({ params = {} }) {
       </div><${BodyTab} />`}
       ${tab === 'mine' && html`<${MineTab} onEdit=${() => setBuilder(true)} onBrowse=${() => setTab('body')} />`}
       ${tab === 'plan' && html`<button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setProgs(true)}>
-        <span class="u-fs175">📚</span><span class="grow"><b>Programs</b><div class="small">Step-by-step plans for strength, balance, joints and busy days</div></span><${Icon} name="right" size=${18} /></button>
+        <span class="u-fs175">📝</span><span class="grow"><b>Programs</b><div class="small">Step-by-step plans for strength, balance, joints and busy days</div></span><${Icon} name="right" size=${18} /></button>
       <button class="card" id="log-activity-plan" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setActSheet(true)}>
         <span class="u-fs175">🚶</span><span class="grow"><b>Log a walk or other activity</b><div class="small">Swim, bike, dance, gardening... it all counts</div></span><${Icon} name="right" size=${18} /></button>
       <button class="card" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:64px;display:flex;gap:12px;align-items:center;margin-bottom:12px" onClick=${() => setBasics(true)}>

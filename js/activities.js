@@ -5,7 +5,7 @@ export const ACTIVITY_TYPES = [
   { id: 'swim', emoji: '🏊', label: 'Swim' },
   { id: 'bike', emoji: '🚴', label: 'Bike' },
   { id: 'yoga', emoji: '🧘', label: 'Yoga or stretch class' },
-  { id: 'dance', emoji: '💃', label: 'Dance' },
+  { id: 'dance', emoji: '🎶', label: 'Dance' },
   { id: 'garden', emoji: '🌱', label: 'Gardening' },
   { id: 'other', emoji: '✨', label: 'Something else' },
 ];

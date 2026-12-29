@@ -35,7 +35,7 @@ export const LIFT_PROGRAMS = [
       ['Lower power', [[c('barbell-back-squat', 'smith-squat', 'goblet-squat'), 4, 3, 5], [c('deadlift', 'barbell-rdl', 'rdl'), 3, 3, 5], [c('hack-squat', 'bulgarian-split-squat', 'lunge'), 3, 6, 10], [c('lying-leg-curl', 'seated-leg-curl', 'leg-curl'), 3, 6, 10], [c('standing-calf-raise-machine', 'calf-raise'), 4, 6, 10]]],
       ['Upper hypertrophy', [[c('incline-bench-press', 'incline-db-press', 'db-chest-press'), 4, 8, 12], [c('cable-fly', 'pec-deck', 'db-chest-press'), 3, 10, 15], [c('chest-supported-row', 'single-arm-cable-row', 'db-row'), 4, 8, 12], [c('neutral-grip-pulldown', 'lat-pulldown'), 3, 10, 12], [c('cable-lateral-raise', 'lateral-raise'), 3, 10, 15], [c('cable-curl', 'incline-db-curl', 'hammer-curl'), 3, 10, 15], [c('overhead-cable-triceps-extension', 'tricep-extension'), 3, 10, 15]]],
       ['Lower hypertrophy', [[c('front-squat', 'smith-squat', 'squat'), 4, 8, 12], [c('barbell-lunge', 'walking-lunge', 'lunge'), 3, 8, 12], [c('seated-leg-curl', 'lying-leg-curl', 'leg-curl'), 4, 10, 15], [c('barbell-hip-thrust', 'hip-thrust'), 3, 10, 12], [c('seated-calf-raise', 'calf-raise'), 4, 12, 15]]]] },
-  { id: 'lift-split5', emoji: '📅', name: 'Classic 5-day split', tag: 'Lift · 5 days', weeks: 12, days: 5, rest: [105, 60],
+  { id: 'lift-split5', emoji: '🗒️', name: 'Classic 5-day split', tag: 'Lift · 5 days', weeks: 12, days: 5, rest: [105, 60],
     intro: 'Twelve weeks of the classic bodybuilding week: chest, back, shoulders, legs, arms. One muscle group a day with plenty of sets, then a full week to recover it. Weeks 4, 8 and 12 are deloads.',
     note: 'Needs a barbell or a gym, and five days a week.',
     workouts: [

@@ -15,7 +15,7 @@
   --protein: #F28C28;
   --protein-text: #3D3D3D;
   --carbs: #D4A63A;
-  --fat: #8C8C8C;
+  --fat: #F472B6;
   --danger: #E36F0B;
   --danger-soft: #FBE5D6;
   --gold: #D4A63A;
@@ -514,7 +514,7 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
     --track: #333333;
     --thumb-bg: #2A2A2A;
     --carbs-text: #E3B341;
-    --fat-text: #BDBDBD;
+    --fat-text: #F9A8D4;
     --danger-text: #F5A04A;
     --gold-soft: #2B2B2B;
     --gold-text: #E3B341;
@@ -725,3 +725,58 @@ html[data-theme="dark"] .tag.pink { background: rgba(236, 72, 153, .18); color: 
 .btn:not(.sm) { min-height: 58px !important; }
 .btn.sm { min-height: 52px !important; }
 .row > .btn, .grid2 > .btn, .u-wrap > .btn { padding-left: 12px; padding-right: 12px; }
+
+/* ===== Shades (owner, 2026-12-29: "different shades of orange and all the colours", colourful and fun, still professional;
+   NO red or purple ever). Each palette colour has a light-to-deep scale; cards, chips, marks and bars use different shades. ===== */
+:root {
+  --o-50: #FFF6EC; --o-100: #FFE7CC; --o-200: #FFCB94; --o-400: #FF9F4A; --o-500: #F28C28; --o-600: #E36F0B; --o-700: #C2560A;
+  --g-50: #FBF4DE; --g-100: #F5E3AE; --g-400: #E2BC57; --g-500: #D4A63A; --g-700: #A57E1F;
+  --y-50: #FFFBE3; --y-100: #FFF2A8; --y-400: #FFE14D; --y-500: #FFD21F; --y-700: #C9A400;
+  --gr-50: #EDFCF2; --gr-100: #C6F6D5; --gr-400: #4ADE80; --gr-500: #22C55E; --gr-700: #15803D;
+  --p-50: #FDF1F7; --p-100: #FBD3E7; --p-400: #F472B6; --p-500: #EC4899; --p-700: #BE185D;
+}
+
+/* Cards in different soft shades */
+.card.peach { background: var(--o-50); }
+.card.tint { background: var(--y-50); }
+#first30-card { background: var(--g-50); }
+.grid2.quick2 > .card:nth-child(4n+1) { background: var(--o-50); }
+.grid2.quick2 > .card:nth-child(4n+2) { background: var(--y-50); }
+.grid2.quick2 > .card:nth-child(4n+3) { background: var(--gr-50); }
+.grid2.quick2 > .card:nth-child(4n+4) { background: var(--p-50); }
+
+/* Section marks take turns through the shades */
+.section-title:nth-of-type(5n+1) > h2::after { background: var(--o-500); }
+.section-title:nth-of-type(5n+2) > h2::after { background: var(--p-400); }
+.section-title:nth-of-type(5n+3) > h2::after { background: var(--gr-500); }
+.section-title:nth-of-type(5n+4) > h2::after { background: var(--g-500); }
+.section-title:nth-of-type(5n+5) > h2::after { background: var(--y-500); }
+
+/* Muscle and filter chips: each its own soft shade until picked */
+.chips > .chip:not(.on):nth-child(5n+1), .muscle-pills > .chip:not(.on):nth-child(5n+1) { background: var(--o-50); border-color: var(--o-100); }
+.chips > .chip:not(.on):nth-child(5n+2), .muscle-pills > .chip:not(.on):nth-child(5n+2) { background: var(--y-50); border-color: var(--y-100); }
+.chips > .chip:not(.on):nth-child(5n+3), .muscle-pills > .chip:not(.on):nth-child(5n+3) { background: var(--gr-50); border-color: var(--gr-100); }
+.chips > .chip:not(.on):nth-child(5n+4), .muscle-pills > .chip:not(.on):nth-child(5n+4) { background: var(--p-50); border-color: var(--p-100); }
+.chips > .chip:not(.on):nth-child(5n+5), .muscle-pills > .chip:not(.on):nth-child(5n+5) { background: var(--g-50); border-color: var(--g-100); }
+
+/* Answer tiles in setup cycle through shades */
+.option:nth-of-type(5n+1) .emoji { background: var(--o-100); }
+.option:nth-of-type(5n+2) .emoji { background: var(--y-100); }
+.option:nth-of-type(5n+3) .emoji { background: var(--gr-100); }
+.option:nth-of-type(5n+4) .emoji { background: var(--p-100); }
+.option:nth-of-type(5n+5) .emoji { background: var(--g-100); }
+
+/* Deeper orange for pressed and the greeting; light peach for the open tab pill */
+.tab.on .tab-pill, .tab.on > span:first-child { background: var(--o-100); }
+
+/* Dark mode: the same shades as soft see-through tints */
+/* Dark mode: cards stay dark grey (tints over black look brown); each gets a coloured edge instead */
+html[data-theme="dark"] .card.peach, html[data-theme="dark"] .card.tint, html[data-theme="dark"] #first30-card, html[data-theme="dark"] .grid2.quick2 > .card { background: var(--surface); }
+html[data-theme="dark"] .card.peach, html[data-theme="dark"] .grid2.quick2 > .card:nth-child(4n+1) { box-shadow: inset 4px 0 0 #F28C28; }
+html[data-theme="dark"] .card.tint, html[data-theme="dark"] .grid2.quick2 > .card:nth-child(4n+2) { box-shadow: inset 4px 0 0 #FFD21F; }
+html[data-theme="dark"] #first30-card { box-shadow: inset 4px 0 0 #D4A63A; }
+html[data-theme="dark"] .grid2.quick2 > .card:nth-child(4n+3) { box-shadow: inset 4px 0 0 #22C55E; }
+html[data-theme="dark"] .grid2.quick2 > .card:nth-child(4n+4) { box-shadow: inset 4px 0 0 #EC4899; }
+html[data-theme="dark"] .chips > .chip:not(.on), html[data-theme="dark"] .muscle-pills > .chip:not(.on) { background: #222222; border-color: #333333; }
+html[data-theme="dark"] .option .emoji { background: #2A2A2A; }
+html[data-theme="dark"] .tab.on .tab-pill, html[data-theme="dark"] .tab.on > span:first-child { background: #2A2A2A; }

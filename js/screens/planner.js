@@ -72,7 +72,7 @@ export function Planner({ date: initial, highlight = [] }) {
         <span class="u-fs125 thumb peach">${typeOf(a.type).emoji}</span>
         <div class="grow"><b>${typeOf(a.type).label}</b><div class="tiny">${a.minutes} min${a.felt ? ' · ' + ({ easy: 'felt easy', good: 'felt just right', tough: 'felt tough' })[a.felt] : ''}</div></div><${Icon} name="right" size=${18} /></button>`)}
       ${importedActivities(s).filter((w) => w.date === sel).map((w) => html`<div class="u-wl list-item act-row">
-        <span class="u-fs125 thumb peach">${({ run: '🏃', walk: '🚶', bike: '🚴', swim: '🏊', yoga: '🧘', dance: '💃' })[w.kind] || '✨'}</span>
+        <span class="u-fs125 thumb peach">${({ run: '🏃', walk: '🚶', bike: '🚴', swim: '🏊', yoga: '🧘', dance: '🎶' })[w.kind] || '✨'}</span>
         <div class="grow"><b>${workoutLine(w, s.profile.units)}</b><div class="tiny">From Apple Health</div></div></div>`)}
       ${!selDone.length && html`<h3 class="mt8">${selRoutine ? (planName(sel) || selRoutine.name) : 'Rest day'}</h3>
         <div class="small">${selRoutine ? `${selRoutine.exercises.length} exercises${override ? ' · just this day' : ' · weekly'}` : 'No workout planned'}</div>`}

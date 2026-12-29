@@ -42,7 +42,7 @@ export const PROGRAMS = [
     intro: 'Four weeks of workouts that take about ten minutes: three moves, done well. Perfect for busy days, and a great way to make showing up a habit.',
     note: 'Three moves a day, four days a week.',
     workouts: [['Legs and core', ['squat', 'core', 'glute']], ['Upper body', ['push', 'pull', 'arms']], ['Hips and back', ['hinge', 'core', 'single']], ['Shoulders and balance', ['shoulder', 'pull', L('single-leg-balance', 'standing-march', 'calf-raise')]]] },
-  { id: 'posture', emoji: '🪷', name: 'Stronger back and posture', tag: 'Standing tall', weeks: 6, days: 3, moves: 5, level: 'beginner', maxSets: 3,
+  { id: 'posture', emoji: '🌸', name: 'Stronger back and posture', tag: 'Standing tall', weeks: 6, days: 3, moves: 5, level: 'beginner', maxSets: 3,
     intro: 'Six weeks of easy back, shoulder and core work to help you stand and sit a little taller. Short sessions, slow and controlled, with no heavy lifting.',
     note: 'Gentle on knees and wrists; a chair or wall is all you need.',
     workouts: [

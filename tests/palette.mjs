@@ -36,7 +36,8 @@ for (const f of FILES()) {
 }
 ok(count > 300, `found the app's colours (${count})`);
 // The rule really bites: these must be refused.
-for (const x of ['#4F7F6E', '#8C86C9', '#C8574A', '#2E7DFF', '#00FF00', 'rgb(200, 30, 30)']) ok(!allowed(x), `refuses ${x}`);
+// Owner, 2026-12-29: NO red or purple ever. These must always be refused.
+for (const x of ['#4F7F6E', '#8C86C9', '#C8574A', '#2E7DFF', '#00FF00', 'rgb(200, 30, 30)', '#FF0000', '#E11D48', '#DC2626', '#B91C1C', '#9333EA', '#7C3AED', '#C026D3', '#A21CAF', '#6D28D9', '#F43F5E', 'rgb(128, 0, 128)']) ok(!allowed(x), `refuses ${x} (red, purple or another colour)`);
 for (const x of ['#000000', '#FFFFFF', '#5E5E5E', '#D4A63A', '#F28C28', '#B85000', '#7A5C0E', '#FFD21F', '#FFE14D', '#22C55E', '#4ADE80', '#EC4899', '#F472B6']) ok(allowed(x), `accepts ${x}`);
 console.log(bad ? `${bad} FAILED` : `palette ok (${count} colours checked)`);
 process.exit(bad ? 1 : 0);

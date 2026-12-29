@@ -10,7 +10,7 @@ const CARDS = [
   { emoji: '🌸', title: 'What is the pelvic floor?',
     body: 'It is a sling of muscles at the base of your pelvis. Like any muscles, they can get stronger with gentle practice. Many women find that a little attention here helps them feel steady and confident day to day.',
     moves: [] },
-  { emoji: '🫁', title: 'Breathe first',
+  { emoji: '🌬️', title: 'Breathe first',
     body: 'Start every move with a slow breath in, letting your belly soften. Breathe out as you gently lift. Never hold your breath or bear down, and never practice while passing urine.',
     moves: [] },
   { emoji: '💪', title: 'Gentle lifts, a little each day',

@@ -147,7 +147,7 @@ export function Home() {
     })()}
     ${(() => {
       return sp && html`<div class="u-p16 card tint mt16" role="status" id="sunday-plan">
-        <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🗓️</span>
+        <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🗒️</span>
           <div class="grow"><h3 aria-level="2">Plan your week</h3>
             <div class="u-mt4 small">Sunday is a nice time to look ahead. ${sp.openDays.length === 1 ? '1 day' : sp.openDays.length + ' days'} next week ${sp.openDays.length === 1 ? 'is' : 'are'} still open. Plan as little or as much as you like.</div></div></div>
         <div class="grid2 bw mt12">
@@ -158,7 +158,7 @@ export function Home() {
       </div>`;
     })()}
     ${showGetPlan && html`<div class="u-p16 card tint mt16">
-      <div class="u-aifs row"><span class="u-fs175">🗓️</span>
+      <div class="u-aifs row"><span class="u-fs175">🗒️</span>
         <div class="grow"><h3 aria-level="2">Get your <span class="u-nw">4-week</span> plan</h3>
           <div class="u-mt4 small">Three quick questions, then a gentle plan shaped around you. Your current workouts stay saved.</div></div></div>
       <div class="grid2 bw mt12">
@@ -205,7 +205,7 @@ export function Home() {
       <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · ' + (s.plan?.name || 'your 4-week plan') : 'Next up · ' + (s.plan?.name || 'your 4-week plan')}</div>
         <h2 style="color:#FFFFFF;margin-top:4px">Week ${step.item.week} · ${step.item.name.replace(/ (?=.$)/, " ")}</h2>
         <div class="small mt8">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
-        <span style="font-size:2.125rem">🗓️</span></div>
+        <span style="font-size:2.125rem">🗒️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
       <button class="btn white block tc mt16" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
             <button class="btn ghost block mt8 short-btn" style="color:#FFFFFF" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx, short: true })}>Short on time? Do the 10-minute version</button>
@@ -254,7 +254,7 @@ export function Home() {
     <!-- Today's workout -->
     <div class="section-title"><h2>Today’s workout</h2><a href="#" onClick=${(e) => { e.preventDefault(); nav.go('workouts', { tab: 'plan' }); }}>Plan ›</a></div>
     ${!doneToday.length && step && !step.finished && rawRoutine && !routine ? html`<div class="small" style="margin-bottom:4px">Your plan’s next workout is at the top of this page.</div>` : doneToday.length
-      ? html`<div class="card tint"><div class="row"><span class="u-fs1875">🎉</span>
+      ? html`<div class="card tint"><div class="row"><span class="u-fs1875">🌟</span>
           <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
       : routine
         ? html`<div class="hero-card">

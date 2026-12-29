@@ -148,7 +148,7 @@ export function Nutrition({ params = {} }) {
     </button>
 
     <button class="card row mt12" id="water-rich-open" style="width:100%;text-align:left;padding:16px" onClick=${() => setSheet({ kind: 'fresh', meal: defaultMeal() })}>
-      <span class="thumb" style="background:var(--sage-soft,#E9E9E9);font-size:1.25rem">🍓</span>
+      <span class="thumb" style="background:var(--sage-soft,#E9E9E9);font-size:1.25rem">🍑</span>
       <span class="grow col"><b>Fresh, light snacks</b><span class="tiny">Fruit and vegetables that fill you up gently</span></span>
       <${Icon} name="right" size=${18} />
     </button>
@@ -208,7 +208,7 @@ function WaterCard({ date }) {
   const bump = (d) => store.update((st) => { st.water ||= {}; st.water[date] = Math.max(0, Math.min(16, (st.water[date] || 0) + d)); });
   return html`<div class="card mt12">
     <div class="row between">
-      <div><h3 aria-level="2">Water</h3><div class="tiny">${n} of ${WATER_GOAL} glasses${n >= WATER_GOAL ? ' · goal reached 🎉' : ''}</div></div>
+      <div><h3 aria-level="2">Water</h3><div class="tiny">${n} of ${WATER_GOAL} glasses${n >= WATER_GOAL ? ' · goal reached 🌟' : ''}</div></div>
       <div class="row gap8">
         <button class="icon-btn soft" aria-label="Remove a glass" onClick=${() => bump(-1)}><${Icon} name="minus" size=${20} /></button>
         <button class="icon-btn soft" aria-label="Add a glass of water" onClick=${() => bump(1)}><${Icon} name="plus" size=${20} /></button>
