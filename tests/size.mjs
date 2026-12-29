@@ -21,6 +21,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-28 (E1.3): shell 965 -> 990, JS 845 -> 870, first visit 358 -> 375 KB. Seven Lift programs (data + builder).
 // 2026-12-28 (E2.2): first visit 375 -> 385 KB. Streak freezes in js/streak.js.
 // 2026-12-29 (E3.6): first visit 405 -> 410 KB. Sleep and recovery card (js/recovery.js, recoveryui.js).
+// 2026-12-29 (E4.2): shell 1060 -> 1070 KB. Macros by day type (js/prep.js, prepui.js).
 // 2026-12-29 (E4.1): shell 1050 -> 1060, JS 930 -> 940, first visit 410 -> 420 KB. Prep show date and phase (js/prep.js, prepui.js).
 // 2026-12-28 (E2.1): JS 870 -> 880 KB. The 10-minute version (cut-down helper, two buttons, history mark).
 // 2026-12-28 (E1.1): shell 910 -> 935, JS 790 -> 815, first visit 316 -> 332 KB. 15 barbell moves with cartoons and gentle versions (the owner asked for them).
@@ -30,7 +31,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-28 (E2.4): shell 1010 -> 1020, JS 890 -> 900, first visit 385 -> 395 KB. Levels and points (js/points.js, levelui.js).
 // 2026-12-28 (E2.5): shell 1020 -> 1030, JS 900 -> 910, first visit 395 -> 405 KB. Weekly challenge (js/challenge.js, challengeui.js).
 // 2026-12-29 (E3.5): shell 1040 -> 1050 KB. Filming mode in the player (about 2 KB).
-ok(total <= 1060 * 1024, 'whole shell (without recipe text) under 1000 KB');
+ok(total <= 1070 * 1024, 'whole shell (without recipe text) under 1000 KB');
 // 2026-12-29 (E3.2): shell 1030 -> 1040 KB. Then-vs-now photo compare (about 4 KB).
 // 2026-12-29 (E3.3): JS 910 -> 930 KB. Measurements module and sheet (about 3 KB).
 // 2026-12-14 (KK13): shell 880 -> 886, JS 765 -> 770, first visit 300 -> 304 KB. Join-day helper, plan-name helper, hidden weight column (about 3 KB of text).

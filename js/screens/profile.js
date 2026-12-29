@@ -21,7 +21,7 @@ import { buildIcs, workoutDays } from '../reminders.js';
 import { asksNudge, nudgePlan, NUDGE_HOURS, canOfferPush, enablePush, disablePush, syncPush } from '../push.js';
 import { PUSH_OPEN, PREMIUM_API, NO_LIVE_CALLS } from '../config.js';
 import { HealthProfile } from './healthui.js';
-import { PrepSheet } from './prepui.js';
+import { PrepSheet, MacrosSheet } from './prepui.js';
 import { prepOn, phaseLabel, prepOf } from '../prep.js';
 import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 
@@ -114,6 +114,7 @@ export function Profile({ params = {} }) {
       <div class="list-item"><span class="grow small">Eating style</span><span class="small" style="color:var(--ink-2);text-align:right">${[].concat(p.diet || []).join(', ')}</span></div>
       <button class="list-item u-mh48" id="track-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('track')}><span class="grow small">Track</span><span class="u-ink2 small">${trackLabel(trackOf(p))}</span></button>
       ${prepOn(s) && html`<button class="list-item u-mh48" id="prep-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('prep')}><span class="grow small">Show date and phase</span><span class="u-ink2 small">${phaseLabel(prepOf(p).phase) || 'Not set'}</span></button>`}
+      ${prepOn(s) && html`<button class="list-item u-mh48" id="macros-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('macros')}><span class="grow small">Macros by day type</span><span class="u-ink2 small">${Object.keys(prepOf(p).days || {}).length ? Object.keys(prepOf(p).days).length + ' set' : 'Not set'}</span></button>`}
       ${['lockin', 'lift'].includes(trackOf(p)) && html`<label class="list-item u-mh48" id="points-row"><span class="grow small">Show levels and points</span><input type="checkbox" style="width:22px;height:22px;flex:none;accent-color:var(--sage)" checked=${!s.settings.hidePoints} aria-label="Show levels and points" onChange=${(e) => store.update((st) => { st.settings.hidePoints = !e.target.checked; })} /></label>`}
       <div class="list-item"><span class="grow small">Experience</span><span class="u-ink2 small">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
     </div>
@@ -131,6 +132,7 @@ export function Profile({ params = {} }) {
       <${Seg} value=${p.units} onChange=${(v) => store.update((st) => { st.profile.units = v; })} options=${[{ id: 'imperial', label: 'lb / ft / in' }, { id: 'metric', label: 'kg / cm' }]} />
       <p class="tiny mt12">Your data is stored precisely, so switching back and forth loses nothing.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
+    ${sheet === 'macros' && html`<${MacrosSheet} s=${s} onClose=${() => setSheet(null)} />`}
     ${sheet === 'prep' && html`<${PrepSheet} s=${s} today=${ymd()} onClose=${() => setSheet(null)} />`}
     ${sheet === 'track' && html`<${Sheet} title="Your track" onClose=${() => setSheet(null)}>
       ${TRACKS.filter((t) => !(t.id === 'prep' && isMinor(p) && trackOf(p) !== 'prep')).map((t) => html`<button class=${'option' + (trackOf(p) === t.id ? ' on' : '')} aria-pressed=${trackOf(p) === t.id ? 'true' : 'false'} data-track=${t.id} onClick=${() => store.update((st) => { st.profile.track = t.id; })}>

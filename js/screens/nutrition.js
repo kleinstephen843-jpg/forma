@@ -4,6 +4,8 @@ import { useStore, store, uid, emptyDay } from '../store.js';
 import { nav } from '../nav.js';
 import { Icon, Ring, MacroBar, Sheet, toast, Seg, NumInput, Notice, Stepper, InfoTip, Empty } from '../ui.js';
 import { BarChart } from '../charts.js';
+import { targetsForDay } from '../prep.js';
+import { DayTypeChip } from './prepui.js';
 import { ymd, parseYmd, addDays, fmtDate, DOW, MEALS, currentTargets, dayTotals, sumItems, r0, round1 } from '../calc.js';
 import { searchFoods, FOODS } from '../data/foods.js';
 import { analyzeMealPhoto, shrinkImage, prepareScanPhoto } from '../ai.js';
@@ -64,7 +66,7 @@ export function Nutrition({ params = {} }) {
   // left open past midnight: if she was looking at 'today', follow it to the new day (a day she picked by hand stays put)
   useEffect(() => { if (prevToday.current !== today) { setDate((d) => (d === prevToday.current ? today : d)); prevToday.current = today; } }, [today]);
   const [sheet, setSheet] = useState(params.open === 'scan' ? { kind: 'scan', meal: defaultMeal() } : null);
-  const t = currentTargets(s);
+  const t = targetsForDay(s, date, currentTargets(s));
   const planned = Object.values(s.mealPlan?.days || {}).reduce((n, a) => n + (Array.isArray(a) ? a.length : 0), 0);
   useEffect(() => { const id = setTimeout(() => { if (typeof navigator !== 'undefined' && navigator.onLine === false) return; loadPlan().catch(() => {}); }, 3000); return () => clearTimeout(id); }, []);
   const day = s.diary[date] || emptyDay();
@@ -104,6 +106,7 @@ export function Nutrition({ params = {} }) {
         onClick=${() => setDate(ymd(addDays(parseYmd(date), 1)))}><${Icon} name="right" /></button>
     </div>
 
+    <div class="mt12"><${DayTypeChip} s=${s} date=${date} /></div>
     <div class="card mt12">
       ${hideN ? html`<p id="nums-hidden-nutrition" style="margin:0">${tot.calories > 0 ? 'You have logged food today. Well done.' : 'Nothing logged yet today. Add a meal when you are ready.'}</p>` : html`<div class="row u-wrap" style="gap:18px">
         <${Ring} value=${tot.calories} max=${t.calories} size=${132} stroke=${12} color=${left < 0 ? 'var(--peach)' : 'var(--sage)'}>

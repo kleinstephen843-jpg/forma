@@ -14,7 +14,8 @@ import { StreakChip } from './streakui.js';
 import { LevelChip, LevelUp } from './levelui.js';
 import { ChallengeCard } from './challengeui.js';
 import { RecoveryCard } from './recoveryui.js';
-import { PrepCard } from './prepui.js';
+import { PrepCard, DayTypeChip } from './prepui.js';
+import { targetsForDay } from '../prep.js';
 import { onDemandScreen } from '../ondemand.js';
 import { trialNote } from '../premiumuse.js';
 // The workout player is fetched when she taps Start (and quietly when idle), so the first screen does not download it.
@@ -47,7 +48,7 @@ export function Home() {
   const [planOpen, setPlanOpen] = useState(false);
   const [actOpen, setActOpen] = useState(false);
   const today = useToday();
-  const t = currentTargets(s);
+  const t = targetsForDay(s, today, currentTargets(s));
   const tot = dayTotals(s.diary[today]);
   const left = t.calories - tot.calories;
   const hideN = !!s.settings.hideNumbers;
@@ -201,6 +202,7 @@ export function Home() {
       <button id="next-plan" class="btn block tc u-mh48 mt12" onClick=${() => setPlanOpen(true)}>Make my next <span class="u-nw">4-week</span> plan</button></div>`}
 
     <!-- Calories -->
+    <div class="mt12"><${DayTypeChip} s=${s} date=${today} /></div>
     <button id="home-nutrition" class="card" style="width:100%;text-align:left;display:block" onClick=${() => nav.go('nutrition')}>
       <div class="row between"><h3 aria-level="2">Today’s nutrition</h3><span class="link" style="white-space:nowrap">Diary ›</span></div>
       ${hideN ? html`<p id="nums-hidden-home" class="mt12" style="margin-bottom:0">${tot.calories > 0 ? 'You have logged food today. Well done.' : 'Nothing logged yet today. Add a meal when you are ready.'}</p>` : html`<div class="row mt12" style="gap:12px 18px;flex-wrap:wrap;justify-content:center">

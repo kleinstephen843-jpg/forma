@@ -46,3 +46,44 @@ export function phaseLog(prep) {
   const h = (prepOf({ prep }).history || []).filter((x) => x && PHASES.some((p) => p.id === x.phase) && validDay(x.from));
   return h.map((x, i) => ({ phase: x.phase, label: phaseLabel(x.phase), from: x.from, to: h[i + 1] ? h[i + 1].from : null })).reverse();
 }
+
+// ---------- E4.2 Macros by day type ----------
+// profile.prep.days = { high|low|refeed: { calories, protein, carbs, fat } }, profile.prep.pattern = 7 entries Sun..Sat ('high'|'low'|'refeed'|''),
+// profile.prep.override = { date, type } for a one-tap switch of one day. Nothing here blocks an adult: low targets only get a plain warning.
+export const DAY_TYPES = [
+  { id: 'high', label: 'High day' },
+  { id: 'low', label: 'Low day' },
+  { id: 'refeed', label: 'Refeed day' },
+];
+export const dayTypeLabel = (id) => (DAY_TYPES.find((d) => d.id === id) || {}).label || '';
+export const MACRO_KEYS = ['calories', 'protein', 'carbs', 'fat'];
+const num = (v) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n > 0 && n <= 20000 ? n : 0; };
+/** Clean one day type's targets: whole positive numbers only; a missing calories makes the whole type unset. */
+export function cleanDayTargets(t) {
+  const o = {}; MACRO_KEYS.forEach((k) => { const n = num(t && t[k]); if (n) o[k] = n; });
+  return o.calories ? o : null;
+}
+/** The day type for a date: today's one-tap switch first, then the weekly pattern, else '' (use the usual targets). */
+export function dayTypeOf(prep, date) {
+  const p = prepOf({ prep });
+  if (p.override && p.override.date === date && DAY_TYPES.some((d) => d.id === p.override.type)) return p.override.type;
+  if (!validDay(date)) return '';
+  const t = Array.isArray(p.pattern) ? p.pattern[parseYmd(date).getDay()] : '';
+  return DAY_TYPES.some((d) => d.id === t) ? t : '';
+}
+/** Targets to show for a date: the day type's numbers laid over the usual ones (only for Prep, only when that type is filled in). */
+export function targetsForDay(state, date, base) {
+  if (!prepOn(state)) return base;
+  const p = prepOf(state.profile), type = dayTypeOf(p, date), d = type && cleanDayTargets(p.days && p.days[type]);
+  return d ? { ...base, ...d, dayType: type } : base;
+}
+/** Next type in High, Low, Refeed order, for the one-tap switch. */
+export const nextDayType = (cur) => DAY_TYPES[(DAY_TYPES.findIndex((d) => d.id === cur) + 1) % DAY_TYPES.length].id;
+export const SAFE_MIN_KCAL = 1200;
+export const SAFE_MIN_FAT = 20;
+/** A kind warning (never a block) when a target is very low, or '' when fine. */
+export function lowWarning(t) {
+  const c = num(t && t.calories), f = num(t && t.fat);
+  if ((c && c < SAFE_MIN_KCAL) || (f && f < SAFE_MIN_FAT)) return 'That is lower than is usually safe to eat day after day. Please check it with your coach or a doctor.';
+  return '';
+}

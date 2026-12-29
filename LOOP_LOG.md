@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 10:50 UTC (improver, Phase 50) — E4.2 Macros by day type
+- E4.2 done: Profile → Macros by day type (Prep only): High, Low and Refeed targets (calories, protein, carbs, fat) plus a Mon–Sun pattern. Home and the diary show today's day type and targets as one chip; one tap switches today to the next type (today only, via `profile.prep.override`). Targets below 1,200 kcal or 20 g fat show a plain "check with your coach or a doctor" warning but are never blocked. Types left empty use the usual targets; Gentle and other tracks are unchanged. `js/prep.js`, `js/screens/prepui.js`, home, nutrition, profile, sw v402.
+- Verified: `tests/e4_2.mjs` Chromium + WebKit pass (pattern, override, switch order, cleaning, warning, Home + diary, Gentle no chip); e4_1 and size WebKit pass; fast batch clean after size budget raised 1060 -> 1070 KB. Full suite not run (one fix).
+
 ## Run — 2026-12-29 09:30 UTC (improver, Phase 50) — E4.1 Prep show date and phases
 - E4.1 done: Profile → Track → Prep adds a "Show date and phase" row: optional show date, free-text division, and phase (Off-season, Prep, Peak week, Show day, Reverse). Stored in `profile.prep` (optional; backups and old data unaffected); each phase change is logged with its date and shown as history. Home shows "12 weeks 3 days to show" plus phase and division for Prep only. Prep is hidden from the Track list under 18 with a kind line (full E4.9 safety notes still to come). `js/prep.js`, `js/screens/prepui.js`, sw v401.
 - Verified: `tests/e4_1.mjs` Chromium + WebKit pass (countdown maths incl. clock change, phase log, Home card, under-18, Gentle sees nothing); e3_6, palette, e0_1 WebKit pass; fast batch clean. Size budgets raised (shell 1060, JS 940, first visit 420 KB, 130 files).
