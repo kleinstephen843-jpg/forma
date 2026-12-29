@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 07:45 UTC (improver, Phase 50) — E3.5 filming mode
+- E3.5 done: "Filming mode" link in the player (Lift only) opens a black and gold full screen: lift name, big "Set N of M" counter with reps and weight, "Set done" button, rest countdown, "Exit filming mode". The normal rest overlay is hidden while filming and returns on exit; logged sets kept. Screen-awake uses the existing keepAwake (wake lock). sw v399.
+- Verified: `tests/e3_5.mjs` Chromium + WebKit pass (Lift only, enter/exit, large counter, rest inside film mode, set kept). Fast suite passes. Raised the shell size budget 1040 -> 1050 KB in `tests/size.mjs` (filming code about 2 KB). Wake-lock check uses a mock added after load, so it only confirms the API is present; real-device screen-on is an owner check.
+- Owner items: none.
+
 ## Run — 2026-12-29 06:55 UTC (improver, Phase 50) — E3.4 share this workout
 - E3.4 done: `js/workoutcard.js` + "Share this workout" on the finish screen (Lift and Lock In only). Black and gold 1080x1350 card: workout name, minutes, sets, volume lifted, PR names, level and day streak. No body weight, food or photos; optional "Add a photo" only for 18+ (button absent under 18). Phone share sheet, download fallback; nothing uploaded. sw v398.
 - Verified: `tests/e3_4.mjs` Chromium + WebKit pass (contents, under-18 rule, palette, Gentle has no button); size and weekcard pass in WebKit; fast batch passes.

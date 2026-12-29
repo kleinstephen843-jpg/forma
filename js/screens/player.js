@@ -70,6 +70,7 @@ export function Player() {
   const [info, setInfo] = useState(null);
   const [swap, setSwap] = useState(false);
   const [platesOpen, setPlatesOpen] = useState(false); // E1.7
+  const [film, setFilm] = useState(false); // E3.5 filming mode (Lift)
   const [addW, setAddW] = useState({}); // exIds where she tapped "+ Add weight"
   const [oldOk, setOldOk] = useState(false); // she chose to keep going with a workout left from an earlier day
   const painTip = !s.settings.painTipSeen;
@@ -129,6 +130,7 @@ export function Player() {
       <div class="center"><div class="tiny" style="font-size:min(.875rem,5.5vw);overflow-wrap:anywhere">${a.name.replace(/ (?=.$)/, " ")}</div><${Elapsed} since=${a.startedAt + (a.pausedMs || 0)} /></div>
       <button class="btn secondary sm" onClick=${() => (doneSets < totalSets ? setAsk(true) : finish())}>Finish</button>
     </div>
+    ${trackOf(s.profile) === 'lift' && html`<button id="film-on" class="link u-mh48" onClick=${() => setFilm(true)}>Filming mode</button>`}
     ${!oldOk && Date.now() - a.startedAt > 6 * 3600000 && html`<div class="notice info mt12" role="note"><${Icon} name="clock" size=${18} /><div class="u-f1">You started this on ${new Date(a.startedAt).toLocaleDateString(undefined, { weekday: 'long' })} and left it. Pick it up where you stopped, or save what you did.
       <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="btn sm" style="min-height:48px" onClick=${() => setOldOk(true)}>Keep going</button><button class="btn secondary sm" style="min-height:48px" onClick=${() => setAsk(true)}>Save or discard</button></div></div></div>`}
     ${painTip && html`<div class="notice info mt12" role="note"><${Icon} name="heart" size=${18} /><div class="u-f1">Go at your own pace. Stop if you feel sharp pain.
@@ -214,7 +216,9 @@ export function Player() {
         : html`<button class="btn grow peach" onClick=${wrapUp}><${Icon} name="check" size=${18} /> Complete workout</button>`}
     </div>
 
-    ${a.restUntil && html`<${RestOverlay} until=${a.restUntil} total=${a.restTotal}
+    ${film && trackOf(s.profile) === 'lift' && html`<${FilmMode} ex=${ex} idx=${a.idx} count=${a.exercises.length} activeSet=${activeSet} restUntil=${a.restUntil} unit=${units}
+      onDone=${() => activeSet >= 0 && toggleSet(activeSet)} onSkip=${() => upd((x) => { x.restUntil = null; if (allDone && next) x.idx += 1; })} onExit=${() => setFilm(false)} />`}
+    ${a.restUntil && !film && html`<${RestOverlay} until=${a.restUntil} total=${a.restTotal}
       label=${allDone && next ? html`Up next: <b>${next.name}</b>` : html`Next: set ${activeSet + 1} of ${ex.name}`}
       onAdd=${() => upd((x) => { x.restUntil += 15000; x.restTotal += 15; })}
       onSkip=${() => upd((x) => { x.restUntil = null; if (allDone && next) x.idx += 1; })} />`}
@@ -326,6 +330,28 @@ function Elapsed({ since }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   return html`<b style="font-variant-numeric:tabular-nums">${fmtClock((now - since) / 1000)}</b>`;
+}
+
+/** E3.5: a big, clean screen for filming a set: set counter, lift, rest timer, nothing small. Exit puts everything back. */
+function FilmMode({ ex, idx, count, activeSet, restUntil, unit, onDone, onSkip, onExit }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t); }, []);
+  useEffect(() => keepAwake(), []);
+  const left = restUntil ? Math.ceil((restUntil - now) / 1000) : 0;
+  useEffect(() => { if (restUntil && now >= restUntil) { if (Date.now() - restUntil < 4000) beep(); store.update((st) => { if (st.active) st.active.restUntil = null; }); } }, [now >= restUntil, restUntil]);
+  const resting = restUntil && left > 0;
+  const total = ex.sets.length, cur = activeSet >= 0 ? activeSet + 1 : total;
+  const set = ex.sets[activeSet >= 0 ? activeSet : total - 1] || {};
+  return html`<div id="film-mode" class="film-mode" role="dialog" aria-label="Filming mode">
+    <div class="film-lift">${ex.name}</div>
+    ${resting ? html`<div id="film-rest" class="film-big" role="timer">${fmtClock(left)}</div><div class="film-sub">Rest</div>`
+      : html`<div id="film-count" class="film-big">Set ${cur} of ${total}</div><div class="film-sub">${set.reps || ''} ${ex.unit === 'sec' ? 'sec' : 'reps'}${+set.weight > 0 ? ' · ' + weightOut(set.weight, unit) + ' ' + wUnit(unit) : ''}</div>`}
+    <div class="film-btns">
+      ${resting ? html`<button class="btn white" onClick=${onSkip}>Skip rest</button>`
+        : activeSet >= 0 ? html`<button id="film-done" class="btn white" onClick=${onDone}>Set done</button>` : null}
+      <button id="film-off" class="btn secondary" onClick=${onExit}>Exit filming mode</button>
+    </div>
+  </div>`;
 }
 
 /** Full-screen rest countdown; beeps and closes itself when time is up. */

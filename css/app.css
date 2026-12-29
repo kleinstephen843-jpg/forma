@@ -671,3 +671,11 @@ select.input { text-overflow: ellipsis; }
 .slide-cmp .ph, .slide-top { position: absolute; inset: 0; }
 .slide-cmp img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide-bar { position: absolute; top: 0; bottom: 0; width: 2px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0, 0, 0, .4); }
+
+/* E3.5 filming mode: black and gold, big type, nothing small */
+.film-mode { position: fixed; inset: 0; z-index: 70; background: #111111; color: #F5F5F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; text-align: center; }
+.film-lift { font-size: clamp(2rem, 9vw, 3.25rem); font-weight: 800; color: #D4A63A; line-height: 1.1; overflow-wrap: anywhere; }
+.film-big { font-size: clamp(3.5rem, 18vw, 7rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.film-sub { font-size: clamp(1.5rem, 7vw, 2.25rem); color: #F5F5F5; }
+.film-btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
+.film-btns .btn { min-height: 64px; font-size: 1.25rem; }
