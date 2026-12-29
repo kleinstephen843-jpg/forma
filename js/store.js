@@ -31,6 +31,8 @@ function defaults() {
     recovery: {},             // E3.6: 'YYYY-MM-DD' -> { sleep?, sore? }
     cardio: [],               // E4.5: { id, date, type, minutes }
     steps: {},                // E4.5: 'YYYY-MM-DD' -> typed-in steps
+    checklist: [],            // E4.6: her own { id, name, amount }
+    checklog: {},             // E4.6: 'YYYY-MM-DD' -> [ticked ids]
     settings: {},             // premium: { token, active, status, plan, … } once unlocked
   };
 }

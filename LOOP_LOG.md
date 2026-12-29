@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 14:45 UTC (improver, Phase 50) — E4.6 Daily checklist
+- E4.6 done (Prep only; other tracks unchanged): Home gets a "Daily checklist" card: her own items and her own amounts (water, sodium, supplements; Kindstart suggests none), ticked daily, with a "Last 7 days" done/total view and an "Edit my list" sheet. New pure `js/checklist.js`, `js/screens/checklistui.js`; optional new top-level `checklist` list and `checklog` map (old data and backups unaffected). Water is only tracked, never told to drop. sw v406.
+- Verified: `tests/e4_6.mjs` Chromium + WebKit pass (cleaning, unknown ids ignored, 7-day view, add/tick/reload, empty by default, Gentle sees nothing); e4_5 WebKit pass; fast batch clean. Full suite not run (one fix).
+- Owner items: none. Next run: E4.7.
+
 ## Run — 2026-12-29 14:00 UTC (improver, Phase 50) — E4.5 Cardio and steps
 - E4.5 done (Prep only; other tracks unchanged): Home gets a "Cardio and steps" card with this week's cardio minutes (by type: LISS, HIIT, stairs, incline walk, bike, row, swim, run, other), typed-in daily steps, the person's own weekly targets and a progress bar. New pure `js/cardio.js`, `js/screens/cardioui.js`; optional new top-level `cardio` list and `steps` map (old data and backups unaffected, `unfold:v1` shape not changed destructively); targets in `profile.prep.cardioTarget`. Apple Health steps stay for E8.
 - Verified: `tests/e4_5.mjs` Chromium + WebKit pass (cleaning, week totals leave out last week, progress, Home flow, Gentle sees nothing); e4_4 WebKit pass; fast batch clean after size budget raised on purpose (shell 1085, JS 960, first visit 440 KB). Full suite not run (one fix).
