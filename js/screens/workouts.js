@@ -4,6 +4,7 @@ import { useStore, store, uid } from '../store.js';
 import { Icon, Empty, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } from '../ui.js';
 import { ExerciseDemo, hasDemo } from '../demos.js';
 import { BodyMap, MiniBody, VIEW_MUSCLES } from '../anatomy.js';
+import { videoFor, embedUrl } from '../data/videos.js';
 import { MUSCLES, GROUPS, EQUIPMENT, byId, exercisesForMuscle, hasEquipment, liftVisible, youtubeUrl } from '../data/exercises.js';
 import { WHY } from '../data/why.js';
 import { RESETS, resetRoutine } from '../data/resets.js';
@@ -148,6 +149,13 @@ function ExCard({ ex, onOpen }) {
   </button>`;
 }
 
+function ExVideo({ v }) {
+  const [on, setOn] = useState(false);
+  return html`<div class="mt12">${on
+    ? html`<iframe id="ex-video" title="Demonstration video" src=${embedUrl(v)} style="width:100%;aspect-ratio:16/9;border:0;border-radius:16px" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="tiny center" style="margin-top:6px">Video from ${v.channel}</p>`
+    : html`<button class="btn secondary block" id="ex-video-btn" onClick=${() => setOn(true)}><${Icon} name="video" size=${20} /> Watch a short video</button><p class="tiny center" style="margin-top:6px">Loads only when you tap</p>`}</div>`;
+}
+
 export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) {
   const s = useStore();
   const [level, setLevel] = useState(s.profile.experience || 'beginner');
@@ -179,8 +187,8 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) 
     </div>
     ${WHY[ex.id] && html`<p class="u-mb0 mt12" id="why-move"><b>Why this move:</b> ${WHY[ex.id]}</p>`}
     <p class="u-mb0 mt12">${ex.about}</p>
-    <a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a real-person video</a>
-    <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>
+    ${videoFor(ex) ? html`<${ExVideo} v=${videoFor(ex)} key=${ex.id} />` : html`<a class="btn secondary block mt12" href=${youtubeUrl(ex)} target="_blank" rel="noopener"><${Icon} name="video" size=${20} /> Watch a real-person video</a>
+    <p class="tiny center" style="margin-top:6px">Opens YouTube search in a new tab</p>`}
 
     <h3 class="mt16" style="margin-bottom:10px">Your level</h3>
     <div class="lv"><${Seg} value=${level} onChange=${setLevel} options=${LEVELS} /></div>

@@ -1,0 +1,28 @@
+import { chromium, serve, openApp, richSeed } from './lib/seed.mjs';
+import { EXERCISES, youtubeUrl } from '../js/data/exercises.js';
+import { VIDEOS, videoFor, embedUrl } from '../js/data/videos.js';
+// E5.1: chosen video per exercise: optional field, tap-to-load nocookie embed, search fallback otherwise.
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const ids = new Set(EXERCISES.map((e) => e.id));
+ok(Object.keys(VIDEOS).every((k) => ids.has(k)), 'every video belongs to a real exercise');
+ok(Object.values(VIDEOS).every((v) => /^[A-Za-z0-9_-]{11}$/.test(v.id) && v.channel && /^\d{4}-\d\d-\d\d$/.test(v.checked)), 'every video has id, channel, date checked');
+ok(EXERCISES.every((e) => videoFor(e) || youtubeUrl(e).startsWith('https://www.youtube.com/results?')), 'every exercise has a video or the search fallback');
+ok(embedUrl({ id: 'abcdefghijk' }).startsWith('https://www.youtube-nocookie.com/embed/abcdefghijk'), 'embed uses youtube-nocookie');
+const srv = await serve(5500); const b = await chromium.launch(); const errs = [];
+const p = await openApp(b, 5500, richSeed(), { errs }); await p.waitForSelector('nav.tabbar');
+const openSheet = async () => { await p.locator('nav.tabbar >> text=Workouts').click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Legs', exact: true }).click(); await p.waitForTimeout(500); await p.locator('.sheet .ex-card').first().click(); await p.waitForTimeout(500); };
+await openSheet();
+ok(await p.locator('text=Watch a real-person video').count() >= 1, 'no video id: search link kept');
+ok(await p.locator('iframe').count() === 0, 'no iframe before any tap');
+await p.reload(); await p.waitForSelector('nav.tabbar');
+const done = await p.evaluate(async () => { const m = await import('./js/data/videos.js'); const e = await import('./js/data/exercises.js'); for (const x of e.EXERCISES) m.VIDEOS[x.id] = { id: 'aaaaaaaaaaa', channel: 'Test channel', checked: '2026-12-29' }; return Object.keys(m.VIDEOS).length; });
+ok(done > 50, 'test videos injected for ' + done + ' exercises');
+await openSheet();
+ok(await p.locator('#ex-video-btn').count() === 1, 'with a video: "Watch a short video" button, no search link');
+ok(await p.locator('iframe').count() === 0, 'with a video: nothing loads before the tap');
+await p.locator('#ex-video-btn').click(); await p.waitForTimeout(300);
+const src = await p.locator('#ex-video').getAttribute('src');
+ok(/^https:\/\/www\.youtube-nocookie\.com\/embed\/aaaaaaaaaaa/.test(src), 'tap loads the nocookie embed');
+ok(await p.locator('text=Video from Test channel').count() === 1, 'channel credited');
+ok(errs.filter((e) => !/youtube|Failed to load resource/i.test(e)).length === 0, 'no console errors: ' + errs.join(' | '));
+await b.close(); srv.close?.(); console.log(bad ? 'FAILED ' + bad : 'ALL PASS'); process.exit(bad ? 1 : 0);

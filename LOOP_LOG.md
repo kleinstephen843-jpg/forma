@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 18:30 UTC (improver, Phase 50) — E5.1 chosen video (groundwork only; E5.1 stays UNCHECKED)
+- Built the plumbing: new optional `js/data/videos.js` (`VIDEOS[exerciseId] = {id, channel, checked}`), exercise sheet shows "Watch a short video" that loads a `youtube-nocookie.com` embed only after a tap (channel credited), otherwise the old search link stays; Lane A checker `tools/check-exercise-videos.mjs` (oEmbed, no key). No video ids are filled in: I could not open and confirm 63 real videos in this run, and I will not guess ids ("not confirmed"). Gentle and every other screen unchanged today.
+- Verified: `tests/e5_1.mjs` Chromium + WebKit pass; fast batch clean. sw v411.
+- Owner items: choosing/confirming the 63 video ids (channel + date) still needs a run with web access to YouTube pages, or the owner's picks. Next run: fill ids for the main moves in batches, then E5.2.
+
 ## Run — 2026-12-29 18:00 UTC (improver, Phase 50) — E4.9 Safety and proof
 - E4.9 done: choosing Prep in Profile → Track shows a one-time "Before you start Prep" sheet (no water or salt cutting, very low intake is dangerous, work with a coach or doctor; `settings.prepSafetySeen`); the same three notes always show in the Track sheet while on Prep. Under-18 hiding and explanation already existed (checked again by test). Strings in COPY.md.
 - Verified: `tests/e4_9.mjs` Chromium + WebKit pass; fast batch clean.
