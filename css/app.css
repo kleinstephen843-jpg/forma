@@ -678,18 +678,20 @@ select.input { text-overflow: ellipsis; }
 .film-btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
 .film-btns .btn { min-height: 64px; font-size: 1.25rem; }
 
-/* ===== Glow and pop (owner, 2026-12-29: "fun glow pop", vibrant but ONLY black, grey, white, gold, orange, yellow and green; emoji keep their own colours) ===== */
+/* ===== Glow and pop (owner, 2026-12-29: "fun glow pop", vibrant but ONLY black, grey, white, gold, orange, yellow, green and pink; emoji keep their own colours) ===== */
 body { background:
   radial-gradient(70% 45% at 100% 0%, rgba(255, 185, 56, .16), transparent 70%),
   radial-gradient(60% 40% at 0% 35%, rgba(255, 138, 31, .10), transparent 70%),
   radial-gradient(55% 35% at 85% 75%, rgba(255, 221, 51, .12), transparent 70%),
   radial-gradient(45% 30% at 10% 95%, rgba(74, 222, 128, .10), transparent 70%),
+  radial-gradient(50% 30% at 0% 0%, rgba(244, 114, 182, .12), transparent 70%),
   var(--bg); background-attachment: fixed; }
 html[data-theme="dark"] body { background:
   radial-gradient(70% 45% at 100% 0%, rgba(255, 154, 60, .20), transparent 70%),
   radial-gradient(60% 40% at 0% 40%, rgba(255, 194, 74, .10), transparent 70%),
   radial-gradient(55% 35% at 85% 75%, rgba(255, 221, 51, .10), transparent 70%),
   radial-gradient(45% 30% at 10% 95%, rgba(74, 222, 128, .10), transparent 70%),
+  radial-gradient(50% 30% at 0% 0%, rgba(244, 114, 182, .12), transparent 70%),
   var(--bg); background-attachment: fixed; }
 
 /* The name in "Good afternoon, Jenny" glows orange to gold */
@@ -713,16 +715,17 @@ html[data-theme="dark"] .btn.secondary { background: rgba(255, 138, 31, .14); co
   radial-gradient(120% 80% at 100% 0%, rgba(255, 154, 60, .38), transparent 60%),
   radial-gradient(90% 70% at 0% 100%, rgba(255, 194, 74, .22), transparent 60%),
   radial-gradient(60% 50% at 30% 0%, rgba(255, 221, 51, .16), transparent 60%),
+  radial-gradient(70% 60% at 100% 100%, rgba(236, 72, 153, .22), transparent 60%),
   linear-gradient(150deg, #262626 0%, #0D0D0D 100%);
   border: 1px solid rgba(255, 185, 56, .40); box-shadow: 0 14px 34px rgba(255, 138, 31, .28); }
 
 /* Cards: a thin orange-gold glow line on top */
-.card { background: linear-gradient(90deg, #FF8A1F, #FFC24A 40%, #FFE14D 70%, #4ADE80) top / 100% 3px no-repeat, var(--surface); box-shadow: var(--shadow), 0 4px 18px rgba(255, 138, 31, .08); }
+.card { background: linear-gradient(90deg, #F472B6, #FF8A1F 25%, #FFC24A 50%, #FFE14D 75%, #4ADE80) top / 100% 3px no-repeat, var(--surface); box-shadow: var(--shadow), 0 4px 18px rgba(255, 138, 31, .08); }
 html[data-theme="dark"] .card { box-shadow: var(--shadow), 0 4px 20px rgba(255, 138, 31, .10); }
 
 /* Section titles get a little glowing underline */
 .section-title > h2::after { content: ''; display: block; width: 32px; height: 4px; border-radius: 4px; margin-top: 6px;
-  background: linear-gradient(90deg, #FF8A1F, #FFC24A 40%, #FFE14D 70%, #4ADE80); box-shadow: 0 0 10px rgba(255, 221, 51, .5); }
+  background: linear-gradient(90deg, #F472B6, #FF8A1F 25%, #FFC24A 50%, #FFE14D 75%, #4ADE80); box-shadow: 0 0 10px rgba(244, 114, 182, .45); }
 
 /* Picked chips and answers glow */
 .chip.on { background: linear-gradient(135deg, #FF8A1F, #FFB938 55%, #FFDD33); border-color: transparent; color: #111111; box-shadow: 0 4px 14px rgba(255, 138, 31, .35); }
