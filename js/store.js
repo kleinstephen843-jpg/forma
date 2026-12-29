@@ -29,6 +29,8 @@ function defaults() {
     measurements: [],         // { id, date, waist, hips, chest, arm, thigh } in cm
     photos: [],               // { id, date, note } (image blob kept in IndexedDB)
     recovery: {},             // E3.6: 'YYYY-MM-DD' -> { sleep?, sore? }
+    cardio: [],               // E4.5: { id, date, type, minutes }
+    steps: {},                // E4.5: 'YYYY-MM-DD' -> typed-in steps
     settings: {},             // premium: { token, active, status, plan, … } once unlocked
   };
 }

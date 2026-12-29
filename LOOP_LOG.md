@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 14:00 UTC (improver, Phase 50) — E4.5 Cardio and steps
+- E4.5 done (Prep only; other tracks unchanged): Home gets a "Cardio and steps" card with this week's cardio minutes (by type: LISS, HIIT, stairs, incline walk, bike, row, swim, run, other), typed-in daily steps, the person's own weekly targets and a progress bar. New pure `js/cardio.js`, `js/screens/cardioui.js`; optional new top-level `cardio` list and `steps` map (old data and backups unaffected, `unfold:v1` shape not changed destructively); targets in `profile.prep.cardioTarget`. Apple Health steps stay for E8.
+- Verified: `tests/e4_5.mjs` Chromium + WebKit pass (cleaning, week totals leave out last week, progress, Home flow, Gentle sees nothing); e4_4 WebKit pass; fast batch clean after size budget raised on purpose (shell 1085, JS 960, first visit 440 KB). Full suite not run (one fix).
+- Owner items: none. Next run: E4.6.
+
 ## Run — 2026-12-29 13:05 UTC (improver, Phase 50) — E4.4 Daily weigh-in, 7-day average
 - E4.4 done (Prep only; other tracks unchanged): Progress weight chart gets an orange 7-day average line with a one-line legend; Home's Log weight tile shows "−0.6 lb vs last week" (this week's average against the 7 days before; lb and kg; days with no weigh-in are skipped, not zero; nothing shown without data in both weeks or when numbers are hidden). New pure `js/weightavg.js`, `LineChart` takes an optional `avg`. sw v404; first-visit JS budget 420 -> 430 KB.
 - Verified: `tests/e4_4.mjs` (pure averages, window edges, week compare, Home + Progress in lb and kg, Gentle sees none) and e4_2/e4_3, size, preload pass in the fast batch; e4_4 and progress tests pass in WebKit. Full suite not run (one fix).

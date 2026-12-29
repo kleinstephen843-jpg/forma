@@ -15,6 +15,7 @@ import { LevelChip, LevelUp } from './levelui.js';
 import { ChallengeCard } from './challengeui.js';
 import { RecoveryCard } from './recoveryui.js';
 import { PrepCard, DayTypeChip } from './prepui.js';
+import { CardioCard } from './cardioui.js';
 import { targetsForDay, prepOn } from '../prep.js';
 import { weekVsLast } from '../weightavg.js';
 import { onDemandScreen } from '../ondemand.js';
@@ -91,6 +92,7 @@ export function Home() {
     <${LevelUp} s=${s} />
     <${ChallengeCard} s=${s} />
     <${PrepCard} s=${s} today=${today} />
+    <${CardioCard} s=${s} today=${today} />
     <${RecoveryCard} s=${s} today=${today} onLighter=${() => { const r = (step && !step.finished && !doneToday.length) ? routineForEdited(s, step, uid) : rawRoutine; if (r) startWorkout(r, { short: true, ...(step && !step.finished && r !== rawRoutine ? { planIdx: step.idx } : {}) }); }} />
     <${AdaptCard} />
     ${trialNote(premium(s), PRICES) && html`<${TrialNote} />`}
