@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 19:45 UTC (improver, Phase 50) — E5.2 First 30 days
+- Added `js/first30.js` (30 days, each with a one-line why; missing a day never resets, the day waits; one new day opens per calendar day), a Home card (`js/screens/first30ui.js`: Done / "I'm settled in"), and a Profile row "Start my first 30 days" (Gentle only). Setup writes `first30` for new Gentle people (not for Skip setup, restore, or other tracks). Existing profiles see nothing. Optional `first30` field merges with the generic merge.
+- Verified: `tests/e5_2.mjs` Chromium + WebKit pass; fast batch clean. The finished-setup hook is one line in `finish()` and was read, not walked by a test (the full setup walk is long). sw v412.
+- E5.1 still waits for confirmed video ids (owner picks or a run with YouTube access). Next: E5.3.
+
 ## Run — 2026-12-29 18:30 UTC (improver, Phase 50) — E5.1 chosen video (groundwork only; E5.1 stays UNCHECKED)
 - Built the plumbing: new optional `js/data/videos.js` (`VIDEOS[exerciseId] = {id, channel, checked}`), exercise sheet shows "Watch a short video" that loads a `youtube-nocookie.com` embed only after a tap (channel credited), otherwise the old search link stays; Lane A checker `tools/check-exercise-videos.mjs` (oEmbed, no key). No video ids are filled in: I could not open and confirm 63 real videos in this run, and I will not guess ids ("not confirmed"). Gentle and every other screen unchanged today.
 - Verified: `tests/e5_1.mjs` Chromium + WebKit pass; fast batch clean. sw v411.

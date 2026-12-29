@@ -9,6 +9,7 @@ import { signedIn } from '../account.js';
 import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
 import { storedCounts } from '../calc.js';
+import { startFirst30 } from '../first30.js';
 import { buildBackup, parseBackup, photoSizeMB } from '../backup.js';
 import { allPhotos, putPhoto } from '../photos.js';
 import { TRACKS, trackOf, trackLabel } from '../track.js';
@@ -113,6 +114,7 @@ export function Profile({ params = {} }) {
       <div class="list-item"><span class="grow small">Workout days</span><span class="u-ink2 small">${(p.workoutDays || []).map((d) => DOW[d]).join(', ')}</span></div>
       <div class="list-item"><span class="grow small">Eating style</span><span class="small" style="color:var(--ink-2);text-align:right">${[].concat(p.diet || []).join(', ')}</span></div>
       <button class="list-item u-mh48" id="track-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('track')}><span class="grow small">Track</span><span class="u-ink2 small">${trackLabel(trackOf(p))}</span></button>
+      ${trackOf(p) === 'gentle' && html`<button class="list-item u-mh48" id="first30-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => { store.update((x) => { x.first30 = startFirst30(ymd()); }); toast('Your first 30 days start today. Look on Home.'); }}><span class="grow small">Start my first 30 days</span><span class="u-ink2 small">${s.first30 && !s.first30.hidden ? 'On Home' : 'One small thing a day'}</span></button>`}
       ${prepOn(s) && html`<button class="list-item u-mh48" id="prep-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('prep')}><span class="grow small">Show date and phase</span><span class="u-ink2 small">${phaseLabel(prepOf(p).phase) || 'Not set'}</span></button>`}
       ${prepOn(s) && html`<button class="list-item u-mh48" id="macros-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('macros')}><span class="grow small">Macros by day type</span><span class="u-ink2 small">${Object.keys(prepOf(p).days || {}).length ? Object.keys(prepOf(p).days).length + ' set' : 'Not set'}</span></button>`}
       ${['lockin', 'lift'].includes(trackOf(p)) && html`<label class="list-item u-mh48" id="points-row"><span class="grow small">Show levels and points</span><input type="checkbox" style="width:22px;height:22px;flex:none;accent-color:var(--sage)" checked=${!s.settings.hidePoints} aria-label="Show levels and points" onChange=${(e) => store.update((st) => { st.settings.hidePoints = !e.target.checked; })} /></label>`}
