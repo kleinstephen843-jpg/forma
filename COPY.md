@@ -49,3 +49,6 @@ Strings the plan and warm-up use for each track (E0.2). Gentle keeps today's wor
 
 ## Levels and points (E2.4)
 Lock In and Lift only. Profile has "Show levels and points" to hide them. Points: workout 10, short workout 5, a day with food logged 3, protein goal hit 2, a personal best 5. Levels: Starter, Regular (30), Committed (100), Locked In (250), Unstoppable (500), Legend (1000). Level-up screen: "Level up", the name, "You keep showing up, and it shows.", button "Keep going".
+
+## Weekly challenge (E2.5)
+Lock In and Lift only. One challenge a Monday that fits her: "N workouts this week" (N = scheduled days, 2 to 4), "Protein goal on 4 days", "Log food on 5 days", and on Lift "Beat one lift from last week". Home shows a ring card; Progress shows it with "Challenges won: N". When done: "Done. Badge earned." No penalty: "Missing a week costs nothing."

@@ -27,6 +27,7 @@ import { trackOf } from '../track.js';
 import { e1rmHistory, weeklyHardSets, SET_TARGET } from '../lifts.js';
 import { GROUPS, byId as exById } from '../data/exercises.js';
 import { LevelCard } from './levelui.js';
+import { ChallengeBadges } from './challengeui.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
 // Saved data is a new object after each change.
@@ -156,6 +157,7 @@ export function Progress({ params = {} }) {
     </div>
 
     <${LevelCard} s=${s} />
+    <${ChallengeBadges} s=${s} />
     ${trackOf(s.profile) === 'lift' && html`<${TrainingWeek} history=${s.history} />`}
 
     <!-- PRs -->

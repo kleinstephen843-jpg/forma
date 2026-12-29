@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 00:50 UTC (improver, Phase 50) — E2.5 weekly challenge
+- E2.5 done: `js/challenge.js` (pure) picks one challenge each Monday from what fits (N workouts = scheduled days 2 to 4, protein goal on 4 days, log food on 5 days, Lift only: beat one lift from last week), stored once as `settings.challenge`; progress is always worked out from logged data. Ring card on Home and a Progress card for Lock In and Lift only; badge saved once in `settings.challengeBadges` when done; no penalty. Strings in COPY.md.
+- Verified: `tests/e2_5.mjs` (picking, rotation, progress, deletes, odd data, Home, badge once, Gentle sees nothing) Chromium + WebKit pass; e2_4 still passes; size budgets raised a little, lifts.js added to preload. sw v392.
+- Owner items: none. Next run: E2.6 (needs server routes; NEEDS MANUAL WORKER REDEPLOY then).
+
 ## Run — 2026-12-28 23:45 UTC (improver, Phase 50) — E2.4 levels and points
 - E2.4 done: `js/points.js` works points out from what is logged (workout 10, short 5, food day 3, protein goal 2, personal best 5), so nothing double counts and edits or deletes take points back. Six levels (Starter to Legend). Lock In and Lift only: level chip on Home, card on Progress, full-screen level-up (silent on first look, no confetti with reduced motion, chime only if sounds are on), Profile switch "Show levels and points" (`settings.hidePoints`). Strings in COPY.md.
 - Verified: `tests/e2_4.mjs` (points table, edits/deletes, ladder, track gating, Home, level-up, Progress, Profile switch) Chromium + WebKit pass; fast batch clean (size budgets raised and shell cap 110 -> 120, preload links added). sw v390.
