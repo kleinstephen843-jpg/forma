@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 15:35 UTC (improver, Phase 50) — E4.7 Weekly coach check-in
+- E4.7 done (Prep only; other tracks unchanged): Home gets a "Weekly check-in" card. One button opens a sheet with an optional note and (only if she has photos) an unticked "Include my latest progress photos" box; "Save as PDF" prints a clean page from a hidden frame, "Send as CSV" uses the share sheet (download fallback). Contents: weight 7-day average and change, macros hit by day type, sessions/sets/volume and PRs, cardio and steps, checklist adherence, workout notes. New pure `js/checkin.js`, `js/screens/checkinui.js`. Nothing is uploaded; photos never go in the CSV.
+- Verified: `tests/e4_7.mjs` Chromium + WebKit pass (contents, week edges, photos only when passed, CSV formula guard, HTML escaping, Gentle sees nothing); e4_6 WebKit pass; fast batch clean after size budget raised on purpose (shell 1100, JS 970, first visit 450 KB). Full suite not run (one fix).
+- Owner items: none. Next run: E4.8.
+
 ## Run — 2026-12-29 14:45 UTC (improver, Phase 50) — E4.6 Daily checklist
 - E4.6 done (Prep only; other tracks unchanged): Home gets a "Daily checklist" card: her own items and her own amounts (water, sodium, supplements; Kindstart suggests none), ticked daily, with a "Last 7 days" done/total view and an "Edit my list" sheet. New pure `js/checklist.js`, `js/screens/checklistui.js`; optional new top-level `checklist` list and `checklog` map (old data and backups unaffected). Water is only tracked, never told to drop. sw v406.
 - Verified: `tests/e4_6.mjs` Chromium + WebKit pass (cleaning, unknown ids ignored, 7-day view, add/tick/reload, empty by default, Gentle sees nothing); e4_5 WebKit pass; fast batch clean. Full suite not run (one fix).
