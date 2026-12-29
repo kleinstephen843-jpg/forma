@@ -111,7 +111,7 @@ export function Profile({ params = {} }) {
       <div class="list-item"><span class="grow small">Workout days</span><span class="u-ink2 small">${(p.workoutDays || []).map((d) => DOW[d]).join(', ')}</span></div>
       <div class="list-item"><span class="grow small">Eating style</span><span class="small" style="color:var(--ink-2);text-align:right">${[].concat(p.diet || []).join(', ')}</span></div>
       <button class="list-item u-mh48" id="track-row" style="width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit" onClick=${() => setSheet('track')}><span class="grow small">Track</span><span class="u-ink2 small">${trackLabel(trackOf(p))}</span></button>
-      ${['lockin', 'lift'].includes(trackOf(p)) && html`<label class="list-item u-mh48" id="points-row"><span class="grow small">Show levels and points</span><input type="checkbox" checked=${!s.settings.hidePoints} aria-label="Show levels and points" onChange=${(e) => store.update((st) => { st.settings.hidePoints = !e.target.checked; })} /></label>`}
+      ${['lockin', 'lift'].includes(trackOf(p)) && html`<label class="list-item u-mh48" id="points-row"><span class="grow small">Show levels and points</span><input type="checkbox" style="width:22px;height:22px;flex:none;accent-color:var(--sage)" checked=${!s.settings.hidePoints} aria-label="Show levels and points" onChange=${(e) => store.update((st) => { st.settings.hidePoints = !e.target.checked; })} /></label>`}
       <div class="list-item"><span class="grow small">Experience</span><span class="u-ink2 small">${EXPERIENCE.find((x) => x.id === p.experience)?.label}</span></div>
     </div>
 
