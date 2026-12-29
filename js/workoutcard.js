@@ -42,11 +42,11 @@ export function drawWorkoutCard(canvas, d, photo = null) {
     y = 590;
   }
   ctx.fillStyle = c.gold; ctx.font = '600 34px system-ui, sans-serif'; ctx.fillText('WORKOUT DONE', W / 2, y);
-  ctx.fillStyle = c.ink; fitText(ctx, d.title, W - 200, '700 {s}px Georgia, serif', 84); ctx.fillText(d.title, W / 2, y + 100);
+  ctx.fillStyle = c.ink; fitText(ctx, d.title, W - 200, '700 {s}px Inter, system-ui, sans-serif', 84); ctx.fillText(d.title, W / 2, y + 100);
   const sy = photo ? y + 270 : y + 330, gap = W / (d.stats.length + 1);
   d.stats.forEach(([n, l], i) => {
     const x = gap * (i + 1);
-    ctx.fillStyle = c.gold; ctx.font = '700 96px Georgia, serif'; ctx.fillText(n, x, sy);
+    ctx.fillStyle = c.gold; ctx.font = '700 96px Inter, system-ui, sans-serif'; ctx.fillText(n, x, sy);
     ctx.fillStyle = c.grey; ctx.font = '400 32px system-ui, sans-serif'; ctx.fillText(l, x, sy + 50);
   });
   let ly = sy + 150;
@@ -57,7 +57,7 @@ export function drawWorkoutCard(canvas, d, photo = null) {
     ly += 20;
   }
   if (d.chips.length) { ctx.fillStyle = c.grey; ctx.font = '400 38px system-ui, sans-serif'; ctx.fillText(d.chips.join('  ·  '), W / 2, ly); }
-  ctx.fillStyle = c.ink; ctx.font = '700 42px Georgia, serif'; ctx.fillText('Kindstart', W / 2, H - 110);
+  ctx.fillStyle = c.ink; ctx.font = '700 42px Inter, system-ui, sans-serif'; ctx.fillText('Kindstart', W / 2, H - 110);
   ctx.fillStyle = c.gold; ctx.font = '400 28px system-ui, sans-serif'; ctx.fillText('kleinstephen843-jpg.github.io/forma', W / 2, H - 70);
   return canvas;
 }

@@ -27,7 +27,7 @@
   --t-press: .12s; --t-sheet: .22s; --t-page: .3s;
   --shadow: 0 1px 2px rgba(37, 37, 37, .04), 0 6px 24px rgba(37, 37, 37, .06);
   --shadow-lg: 0 10px 40px rgba(37, 37, 37, .18);
-  --serif: 'Fraunces', Georgia, serif;
+  --serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /* one font everywhere (owner, 2026-12-29) */
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --tabbar: 74px;
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -53,8 +53,8 @@ input, select, textarea { font-size: max(1rem, 1em); }
 body {
   font-family: var(--sans);
   color: var(--ink);
-  font-size: 1.0625rem;
-  line-height: 1.5;
+  font-size: 1.125rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
 }
@@ -79,15 +79,15 @@ a { color: var(--sage-d); }
 .topbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 6px 2px 18px; }
 .topbar > :first-child { flex: 1 1 11rem; min-width: 0; }
 .eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-h1, .h1 { font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.1; margin: 4px 0 0; letter-spacing: -.01em; }
+h1, .h1 { font-family: var(--serif); font-weight: 700; font-size: 2.125rem; line-height: 1.12; margin: 4px 0 0; letter-spacing: -.02em; }
 .screen, .sheet { overflow-wrap: anywhere; } /* a long unbroken name wraps instead of widening the page (WebKit showed it) */
 .chip, .link, .btn, .tag, button.chip, .option b { overflow-wrap: normal; word-break: normal; } /* X2: a button word never splits mid-word */
 .section-title .link { white-space: nowrap; flex: none; margin-left: auto; }
-h2, .h2 { font-family: var(--serif); font-weight: 600; font-size: 1.375rem; margin: 0; letter-spacing: -.005em; }
-h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
-.sub { color: var(--muted); font-size: 1rem; }
-.small { font-size: 0.9375rem; color: var(--muted); }
-.tiny { font-size: 0.875rem; color: var(--muted); }
+h2, .h2 { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; margin: 0; letter-spacing: -.015em; }
+h3, .h3 { font-size: 1.1875rem; font-weight: 650; margin: 0; }
+.sub { color: var(--muted); font-size: 1.0625rem; }
+.small { font-size: 1rem; color: var(--muted); }
+.tiny { font-size: 0.9375rem; color: var(--muted); }
 .section-title { display: flex; flex-wrap: wrap; column-gap: 12px; justify-content: space-between; align-items: baseline; margin: 26px 4px 12px; }
 .section-title > h2 { flex: 1 1 9rem; min-width: 0; }
 .link { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }
@@ -132,15 +132,15 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 /* ===== Buttons ===== */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 52px; padding: 4px 22px; border-radius: 16px;
-  font-weight: 600; font-size: 1rem; text-decoration: none;
+  min-height: 58px; padding: 6px 24px; border-radius: 18px;
+  font-weight: 650; font-size: 1.125rem; text-decoration: none;
   background: var(--sage); color: #FFFFFF;
   transition: transform var(--t-press) ease, background .2s ease, opacity .2s;
 }
 .btn:active { transform: scale(.97); }
 .btn:disabled { opacity: .45; pointer-events: none; }
 .btn.block { width: 100%; }
-.grid2 > .btn { padding: 6px 10px; white-space: normal; line-height: 1.2; min-width: 0; font-size: 0.9375rem; }
+.grid2 > .btn { padding: 6px 10px; white-space: normal; line-height: 1.2; min-width: 0; font-size: 1.0625rem; }
 .grid2.scanbtns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
 .grid2.bw { display: flex; flex-wrap: wrap; } .bw > .btn { flex: 1 1 0; white-space: nowrap; min-width: auto; }
 .btn.secondary { background: var(--sage-soft); color: var(--sage-d); }
@@ -148,7 +148,7 @@ h3, .h3 { font-size: 1.0625rem; font-weight: 650; margin: 0; }
 .btn.white { background: #FFFFFF; color: var(--sage-d); }
 .btn.peach { background: var(--peach); color: #FFFFFF; }
 .btn.danger { background: var(--danger-soft); color: var(--danger-text); }
-.btn.sm { min-height: 48px; padding: 4px 16px; font-size: 0.9375rem; border-radius: 12px; }
+.btn.sm { min-height: 52px; padding: 4px 18px; font-size: 1.0625rem; border-radius: 14px; }
 .icon-btn {
   width: 48px; height: 48px; border-radius: var(--radius-sm); display: grid; place-items: center;
   background: var(--surface); box-shadow: var(--shadow); color: var(--ink-2); flex: none;
@@ -719,3 +719,9 @@ html[data-theme="dark"] .streak-chip { background: #2A2A2A; border-color: #4A4A4
 html[data-theme="dark"] .pr-badge, html[data-theme="dark"] .tag.done { background: rgba(34, 197, 94, .18); color: #4ADE80; }
 .tag.pink { background: #FCE7F3; color: #111111; }
 html[data-theme="dark"] .tag.pink { background: rgba(236, 72, 153, .18); color: #F9A8D4; }
+
+/* Bigger, easier buttons for every age (owner, 2026-12-29): every button is at least 58 px tall (52 px for small ones),
+   even where a screen asked for less; buttons side by side keep slimmer side padding so their words fit on one line. */
+.btn:not(.sm) { min-height: 58px !important; }
+.btn.sm { min-height: 52px !important; }
+.row > .btn, .grid2 > .btn, .u-wrap > .btn { padding-left: 12px; padding-right: 12px; }

@@ -6,10 +6,10 @@ const icon = fs.readFileSync('icons/icon.svg', 'utf8');
 const b = await chromium.launch();
 for (const dark of [false, true]) for (const [w, h, r] of sizes) {
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: r });
-  const bg = dark ? '#0F0F0F' : '#F2F2F2', ink = dark ? '#D4A63A' : '#111111';
+  const bg = dark ? '#0F0F0F' : '#F2F2F2', ink = dark ? '#FF9A3C' : '#111111';
   await p.setContent(`<body style="margin:0;background:${bg};height:100vh;display:grid;place-items:center">
     <div style="text-align:center;margin-top:-6vh"><div style="width:96px;height:96px;margin:0 auto 22px;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.14)">${icon.replace('<svg ', '<svg width="96" height="96" ')}</div>
-    <div style="font:600 34px Georgia,'Times New Roman',serif;letter-spacing:.06em;color:${ink}">Kindstart</div></div></body>`);
+    <div style="font:700 34px Inter,'Segoe UI',sans-serif;letter-spacing:-.01em;color:${ink}">Kindstart</div></div></body>`);
   await p.screenshot({ path: `icons/splash/${dark ? 'dark' : 'light'}-${w * r}x${h * r}.png` });
   await p.close();
 }

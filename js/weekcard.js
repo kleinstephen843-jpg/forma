@@ -50,7 +50,7 @@ export function drawWeekCard(canvas, sum) {
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F0F0F0'); g.addColorStop(1, '#E3E3E3');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center'; ctx.fillStyle = '#414141';
-  ctx.font = '700 64px Georgia, serif'; ctx.fillText('My week', W / 2, 110);
+  ctx.font = '700 64px Inter, system-ui, sans-serif'; ctx.fillText('My week', W / 2, 110);
   ctx.font = '400 34px system-ui, sans-serif'; ctx.fillStyle = '#BB671E';
   ctx.fillText(sum.workouts || sum.activities ? 'Getting stronger, my way' : 'A fresh week, at my own pace', W / 2, 160);
   const sc = 2.05;
@@ -63,10 +63,10 @@ export function drawWeekCard(canvas, sum) {
   const gap = W / (stats.length + 1);
   stats.forEach(([n, l], i) => {
     const x = gap * (i + 1);
-    ctx.fillStyle = '#414141'; ctx.font = '700 84px Georgia, serif'; ctx.fillText(String(n), x, 1130);
+    ctx.fillStyle = '#414141'; ctx.font = '700 84px Inter, system-ui, sans-serif'; ctx.fillText(String(n), x, 1130);
     ctx.fillStyle = '#BB671E'; ctx.font = '400 32px system-ui, sans-serif'; ctx.fillText(l, x, 1175);
   });
-  ctx.fillStyle = '#414141'; ctx.font = '700 42px Georgia, serif'; ctx.fillText('Kindstart', W / 2, 1275);
+  ctx.fillStyle = '#414141'; ctx.font = '700 42px Inter, system-ui, sans-serif'; ctx.fillText('Kindstart', W / 2, 1275);
   ctx.fillStyle = '#BB671E'; ctx.font = '400 28px system-ui, sans-serif'; ctx.fillText('kleinstephen843-jpg.github.io/forma', W / 2, 1315);
   return canvas;
 }

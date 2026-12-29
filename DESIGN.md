@@ -18,6 +18,10 @@ Only yellow, green, pink, grey, white, black, orange and gold. **Professional, w
 Round things are friendly; nothing in Kindstart has a sharp corner.
 
 ## Type
+**One font everywhere: Inter** (owner, 2026-12-29: big, nice, the same font on every screen, share card, check-in page and splash). Body text 18 px (1.125rem), small 16 px, tiny 15 px, screen titles 34 px bold, section headings 24 px bold, card titles 19 px. No serif and no second font anywhere. Buttons are at least 58 px tall (52 px for small ones) with 18 px text; buttons side by side keep 12 px side padding so their words fit on one line.
+
+_Older notes below are kept for history; where they say Fraunces or a serif, read Inter._
+
 Serif (Fraunces) is for names and numbers that matter: screen titles, section headings, big numbers. Everything else is sans (Inter).
 | Role | Size | Weight | Line |
 |---|---|---|---|
