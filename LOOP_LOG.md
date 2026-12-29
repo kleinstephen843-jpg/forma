@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 23:45 UTC (improver, Phase 50) — E5.4 walks done; E5 DONE
+- Walked at 375x812 (`tests/e5_walk.mjs`, Chromium + WebKit, screenshots looked at): a new 44-year-old Gentle person days 1-7 (First 30 days card shows the right day each day, capable check-in offered and one tap answers it, exercise sheet has the chosen video behind a tap with nothing loaded first, Common questions link present, no "undefined" or console errors), and Mom's existing profile (no new cards on Home, all five tabs open clean, her data unchanged by opening the app). Nothing rough found.
+- E5.1 was already checked on the owner's side (152 videos). E5.4 checked; E5 DONE line written. Test-only change, no sw bump.
+- Owner items: a human glance at a few videos is still welcome.
+
+
 ## Run — 2026-12-29 23:00 UTC (improver, Phase 50) — E5.1 first two videos (E5.1 stays UNCHECKED)
 - Added 2 confirmed videos to `js/data/videos.js`: Plank (Margaret Martin, Physical Therapist, id vX6xSyxdsRo; five levels from wall to floor) and Goblet Squat (NASM, id nfX7IFK9UNI). Found by web search 2026-12-29, then title and channel read back and embeddability checked with the oEmbed checker. Other candidates (e.g. glute bridge) skipped: not confirmed. 61 main moves still use the search fallback.
 - Verified: `tools/check-exercise-videos.mjs` 0 problems; `tests/e5_1.mjs` Chromium + WebKit pass. sw v421.
