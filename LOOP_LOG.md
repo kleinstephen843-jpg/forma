@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 03:00 UTC (improver, Phase 50) — E2 closing week walk
+- Walked a Lock In person at 375x812 through Mon 21 to Sun 27 Dec (`tests/e2_walk.mjs`, Home read each day, day 4 screenshot looked at): level chip, streak chip, challenge ring ("4 of 5 so far") and cards all render, no console errors, no "undefined"/NaN. Chromium + WebKit pass. Wrote "E2 DONE" in the Decisions log.
+- Seen, not changed: a Lock In person's "Get your 4-week plan" card still says "a gentle plan" (copy only; owner can decide).
+- No app change, sw unchanged. NEEDS MANUAL WORKER REDEPLOY still pending from E2.6. Next run: E3.1.
+
 ## Run — 2026-12-29 01:30 UTC (improver, Phase 50) — E2.6 friend codes
 - E2.6 built: worker routes `/friends/me|add|list|remove|cheer` (accounts only; 6-character code; a friend sees only first name, streak, level, workouts this week; one Cheer per friend per day; either side can remove; under-18s only match under-18s and are hidden from each other if ages stop matching; rate limits; account deletion removes the person from every list). App: `js/friends.js`, `js/screens/friendsui.js`, Profile → Friends card for Lock In and Lift when signed in (hidden for Gentle and signed-out), parent guidance for under 18. Strings in COPY.md, a line in privacy.html.
 - Verified: `tests/e2_6server.mjs` (real worker, in-memory KV) and `tests/e2_6.mjs` (real screens against the real worker, screenshot looked at at 375x812) pass in Chromium; `tests/e2_6.mjs` passes in WebKit; fast batch clean (palette and preload checks caught two slips, fixed). sw v393.
