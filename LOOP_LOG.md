@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 18:00 UTC (improver, Phase 50) — E4.9 Safety and proof
+- E4.9 done: choosing Prep in Profile → Track shows a one-time "Before you start Prep" sheet (no water or salt cutting, very low intake is dangerous, work with a coach or doctor; `settings.prepSafetySeen`); the same three notes always show in the Track sheet while on Prep. Under-18 hiding and explanation already existed (checked again by test). Strings in COPY.md.
+- Verified: `tests/e4_9.mjs` Chromium + WebKit pass; fast batch clean.
+- Walk (40-year-old Prep, 375x812, Chromium, seeded data, screenshot looked at): Home shows Prep countdown ("15 weeks 2 days to show", phase and division), Cardio and steps, Daily checklist, Posing practice, Weekly check-in, nutrition ring, Log weight tile with "-0.9 lb vs last week"; no horizontal overflow, no console errors. A full interactive week (each tap flow) was not walked by hand; each card has its own e4_x Chromium + WebKit test. E4 DONE.
+- Owner items: none. Next: E5 waits for START E5 if the owner has not written it.
+
 ## Run — 2026-12-29 17:00 UTC (improver, Phase 50) — E4.8 Posing practice timer
 - E4.8 done (Prep only; other tracks unchanged): Home gets a "Posing practice" card: nine editable default poses (add/remove), her own hold, rest and rounds, a big-text timer sheet with a soft chime at each step and the screen kept awake; finished or stopped (10 s+) sessions are logged. New pure `js/posing.js`, `js/screens/posingui.js`; optional new top-level `posing` object (old data and backups unaffected). Timer uses `performance.now()` so test clocks do not freeze it.
 - Verified: `tests/e4_8.mjs` Chromium pass (defaults, cleaning, timeline, run, log, edit, Gentle sees nothing); WebKit pass; fast batch clean after size budgets were raised. Size budgets raised on purpose (shell 1115, JS 985, first visit 460 KB, 135 files). Full suite not run (one fix).

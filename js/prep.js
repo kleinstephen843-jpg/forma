@@ -87,3 +87,10 @@ export function lowWarning(t) {
   if ((c && c < SAFE_MIN_KCAL) || (f && f < SAFE_MIN_FAT)) return 'That is lower than is usually safe to eat day after day. Please check it with your coach or a doctor.';
   return '';
 }
+
+/** E4.9: plain safety notes shown once when Prep is chosen and in Prep's help. */
+export const PREP_SAFETY = [
+  'Never cut water or salt on your own. Skipping fluids can be dangerous.',
+  'Eating very little for a long time is dangerous. Kindstart never tells you to go lower.',
+  'Work with a coach or a doctor, especially in the last weeks before a show.',
+];

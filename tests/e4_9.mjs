@@ -1,0 +1,25 @@
+import { chromium, serve, openApp, richSeed } from './lib/seed.mjs';
+// E4.9: Prep safety notes: one-time sheet on choosing Prep, always in the Track sheet on Prep, nothing for other tracks, hidden under 18.
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+const srv = await serve(5500); const b = await chromium.launch(); const errs = [];
+const open = async (track, age) => { const seed = richSeed(); seed.profile.track = track; seed.profile.age = age; const p = await openApp(b, 5500, seed, { errs }); await p.waitForSelector('nav.tabbar'); await p.locator('nav.tabbar >> text=Profile').click(); await p.waitForTimeout(400); return p; };
+let p = await open('gentle', 40);
+await p.locator('#track-row').click(); await p.waitForTimeout(300);
+ok(await p.locator('#prep-help').count() === 0, 'gentle: no Prep help');
+await p.locator('[data-track="lift"]').click(); await p.waitForTimeout(300);
+ok(await p.locator('#prep-safety-ok').count() === 0, 'choosing Lift shows no safety sheet');
+await p.locator('[data-track="prep"]').click(); await p.waitForTimeout(300);
+ok(await p.locator('#prep-safety-ok').count() === 1, 'choosing Prep shows the safety sheet');
+const txt = await p.locator('body').innerText(); ok(/water or salt/.test(txt) && /very little/.test(txt) && /coach or a doctor/.test(txt), 'three plain notes');
+await p.locator('#prep-safety-ok').click(); await p.waitForTimeout(300);
+ok(await p.evaluate(() => window.unfold.store.get().settings.prepSafetySeen === true), 'seen saved');
+await p.locator('#track-row').click(); await p.waitForTimeout(300);
+ok(await p.locator('#prep-help').count() === 1, 'Prep help always in Track sheet on Prep');
+await p.locator('[data-track="gentle"]').click(); await p.locator('[data-track="prep"]').click(); await p.waitForTimeout(300);
+ok(await p.locator('#prep-safety-ok').count() === 0, 'one time only');
+await p.context().close();
+p = await open('gentle', 16); await p.locator('#track-row').click(); await p.waitForTimeout(300);
+ok(await p.locator('[data-track="prep"]').count() === 0 && await p.locator('#prep-minor').count() === 1, 'under 18: hidden and explained');
+await p.context().close();
+ok(!errs.length, 'no console errors: ' + errs.join(' | '));
+await b.close(); srv.close?.(); console.log(bad ? 'FAILED ' + bad : 'ALL PASS'); process.exit(bad ? 1 : 0);

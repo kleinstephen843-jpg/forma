@@ -42,6 +42,8 @@ Strings the plan and warm-up use for each track (E0.2). Gentle keeps today's wor
 - **Lock In warm-up:** same three moves, shorter and upbeat. "March in place, nice and bouncy." / "Big circles forward, then back." / "Ten easy reps. You are warm."
 - **Time choices:** Lift adds 60 and 75 minutes. Lift plans have at most 6 moves and rest 90 to 120 s on compound moves.
 
+- **Prep safety (E4.9):** "Never cut water or salt on your own. Skipping fluids can be dangerous." / "Eating very little for a long time is dangerous. Kindstart never tells you to go lower." / "Work with a coach or a doctor, especially in the last weeks before a show." Shown once when Prep is chosen and always in the Track sheet while on Prep.
+
 ## Under 18
 - Goal label for ages 13 to 17: "Lose weight (talk to a parent or doctor first)"
 - Home card (one time): "Growing bodies need plenty of food and sleep. Big changes to how you eat are best planned with a parent or doctor."

@@ -22,7 +22,7 @@ import { asksNudge, nudgePlan, NUDGE_HOURS, canOfferPush, enablePush, disablePus
 import { PUSH_OPEN, PREMIUM_API, NO_LIVE_CALLS } from '../config.js';
 import { HealthProfile } from './healthui.js';
 import { PrepSheet, MacrosSheet } from './prepui.js';
-import { prepOn, phaseLabel, prepOf } from '../prep.js';
+import { prepOn, phaseLabel, prepOf, PREP_SAFETY } from '../prep.js';
 import { EQUIP_OPTIONS, DIETS, EXPERIENCE } from './onboarding.js';
 
 const Row = ({ icon, label, value, onClick }) => html`<button class="u-wl list-item" onClick=${onClick}>
@@ -135,11 +135,15 @@ export function Profile({ params = {} }) {
     ${sheet === 'macros' && html`<${MacrosSheet} s=${s} onClose=${() => setSheet(null)} />`}
     ${sheet === 'prep' && html`<${PrepSheet} s=${s} today=${ymd()} onClose=${() => setSheet(null)} />`}
     ${sheet === 'track' && html`<${Sheet} title="Your track" onClose=${() => setSheet(null)}>
-      ${TRACKS.filter((t) => !(t.id === 'prep' && isMinor(p) && trackOf(p) !== 'prep')).map((t) => html`<button class=${'option' + (trackOf(p) === t.id ? ' on' : '')} aria-pressed=${trackOf(p) === t.id ? 'true' : 'false'} data-track=${t.id} onClick=${() => store.update((st) => { st.profile.track = t.id; })}>
+      ${TRACKS.filter((t) => !(t.id === 'prep' && isMinor(p) && trackOf(p) !== 'prep')).map((t) => html`<button class=${'option' + (trackOf(p) === t.id ? ' on' : '')} aria-pressed=${trackOf(p) === t.id ? 'true' : 'false'} data-track=${t.id} onClick=${() => { store.update((st) => { st.profile.track = t.id; }); if (t.id === 'prep' && !s.settings.prepSafetySeen) setSheet('prepsafety'); }}>
         <span class="col"><b>${t.label}</b><span class="small">${t.sub}</span></span><span class="check"><${Icon} name="check" size=${14} stroke=${3} /></span></button>`)}
+      ${trackOf(p) === 'prep' && html`<div id="prep-help" class="mt12"><b class="small">Prep safety</b>${PREP_SAFETY.map((l) => html`<p class="tiny mt12">${l}</p>`)}</div>`}
       ${isMinor(p) && html`<p class="tiny mt12" id="prep-minor">Prep is for adults. It will be here when you turn 18.</p>`}
       <p class="tiny mt12">Switching never changes anything you have logged.</p>
       <button class="btn block mt12" onClick=${() => setSheet(null)}>Done</button></${Sheet}>`}
+    ${sheet === 'prepsafety' && html`<${Sheet} title="Before you start Prep" onClose=${() => { store.update((st) => { st.settings.prepSafetySeen = true; }); setSheet(null); }}>
+      ${PREP_SAFETY.map((l) => html`<p class="small mt12">${l}</p>`)}
+      <button class="btn block mt12" id="prep-safety-ok" onClick=${() => { store.update((st) => { st.settings.prepSafetySeen = true; }); setSheet(null); }}>I understand</button></${Sheet}>`}
     ${sheet === 'theme' && html`<${Sheet} title="Appearance" onClose=${() => setSheet(null)}>
       <${Seg} value=${theme} onChange=${setTheme} options=${[{ id: 'auto', label: 'Match my phone' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }]} />
       <p class="tiny mt12">${theme === 'auto' ? 'Kindstart follows your phone: light by day or dark when your phone is dark.' : theme === 'dark' ? 'Kindstart stays dark, whatever your phone is set to.' : 'Kindstart stays light, whatever your phone is set to.'} This choice is saved on this phone.</p>
