@@ -1,0 +1,23 @@
+import { chromium, serve, openApp, richSeed } from './lib/seed.mjs';
+import { FAQ } from '../js/data/faq.js';
+// E5.3: free offline "Common questions": data rules + reachable from the exercise sheet.
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
+ok(FAQ.length >= 5, 'at least five questions');
+ok(FAQ.every((f) => f.q && f.a.length >= 1 && /^Stop and check with a doctor if/.test(f.see)), 'each has an answer and a "Stop and check with a doctor if" line');
+const all = FAQ.map((f) => f.q + ' ' + f.a.join(' ') + ' ' + f.see).join(' ');
+ok(!/\b(cure|treat|diagnos|prevent injur|guarantee|heal)/i.test(all), 'no medical claims');
+ok(['sore', 'core', 'heavy', 'joint', 'rest'].every((id) => FAQ.some((f) => f.id === id)), 'covers sore/sharp, core, weight, joint day, rest');
+const srv = await serve(5501); const b = await chromium.launch(); const errs = [];
+const p = await openApp(b, 5501, richSeed(), { errs }); await p.waitForSelector('nav.tabbar');
+await p.locator('nav.tabbar >> text=Workouts').click(); await p.waitForTimeout(400);
+await p.getByRole('button', { name: 'Legs', exact: true }).click(); await p.waitForTimeout(500);
+await p.locator('.sheet .ex-card').first().click(); await p.waitForTimeout(500);
+await p.locator('#faq-open').click(); await p.waitForTimeout(300);
+ok(await p.locator('text=Is this supposed to hurt?').count() === 1, 'sheet opens from the exercise sheet');
+await p.locator('[data-faq=sore]').click(); await p.waitForTimeout(200);
+ok(await p.locator('.faq-a >> text=Stop and check with a doctor').count() === 1, 'answer shows the doctor line');
+await p.context().setOffline(true);
+await p.locator('[data-faq=core]').click(); await p.waitForTimeout(200);
+ok(await p.locator('.faq-a').count() === 1, 'works offline');
+ok(errs.filter((e) => !/Failed to load resource|net::/i.test(e)).length === 0, 'no console errors: ' + errs.join(' | '));
+await b.close(); srv.close?.(); console.log(bad ? 'FAILED ' + bad : 'ALL PASS'); process.exit(bad ? 1 : 0);

@@ -57,3 +57,6 @@ Lock In and Lift only. One challenge a Monday that fits her: "N workouts this we
 
 ## Friend codes (E2.6)
 Lock In and Lift, signed in only. Profile → Friends: "Share your code with someone you know. A friend sees only your first name, streak, level and workouts this week. Never food, weight or photos." Add box "Friend's code", buttons Add, Copy, Cheer (then "Cheered"), Remove. Errors: "A friend code is 6 letters or numbers." · "That code isn’t valid. Check it and try again." · "That is your own code." · "Friends have to be in the same age group." Under 18: "Friends can only be people in the same age group. If you are under 18, only add friends who are also under 18, and talk with a parent or guardian about who you add." Cheer note: "1 friend cheered you today."
+
+## Common questions (E5.3)
+Free, offline sheet in `js/data/faq.js`, opened by "Common questions ›" in the player and on every exercise sheet. Five questions (sore vs sharp, core tight, how heavy, bad joint day, when to rest). Each ends with a bold "Stop and check with a doctor if…" line; no diagnosis, no promises. Footer: "This is general information, not medical advice."

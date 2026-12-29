@@ -1,4 +1,5 @@
 // WORKOUTS: body map, exercises, build/save/start.
+import { FaqSheet } from './faqui.js';
 import { html, useState } from '../lib.js';
 import { useStore, store, uid } from '../store.js';
 import { Icon, Empty, Sheet, Seg, Stepper, toast, Confirm, Notice, InfoTip } from '../ui.js';
@@ -163,6 +164,7 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) 
   const added = s.draft?.exercises.some((x) => x.exId === ex.id);
   const unit = ex.unit === 'sec' ? 'sec' : 'reps';
   const gentleOn = !!s.settings.gentle;
+  const [faq, setFaq] = useState(false);
 
   function add() {
     store.update((st) => {
@@ -209,6 +211,8 @@ export function ExerciseSheet({ ex, onBack, onClose, readOnly = false, today }) 
     ${level !== 'beginner' && html`<p class="small"><b>Easier option:</b> ${ex.easier}</p>`}
     ${level !== 'advanced' && html`<p class="small"><b>Harder option:</b> ${ex.harder}</p>`}
     <p class="tiny">Stop if you feel sharp pain. Mild muscle effort is normal; joint pain is not.</p>
+    <button class="link u-mh48" id="faq-open" onClick=${() => setFaq(true)}>Common questions ›</button>
+    ${faq && html`<${FaqSheet} onClose=${() => setFaq(false)} />`}
 
     ${!readOnly && html`<div style="position:sticky;bottom:-24px;padding:14px 0 6px;background:linear-gradient(transparent,var(--bg) 25%)">
       <button class="btn block tc" style=${added ? 'background:var(--sage-d)' : ''} onClick=${add}>

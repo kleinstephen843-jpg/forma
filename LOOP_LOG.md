@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 20:45 UTC (improver, Phase 50) — E5.3 Common questions
+- Added a free, offline "Common questions" sheet (`js/data/faq.js`, `js/screens/faqui.js`): five questions (sore vs sharp, core tight, how heavy, bad joint day, when to rest), each with a "Stop and check with a doctor if..." line. Reachable from the player ("Common questions ›" beside "How to do it") and from every exercise sheet. Wording in COPY.md. Ask Kindstart untouched.
+- Verified: `tests/e5_3.mjs` Chromium (data rules, no medical-claim words, opens, works offline) + WebKit pass; fast batch clean. sw v415.
+- E5.1 still waits for confirmed video ids. Next: E5.4.
+
 ## Run — 2026-12-29 19:45 UTC (improver, Phase 50) — E5.2 First 30 days
 - Added `js/first30.js` (30 days, each with a one-line why; missing a day never resets, the day waits; one new day opens per calendar day), a Home card (`js/screens/first30ui.js`: Done / "I'm settled in"), and a Profile row "Start my first 30 days" (Gentle only). Setup writes `first30` for new Gentle people (not for Skip setup, restore, or other tracks). Existing profiles see nothing. Optional `first30` field merges with the generic merge.
 - Verified: `tests/e5_2.mjs` Chromium + WebKit pass; fast batch clean. The finished-setup hook is one line in `finish()` and was read, not walked by a test (the full setup walk is long). sw v412.

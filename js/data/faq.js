@@ -1,0 +1,23 @@
+// E5.3: free, offline "Common questions" about moving. Plain words, no medical claims (COPY.md voice).
+export const FAQ = [
+  { id: 'sore', q: 'Is this supposed to hurt?',
+    a: ['Feeling your muscles work is normal: a warm, tired or achy feeling in the muscle, and a little stiffness the next day or two.',
+      'Sharp, pinching or electric pain, pain in a joint, or pain that gets worse as you go is not part of it. Stop that move, rest, and try an easier version or a different move.'],
+    see: 'Stop and check with a doctor if the pain is sharp, keeps going, wakes you at night, or comes with swelling, numbness or tingling.' },
+  { id: 'core', q: 'What does “keep your core tight” mean?',
+    a: ['Gently pull your belly button in, as if you were about to be nudged in the stomach. You should still be able to breathe and talk.',
+      'It is a light brace, not a hard squeeze. Keep your back long and relaxed.'],
+    see: 'Stop and check with a doctor if you feel pain in your back or tummy when you brace.' },
+  { id: 'heavy', q: 'How heavy should I go?',
+    a: ['Pick a weight where the last two reps feel like work, but you could still do one or two more with good form.',
+      'If you are not sure, start lighter. You can always add weight next time. Moving well matters more than moving heavy.'],
+    see: 'Stop and check with a doctor if you feel dizzy, faint, or have chest pain at any weight.' },
+  { id: 'joint', q: 'What do I do on a bad joint day?',
+    a: ['Pick the sitting or wall version, take a smaller range, or swap the move for one that feels kind to that joint.',
+      'A shorter session, a walk or gentle stretching still counts. Nothing is lost by going easy today.'],
+    see: 'Stop and check with a doctor if a joint is hot, swollen, or hurts when you rest.' },
+  { id: 'rest', q: 'When should I rest?',
+    a: ['Rest between sets until your breathing settles, usually 30 to 90 seconds.',
+      'Rest a whole day if you are very sore, very tired or ill. Rest days are when your body gets stronger.'],
+    see: 'Stop and check with a doctor if you feel unwell, very breathless, or your tiredness lasts for days.' },
+];

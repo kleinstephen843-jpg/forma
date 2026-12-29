@@ -11,6 +11,7 @@ import { ymd, fmtClock, fmtDuration, personalRecords, weightOut, weightIn, wUnit
 import { ExerciseSheet } from './workouts.js';
 import { suggestNext, warmupSets, afterSet, dropSet, shortMoves, shortRoutine } from '../progression.js';
 import { cleanNote, lastNoteFor, NOTE_MAX } from '../notes.js';
+import { FaqSheet } from './faqui.js';
 import { SwapSheet } from './swap.js';
 import { swapInActive, swapInRoutine } from '../swap.js';
 import { chime, unlockAudio, keepAwake } from '../awake.js';
@@ -68,6 +69,7 @@ export function Player() {
   const units = s.profile.units;
   const [ask, setAsk] = useState(false);
   const [info, setInfo] = useState(null);
+  const [faq, setFaq] = useState(false);
   const [swap, setSwap] = useState(false);
   const [platesOpen, setPlatesOpen] = useState(false); // E1.7
   const [film, setFilm] = useState(false); // E3.5 filming mode (Lift)
@@ -151,7 +153,7 @@ export function Player() {
         ${(ex.ss || a.exercises[a.idx - 1]?.ss) && html`<div class="tiny mt8" id="ss-line"><b>Superset</b> with ${ex.ss ? a.exercises[a.idx + 1].name : a.exercises[a.idx - 1].name}. Do one set of each, then rest.</div>`}
         ${lastTime(s.history, ex.exId, units, ex.unit)}
         ${(s.settings.gentle || (s.profile?.trouble || []).some((x) => x !== 'none')) && meta.gentle && html`<div class="u-ink2 small mt8" id="gentle-line"><b>${s.settings.gentle ? 'Gentle' : 'Easier on you'}:</b> ${meta.gentle.how}</div>`}
-        <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="u-mh48 link" onClick=${() => setInfo(meta)}>How to do it ›</button>
+        <div class="row gap8 mt8" style="flex-wrap:wrap"><button class="u-mh48 link" onClick=${() => setInfo(meta)}>How to do it ›</button><button class="u-mh48 link" id="faq-open" onClick=${() => setFaq(true)}>Common questions ›</button>
           ${!ex.sets.some((x) => x.done) && html`<button class="u-mh48 link" onClick=${() => setSwap(true)}>Swap this move ⇄</button>`}
           ${trackOf(s.profile) === 'lift' && (meta.equipment || []).includes('barbell') && html`<button class="u-mh48 link" id="plates-btn" onClick=${() => setPlatesOpen(true)}>Plates</button>`}</div>
       </div>
@@ -234,6 +236,7 @@ export function Player() {
         setSwap(false);
         toast(always ? 'Swapped. Saved in this workout.' : 'Swapped for today');
       }} />`}
+    ${faq && html`<${FaqSheet} onClose=${() => setFaq(false)} />`}
     ${info && html`<${ExerciseSheet} ex=${info} readOnly today onClose=${() => setInfo(null)} />`}
     ${ask && html`<${Sheet} title="End workout?" onClose=${() => setAsk(false)}>
       <p class="u-mt0 sub">You’ve completed ${doneSets} of ${totalSets} sets.</p>
