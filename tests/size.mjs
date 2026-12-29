@@ -16,6 +16,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-06: raised 800 -> 830 KB (Apple Health about 11 KB, the Premium plan card, Lane B's planner). Next time load rarely used screens lazily.
 // 2026-12-09: 845 -> 870 KB. The shell was already 864 KB on main (new recipe code, the rename, 13 more screens' text); the hide-numbers switch (persona 43) adds about 2 KB. The three app icons were shrunk 270 KB -> 58 KB (lossless) so the 150 KB per-file cap passes again.
 // 2026-12-09 (persona 52, 55, 56): 870 -> 875 KB. Three small kind-words fixes (goal passed note, copy a whole day, keep-in-My-foods box) added about 2 KB of text.
+// 2026-12-29 (owner asked to raise the budget): shell 1115 -> 1130, JS 985 -> 1000, first visit 460 -> 470 KB; check labels now show the real limits.
 // 2026-12-28 (E0.6): shell 886 -> 910, JS 770 -> 790, first visit 304 -> 316 KB. Tracks, under-18 guardrails and the multi-goal setup (E0.1-E0.5, about 20 KB of text); the owner asked for them.
 // 2026-12-28 (E1.2): shell 935 -> 965, JS 815 -> 845, first visit 332 -> 358 KB. 58 more lift moves (the owner asked for about 150).
 // 2026-12-28 (E1.3): shell 965 -> 990, JS 845 -> 870, first visit 358 -> 375 KB. Seven Lift programs (data + builder).
@@ -36,7 +37,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-28 (E2.5): shell 1020 -> 1030, JS 900 -> 910, first visit 395 -> 405 KB. Weekly challenge (js/challenge.js, challengeui.js).
 // 2026-12-29 (E3.5): shell 1040 -> 1050 KB. Filming mode in the player (about 2 KB).
 // 2026-12-29 (E4.8): shell 1100 -> 1115, JS 970 -> 985, first visit 450 -> 460 KB, files 130 -> 135. Posing timer (js/posing.js, posingui.js).
-ok(total <= 1115 * 1024, 'whole shell (without recipe text) under 1000 KB');
+ok(total <= 1130 * 1024, 'whole shell (without recipe text) under 1130 KB');
 // 2026-12-29 (E3.2): shell 1030 -> 1040 KB. Then-vs-now photo compare (about 4 KB).
 // 2026-12-29 (E3.3): JS 910 -> 930 KB. Measurements module and sheet (about 3 KB).
 // 2026-12-14 (KK13): shell 880 -> 886, JS 765 -> 770, first visit 300 -> 304 KB. Join-day helper, plan-name helper, hidden weight column (about 3 KB of text).
@@ -48,13 +49,13 @@ ok(total <= 1115 * 1024, 'whole shell (without recipe text) under 1000 KB');
 // 2026-12-08: 745 -> 750 KB (the shell sat on the line; WK3 focus fix + persona walks).
 // 2026-12-09: 750 -> 755 KB (hide-numbers now covers Profile, Meal ideas, planner, recipe and scan, KK5a).
 // 2026-12-09 (persona 58): 755 -> 760 KB (time away from a workout is set aside; the late rest chime is skipped).
-ok(js <= 985 * 1024, 'JavaScript in the shell (without recipe text) under 870 KB');
+ok(js <= 1000 * 1024, 'JavaScript in the shell (without recipe text) under 1000 KB');
 // 2026-12-09 (persona 71-77): JS 760 -> 765 KB. Plan workout reuse, typed-servings note, old-workout note.
 // N2 (2026-12-06): the shell is the offline copy, saved quietly after the first screen. What a first visit really waits for is the modulepreload list in index.html; Premium, Apple Health and the two sheets now load only when needed.
 const pre = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
 const first = pre.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0);
 console.log('first visit JS: ' + pre.length + ' files, ' + kb(first) + ' KB');
-ok(first <= 460 * 1024, 'first-visit JavaScript (the preload list) under 375 KB');
+ok(first <= 470 * 1024, 'first-visit JavaScript (the preload list) under 470 KB');
 // R12 (2026-12-07): the long recipe text now loads on demand (first time Meal ideas or a recipe is opened). Only the short list rides along with the food diary.
 // The allowance below was raised from 250 KB to 500 KB on 2026-12-07 with Nick's yes (ROADMAP.md, "Owner answers for Lane B"), on the condition
 // that the long recipe text keeps loading only when recipes are opened (the guard just above and tests/recipelazy.mjs hold that).
