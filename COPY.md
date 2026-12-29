@@ -52,3 +52,6 @@ Lock In and Lift only. Profile has "Show levels and points" to hide them. Points
 
 ## Weekly challenge (E2.5)
 Lock In and Lift only. One challenge a Monday that fits her: "N workouts this week" (N = scheduled days, 2 to 4), "Protein goal on 4 days", "Log food on 5 days", and on Lift "Beat one lift from last week". Home shows a ring card; Progress shows it with "Challenges won: N". When done: "Done. Badge earned." No penalty: "Missing a week costs nothing."
+
+## Friend codes (E2.6)
+Lock In and Lift, signed in only. Profile → Friends: "Share your code with someone you know. A friend sees only your first name, streak, level and workouts this week. Never food, weight or photos." Add box "Friend's code", buttons Add, Copy, Cheer (then "Cheered"), Remove. Errors: "A friend code is 6 letters or numbers." · "That code isn’t valid. Check it and try again." · "That is your own code." · "Friends have to be in the same age group." Under 18: "Friends can only be people in the same age group. If you are under 18, only add friends who are also under 18, and talk with a parent or guardian about who you add." Cheer note: "1 friend cheered you today."

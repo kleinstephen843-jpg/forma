@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 01:30 UTC (improver, Phase 50) — E2.6 friend codes
+- E2.6 built: worker routes `/friends/me|add|list|remove|cheer` (accounts only; 6-character code; a friend sees only first name, streak, level, workouts this week; one Cheer per friend per day; either side can remove; under-18s only match under-18s and are hidden from each other if ages stop matching; rate limits; account deletion removes the person from every list). App: `js/friends.js`, `js/screens/friendsui.js`, Profile → Friends card for Lock In and Lift when signed in (hidden for Gentle and signed-out), parent guidance for under 18. Strings in COPY.md, a line in privacy.html.
+- Verified: `tests/e2_6server.mjs` (real worker, in-memory KV) and `tests/e2_6.mjs` (real screens against the real worker, screenshot looked at at 375x812) pass in Chromium; `tests/e2_6.mjs` passes in WebKit; fast batch clean (palette and preload checks caught two slips, fixed). sw v393.
+- NEEDS MANUAL WORKER REDEPLOY (server/worker.js changed). Not done: the week walk at 375x812 and the "E2 DONE, waiting for START E3" line; next run does those, then E3.1.
+- Owner items: redeploy the worker; friends only appear once accounts are on.
+
 ## Run — 2026-12-29 00:50 UTC (improver, Phase 50) — E2.5 weekly challenge
 - E2.5 done: `js/challenge.js` (pure) picks one challenge each Monday from what fits (N workouts = scheduled days 2 to 4, protein goal on 4 days, log food on 5 days, Lift only: beat one lift from last week), stored once as `settings.challenge`; progress is always worked out from logged data. Ring card on Home and a Progress card for Lock In and Lift only; badge saved once in `settings.challengeBadges` when done; no penalty. Strings in COPY.md.
 - Verified: `tests/e2_5.mjs` (picking, rotation, progress, deletes, odd data, Home, badge once, Gentle sees nothing) Chromium + WebKit pass; e2_4 still passes; size budgets raised a little, lifts.js added to preload. sw v392.

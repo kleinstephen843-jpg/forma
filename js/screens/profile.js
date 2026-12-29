@@ -3,6 +3,7 @@ import { html, useState, useRef, useEffect } from '../lib.js';
 import { PremiumPanel } from './premiumui.js';
 import { AskCard } from './askcard.js';
 import { AccountPanel } from './accountui.js';
+import { FriendsPanel } from './friendsui.js';
 import { lastError } from '../errors.js';
 import { signedIn } from '../account.js';
 import { useStore, store } from '../store.js';
@@ -65,6 +66,7 @@ export function Profile({ params = {} }) {
     </div>
 
     <${AccountPanel} />
+    <${FriendsPanel} s=${s} />
 
 
     <div class="section-title"><h2>Settings</h2></div>

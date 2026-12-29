@@ -135,6 +135,11 @@ export default {
         case '/push/subscribe': return json(await pushSubscribe(env, body));
         case '/push/state': return json(await pushState(env, body));
         case '/push/unsubscribe': return json(await pushUnsubscribe(env, body));
+        case '/friends/me': return json(await friendsMe(env, body));
+        case '/friends/add': return json(await friendsAdd(env, body));
+        case '/friends/list': return json(await friendsList(env, body));
+        case '/friends/remove': return json(await friendsRemove(env, body));
+        case '/friends/cheer': return json(await friendsCheer(env, body));
         case '/event': return json(await recordEvent(env, req, body));
         case '/referral/create': return json(await referralCreate(env, body));
         case '/referral/use': return json(await referralUse(env, body));
@@ -969,6 +974,7 @@ async function deleteAccount(env, { session, code, ackSubscription }) {
   await checkCode(env, 'rea', id, code);       // she must prove she still owns the email right now
   if (env.PHOTOS) await wipePhotos(env, id);
   if (acct.phone?.h) await env.FORMA_KV.delete('phone:' + acct.phone.h);
+  await friendsWipe(env, id);
   const keys = ['acct:' + id, 'data:' + id, 'dev:' + id, 'rea:' + id, 'chg:' + id, ...(acct.aliases || []).map((a) => 'alias:' + a)];
   await Promise.all(keys.map((k) => env.FORMA_KV.delete(k)));
   return { deleted: true };
@@ -1690,4 +1696,118 @@ async function pushSweep(env, now = new Date()) {
     }
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
+}
+
+// ---------------------------------------------------------------- Friend codes (E2.6)
+// A personal 6-character code. A friend who adds it sees ONLY: first name, streak, level and workouts this week.
+// Never food, weight or photos. One "Cheer" per friend per day, no messages, no public lists, no search.
+// Under-18s can only be friends with other under-18s. Signed-in accounts only.
+const FR_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const FR_MAX = 20;
+const frGet = async (env, id) => (await env.FORMA_KV.get('fr:' + id, 'json')) || null;
+const frPut = (env, id, r) => env.FORMA_KV.put('fr:' + id, JSON.stringify(r));
+const frInt = (n, max) => Math.max(0, Math.min(max, Math.floor(Number(n) || 0)));
+function frCard(c) {
+  c = c && typeof c === 'object' ? c : {};
+  const name = String(c.name || '').replace(/[^\p{L}\p{N} '’.-]/gu, '').trim().slice(0, 20) || 'Friend';
+  return { name, streak: frInt(c.streak, 9999), level: c.level == null ? null : frInt(c.level, 5), week: frInt(c.week, 14), u18: c.u18 === true };
+}
+const frCode = (code) => { const c = String(code || '').trim().toUpperCase().replace(/[\s-]/g, ''); return /^[A-Z2-9]{6}$/.test(c) && !/[IO01]/.test(c) ? c : null; };
+async function frNeed(env) {
+  if (!env.FORMA_KV || !mailReady(env)) throw new HttpError(503, 'accounts_off', 'Friends need accounts, which are not switched on yet.');
+}
+/** Make (or refresh) my card and return my code. */
+async function friendsMe(env, { session, card }) {
+  await frNeed(env);
+  const { id } = await sessionAccount(env, session);
+  await limit(env, 'frme:' + id, 60, 3600);
+  let r = await frGet(env, id);
+  if (!r) {
+    r = { code: null, friends: [], cheers: [] };
+    for (let i = 0; i < 8 && !r.code; i++) {
+      const raw = crypto.getRandomValues(new Uint8Array(6));
+      const c = Array.from(raw, (b) => FR_ALPHA[b % 32]).join('');
+      if (!(await env.FORMA_KV.get('frcode:' + c))) { r.code = c; await env.FORMA_KV.put('frcode:' + c, id); }
+    }
+    if (!r.code) throw new HttpError(500, 'server', 'Something went wrong. Please try again.');
+  }
+  r.card = frCard(card);
+  await frPut(env, id, r);
+  return { ok: true, code: r.code, friends: r.friends.length };
+}
+async function friendsAdd(env, { session, code }) {
+  await frNeed(env);
+  const { id } = await sessionAccount(env, session);
+  await limit(env, 'fradd:' + id, 20, 3600);
+  const c = frCode(code);
+  const mine = await frGet(env, id);
+  if (!mine) throw new HttpError(400, 'no_card', 'Open Friends in Profile first.');
+  const fid = c ? await env.FORMA_KV.get('frcode:' + c) : null;
+  const theirs = fid ? await frGet(env, fid) : null;
+  if (!theirs) throw new HttpError(404, 'bad_code', 'That code isn’t valid. Check it and try again.');
+  if (fid === id) throw new HttpError(400, 'self', 'That is your own code.');
+  if (!!mine.card.u18 !== !!theirs.card.u18) throw new HttpError(403, 'age_group', 'Friends have to be in the same age group.');
+  if (mine.friends.includes(fid)) return { ok: true, friend: frPublic(theirs, mine) };
+  if (mine.friends.length >= FR_MAX || theirs.friends.length >= FR_MAX) throw new HttpError(400, 'full', 'That friends list is full.');
+  mine.friends.push(fid); theirs.friends.push(id);
+  await frPut(env, id, mine); await frPut(env, fid, theirs);
+  return { ok: true, friend: frPublic(theirs, mine) };
+}
+/** The only things a friend ever sees. */
+function frPublic(r, me, sentToday = false) {
+  return { code: r.code, name: r.card.name, streak: r.card.streak, level: r.card.level, week: r.card.week, cheered: !!sentToday };
+}
+const frDay = () => new Date().toISOString().slice(0, 10);
+async function friendsList(env, { session }) {
+  await frNeed(env);
+  const { id } = await sessionAccount(env, session);
+  await limit(env, 'frlist:' + id, 120, 3600);
+  const mine = await frGet(env, id);
+  if (!mine) return { ok: true, friends: [], cheersToday: 0 };
+  const out = [];
+  for (const fid of mine.friends) {
+    const r = await frGet(env, fid);
+    if (!r || !!r.card.u18 !== !!mine.card.u18) continue;      // gone, or the age groups no longer match: hidden
+    out.push(frPublic(r, mine, !!(await env.FORMA_KV.get('frch:' + id + ':' + fid + ':' + frDay()))));
+  }
+  const since = Date.now() - 864e5;
+  return { ok: true, friends: out, cheersToday: (mine.cheers || []).filter((t) => t > since).length };
+}
+async function friendsRemove(env, { session, code }) {
+  await frNeed(env);
+  const { id } = await sessionAccount(env, session);
+  await limit(env, 'frrm:' + id, 60, 3600);
+  const c = frCode(code);
+  const fid = c ? await env.FORMA_KV.get('frcode:' + c) : null;
+  const mine = await frGet(env, id);
+  if (mine && fid) { mine.friends = mine.friends.filter((x) => x !== fid); await frPut(env, id, mine); }
+  const theirs = fid ? await frGet(env, fid) : null;
+  if (theirs) { theirs.friends = theirs.friends.filter((x) => x !== id); await frPut(env, fid, theirs); }
+  return { ok: true };
+}
+async function friendsCheer(env, { session, code }) {
+  await frNeed(env);
+  const { id } = await sessionAccount(env, session);
+  await limit(env, 'frch:' + id, 60, 3600);
+  const c = frCode(code);
+  const fid = c ? await env.FORMA_KV.get('frcode:' + c) : null;
+  const mine = await frGet(env, id), theirs = fid ? await frGet(env, fid) : null;
+  if (!mine || !theirs || !mine.friends.includes(fid)) throw new HttpError(404, 'not_friends', 'You are not friends with that code.');
+  const sent = 'frch:' + id + ':' + fid + ':' + frDay();
+  if (await env.FORMA_KV.get(sent)) return { ok: true, already: true };
+  await env.FORMA_KV.put(sent, '1', { expirationTtl: 2 * 86400 });
+  theirs.cheers = [...(theirs.cheers || []).filter((t) => t > Date.now() - 864e5), Date.now()].slice(-30);
+  await frPut(env, fid, theirs);
+  return { ok: true };
+}
+/** Deleting an account takes it out of every friend's list. */
+async function friendsWipe(env, id) {
+  const r = await frGet(env, id);
+  if (!r) return;
+  for (const fid of r.friends) {
+    const t = await frGet(env, fid);
+    if (t) { t.friends = t.friends.filter((x) => x !== id); await frPut(env, fid, t); }
+  }
+  await env.FORMA_KV.delete('frcode:' + r.code);
+  await env.FORMA_KV.delete('fr:' + id);
 }

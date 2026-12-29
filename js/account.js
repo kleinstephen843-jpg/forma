@@ -301,6 +301,8 @@ export async function signOutEverywhere() {
   return r.devices;
 }
 /** Change the email: a code goes to the new address, then she types it. */
+/** E2.6: friend-code calls (signed in only). */
+export const friendsApi = (path, body = {}) => { if (!acct?.session) throw new PremiumError('signed_out', 'Sign in to use friends.'); return call('/friends/' + path, { ...body, session: acct.session }); };
 export const startEmailChange = (email) => call('/account/email/start', { session: acct.session, email: String(email).trim() });
 export async function finishEmailChange(code) {
   const r = await call('/account/email/verify', { session: acct.session, code });
