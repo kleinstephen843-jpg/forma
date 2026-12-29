@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 11:55 UTC (improver, Phase 50) — E4.3 Exact logging
+- E4.3 done (Prep only; other tracks unchanged): the serving sheet shows a Grams box first for any food with a gram serving (defaults to the serving, e.g. 100) and a "Weighed on a scale" tick; the item saves `grams` and `weighed` and the diary shows "180 g · ✓ Weighed". The edit sheet has the same tick. "Same as yesterday" for a whole day now shows with just one item yesterday on Prep; the Weighed tick is not carried to the copy. Barcode lookup now prefers the label's own per-serving numbers (`*_serving`) over scaled per-100 g figures and saves them to My foods unchanged with an `exact` flag (kept only if she does not edit the numbers). sw v403.
+- Verified: `tests/e4_3.mjs` Chromium + WebKit pass (label maths, grams default, tick saved/unsaved, copy, Gentle sees none of it); barcode, e4_2, smoke in fast batch pass. JS size budget 940 -> 950 KB. Full suite not run (one fix).
+- Owner items: none. Next run: E4.4.
+
 ## Run — 2026-12-29 10:50 UTC (improver, Phase 50) — E4.2 Macros by day type
 - E4.2 done: Profile → Macros by day type (Prep only): High, Low and Refeed targets (calories, protein, carbs, fat) plus a Mon–Sun pattern. Home and the diary show today's day type and targets as one chip; one tap switches today to the next type (today only, via `profile.prep.override`). Targets below 1,200 kcal or 20 g fat show a plain "check with your coach or a doctor" warning but are never blocked. Types left empty use the usual targets; Gentle and other tracks are unchanged. `js/prep.js`, `js/screens/prepui.js`, home, nutrition, profile, sw v402.
 - Verified: `tests/e4_2.mjs` Chromium + WebKit pass (pattern, override, switch order, cleaning, warning, Home + diary, Gentle no chip); e4_1 and size WebKit pass; fast batch clean after size budget raised 1060 -> 1070 KB. Full suite not run (one fix).

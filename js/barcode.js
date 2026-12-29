@@ -17,8 +17,14 @@ export function parseProduct(p) {
   let kcal100 = num(n['energy-kcal_100g']);
   if (kcal100 == null && num(n['energy_100g']) != null) kcal100 = num(n['energy_100g']) / 4.184; // kJ
   const per = (k) => num(n[k + '_100g']);
-  let calories, protein, carbs, fat, serving;
-  if (qty && qty > 0 && kcal100 != null) {
+  let calories, protein, carbs, fat, serving, exact = false;
+  // E4.3: the label's own per-serving numbers win over a scaled per-100 g figure whenever the product lists them.
+  const sv = (k) => num(n[k + '_serving']);
+  const kcalS = sv('energy-kcal') != null ? sv('energy-kcal') : (sv('energy') != null ? sv('energy') / 4.184 : null);
+  if (kcalS != null && sv('proteins') != null && sv('carbohydrates') != null && sv('fat') != null && (p.serving_size || qty)) {
+    calories = kcalS; protein = sv('proteins'); carbs = sv('carbohydrates'); fat = sv('fat'); exact = true;
+    serving = String(p.serving_size || qty + ' g').trim();
+  } else if (qty && qty > 0 && kcal100 != null) {
     const f = qty / 100;
     calories = kcal100 * f; protein = (per('proteins') || 0) * f; carbs = (per('carbohydrates') || 0) * f; fat = (per('fat') || 0) * f;
     serving = (p.serving_size || qty + ' g').trim();
@@ -28,7 +34,7 @@ export function parseProduct(p) {
   } else return null;
   const name = [p.brands && p.brands.split(',')[0].trim(), (p.product_name || '').trim()].filter(Boolean).join(' ');
   if (!name) return null;
-  return { name: name.slice(0, 80), serving, calories: Math.round(calories), protein: rnd1(protein), carbs: rnd1(carbs), fat: rnd1(fat) };
+  return { name: name.slice(0, 80), serving, calories: Math.round(calories), protein: rnd1(protein), carbs: rnd1(carbs), fat: rnd1(fat), ...(exact ? { exact: true } : {}) };
 }
 
 // -> { ok:true, food } | { ok:false, reason:'offline'|'notfound'|'error' }

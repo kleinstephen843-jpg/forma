@@ -20,6 +20,7 @@ export function cleanFood(f) {
     serving: String(f.serving || '').trim().slice(0, 60) || '1 serving',
     calories: Math.min(5000, Math.round(num(f.calories))), protein: Math.min(500, num(f.protein)), carbs: Math.min(1000, num(f.carbs)), fat: Math.min(500, num(f.fat)),
     ...(f.barcode ? { barcode: String(f.barcode) } : {}),
+    ...(f.exact ? { exact: true } : {}),
   };
 }
 /** Add (or replace the same food) at the front. Returns the new list. */

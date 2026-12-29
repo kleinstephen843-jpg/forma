@@ -21,6 +21,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-28 (E1.3): shell 965 -> 990, JS 845 -> 870, first visit 358 -> 375 KB. Seven Lift programs (data + builder).
 // 2026-12-28 (E2.2): first visit 375 -> 385 KB. Streak freezes in js/streak.js.
 // 2026-12-29 (E3.6): first visit 405 -> 410 KB. Sleep and recovery card (js/recovery.js, recoveryui.js).
+// 2026-12-29 (E4.3): JS 940 -> 950 KB. Exact logging for Prep (grams, Weighed tick, label values), about 1.5 KB.
 // 2026-12-29 (E4.2): shell 1060 -> 1070 KB. Macros by day type (js/prep.js, prepui.js).
 // 2026-12-29 (E4.1): shell 1050 -> 1060, JS 930 -> 940, first visit 410 -> 420 KB. Prep show date and phase (js/prep.js, prepui.js).
 // 2026-12-28 (E2.1): JS 870 -> 880 KB. The 10-minute version (cut-down helper, two buttons, history mark).
@@ -43,7 +44,7 @@ ok(total <= 1070 * 1024, 'whole shell (without recipe text) under 1000 KB');
 // 2026-12-08: 745 -> 750 KB (the shell sat on the line; WK3 focus fix + persona walks).
 // 2026-12-09: 750 -> 755 KB (hide-numbers now covers Profile, Meal ideas, planner, recipe and scan, KK5a).
 // 2026-12-09 (persona 58): 755 -> 760 KB (time away from a workout is set aside; the late rest chime is skipped).
-ok(js <= 940 * 1024, 'JavaScript in the shell (without recipe text) under 870 KB');
+ok(js <= 950 * 1024, 'JavaScript in the shell (without recipe text) under 870 KB');
 // 2026-12-09 (persona 71-77): JS 760 -> 765 KB. Plan workout reuse, typed-servings note, old-workout note.
 // N2 (2026-12-06): the shell is the offline copy, saved quietly after the first screen. What a first visit really waits for is the modulepreload list in index.html; Premium, Apple Health and the two sheets now load only when needed.
 const pre = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
