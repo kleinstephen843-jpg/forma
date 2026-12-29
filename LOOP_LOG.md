@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 06:55 UTC (improver, Phase 50) — E3.4 share this workout
+- E3.4 done: `js/workoutcard.js` + "Share this workout" on the finish screen (Lift and Lock In only). Black and gold 1080x1350 card: workout name, minutes, sets, volume lifted, PR names, level and day streak. No body weight, food or photos; optional "Add a photo" only for 18+ (button absent under 18). Phone share sheet, download fallback; nothing uploaded. sw v398.
+- Verified: `tests/e3_4.mjs` Chromium + WebKit pass (contents, under-18 rule, palette, Gentle has no button); size and weekcard pass in WebKit; fast batch passes.
+
 ## Run — 2026-12-29 05:45 UTC (improver, Phase 50) — E3.3 measurements for everyone
 - E3.3 done: `js/measures.js` adds chest, shoulders, left/right arm, thigh and calf to waist and hips (all optional). Progress → Measurements: tap a row to chart it, change since the first reading per measure; labels neutral ("Chest", no "bust"); Lift lists chest and arms first. Old entries (including the single `arm` field) still show; stored data shape unchanged.
 - Verified: `tests/e3_3.mjs` Chromium + WebKit pass; e3_2 and e1_3 pass in WebKit; fast batch clean except smoke and e3_3 failing only under load (both pass alone: load flake, not fixed). JS size budget 910 -> 930 KB. sw v396.

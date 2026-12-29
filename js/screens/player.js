@@ -16,6 +16,9 @@ import { swapInActive, swapInRoutine } from '../swap.js';
 import { chime, unlockAudio, keepAwake } from '../awake.js';
 import { trackOf } from '../track.js';
 import { plateLoad, DEFAULT_BAR, PLATES, lastSets } from '../lifts.js';
+import { cardOn, photoAllowed, cardData, drawWorkoutCard, shareWorkoutCard } from '../workoutcard.js';
+import { pointsFor, levelFor, pointsOn } from '../points.js';
+import { view as viewStreak, localDay } from '../streak.js';
 
 // Warm-up (about 3 min) and cool-down (about 2 min) built from the gentle mobility moves.
 const LOWER = new Set(['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']);
@@ -395,6 +398,8 @@ function Summary({ a, units }) {
   const prs = Object.values(after).filter((p) => p.weight > 0 && (!before[p.exId] || p.weight > before[p.exId].weight));
   const muscles = [...new Set(exercises.filter((e) => e.sets.some((x) => x.done)).flatMap((e) => byId[e.exId]?.primary || []))];
 
+  const [share, setShare] = useState(false);
+  const cardInfo = cardData({ name: a.name.replace(/ (?=.$)/, ' '), durationSec: duration, totalSets, volumeOut: volume > 0 ? weightOut(volume, units) : 0, unit: wUnit(units), prs, level: pointsOn(s) ? levelFor(pointsFor(s).total).name : '', dayStreak: viewStreak(s.streak, localDay(new Date())).current });
   const savedOnce = useRef(false);
   useEffect(() => { confetti(); }, []);
   function done() {
@@ -443,9 +448,29 @@ function Summary({ a, units }) {
     </div>
     <label class="card mt12" style="display:block"><h3 aria-level="2">A note for next time <span class="tiny" style="font-weight:400">(optional)</span></h3>
       <input class="input mt8" id="workout-note" maxlength=${NOTE_MAX} placeholder="e.g. knee felt off, used 8 lb" value=${note} onInput=${(e) => setNote(e.target.value)} /></label>
+    ${cardOn(s.profile) && html`<button class="btn secondary block mt12" id="share-workout" style="min-height:52px" onClick=${() => setShare(true)}>Share this workout</button>`}
+    ${share && html`<${WorkoutCardSheet} s=${s} data=${cardInfo} onClose=${() => setShare(false)} />`}
     <div class="u-f1"></div>
     <button class="btn block mt24" onClick=${done}>Save & close</button>
   </div>`;
+}
+
+/** E3.4: the share card. No weight, food or photos unless she adds a photo herself (never under 18). */
+function WorkoutCardSheet({ s, data, onClose }) {
+  const ref = useRef(null);
+  const [photo, setPhoto] = useState(null);
+  useEffect(() => { if (ref.current) drawWorkoutCard(ref.current, data, photo); }, [photo]);
+  const pick = async (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { setPhoto(await createImageBitmap(f)); } catch { toast('That photo could not be opened'); }
+  };
+  const go = async () => { const r = await shareWorkoutCard(ref.current); if (r === 'downloaded') toast('Saved. You can post it from your photos.'); };
+  return html`<${Sheet} title="Share this workout" onClose=${onClose}>
+    <canvas ref=${ref} id="workout-card" aria-label="Your workout picture" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:16px"></canvas>
+    <p class="small center mt8">Name, time, sets and what you lifted. No body weight or food.${photoAllowed(s.profile) ? ' A photo goes on only if you add one.' : ''}</p>
+    ${photoAllowed(s.profile) && html`<label class="btn secondary block mt12" style="min-height:52px">${photo ? 'Change photo' : 'Add a photo (optional)'}<input type="file" accept="image/*" id="card-photo" style="display:none" onChange=${pick} /></label>`}
+    <button class="btn block mt12" style="min-height:52px" onClick=${go}>Share</button>
+  </${Sheet}>`;
 }
 
 /** E1.7: what goes on each side of the bar for the weight in the active set. The bar weight is changeable and remembered. */
