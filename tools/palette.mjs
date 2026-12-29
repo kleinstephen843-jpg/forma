@@ -1,4 +1,4 @@
-// Kindstart palette (owner decision 2026-12-27, yellow added 2026-12-29): ONLY black, grey, white, gold, orange and yellow.
+// Kindstart palette (owner decision 2026-12-27, yellow added 2026-12-29): ONLY black, grey, white, gold, orange, yellow and green.
 // Run once: node tools/palette.mjs  → maps every colour literal in the app to that palette.
 // tests/palette.mjs keeps it that way.
 import fs from 'node:fs';
@@ -7,7 +7,7 @@ import path from 'node:path';
 const hex2 = (n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0');
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
 function hsl2rgb(h, s, l) { const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0) * 255, f(8) * 255, f(4) * 255]; }
-export const ORANGE_H = 28, GOLD_H = 42, YELLOW_H = 52; // yellow added by the owner 2026-12-29
+export const ORANGE_H = 28, GOLD_H = 42, YELLOW_H = 52, GREEN_H = 142; // yellow and green added by the owner 2026-12-29
 /** Map any rgb to the palette: neutral greys keep their lightness; warm yellows become gold; every other hue becomes orange (or grey if very dark/blue-ish). */
 export function mapRGB(r, g, b) {
   const [h, s, l] = rgb2hsl(r, g, b);
