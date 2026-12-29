@@ -13,6 +13,7 @@ import { PURCHASES_OPEN } from '../config.js';
 const PlanOffer = onDemandScreen(() => import('./premiumui.js'), (m) => m.PlanOffer, '');
 import { nav } from '../nav.js';
 import { startFirst30 } from '../first30.js';
+import { startCapable } from '../capable.js';
 import { asksNudge, NUDGE_HOURS } from '../push.js';
 import { TRACKS, suggestTrack, trackLabel, minutesForTrack } from '../track.js';
 
@@ -310,7 +311,7 @@ export function Onboarding() {
       s.weights = [{ date: ymd(), kg: profile.weightKg }];
       s.routines = [routine];
       s.plan = { ...buildProgram(profile), startedAt: Date.now() };
-      if (!over && (profile.track || 'gentle') === 'gentle') s.first30 = startFirst30(ymd());   // E5.2: new Gentle people get the First 30 days card
+      if (!over && (profile.track || 'gentle') === 'gentle') s.first30 = startFirst30(ymd()), s.capable = startCapable();   // E5.2: new Gentle people get the First 30 days card
       s.schedule = { weekly: Object.fromEntries(profile.workoutDays.map((d) => [d, routine.id])), dates: {} };
       if (!over && asksNudge(profile.track)) { // E2.3: Lock In / Lift choose their nudge time (or none); Gentle is untouched
         if (f.nudge === 'off') s.settings.nudgeOff = true; else if (Number.isInteger(f.nudge)) s.settings.reminderHour = f.nudge;

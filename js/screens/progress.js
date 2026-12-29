@@ -16,6 +16,7 @@ import { goalSentence, validGoalKg, passedGoal } from '../goalweight.js';
 // LB4 W9: range buttons say "1 month"; "1M" only where the words cannot fit.
 const rangeOptions = () => { let short = false; try { short = parseFloat(getComputedStyle(document.documentElement).fontSize) * 20 > innerWidth; } catch {}
   return [{ id: '30', label: short ? '1M' : '1 month' }, { id: '90', label: short ? '3M' : '3 months' }, { id: '365', label: short ? '1Y' : '1 year' }, { id: 'all', label: 'All' }]; };
+import { CapableTrend } from './capableui.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { queuePhotoDelete } from '../photosync.js';
 import { account } from '../account.js';
@@ -115,6 +116,7 @@ export function Progress({ params = {} }) {
 
     <${SinceStarted} units=${units} />
     <${HowFar} units=${units} />
+    <${CapableTrend} s=${s} />
 
     <!-- Weight -->
     <div class="section-title"><h2>Body weight</h2><button class="link" onClick=${() => setSheet('weight')}>+ Log</button></div>

@@ -60,3 +60,6 @@ Lock In and Lift, signed in only. Profile → Friends: "Share your code with som
 
 ## Common questions (E5.3)
 Free, offline sheet in `js/data/faq.js`, opened by "Common questions ›" in the player and on every exercise sheet. Five questions (sore vs sharp, core tight, how heavy, bad joint day, when to rest). Each ends with a bold "Stop and check with a doctor if…" line; no diagnosis, no promises. Footer: "This is general information, not medical advice."
+
+## Weekly check-in (E5.4)
+Gentle only, opt-in (new Gentle setups, or Profile → "Weekly "how capable do you feel""). Home card: "How capable do you feel this week?" with five drawn faces (Not very, A little, Getting there, Fairly, Very) and "Not this week". Progress: "How capable you feel" bars with one kind sentence. No reminders.

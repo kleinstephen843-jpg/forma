@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 21:40 UTC (improver, Phase 50) — E5.4 weekly capable check-in (built; E5.4 stays UNCHECKED)
+- Added `js/capable.js`, `js/screens/capableui.js`: Home card "How capable do you feel this week?" (5 drawn faces, "Not this week", no reminders) and a Progress trend ("How capable you feel") with a kind sentence. Opt-in: new Gentle setups get it, others via Profile row; existing profiles (Mom) see nothing until they switch it on. Optional top-level `capable` (old data and backups load). Strings in COPY.md. Size budget: files 135 -> 137 on purpose.
+- Verified: `tests/e5_4.mjs` Chromium + WebKit pass; fast batch otherwise clean (size and preload fixed). sw v420.
+- Not done: the 44-year-old days 1-7 walk and Mom's-view walk (needs E5.1 videos too), so E5.4 and the E5 DONE line wait. Owner items: video ids for E5.1.
+
 ## Run — 2026-12-29 20:45 UTC (improver, Phase 50) — E5.3 Common questions
 - Added a free, offline "Common questions" sheet (`js/data/faq.js`, `js/screens/faqui.js`): five questions (sore vs sharp, core tight, how heavy, bad joint day, when to rest), each with a "Stop and check with a doctor if..." line. Reachable from the player ("Common questions ›" beside "How to do it") and from every exercise sheet. Wording in COPY.md. Ask Kindstart untouched.
 - Verified: `tests/e5_3.mjs` Chromium (data rules, no medical-claim words, opens, works offline) + WebKit pass; fast batch clean. sw v415.
