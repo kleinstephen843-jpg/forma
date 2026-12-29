@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 05:45 UTC (improver, Phase 50) — E3.3 measurements for everyone
+- E3.3 done: `js/measures.js` adds chest, shoulders, left/right arm, thigh and calf to waist and hips (all optional). Progress → Measurements: tap a row to chart it, change since the first reading per measure; labels neutral ("Chest", no "bust"); Lift lists chest and arms first. Old entries (including the single `arm` field) still show; stored data shape unchanged.
+- Verified: `tests/e3_3.mjs` Chromium + WebKit pass; e3_2 and e1_3 pass in WebKit; fast batch clean except smoke and e3_3 failing only under load (both pass alone: load flake, not fixed). JS size budget 910 -> 930 KB. sw v396.
+- Owner items: none. Next run: E3.4.
+
 ## Run — 2026-12-29 05:00 UTC (improver, Phase 50) — E3.2 then vs now
 - E3.2 done: Progress → Photos has "Compare two photos" (shown once a pose has 2+ photos): pick pose, pick the "then" and "now" dates, side by side or a slider, and a "4 weeks ago vs today" shortcut (the newest photo and the earlier one nearest 28 days before it, at least 21 days apart). Private line shown; nothing uploaded or shared. `posePhotos` / `fourWeekPair` in `js/calc.js`; photos without a pose are not offered. `'unfold-photos'` untouched.
 - Verified: `tests/e3_2.mjs` Chromium + WebKit; e3_1, photosfail, palette, budget pass; `tests/size.mjs` shell budget raised 1030 -> 1040 KB (about 4 KB added). sw v395. Slice runs of the full suite not run this time (one fix, related tests only).

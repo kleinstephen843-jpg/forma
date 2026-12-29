@@ -24,6 +24,7 @@ import { StepsWeek } from './healthui.js';
 import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { trackOf } from '../track.js';
+import { MEASURES, measureKeys, shownKeys, series, changeSince } from '../measures.js';
 import { e1rmHistory, weeklyHardSets, SET_TARGET } from '../lifts.js';
 import { GROUPS, byId as exById } from '../data/exercises.js';
 import { LevelCard } from './levelui.js';
@@ -241,39 +242,46 @@ function WeightListSheet({ units, onClose }) {
   </${Sheet}>`;
 }
 
-const MEASURES = [['waist', 'Waist'], ['hips', 'Hips'], ['chest', 'Chest / bust'], ['arm', 'Upper arm'], ['thigh', 'Thigh']];
 function Measurements({ units, onAdd }) {
   const s = useStore();
-  const list = [...s.measurements].sort((a, b) => a.date.localeCompare(b.date));
-  if (!list.length) return html`<div class="card"><${Empty} emoji="📏" action="Add my first measurement" onAction=${onAdd}>Track waist, hips and more. It is often more telling than the scale.<//></div>`;
-  const last = list[list.length - 1], first = list[0];
-  return html`<div class="card">
-    <div class="tiny">Latest · ${fmtDate(last.date)}</div>
-    ${MEASURES.filter(([k]) => last[k]).map(([k, l]) => {
-      const d = first !== last && first[k] ? lenOut(last[k], units) - lenOut(first[k], units) : null;
-      return html`<div class="list-item"><span class="grow">${l}</span><b>${lenOut(last[k], units)} ${lUnit(units)}</b>
-        ${d != null && html`<span class="tag ${d <= 0 ? '' : 'gray'}" style="min-width:58px;justify-content:center">${d > 0 ? '+' : ''}${round1(d)}</span>`}</div>`;
+  const [pick, setPick] = useState(null);
+  const list = s.measurements || [];
+  if (!list.length) return html`<div class="card"><${Empty} emoji="📏" action="Add my first measurement" onAction=${onAdd}>Track the places you care about: waist, chest, arms, thighs and more. It is often more telling than the scale.<//></div>`;
+  const keys = shownKeys(list, trackOf(s.profile));
+  const sel = keys.includes(pick) ? pick : keys[0];
+  const ser = sel ? series(list, sel) : [];
+  return html`<div class="card" data-testid="measures">
+    <div class="tiny">Latest · ${fmtDate([...list].sort((a, b) => a.date.localeCompare(b.date)).pop().date)}</div>
+    ${keys.map((k) => {
+      const sr = series(list, k), d = changeSince(list, k);
+      const dd = d == null ? null : Math.round((lenOut(sr[sr.length - 1].cm, units) - lenOut(sr[0].cm, units)) * 10) / 10;
+      return html`<button class="list-item plain" style="width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;${k === sel ? 'font-weight:600' : ''}" aria-pressed=${k === sel} data-m=${k} onClick=${() => setPick(k)}><span class="grow">${MEASURES[k]}</span><b>${lenOut(sr[sr.length - 1].cm, units)} ${lUnit(units)}</b>
+        ${dd != null && html`<span class="tag ${dd <= 0 ? '' : 'gray'}" style="min-width:58px;justify-content:center">${dd > 0 ? '+' : ''}${dd}</span>`}</button>`;
     })}
-    ${list.length > 1 && html`<p class="tiny">Change shown since ${fmtDate(first.date)}.</p>`}
+    ${ser.length > 1 && html`<div class="mt12"><${LineChart} id="mchart" points=${ser.map((x) => ({ label: fmtShort(x.date), value: lenOut(x.cm, units) }))} unit=${' ' + lUnit(units)} /></div>
+      <p class="tiny">${MEASURES[sel]}: change since ${fmtDate(ser[0].date)}.</p>`}
+    ${ser.length === 1 && keys.length > 0 && html`<p class="tiny">Add another reading to see ${MEASURES[sel].toLowerCase()} over time.</p>`}
   </div>`;
 }
 function MeasureSheet({ units, onClose }) {
+  const s = useStore();
   const [f, setF] = useState({});
   const [date, setDate] = useState(ymd());
+  const keys = measureKeys(trackOf(s.profile));
   const okLen = (x) => x !== '' && x !== undefined && lenIn(x, units) >= 5 && lenIn(x, units) <= 300;
   function save() {
     if (!date) return;
     const entry = { id: uid(), date };
-    for (const [k] of MEASURES) if (okLen(f[k])) entry[k] = Math.round(lenIn(f[k], units) * 10) / 10;
+    for (const k of keys) if (okLen(f[k])) entry[k] = Math.round(lenIn(f[k], units) * 10) / 10;
     store.update((st) => { st.measurements.push(entry); });
     toast('Measurements saved'); onClose();
   }
   return html`<${Sheet} title="Add measurements" onClose=${onClose}>
     <p class="u-mtn4 sub">Fill in any you like. Measure at the widest point, tape snug but not tight.</p>
-    <div class="grid2" style="align-items:end">${MEASURES.map(([k, l]) => html`<label class="field"><span>${l}</span>
-      <${NumInput} value=${f[k] ?? ''} onChange=${(v) => setF((s) => ({ ...s, [k]: v }))} unit=${lUnit(units)} ariaLabel=${l} /></label>`)}</div>
+    <div class="grid2" style="align-items:end">${keys.map((k) => html`<label class="field"><span>${MEASURES[k]}</span>
+      <${NumInput} value=${f[k] ?? ''} onChange=${(v) => setF((x) => ({ ...x, [k]: v }))} unit=${lUnit(units)} ariaLabel=${MEASURES[k]} /></label>`)}</div>
     <label class="field"><span>Date</span><input class="input" type="date" value=${date} max=${ymd()} onChange=${(e) => setDate(e.target.value)} /></label>
-    <button class="btn block" disabled=${!date || !MEASURES.some(([k]) => okLen(f[k]))} onClick=${save}>Save</button>
+    <button class="btn block" disabled=${!date || !keys.some((k) => okLen(f[k]))} onClick=${save}>Save</button>
   </${Sheet}>`;
 }
 
