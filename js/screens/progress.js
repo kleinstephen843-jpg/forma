@@ -259,8 +259,8 @@ function Measurements({ units, onAdd }) {
     ${keys.map((k) => {
       const sr = series(list, k), d = changeSince(list, k);
       const dd = d == null ? null : Math.round((lenOut(sr[sr.length - 1].cm, units) - lenOut(sr[0].cm, units)) * 10) / 10;
-      return html`<button class="list-item plain" style="width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;${k === sel ? 'font-weight:600' : ''}" aria-pressed=${k === sel} data-m=${k} onClick=${() => setPick(k)}><span class="grow">${MEASURES[k]}</span><b>${lenOut(sr[sr.length - 1].cm, units)} ${lUnit(units)}</b>
-        ${dd != null && html`<span class="tag ${dd <= 0 ? '' : 'gray'}" style="min-width:58px;justify-content:center">${dd > 0 ? '+' : ''}${dd}</span>`}</button>`;
+      return html`<button class="list-item plain" style="width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;${k === sel ? 'font-weight:600' : ''}" aria-pressed=${k === sel} data-m=${k} onClick=${() => setPick(k)}><span class="grow">${MEASURES[k]}</span><span class="row u-nw"><b>${lenOut(sr[sr.length - 1].cm, units)} ${lUnit(units)}</b>
+        ${dd != null && html`<span class="tag ${dd <= 0 ? '' : 'gray'}" style="min-width:58px;justify-content:center">${dd > 0 ? '+' : ''}${dd}</span>`}</span></button>`;
     })}
     ${ser.length > 1 && html`<div class="mt12"><${LineChart} id="mchart" points=${ser.map((x) => ({ label: fmtShort(x.date), value: lenOut(x.cm, units) }))} unit=${' ' + lUnit(units)} /></div>
       <p class="tiny">${MEASURES[sel]}: change since ${fmtDate(ser[0].date)}.</p>`}
@@ -358,7 +358,7 @@ function PhotoCompare() {
   return html`<div class="card mt12" data-testid="photo-compare">
     <b>Then vs now</b>
     <div class="chips mt8" role="group" aria-label="Pose">${poses.map((x) => html`<button class=${'chip' + (x === k ? ' on' : '')} aria-pressed=${x === k} onClick=${() => { setPose(x); setSel(null); }}>${poseName(x)}</button>`)}</div>
-    <div class="grid2 mt8">
+    <div class="grid2 fit7 mt8">
       <label class="small">Then<select class="input" value=${then.id} onChange=${(e) => setSel({ thenId: e.target.value, nowId: now.id })}>${list.map(opt)}</select></label>
       <label class="small">Now<select class="input" value=${now.id} onChange=${(e) => setSel({ thenId: then.id, nowId: e.target.value })}>${list.map(opt)}</select></label>
     </div>
@@ -370,7 +370,7 @@ function PhotoCompare() {
       : html`<div class="slide-cmp mt8"><div class="ph"><${PhotoImg} id=${now.id} /></div>
         <div class="slide-top" style=${'clip-path:inset(0 ' + (100 - pos) + '% 0 0)'}><${PhotoImg} id=${then.id} /></div>
         <div class="slide-bar" style=${'left:' + pos + '%'} aria-hidden="true"></div></div>
-        <input type="range" min="0" max="100" value=${pos} aria-label="Slide between then and now" style="width:100%" onInput=${(e) => setPos(+e.target.value)} />
+        <input type="range" min="0" max="100" value=${pos} aria-label="Slide between then and now" style="width:100%;min-height:48px" onInput=${(e) => setPos(+e.target.value)} />
         <div class="small" style="display:flex;justify-content:space-between"><span>Then · ${fmtShort(then.date)}</span><span>Now · ${fmtShort(now.date)}</span></div>`}
     <p class="tiny" style="margin:8px 0 0"><${Icon} name="lock" size=${13} /> Only on this phone. Never uploaded or shared.</p>
     <button class="link mt8" onClick=${() => setOpen(false)}>Close</button>
