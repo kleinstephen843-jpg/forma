@@ -678,24 +678,26 @@ select.input { text-overflow: ellipsis; }
 .film-btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
 .film-btns .btn { min-height: 64px; font-size: 1.25rem; }
 
-/* ===== Glow and pop (owner, 2026-12-29: "fun glow pop", vibrant but ONLY black, grey, white, gold, orange; emoji keep their own colours) ===== */
+/* ===== Glow and pop (owner, 2026-12-29: "fun glow pop", vibrant but ONLY black, grey, white, gold, orange and yellow; emoji keep their own colours) ===== */
 body { background:
   radial-gradient(70% 45% at 100% 0%, rgba(255, 185, 56, .16), transparent 70%),
   radial-gradient(60% 40% at 0% 35%, rgba(255, 138, 31, .10), transparent 70%),
+  radial-gradient(55% 35% at 85% 75%, rgba(255, 221, 51, .12), transparent 70%),
   var(--bg); background-attachment: fixed; }
 html[data-theme="dark"] body { background:
   radial-gradient(70% 45% at 100% 0%, rgba(255, 154, 60, .20), transparent 70%),
   radial-gradient(60% 40% at 0% 40%, rgba(255, 194, 74, .10), transparent 70%),
+  radial-gradient(55% 35% at 85% 75%, rgba(255, 221, 51, .10), transparent 70%),
   var(--bg); background-attachment: fixed; }
 
 /* The name in "Good afternoon, Jenny" glows orange to gold */
 .greet-name { background: linear-gradient(90deg, #E0600A, #C2800A); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 14px rgba(255, 138, 31, .35)); }
-html[data-theme="dark"] .greet-name { background-image: linear-gradient(90deg, #FF9A3C, #FFC24A); filter: drop-shadow(0 0 16px rgba(255, 154, 60, .55)); }
+  filter: drop-shadow(0 0 14px rgba(255, 221, 51, .55)); }
+html[data-theme="dark"] .greet-name { background-image: linear-gradient(90deg, #FF9A3C, #FFC24A 55%, #FFE14D); filter: drop-shadow(0 0 16px rgba(255, 221, 51, .55)); }
 
 /* Main buttons: orange-to-gold with a warm glow */
 .btn:not(.secondary):not(.ghost):not(.white):not(.danger):not([disabled]) {
-  background: linear-gradient(135deg, #FF8A1F 0%, #FFB938 100%); color: #111111; font-weight: 700;
+  background: linear-gradient(135deg, #FF8A1F 0%, #FFB938 55%, #FFDD33 100%); color: #111111; font-weight: 700;
   box-shadow: 0 8px 22px rgba(255, 138, 31, .38), inset 0 1px 0 rgba(255, 255, 255, .45); }
 .btn:not(.secondary):not(.ghost):not(.white):not(.danger):not([disabled]):active { box-shadow: 0 3px 10px rgba(255, 138, 31, .45); }
 .btn[disabled] { background: #E6E6E6; color: #3D3D3D; box-shadow: none; }
@@ -708,22 +710,23 @@ html[data-theme="dark"] .btn.secondary { background: rgba(255, 138, 31, .14); co
 .hero-card { background:
   radial-gradient(120% 80% at 100% 0%, rgba(255, 154, 60, .38), transparent 60%),
   radial-gradient(90% 70% at 0% 100%, rgba(255, 194, 74, .22), transparent 60%),
+  radial-gradient(60% 50% at 30% 0%, rgba(255, 221, 51, .16), transparent 60%),
   linear-gradient(150deg, #262626 0%, #0D0D0D 100%);
   border: 1px solid rgba(255, 185, 56, .40); box-shadow: 0 14px 34px rgba(255, 138, 31, .28); }
 
 /* Cards: a thin orange-gold glow line on top */
-.card { background: linear-gradient(90deg, #FF8A1F, #FFC24A) top / 100% 3px no-repeat, var(--surface); box-shadow: var(--shadow), 0 4px 18px rgba(255, 138, 31, .08); }
+.card { background: linear-gradient(90deg, #FF8A1F, #FFC24A 55%, #FFE14D) top / 100% 3px no-repeat, var(--surface); box-shadow: var(--shadow), 0 4px 18px rgba(255, 138, 31, .08); }
 html[data-theme="dark"] .card { box-shadow: var(--shadow), 0 4px 20px rgba(255, 138, 31, .10); }
 
 /* Section titles get a little glowing underline */
 .section-title > h2::after { content: ''; display: block; width: 32px; height: 4px; border-radius: 4px; margin-top: 6px;
-  background: linear-gradient(90deg, #FF8A1F, #FFC24A); box-shadow: 0 0 10px rgba(255, 138, 31, .45); }
+  background: linear-gradient(90deg, #FF8A1F, #FFC24A 55%, #FFE14D); box-shadow: 0 0 10px rgba(255, 221, 51, .5); }
 
 /* Picked chips and answers glow */
-.chip.on { background: linear-gradient(135deg, #FF8A1F, #FFB938); border-color: transparent; color: #111111; box-shadow: 0 4px 14px rgba(255, 138, 31, .35); }
+.chip.on { background: linear-gradient(135deg, #FF8A1F, #FFB938 55%, #FFDD33); border-color: transparent; color: #111111; box-shadow: 0 4px 14px rgba(255, 138, 31, .35); }
 .option.on { border-color: #FF8A1F; background: #FFF3E6; box-shadow: 0 0 0 2px #FF8A1F inset, 0 6px 18px rgba(255, 138, 31, .22); }
 html[data-theme="dark"] .option.on { background: rgba(255, 138, 31, .14); border-color: #FF9A3C; box-shadow: 0 0 0 2px #FF9A3C inset, 0 6px 20px rgba(255, 138, 31, .25); }
-.option .emoji { background: linear-gradient(135deg, #FFE4B0, #FFF1E0); }
+.option .emoji { background: linear-gradient(135deg, #FFF2A8, #FFE4B0); }
 html[data-theme="dark"] .option .emoji { background: rgba(255, 185, 56, .16); }
 
 /* Tab bar: the open tab glows */
@@ -732,8 +735,8 @@ html[data-theme="dark"] .option .emoji { background: rgba(255, 185, 56, .16); }
 html[data-theme="dark"] .tab.on { color: #FF9A3C; }
 
 /* Streak chip and rings */
-.streak-chip { background: linear-gradient(135deg, #FFE4B0, #FFD27A); border-color: rgba(255, 138, 31, .35); color: #111111; box-shadow: 0 4px 14px rgba(255, 185, 56, .35); }
-html[data-theme="dark"] .streak-chip { background: linear-gradient(135deg, rgba(255, 138, 31, .25), rgba(255, 194, 74, .18)); color: #FFC24A; border-color: rgba(255, 154, 60, .5); }
-.ring-wrap svg { filter: drop-shadow(0 0 8px rgba(255, 138, 31, .30)); }
+.streak-chip { background: linear-gradient(135deg, #FFF2A8, #FFD27A); border-color: rgba(255, 138, 31, .35); color: #111111; box-shadow: 0 4px 14px rgba(255, 185, 56, .35); }
+html[data-theme="dark"] .streak-chip { background: linear-gradient(135deg, rgba(255, 138, 31, .25), rgba(255, 221, 51, .20)); color: #FFE14D; border-color: rgba(255, 154, 60, .5); }
+.ring-wrap svg { filter: drop-shadow(0 0 8px rgba(255, 138, 31, .30)) drop-shadow(0 0 14px rgba(255, 221, 51, .22)); }
 
 @media (prefers-reduced-motion: reduce) { .greet-name, .tab.on svg, .ring-wrap svg { filter: none; } }

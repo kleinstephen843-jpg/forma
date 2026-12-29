@@ -4,8 +4,8 @@ Taken from what is already best in the app. Tokens live at the top of `css/app.c
 
 **One main action per screen.** One filled orange button (`.btn`) is the thing to do next. Everything else is `.secondary`, `.ghost` or a link. A card never holds two filled buttons.
 
-## Colours (owner rule, 2026-12-27)
-Only black, grey, white, gold (#D4A63A) and orange (#F28C28, deeper #E36F0B). Light mode: page #F2F2F2, cards white, text #111111 / #3D3D3D / #5E5E5E; the main button is orange with black text. Dark mode: page #0F0F0F, cards #1A1A1A, text #F5F5F5, orange #F28C28 and gold #E3B341 may also be text. The home hero card is black with an orange and gold glow. Main buttons are an orange-to-gold gradient with black text and a warm glow; the greeting name is a glowing orange-gold gradient; cards carry a thin orange-gold line on top. The app should feel bright and fun, never grey and dull. Emoji keep their own colours (the only exception). `tests/palette.mjs` enforces the palette.
+## Colours (owner rule, 2026-12-27; yellow added 2026-12-29)
+Only yellow (#FFDD33, #FFE14D), grey, white, black, gold (#D4A63A, #FFC24A) and orange (#F28C28, #FF8A1F, deeper #E36F0B). Bright gradients run orange → gold → yellow. Light mode: page #F2F2F2, cards white, text #111111 / #3D3D3D / #5E5E5E; the main button is orange with black text. Dark mode: page #0F0F0F, cards #1A1A1A, text #F5F5F5, orange #F28C28 and gold #E3B341 may also be text. The home hero card is black with an orange and gold glow. Main buttons are an orange-to-gold gradient with black text and a warm glow; the greeting name is a glowing orange-gold gradient; cards carry a thin orange-gold line on top. The app should feel bright and fun, never grey and dull. Emoji keep their own colours (the only exception). `tests/palette.mjs` enforces the palette.
 
 ## Spacing (px): 4, 8, 12, 16, 24, 32
 `--sp-1` 4 · `--sp-2` 8 · `--sp-3` 12 · `--sp-4` 16 · `--sp-5` 24 · `--sp-6` 32.
