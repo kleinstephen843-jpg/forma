@@ -39,7 +39,7 @@ export function DayTypeChip({ s, date }) {
   if (!type) return null;
   const t = cleanDayTargets(pr.days && pr.days[type]);
   const go = () => store.update((d) => { const cur = prepOf(d.profile); d.profile.prep = { ...cur, override: { date, type: nextDayType(dayTypeOf(cur, date)) } }; });
-  return html`<button class="chip" id="daytype-chip" style="min-height:44px" onClick=${go} aria-label=${dayTypeLabel(type) + (t ? ': ' + t.calories + ' calories' : '') + '. Tap to switch today to the next day type.'}>${dayTypeLabel(type)}${t ? ' · ' + t.calories.toLocaleString() + ' kcal' + (t.protein ? ' · ' + t.protein + ' g protein' : '') : ''} ⟳</button>`;
+  return html`<button class="chip" id="daytype-chip" style="min-height:48px" onClick=${go} aria-label=${dayTypeLabel(type) + (t ? ': ' + t.calories + ' calories' : '') + '. Tap to switch today to the next day type.'}>${dayTypeLabel(type)}${t ? '\u00a0· ' + t.calories.toLocaleString() + '\u00a0kcal' + (t.protein ? '\u00a0· ' + t.protein + '\u00a0g\u00a0protein' : '') : ''} ⟳</button>`;
 }
 /** E4.2: set High, Low and Refeed targets and the weekly pattern. */
 export function MacrosSheet({ s, onClose }) {

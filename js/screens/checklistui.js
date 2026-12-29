@@ -12,7 +12,7 @@ export function ChecklistCard({ s, today }) {
   const tick = (id) => store.update((d) => setTick(d, today, id, !got.has(id)));
   return html`<div class="card tint mt16" id="checklist-card"><div class="eyebrow">Daily checklist</div>
     ${!items.length && html`<div class="small mt8" id="checklist-empty">Add your own water, sodium or supplements, with your own amounts.</div>`}
-    ${items.map((i) => html`<label class="row mt8" style="min-height:48px;gap:12px;align-items:center"><input type="checkbox" class="chk-item" data-id=${i.id} checked=${got.has(i.id)} onChange=${() => tick(i.id)} style="width:24px;height:24px" /><span>${i.name}${i.amount ? ' · ' + i.amount : ''}</span></label>`)}
+    ${items.map((i) => html`<label class="row mt8" style="min-height:48px;gap:12px;align-items:center"><input type="checkbox" class="chk-item" data-id=${i.id} checked=${got.has(i.id)} onChange=${() => tick(i.id)} style="width:24px;height:24px;flex:none" /><span>${i.name}${i.amount ? ' · ' + i.amount : ''}</span></label>`)}
     ${items.length > 0 && html`<div class="mt12 small" id="checklist-week" aria-label="Last 7 days">Last 7 days: ${week.map((w) => w.done + '/' + w.total).join('  ')}</div>`}
     <button class="btn ghost block mt12" id="checklist-edit" style="min-height:48px" onClick=${() => setOpen(true)}>Edit my list</button>
     ${open && html`<${ChecklistSheet} s=${s} onClose=${() => setOpen(false)} />`}

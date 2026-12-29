@@ -11,9 +11,9 @@ export function PosingCard({ s, today }) {
   if (!prepOn(s)) return null;
   const n = sessionsOn(s, today).length, mins = Math.max(1, Math.round(totalSeconds(s) / 60));
   return html`<div class="card tint mt16" id="posing-card"><div class="eyebrow">Posing practice</div>
-    <div class="small mt8">${posesOf(s).length} poses · about ${mins} min${n ? ' · ' + n + ' session' + (n > 1 ? 's' : '') + ' today' : ''}</div>
+    <div class="small mt8">${posesOf(s).length} poses · about ${mins} min${n ? ' · ' + n + ' session' + (n > 1 ? 's' : '') + ' today' : ''}</div>
     ${flash && html`<div class="small mt8" id="posing-saved">${flash}</div>`}
-    <div class="row mt12" style="gap:8px"><button class="btn block" id="posing-start" style="min-height:48px" onClick=${() => { unlockAudio(); setSheet('run'); setFlash(''); }}>Start</button>
+    <div class="grid2 bw mt12" style="gap:8px"><button class="btn block" id="posing-start" style="min-height:48px" onClick=${() => { unlockAudio(); setSheet('run'); setFlash(''); }}>Start</button>
     <button class="btn ghost block" id="posing-edit" style="min-height:48px" onClick=${() => setSheet('edit')}>Edit poses</button></div>
     ${sheet === 'run' && html`<${Runner} s=${s} today=${today} onClose=${(msg) => { setSheet(''); if (msg) setFlash(msg); }} />`}
     ${sheet === 'edit' && html`<${Editor} s=${s} onClose=${() => setSheet('')} />`}

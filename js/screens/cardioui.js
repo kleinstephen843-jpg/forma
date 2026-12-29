@@ -9,10 +9,10 @@ export function CardioCard({ s, today }) {
   const [open, setOpen] = useState(false);
   if (!prepOn(s)) return null;
   const p = progress(s, today), w = p.week, t = p.target;
-  const types = Object.keys(w.byType).map((k) => cardioLabel(k).split(' (')[0] + ' ' + w.byType[k]).join(' · ');
+  const types = Object.keys(w.byType).map((k) => cardioLabel(k).split(' (')[0] + ' ' + w.byType[k]);
   return html`<div class="card tint mt16" id="cardio-card"><div class="eyebrow">Cardio and steps</div>
     <div class="small mt8" id="cardio-week">This week: ${w.minutes} min cardio${t.minutes ? ' of ' + t.minutes : ''} · ${w.steps.toLocaleString()} steps${t.steps ? ' of ' + t.steps.toLocaleString() : ''}</div>
-    ${types && html`<div class="tiny mt8" id="cardio-types">${types}</div>`}
+    ${types.length > 0 && html`<div class="tiny mt8" id="cardio-types">${types.map((x, i) => html`${i ? ' ' : ''}<span class="u-nw">${x}${i < types.length - 1 ? ' ·' : ''}</span>`)}</div>`}
     ${(p.minutes != null || p.steps != null) && html`<div class="mt8" style="height:8px;border-radius:4px;background:var(--line,#ddd);overflow:hidden" role="progressbar" aria-label="Weekly cardio target" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${p.minutes != null ? p.minutes : p.steps}><div id="cardio-bar" style=${'height:100%;background:var(--accent,#D77723);width:' + (p.minutes != null ? p.minutes : p.steps) + '%'}></div></div>`}
     <button class="btn ghost block mt12" id="cardio-open" style="min-height:48px" onClick=${() => setOpen(true)}>Log cardio or steps</button>
     ${open && html`<${CardioSheet} s=${s} today=${today} onClose=${() => setOpen(false)} />`}

@@ -375,7 +375,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* ===== Calendar ===== */
 .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .day-pill { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); font-size: 0.875rem; color: var(--muted); font-weight: 600; }
-.day-pill b { font-size: 1.0625rem; color: var(--ink); }
+.day-pill b { font-size: min(1.0625rem, 5.6vw); overflow-wrap: normal; color: var(--ink); }
 .day-pill.today { outline: 2px solid var(--sage); }
 .day-pill.sel { background: var(--sage); color: rgba(255, 255, 255, .8); }
 .day-pill.sel b { color: #FFFFFF; }
