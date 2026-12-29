@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 04:00 UTC (improver, Phase 50) — E3.1 same-pose progress photos
+- E3.1 done: the photo sheet has Front / Side / Back, a tip line ("Same spot, same light, same time of day"), the last photo of that pose shown as a reference (and as a faint outline over the preview, can be hidden), and the pose saved as an optional `pose` field in `settings`-free `photos[]` entries. Old photos without a pose still show; `'unfold-photos'` untouched. `lastOfPose` in `js/calc.js`.
+- Verified: `tests/e3_1.mjs` and `tests/photosfail.mjs` Chromium + WebKit pass; fast batch clean; screenshot at 390x844 looked at. sw v394. (The live camera cannot be overlaid from a web page, so the outline shows over the taken photo and as a reference before it.)
+- Owner items: none. Next run: E3.2.
+
 ## Run — 2026-12-29 03:00 UTC (improver, Phase 50) — E2 closing week walk
 - Walked a Lock In person at 375x812 through Mon 21 to Sun 27 Dec (`tests/e2_walk.mjs`, Home read each day, day 4 screenshot looked at): level chip, streak chip, challenge ring ("4 of 5 so far") and cards all render, no console errors, no "undefined"/NaN. Chromium + WebKit pass. Wrote "E2 DONE" in the Decisions log.
 - Seen, not changed: a Lock In person's "Get your 4-week plan" card still says "a gentle plan" (copy only; owner can decide).

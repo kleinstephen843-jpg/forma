@@ -306,6 +306,16 @@ export function photoPair(photos) {
   const list = [...(photos || [])].map((p, i) => ({ p, i })).sort((a, b) => a.p.date.localeCompare(b.p.date) || a.i - b.i).map((x) => x.p);
   return list.length >= 2 ? { first: list[0], latest: list[list.length - 1] } : null;
 }
+/** Poses for same-pose progress photos. Old photos have no pose and are never dropped. */
+export const POSES = ['front', 'side', 'back'];
+export const poseName = (k) => ({ front: 'Front', side: 'Side', back: 'Back' }[k] || '');
+/** The newest photo tagged with this pose (ties go to the later entry), else null. Pure. */
+export function lastOfPose(photos, pose) {
+  if (!POSES.includes(pose)) return null;
+  let best = null, bi = -1;
+  (photos || []).forEach((p, i) => { if (p && p.pose === pose && (!best || p.date >= best.date)) { best = p; bi = i; } });
+  return best;
+}
 /** "Since you started": shown once her first workout is 30+ days old. Pure. Returns null before that. */
 export function sinceStarted(state, now = new Date()) {
   const hist = (state.history || []).filter((h) => h.startedAt);

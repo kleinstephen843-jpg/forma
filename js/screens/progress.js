@@ -8,7 +8,7 @@ import { LineChart, BarChart, bigText } from '../charts.js';
 import {
   ymd, parseYmd, addDays, histDay, fmtShort as fS, fmtDate as fD, startOfWeek, MONTHS, DOW, currentTargets, dayTotals,
   weightOut, weightIn, wUnit, lenOut, lenIn, lUnit, personalRecords, activeWeeksStreak, round1,
-  strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg,
+  strengthHighlights, photoPair, sinceStarted, bestWeek, lbToKg, POSES, poseName, lastOfPose,
 } from '../calc.js';
 // A date keeps its day number on the line of its month.
 const nb = (f) => (x) => f(x).replace(/ (?=\d+$)/, '\u00a0'), fmtShort = nb(fS), fmtDate = nb(fD);
@@ -346,6 +346,10 @@ function PhotoSheet({ onClose }) {
   const [img, setImg] = useState(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [pose, setPose] = useState('front');
+  const [ghost, setGhost] = useState(true);
+  const photosList = useStore().photos;
+  const last = lastOfPose(photosList, pose);
   const cam = useRef(), lib = useRef();
   async function pick(e) {
     const f = e.target.files?.[0]; e.target.value = '';
@@ -357,7 +361,7 @@ function PhotoSheet({ onClose }) {
     const id = 'prog-' + uid();
     try {
       await putPhoto(id, img);
-      store.update((st) => { st.photos.push({ id, date: ymd(), note: cleanText(note, 120) }); });
+      store.update((st) => { st.photos.push({ id, date: ymd(), note: cleanText(note, 120), pose }); });
       toast('Photo saved privately'); onClose();
     } catch {
       toast('Couldn’t save that photo. Your phone may be low on space, so try again after clearing some.', 'error'); setBusy(false);
@@ -366,9 +370,12 @@ function PhotoSheet({ onClose }) {
   return html`<${Sheet} title="Progress photo" onClose=${onClose}>
     <input ref=${cam} type="file" accept="image/*" capture="user" hidden onChange=${pick} />
     <input ref=${lib} type="file" accept="image/*" hidden onChange=${pick} />
-    <${Notice} kind="info">Saved only on this phone. Same spot, same light and similar clothes make comparisons easier.</${Notice}>
-    ${img ? html`<div class="mt12" style="border-radius:18px;overflow:hidden;max-height:50vh"><img src=${img} alt="Preview" style="width:100%;object-fit:cover" /></div>`
-      : html`<div class="grid2 bw mt12"><button class="btn" onClick=${() => cam.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
+    <${Notice} kind="info">Saved only on this phone. Same spot, same light, same time of day.</${Notice}>
+    <div class="row mt12" role="group" aria-label="Pose" style="gap:8px">${POSES.map((k) => html`<button class=${'chip' + (pose === k ? ' on' : '')} aria-pressed=${pose === k} onClick=${() => setPose(k)}>${poseName(k)}</button>`)}</div>
+    ${img ? html`<div class="mt12 pose-wrap" style="border-radius:18px;overflow:hidden;max-height:50vh;position:relative"><img src=${img} alt="Preview" style="width:100%;object-fit:cover" />
+        ${last && ghost && html`<div class="pose-ghost" aria-hidden="true"><${PhotoImg} id=${last.id} /></div>`}</div>
+      ${last && html`<button class="link mt8" onClick=${() => setGhost(!ghost)}>${ghost ? 'Hide' : 'Show'} the outline of your last ${poseName(pose).toLowerCase()} photo</button>`}`
+      : html`${last ? html`<div class="pose-ref mt12"><div class="ph"><${PhotoImg} id=${last.id} /></div><p class="small">Your last ${poseName(pose).toLowerCase()} photo (${fmtShort(last.date)}). Stand so you line up with it.</p></div>` : html`<p class="small mt12">No ${poseName(pose).toLowerCase()} photo yet. This one will be your starting point.</p>`}<div class="grid2 bw mt12"><button class="btn" onClick=${() => cam.current.click()}><${Icon} name="camera" size=${20} /> Camera</button>
           <button class="btn secondary" onClick=${() => lib.current.click()}><${Icon} name="image" size=${20} /> Photos</button></div>`}
     ${img && html`<label class="field mt12"><span>Note (optional)</span><input class="input" value=${note} onInput=${(e) => setNote(e.target.value)} placeholder="How are you feeling?" /></label>
       <button class="btn block" disabled=${busy} onClick=${save}>${busy ? 'Saving…' : 'Save photo'}</button>`}

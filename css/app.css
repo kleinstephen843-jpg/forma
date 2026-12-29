@@ -661,3 +661,9 @@ select.input { text-overflow: ellipsis; }
 .day-pill.sel b { color: #111111; }
 /* Owner rule 2026-12-27: only black, grey, white, gold and orange. Emoji are colour pictures, so they show in grey (js/monoemoji.js wraps them). */
 .emo { filter: grayscale(1); }
+/* E3.1 same-pose photos */
+.pose-ghost { position: absolute; inset: 0; opacity: .3; pointer-events: none; filter: grayscale(1) contrast(1.4); }
+.pose-ghost img, .pose-ghost > * { width: 100%; height: 100%; object-fit: cover; }
+.pose-ref { display: flex; gap: 12px; align-items: center; }
+.pose-ref .ph { width: 84px; flex: none; aspect-ratio: 3 / 4; border-radius: var(--radius-sm); overflow: hidden; background: #E4E4E4; }
+.pose-ref .ph img { width: 100%; height: 100%; object-fit: cover; }
