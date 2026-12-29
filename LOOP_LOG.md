@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 09:30 UTC (improver, Phase 50) — E4.1 Prep show date and phases
+- E4.1 done: Profile → Track → Prep adds a "Show date and phase" row: optional show date, free-text division, and phase (Off-season, Prep, Peak week, Show day, Reverse). Stored in `profile.prep` (optional; backups and old data unaffected); each phase change is logged with its date and shown as history. Home shows "12 weeks 3 days to show" plus phase and division for Prep only. Prep is hidden from the Track list under 18 with a kind line (full E4.9 safety notes still to come). `js/prep.js`, `js/screens/prepui.js`, sw v401.
+- Verified: `tests/e4_1.mjs` Chromium + WebKit pass (countdown maths incl. clock change, phase log, Home card, under-18, Gentle sees nothing); e3_6, palette, e0_1 WebKit pass; fast batch clean. Size budgets raised (shell 1060, JS 940, first visit 420 KB, 130 files).
+- Owner items: none. Next run: E4.2.
+
 ## Run — 2026-12-29 09:00 UTC (improver, Phase 50) — E3.6 sleep and recovery, E3 done
 - E3.6 done: Lift and Lock In get an optional daily "Sleep and recovery" card on Home (hours slept, soreness 1-5, "Not today"), saved in a new optional `recovery` map (date -> sleep, sore; merges and backs up with the rest of the document, `unfold:v1` shape otherwise untouched). Two poor nights (under 6 h) or soreness 4-5 offers "Swap today for a lighter version?" (Yes starts the existing 10-minute short version; No changes nothing; never forced). 13-17s see "Sleep helps you grow and get stronger." Progress shows a 14-day sleep trend. Gentle sees nothing. New files js/recovery.js, js/screens/recoveryui.js; sw v400; first-visit size budget 405 -> 410 KB.
 - Verified: `tests/e3_6.mjs` Chromium + WebKit pass; preload and size pass; fast batch clean. Home card looked at at 375x812.
