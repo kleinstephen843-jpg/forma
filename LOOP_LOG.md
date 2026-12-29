@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 13:05 UTC (improver, Phase 50) — E4.4 Daily weigh-in, 7-day average
+- E4.4 done (Prep only; other tracks unchanged): Progress weight chart gets an orange 7-day average line with a one-line legend; Home's Log weight tile shows "−0.6 lb vs last week" (this week's average against the 7 days before; lb and kg; days with no weigh-in are skipped, not zero; nothing shown without data in both weeks or when numbers are hidden). New pure `js/weightavg.js`, `LineChart` takes an optional `avg`. sw v404; first-visit JS budget 420 -> 430 KB.
+- Verified: `tests/e4_4.mjs` (pure averages, window edges, week compare, Home + Progress in lb and kg, Gentle sees none) and e4_2/e4_3, size, preload pass in the fast batch; e4_4 and progress tests pass in WebKit. Full suite not run (one fix).
+- Owner items: none. Next run: E4.5.
+
 ## Run — 2026-12-29 11:55 UTC (improver, Phase 50) — E4.3 Exact logging
 - E4.3 done (Prep only; other tracks unchanged): the serving sheet shows a Grams box first for any food with a gram serving (defaults to the serving, e.g. 100) and a "Weighed on a scale" tick; the item saves `grams` and `weighed` and the diary shows "180 g · ✓ Weighed". The edit sheet has the same tick. "Same as yesterday" for a whole day now shows with just one item yesterday on Prep; the Weighed tick is not carried to the copy. Barcode lookup now prefers the label's own per-serving numbers (`*_serving`) over scaled per-100 g figures and saves them to My foods unchanged with an `exact` flag (kept only if she does not edit the numbers). sw v403.
 - Verified: `tests/e4_3.mjs` Chromium + WebKit pass (label maths, grams default, tick saved/unsaved, copy, Gentle sees none of it); barcode, e4_2, smoke in fast batch pass. JS size budget 940 -> 950 KB. Full suite not run (one fix).

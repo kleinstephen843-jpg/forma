@@ -17,11 +17,12 @@ export const bigText = () => { try { return parseFloat(getComputedStyle(document
 const fmt = (v) => (Math.abs(v) >= 10000 || (Math.abs(v) >= 1000 && bigText()) ? (v / 1000).toFixed(1) + 'k' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : Math.round(v));
 
 /** points: [{ label, value }] in time order */
-export function LineChart({ points, color = 'var(--sage)', target = null, unit = '', id = 'lc' }) {
+export function LineChart({ points, color = 'var(--sage)', target = null, unit = '', id = 'lc', avg = null }) {
   const [sel, setSel] = useState(null);
   if (!points.length) return null;
   const cur = sel != null && points[sel] ? sel : points.length - 1, n = points.length - 1;
-  const vals = points.map((p) => p.value).concat(target != null ? [target] : []);
+  const avgOk = avg && avg.length === points.length && avg.every((v) => Number.isFinite(v));
+  const vals = points.map((p) => p.value).concat(target != null ? [target] : []).concat(avgOk ? avg : []);
   const [lo, hi] = niceRange(Math.min(...vals), Math.max(...vals));
   const yl = (t) => String(hi - lo < 8 ? t.toFixed(1) : fmt(t));
   // Room for large text.
@@ -43,6 +44,7 @@ export function LineChart({ points, color = 'var(--sage)', target = null, unit =
     ${target != null && html`<line x1=${PL} x2=${W - PR} y1=${y(target)} y2=${y(target)} stroke="var(--peach)" stroke-dasharray="4 4" stroke-width="1.5" />`}
     <path d=${area} fill=${`url(#${id})`} />
     <path d=${d} fill="none" stroke=${color} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+    ${avgOk && html`<path id="avg-line" d=${avg.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} fill="none" stroke="var(--peach)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />`}
     ${points.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.value)} r=${i === cur ? 6 : 3} style=${i === cur ? 'fill:' + color : 'fill:var(--surface)'} stroke=${color} stroke-width="2"><title>${p.label}: ${p.value}${unit}</title></circle>`)}
     ${points.map((p, i) => html`<circle class="hit" cx=${x(i)} cy=${y(p.value)} r=${Math.max(14, Math.min(24, (W - PL - PR) / points.length / 2))} fill="transparent" onClick=${() => setSel(i)} />`)}
     ${points.map((p, i) => ((i % labelEvery === 0 && (n - i) * 4 >= labelEvery * 3) || i === n) && html`<text x=${x(i)} y=${H - 6} text-anchor="middle">${p.label}</text>`)}

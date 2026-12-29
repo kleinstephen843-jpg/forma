@@ -15,7 +15,8 @@ import { LevelChip, LevelUp } from './levelui.js';
 import { ChallengeCard } from './challengeui.js';
 import { RecoveryCard } from './recoveryui.js';
 import { PrepCard, DayTypeChip } from './prepui.js';
-import { targetsForDay } from '../prep.js';
+import { targetsForDay, prepOn } from '../prep.js';
+import { weekVsLast } from '../weightavg.js';
 import { onDemandScreen } from '../ondemand.js';
 import { trialNote } from '../premiumuse.js';
 // The workout player is fetched when she taps Start (and quietly when idle), so the first screen does not download it.
@@ -68,6 +69,8 @@ export function Home() {
   const showBackup = !acct?.session && !showFirstMeal && !showStarter && !fw && !sp && !showGetPlan && s.profile && !s.settings.accountCardHidden && (loggedDays(s) > 0 || s.history.length > 0);
   const units = s.profile.units;
   const lastW = [...s.weights].sort((a, b) => a.date.localeCompare(b.date)).pop();
+  const wvl = prepOn(s) ? weekVsLast(s.weights, ymd(new Date())) : null;
+  const wvlD = wvl ? weightOut(Math.abs(wvl.diffKg), s.profile.units) : 0;
   const wk = startOfWeek(new Date());
   const weekDone = s.history.filter((h) => histDay(h) >= ymd(wk)).length + (s.activities || []).filter((x) => x.date >= ymd(wk)).length;
   const joined = joinDay(s);   // days before she started are never planned or missed
@@ -234,7 +237,7 @@ export function Home() {
       </button>
       <button class="u-p16 card tint row" onClick=${() => nav.go('progress', { open: 'weight' })}>
         <span class="thumb" style="background:var(--thumb-bg)"><${Icon} name="scale" /></span>
-        <span class="u-tl col"><b>Log weight</b><span class="tiny">${lastW && !(s.settings.starterDefaults && s.weights.length === 1 && Math.abs(lastW.kg - lbToKg(150)) < 0.05) ? (hideN ? 'Add when you like' : `${weightOut(lastW.kg, units)} ${wUnit(units)}`) : 'Add today'}</span></span>
+        <span class="u-tl col"><b>Log weight</b><span class="tiny">${lastW && !(s.settings.starterDefaults && s.weights.length === 1 && Math.abs(lastW.kg - lbToKg(150)) < 0.05) ? (hideN ? 'Add when you like' : `${weightOut(lastW.kg, units)} ${wUnit(units)}`) : 'Add today'}</span>${wvl && !hideN && html`<span id="wk-avg" class="tiny">${wvlD === 0 ? 'Same as last week' : (wvl.diffKg < 0 ? '−' : '+') + wvlD + ' ' + wUnit(units) + ' vs last week'}</span>`}</span>
       </button>
     </div>
 

@@ -24,6 +24,7 @@ import { StepsWeek } from './healthui.js';
 import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { trackOf } from '../track.js';
+import { avgEndingOn } from '../weightavg.js';
 import { MEASURES, measureKeys, shownKeys, series, changeSince } from '../measures.js';
 import { e1rmHistory, weeklyHardSets, SET_TARGET } from '../lifts.js';
 import { GROUPS, byId as exById } from '../data/exercises.js';
@@ -125,8 +126,9 @@ export function Progress({ params = {} }) {
       </div>
       <div class="mt12"><${Seg} value=${range} onChange=${setRange} options=${rangeOptions()} /></div>
       <div class="mt12">${wShown.length >= 2
-        ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} target=${goalOn ? weightOut(s.profile.goalKg, units) : null} />`
+        ? html`<${LineChart} id="wchart" points=${wShown.map((w) => ({ label: fmtShort(w.date), value: weightOut(w.kg, units) }))} unit=${' ' + wUnit(units)} target=${goalOn ? weightOut(s.profile.goalKg, units) : null} avg=${trackOf(s.profile) === 'prep' ? wShown.map((w) => weightOut(avgEndingOn(weights, w.date), units)) : null} />`
         : html`<${Empty} action="Log my weight" onAction=${() => setSheet('weight')}>Log your weight a couple of times to see a trend.<br />Once a week, same time of day, works best.<//>`}</div>
+      ${trackOf(s.profile) === 'prep' && wShown.length > 0 && html`<div id="avg-legend" class="tiny mt8"><span style="display:inline-block;width:18px;border-top:3px solid var(--peach);vertical-align:middle"></span> 7-day average (days you skip are left out)</div>`}
       ${goalOn && html`<p id="goal-sentence" class="mt12" style="font-size:16px;line-height:1.45;margin-bottom:0">${goalSentence(s.profile.goalKg, weights, (kg) => `${weightOut(kg, units)} ${wUnit(units)}`)}</p>
         ${passedGoal(s.profile.goalKg, weights) && s.profile.goal && s.profile.goal !== 'maintain' && html`<button id="keep-steady" class="btn secondary block mt8" style="min-height:52px" onClick=${() => { store.update((st) => { st.profile.goal = 'maintain'; }); toast('Plan set to keep your weight steady'); }}>Keep my weight steady</button>`}
         <div class="tiny mt8"><span style="display:inline-block;width:18px;border-top:2px dashed var(--peach);vertical-align:middle"></span> Your goal: ${weightOut(s.profile.goalKg, units)} ${wUnit(units)}</div>`}`}
