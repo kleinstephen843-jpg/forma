@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 17:00 UTC (improver, Phase 50) — E4.8 Posing practice timer
+- E4.8 done (Prep only; other tracks unchanged): Home gets a "Posing practice" card: nine editable default poses (add/remove), her own hold, rest and rounds, a big-text timer sheet with a soft chime at each step and the screen kept awake; finished or stopped (10 s+) sessions are logged. New pure `js/posing.js`, `js/screens/posingui.js`; optional new top-level `posing` object (old data and backups unaffected). Timer uses `performance.now()` so test clocks do not freeze it.
+- Verified: `tests/e4_8.mjs` Chromium pass (defaults, cleaning, timeline, run, log, edit, Gentle sees nothing); WebKit pass; fast batch clean after size budgets were raised. Size budgets raised on purpose (shell 1115, JS 985, first visit 460 KB, 135 files). Full suite not run (one fix).
+- Owner items: none. Next run: E4.9.
+
 ## Run — 2026-12-29 15:35 UTC (improver, Phase 50) — E4.7 Weekly coach check-in
 - E4.7 done (Prep only; other tracks unchanged): Home gets a "Weekly check-in" card. One button opens a sheet with an optional note and (only if she has photos) an unticked "Include my latest progress photos" box; "Save as PDF" prints a clean page from a hidden frame, "Send as CSV" uses the share sheet (download fallback). Contents: weight 7-day average and change, macros hit by day type, sessions/sets/volume and PRs, cardio and steps, checklist adherence, workout notes. New pure `js/checkin.js`, `js/screens/checkinui.js`. Nothing is uploaded; photos never go in the CSV.
 - Verified: `tests/e4_7.mjs` Chromium + WebKit pass (contents, week edges, photos only when passed, CSV formula guard, HTML escaping, Gentle sees nothing); e4_6 WebKit pass; fast batch clean after size budget raised on purpose (shell 1100, JS 970, first visit 450 KB). Full suite not run (one fix).

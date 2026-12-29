@@ -33,6 +33,7 @@ function defaults() {
     steps: {},                // E4.5: 'YYYY-MM-DD' -> typed-in steps
     checklist: [],            // E4.6: her own { id, name, amount }
     checklog: {},             // E4.6: 'YYYY-MM-DD' -> [ticked ids]
+    posing: {},               // E4.8: { poses?, hold?, rest?, rounds?, log? }
     settings: {},             // premium: { token, active, status, plan, … } once unlocked
   };
 }
