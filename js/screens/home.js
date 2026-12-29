@@ -13,6 +13,7 @@ import { AskCard } from './askcard.js';
 import { StreakChip } from './streakui.js';
 import { LevelChip, LevelUp } from './levelui.js';
 import { ChallengeCard } from './challengeui.js';
+import { RecoveryCard } from './recoveryui.js';
 import { onDemandScreen } from '../ondemand.js';
 import { trialNote } from '../premiumuse.js';
 // The workout player is fetched when she taps Start (and quietly when idle), so the first screen does not download it.
@@ -84,6 +85,7 @@ export function Home() {
     <${LevelChip} s=${s} />
     <${LevelUp} s=${s} />
     <${ChallengeCard} s=${s} />
+    <${RecoveryCard} s=${s} today=${today} onLighter=${() => { const r = (step && !step.finished && !doneToday.length) ? routineForEdited(s, step, uid) : rawRoutine; if (r) startWorkout(r, { short: true, ...(step && !step.finished && r !== rawRoutine ? { planIdx: step.idx } : {}) }); }} />
     <${AdaptCard} />
     ${trialNote(premium(s), PRICES) && html`<${TrialNote} />`}
     ${s.settings.premiumTourPending && !s.settings.premiumTourSeen && isPremium(s) && html`<${PremiumTour} />`}

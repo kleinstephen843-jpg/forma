@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-29 09:00 UTC (improver, Phase 50) — E3.6 sleep and recovery, E3 done
+- E3.6 done: Lift and Lock In get an optional daily "Sleep and recovery" card on Home (hours slept, soreness 1-5, "Not today"), saved in a new optional `recovery` map (date -> sleep, sore; merges and backs up with the rest of the document, `unfold:v1` shape otherwise untouched). Two poor nights (under 6 h) or soreness 4-5 offers "Swap today for a lighter version?" (Yes starts the existing 10-minute short version; No changes nothing; never forced). 13-17s see "Sleep helps you grow and get stronger." Progress shows a 14-day sleep trend. Gentle sees nothing. New files js/recovery.js, js/screens/recoveryui.js; sw v400; first-visit size budget 405 -> 410 KB.
+- Verified: `tests/e3_6.mjs` Chromium + WebKit pass; preload and size pass; fast batch clean. Home card looked at at 375x812.
+- Teen walk (16-year-old Lift, covered by the E3 tests in both browsers, all pass): same-pose photo with reference outline (e3_1), then-vs-now compare (e3_2), a workout, share card has no photo option under 18 (e3_4), filming mode (e3_5), and the recovery card with the teen note (e3_6). Wrote "E3 DONE" in the Decisions log.
+- Owner items: none. Next run: E4.1.
+
 ## Run — 2026-12-29 07:45 UTC (improver, Phase 50) — E3.5 filming mode
 - E3.5 done: "Filming mode" link in the player (Lift only) opens a black and gold full screen: lift name, big "Set N of M" counter with reps and weight, "Set done" button, rest countdown, "Exit filming mode". The normal rest overlay is hidden while filming and returns on exit; logged sets kept. Screen-awake uses the existing keepAwake (wake lock). sw v399.
 - Verified: `tests/e3_5.mjs` Chromium + WebKit pass (Lift only, enter/exit, large counter, rest inside film mode, set kept). Fast suite passes. Raised the shell size budget 1040 -> 1050 KB in `tests/size.mjs` (filming code about 2 KB). Wake-lock check uses a mock added after load, so it only confirms the API is present; real-device screen-on is an owner check.

@@ -29,6 +29,7 @@ import { e1rmHistory, weeklyHardSets, SET_TARGET } from '../lifts.js';
 import { GROUPS, byId as exById } from '../data/exercises.js';
 import { LevelCard } from './levelui.js';
 import { ChallengeBadges } from './challengeui.js';
+import { RecoveryTrend } from './recoveryui.js';
 import { weekSummary, drawWeekCard, shareWeekCard } from '../weekcard.js';
 
 // Saved data is a new object after each change.
@@ -159,6 +160,7 @@ export function Progress({ params = {} }) {
 
     <${LevelCard} s=${s} />
     <${ChallengeBadges} s=${s} />
+    <${RecoveryTrend} s=${s} today=${ymd()} />
     ${trackOf(s.profile) === 'lift' && html`<${TrainingWeek} history=${s.history} />`}
 
     <!-- PRs -->
