@@ -87,7 +87,7 @@ export function Home() {
     <div class="topbar">
       <div>
         <div class="eyebrow">${fmtDate(today)}</div>
-        <h1>${s.settings.starterDefaults && s.profile.name === 'Friend' ? greeting() : html`${greeting()},<br />${s.profile.name}`}</h1>
+        <h1 class="greet">${s.settings.starterDefaults && s.profile.name === 'Friend' ? greeting() : html`${greeting()},<br /><span class="greet-name">${s.profile.name}</span>`}</h1>
       </div>
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
