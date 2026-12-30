@@ -36,7 +36,7 @@ export function RecoveryTrend({ s, today }) {
   const t = trend(s, today, 14);
   const sl = t.filter((x) => x.sleep);
   const avg = sl.length ? Math.round(sl.reduce((a, x) => a + x.sleep, 0) / sl.length * 10) / 10 : null;
-  return html`<div class="card" id="recovery-trend"><div class="row between u-wrap"><b class="u-nw">Sleep and recovery</b><span class="small">Last 14 days</span></div>
+  return html`<div class="card" id="recovery-trend"><div class="row between u-wrap"><b>Sleep and recovery</b><span class="small">Last 14 days</span></div>
     ${t.length === 0 ? html`<div class="small mt8">Log how you slept from Home and a trend shows here. Entirely optional.</div>` : html`
       <div class="small mt8" id="recovery-avg">${avg ? `Average sleep ${avg} h` : 'No sleep logged yet'}</div>
       <div class="row mt8" style="align-items:flex-end;gap:4px;height:56px" role="img" aria-label=${'Sleep over the last ' + t.length + ' logged days'}>${t.map((x) => html`<div title=${x.date} style=${`flex:1;min-width:4px;border-radius:3px;background:var(--gold);height:${Math.max(8, Math.round(((x.sleep || 0) / 10) * 56))}px;opacity:${x.sleep ? 1 : .2}`}></div>`)}</div>

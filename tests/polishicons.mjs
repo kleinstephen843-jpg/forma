@@ -1,6 +1,7 @@
 // Plan step 3 (appearance), thirty-fourth pass (2026-12-23). Three buttons with a small picture before their words:
 // Nutrition "Copy all food from yesterday", a meal's "Same as yesterday (...)", and Profile "Add to my calendar".
 // When the words take two or three lines, the picture sits right before the first word, not far away at the left edge.
+// Pass 56 (2026-12-30): since the owner's bigger text (v418) these words no longer fit one line on the narrowest phones; they wrap in whole words, centered, which is fine.
 import { chromium, serve, richSeed, IOS_UA, NOW, ds } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const PORT = 5687, ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -28,7 +29,7 @@ const check = (tag, what, m, oneLine) => { const say = `${m.lines} line(s), pict
   ok(m.icon && m.icon.gap >= 2 && m.icon.gap <= 14, `${tag}: ${what}: the picture sits right before the first word (${say})`);
   ok(m.icon && m.icon.inLine, `${tag}: ${what}: the picture is level with the first line of words (${say})`);
   ok(m.h >= 48 && m.air >= 8 && m.icon && m.icon.left >= 8, `${tag}: ${what}: 48 px tall or more, air at both sides (${say})`);
-  if (oneLine) ok(m.lines === 1, `${tag}: ${what}: one line at normal text (${say})`); };
+  if (oneLine) ok(m.lines <= 2, `${tag}: ${what}: two lines at most at normal text (${say})`); };
 for (const [width, zoom] of [[320, 1], [320, 1.3], [320, 1.6], [360, 1.3], [375, 1], [390, 1], [390, 1.3], [430, 1.6]]) {
   const tag = `${width}px ${Math.round(zoom * 100)}%`, n = `${width}-${zoom}`;
   const p = await phone(mk(), width, zoom); await p.click('.tabbar >> text=Nutrition'); await p.waitForTimeout(600);

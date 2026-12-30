@@ -1,6 +1,7 @@
 // Plan step 3 (appearance), pass 52 (2026-12-29). Levels and points (E2.4) and the weekly challenge (E2.5), on small phones and at large text.
 // (1) Home chip: "155 pts" stays in one piece. (2) "95 points to Locked In.": the two words of a level name stay together (chip note and Progress card).
 // (3) Progress, "Weekly challenge": the heading is never split inside a word ("Weekl/y challen/ge" at 320 px with large text); the week's goal drops under it.
+// Pass 56 (2026-12-30): the test person is on Lock In (Lift got its own level names in E7.3); the card headings may take two whole-word lines at 320 px with the largest text.
 // (4) Level up: the longest level name ("Unstoppable") is on one line, inside the screen. (5) Profile: the "Show levels and points" tick box is 22 px, like the others.
 import { chromium, serve, openApp, richSeed, data, NOW, ds } from './lib/seed.mjs';
 import { weekStartOf } from '../js/challenge.js';
@@ -14,7 +15,7 @@ const zoomTo = (p, z) => (z === 1 ? null : p.evaluate((z) => { document.document
 const ws = weekStartOf(NOW);
 for (const [width, zoom, dark] of [[320, 1], [320, 1.3], [320, 1.6], [320, 1.6, true], [375, 1], [390, 1.3], [430, 1.6]]) {
   const tag = `${width}px ${Math.round(zoom * 100)}%${dark ? ' dark' : ''}`;
-  const mk = (extra = 0) => { const s = richSeed(NOW); s.settings.badgesSeen = ['x']; s.profile.track = 'lift'; s.settings.levelSeen = 5; s.settings.challenge = { week: ws, id: 'beatlift', target: 1 };
+  const mk = (extra = 0) => { const s = richSeed(NOW); s.settings.badgesSeen = ['x']; s.profile.track = 'lockin'; s.settings.levelSeen = 5; s.settings.challenge = { week: ws, id: 'beatlift', target: 1 };
     for (let i = 0; i < extra; i++) s.history.unshift({ id: 'X' + i, name: 'Walk', date: ds(40 + i), startedAt: NOW.getTime() - (40 + i) * 864e5, endedAt: NOW.getTime() - (40 + i) * 864e5 + 6e5, durationSec: 600, totalSets: 0, volume: 0, prs: [], exercises: [] }); return s; };
   // (1) (2) Home
   let p = await openApp(b, PORT, mk(), { errs, width, scale: 1, dark: !!dark }); await zoomTo(p, zoom); await p.locator('#level-chip').click(); await p.locator('#level-more').waitFor(); await p.waitForTimeout(300);
@@ -28,12 +29,18 @@ for (const [width, zoom, dark] of [[320, 1], [320, 1.3], [320, 1.6], [320, 1.6, 
   // (2) (3) Progress
   p = await openApp(b, PORT, mk(), { errs, width, scale: 1, dark: !!dark, path: '/#progress' }); await zoomTo(p, zoom); await p.locator('#challenge-progress').waitFor(); await p.waitForTimeout(300);
   const g = await p.evaluate((TEXT) => { const text = eval(TEXT), card = document.querySelector('#challenge-progress'), c = card.getBoundingClientRect(), hd = card.querySelector('b'), goal = hd.nextElementSibling, hr = hd.getBoundingClientRect(), gr = goal.getBoundingClientRect();
-    return { hd: text(hd), goal: text(goal), gt: goal.textContent, in: hr.left >= c.left && hr.right <= c.right && gr.left >= c.left && gr.right <= c.right, over: hr.right > gr.left + 0.5 && hr.bottom > gr.top + 0.5 && gr.bottom > hr.top + 0.5,
-      lvl: document.querySelector('#level-card').textContent, lv: text(document.querySelector('#level-card')), side: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 }; }, TEXT);
-  ok(g.hd.lines === 1 && g.hd.whole, `${tag}: "Weekly challenge" on Progress is on one line (${g.hd.lines})`);
+    return { hd: text(hd), goal: text(goal), gt: goal.textContent, pad: hr.right <= c.right - 12, in: hr.left >= c.left && hr.right <= c.right && gr.left >= c.left && gr.right <= c.right, over: hr.right > gr.left + 0.5 && hr.bottom > gr.top + 0.5 && gr.bottom > hr.top + 0.5,
+      lvl: document.querySelector('#level-card').textContent, rec: (() => { const t = document.querySelector('#recovery-trend b'); if (!t) return null; const q = t.getBoundingClientRect(), cc = t.closest('.card').getBoundingClientRect(); return { ...text(t), pad: q.right <= cc.right - 12 }; })(), lv: text(document.querySelector('#level-card')), side: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 }; }, TEXT);
+  ok(g.hd.lines <= (width === 320 && zoom > 1.3 ? 2 : 1) && g.hd.whole && g.hd.inside && g.pad, `${tag}: "Weekly challenge" on Progress has whole words inside the card's padding, one line unless the phone is small and the text largest (${g.hd.lines})`);
   ok(g.gt === 'Beat one lift from last week' && g.goal.whole && g.in && !g.over, `${tag}: the week's goal has whole words, inside the card, not over the heading`);
   ok(/points to Locked\u00a0In\./.test(g.lvl) && g.lv.whole && g.lv.inside, `${tag}: the level card keeps "Locked In" together and every word whole`);
   ok(g.side, `${tag}: Progress has no sideways scroll`);
+  ok(/Levels: Starter, Regular, Committed, Locked\u00a0In, Unstoppable, Legend\./.test(g.lvl), `${tag}: the list of levels keeps "Locked In" together`);
+  ok(g.rec && g.rec.whole && g.rec.inside && g.rec.pad, `${tag}: "Sleep and recovery" on Progress has whole words inside its card (${JSON.stringify(g.rec)})`);
+  { const s2 = mk(); s2.profile.track = 'lift'; const q = await openApp(b, PORT, s2, { errs, width, scale: 1, dark: !!dark, path: '/#progress' }); await zoomTo(q, zoom); await q.locator('#level-card').waitFor(); await q.waitForTimeout(300);
+    const l = await q.evaluate((TEXT) => { const c = document.querySelector('#level-card'); return { t: c.textContent, ...eval(TEXT)(c), side: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 }; }, TEXT);
+    ok(/points to Heavy\./.test(l.t) && /Levels: Novice, Trained, Dedicated, Heavy, Elite, Legend\./.test(l.t) && !/Locked|Starter/.test(l.t) && l.whole && l.inside && l.side, `${tag}: on Lift the level card uses Lift's level names in its list too, every word whole (${JSON.stringify(l.t.slice(-70))})`);
+    await q.context().close(); }
   if (process.env.SHOTS) { await p.evaluate(() => document.querySelector('#level-card').scrollIntoView()); await p.screenshot({ path: `${process.env.SHOTS}/prog-${width}-${zoom}${dark ? 'd' : ''}.png` }); }
   await p.context().close();
   // (4) level up, longest name

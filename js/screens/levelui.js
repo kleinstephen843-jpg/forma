@@ -53,9 +53,9 @@ export function LevelCard({ s }) {
   const L = useLevel(s);
   if (!L) return null;
   const { p, lv } = L;
-  return html`<div class="card" id="level-card"><div class="row between"><b>Level: ${lv.name}</b><span class="small">${p.total} points</span></div>
+  return html`<div class="card" id="level-card"><div class="row between u-wrap"><b>Level: ${lv.name}</b><span class="small">${p.total} points</span></div>
     <div class="bar mt8" role="progressbar" aria-valuenow=${lv.pct} aria-valuemin="0" aria-valuemax="100" aria-label="Progress to next level" style="height:8px;background:var(--line);border-radius:4px;overflow:hidden"><div style=${`width:${lv.pct}%;height:100%;background:var(--gold)`}></div></div>
     <div class="small mt8">${lv.next ? `${lv.toNext} points to ${nb(lv.next)}.` : 'You are at the top level.'}</div>
-    <div class="tiny mt8">Workout ${POINTS.workout} · short workout ${POINTS.short} · food logged ${POINTS.food} · protein goal ${POINTS.protein} · personal best ${POINTS.pb}. Levels: ${LEVELS.map((l) => l.name).join(', ')}.</div>
+    <div class="tiny mt8">Workout ${POINTS.workout} · short workout ${POINTS.short} · food logged ${POINTS.food} · protein goal ${POINTS.protein} · personal best ${POINTS.pb}. Levels: ${LEVELS.map((l) => nb(levelName(l.name, trackOf(s.profile)))).join(', ')}.</div>
   </div>`;
 }

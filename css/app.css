@@ -618,7 +618,7 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
 .seg { flex-wrap: wrap; }
 .seg4 button { flex-basis: clamp(0px, (12rem + 100px - 100%) * 999, 50% - 2px); }
 .u-wrap { flex-wrap: wrap !important; }
-.u-wrap > .btn.grow { flex-basis: auto; }
+.u-wrap > .btn.grow { flex-basis: auto; } .u-wrap > b { overflow-wrap: normal; }
 .m4 > * { min-width: clamp(0px, (12.3rem + 142px - 100%) * 999, 50% - 4px); }
 .rb > :first-child { flex: 999 1 clamp(0px, (4rem + 233px - 100%) * 999, 100%); }
 .rb > :nth-child(2) { flex-grow: 1; }

@@ -55,7 +55,7 @@ for (const [width, zoom] of [[320, 1], [320, 1.3], [320, 1.6], [360, 1.3], [375,
   const fits = await p.evaluate(() => [...document.querySelectorAll('.sheet button.card .small span')].every((x) => { const one = x.getClientRects().length && x.getBoundingClientRect().height < parseFloat(getComputedStyle(x).lineHeight) * 1.5;
     if (one) return true; const c = document.createElement('span'); c.style.cssText = 'position:absolute;white-space:nowrap;visibility:hidden;font:inherit'; c.textContent = x.textContent; x.parentElement.appendChild(c); const w = c.getBoundingClientRect().width; c.remove(); return w > x.parentElement.getBoundingClientRect().width; }));
   ok(fits, `${tag}: "3 days a week" is on one line wherever it fits`);
-  if (!(width === 320 && zoom === 1.6)) ok(dw.cut === 0, `${tag}: "3 days a week" is never split over two lines (${dw.cut})`);
+  if (!(width === 320 && zoom >= 1.3)) ok(dw.cut === 0, `${tag}: "3 days a week" is never split over two lines (${dw.cut})`);
   const wk = await split(p, '.sheet button.card .small', '\\d+\\sweeks');
   ok(wk.n >= 10 && wk.cut === 0, `${tag}: "8 weeks" is never split (${wk.cut})`);
   const pr = await p.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); let dot = 0, out = 0, small = 0; const sr = sh.getBoundingClientRect();

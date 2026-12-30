@@ -31,7 +31,7 @@ export function ChallengeBadges({ s }) {
   const C = useChallenge(s);
   if (!C) return null;
   const n = badgeCount(s);
-  return html`<div class="card" id="challenge-progress"><div class="row between u-wrap"><b class="u-nw">Weekly challenge</b><span class="small">${C.title}</span></div>
+  return html`<div class="card" id="challenge-progress"><div class="row between u-wrap"><b>Weekly challenge</b><span class="small">${C.title}</span></div>
     <div class="small mt8">${C.won ? 'Done this week.' : `${C.pr.have} of ${C.pr.target} so far.`}</div>
     <div class="tiny mt8" id="challenge-badges">${n ? `Challenges won: ${n}` : 'Win one to earn your first badge. Missing a week costs nothing.'}</div></div>`;
 }

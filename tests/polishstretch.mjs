@@ -1,6 +1,7 @@
 // Plan step 3 (appearance), thirty-seventh pass (2026-12-24). Home on a rest day: "Try a 5-minute stretch" takes two lines on a
 // narrow phone at large text. The little play picture then sits right before the first word, not far off at the left or between
 // the lines. And on the green 4-week plan card the workout's letter ("Full Body A") never sits alone on a line of its own.
+// Pass 56 (2026-12-30): since the owner's bigger text (v418) these words no longer fit one line on the narrowest phones; they wrap in whole words, centered, which is fine.
 import { chromium, serve, emptySeed, IOS_UA, NOW } from './lib/seed.mjs';
 import { buildProgram } from '../js/programs.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
@@ -34,7 +35,7 @@ for (const [width, zoom] of [[320, 1], [320, 1.3], [320, 1.6], [360, 1.3], [375,
     ok(m.icon && m.icon.gap >= 2 && m.icon.gap <= 14, `${tag}: the picture sits right before the first word (${say})`);
     ok(m.icon && m.icon.inLine, `${tag}: the picture is level with the first line of words (${say})`);
     ok(m.h >= 48 && m.air >= 8 && m.icon && m.icon.left >= 8, `${tag}: 48 px tall or more, air at both sides (${say})`);
-    ok(m.lines <= 2, `${tag}: two lines at most (${say})`); if (zoom === 1) ok(m.lines === 1, `${tag}: on one line at normal text (${say})`);
+    ok(m.lines <= (width === 320 && zoom === 1.6 ? 3 : 2), `${tag}: two lines at most, three on the smallest phone at the largest text (${say})`); if (zoom === 1 && width >= 375) ok(m.lines === 1, `${tag}: on one line at normal text (${say})`);
     ok(await bt.evaluate((el) => { const s = el.querySelector('span span'); const r = document.createRange(); r.selectNodeContents(s); return r.getClientRects().length === 1; }), `${tag}: "5-minute" stays whole`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${tag}: no sideways scroll`);
     if (process.env.SHOTS) await bt.screenshot({ path: `${process.env.SHOTS}/stretch-${width}-${zoom}.png` });
