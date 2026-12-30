@@ -324,7 +324,7 @@ function MineTab({ onEdit, onBrowse }) {
       const days = daysFor(r.id);
       return html`<div class="card mt12">
         <div class="row top u-wrap">
-          <div class="grow u-b7"><h3>${r.name}</h3>
+          <div class="grow" style="flex-basis:min(100%,11rem)"><h3>${r.name}</h3>
             <div class="small">${r.exercises.length} exercises · about ${estMinutes(r)} min</div>
             ${r.note && html`<div class="tiny">${r.note}</div>`}</div>
           ${days.length > 0 && html`<span class="tag">${days.map((k) => DOW[k]).join(' ')}</span>`}

@@ -2,6 +2,30 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2026-12-30 05:33 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one): PLAN STEP 3, APPEARANCE, PASS 55. THE TWO OLDER LANE B CHECKS THAT WENT OUT OF DATE WITH THE BIGGER TEXT ARE SORTED OUT; THREE REAL SMALL FLAWS ON "MY WORKOUTS" FIXED (forma-v430)
+- **Which step:** step 3 of Nick's plan (appearance), in its "re-search what Lane A changed" form. `ROADMAP.md` and `QA.md` were read again: still no answer on what Lane B does next, and recipes are still on hold (201 meal ideas). New from Lane A since the last run (v424 to v429): "Your results" on Progress, the monthly recap, "Big moments", the "4 weeks ago vs now" card on Home, a look per track and a voice per track.
+- **Checks re-run first:** the standing fast check on a clean copy of main, finished before any app file was changed: **FAST PASS, zero console errors.**
+- **Sorted out, `tests/polish320.mjs` (16 failing points) and `tests/polishhome.mjs` (8):** each point was measured, and looked at in pictures before the fix (after the fix by measurement only; 320 px at 100% and 160% text, 375 px at 130%, 390 px, 430 px at 160%).
+  - **Real flaws, fixed (Workouts > My workouts, a saved workout's card; layout only, same words):**
+    - The "Duplicate" and "Delete" picture buttons were 40 px wide since the buttons were restyled. They are 48 px again (the house rule for anything tapped).
+    - At large text the four buttons sat 1 px out of line with each other (53 px and 52 px tall). They are now all the same height and level.
+    - "Easy strength" broke over two lines beside the days label ("Mon Wed Fri") at 375 px with 130% text. The name now gets a full line first and the days label drops under it when the two do not fit side by side. On a 390 px phone at normal text they still sit side by side.
+  - **Not flaws, the checks were out of date (checks updated, app untouched):**
+    - "Add measurements": the boxes do line up; the check still expected five boxes and there are eight since the new measurements (E3.3). It now checks every pair.
+    - Meal ideas at 390 px: the first meal starts a little lower (622 of 844 px) because of the bigger text and chips. Its name, numbers and foods still show whole on opening, which is the point of the check; the line moved from 72% to 76% of the screen.
+    - Home, gap under the green card: the gap is still 12 px. A day type line (empty unless Prep) now sits between the green card and "Today's nutrition", so the check measures to the nutrition card itself.
+- **How it was checked:** `tests/polish320.mjs` and `tests/polishhome.mjs` both pass again in Chromium (they failed on main before this run). Second fast run with both named: **FAST PASS, zero console errors.** `tests/size.mjs` passes (about 60 bytes added); `tests/priceguard.mjs` passes.
+- **WebKit (iPhone engine):** **WEBKIT ALL PASS** on `tests/polish320.mjs` and `tests/polishhome.mjs`.
+- **Stored data:** untouched. The service worker version is forma-v430.
+- **Files:** `css/app.css` (one line), `js/screens/workouts.js` (one attribute), `tests/polish320.mjs`, `tests/polishhome.mjs`, `sw.js`, this log.
+- **Open (found, not fixed this run):** every other Lane B appearance check (`tests/polish*.mjs`, 41 files) was run once on main as it stood at the start of this run. Most pass. These fail since the owner's bigger text and new look, and are next:
+  - Likely real flaws: `polishlevel` and `polishlift2` (Progress scrolls sideways at 320 px with 160% text; "Locked In" on the level card), `polishicons` ("Add to my calendar" and "Same as yesterday" take two lines at normal text), `polishinstead` and `polishstretch` (green card buttons take one line more than before), `polishplan`.
+  - Likely only the check's numbers (buttons are 58 px tall now, the checks expected a narrower range): `polishbtns` (21 points), `polishfridge` (11), `polishpairs` (1), `polishpairs3` (2).
+  - The other 31 pass.
+- **Not done:** the Prep sheets, the shareable workout card, filming mode, the sleep check-in, and Lane A's newest screens (results, monthly recap, big moments, 4 weeks ago vs now, the per-track looks) were not opened yet.
+- **Next run:** re-run the checks; work through the failing appearance checks above (real flaw: fix the app; out of date: fix the check), the sideways scroll on Progress first; then the new screens at 320 px and large text, light and dark.
+- **Needs a human:** Nick and the owner: the recipe question (stay at 201, or go on to about 250) and what Lane B does next are still open. Three small wording proposals still wait in `QA.md` under "Ideas for the owner".
+
 ## 2026-12-29 23:33 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one): PLAN STEP 3, APPEARANCE, PASS 54. THE PREP CARDS ON HOME WERE MEASURED AND LOOKED AT AT EVERY SIZE; FIVE SMALL LAYOUT FLAWS FIXED, ONE OF THEM ON HOME FOR EVERYONE (forma-v423)
 - **PUSH FAILED ONCE, THEN WORKED (THIS RUN, 2026-12-29 23:33 UTC).** The first push to `main` was refused by the cloud session's safety check. The tested commit was kept on the side branch `claude/project-thread-vms3vm`, and the second try, a few minutes later, went through: forma-v423 (commit 7f204ea) is on `main`. Nothing was lost.
 - **Which step:** step 3 of Nick's plan (appearance), in its "re-search what Lane A changed" form. `ROADMAP.md` and `QA.md` were read again: still no answer on what Lane B does next, and recipes are still on hold (201 meal ideas). New since the last run (v411 to v422), mostly from the owner's side: one font everywhere with bigger text and buttons, new colors (yellow, green and pink added, solid orange buttons), the "First 30 days" card, the weekly "how capable do you feel" check-in, the "Common questions" sheet, and a chosen video for all 152 exercises.

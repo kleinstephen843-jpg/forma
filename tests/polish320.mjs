@@ -63,12 +63,13 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   await shot('plan');
   await q.getByRole('button', { name: 'Close' }).first().tap().catch(() => {}); await q.waitForTimeout(400);
   await q.getByText('Meal ideas').first().tap(); await q.waitForTimeout(500);
+  // 2026-12-30: bigger type since v418, so the first meal starts a little lower (0.76 of the screen, was 0.72); it must still show whole.
   // Seventh pass (2026-12-14, owner's note): a short intro so a meal shows when Meal ideas opens; the allergy line stays in view above the search box.
   const mi = await q.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); const a = sh.querySelector('#ideas-allergy-note').getBoundingClientRect(); const c = sh.querySelector('#idea-list .card'); const cr = c.getBoundingClientRect();
     return { intro: sh.querySelector('p.small').textContent.trim(), aTop: a.top, aBot: a.bottom, sTop: sh.querySelector('#idea-search').getBoundingClientRect().top, cTop: cr.top, items: c.querySelector('.small.mt8').getBoundingClientRect().bottom, ih: innerHeight }; });
   ok(mi.intro === 'Simple meals with plenty of protein.', `${tag}: the Meal ideas intro is one short line`);
   ok(mi.aTop > 0 && mi.aBot <= mi.sTop && mi.aBot < mi.ih, `${tag}: the allergy line shows above the search box when Meal ideas opens`);
-  if (zoom === 1 && width >= 375) ok(mi.cTop < mi.ih * 0.72 && mi.items <= mi.ih, `${tag}: the first meal (name, numbers and foods) shows when Meal ideas opens (starts at ${Math.round(mi.cTop)} of ${mi.ih})`);
+  if (zoom === 1 && width >= 375) ok(mi.cTop < mi.ih * 0.76 && mi.items <= mi.ih, `${tag}: the first meal (name, numbers and foods) shows when Meal ideas opens (starts at ${Math.round(mi.cTop)} of ${mi.ih})`);
   await shot('ideas');
   await q.locator('#idea-search').fill('slow cooker teriyaki'); await q.waitForTimeout(300);
   await q.getByRole('button', { name: 'How to make Slow cooker teriyaki chicken with broccoli and rice' }).tap(); await q.waitForTimeout(500);
@@ -238,8 +239,8 @@ for (const [width, zoom, rows] of [[320, 1, 2], [320, 1.6, 2], [375, 1.3, 2], [3
   await n.getByRole('button', { name: 'Close' }).first().tap(); await n.waitForTimeout(400);
   await tab(n, 'Progress');
   await n.getByRole('button', { name: '+ Add' }).first().tap(); await n.waitForTimeout(500);
-  const ms = await n.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); const t = [...sh.querySelectorAll('.grid2 input')].map((x) => Math.round(x.getBoundingClientRect().top)); return { n: t.length, even: t[0] === t[1] && t[2] === t[3] }; });
-  ok(ms.n === 5 && ms.even, `${tag}: Add measurements: the boxes in each row line up`);
+  const ms = await n.evaluate(() => { const sh = [...document.querySelectorAll('.sheet')].pop(); const t = [...sh.querySelectorAll('.grid2 input')].map((x) => Math.round(x.getBoundingClientRect().top)); return { n: t.length, even: t.length % 2 === 0 && t.every((y, i) => y === t[i - i % 2]) }; });
+  ok(ms.n === 8 && ms.even, `${tag}: Add measurements: the boxes in each row line up`);
   if (process.env.SHOTS) await n.screenshot({ path: `${process.env.SHOTS}/measure-${width}-${zoom}.png` });
   await n.context().close();
 }

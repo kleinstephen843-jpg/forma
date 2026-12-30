@@ -1,5 +1,6 @@
 // Plan step 3 (appearance), twelfth pass (2026-12-15).
 // (1) Home: the green card at the top (4-week plan workout, Welcome back) keeps the usual 12 px gap to the card under it.
+// 2026-12-30: an (empty unless Prep) day type line now sits between the two, so the gap is measured to the nutrition card itself.
 // (2) A button whose words wrap onto two or three lines keeps a little room above and below them.
 import { chromium, serve, openApp, emptySeed, richSeed, NOW } from './lib/seed.mjs';
 import { buildProgram } from '../js/programs.js';
@@ -12,7 +13,7 @@ for (const [name, seed, now, title] of cases) for (const [width, zoom] of [[320,
   const p = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1, now });
   if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
   await p.waitForTimeout(300);
-  const g = await p.evaluate(() => { const h = document.querySelector('.hero-card'); const n = h && h.nextElementSibling; if (!n) return null; const a = h.getBoundingClientRect(), c = n.getBoundingClientRect();
+  const g = await p.evaluate(() => { const h = document.querySelector('.hero-card'); const n = h && document.querySelector('#home-nutrition'); if (!n) return null; const a = h.getBoundingClientRect(), c = n.getBoundingClientRect();
     return { t: h.querySelector('h2').textContent, next: n.id, gap: Math.round(c.top - a.bottom), in: a.left >= 0 && a.right <= innerWidth }; });
   ok(g && title.test(g.t) && g.in, `${tag}: the green card is on Home (${g && g.t})`);
   ok(g && g.next === 'home-nutrition' && g.gap >= 12 && g.gap <= 16, `${tag}: 12 px between the green card and Today's nutrition (${g && g.gap})`);
