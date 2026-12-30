@@ -72,3 +72,6 @@ First open of a new month (only if last month had a workout): Home card "Your No
 
 ## Big moments (E6.3)
 One full-screen moment per visit to Home, for: a personal best ("New personal best" / Gentle: "A little stronger"), a streak of 7, 30, 100 or 365 days, a finished plan ("Plan complete" / Gentle: "Your plan is complete"), a won challenge ("Challenge won" / Gentle: "Challenge done"), and a level-up. Button: "Keep going". Gentle: calm, no confetti. No confetti with Reduce motion; the sound follows the sound setting. Each moment also adds a line to "Big moments" on Progress.
+
+## 4 weeks ago vs now (E6.4)
+Once a month on Home, only when it is good or neutral news (never a scolding comparison; nothing shows when the number went down). Card "4 weeks ago vs now" then one line per track: Gentle "Workouts a week: 1 then, 2 now." (plus how capable you feel); Lock In "Active days: 6 then, 9 now."; Lift "Bench press: best set 60 kg then, 65 kg now."; Prep "7-day average weight: 80 kg then, 79.4 kg now." (plain numbers, no verdict). Button "Got it" hides it until next month.

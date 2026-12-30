@@ -1,5 +1,5 @@
 // Kindstart service worker: offline app shell + runtime cache for CDN libraries.
-const VERSION = 'forma-v426';
+const VERSION = 'forma-v427';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './privacy.html', './terms.html',
   './js/app.js', './js/theme.js', './js/source.js', './js/ondemand.js', './js/screens/askcard.js', './js/streak.js', './js/points.js', './js/screens/levelui.js', './js/friends.js', './js/screens/friendsui.js', './js/challenge.js', './js/screens/challengeui.js', './js/push.js', './js/events.js', './js/screens/streakui.js', './js/errors.js', './js/lib.js', './js/vendor/preact-htm.js', './js/nav.js', './js/store.js', './js/calc.js', './js/clean.js', './js/today.js', './js/ui.js', './js/charts.js',

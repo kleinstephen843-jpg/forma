@@ -4,6 +4,7 @@
 import { trackOf } from './track.js';
 import { startOfWeek, parseYmd, ymd, calDays, histDay, personalRecords, activeWeeksStreak, isMinor } from './calc.js';
 import { answers, FACES } from './capable.js';
+import { avgEndingOn } from './weightavg.js';
 
 export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const arr = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
@@ -89,3 +90,53 @@ export async function shareRecap(share) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-month.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   return 'downloaded';
 }
+
+// E6.4: "4 weeks ago vs now". Once a month, only good or neutral news. null means: show nothing.
+// "Now" is the 28 days ending today; "then" is the 28 days before that. Day strings only (no timestamps).
+const dayAdd = (ds, n) => ymd(new Date(parseYmd(ds).getTime() + n * 86400000 + 3600000 * 3));
+const MAIN_IDS = ['barbell-back-squat', 'bench-press', 'deadlift', 'overhead-press', 'barbell-row'];
+export function thenNowFor(state, today) {
+  const s = state || {}, track = trackOf(s.profile);
+  const nowFrom = dayAdd(today, -27), thenFrom = dayAdd(today, -55), thenTo = dayAdd(today, -28);
+  const hist = arr(s.history).filter((h) => { try { return !!histDay(h); } catch { return false; } });
+  const inR = (d, a, b) => d >= a && d <= b;
+  const sess = (a, b) => hist.filter((h) => inR(histDay(h), a, b));
+  const nowS = sess(nowFrom, today), thenS = sess(thenFrom, thenTo);
+  const perWeek = (n) => Math.round((n / 4) * 10) / 10;
+  const dayCount = (l) => new Set(l.map(histDay)).size;
+  const mk = (lines) => ({ key: today.slice(0, 7), title: '4 weeks ago vs now', lines });
+  if (track === 'gentle') {
+    if (!thenS.length || !nowS.length) return null;
+    const a = perWeek(thenS.length), b = perWeek(nowS.length);
+    if (b < a) return null; // never a scolding comparison
+    const lines = [b > a ? `Workouts a week: ${a} then, ${b} now.` : `Workouts a week: ${b}, and steady.`];
+    const cs = answers(s), t = cs.find((x) => inR(x.week, thenFrom, thenTo)), n = cs.slice().reverse().find((x) => inR(x.week, nowFrom, today));
+    if (t && n && n.v >= t.v) lines.push(n.v > t.v ? `How capable you feel: ${FACES[t.v - 1]} then, ${FACES[n.v - 1]} now.` : `How capable you feel: ${FACES[n.v - 1]}, steady.`);
+    return mk(lines);
+  }
+  if (track === 'lockin') {
+    const a = dayCount(thenS), b = dayCount(nowS);
+    if (!a || !b || b < a) return null;
+    return mk([b > a ? `Active days: ${a} then, ${b} now.` : `Active days: ${b} each month, and steady.`]);
+  }
+  if (track === 'lift') {
+    const top = (list, id) => { let m = 0; for (const h of list) for (const e of arr(h.exercises)) if (e.exId === id) for (const x of arr(e.sets)) if (x.done !== false && +x.weight > m) m = +x.weight; return m; };
+    const units = s.profile && s.profile.units;
+    for (const id of MAIN_IDS) {
+      const a = top(thenS, id), b = top(nowS, id);
+      if (a > 0 && b >= a) {
+        const nm = id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()), u = units === 'metric' ? 'kg' : 'lb', f = (kg) => Math.round(units === 'metric' ? kg : kg * 2.20462);
+        return mk([b > a ? `${nm}: best set ${f(a)} ${u} then, ${f(b)} ${u} now.` : `${nm}: best set ${f(b)} ${u}, held steady.`]);
+      }
+    }
+    return null;
+  }
+  if (track === 'prep') {
+    const a = avgEndingOn(s.weights, thenTo, 7), b = avgEndingOn(s.weights, today, 7);
+    if (a == null || b == null) return null;
+    const units = s.profile && s.profile.units, u = units === 'metric' ? 'kg' : 'lb', f = (kg) => (Math.round((units === 'metric' ? kg : kg * 2.20462) * 10) / 10);
+    return mk([`7-day average weight: ${f(a)} ${u} then, ${f(b)} ${u} now.`]); // plain numbers, no verdict
+  }
+  return null;
+}
+export const thenNowDue = (state, today) => !!thenNowFor(state, today) && !(state.settings && state.settings.thenNowSeen === today.slice(0, 7));

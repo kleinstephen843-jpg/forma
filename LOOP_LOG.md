@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 03:45 UTC (improver, Phase 50) — E6.4 "4 weeks ago vs now"; E6 DONE
+- Added `thenNowFor` / `thenNowDue` in `js/recap.js` and `ThenNowCard` (Home, once a month, "Got it" sets optional `settings.thenNowSeen`). Now = last 28 days, then = the 28 days before; shows nothing when the number went down or there is no "then" data. Gentle: workouts a week (+ capable); Lock In: active days; Lift: first main lift with a held or higher best set; Prep: 7-day average weight, plain numbers, no verdict. Strings in COPY.md.
+- Verified: `tests/e6_4.mjs` Chromium + WebKit pass (pure cases, damaged data, due-once-a-month, then one seeded month per track at 375x812: card shows, no sideways scroll, Got it hides it; looked at the Lift screenshot); e6_2, palette, preload, size pass. sw v427.
+- Found: `tests/homestack.mjs` "nutrition above the fold (2)" fails (857 px) with and without this change; logged in QA.md, Lane A open.
+- Owner items: none. Next: E7.1.
+
 ## Run — 2026-12-30 02:40 UTC (improver, Phase 50) — E6.3 Big moments
 - Added `js/moments.js` (pure: personal best, streak 7/30/100/365, finished plan, won challenge; first look records old data as seen so nothing floods; one moment per Home visit, extras only logged) and `js/screens/momentsui.js` (full-screen moment, "Big moments" history on Progress, level-ups also logged). Gentle: calm words, no confetti; Reduce motion: no confetti; sound follows the sound setting. StreakChip no longer throws confetti at 7/30/100/365 (the moment does). Strings in COPY.md. Size budgets raised on purpose.
 - Verified: `tests/e6_3.mjs` Chromium + WebKit pass; e2_4, e2_5, streakui, streakopen, preload, palette, size, e6_2 pass in Chromium; e2_4, streakui in WebKit. sw v426.

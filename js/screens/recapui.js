@@ -2,7 +2,7 @@
 import { html, useState } from '../lib.js';
 import { Sheet } from '../ui.js';
 import { store } from '../store.js';
-import { recapFor, recapDue, shareRecap } from '../recap.js';
+import { recapFor, recapDue, shareRecap, thenNowFor, thenNowDue } from '../recap.js';
 
 function RecapSheet({ r, onClose }) {
   const [note, setNote] = useState('');
@@ -37,4 +37,13 @@ export function RecapRow({ s, today }) {
   return html`<div class="card mt8" id="recap-row"><div class="row between"><b>${r.label} recap</b>
     <button class="btn ghost" id="recap-reopen" style="min-height:44px" onClick=${() => setOpen(true)}>Open</button></div>
     ${open && html`<${RecapSheet} r=${r} onClose=${() => setOpen(false)} />`}</div>`;
+}
+
+/** E6.4: once a month, "4 weeks ago vs now". Only shows good or neutral news; one tap hides it for the month. */
+export function ThenNowCard({ s, today }) {
+  if (!thenNowDue(s, today) || recapDue(s, today)) return null;
+  const r = thenNowFor(s, today);
+  return html`<div class="card tint mt16" id="thennow-card"><div class="eyebrow">${r.title}</div>
+    ${r.lines.map((l) => html`<div class="mt8">${l}</div>`)}
+    <button class="link mt8" id="thennow-dismiss" style="min-height:44px" onClick=${() => store.update((d) => { d.settings = d.settings || {}; d.settings.thenNowSeen = r.key; })}>Got it</button></div>`;
 }
