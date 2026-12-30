@@ -3,6 +3,7 @@
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
 ## 2026-12-30 17:33 UTC start - Run summary (3-a-day run, the 12:30 PM Eastern one): PLAN STEP 3, APPEARANCE, PASS 56. PROGRESS NO LONGER SCROLLS SIDEWAYS ON A SMALL PHONE AT THE LARGEST TEXT; THE LEVEL CARD TIDIED; SIX OF THE TEN FAILING APPEARANCE CHECKS PASS AGAIN (forma-v437)
+- **PUSH FAILED ONCE, THEN WORKED (THIS RUN, 2026-12-30 17:33 UTC).** The first push to `main` was refused by the cloud session's safety check. The tested commit was kept on the side branch `claude/project-thread-hv1dnx`, and the second try, a few minutes later, went through: forma-v437 (commit b8e2006) is on `main`. Nothing was lost.
 - **Which step:** step 3 of Nick's plan (appearance), in its "re-search what Lane A changed" form. `ROADMAP.md` and `QA.md` were read again: still no answer on what Lane B does next, and recipes are still on hold (201 meal ideas). New from Lane A since the last run (v431 to v436): the iPhone and Android groundwork (switched off), the tester kit and tester mode, names per track for programs, badges and levels.
 - **Checks re-run first:** the standing fast check on a clean copy of main, finished before any app file was changed: **FAST PASS, zero console errors.**
 - **Real flaws, fixed (layout only, same words; looked at in pictures at 320 px with 100% and 160% text and 390 px with 130%, as a Lock In and a Lift person):**
