@@ -3,6 +3,7 @@
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
 ## 2026-12-30 05:33 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one): PLAN STEP 3, APPEARANCE, PASS 55. THE TWO OLDER LANE B CHECKS THAT WENT OUT OF DATE WITH THE BIGGER TEXT ARE SORTED OUT; THREE REAL SMALL FLAWS ON "MY WORKOUTS" FIXED (forma-v430)
+- **PUSH FAILED ONCE, THEN WORKED (THIS RUN, 2026-12-30 05:33 UTC).** The first push to `main` was refused by the cloud session's safety check. The tested commit was kept on the side branch `claude/project-thread-f4o2ct`, and the second try, a few minutes later, went through: forma-v430 (commit 930b6c2) is on `main`. Nothing was lost.
 - **Which step:** step 3 of Nick's plan (appearance), in its "re-search what Lane A changed" form. `ROADMAP.md` and `QA.md` were read again: still no answer on what Lane B does next, and recipes are still on hold (201 meal ideas). New from Lane A since the last run (v424 to v429): "Your results" on Progress, the monthly recap, "Big moments", the "4 weeks ago vs now" card on Home, a look per track and a voice per track.
 - **Checks re-run first:** the standing fast check on a clean copy of main, finished before any app file was changed: **FAST PASS, zero console errors.**
 - **Sorted out, `tests/polish320.mjs` (16 failing points) and `tests/polishhome.mjs` (8):** each point was measured, and looked at in pictures before the fix (after the fix by measurement only; 320 px at 100% and 160% text, 375 px at 130%, 390 px, 430 px at 160%).
