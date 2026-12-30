@@ -38,7 +38,8 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-29 (E3.5): shell 1040 -> 1050 KB. Filming mode in the player (about 2 KB).
 // 2026-12-29 (E4.8): shell 1100 -> 1115, JS 970 -> 985, first visit 450 -> 460 KB, files 130 -> 135. Posing timer (js/posing.js, posingui.js).
 // 2026-12-29 (E5.4): files 135 -> 137 (js/capable.js, capableui.js).
-ok(total <= 1130 * 1024, 'whole shell (without recipe text) under 1130 KB');
+// 2026-12-30 (E6.1): files 137 -> 138, shell 1130 -> 1145, JS 1000 -> 1015 KB (js/results.js, Your results on Progress).
+ok(total <= 1145 * 1024, 'whole shell (without recipe text) under 1145 KB');
 // 2026-12-29 (E3.2): shell 1030 -> 1040 KB. Then-vs-now photo compare (about 4 KB).
 // 2026-12-29 (E3.3): JS 910 -> 930 KB. Measurements module and sheet (about 3 KB).
 // 2026-12-14 (KK13): shell 880 -> 886, JS 765 -> 770, first visit 300 -> 304 KB. Join-day helper, plan-name helper, hidden weight column (about 3 KB of text).
@@ -50,7 +51,7 @@ ok(total <= 1130 * 1024, 'whole shell (without recipe text) under 1130 KB');
 // 2026-12-08: 745 -> 750 KB (the shell sat on the line; WK3 focus fix + persona walks).
 // 2026-12-09: 750 -> 755 KB (hide-numbers now covers Profile, Meal ideas, planner, recipe and scan, KK5a).
 // 2026-12-09 (persona 58): 755 -> 760 KB (time away from a workout is set aside; the late rest chime is skipped).
-ok(js <= 1000 * 1024, 'JavaScript in the shell (without recipe text) under 1000 KB');
+ok(js <= 1015 * 1024, 'JavaScript in the shell (without recipe text) under 1015 KB');
 // 2026-12-09 (persona 71-77): JS 760 -> 765 KB. Plan workout reuse, typed-servings note, old-workout note.
 // N2 (2026-12-06): the shell is the offline copy, saved quietly after the first screen. What a first visit really waits for is the modulepreload list in index.html; Premium, Apple Health and the two sheets now load only when needed.
 const pre = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
@@ -74,5 +75,5 @@ ok(recipes <= 750 * 1024, 'recipe text under 750 KB (loads on demand since R12; 
 ok(sizes.every(([, s]) => s <= 150 * 1024), 'no single shell file over 150 KB');
 // 2026-12-08 (owner): 100 to 110 so new recipe files have room; the 150 KB per-file cap above stays.
 // 2026-12-28: 110 to 120 for the E-phase modules. 2026-12-29 (E4.1): 120 to 130 for the Prep track modules.
-ok(shell.length <= 137, 'no more than 137 files in the shell');
+ok(shell.length <= 138, 'no more than 138 files in the shell');
 console.log(bad ? 'FAILED' : 'size ok'); process.exit(bad ? 1 : 0);

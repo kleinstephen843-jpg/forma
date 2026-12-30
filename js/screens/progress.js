@@ -17,6 +17,7 @@ import { goalSentence, validGoalKg, passedGoal } from '../goalweight.js';
 const rangeOptions = () => { let short = false; try { short = parseFloat(getComputedStyle(document.documentElement).fontSize) * 20 > innerWidth; } catch {}
   return [{ id: '30', label: short ? '1M' : '1 month' }, { id: '90', label: short ? '3M' : '3 months' }, { id: '365', label: short ? '1Y' : '1 year' }, { id: 'all', label: 'All' }]; };
 import { CapableTrend } from './capableui.js';
+import { resultsFor } from '../results.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { queuePhotoDelete } from '../photosync.js';
 import { account } from '../account.js';
@@ -96,6 +97,8 @@ export function Progress({ params = {} }) {
   return html`<div class="screen">
     <div class="topbar"><div><div class="eyebrow">Progress</div><h1>Your progress</h1></div>
       <span class="tag gray" style="margin-top:8px"><${Icon} name="lock" size=${13} /> Private</span></div>
+
+    <${YourResults} s=${s} />
 
     <div class="grid3 f3">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>
@@ -496,5 +499,16 @@ function TrainingWeek({ history }) {
         <div style="height:8px;background:var(--line);border-radius:4px;position:relative;overflow:hidden" role="img" aria-label=${`${r.name}: ${r.sets} hard sets, ${word[r.status]}`}>
           <div style=${`height:100%;width:${Math.min(100, Math.round(r.sets / (SET_TARGET.high * 1.25) * 100))}%;background:${r.status === 'on' ? 'var(--gold)' : r.status === 'over' ? 'var(--peach)' : 'var(--muted)'}`}></div></div></div>`)}
     </div>
+  </div>`;
+}
+
+/** E6.1: "Your results", tuned to the track. Each card hides until there is data. */
+function YourResults({ s }) {
+  const r = resultsFor(s, ymd(), s.profile.units);
+  return html`<div id="your-results" data-track=${r.track}>
+    <div class="section-title"><h2>Your results</h2></div>
+    ${r.cards.length === 0 ? html`<div class="card" id="results-hint"><p class="small u-ink2" style="margin:0">${r.hint}</p></div>` : r.cards.map((c) => html`<div class="card mt8" data-result=${c.id}>
+      <div class="row between"><b>${c.title}</b>${c.big && html`<span class="n" style="font-weight:700;font-size:1.4em">${c.big}</span>`}</div>
+      ${c.lines.map((l) => html`<div class="small mt8">${l}</div>`)}</div>`)}
   </div>`;
 }

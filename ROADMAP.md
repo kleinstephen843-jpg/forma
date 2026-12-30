@@ -958,7 +958,7 @@ Why: Kindstart's audience (women 30–60) trusts friends more than ads; "my frie
 
 > **Owner wrote "START E6".** Do these **after E5.1–E5.4 are all checked**, in order, one or two per run, each with tests (Chromium + WebKit). Every track gets a version tuned to it; on **Gentle** everything stays kind (no rankings, no "you missed", weight only if she chose a weight goal). Colours: black, grey, white, gold, orange only. All numbers come from what the person logged; nothing invented, no fake praise, no medical claims. Nothing leaves the phone unless they share it.
 
-- [ ] E6.1 **DO THIS FIRST (owner, 2026-12-27; after E5, in order E6.1 to E6.4).** **A "Your results" screen** (top of Progress), tuned per track:
+- [x] E6.1 (done 2026-12-30; `tests/e6_1.mjs`, Chromium + WebKit; sw v424) **DO THIS FIRST (owner, 2026-12-27; after E5, in order E6.1 to E6.4).** **A "Your results" screen** (top of Progress), tuned per track:
   - Gentle: workouts done, weeks in a row, the capable-check-in trend (E5.4), "you can now do X, up from Y" for a move she has repeated (reps or weight), measurements if she tracks them
   - Lock In: streak and best streak, level and points (E2.4), challenges won, best week
   - Lift: strength chart per main lift (best set and estimated 1RM, E1.7), total volume per week, PR list, then-vs-now photo (E3.2) if she has one

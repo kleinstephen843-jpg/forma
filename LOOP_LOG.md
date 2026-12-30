@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 00:50 UTC (improver, Phase 50) — E6.1 Your results
+- Added `js/results.js` (pure) and a "Your results" block at the top of Progress. Gentle: workouts done and weeks in a row, capable trend, "You can now" (reps or weight, up from), measurements. Lock In: streak and best, level, challenges won, best week (points cards respect the hide-points setting). Lift: main lifts with best set and estimated 1RM, volume per week, PRs, a pointer when then-and-now photos exist. Prep: 7-day average weight vs last week, macros hit by day type, phase and days to show, cardio and steps. Each card hides until there is data; with none, "Keep going. This fills in after a few workouts." No scolding wording. Strings noted in COPY.md. No stored-data change.
+- Verified: `tests/e6_1.mjs` (seeded and empty data for all four tracks, damaged data, screen order, no sideways scroll) Chromium + WebKit pass; e5_4, progressday1, palette, progression pass; preload and size pass (size budgets raised on purpose: files 138, shell 1145, JS 1015 KB). sw v424.
+- Not done: the Lift then-vs-now photo is a pointer, not the picture itself (the existing photo card below shows it). Next: E6.2.
+- Owner items: none.
+
 ## Run — 2026-12-29 23:45 UTC (improver, Phase 50) — E5.4 walks done; E5 DONE
 - Walked at 375x812 (`tests/e5_walk.mjs`, Chromium + WebKit, screenshots looked at): a new 44-year-old Gentle person days 1-7 (First 30 days card shows the right day each day, capable check-in offered and one tap answers it, exercise sheet has the chosen video behind a tap with nothing loaded first, Common questions link present, no "undefined" or console errors), and Mom's existing profile (no new cards on Home, all five tabs open clean, her data unchanged by opening the app). Nothing rough found.
 - E5.1 was already checked on the owner's side (152 videos). E5.4 checked; E5 DONE line written. Test-only change, no sw bump.

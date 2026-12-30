@@ -63,3 +63,6 @@ Free, offline sheet in `js/data/faq.js`, opened by "Common questions ›" in the
 
 ## Weekly check-in (E5.4)
 Gentle only, opt-in (new Gentle setups, or Profile → "Weekly "how capable do you feel""). Home card: "How capable do you feel this week?" with five drawn faces (Not very, A little, Getting there, Fairly, Very) and "Not this week". Progress: "How capable you feel" bars with one kind sentence. No reminders.
+
+## Your results (E6.1)
+Top of Progress, one card set per track, from what the person logged only. Gentle: Workouts done, How capable you feel, You can now ("X: 12 reps, up from 8"), Your measurements. Lock In: Streak, Level, Challenges won, Best week. Lift: Main lifts (best set and estimated 1-rep max), Volume per week, Personal bests, Then and now. Prep: 7-day average weight, Macros hit, Phase progress, Cardio and steps. A card hides until there is data; with none ready: "Keep going. This fills in after a few workouts." Never a scolding line.
