@@ -142,7 +142,7 @@ h3, .h3 { font-size: 1.1875rem; font-weight: 650; margin: 0; }
 .btn.block { width: 100%; }
 .grid2 > .btn { padding: 6px 10px; white-space: normal; line-height: 1.2; min-width: 0; font-size: 1.0625rem; }
 .grid2.scanbtns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
-.grid2.bw { display: flex; flex-wrap: wrap; } .bw > .btn { flex: 1 1 0; white-space: nowrap; min-width: auto; }
+.grid2.bw { display: flex; flex-wrap: wrap; } .bw > .btn { flex: 1 1 calc(50% - 6px); white-space: nowrap; min-width: max-content; }
 .btn.secondary { background: var(--sage-soft); color: var(--sage-d); }
 .btn.ghost { background: transparent; color: var(--sage-d); }
 .btn.white { background: #FFFFFF; color: var(--sage-d); }

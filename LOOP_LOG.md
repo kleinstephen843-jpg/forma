@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~20:30 UTC (improver, quiet mode) — LL3 fix: polishbtns, polishpairs
+- `polishbtns`: Workouts "New workout" / "Suggest one" wrapped to two lines at 375/390 px; the two buttons now keep their words on one line. Test cap raised to 60 px (buttons are 58 px by design since v418). `polishpairs`: two-button rows (`.bw`) now wrap to stacked full-width buttons when both do not fit at equal width (they were unequal side by side at 320 px); test uses the last "Not now" (a recap card also has one) and expects side by side only from 375 px. polishicons, polishinstead, polishstretch already pass (fixed by Lane B's polish pass). sw v439.
+- Verified: all five polish tests in Chromium (run-fast FAST PASS) and polishbtns, polishpairs, polishicons in WebKit (installed WebKit first; all pass).
+- Still open: freescansui, lb9, lb9sheets (timeouts under load). Owner items: none.
+
 ## Run — 2026-12-30 ~19:30 UTC (improver, quiet mode) — LL3 fix: persona54, e5_1 (tests only)
 - Both failures were stale tests, not app bugs. `persona54`: the "no permission prompt" source scan now allows `js/push.js` (it asks only from a button tap). `e5_1`: a video was added to the first Legs move, so the test clears VIDEOS before checking the search-link fallback. No app change, sw unchanged.
 - Verified: both in Chromium (run-fast / direct node, pass) and WebKit (installed WebKit first; all pass). QA.md rows updated. Still open: polishbtns, polishicons, polishinstead, polishstretch, polishpairs, freescansui, lb9, lb9sheets.

@@ -316,8 +316,8 @@ function MineTab({ onEdit, onBrowse }) {
 
   return html`<div>
     <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))">
-      <button class="btn" onClick=${newWorkout}><${Icon} name="plus" size=${18} /> New workout</button>
-      <button class="btn secondary" onClick=${suggest}><${Icon} name="sparkle" size=${18} /> Suggest one</button>
+      <button class="btn" style="white-space:nowrap" onClick=${newWorkout}><${Icon} name="plus" size=${18} /> New workout</button>
+      <button class="btn secondary" style="white-space:nowrap" onClick=${suggest}><${Icon} name="sparkle" size=${18} /> Suggest one</button>
     </div>
     ${!s.routines.length && html`<${Empty} card emoji="🏋️‍♀️" action="Suggest one for me" onAction=${suggest}>No saved workouts yet. Make your own, or let us suggest a gentle start.<//>`}
     ${s.routines.map((r) => {

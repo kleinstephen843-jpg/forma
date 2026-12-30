@@ -31,11 +31,11 @@ for (const [width, zoom] of [[320, 1], [320, 1.3], [320, 1.6], [360, 1.3], [375,
   const p = await openApp(b, PORT, structuredClone(seed), { errs, width, scale: 1 });
   if (zoom !== 1) await p.evaluate((z) => { document.documentElement.style.fontSize = (17 * z) + 'px'; }, zoom);
   await p.waitForTimeout(300);
-  check(tag, 'Home plan card', await pair(p, 'Make my plan', 'Not now'), zoom === 1);
+  check(tag, 'Home plan card', await pair(p, 'Make my plan', 'Not now'), zoom === 1 && width >= 375);
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tag}: Home: no sideways scroll`);
   await p.getByRole('button', { name: /^Progress/ }).last().tap(); await p.waitForTimeout(900);
   await p.getByRole('button', { name: '+ Add' }).last().tap(); await p.waitForTimeout(500);
-  check(tag, 'Progress photo', await pair(p, 'Camera', 'Photos'), zoom === 1);
+  check(tag, 'Progress photo', await pair(p, 'Camera', 'Photos'), zoom === 1 && width >= 375);
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tag}: Progress photo: no sideways scroll`);
   if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/pairs-photo-${width}-${Math.round(zoom * 100)}.png` });
   await p.context().close();
@@ -43,7 +43,7 @@ for (const [width, zoom] of [[320, 1], [320, 1.3], [320, 1.6], [360, 1.3], [375,
 // the buttons still work
 { const p = await openApp(b, PORT, structuredClone(seed), { errs, width: 320, scale: 1 });
   await p.evaluate(() => { document.documentElement.style.fontSize = '27.2px'; });
-  await p.getByRole('button', { name: 'Not now' }).tap(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'Not now' }).last().tap(); await p.waitForTimeout(300);
   ok(await p.getByRole('button', { name: 'Make my plan' }).count() === 0, '"Not now" still hides the plan card');
   await p.context().close(); }
 ok(errs.length === 0, 'no console errors: ' + errs.slice(0, 3).join(' | '));

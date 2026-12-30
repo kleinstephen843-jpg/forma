@@ -31,7 +31,7 @@ for (const [width, zoom] of [[320, 1], [320, 1.6], [375, 1], [375, 1.3], [390, 1
     if (seg) { await p.locator('.screen .seg button', { hasText: seg }).first().tap(); await p.waitForTimeout(500); }
     const g = await btns(p, names); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/btns-${seg ? 'mine' : 'body'}-${width}-${zoom}.png` });
     ok(g[0] && g[1], `${tag}: "${names[0]}" and "${names[1]}" are on Workouts`); if (!g[0] || !g[1]) continue;
-    for (const x of g) ok(x.lines === 1 && x.h >= 48 && x.h <= Math.max(56, 2.6 * 17 * zoom) && x.in, `${tag}: "${x.t}" keeps its words on one line, 48 px or taller, on the screen (${x.lines} lines, ${x.h} tall)`);
+    for (const x of g) ok(x.lines === 1 && x.h >= 48 && x.h <= Math.max(60, 2.6 * 17 * zoom) && x.in, `${tag}: "${x.t}" keeps its words on one line, 48 px or taller, on the screen (${x.lines} lines, ${x.h} tall)`);
     const side = Math.abs(g[0].top - g[1].top) < 4; const stacked = g[1].top >= g[0].top + g[0].h;
     ok(side || stacked, `${tag}: "${names[0]}" and "${names[1]}" sit side by side or one under the other`);
     if (side) ok(Math.abs(g[0].w - g[1].w) <= 2 && g[1].left >= g[0].right + 8, `${tag}: side by side they are the same width with a gap (${g[0].w}, ${g[1].w})`);
