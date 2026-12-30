@@ -2228,3 +2228,8 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - E8.5 done: `android` block in `ios/capacitor.config.json`, `@capacitor/android` + `sync:android` in `ios/package.json`, new `launch/ANDROID.md` (12 numbered Play Store steps, Health Connect via the same plugin behind `HEALTH_OPEN`, worker-origin note). No app code changed, no sw bump, no worker change. E8 DONE.
 - Verified: `tests/e8_5.mjs` (pure data, Chromium = WebKit), e8_1 and run-fast pass. Full suite in slices NOT run this run (nothing in the app changed).
 - Remaining **[OWNER]** steps: everything in `launch/ANDROID.md` (Play account, Android Studio, real application ID, manifest permissions, signing key, listing); iPhone steps in `launch/JANUARY.md`; flags `HEALTH_OPEN`, `PUSH_OPEN`, `PURCHASES_OPEN` stay false; manual worker redeploys from E0.4, E2.3, E2.6. Next: E9.1.
+
+## Run — 2026-12-30 13:00 UTC (improver, Phase 50) — E9.1 tester kit
+- E9.1 done: `launch/TESTERS.md` (who to find per persona, short message, install by web link now / TestFlight later, two-week plan, parent note for under-18s, rules). No app code changed, no sw bump, no worker change.
+- Verified: `tests/e9_1.mjs` (pure data, Chromium = WebKit) and run-fast pass. Full suite not run (nothing in the app changed).
+- Owner items: find the testers, send the message, get a parent's OK for anyone under 18. Next: E9.2.
