@@ -2253,3 +2253,7 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 - E9.1 done: `launch/TESTERS.md` (who to find per persona, short message, install by web link now / TestFlight later, two-week plan, parent note for under-18s, rules). No app code changed, no sw bump, no worker change.
 - Verified: `tests/e9_1.mjs` (pure data, Chromium = WebKit) and run-fast pass. Full suite not run (nothing in the app changed).
 - Owner items: find the testers, send the message, get a parent's OK for anyone under 18. Next: E9.2.
+
+## Run — 2026-12-30 ~18:00 UTC (improver, quiet mode) — LL3 fix: persona36
+- Home greeting name was 3.63:1 in light with "Increase contrast"; now #B04408 in that mode only. The Profile 1.29 was a test bug (it took the hero card's faint glow as the background, not the dark card); test fixed. sw v436.
+- Verified: persona36 in Chromium (run-fast, smoke ok) and WebKit (installed deps). Other open Lane A rows in QA.md unchanged. Owner items: none.

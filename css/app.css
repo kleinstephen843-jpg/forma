@@ -606,6 +606,7 @@ button:not(:disabled):active, [role="button"]:active, a.card:active, .chip:activ
   :root { --line: #858585; --muted: var(--ink-2); --track: #EFC49F; }
   .card, .input, .chip, .option, .btn.secondary { border: 1.5px solid var(--line); }
   .hero-card .sub, .hero-card .small { color: #FFFFFF; }
+  html:not([data-theme="dark"]) .greet-name { color: #B04408; }
 }
 @media (prefers-contrast: more) {
   html[data-theme="dark"] { --line: #868686; --muted: var(--ink); --ink-2: var(--ink); --track: #555555; }
