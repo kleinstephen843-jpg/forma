@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 02:10 UTC (improver, Phase 50) — E6.2 Monthly recap
+- Added `js/recap.js` (pure: month maths from local day strings, recap cards, share rules) and `js/screens/recapui.js`: Home card on the first open of a new month (dismissible), swipeable story sheet, "Share a picture" (counts and a win line only; no weight, food or photos), re-openable from Progress. Optional `settings.recapSeen`. Strings in COPY.md.
+- Verified: `tests/e6_2.mjs` (Jan to Dec rollover, Feb 28/29, local-day vs UTC, empty and damaged data, share rules, screens) Chromium + WebKit pass; e6_1, e5_4, palette, preload pass; size budgets raised on purpose (files 140, shell 1155, JS 1025, first visit 480 KB). sw v425. WebKit was installed fresh into /tmp/pwb.
+- Not done: E6.3, E6.4 next. Owner items: none.
+
 ## Run — 2026-12-30 00:50 UTC (improver, Phase 50) — E6.1 Your results
 - Added `js/results.js` (pure) and a "Your results" block at the top of Progress. Gentle: workouts done and weeks in a row, capable trend, "You can now" (reps or weight, up from), measurements. Lock In: streak and best, level, challenges won, best week (points cards respect the hide-points setting). Lift: main lifts with best set and estimated 1RM, volume per week, PRs, a pointer when then-and-now photos exist. Prep: 7-day average weight vs last week, macros hit by day type, phase and days to show, cardio and steps. Each card hides until there is data; with none, "Keep going. This fills in after a few workouts." No scolding wording. Strings noted in COPY.md. No stored-data change.
 - Verified: `tests/e6_1.mjs` (seeded and empty data for all four tracks, damaged data, screen order, no sideways scroll) Chromium + WebKit pass; e5_4, progressday1, palette, progression pass; preload and size pass (size budgets raised on purpose: files 138, shell 1145, JS 1015 KB). sw v424.

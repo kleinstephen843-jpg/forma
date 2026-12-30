@@ -20,6 +20,7 @@ import { ChecklistCard } from './checklistui.js';
 import { PosingCard } from './posingui.js';
 import { First30Card } from './first30ui.js';
 import { CapableCard } from './capableui.js';
+import { RecapCard } from './recapui.js';
 import { CheckinCard } from './checkinui.js';
 import { targetsForDay, prepOn } from '../prep.js';
 import { weekVsLast } from '../weightavg.js';
@@ -102,6 +103,7 @@ export function Home() {
     <${PosingCard} s=${s} today=${today} />
     <${First30Card} s=${s} today=${today} />
     <${CapableCard} s=${s} today=${today} />
+    <${RecapCard} s=${s} today=${today} />
     <${CheckinCard} s=${s} today=${today} />
     <${RecoveryCard} s=${s} today=${today} onLighter=${() => { const r = (step && !step.finished && !doneToday.length) ? routineForEdited(s, step, uid) : rawRoutine; if (r) startWorkout(r, { short: true, ...(step && !step.finished && r !== rawRoutine ? { planIdx: step.idx } : {}) }); }} />
     <${AdaptCard} />

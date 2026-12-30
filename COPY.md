@@ -66,3 +66,6 @@ Gentle only, opt-in (new Gentle setups, or Profile → "Weekly "how capable do y
 
 ## Your results (E6.1)
 Top of Progress, one card set per track, from what the person logged only. Gentle: Workouts done, How capable you feel, You can now ("X: 12 reps, up from 8"), Your measurements. Lock In: Streak, Level, Challenges won, Best week. Lift: Main lifts (best set and estimated 1-rep max), Volume per week, Personal bests, Then and now. Prep: 7-day average weight, Macros hit, Phase progress, Cardio and steps. A card hides until there is data; with none ready: "Keep going. This fills in after a few workouts." Never a scolding line.
+
+## Monthly recap (E6.2)
+First open of a new month (only if last month had a workout): Home card "Your November in a few cards" with "Take a look" / "Not now". Swipeable cards: Your month (biggest win), Workouts, Weeks in a row, Getting stronger or How capable you felt, Into next month. Re-open from Progress ("November recap"). "Share a picture" shows only counts and a win line: no weight, food or photos, ever (and never photos for under-18s).
