@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~12:00 UTC (improver, Phase 50) — E8.3 sync and backup cover the new data
+- Checked the merge, store `shape()`, backup and account `syncable()` paths: they carry unknown fields as they are, so no code change was needed. New `tests/e8_3.mjs`: two-device merge in both orders and backup/restore for track, prep, challenge badges, moment log, measurements, photo pose tags, recovery, cardio, steps, checklist, checklog, posing, capable check-ins and streak freezes; old backup into new app; new backup keeps the old core shape; premium/claim/key still never leave. Theme stays local-only.
+- Verified: e8_3, merge, syncmerge, streaksync, smoke (fast batch) pass. Pure data test, no browser difference. Full suite not run this time.
+- Owner items: switch accounts on when ready.
+
 ## Run — 2026-12-30 ~09:30 UTC (improver, Phase 50) — E8.2 native reminders and Apple Health extras, off
 - New `js/native.js`: one local iPhone reminder at her chosen hour (Capacitor Local Notifications), planned for tomorrow if she already trained, re-planned on app open, after a workout and when the hour changes; permission asked only on the "Turn on reminders" tap (Profile, native only). `js/health.js`: read latest weight (tap only, adds to weights if that day is empty), save finished workouts (own switch, off by default). All behind `PUSH_OPEN` / `HEALTH_OPEN` (still false). Web unchanged. `launch/APP_STORE.md` and `ios/Info.plist.additions.txt` updated.
 - Verified: `tests/e8_2.mjs` (mocked plugins, also checks every touched module loads), health, e2_3ui in Chromium + WebKit; playersmall, ioswrap, smoke pass. Caught and fixed my own missing `;` in player.js before commit (smoke caught it). Size budgets raised a little (size.mjs). Full suite not run this time.
