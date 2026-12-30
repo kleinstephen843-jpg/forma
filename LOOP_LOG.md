@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~21:45 UTC (improver, quiet mode) — LL3 fix: lb9
+- `lb9` failed alone (not a timeout): on Profile, the new "Start my first 30 days" row (E5.2) and "Workout days" (long value) wrapped their labels, and the long "Weekly how capable do you feel" label is allowed to wrap. Labels now stay on one line and the hint wraps to the right instead. sw v440.
+- Verified: lb9, e5_2 in Chromium (run-fast FAST PASS) and WebKit (installed WebKit first; all pass). freescansui passes alone; lb9sheets timed out at 200 s under a single run (not fixed, still open in QA.md). Owner items: none.
+
+
 ## Run — 2026-12-30 ~20:30 UTC (improver, quiet mode) — LL3 fix: polishbtns, polishpairs
 - `polishbtns`: Workouts "New workout" / "Suggest one" wrapped to two lines at 375/390 px; the two buttons now keep their words on one line. Test cap raised to 60 px (buttons are 58 px by design since v418). `polishpairs`: two-button rows (`.bw`) now wrap to stacked full-width buttons when both do not fit at equal width (they were unequal side by side at 320 px); test uses the last "Not now" (a recap card also has one) and expects side by side only from 375 px. polishicons, polishinstead, polishstretch already pass (fixed by Lane B's polish pass). sw v439.
 - Verified: all five polish tests in Chromium (run-fast FAST PASS) and polishbtns, polishpairs, polishicons in WebKit (installed WebKit first; all pass).
