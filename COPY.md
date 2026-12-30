@@ -69,3 +69,6 @@ Top of Progress, one card set per track, from what the person logged only. Gentl
 
 ## Monthly recap (E6.2)
 First open of a new month (only if last month had a workout): Home card "Your November in a few cards" with "Take a look" / "Not now". Swipeable cards: Your month (biggest win), Workouts, Weeks in a row, Getting stronger or How capable you felt, Into next month. Re-open from Progress ("November recap"). "Share a picture" shows only counts and a win line: no weight, food or photos, ever (and never photos for under-18s).
+
+## Big moments (E6.3)
+One full-screen moment per visit to Home, for: a personal best ("New personal best" / Gentle: "A little stronger"), a streak of 7, 30, 100 or 365 days, a finished plan ("Plan complete" / Gentle: "Your plan is complete"), a won challenge ("Challenge won" / Gentle: "Challenge done"), and a level-up. Button: "Keep going". Gentle: calm, no confetti. No confetti with Reduce motion; the sound follows the sound setting. Each moment also adds a line to "Big moments" on Progress.

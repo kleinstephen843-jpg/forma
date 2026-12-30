@@ -20,6 +20,7 @@ import { ChecklistCard } from './checklistui.js';
 import { PosingCard } from './posingui.js';
 import { First30Card } from './first30ui.js';
 import { CapableCard } from './capableui.js';
+import { MomentHost } from './momentsui.js';
 import { RecapCard } from './recapui.js';
 import { CheckinCard } from './checkinui.js';
 import { targetsForDay, prepOn } from '../prep.js';
@@ -96,6 +97,7 @@ export function Home() {
     <${StreakChip} s=${s} today=${today} />
     <${LevelChip} s=${s} />
     <${LevelUp} s=${s} />
+    <${MomentHost} s=${s} today=${today} />
     <${ChallengeCard} s=${s} />
     <${PrepCard} s=${s} today=${today} />
     <${CardioCard} s=${s} today=${today} />

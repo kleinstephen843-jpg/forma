@@ -3,6 +3,7 @@ import { html, useState, useEffect } from '../lib.js';
 import { store } from '../store.js';
 import { confetti } from '../ui.js';
 import { chime } from '../awake.js';
+import { record } from '../moments.js';
 import { pointsOn, pointsFor, levelFor, LEVELS, POINTS } from '../points.js';
 
 const nb = (x) => x.replace(/ /g, ' ');   // "Locked In" stays together
@@ -24,6 +25,7 @@ export function LevelUp({ s }) {
       const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduce) confetti();
       chime({ vibrate: false });   // only plays if sounds are on
+      store.update((d) => { record(d.settings, { seen: [], log: [{ id: 'level-' + L.lv.index, day: new Date().toISOString().slice(0, 10), text: 'Level up. ' + L.lv.name + '.' }] }); });
     }
   }, [L && L.lv.index, seen]);
   if (!up) return null;

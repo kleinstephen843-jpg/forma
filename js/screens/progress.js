@@ -18,6 +18,7 @@ const rangeOptions = () => { let short = false; try { short = parseFloat(getComp
   return [{ id: '30', label: short ? '1M' : '1 month' }, { id: '90', label: short ? '3M' : '3 months' }, { id: '365', label: short ? '1Y' : '1 year' }, { id: 'all', label: 'All' }]; };
 import { CapableTrend } from './capableui.js';
 import { resultsFor } from '../results.js';
+import { MomentsLog } from './momentsui.js';
 import { RecapRow } from './recapui.js';
 import { putPhoto, getPhoto, delPhoto } from '../photos.js';
 import { queuePhotoDelete } from '../photosync.js';
@@ -101,6 +102,7 @@ export function Progress({ params = {} }) {
 
     <${YourResults} s=${s} />
     <${RecapRow} s=${s} today=${ymd()} />
+    <${MomentsLog} s=${s} />
 
     <div class="grid3 f3">
       <div class="card center" style="padding:14px 4px"><div class="stat"><div class="n">${s.history.length}</div><div class="l">Workouts</div></div></div>

@@ -3,6 +3,7 @@ import { html, useState, useEffect } from '../lib.js';
 import { store } from '../store.js';
 import { Sheet, CountUp, confetti, toast } from '../ui.js';
 import { chime } from '../awake.js';
+import { STREAK_MOMENTS } from '../moments.js';
 import { view, takeEvent, MILESTONES } from '../streak.js';
 
 const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -30,7 +31,8 @@ export function StreakChip({ s, today }) {
     if (!ev) return;
     if (ev.event === 'grow') chime({ vibrate: false });   // only plays if sounds are on and audio is already awake
     if (ev.event === 'grow' && MILESTONES.includes(ev.current)) {
-      confetti(); toast(`${ev.current}-day streak. Well done!`);
+      if (!STREAK_MOMENTS.includes(ev.current)) confetti();   // 7, 30, 100, 365 get the full-screen moment on Home instead
+      toast(`${ev.current}-day streak. Well done!`);
       store.update((d) => { d.settings.badgesSeen = [...new Set([...(d.settings.badgesSeen || []), 'streak-' + ev.current])]; });
     }
   }, [ev]);

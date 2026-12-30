@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 02:40 UTC (improver, Phase 50) — E6.3 Big moments
+- Added `js/moments.js` (pure: personal best, streak 7/30/100/365, finished plan, won challenge; first look records old data as seen so nothing floods; one moment per Home visit, extras only logged) and `js/screens/momentsui.js` (full-screen moment, "Big moments" history on Progress, level-ups also logged). Gentle: calm words, no confetti; Reduce motion: no confetti; sound follows the sound setting. StreakChip no longer throws confetti at 7/30/100/365 (the moment does). Strings in COPY.md. Size budgets raised on purpose.
+- Verified: `tests/e6_3.mjs` Chromium + WebKit pass; e2_4, e2_5, streakui, streakopen, preload, palette, size, e6_2 pass in Chromium; e2_4, streakui in WebKit. sw v426.
+- Found: `tests/polishlevel.mjs` fails at 320px 160% on Progress (already failing before this change); logged in QA.md as an open Lane A row.
+- Not done: E6.4 next. Owner items: none.
+
 ## Run — 2026-12-30 02:10 UTC (improver, Phase 50) — E6.2 Monthly recap
 - Added `js/recap.js` (pure: month maths from local day strings, recap cards, share rules) and `js/screens/recapui.js`: Home card on the first open of a new month (dismissible), swipeable story sheet, "Share a picture" (counts and a win line only; no weight, food or photos), re-openable from Progress. Optional `settings.recapSeen`. Strings in COPY.md.
 - Verified: `tests/e6_2.mjs` (Jan to Dec rollover, Feb 28/29, local-day vs UTC, empty and damaged data, share rules, screens) Chromium + WebKit pass; e6_1, e5_4, palette, preload pass; size budgets raised on purpose (files 140, shell 1155, JS 1025, first visit 480 KB). sw v425. WebKit was installed fresh into /tmp/pwb.
