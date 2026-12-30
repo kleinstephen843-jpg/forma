@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~14:30 UTC (improver, Phase 50) — E9.3 results sheet
+- New `launch/TEST_RESULTS.md`: empty template (one row per tester: persona, track, day-7 and day-14 rating, disappointed answer, week-4 yes/no, top love, top annoyance), scoring table, the bar (every persona 9+ and at least half still using in week 4), and a how-to for pasting answers in. No results invented.
+- Verified: `tests/e9_3.mjs` (columns, bar, no secrets, rows empty) and e9_1 pass; pure file test, Chromium = WebKit. No app change, sw unchanged. Full suite not run this time.
+- Owner items: find testers, run the two weeks, fill the sheet, then write RESULTS IN. E9 BUILT written in the Decisions log.
+
 ## Run — 2026-12-30 ~14:00 UTC (improver, Phase 50) — E9.2 tester mode
 - E9.2 done: `js/tester.js` + `js/screens/testerui.js`. Only `?tester=1` switches it on (saved on the phone under its own key `kindstart:tester`, outside the app data, so never synced or backed up). Day 7 and day 14 (day 1 = the day it was switched on) show a Home card, then a sheet: 1-10 rating, loved, annoyed, "if Kindstart disappeared" (3 choices). Answers stay on the phone; "Send to the Kindstart team" opens the share sheet (or copies); a tick box adds counts only (days active, workouts, meals logged, track). No network call anywhere. sw v434, preload list and size budgets raised a little (`tests/size.mjs`).
 - Verified: `tests/e9_2.mjs` (schedule, share text, off without the link, saved answers, no leak into app data) in Chromium and WebKit; run-fast: preload and size pass. Full suite not run this time.
