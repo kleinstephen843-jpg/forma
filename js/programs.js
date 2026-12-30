@@ -2,6 +2,7 @@
 // buildProgram(profile) -> { weeks: [{ week, workouts: [{ name, exercises: [{exId, sets, reps, rest}] }] }], daysPerWeek, ... }
 import { EXERCISES, byId, hasEquipment } from './data/exercises.js';
 import { trackOf } from './track.js';
+import { say } from './voice.js';
 import { buildLiftProgram, liftProgramForDays, canLift } from './liftprograms.js';
 
 // Moves to leave out when a trouble spot is chosen (gentler picks fill in).
@@ -79,11 +80,7 @@ export function movesFor(minutes, track = 'gentle') {
 }
 
 /** E0.2: the plan heading for each track. Gentle keeps today's words exactly. */
-export function planHeading(track = 'gentle') {
-  if (track === 'lift') return 'Your 4-week plan: build strength';
-  if (track === 'lockin') return 'Your 4-week plan: show up and build the habit';
-  return 'Your 4-week plan';
-}
+export function planHeading(track = 'gentle') { return say('planHeading', track); }
 
 export function buildProgram(profile = {}) {
   const track = trackOf(profile);

@@ -75,3 +75,6 @@ One full-screen moment per visit to Home, for: a personal best ("New personal be
 
 ## 4 weeks ago vs now (E6.4)
 Once a month on Home, only when it is good or neutral news (never a scolding comparison; nothing shows when the number went down). Card "4 weeks ago vs now" then one line per track: Gentle "Workouts a week: 1 then, 2 now." (plus how capable you feel); Lock In "Active days: 6 then, 9 now."; Lift "Bench press: best set 60 kg then, 65 kg now."; Prep "7-day average weight: 80 kg then, 79.4 kg now." (plain numbers, no verdict). Button "Got it" hides it until next month.
+
+## Voice per track (E7.2)
+All of these lines live in `js/voice.js` and screens read them by track (`say(key, track, n)`). Gentle: calm, kind, "it all counts" (today's words, unchanged). Lock In: short and upbeat, "show up today". Lift: direct and numbers-first. Prep: precise, no fluff. Keys, each written four ways: greeting (morning, afternoon, evening), plan heading, workout done, rest day, welcome back, streak. Same rules as above: no labels, no medical promises, no shaming (never "missed", "failed", "behind", "lazy").

@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 05:55 UTC (improver, Phase 50) — E7.2 a voice per track
+- New `js/voice.js`: greeting (morning/afternoon/evening), plan heading, workout done, rest day, welcome back and streak, each written for all four tracks; Home and `planHeading` read it. Gentle's words are unchanged. COPY.md has a "Voice per track" section. Added to sw SHELL (v429) and modulepreload; `tests/size.mjs` file limit 142 -> 143.
+- Verified: `tests/e7_2.mjs` (all keys x 4 tracks, COPY.md rules, Gentle unchanged), e7_1, e0_2, kk13, welcomeback, preload, size pass in Chromium; e0_2, kk13, welcomeback pass in WebKit. `tests/homestack.mjs` fails ("nutrition above the fold") with and without my change (pre-existing, not fixed). Full suite not run this time.
+- Owner items: none. E7.3 is next.
+
 ## Run — 2026-12-30 04:50 UTC (improver, Phase 50) — E7.1 a look per track
 - `html[data-track]` is set in `js/app.js` from the profile; per-track overrides appended to `css/app.css` (Gentle has no rules, so it is unchanged). Lock In: orange hero with black text, bold numbers, orange rings. Lift: black hero with gold edge, gold ring and mark, heavier numbers, squarer chips. Prep: grey hero, tighter cards, grey section mark, gold ring.
 - Also fixed a failing `tests/contrast.mjs` (was failing before this run): active tab text `#D4570A` was 4.03:1, now `#B85000`.

@@ -40,6 +40,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-29 (E5.4): files 135 -> 137 (js/capable.js, capableui.js).
 // 2026-12-30 (E6.1): files 137 -> 138, shell 1130 -> 1145, JS 1000 -> 1015 KB (js/results.js, Your results on Progress).
 // 2026-12-30 (E6.3): files 140 -> 142, shell 1155 -> 1165, JS 1025 -> 1035, first visit 480 -> 490 KB (js/moments.js, momentsui.js).
+// 2026-12-30 (E7.2): files 142 -> 143 (js/voice.js).
 // 2026-12-30 (E6.2): files 138 -> 140, shell 1145 -> 1155, JS 1015 -> 1025 KB (js/recap.js, recapui.js).
 ok(total <= 1165 * 1024, 'whole shell (without recipe text) under 1165 KB');
 // 2026-12-29 (E3.2): shell 1030 -> 1040 KB. Then-vs-now photo compare (about 4 KB).
@@ -78,5 +79,5 @@ ok(recipes <= 750 * 1024, 'recipe text under 750 KB (loads on demand since R12; 
 ok(sizes.every(([, s]) => s <= 150 * 1024), 'no single shell file over 150 KB');
 // 2026-12-08 (owner): 100 to 110 so new recipe files have room; the 150 KB per-file cap above stays.
 // 2026-12-28: 110 to 120 for the E-phase modules. 2026-12-29 (E4.1): 120 to 130 for the Prep track modules.
-ok(shell.length <= 142, 'no more than 142 files in the shell');
+ok(shell.length <= 143, 'no more than 143 files in the shell');
 console.log(bad ? 'FAILED' : 'size ok'); process.exit(bad ? 1 : 0);

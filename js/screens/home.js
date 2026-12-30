@@ -42,6 +42,7 @@ import { sundayPlan } from '../sundayplan.js';
 import { useToday } from '../today.js';
 import { healthConnected, showHealthCard } from '../health.js';
 import { PRICES } from '../config.js';
+import { say, greetingFor } from '../voice.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 // Rarely used pieces are fetched only when they are needed (N2): the Premium notes, Apple Health and the two sheets.
 const PremiumTour = onDemandScreen(() => import('./premiumui.js'), (m) => m.PremiumTour, '');
@@ -90,7 +91,7 @@ export function Home() {
     <div class="topbar">
       <div>
         <div class="eyebrow">${fmtDate(today)}</div>
-        <h1 class="greet">${s.settings.starterDefaults && s.profile.name === 'Friend' ? greeting() : html`${greeting()},<br /><span class="greet-name">${s.profile.name}</span>`}</h1>
+        <h1 class="greet">${s.settings.starterDefaults && s.profile.name === 'Friend' ? greetingFor(s.profile.track) : html`${greetingFor(s.profile.track)},<br /><span class="greet-name">${s.profile.name}</span>`}</h1>
       </div>
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
@@ -180,7 +181,7 @@ export function Home() {
     ${(() => {
       const wb = welcomeBack(s, { doneToday: doneToday.length > 0 });
       return wb && html`<div class="hero-card mt16" role="status">
-        <div class="row between top"><div><h2 style="color:#FFFFFF">Welcome back!</h2>
+        <div class="row between top"><div><h2 style="color:#FFFFFF">${say('welcomeBack', s.profile.track)}</h2>
           <div class="small mt8">Here’s an easy 10-minute workout to restart. No pressure, just a gentle start.</div></div>
           <span style="font-size:2.125rem" aria-hidden="true">🌿</span></div>
         <button class="btn white block mt16" onClick=${() => startWorkout(easyRestartRoutine(uid, s.profile))}><${Icon} name="play" size=${18} fill="currentColor" /> Start easy workout</button>
@@ -262,7 +263,7 @@ export function Home() {
     <div class="section-title"><h2>Today’s workout</h2><a href="#" onClick=${(e) => { e.preventDefault(); nav.go('workouts', { tab: 'plan' }); }}>Plan ›</a></div>
     ${!doneToday.length && step && !step.finished && rawRoutine && !routine ? html`<div class="small" style="margin-bottom:4px">Your plan’s next workout is at the top of this page.</div>` : doneToday.length
       ? html`<div class="card tint"><div class="row"><span class="u-fs1875">🌟</span>
-          <div class="grow"><h3>Workout complete!</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
+          <div class="grow"><h3>${say('workoutDone', s.profile.track)}</h3><div class="small" style="color:var(--sage-d)">${doneToday[0].name} · ${fmtDuration(doneToday[0].durationSec)} · ${doneToday[0].totalSets} sets</div></div></div></div>`
       : routine
         ? html`<div class="hero-card">
             <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#FFFFFF;margin-top:4px">${routine.name.replace(/ (?=.$)/, " ")}</h2>
@@ -274,7 +275,7 @@ export function Home() {
             <button class="btn ghost block mt8 short-btn" style="color:#FFFFFF" onClick=${() => startWorkout(routine, { short: true })}>Short on time? Do the 10-minute version</button>
           </div>`
         : html`<div class="card"><div class="row"><span class="u-fs1875">🌿</span>
-            <div class="grow"><h3>Rest day</h3><div class="small" id="rest-note">${step && !step.finished && !doneToday.length ? 'Today is a rest day. Your next workout is at the top of this page for when you feel ready. A walk or stretch is always a good idea.' : 'Nothing scheduled. A walk or stretch is always a good idea.'}</div></div></div>
+            <div class="grow"><h3>${say('restDay', s.profile.track)}</h3><div class="small" id="rest-note">${step && !step.finished && !doneToday.length ? 'Today is a rest day. Your next workout is at the top of this page for when you feel ready. A walk or stretch is always a good idea.' : 'Nothing scheduled. A walk or stretch is always a good idea.'}</div></div></div>
             <button class="btn block tc mt16" id="rest-stretch" onClick=${() => startWorkout(restDayStretchRoutine(uid), { noWarmup: true })}><${Icon} name="play" size=${18} fill="currentColor" /><span>Try a <span style="white-space:nowrap">5-minute</span> stretch</span></button>
             <div class="grid2 fit2 mt16">
               <button class="btn secondary sm" onClick=${() => nav.go('workouts')}>Build a workout</button>
@@ -398,7 +399,7 @@ function Recap({ s }) {
       ${r.waterDays ? line('💧', `Water logged on ${r.waterDays} ${r.waterDays === 1 ? 'day' : 'days'}`) : null}
       ${r.wins.slice(0, 2).map((w) => line('⭐', `${w.name} up ${weightOut(w.gainKg, units)} ${wUnit(units)}!`))}
     </div>
-    ${s.streak?.current > 1 && html`<div class="row" style="gap:10px;padding:4px 0"><span aria-hidden="true">🔥</span><span>${s.streak.current}-day streak going</span></div>`}
+    ${s.streak?.current > 1 && html`<div class="row" style="gap:10px;padding:4px 0"><span aria-hidden="true">🔥</span><span>${say('streak', s.profile.track, s.streak.current)}</span></div>`}
     <div class="small mt8">${r.tip}</div>
     <${WeekNote} s=${s} r=${r} />
     <button class="u-mh48 btn secondary sm mt12" onClick=${() => store.update((d) => { d.settings.recapSeen = r.weekStart; })}>Got it</button>
