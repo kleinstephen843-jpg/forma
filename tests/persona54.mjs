@@ -3,7 +3,7 @@ import { chromium, serve, richSeed, openApp } from './lib/seed.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('  ok', m); };
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'data' ? [] : walk(d + '/' + e.name)) : e.name.endsWith('.js') ? [d + '/' + e.name] : []);
-ok(!walk('js').some((f) => /requestPermission\s*\(/.test(readFileSync(f, 'utf8'))), 'app never pops the notification permission prompt');
+ok(!walk('js').filter((f) => f !== 'js/push.js').some((f) => /requestPermission\s*\(/.test(readFileSync(f, 'utf8'))), 'app never pops the notification permission prompt (only js/push.js asks, from a button tap)');
 const srv = await serve(5454); const b = await chromium.launch(); const errs = [];
 const p = await openApp(b, 5454, richSeed(), { errs });
 await p.getByRole('button', { name: /^Profile/ }).last().tap(); await p.waitForTimeout(500);

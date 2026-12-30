@@ -11,6 +11,7 @@ ok(embedUrl({ id: 'abcdefghijk' }).startsWith('https://www.youtube-nocookie.com/
 const srv = await serve(5500); const b = await chromium.launch(); const errs = [];
 const p = await openApp(b, 5500, richSeed(), { errs }); await p.waitForSelector('nav.tabbar');
 const openSheet = async () => { await p.locator('nav.tabbar >> text=Workouts').click(); await p.waitForTimeout(400); await p.getByRole('button', { name: 'Legs', exact: true }).click(); await p.waitForTimeout(500); await p.locator('.sheet .ex-card').first().click(); await p.waitForTimeout(500); };
+await p.evaluate(async () => { const m = await import('./js/data/videos.js'); for (const k of Object.keys(m.VIDEOS)) delete m.VIDEOS[k]; });
 await openSheet();
 ok(await p.locator('text=Watch a real-person video').count() >= 1, 'no video id: search link kept');
 ok(await p.locator('iframe').count() === 0, 'no iframe before any tap');

@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~19:30 UTC (improver, quiet mode) — LL3 fix: persona54, e5_1 (tests only)
+- Both failures were stale tests, not app bugs. `persona54`: the "no permission prompt" source scan now allows `js/push.js` (it asks only from a button tap). `e5_1`: a video was added to the first Legs move, so the test clears VIDEOS before checking the search-link fallback. No app change, sw unchanged.
+- Verified: both in Chromium (run-fast / direct node, pass) and WebKit (installed WebKit first; all pass). QA.md rows updated. Still open: polishbtns, polishicons, polishinstead, polishstretch, polishpairs, freescansui, lb9, lb9sheets.
+- Owner items: none.
+
 ## Run — 2026-12-30 ~18:45 UTC (improver, quiet mode) — LL3 fix: emptystates
 - `emptystates` failed alone: on a brand-new Progress at 200% text, the only button ("Start my first workout") sat below the stat tiles, off the first screen. Moved it directly under "Your results" (same button, same id). sw v438.
 - Verified: emptystates, progressstep (run-fast FAST PASS) and both in WebKit (all pass). Other open Lane A rows in QA.md untouched. Owner items: none.
