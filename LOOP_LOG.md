@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~16:00 UTC (improver, quiet mode) — LL3 daily full suite
+- Ran 12 slices all at once by mistake (load: slices hit the 14 min cap, 1 to 12 only partly done). Re-ran every failure alone. `tests/b6.mjs` fixed (stale test; app adds `settings.momentsSeen`). No app change, sw unchanged. Persona 23 and 72, b8, a2, contrast pass alone (load flakes).
+- Still failing alone: emptystates, homestack, persona36, polish* (btns, icons, instead, stretch, pairs), persona54, e5_1; timeouts: freescansui, lb9, lb9sheets. Listed in QA.md as Lane A open rows; not fixed this run (time). WebKit not run.
+- Owner items: none. Next run: fix the QA.md rows, run slices 4 at a time.
+
 ## Run — 2026-12-30 ~14:30 UTC (improver, Phase 50) — E9.3 results sheet
 - New `launch/TEST_RESULTS.md`: empty template (one row per tester: persona, track, day-7 and day-14 rating, disappointed answer, week-4 yes/no, top love, top annoyance), scoring table, the bar (every persona 9+ and at least half still using in week 4), and a how-to for pasting answers in. No results invented.
 - Verified: `tests/e9_3.mjs` (columns, bar, no secrets, rows empty) and e9_1 pass; pure file test, Chromium = WebKit. No app change, sw unchanged. Full suite not run this time.

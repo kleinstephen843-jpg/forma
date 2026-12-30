@@ -43,7 +43,7 @@ for (const broken of ['{not json', '[1,2]', 'null', '"text"']) {
   const good = mk({ marker: 'yesterday' });
   const { ctx, page, errs } = await open({ 'unfold:v1': broken, 'unfold:v1:lastgood': JSON.stringify({ day: '2026-12-03', raw: good }) });
   { // opening the app now also counts today for the daily streak and fills in missing fields, so check that everything in the saved copy is back as it was
-    let same = false; try { const m = JSON.parse(await get(page, 'unfold:v1')), g = JSON.parse(good); same = Object.keys(g).every((k) => JSON.stringify(m[k]) === JSON.stringify(g[k])); } catch {}
+    let same = false; try { const m = JSON.parse(await get(page, 'unfold:v1')), g = JSON.parse(good); same = Object.keys(g).every((k) => k === 'settings' ? Object.keys(g[k]).every((j) => JSON.stringify(m[k][j]) === JSON.stringify(g[k][j])) : JSON.stringify(m[k]) === JSON.stringify(g[k])); } catch {}
     if (!same) bad.push('3: main not restored for ' + broken); }
   if (!(await page.locator('#restored-note').count())) bad.push('3: no notice for ' + broken);
   else if (broken === '{not json') {
