@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~16:45 UTC (improver, quiet mode) — LL3 fix: homestack
+- `homestack` failed alone (Nutrition card at y=857 at 160% text, day-one profile; fold 844). Tightened the "Your first week" card on Home a little (rows 44px min with 4px gap, smaller gaps around the Hide button; still 44px touch targets). sw v435.
+- Verified: homestack, firstweek, firstweekcard in Chromium (run-fast, smoke ok) and WebKit (all pass). Other open Lane A rows in QA.md unchanged; not touched this run.
+- Owner items: none.
+
 ## Run — 2026-12-30 ~16:00 UTC (improver, quiet mode) — LL3 daily full suite
 - Ran 12 slices all at once by mistake (load: slices hit the 14 min cap, 1 to 12 only partly done). Re-ran every failure alone. `tests/b6.mjs` fixed (stale test; app adds `settings.momentsSeen`). No app change, sw unchanged. Persona 23 and 72, b8, a2, contrast pass alone (load flakes).
 - Still failing alone: emptystates, homestack, persona36, polish* (btns, icons, instead, stretch, pairs), persona54, e5_1; timeouts: freescansui, lb9, lb9sheets. Listed in QA.md as Lane A open rows; not fixed this run (time). WebKit not run.

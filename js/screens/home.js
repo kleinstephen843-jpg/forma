@@ -151,8 +151,8 @@ export function Home() {
         <div class="u-aifs row"><span class="u-fs175" aria-hidden="true">🌱</span>
           <div class="grow"><h3 aria-level="2">${fw.allDone ? 'A lovely first week' : 'Your first week'}</h3>
             <div class="u-mt4 small">${fw.allDone ? 'You have tried all three. Keep going at your own pace.' : 'Three small things to try. No rush.'}</div></div></div>
-        <div class="u-g8 col mt12">${fw.items.map((i) => html`<div class="row" style="min-height:48px;gap:12px"><span role="img" aria-label=${i.done ? 'Done' : 'Not yet'} style="font-size:1.375rem">${i.done ? '✅' : '⚪'}</span><span style="font-size:1.0625rem;${i.done ? 'text-decoration:line-through;opacity:.7' : ''}">${i.label}</span></div>`)}</div>
-        <button class="u-mh48 btn ghost block mt8" onClick=${() => store.update((d) => { d.settings.firstWeekHidden = true; })}>${fw.allDone ? 'Close' : 'Hide this'}</button>
+        <div class="u-g8 col mt8" style="gap:4px!important">${fw.items.map((i) => html`<div class="row" style="min-height:44px;gap:12px"><span role="img" aria-label=${i.done ? 'Done' : 'Not yet'} style="font-size:1.375rem">${i.done ? '✅' : '⚪'}</span><span style="font-size:1.0625rem;${i.done ? 'text-decoration:line-through;opacity:.7' : ''}">${i.label}</span></div>`)}</div>
+        <button class="u-mh48 btn ghost block" style="margin-top:2px" onClick=${() => store.update((d) => { d.settings.firstWeekHidden = true; })}>${fw.allDone ? 'Close' : 'Hide this'}</button>
       </div>`;
     })()}
     ${(() => {
