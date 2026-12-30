@@ -2276,3 +2276,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 ## Run — 2026-12-30 ~18:00 UTC (improver, quiet mode) — LL3 fix: persona36
 - Home greeting name was 3.63:1 in light with "Increase contrast"; now #B04408 in that mode only. The Profile 1.29 was a test bug (it took the hero card's faint glow as the background, not the dark card); test fixed. sw v436.
 - Verified: persona36 in Chromium (run-fast, smoke ok) and WebKit (installed deps). Other open Lane A rows in QA.md unchanged. Owner items: none.
+
+## Run — 2026-12-30 ~22:55 UTC (improver, quiet mode) — LL3 check of open QA rows
+- Re-ran the open Lane A rows alone: polishicons, polishinstead, polishstretch pass; lb9sheets passes (2m14s, slow only). Closed them in QA.md. No app change, sw unchanged (v440). Owner items: none.
