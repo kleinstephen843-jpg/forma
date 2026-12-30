@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~18:45 UTC (improver, quiet mode) — LL3 fix: emptystates
+- `emptystates` failed alone: on a brand-new Progress at 200% text, the only button ("Start my first workout") sat below the stat tiles, off the first screen. Moved it directly under "Your results" (same button, same id). sw v438.
+- Verified: emptystates, progressstep (run-fast FAST PASS) and both in WebKit (all pass). Other open Lane A rows in QA.md untouched. Owner items: none.
+
 ## Run — 2026-12-30 ~16:45 UTC (improver, quiet mode) — LL3 fix: homestack
 - `homestack` failed alone (Nutrition card at y=857 at 160% text, day-one profile; fold 844). Tightened the "Your first week" card on Home a little (rows 44px min with 4px gap, smaller gaps around the Hide button; still 44px touch targets). sw v435.
 - Verified: homestack, firstweek, firstweekcard in Chromium (run-fast, smoke ok) and WebKit (all pass). Other open Lane A rows in QA.md unchanged; not touched this run.
