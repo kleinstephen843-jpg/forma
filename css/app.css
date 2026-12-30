@@ -708,7 +708,7 @@ html[data-theme="dark"] .option.on { background: rgba(242, 140, 40, .14); border
 html[data-theme="dark"] .option .emoji { background: #2A2A2A; }
 
 /* Tab bar, streak and done marks */
-.tab.on { color: #D4570A; }
+.tab.on { color: #B85000; }
 html[data-theme="dark"] .tab.on { color: #FF9A3C; }
 .streak-chip { background: #FFF4D6; border-color: #F5D58A; color: #111111; }
 html[data-theme="dark"] .streak-chip { background: #2A2A2A; border-color: #4A4A4A; color: #FFC24A; }
@@ -780,3 +780,22 @@ html[data-theme="dark"] .grid2.quick2 > .card:nth-child(4n+4) { box-shadow: inse
 html[data-theme="dark"] .chips > .chip:not(.on), html[data-theme="dark"] .muscle-pills > .chip:not(.on) { background: #222222; border-color: #333333; }
 html[data-theme="dark"] .option .emoji { background: #2A2A2A; }
 html[data-theme="dark"] .tab.on .tab-pill, html[data-theme="dark"] .tab.on > span:first-child { background: #2A2A2A; }
+
+/* ===== E7.1: a look per track (html[data-track], set in js/app.js). Gentle has no rules here: it stays exactly as it was.
+   Only black, grey, white, gold and orange. Text on orange is black (contrast above 4.5:1). ===== */
+html[data-track="lockin"] .hero-card { background: #F28C28; color: #111111; box-shadow: 0 8px 20px rgba(17, 17, 17, .18); }
+html[data-track="lockin"] .hero-card .sub, html[data-track="lockin"] .hero-card .small, html[data-track="lockin"] .hero-card h2 { color: #111111; }
+html[data-track="lockin"] .ring-wrap svg circle:last-of-type { stroke: #F28C28; }
+html[data-track="lockin"] .big-num, html[data-track="lockin"] .stat .n { font-weight: 800; }
+html[data-track="lift"] .hero-card { background: #000000; border: 1px solid #D4A63A; box-shadow: 0 8px 20px rgba(17, 17, 17, .18); }
+html[data-track="lift"] .big-num, html[data-track="lift"] .stat .n { font-weight: 800; letter-spacing: -.01em; }
+html[data-track="lift"] .section-title > h2::after { background: #D4A63A; }
+html[data-track="lift"] .chip, html[data-track="lift"] .tag { border-radius: 8px; }
+html[data-track="lift"] .ring-wrap svg circle:last-of-type { stroke: #D4A63A; }
+html[data-track="lift"][data-theme="dark"] .card { border: 1px solid #2A2A2A; }
+html[data-track="prep"] .hero-card { background: #2A2A2A; border: 0; }
+html[data-track="prep"] .card { padding: 14px; }
+html[data-track="prep"] .card + .card, html[data-track="prep"] .hero-card + .card { margin-top: 8px; }
+html[data-track="prep"] .big-num, html[data-track="prep"] .stat .n { font-weight: 700; }
+html[data-track="prep"] .section-title > h2::after { background: #8A8A8A; }
+html[data-track="prep"] .ring-wrap svg circle:last-of-type { stroke: #D4A63A; }

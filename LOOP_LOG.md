@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 04:50 UTC (improver, Phase 50) — E7.1 a look per track
+- `html[data-track]` is set in `js/app.js` from the profile; per-track overrides appended to `css/app.css` (Gentle has no rules, so it is unchanged). Lock In: orange hero with black text, bold numbers, orange rings. Lift: black hero with gold edge, gold ring and mark, heavier numbers, squarer chips. Prep: grey hero, tighter cards, grey section mark, gold ring.
+- Also fixed a failing `tests/contrast.mjs` (was failing before this run): active tab text `#D4570A` was 4.03:1, now `#B85000`.
+- Verified: `tests/e7_1.mjs` Chromium + WebKit pass (4 tracks x light/dark: data-track, hero text contrast >= 4.5, Gentle hero and card unchanged, no sideways scroll); contrast.mjs and palette.mjs pass; fast batch clean. Not covered: prefers-contrast, 160% text (E7.3 walk will look). sw v428.
+
 ## Run — 2026-12-30 03:45 UTC (improver, Phase 50) — E6.4 "4 weeks ago vs now"; E6 DONE
 - Added `thenNowFor` / `thenNowDue` in `js/recap.js` and `ThenNowCard` (Home, once a month, "Got it" sets optional `settings.thenNowSeen`). Now = last 28 days, then = the 28 days before; shows nothing when the number went down or there is no "then" data. Gentle: workouts a week (+ capable); Lock In: active days; Lift: first main lift with a held or higher best set; Prep: 7-day average weight, plain numbers, no verdict. Strings in COPY.md.
 - Verified: `tests/e6_4.mjs` Chromium + WebKit pass (pure cases, damaged data, due-once-a-month, then one seeded month per track at 375x812: card shows, no sideways scroll, Got it hides it; looked at the Lift screenshot); e6_2, palette, preload, size pass. sw v427.

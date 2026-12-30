@@ -1,6 +1,7 @@
 // Kindstart app shell: tabs, navigation, overlays.
 import { html, render, useState, useEffect } from './lib.js';
 import { store, useStore } from './store.js';
+import { trackOf } from './track.js';
 import { Icon, toast, confetti } from './ui.js';
 import { checkPendingClaim } from './premium.js';
 import { nav } from './nav.js';
@@ -31,6 +32,7 @@ const TABS = [
 
 function App() {
   const state = useStore();
+  { const tr = trackOf(state.profile); if (document.documentElement.getAttribute('data-track') !== tr) document.documentElement.setAttribute('data-track', tr); } // E7.1: the look follows the track
   const [route, setRoute] = useState(() => {
     const h = location.hash.slice(1);
     return TABS.some((t) => t.id === h) ? { tab: h, params: {} } : nav.state;
