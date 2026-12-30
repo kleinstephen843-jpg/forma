@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~11:00 UTC (improver, Phase 50) — E8.1 iPhone bundle and January checklist
+- `launch/JANUARY.md` now has a 25-step copy-paste checklist from "open the box" to Mom's TestFlight (Xcode, signing, bundle id, icons and splash from `icons/`, first build, Archive, upload, TestFlight). `ios/build-www.sh` already copies all of `js/`, `css/`, `icons/`, so it takes every new file; `Info.plist.additions.txt` already lists camera (meal and progress photos), photo library, Health read, notifications (no key). Health write key is E8.2's call.
+- New `tests/e8_1.mjs`: every SHELL file is in the bundle, no tests/server/tools/guides/media/sw.js, no secret-looking text, permission notes and checklist present.
+- Verified: e8_1 + ioswrap + fast batch pass in Chromium; ioswrap passes in WebKit (e8_1 is a pure file test). No app change, sw unchanged. Full suite not run this time.
+- Owner items: the MacBook steps in JANUARY.md; choose the bundle id.
+
 ## Run — 2026-12-30 09:3x UTC (improver, Phase 50) — E7.3 names that fit the track
 - New `js/names.js`: display names per track for programs, badges and levels (Gentle and Lock In keep today's names; Lift gets "Strength foundations", "First PR", "Novice/Trained/Dedicated/Heavy/Elite"), plus plain-English ⓘ notes for lifter jargon (PHUL, 5×5, RIR...) shown to Gentle and Lock In only. Wired into the Programs sheet, Progress badges, level chip/card and the results lines. sw v431 (names.js added to SHELL and modulepreload); `tests/size.mjs` shell 144 files, 1170 KB.
 - Verified: `tests/e7_3.mjs` (Gentle byte-identical names, overrides point at real ids, jargon notes), size, fast batch in Chromium; e7_3 and programs pass in WebKit. Full suite not run this time.
