@@ -28,6 +28,7 @@ import { StepsWeek } from './healthui.js';
 import { milestonesFor, earnedMilestones } from '../milestones.js';
 import { confetti } from '../ui.js';
 import { trackOf } from '../track.js';
+import { badgeTitle } from '../names.js';
 import { avgEndingOn } from '../weightavg.js';
 import { MEASURES, measureKeys, shownKeys, series, changeSince } from '../measures.js';
 import { e1rmHistory, weeklyHardSets, SET_TARGET } from '../lifts.js';
@@ -117,7 +118,7 @@ export function Progress({ params = {} }) {
     <!-- Badges -->
     <div class="section-title"><h2>Your badges</h2><span class="tiny">${earned.size} of ${milestonesFor(s).length}</span></div>
     <div class="badges" id="badge-grid">
-      ${shownBadges.map((m) => html`<${Badge} m=${m} on=${earned.has(m.id)} />`)}
+      ${shownBadges.map((m) => html`<${Badge} m=${{ ...m, title: badgeTitle(m, trackOf(s.profile)) }} on=${earned.has(m.id)} />`)}
     </div>
     ${shownBadges.length < allBadges.length && html`<button class="u-mh48 link" id="badges-all" onClick=${() => setAllBadges(true)}>See all badges</button>`}
 

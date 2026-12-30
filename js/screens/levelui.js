@@ -4,13 +4,16 @@ import { store } from '../store.js';
 import { confetti } from '../ui.js';
 import { chime } from '../awake.js';
 import { record } from '../moments.js';
+import { levelName } from '../names.js';
+import { trackOf } from '../track.js';
 import { pointsOn, pointsFor, levelFor, LEVELS, POINTS } from '../points.js';
 
 const nb = (x) => x.replace(/ /g, ' ');   // "Locked In" stays together
 export function useLevel(s) {
   if (!pointsOn(s)) return null;
   const p = pointsFor(s);
-  return { p, lv: levelFor(p.total) };
+  const t = trackOf(s.profile), lv = levelFor(p.total);
+  return { p, lv: { ...lv, name: levelName(lv.name, t), next: lv.next && levelName(lv.next, t) } };
 }
 
 /** Full-screen moment when the level goes up. The first look just records the level (no moment for old data). */

@@ -5,6 +5,7 @@ import { trackOf } from './track.js';
 import { ymd, parseYmd, addDays, startOfWeek, histDay, weightOut, wUnit, lenOut, lUnit, dayTotals, activeWeeksStreak, bestWeek, strengthHighlights, personalRecords, round1, fourWeekPair, POSES } from './calc.js';
 import { answers, trendLine, FACES } from './capable.js';
 import { view as streakView } from './streak.js';
+import { levelName } from './names.js';
 import { pointsOn, pointsFor, levelFor } from './points.js';
 import { badgeCount } from './challenge.js';
 import { e1rmHistory } from './lifts.js';
@@ -84,7 +85,7 @@ export function resultsFor(state, today, units) {
   } else if (track === 'lockin') {
     const sv = streakView(s.streak, today);
     if (sv.best >= 1) push('streak', 'Streak', [`Current: ${plural(sv.current, 'day')}.`, `Best: ${plural(sv.best, 'day')}.`], String(sv.current));
-    if (pointsOn(s) && done >= 1) { const p = pointsFor(s), lv = levelFor(p.total); push('level', 'Level', [`${lv.name}, ${p.total} points.`, lv.next ? `${lv.toNext} to ${lv.next}.` : 'Top level.'], lv.name); }
+    if (pointsOn(s) && done >= 1) { const p = pointsFor(s), lv0 = levelFor(p.total), tk = trackOf(s.profile), lv = { ...lv0, name: levelName(lv0.name, tk), next: lv0.next && levelName(lv0.next, tk) }; push('level', 'Level', [`${lv.name}, ${p.total} points.`, lv.next ? `${lv.toNext} to ${lv.next}.` : 'Top level.'], lv.name); }
     const bc = badgeCount(s); if (bc > 0) push('challenges', 'Challenges won', [`${plural(bc, 'challenge')} won.`], String(bc));
     const bw = bestWeek(s, parseYmd(today)); if (bw) push('best-week', 'Best week', [`${plural(bw.workouts, 'workout')} in one week.`], String(bw.workouts));
   } else if (track === 'lift') {

@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 09:3x UTC (improver, Phase 50) — E7.3 names that fit the track
+- New `js/names.js`: display names per track for programs, badges and levels (Gentle and Lock In keep today's names; Lift gets "Strength foundations", "First PR", "Novice/Trained/Dedicated/Heavy/Elite"), plus plain-English ⓘ notes for lifter jargon (PHUL, 5×5, RIR...) shown to Gentle and Lock In only. Wired into the Programs sheet, Progress badges, level chip/card and the results lines. sw v431 (names.js added to SHELL and modulepreload); `tests/size.mjs` shell 144 files, 1170 KB.
+- Verified: `tests/e7_3.mjs` (Gentle byte-identical names, overrides point at real ids, jargon notes), size, fast batch in Chromium; e7_3 and programs pass in WebKit. Full suite not run this time.
+- Screenshots: `tools/track-shots.mjs` wrote 32 shots (Home, Workouts, player, Progress; 4 tracks; light and dark; 375x812) into `marketing/tracks/`. Looked at Lift/dark player and Lock In/light Home. Things that looked off (not fixed, not asked): (1) Lock In greeting "Morning. Let's go, Mom" wraps to three lines at 375 px; (2) the player shot comes from Home's 5-minute stretch, so it shows the same Gentle-style "Easier on you" move on every track; (3) a "3 new badges" toast and confetti sit over the player in the seeded run (seed artifact).
+- E7 DONE, waiting for START E8 written in the Decisions log. Owner items: none.
+
 ## Run — 2026-12-30 05:55 UTC (improver, Phase 50) — E7.2 a voice per track
 - New `js/voice.js`: greeting (morning/afternoon/evening), plan heading, workout done, rest day, welcome back and streak, each written for all four tracks; Home and `planHeading` read it. Gentle's words are unchanged. COPY.md has a "Voice per track" section. Added to sw SHELL (v429) and modulepreload; `tests/size.mjs` file limit 142 -> 143.
 - Verified: `tests/e7_2.mjs` (all keys x 4 tracks, COPY.md rules, Gentle unchanged), e7_1, e0_2, kk13, welcomeback, preload, size pass in Chromium; e0_2, kk13, welcomeback pass in WebKit. `tests/homestack.mjs` fails ("nutrition above the fold") with and without my change (pre-existing, not fixed). Full suite not run this time.

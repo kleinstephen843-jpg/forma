@@ -5,6 +5,7 @@ import { store, uid } from '../store.js';
 import { Icon, Sheet, toast, confetti, Confirm } from '../ui.js';
 import { DOW, pe } from '../calc.js';
 import { EXERCISES } from '../data/exercises.js';
+import { programName, jargonNote } from '../names.js';
 import { planRoutines } from '../programs.js';
 import { anyProgram, orderedPrograms, buildLibraryProgram, programMinutes } from '../library.js';
 
@@ -28,7 +29,7 @@ export function ProgramsSheet({ onClose }) {
       st.schedule = { ...st.schedule, weekly };
     });
     confetti();
-    toast(`${prog.name} is in your Plan`);
+    toast(`${programName(prog, profile.track)} is in your Plan`);
     onClose();
   }
 
@@ -36,12 +37,13 @@ export function ProgramsSheet({ onClose }) {
     <p class="small" style="margin:0 0 12px">Pick one that sounds like you. Each is a gentle, step-by-step program. You can change your mind any time.</p>
     ${orderedPrograms(profile).map((p) => html`<button class="card mt8" style="width:100%;text-align:left;font:inherit;color:inherit;min-height:72px;display:flex;gap:14px;align-items:center" onClick=${() => setPick(p.id)}>
       <span style="font-size:1.9rem">${pe(p.emoji, profile.sex)}</span>
-      <span class="grow"><b style="font-size:1.0625rem">${p.name.replace(/ (?=\d×$)/, " ")}</b>
+      <span class="grow"><b style="font-size:1.0625rem">${programName(p, profile.track).replace(/ (?=\d×$)/, " ")}</b>
+        ${jargonNote(p.name, profile.track) && html`<div class="tiny" role="note">ⓘ ${jargonNote(p.name, profile.track)}</div>`}
         <div class="small">${p.weeks} weeks · <span style="display:inline-block">${p.days} days a week ·</span> ${p.tag}</div></span>
       <${Icon} name="right" size=${18} /></button>`)}
   </${Sheet}>`;
 
-  return html`<${Sheet} title=${meta.name} onClose=${onClose}>
+  return html`<${Sheet} title=${programName(meta, profile.track)} onClose=${onClose}>
     <div class="u-p16 card tint"><div style="font-size:1.9rem">${pe(meta.emoji, profile.sex)}</div>
       <p style="margin:8px 0 0;font-size:1.0625rem;line-height:1.5">${meta.intro}</p>
       <div class="small" style="margin-top:8px">${meta.note}</div></div>
