@@ -6,7 +6,8 @@ import { Icon, toast, confetti } from './ui.js';
 import { checkPendingClaim } from './premium.js';
 import { nav } from './nav.js';
 import { captureSource } from './source.js';
-import { installStreak } from './streak.js';
+import { capture as captureTester } from './tester.js';
+import { installStreak, localDay } from './streak.js';
 import { installEvents } from './events.js';
 import { Onboarding } from './screens/onboarding.js';
 import { Home } from './screens/home.js';
@@ -71,6 +72,7 @@ if (ret) {
 window.addEventListener('unfold:premium-unlocked', () => { confetti(); toast('Kindstart Premium unlocked — happy scanning!'); });
 
 try { captureSource(store); } catch {}
+try { captureTester(undefined, localDay()); } catch {}
 try { installStreak(store); } catch {}
 try { installEvents(store); } catch {}
 // Apple Health (iPhone app only): read it when the app opens and when she comes back to it.

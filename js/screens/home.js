@@ -20,6 +20,7 @@ import { ChecklistCard } from './checklistui.js';
 import { PosingCard } from './posingui.js';
 import { First30Card } from './first30ui.js';
 import { CapableCard } from './capableui.js';
+import { TesterCard } from './testerui.js';
 import { MomentHost } from './momentsui.js';
 import { RecapCard, ThenNowCard } from './recapui.js';
 import { CheckinCard } from './checkinui.js';
@@ -105,6 +106,7 @@ export function Home() {
     <${ChecklistCard} s=${s} today=${today} />
     <${PosingCard} s=${s} today=${today} />
     <${First30Card} s=${s} today=${today} />
+    <${TesterCard} today=${today} />
     <${CapableCard} s=${s} today=${today} />
     <${RecapCard} s=${s} today=${today} />
     <${ThenNowCard} s=${s} today=${today} />
