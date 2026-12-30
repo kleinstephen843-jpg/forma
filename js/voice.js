@@ -10,6 +10,7 @@ export const VOICE = {
   workoutDone: { gentle: 'Workout complete!', lockin: 'Done. You showed up.', lift: 'Session logged.', prep: 'Session logged.' },
   restDay: { gentle: 'Rest day', lockin: 'Rest day. Back at it next time.', lift: 'Rest day. Recover.', prep: 'Rest day' },
   welcomeBack: { gentle: 'Welcome back!', lockin: 'Good to see you. Start small today.', lift: 'Back in. Start light.', prep: 'Back on plan.' },
+  paywallTitle: { gentle: 'What Premium adds', lockin: 'What Premium adds: help to keep showing up', lift: 'What Premium adds: log faster', prep: 'What Premium adds: precise logging' },
   streak: {
     gentle: (n) => `${n}-day streak going`,
     lockin: (n) => `${n} days in a row. Show up today.`,

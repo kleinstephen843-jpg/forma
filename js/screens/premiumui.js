@@ -12,6 +12,7 @@ import { SignInSheet, useAccount, useAccountsEnabled } from './accountui.js';
 import { usageThisMonth, trialNote } from '../premiumuse.js';
 import { store } from '../store.js';
 import { track } from '../events.js';
+import { say } from '../voice.js';
 
 const INCLUDED = PREMIUM_INCLUDED.map((f) => [f.title, f.text]);
 const usd = (n) => '$' + n.toFixed(2);
@@ -74,7 +75,7 @@ export function Paywall({ onManual, compact = false }) {
 
   return html`<div class="card mt12" style="background:var(--peach-soft);box-shadow:none">
     <div class="row"><span class="u-fs1875">✨</span><div><div class="eyebrow" style="color:var(--peach-text)">Kindstart Premium</div>
-      <h2 style="margin-top:2px">${V.title}</h2></div></div>
+      <h2 style="margin-top:2px">${V.title === 'What Premium adds' ? say('paywallTitle', s.profile.track) : V.title}</h2></div></div>
     ${onManual && html`<button class="btn secondary block mt12" id="paywall-manual" onClick=${onManual}><${Icon} name="search" size=${20} /> Search or type food instead</button>`}
     ${!compact && html`<div class="mt12">
       ${V.features.map((f) => html`

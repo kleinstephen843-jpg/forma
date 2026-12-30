@@ -162,3 +162,12 @@ Contact: [OWNER: add email].
 - **Reviewer note to paste (replaces the read-only note above once E8.2 ships):** "Kindstart reads steps, active calories, workouts and body weight from Apple Health, and can save a finished workout to Health, only after the user taps Connect and then turns on the extra options in Profile. Nothing is used for advertising or shared. Disconnect in Profile erases what Kindstart kept."
 - **Xcode:** HealthKit capability must allow write for workouts; add `NSHealthUpdateUsageDescription` (see `ios/Info.plist.additions.txt`). The plugin's workout-save method name (`saveWorkout`) is **not confirmed**: check it against the installed `@capgo/capacitor-health` on the Mac. Until then the write quietly does nothing.
 - **Notifications:** the app schedules one local reminder at her chosen hour with `@capacitor/local-notifications` (no server). Permission is asked only on the "Turn on reminders" tap. Switched by `PUSH_OPEN` in `js/config.js`; both stay false until the January test.
+
+## Go-live steps for the one subscription, E8.4 (written 2026-12-30)
+One Premium subscription covers every track (Gentle, Lock In, Lift, Prep). It unlocks the AI helpers only (scan, describe, read a label, Ask Kindstart, your week in words with the adjusting plan, what can I make). Nothing free today becomes paid. Prices are read only from `js/config.js` (`PRICES`); the paywall title changes with the track, the list and prices do not.
+**[OWNER] steps, in order. Lane A never does these:**
+1. Stripe (web): in live mode make the monthly and yearly products at the prices in `PRICES`; put the live keys and price ids in the Worker's secrets (Cloudflare dashboard, never in the repo); set `PURCHASES_ENABLED=true` on the Worker and redeploy it by hand.
+2. App Store Connect: make the two auto-renewing subscriptions in one group, then replace the placeholder ids in `IAP_PRODUCTS` (`js/config.js`) with the real ones.
+3. Test in sandbox first: web checkout with a Stripe test card, the iPhone buy, cancel and Restore purchases (steps above in "Testing on the Mac").
+4. Only then set `PURCHASES_OPEN = true` and `IAP_OPEN = true` in `js/config.js`, bump `sw.js` VERSION, push.
+5. Check the Premium page and the paywall once on a phone for each track.

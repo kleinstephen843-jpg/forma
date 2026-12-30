@@ -1,0 +1,20 @@
+// E8.4: one subscription for every track. Pure data test (Chromium = WebKit); the Stripe and App Store paths are covered end to end by iap.mjs, premium-account.mjs and premiumui.mjs.
+globalThis.location = { hostname: 'example.test' };
+const { say } = await import('../js/voice.js');
+const { PREMIUM_INCLUDED, PRICES, PAYWALL_VARIANTS, PURCHASES_OPEN, IAP_OPEN } = await import('../js/config.js');
+import { readFileSync } from 'node:fs';
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+const T = ['gentle', 'lockin', 'lift', 'prep'];
+for (const t of T) ok(typeof say('paywallTitle', t) === 'string' && /Premium/.test(say('paywallTitle', t)), 'paywall title for ' + t);
+ok(say('paywallTitle', undefined) === 'What Premium adds' && PAYWALL_VARIANTS.a.title === 'What Premium adds', 'Gentle / default unchanged');
+ok(new Set(T.map((t) => say('paywallTitle', t))).size === 4, 'four distinct titles');
+for (const t of T) ok(!/\d|\$/.test(say('paywallTitle', t)), 'no price typed in voice');
+const all = PREMIUM_INCLUDED.map((f) => f.title + ' ' + f.text).join(' ').toLowerCase();
+for (const w of ['scan', 'describe', 'label', 'ask kindstart', 'week', 'adjusts', 'make']) ok(all.includes(w), 'Premium list covers ' + w);
+ok(!/\b(workout|log|streak|recipes?|progress)\b.*(only|locked)/i.test(all), 'nothing free is listed as locked');
+ok(PURCHASES_OPEN === false && IAP_OPEN === false, 'purchases stay closed');
+ok(PRICES.month === 8.28 && PRICES.year === 65.98, 'prices unchanged');
+const ui = readFileSync(new URL('../js/screens/premiumui.js', import.meta.url), 'utf8');
+ok(!/\$\s?8\.28|\$\s?65\.98/.test(ui + readFileSync(new URL('../js/voice.js', import.meta.url), 'utf8')), 'prices only from config');
+ok(/Go-live steps for the one subscription, E8\.4/.test(readFileSync(new URL('../launch/APP_STORE.md', import.meta.url), 'utf8')), 'go-live steps written');
+console.log(bad ? 'E8.4 FAIL' : 'E8.4 PASS'); process.exit(bad ? 1 : 0);

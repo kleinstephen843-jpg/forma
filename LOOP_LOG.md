@@ -1,5 +1,11 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+
+## Run — 2026-12-30 ~13:00 UTC (improver, Phase 50) — E8.4 one subscription for every track
+- Paywall title now reads from `js/voice.js` (`paywallTitle`, four voices; Gentle stays "What Premium adds"). Feature list, prices (`PRICES`) and billing lines are the same for every track and still come only from `js/config.js`. Go-live steps for Stripe and the App Store added to `launch/APP_STORE.md`. New `tests/e8_4.mjs`; sw v433.
+- Verified: e8_4, e7_2, fast batch, iap, premiumui, freescansui in Chromium; iap and premiumui in WebKit (installed WebKit first). Full suite not run this time. Purchases flags stay false; no prices touched.
+- Owner items: create live Stripe products and App Store subscriptions, flip `PURCHASES_OPEN`/`IAP_OPEN` (steps in `launch/APP_STORE.md`).
+
 ## Run — 2026-12-30 ~12:00 UTC (improver, Phase 50) — E8.3 sync and backup cover the new data
 - Checked the merge, store `shape()`, backup and account `syncable()` paths: they carry unknown fields as they are, so no code change was needed. New `tests/e8_3.mjs`: two-device merge in both orders and backup/restore for track, prep, challenge badges, moment log, measurements, photo pose tags, recovery, cardio, steps, checklist, checklog, posing, capable check-ins and streak freezes; old backup into new app; new backup keeps the old core shape; premium/claim/key still never leave. Theme stays local-only.
 - Verified: e8_3, merge, syncmerge, streaksync, smoke (fast batch) pass. Pure data test, no browser difference. Full suite not run this time.
