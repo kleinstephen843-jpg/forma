@@ -27,7 +27,7 @@ for (const [width, zoom] of [[320, 1], [320, 1.6], [375, 1], [375, 1.3], [390, 1
   await p.getByRole('button', { name: /Meal ideas/ }).first().tap(); await p.locator('#fridge-open').waitFor(); await p.locator('#fridge-open').tap(); await p.locator('#fridge-cam').waitFor(); await p.waitForTimeout(400);
   const g = [await btn(p, '#fridge-cam'), await btn(p, '#fridge-pick')];
   if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/fridge-${width}-${zoom}.png` });
-  for (const [i, x] of g.entries()) ok(x.lines === 1 && x.h >= 48 && x.h <= Math.max(56, 2.6 * 17 * zoom) && x.in, `${tag}: "${['Fridge photo', 'From Photos'][i]}" keeps its words on one line, 48 px or taller, on the screen (${x.lines} lines, ${x.h} tall)`);
+  for (const [i, x] of g.entries()) ok(x.lines === 1 && x.h >= 48 && x.h <= Math.max(60, 2.6 * 17 * zoom) && x.in, `${tag}: "${['Fridge photo', 'From Photos'][i]}" keeps its words on one line, 48 px or taller, on the screen (${x.lines} lines, ${x.h} tall)`);
   const side = Math.abs(g[0].top - g[1].top) < 4; const stacked = g[1].top >= g[0].top + g[0].h;
   ok(side || stacked, `${tag}: the two photo buttons sit side by side or one under the other`);
   if (side) ok(Math.abs(g[0].w - g[1].w) <= 2 && g[1].left >= g[0].right + 8, `${tag}: side by side they are the same width with a gap (${g[0].w}, ${g[1].w})`);

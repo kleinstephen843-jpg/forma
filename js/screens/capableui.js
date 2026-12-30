@@ -13,7 +13,7 @@ export function CapableCard({ s, today }) {
   if (!due(s, wk)) return null;
   return html`<div class="card tint mt16" id="capable-card"><div class="eyebrow">This week</div>
     <div class="mt8"><b>How capable do you feel this week?</b></div>
-    <div class="row mt12" style="gap:6px;justify-content:space-between">${[1, 2, 3, 4, 5].map((v) => html`<button class="btn ghost" id=${'capable-' + v} aria-label=${FACES[v - 1]} title=${FACES[v - 1]} style="flex:1;min-height:56px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px" onClick=${() => store.update((x) => { x.capable = answer(x, wk, v); })}><${Face} v=${v} /><span class="tiny">${FACES[v - 1]}</span></button>`)}</div>
+    <div class="row mt12 u-wrap" style="gap:6px;justify-content:space-between">${[1, 2, 3, 4, 5].map((v) => html`<button class="btn ghost" id=${'capable-' + v} aria-label=${FACES[v - 1]} title=${FACES[v - 1]} style="flex:1;min-width:clamp(18%,(14rem + 64px - 100%)*999,30%);min-height:56px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px" onClick=${() => store.update((x) => { x.capable = answer(x, wk, v); })}><${Face} v=${v} /><span class="tiny" style="font-size:min(.9375rem,5vw)">${FACES[v - 1]}</span></button>`)}</div>
     <div class="row mt8"><button class="link" id="capable-skip" onClick=${() => store.update((x) => { x.capable = skip(x, wk); })}>Not this week</button></div></div>`;
 }
 export function CapableTrend({ s }) {

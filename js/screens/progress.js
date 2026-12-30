@@ -513,7 +513,7 @@ function YourResults({ s }) {
   return html`<div id="your-results" data-track=${r.track}>
     <div class="section-title"><h2>Your results</h2></div>
     ${r.cards.length === 0 ? html`<div class="card" id="results-hint"><p class="small u-ink2" style="margin:0">${r.hint}</p></div>` : r.cards.map((c) => html`<div class="card mt8" data-result=${c.id}>
-      <div class="row between"><b>${c.title}</b>${c.big && html`<span class="n" style="font-weight:700;font-size:1.4em">${c.big}</span>`}</div>
+      <div class="row between u-wrap"><b>${c.title}</b>${c.big && html`<span class="n" style="font-weight:700;font-size:min(1.4em,10vw);overflow-wrap:normal;margin-left:auto">${c.big}</span>`}</div>
       ${c.lines.map((l) => html`<div class="small mt8">${l}</div>`)}</div>`)}
   </div>`;
 }

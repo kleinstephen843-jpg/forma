@@ -34,8 +34,8 @@ export function RecapCard({ s, today }) {
 export function RecapRow({ s, today }) {
   const [open, setOpen] = useState(false);
   const r = recapFor(s, today); if (!r) return null;
-  return html`<div class="card mt8" id="recap-row"><div class="row between"><b>${r.label} recap</b>
-    <button class="btn ghost" id="recap-reopen" style="min-height:44px" onClick=${() => setOpen(true)}>Open</button></div>
+  return html`<div class="card mt8" id="recap-row"><div class="row between u-wrap"><b>${r.label} recap</b>
+    <button class="btn ghost" id="recap-reopen" style="min-height:48px;margin-left:auto" onClick=${() => setOpen(true)}>Open</button></div>
     ${open && html`<${RecapSheet} r=${r} onClose=${() => setOpen(false)} />`}</div>`;
 }
 
@@ -45,5 +45,5 @@ export function ThenNowCard({ s, today }) {
   const r = thenNowFor(s, today);
   return html`<div class="card tint mt16" id="thennow-card"><div class="eyebrow">${r.title}</div>
     ${r.lines.map((l) => html`<div class="mt8">${l}</div>`)}
-    <button class="link mt8" id="thennow-dismiss" style="min-height:44px" onClick=${() => store.update((d) => { d.settings = d.settings || {}; d.settings.thenNowSeen = r.key; })}>Got it</button></div>`;
+    <button class="link mt8" id="thennow-dismiss" style="min-height:48px" onClick=${() => store.update((d) => { d.settings = d.settings || {}; d.settings.thenNowSeen = r.key; })}>Got it</button></div>`;
 }
