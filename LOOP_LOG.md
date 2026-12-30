@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-30 ~09:30 UTC (improver, Phase 50) — E8.2 native reminders and Apple Health extras, off
+- New `js/native.js`: one local iPhone reminder at her chosen hour (Capacitor Local Notifications), planned for tomorrow if she already trained, re-planned on app open, after a workout and when the hour changes; permission asked only on the "Turn on reminders" tap (Profile, native only). `js/health.js`: read latest weight (tap only, adds to weights if that day is empty), save finished workouts (own switch, off by default). All behind `PUSH_OPEN` / `HEALTH_OPEN` (still false). Web unchanged. `launch/APP_STORE.md` and `ios/Info.plist.additions.txt` updated.
+- Verified: `tests/e8_2.mjs` (mocked plugins, also checks every touched module loads), health, e2_3ui in Chromium + WebKit; playersmall, ioswrap, smoke pass. Caught and fixed my own missing `;` in player.js before commit (smoke caught it). Size budgets raised a little (size.mjs). Full suite not run this time.
+- Owner items: on the Mac, confirm the Health plugin's weight read and workout save names (not confirmed); flags stay off.
+
 ## Run — 2026-12-30 ~11:00 UTC (improver, Phase 50) — E8.1 iPhone bundle and January checklist
 - `launch/JANUARY.md` now has a 25-step copy-paste checklist from "open the box" to Mom's TestFlight (Xcode, signing, bundle id, icons and splash from `icons/`, first build, Archive, upload, TestFlight). `ios/build-www.sh` already copies all of `js/`, `css/`, `icons/`, so it takes every new file; `Info.plist.additions.txt` already lists camera (meal and progress photos), photo library, Health read, notifications (no key). Health write key is E8.2's call.
 - New `tests/e8_1.mjs`: every SHELL file is in the bundle, no tests/server/tools/guides/media/sw.js, no secret-looking text, permission notes and checklist present.

@@ -42,8 +42,10 @@ const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.l
 // 2026-12-30 (E6.3): files 140 -> 142, shell 1155 -> 1165, JS 1025 -> 1035, first visit 480 -> 490 KB (js/moments.js, momentsui.js).
 // 2026-12-30 (E7.2): files 142 -> 143 (js/voice.js).
 // 2026-12-30 (E7.3): files 143 -> 144, shell 1165 -> 1170 KB (js/names.js).
+// 2026-12-30 (E8.2): files 144 -> 145 (js/native.js, iPhone-only reminders).
+// 2026-12-30 (E8.2): shell 1170 -> 1180, JS 1035 -> 1045, first visit 490 -> 495 KB (native reminders, Health weight and workout write).
 // 2026-12-30 (E6.2): files 138 -> 140, shell 1145 -> 1155, JS 1015 -> 1025 KB (js/recap.js, recapui.js).
-ok(total <= 1170 * 1024, 'whole shell (without recipe text) under 1170 KB');
+ok(total <= 1180 * 1024, 'whole shell (without recipe text) under 1180 KB');
 // 2026-12-29 (E3.2): shell 1030 -> 1040 KB. Then-vs-now photo compare (about 4 KB).
 // 2026-12-29 (E3.3): JS 910 -> 930 KB. Measurements module and sheet (about 3 KB).
 // 2026-12-14 (KK13): shell 880 -> 886, JS 765 -> 770, first visit 300 -> 304 KB. Join-day helper, plan-name helper, hidden weight column (about 3 KB of text).
@@ -55,14 +57,14 @@ ok(total <= 1170 * 1024, 'whole shell (without recipe text) under 1170 KB');
 // 2026-12-08: 745 -> 750 KB (the shell sat on the line; WK3 focus fix + persona walks).
 // 2026-12-09: 750 -> 755 KB (hide-numbers now covers Profile, Meal ideas, planner, recipe and scan, KK5a).
 // 2026-12-09 (persona 58): 755 -> 760 KB (time away from a workout is set aside; the late rest chime is skipped).
-ok(js <= 1035 * 1024, 'JavaScript in the shell (without recipe text) under 1035 KB');
+ok(js <= 1045 * 1024, 'JavaScript in the shell (without recipe text) under 1045 KB');
 // 2026-12-09 (persona 71-77): JS 760 -> 765 KB. Plan workout reuse, typed-servings note, old-workout note.
 // N2 (2026-12-06): the shell is the offline copy, saved quietly after the first screen. What a first visit really waits for is the modulepreload list in index.html; Premium, Apple Health and the two sheets now load only when needed.
 const pre = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
 const first = pre.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0);
 console.log('first visit JS: ' + pre.length + ' files, ' + kb(first) + ' KB');
 // 2026-12-30 (E6.2): first visit 470 -> 480 KB (js/recap.js, recapui.js on Home).
-ok(first <= 490 * 1024, 'first-visit JavaScript (the preload list) under 490 KB');
+ok(first <= 495 * 1024, 'first-visit JavaScript (the preload list) under 495 KB');
 // R12 (2026-12-07): the long recipe text now loads on demand (first time Meal ideas or a recipe is opened). Only the short list rides along with the food diary.
 // The allowance below was raised from 250 KB to 500 KB on 2026-12-07 with Nick's yes (ROADMAP.md, "Owner answers for Lane B"), on the condition
 // that the long recipe text keeps loading only when recipes are opened (the guard just above and tests/recipelazy.mjs hold that).
@@ -80,5 +82,5 @@ ok(recipes <= 750 * 1024, 'recipe text under 750 KB (loads on demand since R12; 
 ok(sizes.every(([, s]) => s <= 150 * 1024), 'no single shell file over 150 KB');
 // 2026-12-08 (owner): 100 to 110 so new recipe files have room; the 150 KB per-file cap above stays.
 // 2026-12-28: 110 to 120 for the E-phase modules. 2026-12-29 (E4.1): 120 to 130 for the Prep track modules.
-ok(shell.length <= 144, 'no more than 144 files in the shell');
+ok(shell.length <= 145, 'no more than 145 files in the shell');
 console.log(bad ? 'FAILED' : 'size ok'); process.exit(bad ? 1 : 0);

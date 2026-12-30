@@ -75,6 +75,54 @@ export async function connectHealth() {
   refreshHealth();
   return 'connected';
 }
+// E8.2: two extras, each behind its own tap. (1) read her latest body weight, (2) write finished workouts. Both need HEALTH_OPEN and the iPhone app.
+/** Pure: the newest sample as { date, kg }, or null. */
+export function latestWeight(res) {
+  let best = null;
+  for (const x of Array.isArray(res?.samples) ? res.samples : []) {
+    const t = new Date(x?.startDate); let kg = +x?.value;
+    if (isNaN(t) || !(kg > 0)) continue;
+    if (/lb|pound/i.test(x?.unit || '')) kg = kg * 0.45359237;
+    if (kg < 20 || kg > 400) continue;
+    if (!best || t > best.t) best = { t, kg };
+  }
+  return best ? { date: dayOf(best.t), kg: Math.round(best.kg * 10) / 10 } : null;
+}
+/** Ask for weight (read) and workouts (write). Only from a tap. Resolves 'connected', 'denied' or 'error'. */
+export async function connectHealthExtras() {
+  if (!healthAvailable()) return 'error';
+  try {
+    const r = await plugin().requestAuthorization({ read: ['steps', 'calories', 'workouts', 'weight'], write: ['workouts'] });
+    if (r && Array.isArray(r.readDenied) && r.readDenied.length >= 4 && !(r.readAuthorized || []).length && !(r.writeAuthorized || []).length) return 'denied';
+  } catch { return 'error'; }
+  store.update((st) => { st.health = { ...(st.health || {}), on: true, hidden: true, extras: true }; });
+  return 'connected';
+}
+/** Read her newest weight from Health and add it to her weights if that day has none. Tap only. Returns { date, kg } or null. */
+export async function importHealthWeight(now = new Date()) {
+  if (!healthConnected() || !store.get().health?.extras) return null;
+  try {
+    const start = new Date(now); start.setDate(start.getDate() - 30);
+    const w = latestWeight(await plugin().readSamples({ dataType: 'weight', startDate: iso(start), endDate: iso(now), limit: 30 }));
+    if (!w) return null;
+    store.update((st) => { if (!st.weights.some((x) => x.date === w.date)) st.weights.push({ date: w.date, kg: w.kg }); });
+    return w;
+  } catch { return null; }
+}
+/** Write a finished workout to Health. Only when she turned it on. Quiet on any failure. */
+export async function writeHealthWorkout(h) {
+  const s = store.get();
+  if (!healthConnected(s) || !s.health?.extras || !s.health?.writeOn || !h || !(h.startedAt > 0) || !(h.endedAt > h.startedAt)) return false;
+  try {
+    const p = plugin();
+    // Method name to confirm on the Mac with the real plugin (see launch/JANUARY.md).
+    if (typeof p.saveWorkout !== 'function') return false;
+    await p.saveWorkout({ workoutType: 'traditionalStrengthTraining', startDate: iso(new Date(h.startedAt)), endDate: iso(new Date(h.endedAt)) });
+    return true;
+  } catch { return false; }
+}
+export const setHealthWrite = (on) => store.update((st) => { st.health = { ...(st.health || {}), writeOn: !!on }; });
+
 /** "Not now": hide the card. */
 export const hideHealthCard = () => store.update((st) => { st.health = { ...(st.health || {}), hidden: true }; });
 /** Disconnect: stop reading and forget what was kept from Apple Health. (Apple's own permission is changed in Settings > Health.) */

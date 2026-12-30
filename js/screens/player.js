@@ -1,6 +1,8 @@
 // START WORKOUT: guided player with sets, rest timer, next-up preview and a summary.
 import { html, useState, useEffect, useRef } from '../lib.js';
 import { syncPush } from '../push.js';
+import { planNativeReminder } from '../native.js';
+import { writeHealthWorkout } from '../health.js';
 import { PUSH_OPEN, PREMIUM_API, NO_LIVE_CALLS } from '../config.js';
 import { useStore, store, uid } from '../store.js';
 import { Icon, Sheet, confetti, Confirm, toast, InfoTip } from '../ui.js';
@@ -441,7 +443,7 @@ function Summary({ a, units }) {
       });
       st.active = null;
     });
-    if (!savedOnce.current) { savedOnce.current = true; toast('Workout saved to your history'); syncPush(store.get().settings, { trained: ymd(new Date(a.startedAt)), open: PUSH_OPEN, api: NO_LIVE_CALLS ? '' : PREMIUM_API }); }
+    if (!savedOnce.current) { savedOnce.current = true; toast('Workout saved to your history'); syncPush(store.get().settings, { trained: ymd(new Date(a.startedAt)), open: PUSH_OPEN, api: NO_LIVE_CALLS ? '' : PREMIUM_API }); planNativeReminder(store.get().settings, { open: PUSH_OPEN, trainedToday: true }); writeHealthWorkout({ startedAt: a.startedAt, endedAt: a.endedAt }); }
   }
 
   return html`<div class="player" style="justify-content:flex-start">

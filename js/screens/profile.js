@@ -20,6 +20,7 @@ import {
   GOALS, goalLabel, isMinor, calorieFloor, MINOR_FLOOR_NOTE, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
 } from '../calc.js';
 import { buildIcs, workoutDays } from '../reminders.js';
+import { nativeRemindersAvailable, enableNativeReminders, disableNativeReminders, planNativeReminder } from '../native.js';
 import { asksNudge, nudgePlan, NUDGE_HOURS, canOfferPush, enablePush, disablePush, syncPush } from '../push.js';
 import { PUSH_OPEN, PREMIUM_API, NO_LIVE_CALLS } from '../config.js';
 import { HealthProfile } from './healthui.js';
@@ -346,8 +347,17 @@ function NudgeBlock() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const api = NO_LIVE_CALLS ? '' : PREMIUM_API;
-  const setHour = (h) => { store.update((st) => { st.settings.nudgeOff = false; st.settings.reminderHour = h; }); syncPush(store.get().settings, { hour: h, open: PUSH_OPEN, api }); };
-  const setOff = async () => { store.update((st) => { st.settings.nudgeOff = true; }); if (s.settings.pushOn) { await disablePush(s.settings, { api }); store.update((st) => { st.settings.pushOn = false; }); } };
+  const setHour = (h) => { store.update((st) => { st.settings.nudgeOff = false; st.settings.reminderHour = h; }); planNativeReminder(store.get().settings, { open: PUSH_OPEN }); syncPush(store.get().settings, { hour: h, open: PUSH_OPEN, api }); };
+  const setOff = async () => { store.update((st) => { st.settings.nudgeOff = true; }); disableNativeReminders({ open: PUSH_OPEN }); if (s.settings.pushOn) { await disablePush(s.settings, { api }); store.update((st) => { st.settings.pushOn = false; }); } };
+  const native = nativeRemindersAvailable(PUSH_OPEN);
+  async function turnOnNative() {
+    setBusy(true); setMsg('');
+    const r = await enableNativeReminders(s.settings, { open: PUSH_OPEN });
+    setBusy(false);
+    if (r.ok) { store.update((st) => { st.settings.nativeNudgeOn = true; st.settings.nudgeOff = false; }); await planNativeReminder(store.get().settings, { open: PUSH_OPEN, trainedToday: store.get().history.some((h) => h.date === ymd()) }); toast('Reminders are on'); }
+    else setMsg(r.reason === 'denied' ? 'No problem. You can turn reminders on later in your phone’s settings.' : 'Reminders could not be turned on right now. Your calendar reminder still works.');
+  }
+  async function turnOffNative() { store.update((st) => { st.settings.nativeNudgeOn = false; }); await disableNativeReminders({ open: PUSH_OPEN }); toast('Reminders are off'); }
   async function turnOn() {
     setBusy(true); setMsg('');
     const r = await enablePush(s.settings, { open: PUSH_OPEN, api, today: undefined });
@@ -362,7 +372,12 @@ function NudgeBlock() {
     <div class="chips mt8" role="group" aria-label="Nudge time">
       <button class=${'chip u-mh48' + (plan.off ? ' on' : '')} aria-pressed=${plan.off} onClick=${setOff}>No reminders</button>
       ${NUDGE_HOURS.map((h) => html`<button class=${'chip u-mh48' + (!plan.off && plan.hour === h ? ' on' : '')} aria-pressed=${!plan.off && plan.hour === h} onClick=${() => setHour(h)}>${hl(h)}</button>`)}</div>
-    ${canOfferPush(PUSH_OPEN) && !plan.off && html`<div class="mt12">
+    ${native && !plan.off && html`<div class="mt12">
+      ${s.settings.nativeNudgeOn
+        ? html`<div class="row between"><span class="small">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none" onClick=${turnOffNative}>Turn off</button></div>`
+        : html`<button class="btn block tc" disabled=${busy} onClick=${turnOnNative}><${Icon} name="sparkle" size=${18} /> Turn on reminders</button>`}
+      ${msg && html`<p class="tiny mt8" role="status">${msg}</p>`}</div>`}
+    ${!native && canOfferPush(PUSH_OPEN) && !plan.off && html`<div class="mt12">
       ${s.settings.pushOn
         ? html`<div class="row between"><span class="small">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none" onClick=${turnOff}>Turn off</button></div>`
         : html`<button class="btn block tc" disabled=${busy} onClick=${turnOn}><${Icon} name="sparkle" size=${18} /> Turn on reminders</button>`}
