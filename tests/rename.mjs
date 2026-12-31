@@ -28,7 +28,7 @@ await p.waitForSelector('nav.tabbar'); await p.evaluate(() => window.unfold.nav.
 const t = await p.locator('.screen').first().innerText();
 ok(/Our name is now Kindstart\. Everything you saved is still here\./.test(t), 'existing user sees the new-name card');
 const after = await data(p); ok(JSON.stringify({ w: after.weights, h: after.history, d: after.diary }) === before, 'saved data is unchanged');
-await p.getByRole('button', { name: 'OK' }).first().click(); await p.waitForTimeout(300);
+await p.locator('#rename-note').getByRole('button', { name: 'OK' }).click(); await p.waitForTimeout(300);
 ok(!/new name/.test(await p.locator('.screen').first().innerText()), 'OK hides the card');
 await p.reload(); await p.waitForSelector('nav.tabbar'); await p.waitForTimeout(500); await p.evaluate(() => window.unfold.nav.go('home')); await p.waitForTimeout(400);
 ok(!/new name/.test(await p.locator('.screen').first().innerText()), 'never shown twice');
@@ -39,7 +39,7 @@ for (const [label, mut] of [['Falwyna-era', (d) => { d.settings.renameSeen = tru
   await pp.waitForSelector('nav.tabbar'); await pp.evaluate(() => window.unfold.nav.go('home')); await pp.waitForTimeout(500);
   const tt = await pp.locator('.screen').first().innerText();
   ok((tt.match(/Our name is now Kindstart/g) || []).length === 1 && !/Falwyna|FORMA/.test(tt), label + ': exactly one name card, no old name');
-  await pp.getByRole('button', { name: 'OK' }).first().click(); await pp.waitForTimeout(300);
+  await pp.locator('#rename-note').getByRole('button', { name: 'OK' }).click(); await pp.waitForTimeout(300);
   ok((await data(pp)).settings.nameSeen === 'Kindstart', label + ': marker saved'); await pp.context().close();
 }
 const fb = JSON.stringify({ version: 1, profile: { name: 'Mom', units: 'imperial' }, settings: { renameSeen: true }, weights: [{ date: '2026-12-01', kg: 71 }], diary: {}, history: [], exportedAt: '2026-12-02T00:00:00.000Z' });

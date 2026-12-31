@@ -18,7 +18,7 @@ const b = await chromium.launch(); const errs = [];
 async function open(when, settings = {}) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   await ctx.clock.setFixedTime(when);
-  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { version: 1, profile: { name: 'Test', sex: 'female', age: 57, heightCm: 163, weightKg: 68, units: 'imperial', goal: 'tone', activity: 'light', equipment: ['none'], workoutDays: [], diet: 'any', trouble: [], minutes: 30, createdAt: when.getTime() - 40 * 86400000 }, settings: { firstMealHintHidden: true, planCardHidden: true, ...settings } });
+  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { version: 1, profile: { name: 'Test', sex: 'female', age: 57, heightCm: 163, weightKg: 68, units: 'imperial', goal: 'tone', activity: 'light', equipment: ['none'], workoutDays: [], diet: 'any', trouble: [], minutes: 30, createdAt: when.getTime() - 40 * 86400000 }, settings: { onboarded: true, firstMealHintHidden: true, firstWeekHidden: true, planCardHidden: true, ...settings } });
   const p = await ctx.newPage(); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('http://127.0.0.1:5197/'); await p.waitForTimeout(700); return p;
 }
@@ -47,8 +47,8 @@ ok(sundayPlan(st, sun).repeat.length === 0, 'no repeat without history');
 const stBusy = { ...stR, schedule: { weekly: {}, dates: { '2026-12-08': 'r1' } } };
 ok(sundayPlan(stBusy, sun).repeat.length === 1, 'busy day not overwritten');
 { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await ctx.clock.setFixedTime(sun);
-  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { version: 1, profile: { name: 'Test', sex: 'female', age: 57, heightCm: 163, weightKg: 68, units: 'imperial', goal: 'tone', activity: 'light', equipment: ['none'], workoutDays: [], diet: 'any', trouble: [], minutes: 30, createdAt: sun.getTime() - 40 * 86400000 }, routines: [rt], history: stR.history, settings: { firstMealHintHidden: true, planCardHidden: true } });
-  const q = await ctx.newPage(); q.on('console', (m) => m.type() === 'error' && errs.push(m.text())); await q.goto('http://127.0.0.1:5197/'); await q.waitForTimeout(700);
+  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { version: 1, profile: { name: 'Test', sex: 'female', age: 57, heightCm: 163, weightKg: 68, units: 'imperial', goal: 'tone', activity: 'light', equipment: ['none'], workoutDays: [], diet: 'any', trouble: [], minutes: 30, createdAt: sun.getTime() - 40 * 86400000 }, routines: [rt], history: stR.history, settings: { onboarded: true, firstMealHintHidden: true, firstWeekHidden: true, planCardHidden: true } });
+  const q = await ctx.newPage(); q.on('console', (m) => m.type() === 'error' && errs.push(m.text())); q.on('pageerror', (e) => errs.push('PE ' + e.message)); await q.goto('http://127.0.0.1:5197/'); await q.waitForTimeout(700);
   const rb = q.locator('#repeat-week'); ok(await rb.count() === 1, 'repeat button'); ok((await rb.boundingBox()).height >= 48, 'repeat tap target');
   ok(/Repeat last week.s plan \(2 workouts\)/.test(await rb.innerText()), 'repeat text');
   if (OUT) await q.locator('#sunday-plan').screenshot({ path: path.join(OUT, 'sunday-repeat.png') });
@@ -58,7 +58,7 @@ ok(sundayPlan(stBusy, sun).repeat.length === 1, 'busy day not overwritten');
   ok(await q.locator('#sunday-plan').count() === 0, 'card gone after repeat'); }
 // Plan tab button: same action on a non-Sunday (Wednesday 2026-12-09), same open-days rule
 { const wed = new Date(2026, 11, 9, 10); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await ctx.clock.setFixedTime(wed);
-  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { ...stR, version: 1, settings: { firstMealHintHidden: true, planCardHidden: true } });
+  await ctx.addInitScript((o) => { if (!sessionStorage.getItem('s')) { localStorage.setItem('unfold:v1', JSON.stringify(o)); sessionStorage.setItem('s', '1'); } }, { ...stR, version: 1, settings: { onboarded: true, firstMealHintHidden: true, firstWeekHidden: true, planCardHidden: true } });
   const q = await ctx.newPage(); q.on('console', (m) => m.type() === 'error' && errs.push(m.text())); await q.goto('http://127.0.0.1:5197/'); await q.waitForTimeout(700);
   await q.evaluate(() => window.unfold.nav.go('workouts', { tab: 'plan' })); await q.waitForTimeout(500);
   const rb = q.locator('#repeat-week-plan'); ok(await rb.count() === 1, 'plan-tab repeat button'); ok((await rb.boundingBox()).height >= 48, 'plan-tab tap target');

@@ -801,3 +801,7 @@ html[data-track="prep"] .card + .card, html[data-track="prep"] .hero-card + .car
 html[data-track="prep"] .big-num, html[data-track="prep"] .stat .n { font-weight: 700; }
 html[data-track="prep"] .section-title > h2::after { background: #8A8A8A; }
 html[data-track="prep"] .ring-wrap svg circle:last-of-type { stroke: #D4A63A; }
+
+/* Profile row labels stay on one line on normal phones; with huge text on a tiny screen they may wrap (persona85). */
+@container (min-width:7.6em){.nw-wide{white-space:nowrap}}
+.nw-row{container-type:inline-size}

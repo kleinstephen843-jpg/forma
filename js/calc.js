@@ -177,8 +177,8 @@ export function workoutStreakWeeks(state, now = new Date()) {
 export function personalRecords(history) {
   const best = {};
   for (const h of history) {
-    for (const ex of h.exercises) {
-      for (const s of ex.sets) {
+    for (const ex of h.exercises || []) {
+      for (const s of ex.sets || []) {
         if (!s.done) continue;
         const w = +s.weight || 0, reps = +s.reps || 0;
         const cur = best[ex.exId];

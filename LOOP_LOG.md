@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-31 ~02:00 UTC (improver, quiet mode) — LL3 fixes: rename, wrapup, persona85, sundayplan
+- `rename`, `wrapup`: stale tests (test now clicks OK inside the new-name card; wrapup seed sets `recapSeen`/`thenNowSeen` so the monthly recap and 4-weeks-ago cards do not count). `persona85`: my lb9 `nowrap` on two Profile labels overflowed at 320 px with 200% bold text; now `nowrap` applies only when the row is wide enough (container query `.nw-row`/`.nw-wide`), lb9 still passes. `sundayplan`: test seed was missing `onboarded`/`firstWeekHidden`, and the app crashed on a history entry without `exercises` (`personalRecords` in `js/calc.js`); it now tolerates that. sw v443.
+- Verified: all five (those four plus lb9) in Chromium (run-fast FAST PASS) and WebKit (all pass). Slices 9-12 of the daily suite still not run. Owner items: none.
+
 ## Run — 2026-12-31 ~00:30 UTC (improver, quiet mode) — LL3 daily full suite (slices 1-8)
 - Slices 1-8 of 12: 8 files failed under load; alone, rename, wrapup, persona85 and sundayplan still FAIL (details in QA.md, Lane A, open); a2 only timed out. Slices 9-12 not run (45-minute limit). No app change, sw unchanged. Owner items: none.
 
