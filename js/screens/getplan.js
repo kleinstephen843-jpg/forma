@@ -62,12 +62,12 @@ export function PlanSheet({ onClose }) {
       <div class="chips">${minutesFor(trackOf(p0)).map((m) => html`<button class=${'chip' + (f.minutes === m ? ' on' : '')} style="min-width:76px;min-height:48px"
         onClick=${() => setF({ ...f, minutes: m })}>${m} min</button>`)}</div>`}
     ${step === 3 && html`<p class="small" style="margin:0 0 12px">${trackOf(p0) === 'gentle' ? 'A gentle 4-week start, shaped around your answers.' : 'Shaped around your answers.'}</p>
-      <div class="u-g8 grid2">${prog.weeks.map((w) => html`<div class=${'card' + (w.week === 1 ? ' tint' : '')} style="padding:12px;margin:0">
+      <div class="u-g8 grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,max(6rem,34%)),1fr))">${prog.weeks.map((w) => html`<div class=${'card' + (w.week === 1 ? ' tint' : '')} style="padding:12px;margin:0">
         <div class="small"><b>Week ${w.week}</b></div><div class="u-mt4 small">${w.note}</div></div>`)}</div>
       <h3 style="margin:18px 0 6px">This week</h3>
       ${prog.weeks[0].workouts.map((w, i) => html`<div class="card mt8"><b>${w.name}</b>
-        <div class="u-mt4 small">${w.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
-        <div class="tiny" style="margin-top:6px">${w.exercises.length} moves${days[i] != null && (useDays || !busy) ? ' · ' + DOW[days[i]] : ''}</div></div>`)}
+        <div class="u-mt4 small">${w.exercises.map((x) => nm(x.exId)).join('\u00a0· ')}</div>
+        <div class="tiny" style="margin-top:6px">${w.exercises.length} moves${days[i] != null && (useDays || !busy) ? '\u00a0· ' + DOW[days[i]] : ''}</div></div>`)}
       ${busy && html`<button class="list-item mt12" role="switch" aria-checked=${useDays} onClick=${() => setUseDays(!useDays)}
         style="width:100%;text-align:left;min-height:56px;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit">
         <span class="grow"><b>Use the plan on my workout days</b>

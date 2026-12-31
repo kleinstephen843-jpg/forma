@@ -53,11 +53,11 @@ export function MacrosSheet({ s, onClose }) {
   });
   const set = (id, k, v) => setDays((o) => ({ ...o, [id]: { ...o[id], [k]: v } }));
   const setDow = (i, v) => setPat((a) => { const n = a.slice(); n[i] = v; save(days, n); return n; });
-  const field = (id, k, label) => html`<label class="small" style="flex:1;min-width:70px">${label}<input class="input" type="number" inputmode="numeric" min="0" id=${'mac-' + id + '-' + k} value=${days[id][k] || ''} onInput=${(e) => set(id, k, e.target.value)} onBlur=${() => save()} style="min-height:44px" /></label>`;
+  const field = (id, k, label) => html`<label class="small" style="flex:1;min-width:calc(50% - 4px);overflow-wrap:normal;font-size:min(1rem,7vw)">${label}<input class="input" type="number" inputmode="numeric" min="0" id=${'mac-' + id + '-' + k} value=${days[id][k] || ''} onInput=${(e) => set(id, k, e.target.value)} onBlur=${() => save()} style="min-height:48px;padding:8px 10px" /></label>`;
   return html`<${Sheet} title="Macros by day type" onClose=${() => { save(); onClose(); }}>
     <p class="small">Set your own targets for each kind of day, or let your coach set them. Leave a type empty to use your usual targets.</p>
     ${DAY_TYPES.map((d) => { const w = lowWarning(days[d.id]); return html`<div class="card mt12"><b>${d.label}</b>
-      <div class="row mt8" style="gap:8px;flex-wrap:wrap">${field(d.id, 'calories', 'Calories')}${field(d.id, 'protein', 'Protein g')}${field(d.id, 'carbs', 'Carbs g')}${field(d.id, 'fat', 'Fat g')}</div>
+      <div class="row mt8" style="gap:8px;flex-wrap:wrap">${field(d.id, 'calories', 'Calories')}${field(d.id, 'protein', 'Protein\u00a0g')}${field(d.id, 'carbs', 'Carbs\u00a0g')}${field(d.id, 'fat', 'Fat\u00a0g')}</div>
       ${w && html`<p class="small mt8 low-warn" id=${'warn-' + d.id} role="status">${w}</p>`}</div>`; })}
     <div class="small mt12" id="pattern-l"><b>Weekly pattern</b></div>
     <div class="col mt8">${[1, 2, 3, 4, 5, 6, 0].map((i) => html`<label class="row between small" style="gap:8px"><span>${DOW[i]}</span><select class="input" id=${'pat-' + i} style="min-height:44px;flex:1;max-width:60%" value=${pat[i]} onChange=${(e) => setDow(i, e.target.value)}><option value="">Usual targets</option>${DAY_TYPES.map((d) => html`<option value=${d.id} selected=${pat[i] === d.id}>${d.label}</option>`)}</select></label>`)}</div>
