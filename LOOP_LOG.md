@@ -2286,3 +2286,6 @@ Workstreams: (1) food database 600+, (2) AI scanner quality, (3) cartoon exercis
 
 ## Run — 2026-12-30 ~22:55 UTC (improver, quiet mode) — LL3 check of open QA rows
 - Re-ran the open Lane A rows alone: polishicons, polishinstead, polishstretch pass; lb9sheets passes (2m14s, slow only). Closed them in QA.md. No app change, sw unchanged (v440). Owner items: none.
+
+## Run — 2026-12-31 ~03:15 UTC (improver, quiet mode) — LL3 daily full suite (slices 9-12)
+- Slice 9: 34 of 35 pass; `persona23` failed under load and passes alone (load flake, not fixed). Slices 11 and 12: all pass. Slice 10: 29 of 35 ran, all ok, then hit the 14-minute cap (last 6 tests not run). With slices 1-8 from the 00:30 run (those failures fixed at sw v443), the daily suite is covered except the last 6 tests of slice 10. No app change, sw unchanged. Owner items: none.
