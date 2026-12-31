@@ -350,7 +350,7 @@ function FilmMode({ ex, idx, count, activeSet, restUntil, unit, onDone, onSkip, 
   return html`<div id="film-mode" class="film-mode" role="dialog" aria-label="Filming mode">
     <div class="film-lift">${ex.name}</div>
     ${resting ? html`<div id="film-rest" class="film-big" role="timer">${fmtClock(left)}</div><div class="film-sub">Rest</div>`
-      : html`<div id="film-count" class="film-big">Set ${cur} of ${total}</div><div class="film-sub">${set.reps || ''} ${ex.unit === 'sec' ? 'sec' : 'reps'}${+set.weight > 0 ? ' · ' + weightOut(set.weight, unit) + ' ' + wUnit(unit) : ''}</div>`}
+      : html`<div id="film-count" class="film-big">Set ${cur} <span class="u-nw">of ${total}</span></div><div class="film-sub">${set.reps || ''} ${ex.unit === 'sec' ? 'sec' : 'reps'}${+set.weight > 0 ? html` · <span class="u-nw">${weightOut(set.weight, unit)} ${wUnit(unit)}</span>` : ''}</div>`}
     <div class="film-btns">
       ${resting ? html`<button class="btn white" onClick=${onSkip}>Skip rest</button>`
         : activeSet >= 0 ? html`<button id="film-done" class="btn white" onClick=${onDone}>Set done</button>` : null}

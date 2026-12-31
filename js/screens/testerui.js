@@ -15,7 +15,7 @@ function CheckinSheet({ d, today, onClose }) {
   return html`<${Sheet} title=${'Day ' + d + ' check-in'} onClose=${onClose}>
     <div class="small u-ink2">Four quick questions. Your answers stay on this phone until you choose to send them.</div>
     <div class="mt12"><b>How would you rate Kindstart, 1 to 10?</b></div>
-    <div class="row mt8" style="gap:6px;flex-wrap:wrap">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => html`<button class=${'btn ' + (rating === n ? '' : 'ghost')} id=${'tester-r' + n} aria-pressed=${rating === n} style="min-width:44px;min-height:44px;padding:4px" onClick=${() => setRating(n)}>${n}</button>`)}</div>
+    <div class="row mt8" style="gap:6px;flex-wrap:wrap">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => html`<button class=${'btn ' + (rating === n ? '' : 'ghost')} id=${'tester-r' + n} aria-pressed=${rating === n} style="min-width:48px;min-height:48px;padding:4px" onClick=${() => setRating(n)}>${n}</button>`)}</div>
     <label class="mt12" style="display:block"><b>What did you love?</b><textarea id="tester-loved" class="input mt8" rows="2" maxlength="600" value=${loved} onInput=${(e) => setLoved(e.target.value)}></textarea></label>
     <label class="mt12" style="display:block"><b>What annoyed you?</b><textarea id="tester-annoyed" class="input mt8" rows="2" maxlength="600" value=${annoyed} onInput=${(e) => setAnnoyed(e.target.value)}></textarea></label>
     <div class="mt12"><b>How would you feel if Kindstart disappeared?</b></div>
@@ -32,6 +32,6 @@ export function TesterCard({ today }) {
   if (!d) return null;
   return html`<div class="card tint mt16" id="tester-card"><div class="eyebrow">Tester check-in</div>
     <div class="mt8"><b>Day ${d}: how is Kindstart going?</b></div><div class="small u-ink2 mt4">Four quick questions. Nothing is sent unless you tap send.</div>
-    <div class="row mt12" style="gap:12px"><button class="btn" id="tester-open" onClick=${() => setOpen(true)}>Answer now</button><button class="link" id="tester-skip" onClick=${() => { skip(rec, d); bump((n) => n + 1); }}>Not now</button></div>
+    <div class="row u-wrap mt12" style="gap:12px"><button class="btn u-nw" id="tester-open" onClick=${() => setOpen(true)}>Answer now</button><button class="link u-nw" id="tester-skip" onClick=${() => { skip(rec, d); bump((n) => n + 1); }}>Not now</button></div>
     ${open && html`<${CheckinSheet} d=${d} today=${today} onClose=${() => { setOpen(false); bump((n) => n + 1); }} />`}</div>`;
 }

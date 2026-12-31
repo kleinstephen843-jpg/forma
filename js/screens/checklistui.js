@@ -24,7 +24,7 @@ function ChecklistSheet({ s, onClose }) {
   const add = () => { const it = cleanItem({ name, amount }); if (!it) return; store.update((d) => { d.checklist = [...itemsOf(d), it]; }); setName(''); setAmount(''); };
   const del = (id) => store.update((d) => { d.checklist = itemsOf(d).filter((i) => i.id !== id); });
   return html`<${Sheet} title="My checklist" onClose=${onClose}>
-    ${items.map((i) => html`<div class="row mt8" style="min-height:48px;align-items:center;justify-content:space-between"><span>${i.name}${i.amount ? ' · ' + i.amount : ''}</span><button class="btn ghost chk-del" data-id=${i.id} aria-label=${'Remove ' + i.name} onClick=${() => del(i.id)}>Remove</button></div>`)}
+    ${items.map((i) => html`<div class="row u-wrap mt8" style="min-height:48px;align-items:center"><span style="flex:1 1 9em;min-width:min-content;overflow-wrap:normal">${i.name}${i.amount ? ' · ' + i.amount : ''}</span><button class="btn ghost chk-del u-nw" style="margin-left:auto" data-id=${i.id} aria-label=${'Remove ' + i.name} onClick=${() => del(i.id)}>Remove</button></div>`)}
     <label class="small mt12" style="display:block" for="ck-name">Name (your own, e.g. water, salt, a supplement)</label>
     <input id="ck-name" class="input" value=${name} onInput=${(e) => setName(e.target.value)} style="min-height:48px" maxlength="40" />
     <label class="small mt12" style="display:block" for="ck-amount">Amount (your own)</label>
