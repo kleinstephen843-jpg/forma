@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-31 ~05:45 UTC (improver, quiet mode) — LL3 fix: a2 (test only)
+- `a2` failed alone: same cause as `strangerweek`, Home's kind line "Missed a day? It just waits for you." matched the "no shame" word check. Test now ignores that one line. No app change, sw unchanged. polishlevel, lb9sheets, freescansui all pass alone now (earlier timeouts were load). Daily full suite was already complete at 03:55.
+- Verified: a2 in Chromium (pass) and WebKit (installed WebKit first; ALL PASS). Owner items: none.
+
 ## Run — 2026-12-31 ~03:55 UTC (improver, quiet mode) — LL3 daily suite slices 9-12, strangerweek fix
 - Slices 9-12 run: 11 and 12 pass; slice 9 persona23 failed under load, passes alone (flake, not touched); slice 10 hit the 14 min cap after test 31, so I ran its last four alone: `strangerweek` failed alone because Home now says "Missed a day? It just waits for you." and the test's "never scolds" word check matched "Missed". Test now ignores that one kind line. No app change, sw unchanged.
 - Verified: strangerweek in Chromium (FAST PASS) and WebKit (ALL PASS). Today's full suite is now complete. Owner items: none.

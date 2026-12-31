@@ -215,7 +215,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   // ---- 5. nine days later: week boundary, two missed workouts, come back
   const later = new Date(NOW.getTime() + 9 * 86400000);
   const p2 = await openApp(b, 5412, d, { errs, now: later });
-  await shot(p2, 'a2-nine-days-later'); const hb = await p2.locator('body').innerText();
+  await shot(p2, 'a2-nine-days-later'); const hb = (await p2.locator('body').innerText()).replace(/Missed a day\? It just waits for you\./g, '');
   ok(!/NaN|undefined|behind|failed|missed/i.test(hb), 'no shame or NaN after missed days');
   ok(/Welcome back|Week 1|Week 2|Start/i.test(hb), 'Home still offers a next step after 9 days away');
   await p2.getByRole('button', { name: /Start (easy )?workout/ }).first().tap(); await p2.waitForTimeout(700);
