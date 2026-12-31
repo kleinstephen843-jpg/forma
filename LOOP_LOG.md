@@ -1,5 +1,8 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-31 ~00:30 UTC (improver, quiet mode) — LL3 daily full suite (slices 1-8)
+- Slices 1-8 of 12: 8 files failed under load; alone, rename, wrapup, persona85 and sundayplan still FAIL (details in QA.md, Lane A, open); a2 only timed out. Slices 9-12 not run (45-minute limit). No app change, sw unchanged. Owner items: none.
+
 ## Run — 2026-12-30 ~21:45 UTC (improver, quiet mode) — LL3 fix: lb9
 - `lb9` failed alone (not a timeout): on Profile, the new "Start my first 30 days" row (E5.2) and "Workout days" (long value) wrapped their labels, and the long "Weekly how capable do you feel" label is allowed to wrap. Labels now stay on one line and the hint wraps to the right instead. sw v440.
 - Verified: lb9, e5_2 in Chromium (run-fast FAST PASS) and WebKit (installed WebKit first; all pass). freescansui passes alone; lb9sheets timed out at 200 s under a single run (not fixed, still open in QA.md). Owner items: none.
