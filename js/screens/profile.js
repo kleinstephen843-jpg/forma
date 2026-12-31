@@ -14,7 +14,7 @@ import { startCapable } from '../capable.js';
 import { buildBackup, parseBackup, photoSizeMB } from '../backup.js';
 import { allPhotos, putPhoto } from '../photos.js';
 import { TRACKS, trackOf, trackLabel } from '../track.js';
-import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip } from '../ui.js';
+import { Icon, Sheet, NumInput, Seg, toast, Confirm, Notice, InfoTip, fitName } from '../ui.js';
 import { clampNum, cleanText } from '../clean.js';
 import {
   GOALS, goalLabel, isMinor, calorieFloor, MINOR_FLOOR_NOTE, ACTIVITY, suggestTargets, currentTargets, latestProfile, heightLabel, weightOut, wUnit, CM_PER_IN, lbToKg, DOW, ymd,
@@ -47,7 +47,7 @@ export function Profile({ params = {} }) {
   const goal = GOALS.find((g) => g.id === p.goal);
 
   return html`<div class="screen">
-    <div class="topbar"><div><div class="eyebrow">Profile</div><h1>${p.name}</h1></div></div>
+    <div class="topbar"><div><div class="eyebrow">Profile</div><h1 style=${fitName(p.name, '2.125rem')}>${p.name}</h1></div></div>
 
     <div class="hero-card">
       <div class="row between u-wrap" style="align-items:flex-start;gap:12px"><div style="min-width:0"><div class="small">Goal</div><h2 style="color:#FFFFFF">${goal?.emoji} ${goal && goalLabel(goal, p)}</h2></div>

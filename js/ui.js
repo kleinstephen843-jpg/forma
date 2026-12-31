@@ -319,3 +319,5 @@ export function NumInput({ value, onChange, placeholder, unit, step = 'any', ari
     ${unit && html`<em>${unit}</em>`}
   </div>`;
 }
+// A long first name stays in one piece on a narrow phone at large text: its size stops growing where the longest word fits.
+export const fitName = (n, base = '1em') => `font-size:min(${base},max(1.25rem,calc((100vw - 40px)/${(Math.max(1, ...String(n || '').split(/\s+/).map((w) => w.length)) * .64).toFixed(1)})))`;

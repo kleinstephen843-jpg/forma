@@ -236,7 +236,7 @@ export function Onboarding() {
               <div class="stat"><span class="n" style=${`color:${c}`}>${v}</span><span class="small">g</span></div></div>`)}
         </div>
         <div class="card tint mt12"><div class="row"><span class="u-fs15">🗓️</span>
-          <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${f.workoutDays.map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
+          <div class="small" style="color:var(--sage-d)">We’ll also create a <b>Full Body Starter</b> workout using your equipment and add it to your ${[...f.workoutDays].sort().map((d) => DOW[d]).join(', ')} schedule.</div></div></div>
         <div class="card mt12" id="setup-track"><div class="row between"><div class="small">Your track: <b>${trackLabel(profile.track).replace(' ', ' ')}</b></div>
           <button class="link" id="track-change" style="flex:none" onClick=${() => set('track', TRACKS[(TRACKS.findIndex((x) => x.id === profile.track) + 1) % 3].id)}>Change</button></div>
           <div class="tiny u-mt4">${(TRACKS.find((x) => x.id === profile.track) || TRACKS[0]).sub}</div></div>
@@ -261,7 +261,7 @@ export function Onboarding() {
               <div class="u-mt4 small">${w.note}</div></div>`)}</div>
           <h2 style="margin:22px 0 8px">This week</h2>
           ${w1.workouts.map((wk, i) => html`<div class="card mt8"><b>${wk.name}</b>
-            <div class="u-mt4 small">${wk.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
+            <div class="u-mt4 small">${wk.exercises.map((x) => nm(x.exId)).join(' · ')}</div>
             <div class="tiny" style="margin-top:6px">${wk.exercises.length} moves · about ${prog.minutes} min${f.workoutDays[i] != null ? ' · ' + DOW[[...f.workoutDays].sort()[i]] : ''}</div></div>`)}
           ${accountsOn && html`<div class="card tint mt12" id="setup-account"><b>Keep your progress safe</b>
             <div class="small u-mt4">${signedIn() ? 'Your free account is ready. ✓' : 'Create your free account so your information is always there, even on a new phone.'}</div>

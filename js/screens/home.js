@@ -3,7 +3,7 @@ import { html } from '../lib.js';
 import { BackupHomeCard, useAccount } from './accountui.js';
 import { useStore, store } from '../store.js';
 import { nav } from '../nav.js';
-import { Icon, Ring, CountUp, MacroBar, InfoTip, toast } from '../ui.js';
+import { Icon, Ring, CountUp, MacroBar, InfoTip, toast, fitName } from '../ui.js';
 import {
   ymd, greeting, isMinor, currentTargets, dayTotals, workoutForDate, joinDay, completedOn, startOfWeek, addDays, histDay,
   DOW, fmtDate, r0, activeWeeksStreak, showedUpStreak, showedUpDates, REST_PASSES_PER_WEEK, weightOut, wUnit, fmtDuration, weeklyRecap, lbToKg,
@@ -92,7 +92,7 @@ export function Home() {
     <div class="topbar">
       <div>
         <div class="eyebrow">${fmtDate(today)}</div>
-        <h1 class="greet">${s.settings.starterDefaults && s.profile.name === 'Friend' ? greetingFor(s.profile.track) : html`${greetingFor(s.profile.track)},<br /><span class="greet-name">${s.profile.name}</span>`}</h1>
+        <h1 class="greet">${s.settings.starterDefaults && s.profile.name === 'Friend' ? greetingFor(s.profile.track) : html`${greetingFor(s.profile.track)},<br /><span class="greet-name" style=${fitName(s.profile.name)}>${s.profile.name}</span>`}</h1>
       </div>
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>
@@ -214,7 +214,7 @@ export function Home() {
     ${step && !step.finished && !doneToday.length && html`<div class="hero-card mt16">
       <div class="row between top"><div><div class="small">${rawRoutine?.note === 'From your 4-week plan' ? 'Today · ' + (s.plan?.name || 'your 4-week plan') : 'Next up · ' + (s.plan?.name || 'your 4-week plan')}</div>
         <h2 style="color:#FFFFFF;margin-top:4px">Week ${step.item.week} · ${step.item.name.replace(/ (?=.$)/, " ")}</h2>
-        <div class="small mt8">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
+        <div class="small mt8" style="font-size:min(1rem,7.5vw)">${routineForEdited(s, step, uid).exercises.length} exercises · about ${estMinutes({ exercises: routineForEdited(s, step, uid).exercises })} min</div></div>
         <span style="font-size:2.125rem">🗒️</span></div>
       <div class="small mt8">Workout ${step.idx + 1} of ${step.total}. Take your time. If you miss a day, it simply waits for you.</div>
       <button class="btn white block tc mt16" onClick=${() => startWorkout(routineForEdited(s, step, uid), { planIdx: step.idx })}><${Icon} name="play" size=${18} fill="currentColor" /> ${rawRoutine ? 'Start workout' : 'Start it today instead'}</button>
@@ -269,7 +269,7 @@ export function Home() {
       : routine
         ? html`<div class="hero-card">
             <div class="row between top"><div><div class="small">Scheduled for today</div><h2 style="color:#FFFFFF;margin-top:4px">${routine.name.replace(/ (?=.$)/, " ")}</h2>
-              <div class="small mt8">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
+              <div class="small mt8" style="font-size:min(1rem,7.5vw)">${routine.exercises.length} exercises · about ${estMinutes(routine)} min</div></div>
               <span style="font-size:2.125rem">💪</span></div>
             <div class="chips mt12">${routine.exercises.slice(0, 4).map((x) => html`<span class="tag" style="background:rgba(255, 255, 255, .16);color:#FFFFFF">${byId[x.exId]?.name}</span>`)}
               ${routine.exercises.length > 4 && html`<span class="tag" style="background:rgba(255, 255, 255, .16);color:#FFFFFF">+${routine.exercises.length - 4}</span>`}</div>
