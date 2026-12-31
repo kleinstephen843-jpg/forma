@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2026-12-31 ~03:55 UTC (improver, quiet mode) — LL3 daily suite slices 9-12, strangerweek fix
+- Slices 9-12 run: 11 and 12 pass; slice 9 persona23 failed under load, passes alone (flake, not touched); slice 10 hit the 14 min cap after test 31, so I ran its last four alone: `strangerweek` failed alone because Home now says "Missed a day? It just waits for you." and the test's "never scolds" word check matched "Missed". Test now ignores that one kind line. No app change, sw unchanged.
+- Verified: strangerweek in Chromium (FAST PASS) and WebKit (ALL PASS). Today's full suite is now complete. Owner items: none.
+
 ## Run — 2026-12-31 ~02:00 UTC (improver, quiet mode) — LL3 fixes: rename, wrapup, persona85, sundayplan
 - `rename`, `wrapup`: stale tests (test now clicks OK inside the new-name card; wrapup seed sets `recapSeen`/`thenNowSeen` so the monthly recap and 4-weeks-ago cards do not count). `persona85`: my lb9 `nowrap` on two Profile labels overflowed at 320 px with 200% bold text; now `nowrap` applies only when the row is wide enough (container query `.nw-row`/`.nw-wide`), lb9 still passes. `sundayplan`: test seed was missing `onboarded`/`firstWeekHidden`, and the app crashed on a history entry without `exercises` (`personalRecords` in `js/calc.js`); it now tolerates that. sw v443.
 - Verified: all five (those four plus lb9) in Chromium (run-fast FAST PASS) and WebKit (all pass). Slices 9-12 of the daily suite still not run. Owner items: none.

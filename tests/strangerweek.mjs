@@ -59,7 +59,7 @@ await p.evaluate(async () => { const { store } = await import('/js/store.js'); s
 // ---- Day 3: she does not open the app at all.  Day 4: she comes back.
 t = await home(3); const s4 = await st();
 ok(s4.streak?.current === 1 && s4.streak?.best === 2, `day 4: streak restarts at 1, best 2 kept (got ${s4.streak?.current}/${s4.streak?.best})`);
-ok(!/lost|broke|failed|missed/i.test(t), 'day 4: the comeback never scolds');
+ok(!/lost|broke|failed|missed/i.test(t.replace(/Missed a day\? It just waits for you\./g, '')), 'day 4: the comeback never scolds');
 await p.evaluate(async () => { const { store } = await import('/js/store.js'); store.update((s) => { const t0 = Date.now(); const h = s.history[0]; s.history.push({ ...h, id: 'w2', date: '2026-12-10', startedAt: t0, endedAt: t0 + 1200000, durationSec: 1200 }); }); });
 // ---- Day 5: a recipe cooked (logged from the recipes list)
 t = await home(4);
