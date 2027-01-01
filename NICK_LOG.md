@@ -2,6 +2,9 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2027-01-01 23:33 UTC run: PUSH FAILED ONCE, THEN WORKED
+- The first `git push origin HEAD:main` of this run's commit (70cc904, polish pass 63, sw v453) was refused by the cloud runner's permission check, not by GitHub. The commit was kept on branch `claude/project-thread-zc95ut`, main was pulled again (nothing new), and the second push went through. Commit 70cc904 is on main. Nothing was lost or changed by the retry.
+
 ## 2027-01-01 23:33 UTC start - Run summary (3-a-day run, the 6:30 PM Eastern one): PLAN STEP 3, APPEARANCE, PASS 63. ONE SMALL FIX ON THE WORKOUTS "PLAN" TAB; A BRAND-NEW LOCK IN AND LIFT PERSON'S FIRST DAY WAS SEARCHED (forma-v453)
 - **Which step:** step 3 of Nick's plan (appearance), in its "re-search" form. `ROADMAP.md` and `QA.md` were read again: still no answer on what Lane B does next, and recipes are still on hold (201 meal ideas). No open `QA.md` row for Lane B. Nothing was pushed by Lane A or the owner since the last Lane B run, so this run did the item the last entry named.
 - **Checks re-run first:** the standing fast check on a clean copy of main, with the two sweeps and the accessibility walk: **FAST PASS, zero console errors.**
