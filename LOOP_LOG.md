@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2027-01-01 ~15:00 UTC (improver, quiet mode) — LL3 fix: Cardio type picker cut off
+- The "Cardio type" picker showed "LISS (steady, e…" at 320 px / 160% text. The first choice is now "LISS (steady)" (js/cardio.js), which fits. Daily full suite was already done today. sw v451.
+- Verified: polishprep, e4_7, e4_5 in Chromium FAST PASS and WebKit ALL PASS. Still open, Lane A: the "Your daily streak" sheet row of day letters at 320 px / 160% (QA.md 2026-12-31). Owner items: none.
+
 ## Run — 2027-01-01 ~13:45 UTC (improver, quiet mode) — LL3 fix: stale reminders line (Lane B report)
 - Profile > "When should we nudge you?" kept saying "Until reminders are on, the calendar below does the reminding." right under "Reminders are on." Now that line shows only when reminders are off (or no reminder option applies). sw v450.
 - Verified: e2_3ui, polishnudge, reminders (plus the fast suite it ran) in Chromium FAST PASS; same three in WebKit (installed WebKit first) ALL PASS. Still open, Lane A: "Cardio type" picker cut at 320 px / 160% text (not touched). Owner items: none.

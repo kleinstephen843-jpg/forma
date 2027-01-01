@@ -2,7 +2,7 @@
 // Stored in optional `cardio` ([{ id, date, type, minutes }]), `steps` ({ 'YYYY-MM-DD': n }) and profile.prep.cardioTarget { minutes?, steps? } (weekly).
 import { ymd, parseYmd, startOfWeek } from './calc.js';
 export const CARDIO_TYPES = [
-  { id: 'liss', label: 'LISS (steady, easy)' }, { id: 'hiit', label: 'HIIT' }, { id: 'stairs', label: 'Stairs' },
+  { id: 'liss', label: 'LISS (steady)' }, { id: 'hiit', label: 'HIIT' }, { id: 'stairs', label: 'Stairs' },
   { id: 'incline', label: 'Incline walk' }, { id: 'bike', label: 'Bike' }, { id: 'row', label: 'Rowing' },
   { id: 'swim', label: 'Swim' }, { id: 'run', label: 'Run' }, { id: 'other', label: 'Other' },
 ];
