@@ -171,3 +171,44 @@ One Premium subscription covers every track (Gentle, Lock In, Lift, Prep). It un
 3. Test in sandbox first: web checkout with a Stripe test card, the iPhone buy, cancel and Restore purchases (steps above in "Testing on the Mac").
 4. Only then set `PURCHASES_OPEN = true` and `IAP_OPEN = true` in `js/config.js`, bump `sw.js` VERSION, push.
 5. Check the Premium page and the paywall once on a phone for each track.
+
+## Listing text v2: four tracks (written 2026-12-31 on the owner's side; **use this instead of the Dec 6 text above**)
+The Dec 6 text above was written before the four tracks (Gentle, Lock In, Lift, Prep), barbell programs, progress photos, demo videos, monthly recaps and big moments. Same rules as before: no medical or weight-loss promises, no "AI" claims beyond Premium's estimates, nothing that is switched off at launch. Reminders and Apple Health are **left out** on purpose: add one line for each only if the owner has switched it on (PUSH_OPEN, HEALTH_OPEN) before submitting. Character counts were checked with a script.
+
+- **Name (max 30):** `Kindstart: Fitness & Meals` (26). Still **not confirmed** free in App Store Connect.
+- **Subtitle (max 30):** `Workouts and meals that fit you` (31, too long) → use `Your workouts, meals and plan` (29).
+- **Keywords (max 100 bytes):** `workout,gym,strength,meal planner,food diary,calorie,protein,macros,home workout,habit,streak` (93 bytes).
+- **Promotional text (max 170):** `Four ways to train: Gentle, Lock In, Lift or Prep. A plan that fits you, a food diary that adds up, and a streak that never shames you.` (135)
+
+```
+Kindstart is a fitness and food app that fits the person using it. Pick how you want to train, and the whole app changes with you: the plan, the words, even the look. No shouting, no shame, no fine print.
+
+FOUR WAYS TO TRAIN
+Gentle: calm, short workouts at home, with an easier version of every move. Made for starting again.
+Lock In: for when you keep starting and stopping. Small daily wins, a streak, weekly challenges and levels.
+Lift: real barbell programs (full body, upper/lower, push/pull/legs and more), sets, reps and weights logged fast, personal bests and strength charts.
+Prep: for people cutting or getting ready for a show. Targets by training or rest day, a weekly weight average, and tighter numbers.
+Switch tracks any time. Nothing you logged is lost.
+
+A PLAN THAT IS READY ON DAY ONE
+Answer a few questions and your 4-week plan is waiting. Every move has a short demo video, plain steps and a gentler option. Miss a day and the plan simply waits for you.
+
+A FOOD DIARY THAT ADDS UP FOR YOU
+Search over 1,000 foods, scan a barcode, or save the meals you eat often. Calories, protein, carbs and fat are tallied for the day. Water too.
+
+EASY MEALS
+About 200 simple recipes with the amounts, one step at a time, and a timer when a step needs one. Plan your week and get one shopping list.
+
+PROGRESS YOU CAN SEE
+Your results on one screen, a monthly recap, a look back at four weeks ago, and a celebration for real milestones (never a scolding comparison). Weight and measurement history, and progress photos that stay on your phone.
+
+YOUR DATA IS YOURS
+Everything is saved on your phone. An account is optional and only used to back up your data and use Kindstart on more than one device. No ads, and we never sell your information.
+
+KINDSTART PREMIUM (optional)
+Premium adds helpers that estimate a meal from a photo, a description or a label, answer your questions, write a short note about your week, and suggest meals from what you have. Estimates are not exact. Everything else in Kindstart stays free.
+
+Kindstart gives general fitness and nutrition information, not medical advice. Talk to your doctor before starting a new exercise or eating plan.
+```
+- **Screenshots:** the Dec 6 set (`tools/store-shots.mjs`, "Anna", Gentle) still works for Gentle. For the four tracks, use the shots in `marketing/tracks/` (375x812, **too small for the store**: Apple wants 1179x2556 or similar; re-run them at the store size before submitting, **[Lane A]**). Suggested order: Gentle Home, Lift player, Lock In Home, Prep Progress, the food diary, a recipe.
+- **Check on the day:** each claim above against the live app (barbell programs, demo videos, monthly recap, barcode scan), and the subscription wording Apple requires (Guideline 3.1.2).

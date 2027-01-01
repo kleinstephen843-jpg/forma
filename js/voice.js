@@ -29,3 +29,10 @@ export function say(key, track, n) {
 export function greetingFor(track, hour = new Date().getHours()) {
   return say(hour < 12 ? 'greetingMorning' : hour < 18 ? 'greetingAfternoon' : 'greetingEvening', track);
 }
+
+/** Home headline split: "Evening" + "You showed up", so the big line stays short ("Evening, Mom") on small phones.
+ *  Gentle has no second part and reads exactly as before ("Good evening"). */
+export function greetingParts(track, hour = new Date().getHours()) {
+  const g = greetingFor(track, hour); const k = g.indexOf('. ');
+  return k < 0 ? { head: g, tail: '' } : { head: g.slice(0, k), tail: g.slice(k + 2) };
+}

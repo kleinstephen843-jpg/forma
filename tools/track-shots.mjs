@@ -11,7 +11,11 @@ for (const track of ['gentle', 'lockin', 'lift', 'prep']) for (const dark of [fa
   const tab = async (re) => { await p.locator('nav.tabbar').getByRole('button', { name: re }).or(p.locator('nav.tabbar a', { hasText: re })).first().click(); await p.waitForTimeout(500); };
   await tab(/Workouts?/i); await p.screenshot({ path: out + tag.replace('%S', 'workouts') });
   await tab(/Progress/i); await p.screenshot({ path: out + tag.replace('%S', 'progress') });
-  try { await tab(/Home/i); await p.getByRole('button', { name: /Start workout|Start today|5-minute stretch|Start/ }).first().click({ timeout: 3000 }); await p.waitForTimeout(700); const g = p.getByText('Got it', { exact: true }); if (await g.count()) await g.first().click({ timeout: 2000 }).catch(() => {}); await p.waitForTimeout(300); await p.screenshot({ path: out + tag.replace('%S', 'player') }); } catch (e) { console.log('no player', track, dark); }
+  // Player: open the track's own planned workout (Lift's barbell day, Prep's gym day), not Home's 5-minute stretch,
+  // and clear the seed's "new badges" toast and confetti so the shot shows the workout (2026-12-31).
+  const startBtn = async () => { for (const re of [/^Start workout/i, /^Start it today instead/i, /^Start today/i, /^Start\b/i]) { const l = p.getByRole('button', { name: re }); if (await l.count()) return l.first(); } return p.getByRole('button', { name: /5-minute stretch/i }).first(); };
+  const clean = () => p.evaluate(() => { document.querySelectorAll('.confetti, .toast').forEach((e) => e.remove()); });
+  try { await tab(/Home/i); await p.waitForTimeout(2800); await clean(); await (await startBtn()).click({ timeout: 3000 }); await p.waitForTimeout(700); const g = p.getByText('Got it', { exact: true }); if (await g.count()) await g.first().click({ timeout: 2000 }).catch(() => {}); await p.waitForTimeout(300); await clean(); await p.screenshot({ path: out + tag.replace('%S', 'player') }); } catch (e) { console.log('no player', track, dark); }
   await p.context().close();
 }
 await b.close(); srv.close?.(); console.log(errs.length ? 'errors: ' + errs.join(' | ') : 'done'); process.exit(0);

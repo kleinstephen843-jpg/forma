@@ -102,7 +102,7 @@ export function Paywall({ onManual, compact = false }) {
         ${iap && offerCodeOn() && html`<button class="btn secondary block mt12 u-mh48" id="offer-code" disabled=${busy} onClick=${async () => { setErr(null); try { await redeemOfferCode(); } catch (e) { setErr(e.message); } }}>Have an offer code? Redeem it</button>
           <p class="u-mb0 tiny center mt8">A code from a friend or creator gives ${TRIAL_DAYS} days free, then the plan price.</p>`}
         ${iap && html`<button class="btn secondary block mt12 u-mh48" disabled=${busy} onClick=${async () => { setBusy(true); setErr(null); try { const r = await restoreInApp(); if (r.restored) { confetti(); toast('Kindstart Premium is back'); } else if (!r.cancelled) toast('No active subscription was found for this Apple account.', 'error'); } catch (e) { setErr(e.message); } setBusy(false); }}>Restore purchases</button>`}`
-      : html`<button class="btn peach block mt16" disabled>Coming soon</button>
+      : html`<button class="btn peach block mt16 soon" disabled>Coming soon</button>
         <p class="u-mb0 tiny center mt8">Subscriptions open soon. Have a code? You can unlock Premium now.</p>`}
     <${BillingFAQ} />
     <p class="u-mb0 tiny center mt8"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>

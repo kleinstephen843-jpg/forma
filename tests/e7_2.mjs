@@ -1,4 +1,4 @@
-import { VOICE, say, greetingFor } from '../js/voice.js';
+import { VOICE, say, greetingFor, greetingParts } from '../js/voice.js';
 import { planHeading } from '../js/programs.js';
 import { readFileSync } from 'node:fs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
@@ -17,6 +17,7 @@ for (const [k, v] of Object.entries(VOICE)) {
 for (const k of ['greetingMorning', 'greetingAfternoon', 'greetingEvening', 'planHeading', 'workoutDone', 'restDay', 'welcomeBack', 'streak']) ok(VOICE[k], 'key ' + k);
 // Gentle unchanged
 ok(say('workoutDone', undefined) === 'Workout complete!', 'gentle default');
+ok(JSON.stringify(greetingParts('lockin', 20)) === JSON.stringify({ head: 'Evening', tail: 'You showed up' }) && greetingParts('gentle', 8).tail === '', 'greeting parts (short Home headline)');
 ok(greetingFor('gentle', 8) === 'Good morning' && greetingFor('gentle', 13) === 'Good afternoon' && greetingFor('gentle', 20) === 'Good evening', 'gentle greetings');
 ok(say('streak', 'gentle', 5) === '5-day streak going', 'gentle streak');
 ok(say('streak', 'bogus', 5) === '5-day streak going', 'unknown track = gentle');

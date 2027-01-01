@@ -6,12 +6,14 @@
 // All 152 picked 2026-12-29 (owner asked; picked on the owner's side): YouTube search, trusted channels first (hospitals,
 // physical therapists, NASM, NIH National Institute on Aging, Mayo Clinic, Howcast, ScottHermanFitness, Bodybuilding.com),
 // clickbait titles skipped, short demos preferred; every id passed YouTube oEmbed (public and embeddable) the same day.
+// 2026-12-31: week-1 moves for every track spot-checked by title, length and thumbnail; plank (8 min), pull-up and deadlift
+// (clickbait thumbnails) swapped for short, plain demos.
 // Channel names, then one "exerciseId videoId channelNumber" line per exercise (kept compact for the size budget).
-const CH = ['Howcast', 'Margaret Martin, Physical Therapist', 'Bodybuilding.com', 'LIVESTRONG', 'PureGym', 'National Academy of Sports Medicine (NASM)', 'Live Lean TV Daily Exercises', 'ScottHermanFitness', 'Runna', 'Buff Dudes', 'Physical Therapy 101', 'Buff Dudes Workouts', 'SilverSneakers', 'Men\'s Health', 'Children\'s Hospital Colorado', 'LivestrongWoman', 'Focus Physical Therapy', 'MedStar Health', 'Muscle & Strength', 'Vanderbilt University', 'Renaissance Periodization', 'California Department of Public Health', 'Coury & Buehler Physical Therapy', 'Vernon Health', 'MassGeneralHospital', 'National Institute on Aging', 'NHS Ayrshire & Arran', 'Vive Health', 'AskDoctorJo', 'Associated Bodywork & Massage Professionals | ABMP', 'Therapeutic EDGE', 'Michelle Kenway', 'Anti-Fragile Physical Therapy', 'Don Kelly Pain Relief - Physical Therapy & Acupuncture Clinic', 'Health e-University', 'Husky Orthopaedics', 'Mayo Clinic', 'Nuffield Health', 'Physique Development', 'Baptist Health', 'Cosnett Training Systems', 'CrossFit', 'Squat University', 'Alan Thrall (Untamed Strength)', 'eHowFitness', 'BPI Sports', 'TurnFit - Vancouver Personal Trainers', 'Mind Pump TV', 'SIU Rec Center', 'Girls Gone Strong | Women\'s Health & Fitness', 'Tiger Fitness', 'Seriously Strong Training', 'Sean Nalewanyj', 'MenoMojo', 'Colossus Fitness', 'ChadMollickDotCom'];
+const CH = ['Howcast', 'Margaret Martin, Physical Therapist', 'Bodybuilding.com', 'LIVESTRONG', 'PureGym', 'National Academy of Sports Medicine (NASM)', 'Live Lean TV Daily Exercises', 'ScottHermanFitness', 'Runna', 'Buff Dudes', 'Physical Therapy 101', 'Buff Dudes Workouts', 'SilverSneakers', 'Men\'s Health', 'Children\'s Hospital Colorado', 'LivestrongWoman', 'Focus Physical Therapy', 'MedStar Health', 'Muscle & Strength', 'Vanderbilt University', 'Renaissance Periodization', 'California Department of Public Health', 'Coury & Buehler Physical Therapy', 'Vernon Health', 'MassGeneralHospital', 'National Institute on Aging', 'NHS Ayrshire & Arran', 'Vive Health', 'AskDoctorJo', 'Associated Bodywork & Massage Professionals | ABMP', 'Therapeutic EDGE', 'Michelle Kenway', 'Anti-Fragile Physical Therapy', 'Don Kelly Pain Relief - Physical Therapy & Acupuncture Clinic', 'Health e-University', 'Husky Orthopaedics', 'Mayo Clinic', 'Nuffield Health', 'Physique Development', 'Baptist Health', 'Cosnett Training Systems', 'CrossFit', 'Squat University', 'Alan Thrall (Untamed Strength)', 'eHowFitness', 'BPI Sports', 'TurnFit - Vancouver Personal Trainers', 'Mind Pump TV', 'SIU Rec Center', 'Girls Gone Strong | Women\'s Health & Fitness', 'Tiger Fitness', 'Seriously Strong Training', 'Sean Nalewanyj', 'MenoMojo', 'Colossus Fitness', 'ChadMollickDotCom', 'FitnessFAQs'];
 const CHECKED = '2026-12-29';
 const LIST = `crunch MKmrqcoCZ-M 0
 reverse-crunch 7rRWy7-Gokg 0
-plank vX6xSyxdsRo 1
+plank pvIjsG5Svck 14
 dead-bug 4XLEnwUr1d8 2
 bicycle-crunch 9FGilxCbdz8 3
 leg-raise l4kQd9eWclE 0
@@ -92,11 +94,11 @@ barbell-back-squat -bJIpOq-LWk 5
 front-squat uYumuL_G_V0 41
 bench-press gRVjAtPip0Y 9
 incline-bench-press SrqOu55lrYU 7
-deadlift g2Xl1zJeArs 42
+deadlift r4MzxtBKyNE 13
 sumo-deadlift pfSMst14EFk 20
 overhead-press wJlKUo2-P4o 43
 barbell-row RQU8wZPbioA 43
-pull-up p40iUjf02j0 42
+pull-up XB_7En-zf_M 56
 chin-up pspXcUhoygA 44
 parallel-bar-dips U7HeutDqS_w 6
 barbell-hip-thrust SEdqd1n0cvg 7

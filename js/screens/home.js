@@ -43,7 +43,7 @@ import { sundayPlan } from '../sundayplan.js';
 import { useToday } from '../today.js';
 import { healthConnected, showHealthCard } from '../health.js';
 import { PRICES } from '../config.js';
-import { say, greetingFor } from '../voice.js';
+import { say, greetingFor, greetingParts } from '../voice.js';
 import { welcomeBack, easyRestartRoutine, restDayStretchRoutine } from '../welcomeback.js';
 // Rarely used pieces are fetched only when they are needed (N2): the Premium notes, Apple Health and the two sheets.
 const PremiumTour = onDemandScreen(() => import('./premiumui.js'), (m) => m.PremiumTour, '');
@@ -92,7 +92,8 @@ export function Home() {
     <div class="topbar">
       <div>
         <div class="eyebrow">${fmtDate(today)}</div>
-        <h1 class="greet">${s.settings.starterDefaults && s.profile.name === 'Friend' ? greetingFor(s.profile.track) : html`${greetingFor(s.profile.track)},<br /><span class="greet-name" style=${fitName(s.profile.name)}>${s.profile.name}</span>`}</h1>
+        ${(() => { const g = greetingParts(s.profile.track); return html`<h1 class="greet">${s.settings.starterDefaults && s.profile.name === 'Friend' ? g.head : html`${g.head},<br /><span class="greet-name" style=${fitName(s.profile.name)}>${s.profile.name}</span>`}</h1>
+        ${g.tail && html`<p class="greet-tag">${g.tail}</p>`}`; })()}
       </div>
       <button class="icon-btn" aria-label="Profile" onClick=${() => nav.go('profile')}><${Icon} name="user" /></button>
     </div>

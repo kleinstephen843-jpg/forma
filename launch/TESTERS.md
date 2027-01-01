@@ -38,3 +38,28 @@ The questions are always the same: a rating from 1 to 10, what you loved, what a
 - Never promise results, weight loss or health benefits. This is a test of the app, not of the person.
 - Ask before you write down anything they say, and say how you will use it.
 - Results go in `launch/TEST_RESULTS.md` (task E9.3).
+
+## Ready-to-send texts, one per tester (written 2026-12-31)
+Copy, change the first name, send. Each one says which track to pick, so setup takes a minute. The link is the same for everyone:
+**https://kleinstephen843-jpg.github.io/forma/?tester=1** (on iPhone: open in Safari, Share, Add to Home Screen).
+
+**Mom (keeps her own app, nothing is reset):**
+> Hi Mom! You've been my first tester all along. For the next two weeks, just use Kindstart like you normally do. On day 7 and day 14 it will ask you three quick questions. Be honest, even if something bugs you. That's the most helpful thing.
+*(Mom already has the app. She only needs the tester part if you want her check-ins too: open the link above once on her phone.)*
+
+**A friend around 40 to 55 who wants to start again (Gentle):**
+> Hi [name]! I'm building a fitness and food app for people starting again, and I'd love your honest opinion. It's free, takes a couple of minutes a day for two weeks, and you can stop any time. When it asks, pick "Gentle". Here's the link: [link]. On day 7 and 14 it asks what you think. What annoyed you is just as useful as what you liked.
+
+**A friend who keeps starting and stopping (Lock In):**
+> Yo [name], I made an app for exactly the "I start strong then fall off" thing. Try it for two weeks? Pick "Lock In" when it asks. It's free, no catch. Link: [link]. Day 7 and 14 it asks what you think. Be brutal.
+
+**A gym friend 18 or older who already lifts (Lift):**
+> [name], I built a lifting and food app and want a real lifter to pick it apart. Two weeks, pick "Lift", run one of the programs and log your sets. Link: [link]. Day 7 and 14 it asks for a rating and what sucked. No sugarcoating.
+
+**A lifter aged 15 to 17 (Lift): text the PARENT first, using the parent note above.** Only after the parent says yes:
+> Hey [name], your [mom/dad] said it's OK. I built a lifting app and want your honest take. Pick "Lift", try it for two weeks. Link: [link]. It asks a few questions on day 7 and 14.
+
+**Someone who competes or is cutting (Prep):**
+> Hi [name]! I'm building a training and nutrition app with a mode for people in prep. Would you try it for two weeks? Pick "Prep". It sets targets by training or rest day and tracks a weekly weight average. Link: [link]. Day 7 and 14 it asks what's missing. Your notes would help a lot.
+
+**When a check-in comes in:** paste it (or a screenshot) to Claude, first names only, and it goes into `launch/TEST_RESULTS.md`.
