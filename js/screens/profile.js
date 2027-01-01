@@ -382,7 +382,7 @@ function NudgeBlock() {
         ? html`<div class="row between u-wrap"><span class="small" style="flex:1 1 9em">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none;margin-left:auto" onClick=${turnOff}>Turn off</button></div>`
         : html`<button class="btn block tc" disabled=${busy} onClick=${turnOn}><${Icon} name="sparkle" size=${18} /> Turn on reminders</button>`}
       ${msg && html`<p class="tiny mt8" role="status">${msg}</p>`}</div>`}
-    <p class="tiny mt8">Until reminders are on, the calendar below does the reminding.</p>
+    ${!((native && s.settings.nativeNudgeOn) || (!native && canOfferPush(PUSH_OPEN) && s.settings.pushOn)) || plan.off ? html`<p class="tiny mt8">Until reminders are on, the calendar below does the reminding.</p>` : null}
   </div>`;
 }
 

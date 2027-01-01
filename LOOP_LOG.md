@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2027-01-01 ~13:45 UTC (improver, quiet mode) — LL3 fix: stale reminders line (Lane B report)
+- Profile > "When should we nudge you?" kept saying "Until reminders are on, the calendar below does the reminding." right under "Reminders are on." Now that line shows only when reminders are off (or no reminder option applies). sw v450.
+- Verified: e2_3ui, polishnudge, reminders (plus the fast suite it ran) in Chromium FAST PASS; same three in WebKit (installed WebKit first) ALL PASS. Still open, Lane A: "Cardio type" picker cut at 320 px / 160% text (not touched). Owner items: none.
+
 ## Run — 2027-01-01 ~03:20 UTC (improver, quiet mode) — LL3 daily suite slices 5-12 (complete)
 - Slices 5-8 and 11-12 ALL PASS; slice 9: `persona23` failed under load, passes alone (flake, not touched); slice 10 hit the 14 min cap after test 32, its last three (`storagefull`, `swap`, `weekcard`) run alone: FAST PASS. With slices 1-4 from the earlier run, today's full suite is complete. No app change, sw unchanged. Owner items: none.
 
