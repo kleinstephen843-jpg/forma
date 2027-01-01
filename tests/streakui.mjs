@@ -26,5 +26,10 @@ await shot(p, 'streak-restart'); await p.context().close();
 p = await openApp(b, 5312, seeded(1, 11, 11), { errs, dark: true }); await p.addStyleTag({ content: 'html{font-size:160% !important}' }); await p.waitForTimeout(700);
 const w = await p.evaluate(() => document.documentElement.scrollWidth); ok(w <= 391, 'no sideways scroll at 160%: ' + w);
 await shot(p, 'streak-dark160'); await p.context().close();
+// 320 px, 160% text: the sheet's 14 day dots stay inside the sheet
+p = await openApp(b, 5312, seeded(1, 11, 11), { errs }); await p.setViewportSize({ width: 320, height: 640 }); await p.addStyleTag({ content: 'html{font-size:160% !important}' }); await p.waitForTimeout(500);
+await p.click('#streak-chip'); await p.waitForTimeout(300);
+const over = await p.evaluate(() => { const d = document.querySelector('.streak-dots'); const sh = document.querySelector('.sheet').getBoundingClientRect(); return [...d.querySelectorAll('.streak-dot-col')].filter((c) => { const r = c.getBoundingClientRect(); return r.right > sh.right + 1 || r.left < sh.left - 1; }).length + (d.scrollWidth > d.clientWidth + 1 ? 100 : 0); });
+ok(over === 0, 'day dots inside the sheet at 320/160%: ' + over); await p.context().close();
 ok(!errs.length, 'console errors ' + errs.join('|'));
 await b.close(); srv.kill(); console.log(bad ? 'FAILED' : 'streakui ok'); process.exit(bad ? 1 : 0);

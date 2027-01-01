@@ -1,5 +1,9 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2027-01-01 ~16:00 UTC (improver, quiet mode) — LL3 fix: daily streak sheet day letters at 320 px
+- The 14 day dots in "Your daily streak" ran past the sheet at 320 px / 160% text. The grid columns can now shrink, and at 360 px or narrower the dots wrap to two rows of 7 (css/app.css). sw v452.
+- Verified: streakui (new 320/160% check) and streak in Chromium FAST PASS; streakui and streak in WebKit (installed WebKit first) ALL PASS. No Lane A rows left open that I know of. Owner items: none.
+
 ## Run — 2027-01-01 ~15:00 UTC (improver, quiet mode) — LL3 fix: Cardio type picker cut off
 - The "Cardio type" picker showed "LISS (steady, e…" at 320 px / 160% text. The first choice is now "LISS (steady)" (js/cardio.js), which fits. Daily full suite was already done today. sw v451.
 - Verified: polishprep, e4_7, e4_5 in Chromium FAST PASS and WebKit ALL PASS. Still open, Lane A: the "Your daily streak" sheet row of day letters at 320 px / 160% (QA.md 2026-12-31). Owner items: none.
