@@ -808,7 +808,7 @@ html[data-track="prep"] .ring-wrap svg circle:last-of-type { stroke: #D4A63A; }
 
 /* Home greeting on Lock In, Lift and Prep: the short headline ("Evening, Mom") keeps to two lines on a 375 px phone;
    the track's phrase ("You showed up") sits under it in normal text. Gentle has no phrase, so it is unchanged. */
-.greet-tag { margin: 6px 0 0; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--muted); }
+.greet-tag { margin: 6px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: var(--muted); }
 html[data-theme="dark"] .greet-tag { color: #C8C8C8; }
 /* "Coming soon" on the Premium card while purchases are paused: still grey and not tappable, but full strength so it reads
    (the usual 45% disabled fade made it about 2:1 on the pale orange card). */

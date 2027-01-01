@@ -374,12 +374,12 @@ function NudgeBlock() {
       ${NUDGE_HOURS.map((h) => html`<button class=${'chip u-mh48' + (!plan.off && plan.hour === h ? ' on' : '')} aria-pressed=${!plan.off && plan.hour === h} onClick=${() => setHour(h)}>${hl(h)}</button>`)}</div>
     ${native && !plan.off && html`<div class="mt12">
       ${s.settings.nativeNudgeOn
-        ? html`<div class="row between"><span class="small">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none" onClick=${turnOffNative}>Turn off</button></div>`
+        ? html`<div class="row between u-wrap"><span class="small" style="flex:1 1 9em">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none;margin-left:auto" onClick=${turnOffNative}>Turn off</button></div>`
         : html`<button class="btn block tc" disabled=${busy} onClick=${turnOnNative}><${Icon} name="sparkle" size=${18} /> Turn on reminders</button>`}
       ${msg && html`<p class="tiny mt8" role="status">${msg}</p>`}</div>`}
     ${!native && canOfferPush(PUSH_OPEN) && !plan.off && html`<div class="mt12">
       ${s.settings.pushOn
-        ? html`<div class="row between"><span class="small">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none" onClick=${turnOff}>Turn off</button></div>`
+        ? html`<div class="row between u-wrap"><span class="small" style="flex:1 1 9em">Reminders are on. One a day at most, never on a day you trained.</span><button class="link" style="flex:none;margin-left:auto" onClick=${turnOff}>Turn off</button></div>`
         : html`<button class="btn block tc" disabled=${busy} onClick=${turnOn}><${Icon} name="sparkle" size=${18} /> Turn on reminders</button>`}
       ${msg && html`<p class="tiny mt8" role="status">${msg}</p>`}</div>`}
     <p class="tiny mt8">Until reminders are on, the calendar below does the reminding.</p>
