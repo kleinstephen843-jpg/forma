@@ -1,5 +1,10 @@
 STATUS: ACTIVE (following ROADMAP.md; set to STATUS: PAUSED to stop)
 
+## Run — 2027-01-01 ~02:15 UTC (improver, quiet mode) — LL3 daily suite slices 1-4, e2_3ui fix (test only)
+- Slices 1-4 of 12: all pass except `e2_3ui`, a stale test: it expected no "Turn on reminders" button, but the owner turned phone reminders on (PUSH_OPEN = true, v448). Test now only checks the calendar reminder stays. No app change, sw unchanged. Slices 5-12 left for the next run.
+- Verified: e2_3ui in Chromium (pass) and WebKit (installed WebKit first; ALL PASS).
+- Owner items: `node tools/track-shots.mjs` runs, but the Lift player shot still shows Home's 5-minute gentle stretch and Prep shows Posing practice; the tool's start-button pick needs another look (marketing tool only, not the app).
+
 ## Run — 2026-12-31 ~05:45 UTC (improver, quiet mode) — LL3 fix: a2 (test only)
 - `a2` failed alone: same cause as `strangerweek`, Home's kind line "Missed a day? It just waits for you." matched the "no shame" word check. Test now ignores that one line. No app change, sw unchanged. polishlevel, lb9sheets, freescansui all pass alone now (earlier timeouts were load). Daily full suite was already complete at 03:55.
 - Verified: a2 in Chromium (pass) and WebKit (installed WebKit first; ALL PASS). Owner items: none.

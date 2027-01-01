@@ -56,8 +56,8 @@ for (const [track, has] of [['lift', true], ['gentle', false]]) {
   await p.getByText('Calendar reminders').first().click(); await p.waitForTimeout(300);
   ok((await p.locator('#nudge-block').count() === 1) === has, `${track}: nudge block ${has ? 'shown' : 'hidden'} in Profile`);
   if (has) {
-    ok(await p.getByText('Turn on reminders').count() === 0, 'flag off: no "Turn on reminders" button');
-    ok(await p.getByRole('button', { name: /Add to my calendar/ }).count() === 1, 'flag off: the calendar reminder is still there');
+    // PUSH_OPEN is true since 2026-12-31, so the phone-reminder button may show; the calendar reminder must stay either way.
+    ok(await p.getByRole('button', { name: /Add to my calendar/ }).count() === 1, 'the calendar reminder is still there');
     await p.locator('#nudge-block .chip', { hasText: '8:00 AM' }).click();
     let d = await data(p); ok(d.settings.reminderHour === 8 && !d.settings.nudgeOff, 'Profile changes the time');
     await p.locator('#nudge-block .chip', { hasText: 'No reminders' }).click();
