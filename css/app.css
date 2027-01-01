@@ -87,6 +87,7 @@ h2, .h2 { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; margin
 h3, .h3 { font-size: 1.1875rem; font-weight: 650; margin: 0; }
 .sub { color: var(--muted); font-size: 1.0625rem; }
 .small { font-size: 1rem; color: var(--muted); }
+.small.pc { font-size: min(1rem, 7vw); } /* Plan tab cards: "gardening..." stays whole at 320 px with large text */
 .tiny { font-size: 0.9375rem; color: var(--muted); }
 .section-title { display: flex; flex-wrap: wrap; column-gap: 12px; justify-content: space-between; align-items: baseline; margin: 26px 4px 12px; }
 .section-title > h2 { flex: 1 1 9rem; min-width: 0; }

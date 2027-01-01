@@ -3,6 +3,7 @@
 // (2) "Edit" beside "Weekly routine" is beside the heading, or under it at the right (not at the left).
 // (3) Past workouts: a number and its "min" stay together ("25 min" is never split over two lines).
 // (4) Programs sheet: "3 days a week" stays together, and no line starts with a dot.
+// (5) Sixty-third pass (2027-01-01): "gardening..." on the Log a walk card stays whole.
 import { chromium, serve, openApp, richSeed, NOW } from './lib/seed.mjs';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 const PORT = 5680; const srv = await serve(PORT); const b = await chromium.launch(); const errs = [];
@@ -22,6 +23,8 @@ for (const [width, zoom] of [[320, 1], [320, 1.3], [320, 1.6], [360, 1.3], [375,
   const p = await openApp(b, PORT, s, { errs, width, scale: 1, height: 1500 }); await zoomTo(p, zoom);
   await p.getByRole('button', { name: 'Workouts' }).first().click(); await p.waitForTimeout(400);
   await p.locator('.seg button', { hasText: 'Plan' }).click(); await p.waitForTimeout(600);
+  // (5) pass 63: on the "Log a walk or other activity" card, "gardening..." is never split over two lines (it was "gardening.." / ". it all" at 320 px with 160% text)
+  { const g = await split(p, '#log-activity-plan', 'gardening\\.\\.\\.'); ok(g.n === 1 && g.cut === 0, `${tag}: "gardening..." on the Log a walk card is whole (${JSON.stringify(g)})`); }
   // (1) the month
   const m = await p.evaluate(() => { const prev = document.querySelector('[aria-label="Previous month"]'), h = prev.parentElement.querySelector('h3'), next = document.querySelector('[aria-label="Next month"]');
     const r = document.createRange(); r.selectNodeContents(h); const tops = new Set([...r.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top / 6)));
