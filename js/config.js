@@ -16,9 +16,9 @@ export const PURCHASES_OPEN = false;
 // Product ids below are PLACEHOLDERS: replace them with the real ones (launch/APP_STORE.md); until then nothing shows.
 export const IAP_OPEN = false;
 export const IAP_PRODUCTS = { month: 'REPLACE.forma.premium.month', year: 'REPLACE.forma.premium.year' };
-// E2.3: real push reminders. Stays false until the owner has made VAPID keys and redeployed the worker (server/PUSH_NOTES.md).
-// While false, the calendar file in Profile is the only reminder.
-export const PUSH_OPEN = false;
+// E2.3: real push reminders. Switched on by the owner 2026-12-31 after making VAPID keys (Cloudflare secrets), redeploying the
+// worker and adding the 15-minute cron trigger (server/PUSH_NOTES.md). Set back to false to hide the reminder switch again.
+export const PUSH_OPEN = true;
 // Apple Health (iPhone app only, H1). Read-only steps, calories burned and workouts. Off until the real check on the Mac in January.
 export const HEALTH_OPEN = false;
 // A free trial exists only with a trial code (for example LAUNCH): 8 days free, then the plan price. Without a code she is charged at checkout.
