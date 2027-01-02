@@ -2,6 +2,19 @@
 
 Newest run at the top. Each entry: UTC time, task, what changed, how it was checked, what is next.
 
+## 2027-01-02 05:33 UTC start - Run summary (3-a-day run, the 12:30 AM Eastern one): PLAN STEP 3, APPEARANCE, PASS 64. NOTHING TO FIX THIS TIME. A BRAND-NEW PREP PERSON'S FIRST DAY AND A NEW LOCK IN AND LIFT PERSON'S PROGRESS AND PROFILE BUTTONS WERE SEARCHED (log only, still forma-v453)
+- **Which step:** step 3 of Nick's plan (appearance), in its "re-search" form. `ROADMAP.md` and `QA.md` were read again: still no answer on what Lane B does next, and recipes are still on hold (201 meal ideas). No open `QA.md` row for Lane B. Since the last Lane B run the only push was Lane A's daily full-suite log (all slices pass except one known load wobble), so this run did the items the last entry named.
+- **Checks re-run first:** the standing fast check on a clean copy of main, with the `tests/lb9.mjs` sweep and the accessibility walk named: **FAST PASS, zero console errors.**
+- **Searched this run, all at 320 px with 160% text (the hardest size):**
+  - A brand-new **Lock In** and a brand-new **Lift** person (the real setup walked from the first screen): every button on **Progress** and **Profile** was tapped and whatever opened was measured and pictured (See all badges, Log weight, See all entries, Set a goal, the personal-best explainer, Add measurements, Add first photo, Edit profile, Adjust targets, Units, Appearance, Calendar reminders, Back up and restore, Tell us what to improve, About, Privacy, Your track, Billing questions, Erase all data).
+  - A brand-new **Prep** person: the real setup, then Profile > Your track > Prep, the "Before you start Prep" safety note and "I understand". Then, with exactly the data that leaves behind, every button on all five tabs was tapped: Cardio and steps, My checklist, Posing practice and My poses, the weekly check-in, Log a meal, the first workout's warm-up, "Short on time", Scan a meal, Log weight, Build a workout, My workouts, Log a walk, each day of "This week", the Plan tab, all seven body areas, every Nutrition card and Add food for each meal, every Progress button, every Profile row including "Show date and phase" and "Macros by day type" while both are still "Not set".
+- **Found:** nothing that needs a fix. The only things the measuring flagged are the known ones left on purpose (the seven day buttons in "This week" and the month calendar are narrower than 48 px on a 320 px phone but 48 px or more tall; the body-area row on Workouts scrolls sideways by design).
+- **WebKit (iPhone engine):** not needed this run, because nothing a person sees was changed.
+- **Stored data:** untouched. No app file changed. Service worker version stays forma-v453.
+- **Files:** this log only.
+- **Next run:** re-run the checks, then whatever Lane A or the owner changes. If nothing changed: the same Prep first-day walk at ordinary sizes (375 and 390 px, 100% and 130% text, and dark), which this run did not do.
+- **Needs a human:** Nick and the owner: the recipe question (stay at 201, or go on to about 250) and what Lane B does next are still open. Nothing else.
+
 ## 2027-01-01 23:33 UTC run: PUSH FAILED ONCE, THEN WORKED
 - The first `git push origin HEAD:main` of this run's commit (70cc904, polish pass 63, sw v453) was refused by the cloud runner's permission check, not by GitHub. The commit was kept on branch `claude/project-thread-zc95ut`, main was pulled again (nothing new), and the second push went through. Commit 70cc904 is on main. Nothing was lost or changed by the retry.
 
